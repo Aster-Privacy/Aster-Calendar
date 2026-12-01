@@ -226,6 +226,7 @@ export interface PreferencesContextType {
     key: K,
     value: UserPreferences[K],
     immediate?: boolean,
+    removed_ids?: readonly string[],
   ) => void;
   update_preferences: (
     updates: Partial<UserPreferences>,

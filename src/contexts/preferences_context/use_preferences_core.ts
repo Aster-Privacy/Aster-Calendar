@@ -22,6 +22,8 @@ import type {} from "@/lib/i18n/types";
 
 import { useState, useCallback, useRef } from "react";
 
+import { resolve_subscription_write } from "@/services/calendar/subscription_guard";
+
 import {
   FONT_SIZE_DEFAULT,
   SaveStatus,
@@ -239,6 +241,14 @@ export function use_preferences_core() {
             );
 
             if (!may_rewrite || current_vault_for_save() !== v) {
+              return null;
+            }
+
+            if (
+              !pending_keys_ref.current.has("calendar_ics_subscriptions") &&
+              (prefs.calendar_ics_subscriptions ?? []).length === 0 &&
+              (base.calendar_ics_subscriptions ?? []).length > 0
+            ) {
               return null;
             }
           } else {
@@ -487,12 +497,20 @@ export function use_preferences_core() {
       key: K,
       value: UserPreferences[K],
       immediate?: boolean,
+      removed_ids?: readonly string[],
     ) => {
       pending_keys_ref.current.add(key);
 
       const updated: UserPreferences = {
         ...preferences_ref.current,
-        [key]: value,
+        [key]:
+          key === "calendar_ics_subscriptions"
+            ? resolve_subscription_write(
+                preferences_ref.current.calendar_ics_subscriptions ?? [],
+                (value as UserPreferences["calendar_ics_subscriptions"]) ?? [],
+                removed_ids,
+              )
+            : value,
       };
 
       if (key === "obscure_subject_when_encrypted") {
@@ -528,7 +546,7 @@ export function use_preferences_core() {
       preferences_ref.current = updated;
       set_preferences(updated);
 
-      if (immediate) {
+      if (immediate || key === "calendar_ics_subscriptions") {
         save_immediately(updated);
       } else {
         trigger_save(updated);
@@ -544,6 +562,13 @@ export function use_preferences_core() {
       }
 
       const updated = { ...preferences_ref.current, ...updates };
+
+      if (updates.calendar_ics_subscriptions) {
+        updated.calendar_ics_subscriptions = resolve_subscription_write(
+          preferences_ref.current.calendar_ics_subscriptions ?? [],
+          updates.calendar_ics_subscriptions,
+        );
+      }
 
       preferences_ref.current = updated;
       set_preferences(updated);

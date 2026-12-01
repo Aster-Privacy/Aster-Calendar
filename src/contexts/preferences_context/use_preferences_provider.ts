@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { keep_local_subscriptions } from "@/services/calendar/subscription_guard";
 import type {} from "@/lib/i18n/types";
 import type { UserPreferences } from "@/services/api/preferences";
 
@@ -204,11 +205,14 @@ export function use_preferences_provider() {
         has_loaded_ref.current = true;
         server_base_ref.current = merged;
 
-        const applied = apply_pending_preferences(
+        const reconciled_read = apply_pending_preferences(
           merged,
           preferences_ref.current,
           pending_keys_ref.current,
         );
+        const applied = response.server_blob_unusable
+          ? keep_local_subscriptions(reconciled_read, preferences_ref.current)
+          : reconciled_read;
 
         cache_preferences_locally(applied);
 
@@ -807,7 +811,11 @@ export function use_preferences_provider() {
 
       cache_preferences_locally(latest_prefs_ref.current);
 
-      if (fallback_base_ref.current || server_blob_unusable_ref.current) {
+      if (
+        fallback_base_ref.current ||
+        server_blob_unusable_ref.current ||
+        pending_keys_ref.current.has("calendar_ics_subscriptions")
+      ) {
         beacon_payload_ref.current = null;
 
         return;

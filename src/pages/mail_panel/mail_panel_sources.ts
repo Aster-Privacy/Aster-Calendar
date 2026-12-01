@@ -38,7 +38,7 @@ import {
   holidays_in_range,
 } from "@/services/calendar/holidays";
 import {
-  fetch_subscription_events,
+  try_fetch_subscription_events,
   SUBSCRIPTION_EXPANSION_BUDGET,
 } from "@/services/calendar/subscriptions";
 import { decrypt_contact, list_contacts } from "@/services/api/contacts";
@@ -169,7 +169,11 @@ export async function load_subscription_events(
 
   for (const subscription of subscriptions) {
     try {
-      collected.push(...(await fetch_subscription_events(subscription)));
+      const events = await try_fetch_subscription_events(subscription);
+
+      if (events !== null) {
+        collected.push(...events);
+      }
     } catch {
       continue;
     }

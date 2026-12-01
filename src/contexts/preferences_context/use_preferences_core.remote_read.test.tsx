@@ -160,4 +160,68 @@ describe("use_preferences_core remote reads", () => {
 
     window.clearTimeout(result.current.debounce_timer.current ?? undefined);
   });
+
+  it("never writes an empty subscription list over an unusable server blob", async () => {
+    const sub = {
+      id: "s1",
+      url: "https://feeds.example.com/a.ics",
+      name: "A",
+      color: "#123456",
+    };
+    const had = {
+      ...preferences_api.DEFAULT_PREFERENCES,
+      calendar_ics_subscriptions: [sub],
+    };
+    const emptied = {
+      ...preferences_api.DEFAULT_PREFERENCES,
+      calendar_ics_subscriptions: [],
+      time_format: "12h" as const,
+    };
+
+    vi.mocked(preferences_api.get_preferences).mockResolvedValue({
+      data: preferences_api.DEFAULT_PREFERENCES,
+      loaded_from_server: true,
+      server_blob_unusable: true,
+    });
+    vi.mocked(preferences_api.save_preferences).mockResolvedValue({
+      data: { success: true },
+    });
+
+    await render();
+    result.current.has_loaded_ref.current = true;
+    result.current.server_base_ref.current = had;
+    result.current.latest_prefs_ref.current = emptied;
+    result.current.pending_keys_ref.current.add("time_format");
+
+    await act(async () => {
+      await result.current.flush_save();
+    });
+
+    expect(preferences_api.save_preferences).not.toHaveBeenCalled();
+  });
+
+  it("keeps entries when a subscription write omits them", async () => {
+    const sub = {
+      id: "s1",
+      url: "https://feeds.example.com/a.ics",
+      name: "A",
+      color: "#123456",
+    };
+
+    await render();
+    result.current.preferences_ref.current = {
+      ...preferences_api.DEFAULT_PREFERENCES,
+      calendar_ics_subscriptions: [sub],
+    };
+
+    act(() => {
+      result.current.update_preference("calendar_ics_subscriptions", []);
+    });
+
+    expect(
+      result.current.preferences_ref.current.calendar_ics_subscriptions,
+    ).toEqual([sub]);
+
+    window.clearTimeout(result.current.debounce_timer.current ?? undefined);
+  });
 });
