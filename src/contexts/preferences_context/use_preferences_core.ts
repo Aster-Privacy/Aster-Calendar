@@ -192,6 +192,12 @@ export function use_preferences_core() {
   const latest_prefs_ref = useRef<UserPreferences | null>(null);
   const is_saving_ref = useRef(false);
   const server_blob_unusable_ref = useRef(false);
+  const local_write_epoch_ref = useRef(0);
+  const begin_remote_read = useCallback(() => local_write_epoch_ref.current, []);
+  const is_remote_read_current = useCallback(
+    (token: number) => token === local_write_epoch_ref.current,
+    [],
+  );
   const beacon_payload_ref = useRef<{
     encrypted: string;
     nonce: string;
@@ -259,6 +265,7 @@ export function use_preferences_core() {
           return null;
         }
 
+        local_write_epoch_ref.current += 1;
         server_base_ref.current = to_save;
         server_blob_unusable_ref.current = false;
 
@@ -401,6 +408,7 @@ export function use_preferences_core() {
   flush_save_ref.current = flush_save;
 
   const schedule_save = useCallback((prefs: UserPreferences) => {
+    local_write_epoch_ref.current += 1;
     latest_prefs_ref.current = prefs;
     set_save_status("pending");
 
@@ -443,6 +451,7 @@ export function use_preferences_core() {
   );
 
   const save_immediately = useCallback((updated: UserPreferences) => {
+    local_write_epoch_ref.current += 1;
     latest_prefs_ref.current = updated;
     beacon_payload_ref.current = null;
 
@@ -722,6 +731,8 @@ export function use_preferences_core() {
     is_saving_ref,
     beacon_payload_ref,
     server_blob_unusable_ref,
+    begin_remote_read,
+    is_remote_read_current,
     do_save,
     flush_save,
     schedule_save,
