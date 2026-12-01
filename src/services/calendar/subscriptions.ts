@@ -160,10 +160,16 @@ export function is_subscription_event(event: { id: string }): boolean {
 export async function fetch_subscription_events(
   subscription: IcsSubscription,
 ): Promise<DecryptedCalendarEvent[]> {
+  return (await try_fetch_subscription_events(subscription)) ?? [];
+}
+
+export async function try_fetch_subscription_events(
+  subscription: IcsSubscription,
+): Promise<DecryptedCalendarEvent[] | null> {
   const ics = await fetch_subscription_feed(subscription.url);
 
   if (ics === null) {
-    return [];
+    return null;
   }
 
   const used_ids = new Set<string>();

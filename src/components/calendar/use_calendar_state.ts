@@ -124,7 +124,11 @@ import {
   resolve_duplicate_calendar_id,
 } from "@/services/calendar/duplicate_event";
 import {
-  fetch_subscription_events,
+  load_subscription_events,
+  type SubscriptionEventCache,
+} from "@/services/calendar/subscription_event_loader";
+import {
+  try_fetch_subscription_events,
   subscription_calendar_id,
   subscription_color,
   SUBSCRIPTION_EXPANSION_BUDGET,
@@ -208,6 +212,8 @@ import {
 import { use_load_recovery } from "@/components/calendar/use_load_recovery";
 
 let booking_feature_unavailable_for: string | null = null;
+const SUBSCRIPTION_MAX_RETRIES = 4;
+const SUBSCRIPTION_RETRY_BASE_MS = 15000;
 const SEARCH_WINDOW_DAYS = 730;
 const SEARCH_DEBOUNCE_MS = 120;
 const VIEW_SWITCH_INPUT_GUARD_MS = 450;
@@ -991,28 +997,42 @@ export function use_calendar_state() {
     DecryptedCalendarEvent[]
   >([]);
 
+  const subscription_cache_ref = useRef<SubscriptionEventCache>(new Map());
+  const [subscription_retry, set_subscription_retry] = useState(0);
+
   useEffect(() => {
     if (ics_subscriptions.length === 0) {
+      subscription_cache_ref.current.clear();
       set_subscription_events([]);
 
       return;
     }
 
     let cancelled = false;
+    let retry_timer: number | null = null;
 
     const load_subscriptions = async () => {
-      const collected: DecryptedCalendarEvent[] = [];
+      const result = await load_subscription_events(
+        ics_subscriptions,
+        subscription_cache_ref.current,
+        try_fetch_subscription_events,
+        () => cancelled,
+      );
 
-      for (const subscription of ics_subscriptions) {
-        try {
-          collected.push(...(await fetch_subscription_events(subscription)));
-        } catch {
-          continue;
-        }
+      if (cancelled || result === null) {
+        return;
       }
 
-      if (!cancelled) {
-        set_subscription_events(collected);
+      set_subscription_events(result.events);
+
+      if (
+        result.failed_ids.length > 0 &&
+        subscription_retry < SUBSCRIPTION_MAX_RETRIES
+      ) {
+        retry_timer = window.setTimeout(
+          () => set_subscription_retry((attempt) => attempt + 1),
+          SUBSCRIPTION_RETRY_BASE_MS * 2 ** subscription_retry,
+        );
       }
     };
 
@@ -1020,8 +1040,12 @@ export function use_calendar_state() {
 
     return () => {
       cancelled = true;
+
+      if (retry_timer !== null) {
+        window.clearTimeout(retry_timer);
+      }
     };
-  }, [subscriptions_key]);
+  }, [subscriptions_key, subscription_retry]);
 
   const displayed_subscriptions = useMemo(
     () => apply_subscription_visibility(ics_subscriptions, visibility),
