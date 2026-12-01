@@ -22,6 +22,8 @@ import type {} from "@/lib/i18n/types";
 
 import { useState, useCallback, useRef } from "react";
 
+import { resolve_subscription_write } from "@/services/calendar/subscription_guard";
+
 import {
   FONT_SIZE_DEFAULT,
   SaveStatus,
@@ -192,6 +194,12 @@ export function use_preferences_core() {
   const latest_prefs_ref = useRef<UserPreferences | null>(null);
   const is_saving_ref = useRef(false);
   const server_blob_unusable_ref = useRef(false);
+  const local_write_epoch_ref = useRef(0);
+  const begin_remote_read = useCallback(() => local_write_epoch_ref.current, []);
+  const is_remote_read_current = useCallback(
+    (token: number) => token === local_write_epoch_ref.current,
+    [],
+  );
   const beacon_payload_ref = useRef<{
     encrypted: string;
     nonce: string;
@@ -235,6 +243,14 @@ export function use_preferences_core() {
             if (!may_rewrite || current_vault_for_save() !== v) {
               return null;
             }
+
+            if (
+              !pending_keys_ref.current.has("calendar_ics_subscriptions") &&
+              (prefs.calendar_ics_subscriptions ?? []).length === 0 &&
+              (base.calendar_ics_subscriptions ?? []).length > 0
+            ) {
+              return null;
+            }
           } else {
             server_blob_unusable_ref.current = false;
             to_save = reconcile_preferences(base, prefs, fresh.data);
@@ -259,6 +275,7 @@ export function use_preferences_core() {
           return null;
         }
 
+        local_write_epoch_ref.current += 1;
         server_base_ref.current = to_save;
         server_blob_unusable_ref.current = false;
 
@@ -401,6 +418,7 @@ export function use_preferences_core() {
   flush_save_ref.current = flush_save;
 
   const schedule_save = useCallback((prefs: UserPreferences) => {
+    local_write_epoch_ref.current += 1;
     latest_prefs_ref.current = prefs;
     set_save_status("pending");
 
@@ -443,6 +461,7 @@ export function use_preferences_core() {
   );
 
   const save_immediately = useCallback((updated: UserPreferences) => {
+    local_write_epoch_ref.current += 1;
     latest_prefs_ref.current = updated;
     beacon_payload_ref.current = null;
 
@@ -478,12 +497,20 @@ export function use_preferences_core() {
       key: K,
       value: UserPreferences[K],
       immediate?: boolean,
+      removed_ids?: readonly string[],
     ) => {
       pending_keys_ref.current.add(key);
 
       const updated: UserPreferences = {
         ...preferences_ref.current,
-        [key]: value,
+        [key]:
+          key === "calendar_ics_subscriptions"
+            ? resolve_subscription_write(
+                preferences_ref.current.calendar_ics_subscriptions ?? [],
+                (value as UserPreferences["calendar_ics_subscriptions"]) ?? [],
+                removed_ids,
+              )
+            : value,
       };
 
       if (key === "obscure_subject_when_encrypted") {
@@ -519,7 +546,7 @@ export function use_preferences_core() {
       preferences_ref.current = updated;
       set_preferences(updated);
 
-      if (immediate) {
+      if (immediate || key === "calendar_ics_subscriptions") {
         save_immediately(updated);
       } else {
         trigger_save(updated);
@@ -535,6 +562,13 @@ export function use_preferences_core() {
       }
 
       const updated = { ...preferences_ref.current, ...updates };
+
+      if (updates.calendar_ics_subscriptions) {
+        updated.calendar_ics_subscriptions = resolve_subscription_write(
+          preferences_ref.current.calendar_ics_subscriptions ?? [],
+          updates.calendar_ics_subscriptions,
+        );
+      }
 
       preferences_ref.current = updated;
       set_preferences(updated);
@@ -722,6 +756,8 @@ export function use_preferences_core() {
     is_saving_ref,
     beacon_payload_ref,
     server_blob_unusable_ref,
+    begin_remote_read,
+    is_remote_read_current,
     do_save,
     flush_save,
     schedule_save,

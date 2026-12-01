@@ -544,6 +544,8 @@ export function CalendarSidebar({
     update_preference(
       "calendar_ics_subscriptions",
       synced_subscriptions.filter((entry) => entry.id !== subscription.id),
+      false,
+      [subscription.id],
     );
     show_toast(
       t("calendar.ie_sub_removed", { name: subscription.name }),
