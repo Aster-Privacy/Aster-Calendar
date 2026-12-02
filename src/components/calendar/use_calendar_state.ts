@@ -124,6 +124,7 @@ import {
   resolve_duplicate_calendar_id,
 } from "@/services/calendar/duplicate_event";
 import {
+  cached_subscription_events,
   load_subscription_events,
   type SubscriptionEventCache,
 } from "@/services/calendar/subscription_event_loader";
@@ -212,7 +213,8 @@ import {
 import { use_load_recovery } from "@/components/calendar/use_load_recovery";
 
 let booking_feature_unavailable_for: string | null = null;
-const SUBSCRIPTION_MAX_RETRIES = 4;
+const SUBSCRIPTION_MAX_RETRIES = 8;
+const SUBSCRIPTION_RETRY_MAX_MS = 300000;
 const SUBSCRIPTION_RETRY_BASE_MS = 15000;
 const SEARCH_WINDOW_DAYS = 730;
 const SEARCH_DEBOUNCE_MS = 120;
@@ -1002,11 +1004,14 @@ export function use_calendar_state() {
 
   useEffect(() => {
     if (ics_subscriptions.length === 0) {
-      subscription_cache_ref.current.clear();
       set_subscription_events([]);
 
       return;
     }
+
+    set_subscription_events(
+      cached_subscription_events(ics_subscriptions, subscription_cache_ref.current),
+    );
 
     let cancelled = false;
     let retry_timer: number | null = null;
@@ -1031,7 +1036,10 @@ export function use_calendar_state() {
       ) {
         retry_timer = window.setTimeout(
           () => set_subscription_retry((attempt) => attempt + 1),
-          SUBSCRIPTION_RETRY_BASE_MS * 2 ** subscription_retry,
+          Math.min(
+            SUBSCRIPTION_RETRY_BASE_MS * 2 ** subscription_retry,
+            SUBSCRIPTION_RETRY_MAX_MS,
+          ),
         );
       }
     };

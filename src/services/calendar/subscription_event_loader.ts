@@ -87,3 +87,12 @@ export async function load_subscription_events(
 
   return { events, failed_ids };
 }
+
+export function cached_subscription_events(
+  subscriptions: IcsSubscription[],
+  cache: SubscriptionEventCache,
+): DecryptedCalendarEvent[] {
+  return subscriptions.flatMap(
+    (subscription) => cache.get(subscription_cache_key(subscription)) ?? [],
+  );
+}
