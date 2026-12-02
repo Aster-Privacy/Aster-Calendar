@@ -24,6 +24,7 @@ import type { DecryptedCalendarEvent } from "@/types/calendar";
 import type { IcsSubscription } from "@/services/calendar/subscriptions";
 
 import {
+  cached_subscription_events,
   load_subscription_events,
   type SubscriptionEventCache,
 } from "@/services/calendar/subscription_event_loader";
@@ -108,5 +109,31 @@ describe("subscription events survive later loads", () => {
     );
 
     expect(result).toBeNull();
+  });
+});
+
+describe("cached subscription events", () => {
+  it("returns loaded events for the current list without fetching", async () => {
+    const cache: SubscriptionEventCache = new Map();
+    const fetcher = vi.fn(async (entry: IcsSubscription) => [event_for(entry.id)]);
+
+    await load_subscription_events([subscription("a"), subscription("b")], cache, fetcher);
+
+    expect(
+      cached_subscription_events([subscription("b")], cache).map((event) => event.title),
+    ).toEqual(["b"]);
+    expect(cached_subscription_events([], cache)).toEqual([]);
+  });
+
+  it("keeps loaded events through a moment with an empty list", async () => {
+    const cache: SubscriptionEventCache = new Map();
+    const fetcher = vi.fn(async (entry: IcsSubscription) => [event_for(entry.id)]);
+    const list = [subscription("a")];
+
+    await load_subscription_events(list, cache, fetcher);
+    cached_subscription_events([], cache);
+
+    expect(cached_subscription_events(list, cache)).toHaveLength(1);
+    expect(fetcher).toHaveBeenCalledTimes(1);
   });
 });
