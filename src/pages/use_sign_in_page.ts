@@ -53,6 +53,7 @@ import { emit_auth_ready } from "@/hooks/app_events";
 import { show_toast } from "@/components/toast/simple_toast";
 import { hard_redirect, get_app_query_param } from "@/lib/hard_redirect";
 import { ignore_error } from "@/lib/ignore_error";
+import { initial_second_factor_method } from "@/lib/second_factor_methods";
 import { safe_session_get, safe_session_set } from "@/lib/safe_storage";
 import {
   type hub_account,
@@ -512,11 +513,9 @@ export function use_sign_in_page() {
           const methods = response.data.available_methods || ["totp"];
 
           set_available_2fa_methods(methods);
-          if (methods.includes("webauthn") && is_webauthn_supported()) {
-            set_active_2fa_method("webauthn");
-          } else {
-            set_active_2fa_method("totp");
-          }
+          set_active_2fa_method(
+            initial_second_factor_method(methods, is_webauthn_supported()),
+          );
           set_totp_required(true);
           scrub_checkout_params();
 

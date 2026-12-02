@@ -10349,6 +10349,8 @@ export const es = {
       "Se omitieron los {{count}} correos de este archivo porque a cada uno le faltaba el remitente o el cuerpo, así que no se importó nada. Comprueba el archivo de exportación original e inténtalo de nuevo.",
     auth_required: "Inicia sesión para continuar.",
     authentication_cancelled: "Autenticación cancelada",
+    passkey_not_available_here:
+      "Este dispositivo no puede usar tu clave de acceso aquí. Usa tu aplicación de autenticación o un código de respaldo.",
     authentication_failed:
       "El inicio de sesión no terminó. Inténtalo de nuevo. Tu cuenta no está bloqueada.",
     authentication_failed_webauthn:

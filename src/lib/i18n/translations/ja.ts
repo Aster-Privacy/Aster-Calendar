@@ -10220,6 +10220,8 @@ export const ja = {
     authentication_failed_webauthn:
       "セキュリティキーでのサインインが完了しなかったか、キャンセルされました。もう一度お試しください。",
     authentication_cancelled: "認証がキャンセルされました",
+    passkey_not_available_here:
+      "このデバイスではパスキーを使用できません。認証アプリまたはバックアップコードを使用してください。",
     alias_empty: "ここにはエイリアス名が必要です。",
     alias_too_short: "3 文字以上で入力してください。",
     alias_too_long: "64 文字以下で入力してください。",

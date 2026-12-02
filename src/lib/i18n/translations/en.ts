@@ -10137,6 +10137,8 @@ export const en: Translations = {
     authentication_failed_webauthn:
       "Security key sign-in did not finish or was cancelled. Try again.",
     authentication_cancelled: "Authentication cancelled",
+    passkey_not_available_here:
+      "This device can't use your passkey here. Use your authenticator app or a backup code instead.",
     alias_empty: "An alias name is needed here.",
     alias_too_short: "Use at least 3 characters.",
     alias_too_long: "Use 64 characters or fewer.",

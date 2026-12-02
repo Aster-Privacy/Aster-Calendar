@@ -76,6 +76,14 @@ export interface WebAuthnAssertionOptions {
 }
 
 export const WEBAUTHN_PROMPT_DISMISSED = "webauthn_prompt_dismissed";
+export const WEBAUTHN_UNAVAILABLE = "webauthn_unavailable";
+
+const UNAVAILABLE_ERROR_NAMES = new Set([
+  "NotSupportedError",
+  "SecurityError",
+  "InvalidStateError",
+  "TypeError",
+]);
 
 export interface StepUpHardwareKeyAssertion {
   raw_id: string;
@@ -231,6 +239,14 @@ export async function perform_webauthn_assertion(
 
   let credential: PublicKeyCredential | null;
 
+  if (typeof navigator === "undefined" || !navigator.credentials?.get) {
+    return {
+      data: undefined,
+      error: get_active_translations().errors.passkey_not_available_here,
+      server_code: WEBAUTHN_UNAVAILABLE,
+    };
+  }
+
   try {
     credential = (await navigator.credentials.get({
       publicKey: public_key,
@@ -245,6 +261,14 @@ export async function perform_webauthn_assertion(
         data: undefined,
         error: get_active_translations().errors.authentication_cancelled,
         server_code: WEBAUTHN_PROMPT_DISMISSED,
+      };
+    }
+
+    if (err instanceof Error && UNAVAILABLE_ERROR_NAMES.has(err.name)) {
+      return {
+        data: undefined,
+        error: get_active_translations().errors.passkey_not_available_here,
+        server_code: WEBAUTHN_UNAVAILABLE,
       };
     }
 

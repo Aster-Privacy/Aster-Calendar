@@ -10475,6 +10475,8 @@ export const de = {
       "Alle {{count}} E-Mails in dieser Datei wurden übersprungen, weil bei jeder der Absender oder der Inhalt fehlte. Es wurde nichts importiert. Prüfen Sie den Quellexport und versuchen Sie es erneut.",
     auth_required: "Melden Sie sich an, um fortzufahren.",
     authentication_cancelled: "Authentifizierung abgebrochen",
+    passkey_not_available_here:
+      "Dieses Gerät kann Ihren Passkey hier nicht verwenden. Nutzen Sie stattdessen Ihre Authentifizierungs-App oder einen Backup-Code.",
     authentication_failed:
       "Die Anmeldung wurde nicht abgeschlossen. Versuchen Sie es erneut. Ihr Konto ist nicht gesperrt.",
     authentication_failed_webauthn:

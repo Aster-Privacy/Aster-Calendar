@@ -10477,6 +10477,8 @@ export const fr = {
       "Les {{count}} e-mails de ce fichier ont tous été ignorés car chacun était dépourvu d'expéditeur ou de corps, donc rien n'a été importé. Vérifiez l'export source et réessayez.",
     auth_required: "Connectez-vous pour continuer.",
     authentication_cancelled: "Authentification annulée",
+    passkey_not_available_here:
+      "Cet appareil ne peut pas utiliser votre clé d'accès ici. Utilisez votre application d'authentification ou un code de secours.",
     authentication_failed:
       "La connexion n'a pas abouti. Réessayez. Votre compte n'est pas verrouillé.",
     authentication_failed_webauthn:

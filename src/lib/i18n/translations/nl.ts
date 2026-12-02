@@ -10419,6 +10419,8 @@ export const nl = {
     authentication_failed_webauthn:
       "Aanmelden met je beveiligingssleutel is niet voltooid of is geannuleerd. Probeer het opnieuw.",
     authentication_cancelled: "Authenticatie geannuleerd",
+    passkey_not_available_here:
+      "Dit apparaat kan je toegangssleutel hier niet gebruiken. Gebruik in plaats daarvan je authenticator-app of een back-upcode.",
     alias_empty: "Er is een aliasnaam nodig.",
     alias_too_short: "Gebruik minstens 3 tekens.",
     alias_too_long: "Gebruik maximaal 64 tekens.",

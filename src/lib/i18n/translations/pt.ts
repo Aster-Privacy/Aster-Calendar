@@ -10454,6 +10454,8 @@ export const pt = {
       "Todos os {{count}} e-mails deste ficheiro foram ignorados porque faltava o remetente ou o corpo em cada um, por isso nada foi importado. Verifique a exportação de origem e tente novamente.",
     auth_required: "Inicie sessão para continuar.",
     authentication_cancelled: "Autenticação cancelada",
+    passkey_not_available_here:
+      "Este dispositivo não pode usar a sua chave de acesso aqui. Use a sua aplicação de autenticação ou um código de backup.",
     authentication_failed:
       "O início de sessão não foi concluído. Tente novamente. A sua conta não está bloqueada.",
     authentication_failed_webauthn:

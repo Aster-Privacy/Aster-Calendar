@@ -9276,6 +9276,8 @@ export const zh_CN = {
     registration_cancelled: "注册已取消",
     authentication_failed_webauthn: "安全密钥登录未能完成或已取消。请重试。",
     authentication_cancelled: "身份验证已取消",
+    passkey_not_available_here:
+      "此设备无法在这里使用您的通行密钥。请改用身份验证器应用或备份码。",
     alias_empty: "这里需要一个别名名称。",
     alias_too_short: "请使用至少 3 个字符。",
     alias_too_long: "请使用不超过 64 个字符。",

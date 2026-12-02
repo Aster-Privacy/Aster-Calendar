@@ -78,6 +78,7 @@ import {
   type DeviceSignInSession,
 } from "@/components/common/desktop_code_sign_in";
 import { ignore_error } from "@/lib/ignore_error";
+import { initial_second_factor_method } from "@/lib/second_factor_methods";
 import { set_post_switch_path } from "@/lib/post_switch_path";
 import { user_facing_error } from "@/utils/user_facing_error";
 import { is_crypto_module_load_error } from "@/services/crypto/openpgp_loader";
@@ -569,17 +570,9 @@ export default function SignInPage() {
         const methods = response.data.available_methods || ["totp"];
 
         set_available_2fa_methods(methods);
-        if (methods.length === 1) {
-          set_active_2fa_method(
-            methods[0] === "webauthn" && is_webauthn_supported()
-              ? "webauthn"
-              : "totp",
-          );
-        } else if (methods.includes("webauthn") && is_webauthn_supported()) {
-          set_active_2fa_method("webauthn");
-        } else {
-          set_active_2fa_method("totp");
-        }
+        set_active_2fa_method(
+          initial_second_factor_method(methods, is_webauthn_supported()),
+        );
         if (signed_in_password !== password) set_password(signed_in_password);
         set_totp_required(true);
         set_is_loading(false);

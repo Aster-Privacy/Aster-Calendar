@@ -10010,6 +10010,8 @@ export const ko = {
     authentication_failed_webauthn:
       "보안 키 로그인이 완료되지 않았거나 취소되었습니다. 다시 시도하세요.",
     authentication_cancelled: "인증이 취소되었습니다.",
+    passkey_not_available_here:
+      "이 기기에서는 패스키를 사용할 수 없습니다. 인증 앱 또는 백업 코드를 사용하세요.",
     alias_empty: "별칭 이름을 입력하세요.",
     alias_too_short: "3자 이상 입력하세요.",
     alias_too_long: "64자 이하로 입력하세요.",

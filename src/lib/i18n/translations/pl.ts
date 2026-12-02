@@ -10654,6 +10654,8 @@ export const pl = {
     authentication_failed_webauthn:
       "Logowanie kluczem bezpieczeństwa nie zostało ukończone lub zostało anulowane. Spróbuj ponownie.",
     authentication_cancelled: "Uwierzytelnianie anulowane",
+    passkey_not_available_here:
+      "To urządzenie nie może tutaj użyć Twojego klucza dostępu. Użyj aplikacji uwierzytelniającej lub kodu zapasowego.",
     alias_empty: "Tutaj wymagana jest nazwa aliasu.",
     alias_too_short: "Użyj co najmniej 3 znaków.",
     alias_too_long: "Użyj maksymalnie 64 znaków.",

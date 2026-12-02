@@ -10206,6 +10206,8 @@ export const ar = {
     authentication_failed_webauthn:
       "لم يكتمل تسجيل الدخول بمفتاح الأمان أو تم إلغاؤه. حاول مجددًا.",
     authentication_cancelled: "تم إلغاء المصادقة",
+    passkey_not_available_here:
+      "لا يمكن لهذا الجهاز استخدام مفتاح المرور هنا. استخدم تطبيق المصادقة أو رمز احتياطي بدلاً من ذلك.",
     alias_empty: "اسم مستعار مطلوب هنا.",
     alias_too_short: "استخدم 3 أحرف على الأقل.",
     alias_too_long: "استخدم 64 حرفًا أو أقل.",
