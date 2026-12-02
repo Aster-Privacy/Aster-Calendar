@@ -452,7 +452,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
       return null;
     }
 
-    let ratchet = await load_ratchet_state(conversation_id);
+    const stored_ratchet = await load_ratchet_state(conversation_id);
+    let ratchet = stored_ratchet;
 
     if (
       ratchet &&
@@ -721,6 +722,13 @@ async function encrypt_for_ratchet_recipient_unlocked(
       throw new RecoveryLaneUnavailableError(recipient_email);
     } finally {
       zero_uint8_array(message_key);
+    }
+
+    if (stored_ratchet && stored_ratchet !== ratchet) {
+      await stored_ratchet
+        .serialize()
+        .then(archive_ratchet_state)
+        .catch(() => undefined);
     }
 
     await save_ratchet_state(ratchet);
