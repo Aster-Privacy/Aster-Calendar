@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { WebauthnVerification } from "@/components/auth/webauthn_verification";
+import { fallback_after_passkey } from "@/lib/second_factor_methods";
 import { TotpVerifyResponse } from "@/services/api/totp";
 
 export interface WebauthnFlowProps {
@@ -45,9 +46,7 @@ export function webauthn_flow({
       on_cancel={on_cancel}
       on_success={on_success}
       on_use_other_method={() =>
-        set_active_2fa_method(
-          available_2fa_methods.includes("totp") ? "totp" : "backup",
-        )
+        set_active_2fa_method(fallback_after_passkey(available_2fa_methods))
       }
       pending_login_token={pending_login_token}
       remember_me={remember_me}

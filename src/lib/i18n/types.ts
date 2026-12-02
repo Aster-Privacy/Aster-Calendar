@@ -9987,6 +9987,7 @@ export interface ErrorTranslations {
   registration_cancelled: string;
   authentication_failed_webauthn: string;
   authentication_cancelled: string;
+  passkey_not_available_here: string;
   alias_empty: string;
   alias_too_short: string;
   alias_too_long: string;

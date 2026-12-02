@@ -30,6 +30,7 @@ import {
   perform_webauthn_assertion,
   WebAuthnAssertionOptions,
   WEBAUTHN_PROMPT_DISMISSED,
+  WEBAUTHN_UNAVAILABLE,
 } from "@/services/api/webauthn";
 
 const OPTIONS_MAX_AGE_MS = 90_000;
@@ -53,6 +54,7 @@ export function WebauthnVerification({
   const [is_loading, set_is_loading] = useState(true);
   const [error, set_error] = useState("");
   const [needs_gesture, set_needs_gesture] = useState(false);
+  const [is_unavailable, set_is_unavailable] = useState(false);
   const has_started = useRef(false);
   const options_ref = useRef<WebAuthnAssertionOptions | null>(null);
   const options_at_ref = useRef(0);
@@ -97,6 +99,7 @@ export function WebauthnVerification({
       set_is_loading(true);
       set_error("");
       set_needs_gesture(false);
+      set_is_unavailable(false);
 
       const load_error = await ensure_options();
       const options = options_ref.current;
@@ -129,6 +132,11 @@ export function WebauthnVerification({
         if (!is_auto_start) {
           set_error(result.error || "");
         }
+      } else if (result.server_code === WEBAUTHN_UNAVAILABLE) {
+        set_is_unavailable(true);
+        set_error(result.error || t("errors.passkey_not_available_here"));
+
+        return;
       } else {
         set_error(
           sign_in_error_text(t, result, t("common.something_went_wrong")),
@@ -176,15 +184,17 @@ export function WebauthnVerification({
             {error && (
               <p className="text-sm text-center text-red-500">{error}</p>
             )}
-            <Button
-              className="w-full"
-              variant="depth"
-              onClick={() => run_assertion(false)}
-            >
-              {needs_gesture
-                ? t("auth.passkey_sign_in")
-                : t("common.try_again")}
-            </Button>
+            {!is_unavailable && (
+              <Button
+                className="w-full"
+                variant="depth"
+                onClick={() => run_assertion(false)}
+              >
+                {needs_gesture
+                  ? t("auth.passkey_sign_in")
+                  : t("common.try_again")}
+              </Button>
+            )}
           </div>
         )}
 
@@ -192,13 +202,23 @@ export function WebauthnVerification({
           {t("common.cancel")}
         </Button>
 
-        <button
-          className="w-full text-sm text-center transition-colors hover:opacity-80 text-txt-muted"
-          type="button"
-          onClick={on_use_other_method}
-        >
-          {t("auth.use_another_method")}
-        </button>
+        {is_unavailable ? (
+          <Button
+            className="w-full"
+            variant="depth"
+            onClick={on_use_other_method}
+          >
+            {t("auth.use_another_method")}
+          </Button>
+        ) : (
+          <button
+            className="w-full text-sm text-center transition-colors hover:opacity-80 text-txt-muted"
+            type="button"
+            onClick={on_use_other_method}
+          >
+            {t("auth.use_another_method")}
+          </button>
+        )}
       </div>
     </div>
   );

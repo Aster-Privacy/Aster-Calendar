@@ -10393,6 +10393,8 @@ export const pt_br = {
       "Todos os {{count}} e-mails deste arquivo foram ignorados porque faltava remetente ou corpo em cada um, então nada foi importado. Confira a exportação de origem e tente novamente.",
     auth_required: "Entre para continuar.",
     authentication_cancelled: "Autenticação cancelada",
+    passkey_not_available_here:
+      "Este dispositivo não pode usar sua chave de acesso aqui. Use seu app autenticador ou um código de backup.",
     authentication_failed:
       "O login não foi concluído. Tente novamente. Sua conta não está bloqueada.",
     authentication_failed_webauthn:

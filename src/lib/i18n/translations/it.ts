@@ -10398,6 +10398,8 @@ export const it = {
       "Tutte le {{count}} email in questo file sono state saltate perché a ognuna mancava il mittente o il corpo, quindi non è stato importato nulla. Controlla l'esportazione di origine e riprova.",
     auth_required: "Accedi per continuare.",
     authentication_cancelled: "Autenticazione annullata",
+    passkey_not_available_here:
+      "Questo dispositivo non può usare la tua passkey qui. Usa la tua app di autenticazione o un codice di backup.",
     authentication_failed:
       "L'accesso non è stato completato. Riprova. Il tuo account non è bloccato.",
     authentication_failed_webauthn:

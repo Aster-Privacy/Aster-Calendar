@@ -31,6 +31,7 @@ import {
 
 vi.mock("@/services/api/webauthn", () => ({
   WEBAUTHN_PROMPT_DISMISSED: "webauthn_prompt_dismissed",
+  WEBAUTHN_UNAVAILABLE: "webauthn_unavailable",
   initiate_webauthn_assertion: vi.fn(),
   perform_webauthn_assertion: vi.fn(),
 }));
@@ -207,5 +208,26 @@ describe("WebauthnVerification", () => {
 
     expect(mocked_initiate).toHaveBeenCalledTimes(calls_before_click);
     expect(p.on_success).toHaveBeenCalledTimes(1);
+  });
+
+  it("replaces retry with a primary other-method button when the passkey cannot run here", async () => {
+    mocked_initiate.mockResolvedValue({ data: assertion_options });
+    mocked_perform.mockResolvedValueOnce({
+      data: undefined,
+      error: "errors.passkey_not_available_here",
+      server_code: "webauthn_unavailable",
+    });
+
+    const p = await render();
+
+    expect(container.textContent).toContain("errors.passkey_not_available_here");
+    expect(button_by_text("common.try_again")).toBeUndefined();
+    expect(button_by_text("auth.passkey_sign_in")).toBeUndefined();
+
+    await act(async () => {
+      button_by_text("auth.use_another_method")!.click();
+    });
+
+    expect(p.on_use_other_method).toHaveBeenCalledTimes(1);
   });
 });

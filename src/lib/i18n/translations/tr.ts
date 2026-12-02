@@ -10311,6 +10311,8 @@ export const tr = {
     authentication_failed_webauthn:
       "Güvenlik anahtarıyla giriş tamamlanmadı veya iptal edildi. Tekrar deneyin.",
     authentication_cancelled: "Kimlik doğrulama iptal edildi",
+    passkey_not_available_here:
+      "Bu cihaz geçiş anahtarınızı burada kullanamıyor. Bunun yerine kimlik doğrulayıcı uygulamanızı veya bir yedek kod kullanın.",
     alias_empty: "Burada bir takma ad adı gerekiyor.",
     alias_too_short: "En az 3 karakter kullanın.",
     alias_too_long: "En fazla 64 karakter kullanın.",
