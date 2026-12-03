@@ -96,3 +96,37 @@ export function cached_subscription_events(
     (subscription) => cache.get(subscription_cache_key(subscription)) ?? [],
   );
 }
+
+export async function refresh_subscription_events(
+  subscriptions: IcsSubscription[],
+  cache: SubscriptionEventCache,
+  fetcher: SubscriptionEventFetcher,
+  is_cancelled: () => boolean = () => false,
+): Promise<SubscriptionLoadResult | null> {
+  const failed_ids: string[] = [];
+
+  for (const subscription of subscriptions) {
+    let fetched: DecryptedCalendarEvent[] | null = null;
+
+    try {
+      fetched = await fetcher(subscription);
+    } catch {
+      fetched = null;
+    }
+
+    if (is_cancelled()) {
+      return null;
+    }
+
+    if (fetched === null) {
+      failed_ids.push(subscription.id);
+    } else {
+      cache.set(subscription_cache_key(subscription), fetched);
+    }
+  }
+
+  return {
+    events: cached_subscription_events(subscriptions, cache),
+    failed_ids,
+  };
+}
