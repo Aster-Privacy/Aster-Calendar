@@ -67,8 +67,11 @@ const SAVE_RETRY_BASE_MS = 3000;
 const MAX_SAVE_RETRY_DELAY_MS = 60000;
 const MAX_SAVE_RETRY_ATTEMPTS = 6;
 
-export function compute_save_retry_delay(attempts: number): number | null {
-  if (attempts >= MAX_SAVE_RETRY_ATTEMPTS) return null;
+export function compute_save_retry_delay(
+  attempts: number,
+  keep_trying = false,
+): number | null {
+  if (attempts >= MAX_SAVE_RETRY_ATTEMPTS && !keep_trying) return null;
 
   return Math.min(SAVE_RETRY_BASE_MS * 2 ** attempts, MAX_SAVE_RETRY_DELAY_MS);
 }
@@ -387,7 +390,10 @@ export function use_preferences_core() {
         return;
       }
 
-      const delay = compute_save_retry_delay(save_retry_attempts.current);
+      const delay = compute_save_retry_delay(
+        save_retry_attempts.current,
+        pending_keys_ref.current.has("calendar_ics_subscriptions"),
+      );
 
       if (delay === null) return;
 

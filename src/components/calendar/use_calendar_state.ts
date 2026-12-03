@@ -126,6 +126,7 @@ import {
 import {
   cached_subscription_events,
   load_subscription_events,
+  refresh_subscription_events,
   type SubscriptionEventCache,
 } from "@/services/calendar/subscription_event_loader";
 import {
@@ -214,6 +215,7 @@ import { use_load_recovery } from "@/components/calendar/use_load_recovery";
 
 let booking_feature_unavailable_for: string | null = null;
 const SUBSCRIPTION_MAX_RETRIES = 8;
+const SUBSCRIPTION_REFRESH_MS = 15 * 60 * 1000;
 const SUBSCRIPTION_RETRY_MAX_MS = 300000;
 const SUBSCRIPTION_RETRY_BASE_MS = 15000;
 const SEARCH_WINDOW_DAYS = 730;
@@ -1054,6 +1056,61 @@ export function use_calendar_state() {
       }
     };
   }, [subscriptions_key, subscription_retry]);
+
+  useEffect(() => {
+    if (ics_subscriptions.length === 0) {
+      return;
+    }
+
+    let cancelled = false;
+    let running = false;
+    let last_refresh = Date.now();
+
+    const refresh = async () => {
+      if (running || cancelled) {
+        return;
+      }
+
+      running = true;
+
+      try {
+        const result = await refresh_subscription_events(
+          ics_subscriptions,
+          subscription_cache_ref.current,
+          try_fetch_subscription_events,
+          () => cancelled,
+        );
+
+        if (result !== null) {
+          last_refresh = Date.now();
+          set_subscription_events(result.events);
+        }
+      } finally {
+        running = false;
+      }
+    };
+
+    const refresh_if_due = () => {
+      if (
+        document.visibilityState === "visible" &&
+        Date.now() - last_refresh >= SUBSCRIPTION_REFRESH_MS
+      ) {
+        void refresh();
+      }
+    };
+
+    const timer = window.setInterval(refresh_if_due, 60 * 1000);
+
+    document.addEventListener("visibilitychange", refresh_if_due);
+    window.addEventListener("focus", refresh_if_due);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh_if_due);
+      window.removeEventListener("focus", refresh_if_due);
+    };
+  }, [subscriptions_key]);
 
   const displayed_subscriptions = useMemo(
     () => apply_subscription_visibility(ics_subscriptions, visibility),

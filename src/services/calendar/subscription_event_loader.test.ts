@@ -26,6 +26,7 @@ import type { IcsSubscription } from "@/services/calendar/subscriptions";
 import {
   cached_subscription_events,
   load_subscription_events,
+  refresh_subscription_events,
   type SubscriptionEventCache,
 } from "@/services/calendar/subscription_event_loader";
 
@@ -135,5 +136,59 @@ describe("cached subscription events", () => {
 
     expect(cached_subscription_events(list, cache)).toHaveLength(1);
     expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("refreshing subscription events", () => {
+  it("replaces events of a feed that changed at the source", async () => {
+    const cache: SubscriptionEventCache = new Map();
+    const feed = subscription("a");
+
+    await load_subscription_events(
+      [feed],
+      cache,
+      vi.fn().mockResolvedValue([event_for("old")]),
+    );
+
+    const result = await refresh_subscription_events(
+      [feed],
+      cache,
+      vi.fn().mockResolvedValue([event_for("new")]),
+    );
+
+    expect(result?.events.map((event) => event.title)).toEqual(["new"]);
+    expect(result?.failed_ids).toEqual([]);
+  });
+
+  it("keeps the last events of a feed when the refresh fails", async () => {
+    const cache: SubscriptionEventCache = new Map();
+    const feed = subscription("a");
+
+    await load_subscription_events(
+      [feed],
+      cache,
+      vi.fn().mockResolvedValue([event_for("kept")]),
+    );
+
+    const result = await refresh_subscription_events(
+      [feed],
+      cache,
+      vi.fn().mockResolvedValue(null),
+    );
+
+    expect(result?.events.map((event) => event.title)).toEqual(["kept"]);
+    expect(result?.failed_ids).toEqual(["a"]);
+  });
+
+  it("stops without a result when cancelled", async () => {
+    const cache: SubscriptionEventCache = new Map();
+    const result = await refresh_subscription_events(
+      [subscription("a")],
+      cache,
+      vi.fn().mockResolvedValue([event_for("a")]),
+      () => true,
+    );
+
+    expect(result).toBeNull();
   });
 });

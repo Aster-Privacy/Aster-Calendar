@@ -78,4 +78,9 @@ describe("can_rewrite_unusable_blob", () => {
       can_rewrite_unusable_blob(false, () => true, async () => true),
     ).resolves.toBe(true);
   });
+
+  it("keeps retrying at the longest delay while asked to keep trying", () => {
+    expect(compute_save_retry_delay(6, true)).toBe(60000);
+    expect(compute_save_retry_delay(40, true)).toBe(60000);
+  });
 });
