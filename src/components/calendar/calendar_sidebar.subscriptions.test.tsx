@@ -18,7 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import type { IcsSubscription } from "@/services/calendar/subscriptions";
 import type { DecryptedCalendar } from "@/types/calendar";
 
@@ -217,7 +217,9 @@ let container: HTMLDivElement | null = null;
 const on_settings_click = vi.fn();
 const on_toggle_calendar = vi.fn();
 
-function render() {
+function render(
+  extra: Partial<ComponentProps<typeof CalendarSidebar>> = {},
+) {
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -243,6 +245,7 @@ function render() {
         on_settings_click={on_settings_click}
         on_toggle_calendar={on_toggle_calendar}
         on_toggle_tag={() => {}}
+        {...extra}
       />,
     ),
   );
@@ -320,6 +323,41 @@ afterEach(() => {
 });
 
 describe("CalendarSidebar subscriptions", () => {
+  it("offers a manual refresh that calls the handler", () => {
+    const on_refresh = vi.fn();
+
+    render({ on_refresh_subscriptions: on_refresh });
+
+    const button = container!.querySelector<HTMLButtonElement>(
+      "[data-testid=sidebar-refresh-subscriptions]",
+    );
+
+    expect(button).not.toBeNull();
+    act(() => button!.click());
+    expect(on_refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("disables the refresh button while a refresh runs", () => {
+    render({
+      on_refresh_subscriptions: () => {},
+      is_refreshing_subscriptions: true,
+    });
+
+    expect(
+      container!.querySelector<HTMLButtonElement>(
+        "[data-testid=sidebar-refresh-subscriptions]",
+      )!.disabled,
+    ).toBe(true);
+  });
+
+  it("hides the refresh button when no handler is given", () => {
+    render();
+
+    expect(
+      container!.querySelector("[data-testid=sidebar-refresh-subscriptions]"),
+    ).toBeNull();
+  });
+
   it("lists subscriptions in their own section", () => {
     render();
 
