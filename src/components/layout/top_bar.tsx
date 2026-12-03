@@ -411,7 +411,7 @@ function top_bar_base({
           </span>
         )}
 
-        {is_calendar && (
+        {!is_rail_header && (
           <div className="hidden sm:flex flex-shrink-0 items-center ms-1">
             <AppSwitcher on_open_current={go_home} />
           </div>
