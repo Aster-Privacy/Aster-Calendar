@@ -275,7 +275,7 @@ function top_bar_base({
 
   return (
     <header
-      className="flex items-center h-14 pe-2 sm:pe-3 flex-shrink-0 select-none"
+      className="flex items-center h-14 pe-2 flex-shrink-0 select-none"
       style={{ backgroundColor: "var(--bg-secondary)" }}
     >
       <div
@@ -412,14 +412,14 @@ function top_bar_base({
         )}
 
         {!is_rail_header && (
-          <div className="hidden sm:flex flex-shrink-0 items-center ms-1">
+          <div className="hidden sm:flex flex-shrink-0 items-center">
             <AppSwitcher on_open_current={go_home} />
           </div>
         )}
 
         <div
           ref={account_tip_anchor}
-          className={`relative ${is_free_plan ? "" : "ms-1.5"}`}
+          className="relative"
           onMouseEnter={open_account_tip}
           onMouseLeave={leave_account_tip}
           onPointerDownCapture={close_account_tip}
