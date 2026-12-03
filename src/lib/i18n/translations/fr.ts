@@ -216,6 +216,7 @@ export const fr = {
     aster_apps: "Applications Aster",
     app_name_mail: "Mail",
     app_name_calendar: "Agenda",
+    app_you_are_here: "Vous êtes ici",
     app_current_tip: "{{app}} (Actuelle)",
     app_description_mail: "E-mail chiffré de bout en bout",
     app_description_calendar: "Agenda chiffré de bout en bout",

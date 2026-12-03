@@ -112,6 +112,7 @@ export const hi = {
     aster_apps: "Aster ऐप्स",
     app_name_mail: "मेल",
     app_name_calendar: "कैलेंडर",
+    app_you_are_here: "आप यहाँ हैं",
     app_current_tip: "{{app}} (वर्तमान)",
     app_description_mail: "एंड-टू-एंड एन्क्रिप्टेड ईमेल",
     app_description_calendar: "एंड-टू-एंड एन्क्रिप्टेड कैलेंडर",

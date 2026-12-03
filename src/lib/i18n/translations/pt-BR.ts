@@ -202,6 +202,7 @@ export const pt_br = {
     aster_apps: "Apps do Aster",
     app_name_mail: "E-mail",
     app_name_calendar: "Agenda",
+    app_you_are_here: "Você está aqui",
     app_current_tip: "{{app}} (Atual)",
     app_description_mail: "E-mail com criptografia de ponta a ponta",
     app_description_calendar: "Agenda com criptografia de ponta a ponta",

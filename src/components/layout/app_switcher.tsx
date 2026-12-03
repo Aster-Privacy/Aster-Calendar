@@ -58,21 +58,22 @@ function open_app_link(
   window.open(launch_url, "_blank", "noopener,noreferrer");
 }
 
-const DOT_POSITIONS = [5, 12, 19];
 
-function AppGridIcon() {
+function AppTilesIcon() {
   return (
     <svg
       aria-hidden="true"
       className="h-5 w-5"
-      fill="currentColor"
-      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      strokeWidth={1.6}
+      viewBox="0 0 20 20"
     >
-      {DOT_POSITIONS.flatMap((y) =>
-        DOT_POSITIONS.map((x) => (
-          <circle key={`${x}_${y}`} cx={x} cy={y} r={2} />
-        )),
-      )}
+      <rect height={6} rx={1.75} width={6} x={3} y={3} />
+      <rect height={6} rx={3} width={6} x={11} y={3} />
+      <rect height={6} rx={3} width={6} x={3} y={11} />
+      <rect height={6} rx={3} width={6} x={11} y={11} />
     </svg>
   );
 }
@@ -128,7 +129,7 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
   ];
 
   const row_class =
-    "flex cursor-pointer items-center gap-3 rounded-[10px] px-2.5 py-2 outline-none transition-colors duration-100 data-[highlighted]:bg-[var(--aster-hover)] focus-visible:bg-[var(--aster-hover)]";
+    "flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 outline-none transition-colors duration-100 data-[highlighted]:bg-[var(--aster-hover)] focus-visible:bg-[var(--aster-hover)]";
 
   const render_row = (app: AppEntry) => (
     <>
@@ -150,11 +151,17 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
         <span className="truncate text-[14px] font-medium leading-5 text-txt-primary">
           {app.label}
         </span>
-        <span className="truncate text-[12.5px] leading-[18px] text-txt-secondary">
+        <span className="truncate text-[12px] leading-4 text-txt-secondary">
           {app.description}
         </span>
       </span>
-      {app.href && <ExternalIcon />}
+      {app.href ? (
+        <ExternalIcon />
+      ) : (
+        <span className="flex-shrink-0 text-[12px] leading-4 text-txt-muted">
+          {t("common.app_you_are_here")}
+        </span>
+      )}
     </>
   );
 
@@ -165,18 +172,18 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
           <DropdownMenuTrigger asChild>
             <button
               aria-label={t("common.aster_apps")}
-              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[var(--icon-secondary)] hover:bg-[var(--aster-hover)] hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)] data-[state=open]:bg-[var(--aster-hover)] data-[state=open]:text-[var(--text-primary)]"
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[var(--text-primary)] transition-colors hover:bg-[var(--aster-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)] aria-expanded:bg-[var(--aster-hover)]"
               data-app-switcher=""
               type="button"
             >
-              <AppGridIcon />
+              <AppTilesIcon />
             </button>
           </DropdownMenuTrigger>
         </Tooltip>
         <DropdownMenuContent
-          align="start"
+          align="end"
           aria-label={t("common.aster_apps")}
-          className="w-[288px] p-1.5"
+          className="w-[304px] p-1.5"
           collisionPadding={8}
           sideOffset={8}
         >

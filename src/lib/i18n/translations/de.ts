@@ -131,6 +131,7 @@ export const de = {
     aster_apps: "Aster-Apps",
     app_name_mail: "Mail",
     app_name_calendar: "Kalender",
+    app_you_are_here: "Du bist hier",
     app_current_tip: "{{app}} (Aktuell)",
     app_description_mail: "Ende-zu-Ende-verschlüsselte E-Mail",
     app_description_calendar: "Ende-zu-Ende-verschlüsselter Kalender",

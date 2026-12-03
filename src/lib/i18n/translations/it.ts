@@ -205,6 +205,7 @@ export const it = {
     aster_apps: "App di Aster",
     app_name_mail: "Posta",
     app_name_calendar: "Calendario",
+    app_you_are_here: "Sei qui",
     app_current_tip: "{{app}} (Attuale)",
     app_description_mail: "Email con crittografia end-to-end",
     app_description_calendar: "Calendario con crittografia end-to-end",

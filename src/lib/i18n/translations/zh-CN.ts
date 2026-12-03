@@ -245,6 +245,7 @@ export const zh_CN = {
     aster_apps: "Aster 应用",
     app_name_mail: "邮件",
     app_name_calendar: "日历",
+    app_you_are_here: "正在使用",
     app_current_tip: "{{app}}(当前)",
     app_description_mail: "端到端加密邮件",
     app_description_calendar: "端到端加密日历",

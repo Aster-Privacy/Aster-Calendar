@@ -274,6 +274,7 @@ export const ko = {
     aster_apps: "Aster 앱",
     app_name_mail: "메일",
     app_name_calendar: "캘린더",
+    app_you_are_here: "사용 중",
     app_current_tip: "{{app}} (현재)",
     app_description_mail: "종단 간 암호화 이메일",
     app_description_calendar: "종단 간 암호화 캘린더",

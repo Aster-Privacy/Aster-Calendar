@@ -297,7 +297,8 @@ function top_bar_base({
         <Tooltip delay={1200} tip={brand_label}>
           <button
             aria-label={brand_label}
-            className="hidden sm:flex items-center select-none overflow-hidden px-2 py-2 -mx-2 rounded-[var(--aster-radius-item,8px)] outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)]"
+            className="hidden sm:flex items-center select-none overflow-hidden px-2 py-2 -mx-2 outline-none focus:outline-none !bg-transparent hover:!bg-transparent active:!bg-transparent"
+            data-no-press=""
             type="button"
             onClick={go_home}
           >
@@ -316,11 +317,6 @@ function top_bar_base({
             )}
           </button>
         </Tooltip>
-        {!is_rail_header && (
-          <div className="hidden sm:block">
-            <AppSwitcher on_open_current={go_home} />
-          </div>
-        )}
       </div>
 
       <div
@@ -413,6 +409,12 @@ function top_bar_base({
               </Button>
             </Tooltip>
           </span>
+        )}
+
+        {!is_rail_header && (
+          <div className="hidden sm:flex flex-shrink-0 items-center ms-1">
+            <AppSwitcher on_open_current={go_home} />
+          </div>
         )}
 
         <div

@@ -114,6 +114,7 @@ export const en: Translations = {
     aster_apps: "Aster apps",
     app_name_mail: "Mail",
     app_name_calendar: "Calendar",
+    app_you_are_here: "You're here",
     app_current_tip: "{{app}} (Current)",
     app_description_mail: "End-to-end encrypted email",
     app_description_calendar: "End-to-end encrypted calendar",

@@ -203,6 +203,7 @@ export const nl = {
     aster_apps: "Aster-apps",
     app_name_mail: "Mail",
     app_name_calendar: "Agenda",
+    app_you_are_here: "Je bent hier",
     app_current_tip: "{{app}} (Huidig)",
     app_description_mail: "End-to-end versleutelde e-mail",
     app_description_calendar: "End-to-end versleutelde agenda",
