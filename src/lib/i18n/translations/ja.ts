@@ -268,6 +268,7 @@ export const ja = {
     aster_apps: "Aster のアプリ",
     app_name_mail: "メール",
     app_name_calendar: "カレンダー",
+    app_you_are_here: "表示中",
     app_current_tip: "{{app}}(現在)",
     app_description_mail: "エンドツーエンド暗号化メール",
     app_description_calendar: "エンドツーエンド暗号化カレンダー",

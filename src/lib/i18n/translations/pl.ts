@@ -212,6 +212,7 @@ export const pl = {
     aster_apps: "Aplikacje Aster",
     app_name_mail: "Poczta",
     app_name_calendar: "Kalendarz",
+    app_you_are_here: "Jesteś tutaj",
     app_current_tip: "{{app}} (Bieżąca)",
     app_description_mail: "Poczta szyfrowana end-to-end",
     app_description_calendar: "Kalendarz szyfrowany end-to-end",

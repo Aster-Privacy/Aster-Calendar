@@ -1873,6 +1873,7 @@ export interface CommonTranslations {
   aster_apps: string;
   app_name_mail: string;
   app_name_calendar: string;
+  app_you_are_here: string;
   app_current_tip: string;
   app_description_mail: string;
   app_description_calendar: string;

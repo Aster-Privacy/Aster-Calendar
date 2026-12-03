@@ -202,6 +202,7 @@ export const ru = {
     aster_apps: "Приложения Aster",
     app_name_mail: "Почта",
     app_name_calendar: "Календарь",
+    app_you_are_here: "Вы здесь",
     app_current_tip: "{{app}} (Текущее)",
     app_description_mail: "Почта со сквозным шифрованием",
     app_description_calendar: "Календарь со сквозным шифрованием",

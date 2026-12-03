@@ -208,6 +208,7 @@ export const tr = {
     aster_apps: "Aster uygulamaları",
     app_name_mail: "Posta",
     app_name_calendar: "Takvim",
+    app_you_are_here: "Buradasınız",
     app_current_tip: "{{app}} (Geçerli)",
     app_description_mail: "Uçtan uca şifreli e-posta",
     app_description_calendar: "Uçtan uca şifreli takvim",
