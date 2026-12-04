@@ -11768,6 +11768,7 @@ export const fr = {
     back_to_mail: "Retour à Mail",
     my_calendars: "Mes agendas",
     subscribed_calendars: "Agendas abonnés",
+    refresh_subscriptions: "Actualiser les agendas abonnés",
     subscription_settings: "Paramètres de l'abonnement",
     create: "Créer",
     create_menu_task: "Tâche",

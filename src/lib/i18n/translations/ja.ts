@@ -11353,6 +11353,7 @@ export const ja = {
     back_to_mail: "Mail に戻る",
     my_calendars: "マイカレンダー",
     subscribed_calendars: "登録済みのカレンダー",
+    refresh_subscriptions: "購読中のカレンダーを更新",
     subscription_settings: "登録の設定",
     create: "作成",
     create_menu_task: "タスク",

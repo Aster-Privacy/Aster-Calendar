@@ -11623,6 +11623,7 @@ export const es = {
     back_to_mail: "Volver a Mail",
     my_calendars: "Mis calendarios",
     subscribed_calendars: "Calendarios suscritos",
+    refresh_subscriptions: "Actualizar calendarios suscritos",
     subscription_settings: "Ajustes de la suscripción",
     create: "Crear",
     create_menu_task: "Tarea",

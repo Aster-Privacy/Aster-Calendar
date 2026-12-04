@@ -11352,6 +11352,7 @@ export const ar = {
     back_to_mail: "العودة إلى Mail",
     my_calendars: "تقويماتي",
     subscribed_calendars: "التقويمات المشترك بها",
+    refresh_subscriptions: "تحديث التقاويم المشترك فيها",
     subscription_settings: "إعدادات الاشتراك",
     create: "إنشاء",
     create_menu_task: "مهمة",

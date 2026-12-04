@@ -11961,6 +11961,7 @@ export const hi = {
     back_to_mail: "मेल पर वापस जाएं",
     my_calendars: "मेरे कैलेंडर",
     subscribed_calendars: "सब्सक्राइब किए गए कैलेंडर",
+    refresh_subscriptions: "सदस्यता वाले कैलेंडर रीफ़्रेश करें",
     subscription_settings: "सब्सक्रिप्शन सेटिंग",
     create: "बनाएं",
     create_menu_task: "कार्य",

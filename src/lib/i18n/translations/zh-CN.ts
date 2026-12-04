@@ -10318,6 +10318,7 @@ export const zh_CN = {
     back_to_mail: "返回 Mail",
     my_calendars: "我的日历",
     subscribed_calendars: "已订阅的日历",
+    refresh_subscriptions: "刷新已订阅的日历",
     subscription_settings: "订阅设置",
     create: "创建",
     create_menu_task: "任务",

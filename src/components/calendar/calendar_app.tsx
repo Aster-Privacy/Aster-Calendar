@@ -368,7 +368,11 @@ export function CalendarApp({ on_open_settings }: CalendarAppProps) {
                 set_is_mobile_sidebar_open(false);
                 state.handle_day_click(day);
               }}
+              is_refreshing_subscriptions={state.is_refreshing_subscriptions}
               on_mobile_toggle={toggle_mobile_sidebar}
+              on_refresh_subscriptions={() => {
+                void state.refresh_subscriptions();
+              }}
               on_open_trash={() => {
                 set_is_mobile_sidebar_open(false);
                 set_is_trash_open(true);
