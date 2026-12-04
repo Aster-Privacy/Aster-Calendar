@@ -106,6 +106,15 @@ vi.mock("@/services/low_network_state", () => ({
 
 vi.mock("@/lib/version_check", () => ({ stop_version_check: vi.fn() }));
 
+let memory_vault: { identity_key: string } | null = null;
+
+vi.mock("@/services/crypto/memory_key_store", async (import_original) => ({
+  ...(await import_original<
+    typeof import("@/services/crypto/memory_key_store")
+  >()),
+  get_vault_from_memory: () => memory_vault,
+}));
+
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;
 }
@@ -139,6 +148,7 @@ describe("preferences persistence", () => {
 
   beforeEach(() => {
     server_writes.length = 0;
+    memory_vault = null;
     container = document.createElement("div");
     document.body.appendChild(container);
 
@@ -219,6 +229,51 @@ describe("preferences persistence", () => {
     expect(grouping_writes.length).toBeGreaterThan(0);
     expect(
       server_writes.every((w) => w.conversation_grouping !== undefined),
+    ).toBe(true);
+  });
+
+  it("sends a small pending change with the page-hide request", async () => {
+    memory_vault = { identity_key: "identity-key" };
+    await mount();
+
+    await act(async () => {
+      captured.update_preference("calendar_birthdays_name", "Birthdays");
+    });
+    await flush();
+
+    await act(async () => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await flush();
+
+    expect(fetch_spy).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a change pending when it is too large for a page-hide request", async () => {
+    memory_vault = { identity_key: "identity-key" };
+    await mount();
+
+    const large_value = "x".repeat(70 * 1024);
+
+    await act(async () => {
+      captured.update_preference("calendar_birthdays_name", large_value);
+    });
+    await flush();
+
+    await act(async () => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await flush();
+
+    expect(fetch_spy).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    });
+    await flush();
+
+    expect(
+      server_writes.some((w) => w.calendar_birthdays_name === large_value),
     ).toBe(true);
   });
 });
