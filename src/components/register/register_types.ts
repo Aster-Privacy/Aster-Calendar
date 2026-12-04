@@ -31,40 +31,6 @@ export type RegistrationStep =
   | "notifications"
   | "bring_calendar";
 
-export type OnboardingPhase =
-  | "account"
-  | "security"
-  | "reminders"
-  | "plan"
-  | "import";
-
-export const ONBOARDING_PHASES: OnboardingPhase[] = [
-  "account",
-  "security",
-  "reminders",
-  "plan",
-  "import",
-];
-
-const STEP_PHASES: Partial<Record<RegistrationStep, OnboardingPhase>> = {
-  email: "account",
-  password: "account",
-  generating: "security",
-  recovery_key: "security",
-  recovery_email: "security",
-  recovery_email_verification: "security",
-  recovery_email_gate: "security",
-  notifications: "reminders",
-  plan_selection: "plan",
-  bring_calendar: "import",
-};
-
-export function phase_for_step(step: string): OnboardingPhase | null {
-  if (step.startsWith("recovery")) return "security";
-
-  return STEP_PHASES[step as RegistrationStep] ?? null;
-}
-
 export const page_variants = {
   initial: { opacity: 0, y: 6 },
   animate: { opacity: 1, y: 0 },

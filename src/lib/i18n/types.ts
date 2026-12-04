@@ -9455,14 +9455,14 @@ export interface MailTranslations {
 export interface AuthTranslations {
   bring_calendar_start_empty: string;
   keys_encrypted_before_storage: string;
+  onboarding_address_label: string;
+  onboarding_address_subtitle: string;
+  setup_stage_subtitle: string;
+  setup_stage_keys: string;
+  setup_stage_lock: string;
+  setup_stage_inbox: string;
   keys_step_desc: string;
   notifications_private_note: string;
-  onboarding_phase_account: string;
-  onboarding_phase_import: string;
-  onboarding_phase_plan: string;
-  onboarding_phase_reminders: string;
-  onboarding_phase_security: string;
-  onboarding_progress_label: string;
   password_requirements: string;
   password_zero_knowledge_note: string;
   recovery_codes_only_way: string;
@@ -9627,12 +9627,14 @@ export interface AuthTranslations {
   username_placeholder: string;
   switch_domain: string;
   sign_in_domain_hint: string;
+  terms_footer_continue: string;
   terms_footer_next: string;
   create_a_password: string;
   recommend_strong_password: string;
   downloading: string;
   copy_key: string;
   copy_codes: string;
+  copy_codes_to_clipboard: string;
   password_recovery_email: string;
   recovery_email_step_desc: string;
   download_apps_title: string;
@@ -9688,6 +9690,7 @@ export interface AuthTranslations {
   password_max_length_register: string;
   password_invalid_chars: string;
   password_error_length: string;
+  password_error_length_register: string;
   complete_captcha_first: string;
   password_error_uppercase: string;
   password_error_lowercase: string;
@@ -9851,6 +9854,12 @@ export interface AuthTranslations {
   plan_referral_discount_note: string;
   plan_referral_discount_percent_note: string;
   plan_continue_as_free: string;
+  calendar_plan_value_subtitle: string;
+  calendar_plan_value_subtitle_no_booking: string;
+  calendar_plan_specs: string;
+  calendar_plan_specs_no_booking: string;
+  plan_terms_year: string;
+  plan_terms_month: string;
   academic_offer_sent: string;
   academic_offer_headline: string;
   academic_offer_subline: string;
