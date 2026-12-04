@@ -9453,6 +9453,20 @@ export interface MailTranslations {
 }
 
 export interface AuthTranslations {
+  bring_calendar_start_empty: string;
+  keys_encrypted_before_storage: string;
+  keys_step_desc: string;
+  notifications_private_note: string;
+  onboarding_phase_account: string;
+  onboarding_phase_import: string;
+  onboarding_phase_plan: string;
+  onboarding_phase_reminders: string;
+  onboarding_phase_security: string;
+  onboarding_progress_label: string;
+  password_requirements: string;
+  password_zero_knowledge_note: string;
+  recovery_codes_only_way: string;
+  turn_on_notifications: string;
   continue_with_app: string;
   sibling_waiting: string;
   sibling_popup_blocked: string;
