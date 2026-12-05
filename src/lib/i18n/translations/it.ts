@@ -9644,6 +9644,13 @@ export const it = {
       "Sposti spesso i messaggi di {{sender}} in {{category}}. Vuoi farlo automaticamente?",
   },
   auth: {
+    onboarding_address_label: "Il tuo indirizzo Aster",
+    onboarding_address_subtitle: "Scegli l'indirizzo del tuo account Aster. Lo usi per accedere a Calendar e Mail.",
+    notifications_private_note: "Puoi scegliere in qualsiasi momento quali notifiche ricevere nelle Impostazioni.",
+    turn_on_notifications: "Attiva le notifiche",
+    password_requirements: "Requisiti della password",
+    bring_calendar_start_empty: "Inizia con un calendario vuoto",
+    recovery_codes_only_way: "Aster non può vedere la tua password né leggere il tuo calendario. Se dimentichi la password, ti servono questi codici per recuperare l'account.",
     continue_with_app: "Continua con {{app}}",
     sibling_waiting: "Conferma l'accesso nella finestra che si è aperta.",
     sibling_popup_blocked: "La finestra di conferma è stata bloccata. Consenti i pop-up per questo sito, quindi riprova.",
@@ -9756,7 +9763,7 @@ export const it = {
     setting_up_account: "Configurazione del tuo account",
     save_recovery_codes: "Salva i tuoi codici di recupero",
     store_codes_safely:
-      "Conserva questi codici in modo sicuro. Sono l'UNICO modo per recuperare il tuo account se dimentichi la password.",
+      "Conserva questi codici in un luogo sicuro. Sono l'unico modo per recuperare il tuo account se dimentichi la password.",
     download_key: "Scarica chiave",
     download_as_text: "Scarica come testo",
     recovery_download_failed: "Download non riuscito. Riprova.",
@@ -9769,14 +9776,16 @@ export const it = {
     switch_domain: "Cambia dominio",
     sign_in_domain_hint:
       "Scegli il dominio del tuo indirizzo. Se non sei sicuro, funzionano entrambi.",
+    terms_footer_continue: "Continuando, confermi di aver letto e accettato i seguenti documenti di Aster:",
     terms_footer_next:
       "Facendo clic su Avanti, confermi di aver letto e accettato i seguenti documenti di Aster:",
     create_a_password: "Crea una password",
     recommend_strong_password:
-      "Usa almeno 8 caratteri. Una password più lunga con caratteri misti è più sicura.",
+      "Usa almeno 12 caratteri, con lettere maiuscole e minuscole e un numero.",
     downloading: "Download in corso...",
     copy_key: "Copia la chiave",
     copy_codes: "Copia i codici",
+    copy_codes_to_clipboard: "Copia negli appunti",
     password_recovery_email: "Email di recupero della password",
     recovery_email_step_desc:
       "Aggiungi un indirizzo email per rientrare nel tuo account se perdi i codici di recupero.",
@@ -9846,12 +9855,13 @@ export const it = {
     password_invalid_chars:
       "I caratteri standard della tastiera sono il set consentito.",
     password_error_length: "Usa almeno 8 caratteri per la password.",
+    password_error_length_register: "Usa almeno 12 caratteri per la password.",
     complete_captcha_first:
       "Completa il controllo di sicurezza per continuare.",
     password_error_uppercase: "Includi almeno una lettera maiuscola.",
     password_error_lowercase: "Includi almeno una lettera minuscola.",
     password_error_number: "Includi almeno un numero.",
-    password_rule_length: "Almeno 8 caratteri",
+    password_rule_length: "Almeno 12 caratteri",
     password_rule_case: "Lettere maiuscole e minuscole",
     password_rule_number: "Almeno un numero",
     passwords_match: "Le password corrispondono",

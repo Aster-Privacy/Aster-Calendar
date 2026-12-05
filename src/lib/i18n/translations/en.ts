@@ -9351,6 +9351,13 @@ export const en: Translations = {
       "You keep moving mail from {{sender}} to {{category}}. Do it automatically?",
   },
   auth: {
+    onboarding_address_label: "Your Aster address",
+    onboarding_address_subtitle: "Choose the address for your Aster account. You use it to sign in to Calendar and Mail.",
+    notifications_private_note: "You can choose which notifications you get at any time in Settings.",
+    turn_on_notifications: "Turn on notifications",
+    password_requirements: "Password requirements",
+    bring_calendar_start_empty: "Start with an empty calendar",
+    recovery_codes_only_way: "Aster can't see your password or read your calendar. If you forget your password, you need these codes to recover your account.",
     continue_with_app: "Continue with {{app}}",
     sibling_waiting: "Confirm the sign-in in the window that opened.",
     sibling_popup_blocked: "The confirmation window was blocked. Allow pop-ups for this site, then try again.",
@@ -9361,7 +9368,7 @@ export const en: Translations = {
     handoff_approve_signed_out: "You aren't signed in here. Close this window and sign in with your password.",
     captcha_load_failed:
       "The security check could not load. Check your connection or any content blocker, then try again.",
-    sign_in: "Sign In",
+    sign_in: "Sign in",
     sign_out: "Log out",
     sign_up: "Sign Up",
     your_accounts: "Your accounts",
@@ -9387,7 +9394,7 @@ export const en: Translations = {
       "Your plan allows up to {{max}} signed-in accounts. Upgrade to add more.",
     email: "Email",
     password: "Password",
-    confirm_password: "Confirm Password",
+    confirm_password: "Confirm password",
     forgot_password: "Forgot password?",
     reset_password: "Reset Password",
     remember_me: "Remember me",
@@ -9497,9 +9504,9 @@ export const en: Translations = {
     setting_up_account: "Setting up your account",
     save_recovery_codes: "Save your recovery codes",
     store_codes_safely:
-      "Store these codes safely. They are the ONLY way to recover your account if you forget your password.",
+      "Store these codes somewhere safe. They're the only way to recover your account if you forget your password.",
     download_key: "Download Key",
-    download_as_text: "Download as Text",
+    download_as_text: "Download as text",
     recovery_download_failed: "Download failed. Please try again.",
     add_backup_email: "Add a backup email",
     skip_for_now: "Skip for now",
@@ -9510,14 +9517,16 @@ export const en: Translations = {
     switch_domain: "Switch domain",
     sign_in_domain_hint:
       "Choose the domain in your address. If you are not sure, either option works.",
+    terms_footer_continue: "By continuing, you acknowledge that you have read and agree to Aster's",
     terms_footer_next:
       "By clicking Next above, you acknowledge that you have read and agree to Aster's",
     create_a_password: "Create a password",
     recommend_strong_password:
-      "Use at least 8 characters. A longer password with mixed characters is stronger.",
+      "Use at least 12 characters, with uppercase and lowercase letters and a number.",
     downloading: "Downloading...",
     copy_key: "Copy key",
     copy_codes: "Copy codes",
+    copy_codes_to_clipboard: "Copy to clipboard",
     password_recovery_email: "Password recovery email",
     recovery_email_step_desc:
       "Add an email address so you can get back into your account if you lose your recovery codes.",
@@ -9586,11 +9595,12 @@ export const en: Translations = {
     password_max_length_register: "Use fewer than 128 characters.",
     password_invalid_chars: "Standard keyboard characters are the allowed set.",
     password_error_length: "Use 8 characters or more for your password.",
+    password_error_length_register: "Use 12 characters or more for your password.",
     complete_captcha_first: "Complete the security check to continue.",
     password_error_uppercase: "Include at least one uppercase letter.",
     password_error_lowercase: "Include at least one lowercase letter.",
     password_error_number: "Include at least one number.",
-    password_rule_length: "At least 8 characters",
+    password_rule_length: "At least 12 characters",
     password_rule_case: "Uppercase and lowercase letters",
     password_rule_number: "At least one number",
     passwords_match: "Passwords match",
@@ -9790,7 +9800,7 @@ export const en: Translations = {
       "Sign in with your new password. After you sign in, you can unlock your earlier mail with a recovery code or your previous password.",
     recovery_email_verified: "Recovery email verified",
     recovery_email_verified_desc:
-      "Your recovery email has been successfully verified and linked to your account.",
+      "Your recovery email is verified and linked to your account.",
     verification_failed: "Verification did not finish.",
     verification_failed_desc:
       "This link expired or no longer matches. A fresh verification email from your account settings will work.",
@@ -9832,7 +9842,7 @@ export const en: Translations = {
       "Your referral discount is applied automatically when you check out.",
     plan_referral_discount_percent_note:
       "Your {{percent}}% referral discount is already applied below.",
-    plan_continue_as_free: "Continue as free",
+    plan_continue_as_free: "Continue with Free",
     academic_offer_sent:
       "Verification link sent to {{ email }}. Click it and your discount code will appear in Settings under Billing.",
     academic_offer_headline: "Student or journalist?",

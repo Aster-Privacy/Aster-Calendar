@@ -9573,6 +9573,13 @@ export const nl = {
       "Je verplaatst berichten van {{sender}} vaak naar {{category}}. Wil je dat automatisch doen?",
   },
   auth: {
+    onboarding_address_label: "Je Aster-adres",
+    onboarding_address_subtitle: "Kies het adres voor je Aster-account. Hiermee log je in bij Calendar en Mail.",
+    notifications_private_note: "In Instellingen kies je op elk moment welke meldingen je krijgt.",
+    turn_on_notifications: "Meldingen inschakelen",
+    password_requirements: "Wachtwoordvereisten",
+    bring_calendar_start_empty: "Beginnen met een lege agenda",
+    recovery_codes_only_way: "Aster kan je wachtwoord niet zien en je agenda niet lezen. Als je je wachtwoord vergeet, heb je deze codes nodig om je account te herstellen.",
     continue_with_app: "Doorgaan met {{app}}",
     sibling_waiting: "Bevestig het inloggen in het venster dat is geopend.",
     sibling_popup_blocked: "Het bevestigingsvenster is geblokkeerd. Sta pop-ups toe voor deze site en probeer het opnieuw.",
@@ -9675,7 +9682,7 @@ export const nl = {
     setting_up_account: "Je account instellen",
     save_recovery_codes: "Sla je herstelcodes op",
     store_codes_safely:
-      "Bewaar deze codes veilig. Ze zijn de ENIGE manier om je account te herstellen als je je wachtwoord vergeet.",
+      "Bewaar deze codes op een veilige plek. Ze zijn de enige manier om je account te herstellen als je je wachtwoord vergeet.",
     download_key: "Sleutel downloaden",
     download_as_text: "Downloaden als tekst",
     recovery_download_failed: "Downloaden mislukt. Probeer het opnieuw.",
@@ -9688,14 +9695,16 @@ export const nl = {
     switch_domain: "Domein wisselen",
     sign_in_domain_hint:
       "Kies het domein van je adres. Weet je het niet zeker? Beide werken.",
+    terms_footer_continue: "Door verder te gaan bevestig je dat je het volgende van Aster hebt gelezen en accepteert:",
     terms_footer_next:
       "Door hierboven op Volgende te klikken bevestig je dat je het volgende van Aster hebt gelezen en accepteert:",
     create_a_password: "Maak een wachtwoord aan",
     recommend_strong_password:
-      "Gebruik minstens 8 tekens. Een langer wachtwoord met gemengde tekens is sterker.",
+      "Gebruik minstens 12 tekens, met hoofdletters, kleine letters en een cijfer.",
     downloading: "Downloaden...",
     copy_key: "Sleutel kopiëren",
     copy_codes: "Codes kopiëren",
+    copy_codes_to_clipboard: "Naar klembord kopiëren",
     password_recovery_email: "Herstel-e-mailadres voor wachtwoord",
     recovery_email_step_desc:
       "Voeg een e-mailadres toe zodat je weer in je account kunt als je je herstelcodes kwijtraakt.",
@@ -9759,11 +9768,12 @@ export const nl = {
     password_invalid_chars:
       "Standaard toetsenbordtekens zijn de toegestane set.",
     password_error_length: "Gebruik minimaal 8 tekens voor je wachtwoord.",
+    password_error_length_register: "Gebruik minimaal 12 tekens voor je wachtwoord.",
     complete_captcha_first: "Voltooi de beveiligingscontrole om door te gaan.",
     password_error_uppercase: "Gebruik minimaal één hoofdletter.",
     password_error_lowercase: "Gebruik minimaal één kleine letter.",
     password_error_number: "Gebruik minimaal één cijfer.",
-    password_rule_length: "Minimaal 8 tekens",
+    password_rule_length: "Minimaal 12 tekens",
     password_rule_case: "Hoofdletters en kleine letters",
     password_rule_number: "Minimaal één cijfer",
     passwords_match: "Wachtwoorden komen overeen",

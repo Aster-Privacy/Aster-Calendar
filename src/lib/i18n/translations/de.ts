@@ -9705,6 +9705,13 @@ export const de = {
       "Sie verschieben E-Mails von {{sender}} immer wieder nach {{category}}. Soll das automatisch passieren?",
   },
   auth: {
+    onboarding_address_label: "Deine Aster-Adresse",
+    onboarding_address_subtitle: "Wähle die Adresse für dein Aster-Konto. Damit meldest du dich bei Calendar und Mail an.",
+    notifications_private_note: "In den Einstellungen kannst du jederzeit festlegen, welche Mitteilungen du erhältst.",
+    turn_on_notifications: "Mitteilungen aktivieren",
+    password_requirements: "Passwortanforderungen",
+    bring_calendar_start_empty: "Mit leerem Kalender beginnen",
+    recovery_codes_only_way: "Aster kann dein Passwort nicht sehen und deinen Kalender nicht lesen. Wenn du dein Passwort vergisst, brauchst du diese Codes, um dein Konto wiederherzustellen.",
     continue_with_app: "Mit {{app}} fortfahren",
     sibling_waiting: "Bestätigen Sie die Anmeldung im geöffneten Fenster.",
     sibling_popup_blocked: "Das Bestätigungsfenster wurde blockiert. Erlauben Sie Pop-ups für diese Website und versuchen Sie es erneut.",
@@ -9805,7 +9812,7 @@ export const de = {
     setting_up_account: "Ihr Konto wird eingerichtet",
     save_recovery_codes: "Speichern Sie Ihre Wiederherstellungscodes",
     store_codes_safely:
-      "Bewahren Sie diese Codes sicher auf. Sie sind der EINZIGE Weg, um Ihr Konto wiederherzustellen, falls Sie Ihr Passwort vergessen.",
+      "Bewahren Sie diese Codes an einem sicheren Ort auf. Sie sind die einzige Möglichkeit, Ihr Konto wiederherzustellen, falls Sie Ihr Passwort vergessen.",
     download_key: "Schlüssel herunterladen",
     download_as_text: "Als Text herunterladen",
     recovery_download_failed:
@@ -9819,14 +9826,16 @@ export const de = {
     switch_domain: "Domain wechseln",
     sign_in_domain_hint:
       "Wählen Sie die Domain Ihrer Adresse. Wenn Sie unsicher sind, funktionieren beide.",
+    terms_footer_continue: "Indem Sie fortfahren, bestätigen Sie, dass Sie Folgendes gelesen haben und akzeptieren:",
     terms_footer_next:
       "Indem Sie oben auf Weiter klicken, bestätigen Sie, dass Sie Folgendes gelesen haben und akzeptieren:",
     create_a_password: "Passwort erstellen",
     recommend_strong_password:
-      "Verwenden Sie mindestens 8 Zeichen. Ein längeres Passwort mit gemischten Zeichen ist sicherer.",
+      "Verwenden Sie mindestens 12 Zeichen mit Groß- und Kleinbuchstaben und einer Zahl.",
     downloading: "Wird heruntergeladen...",
     copy_key: "Schlüssel kopieren",
     copy_codes: "Codes kopieren",
+    copy_codes_to_clipboard: "In Zwischenablage kopieren",
     password_recovery_email: "E-Mail-Adresse zur Passwort-Wiederherstellung",
     recovery_email_step_desc:
       "Fügen Sie eine E-Mail-Adresse hinzu, damit Sie wieder in Ihr Konto kommen, falls Sie Ihre Wiederherstellungscodes verlieren.",
@@ -10066,12 +10075,13 @@ export const de = {
       "Übliche Tastaturzeichen sind die erlaubte Auswahl.",
     password_error_length:
       "Verwenden Sie mindestens 8 Zeichen für Ihr Passwort.",
+    password_error_length_register: "Verwenden Sie mindestens 12 Zeichen für Ihr Passwort.",
     complete_captcha_first:
       "Schließen Sie die Sicherheitsprüfung ab, um fortzufahren.",
     password_error_uppercase: "Verwenden Sie mindestens einen Großbuchstaben.",
     password_error_lowercase: "Verwenden Sie mindestens einen Kleinbuchstaben.",
     password_error_number: "Verwenden Sie mindestens eine Ziffer.",
-    password_rule_length: "Mindestens 8 Zeichen",
+    password_rule_length: "Mindestens 12 Zeichen",
     password_rule_case: "Groß- und Kleinbuchstaben",
     password_rule_number: "Mindestens eine Ziffer",
     passwords_match: "Passwörter stimmen überein",

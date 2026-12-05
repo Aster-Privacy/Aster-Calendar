@@ -9391,6 +9391,13 @@ export const ja = {
       "{{sender}} からのメールを {{category}} によく移動しています。今後は自動的に振り分けますか。",
   },
   auth: {
+    onboarding_address_label: "Aster アドレス",
+    onboarding_address_subtitle: "Aster アカウントのアドレスを選んでください。Calendar と Mail へのサインインに使います。",
+    notifications_private_note: "受け取る通知は「設定」でいつでも選べます。",
+    turn_on_notifications: "通知をオンにする",
+    password_requirements: "パスワードの条件",
+    bring_calendar_start_empty: "空のカレンダーで始める",
+    recovery_codes_only_way: "Aster はパスワードを見ることも、カレンダーを読むこともできません。パスワードを忘れた場合は、これらのコードでアカウントを復元する必要があります。",
     continue_with_app: "{{app}} で続行",
     sibling_waiting: "開いたウィンドウでサインインを確認してください。",
     sibling_popup_blocked: "確認ウィンドウがブロックされました。このサイトのポップアップを許可してから、もう一度お試しください。",
@@ -9514,14 +9521,16 @@ export const ja = {
     switch_domain: "ドメインを切り替える",
     sign_in_domain_hint:
       "アドレスのドメインを選んでください。わからない場合はどちらでも構いません。",
+    terms_footer_continue: "続行すると、Asterの以下の文書を読み、同意したものとみなされます。",
     terms_footer_next:
       "上の「次へ」をクリックすると、Asterの以下の文書を読み、同意したものとみなされます。",
     create_a_password: "パスワードを作成",
     recommend_strong_password:
-      "8文字以上にしてください。さまざまな文字を含む長いパスワードほど強力です。",
+      "大文字、小文字、数字を含む 12 文字以上を使用してください。",
     downloading: "ダウンロード中...",
     copy_key: "キーをコピー",
     copy_codes: "コードをコピー",
+    copy_codes_to_clipboard: "クリップボードにコピー",
     password_recovery_email: "パスワード復旧用メール",
     recovery_email_step_desc:
       "リカバリーコードを紛失してもアカウントに戻れるよう、メールアドレスを追加してください。",
@@ -9585,12 +9594,13 @@ export const ja = {
     password_max_length_register: "128 文字未満で入力してください。",
     password_invalid_chars: "使用できるのは標準的なキーボード文字です。",
     password_error_length: "パスワードは 8 文字以上にしてください。",
+    password_error_length_register: "パスワードは 12 文字以上にしてください。",
     complete_captcha_first:
       "続行するにはセキュリティチェックを完了してください。",
     password_error_uppercase: "大文字を 1 文字以上含めてください。",
     password_error_lowercase: "小文字を 1 文字以上含めてください。",
     password_error_number: "数字を 1 文字以上含めてください。",
-    password_rule_length: "8 文字以上",
+    password_rule_length: "12 文字以上",
     password_rule_case: "大文字と小文字",
     password_rule_number: "数字を 1 文字以上",
     passwords_match: "パスワードが一致しています",

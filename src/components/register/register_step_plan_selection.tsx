@@ -665,7 +665,7 @@ export const RegisterStepPlanSelection = ({
       {(
         <DatedCalendarLogo
           alt={t("calendar.aster_calendar_brand")}
-          className="h-7 w-auto object-contain"
+          className="h-10 w-auto object-contain"
         />
       )}
 

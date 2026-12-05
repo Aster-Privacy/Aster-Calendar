@@ -9453,6 +9453,13 @@ export interface MailTranslations {
 }
 
 export interface AuthTranslations {
+  bring_calendar_start_empty: string;
+  onboarding_address_label: string;
+  onboarding_address_subtitle: string;
+  notifications_private_note: string;
+  password_requirements: string;
+  recovery_codes_only_way: string;
+  turn_on_notifications: string;
   continue_with_app: string;
   sibling_waiting: string;
   sibling_popup_blocked: string;
@@ -9613,12 +9620,14 @@ export interface AuthTranslations {
   username_placeholder: string;
   switch_domain: string;
   sign_in_domain_hint: string;
+  terms_footer_continue: string;
   terms_footer_next: string;
   create_a_password: string;
   recommend_strong_password: string;
   downloading: string;
   copy_key: string;
   copy_codes: string;
+  copy_codes_to_clipboard: string;
   password_recovery_email: string;
   recovery_email_step_desc: string;
   download_apps_title: string;
@@ -9674,6 +9683,7 @@ export interface AuthTranslations {
   password_max_length_register: string;
   password_invalid_chars: string;
   password_error_length: string;
+  password_error_length_register: string;
   complete_captcha_first: string;
   password_error_uppercase: string;
   password_error_lowercase: string;
