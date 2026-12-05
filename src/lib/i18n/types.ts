@@ -9454,17 +9454,10 @@ export interface MailTranslations {
 
 export interface AuthTranslations {
   bring_calendar_start_empty: string;
-  keys_encrypted_before_storage: string;
   onboarding_address_label: string;
   onboarding_address_subtitle: string;
-  setup_stage_subtitle: string;
-  setup_stage_keys: string;
-  setup_stage_lock: string;
-  setup_stage_inbox: string;
-  keys_step_desc: string;
   notifications_private_note: string;
   password_requirements: string;
-  password_zero_knowledge_note: string;
   recovery_codes_only_way: string;
   turn_on_notifications: string;
   continue_with_app: string;
@@ -9854,12 +9847,6 @@ export interface AuthTranslations {
   plan_referral_discount_note: string;
   plan_referral_discount_percent_note: string;
   plan_continue_as_free: string;
-  calendar_plan_value_subtitle: string;
-  calendar_plan_value_subtitle_no_booking: string;
-  calendar_plan_specs: string;
-  calendar_plan_specs_no_booking: string;
-  plan_terms_year: string;
-  plan_terms_month: string;
   academic_offer_sent: string;
   academic_offer_headline: string;
   academic_offer_subline: string;

@@ -22,29 +22,7 @@ import type { ReactNode } from "react";
 
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 
-export function PlanCheckList({
-  rows,
-  variant = "check",
-}: {
-  rows: ReactNode[];
-  variant?: "check" | "card";
-}) {
-  if (variant === "card") {
-    return (
-      <ul className="flex flex-col gap-[2px] overflow-hidden rounded-[var(--aster-radius-control)]">
-        {rows.map((row, index) => (
-          <li
-            key={index}
-            className="px-4 py-3 text-[14px] leading-snug text-txt-primary"
-            style={{ backgroundColor: "var(--aster-field-bg)" }}
-          >
-            {row}
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
+export function PlanCheckList({ rows }: { rows: ReactNode[] }) {
   return (
     <ul className="flex flex-col gap-2.5">
       {rows.map((row, index) => (
