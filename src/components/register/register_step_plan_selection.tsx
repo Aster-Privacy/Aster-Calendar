@@ -866,6 +866,7 @@ export const RegisterStepPlanSelection = ({
                       .filter((feature) => feature.on)
                       .map((feature) => feature.text)
               }
+              variant="card"
             />
             <a
               className="mt-3 inline-flex min-h-[36px] items-center gap-1.5 text-[13px] font-medium text-txt-secondary hover:text-txt-primary"
