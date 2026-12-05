@@ -156,6 +156,7 @@ export const StepShell = ({
           {header_trailing}
         </div>
         <DatedCalendarLogo
+          align="center"
           alt={t("auth.aster_calendar")}
           className="mx-auto mt-2 h-7 w-auto select-none"
         />
