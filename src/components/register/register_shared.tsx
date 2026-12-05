@@ -132,7 +132,7 @@ export const StepShell = ({
         <div className="flex w-full items-center justify-between gap-3">
           <DatedCalendarLogo
             alt={t("auth.aster_calendar")}
-            className="h-7 w-auto select-none"
+            className="h-10 w-auto select-none"
           />
           {header_trailing}
         </div>
