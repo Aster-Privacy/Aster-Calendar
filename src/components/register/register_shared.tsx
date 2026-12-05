@@ -152,16 +152,16 @@ export const StepShell = ({
                 </svg>
               </button>
             )}
-            <DatedCalendarLogo
-              alt={t("auth.aster_calendar")}
-              className="h-7 w-auto select-none"
-            />
           </div>
           {header_trailing}
         </div>
+        <DatedCalendarLogo
+          alt={t("auth.aster_calendar")}
+          className="mx-auto mt-2 h-7 w-auto select-none"
+        />
         <div
           className={cn(
-            "mt-10",
+            "mt-8 text-center",
             resolved_width === "full" && "mx-auto w-full",
           )}
         >
