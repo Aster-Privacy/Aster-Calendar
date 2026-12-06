@@ -11481,6 +11481,7 @@ export const tr = {
     back_to_mail: "Mail'e dön",
     my_calendars: "Takvimlerim",
     subscribed_calendars: "Abone olunan takvimler",
+    refresh_subscriptions: "Abone olunan takvimleri yenile",
     subscription_settings: "Abonelik ayarları",
     create: "Oluştur",
     create_menu_task: "Görev",

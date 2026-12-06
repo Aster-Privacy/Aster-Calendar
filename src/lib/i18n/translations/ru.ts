@@ -11822,6 +11822,7 @@ export const ru = {
     back_to_mail: "Назад в Mail",
     my_calendars: "Мои календари",
     subscribed_calendars: "Календари по подписке",
+    refresh_subscriptions: "Обновить подписки на календари",
     subscription_settings: "Настройки подписки",
     create: "Создать",
     create_menu_task: "Задача",

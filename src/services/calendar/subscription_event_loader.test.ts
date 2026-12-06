@@ -27,6 +27,9 @@ import {
   cached_subscription_events,
   load_subscription_events,
   refresh_subscription_events,
+  SUBSCRIPTION_FAILED_REFRESH_MS,
+  SUBSCRIPTION_REFRESH_MS,
+  subscription_refresh_due,
   type SubscriptionEventCache,
 } from "@/services/calendar/subscription_event_loader";
 
@@ -190,5 +193,18 @@ describe("refreshing subscription events", () => {
     );
 
     expect(result).toBeNull();
+  });
+});
+
+describe("subscription_refresh_due", () => {
+  it("waits the full interval after a clean refresh", () => {
+    expect(subscription_refresh_due(0, false, SUBSCRIPTION_REFRESH_MS - 1)).toBe(false);
+    expect(subscription_refresh_due(0, false, SUBSCRIPTION_REFRESH_MS)).toBe(true);
+  });
+
+  it("retries sooner after a failed fetch", () => {
+    expect(subscription_refresh_due(0, true, SUBSCRIPTION_FAILED_REFRESH_MS - 1)).toBe(false);
+    expect(subscription_refresh_due(0, true, SUBSCRIPTION_FAILED_REFRESH_MS)).toBe(true);
+    expect(SUBSCRIPTION_FAILED_REFRESH_MS).toBeLessThan(SUBSCRIPTION_REFRESH_MS);
   });
 });

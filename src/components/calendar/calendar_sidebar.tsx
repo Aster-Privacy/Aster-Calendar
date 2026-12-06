@@ -34,6 +34,7 @@ import type {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowPathIcon,
   CalendarIcon,
   CheckCircleIcon,
   CheckIcon,
@@ -175,6 +176,8 @@ interface CalendarSidebarProps {
   on_settings_click: (section?: SettingsSection) => void;
   trash_count: number;
   on_open_trash: () => void;
+  on_refresh_subscriptions?: () => void;
+  is_refreshing_subscriptions?: boolean;
 }
 
 export function CalendarSidebar({
@@ -197,6 +200,8 @@ export function CalendarSidebar({
   on_settings_click,
   trash_count,
   on_open_trash,
+  on_refresh_subscriptions,
+  is_refreshing_subscriptions = false,
 }: CalendarSidebarProps) {
   const { t, language } = use_i18n();
   const unreadable_calendar_count = use_unreadable_calendar_count();
@@ -1679,6 +1684,23 @@ export function CalendarSidebar({
               is_collapsed={is_collapsed}
               label={t("calendar.subscribed_calendars")}
               on_toggle={toggle_subscriptions_section}
+              right_slot={
+                on_refresh_subscriptions ? (
+                  <button
+                    aria-label={t("calendar.refresh_subscriptions")}
+                    className={`inline-flex h-6 w-6 touch-manipulation items-center justify-center rounded-[8px] text-[var(--icon-muted)] transition-colors duration-150 hover:bg-[var(--aster-hover)] hover:text-[var(--icon-active)] disabled:opacity-60 ${focus_ring}`}
+                    data-testid="sidebar-refresh-subscriptions"
+                    disabled={is_refreshing_subscriptions}
+                    title={t("calendar.refresh_subscriptions")}
+                    type="button"
+                    onClick={on_refresh_subscriptions}
+                  >
+                    <ArrowPathIcon
+                      className={`h-4 w-4 ${is_refreshing_subscriptions ? "animate-spin" : ""}`}
+                    />
+                  </button>
+                ) : undefined
+              }
               section_collapsed={subscriptions_collapsed}
             />
             {!subscriptions_collapsed && (
