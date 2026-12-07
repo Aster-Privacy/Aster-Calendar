@@ -11279,7 +11279,7 @@ export const nl = {
     go_to_date_title: "Ga naar datum",
     go_to_date_action: "Ga",
     settings_holidays: "Feestdagen",
-    settings_holidays_desc: "Toon feestdagen van een regio",
+    settings_holidays_desc: "Toon feestdagen van een of meer landen",
     settings_info_holidays:
       "Voegt de feestdagen van de regio toe als alleen-lezen hele-dag-items.",
     holiday_region_us: "Verenigde Staten",
@@ -11291,6 +11291,12 @@ export const nl = {
     holiday_region_pt: "Portugal",
     holiday_region_br: "Brazilië",
     holiday_region_in: "India",
+    holiday_region_es: "Spanje",
+    holiday_region_it: "Italië",
+    holiday_region_gr: "Griekenland",
+    holiday_calendar_name: "Feestdagen {{ country }}",
+    holiday_add_country: "Land toevoegen",
+    holiday_remove_country: "Feestdagen {{ country }} verwijderen",
     settings_day_split: "Dagweergave naast elkaar",
     settings_day_split_desc:
       "Toon elke agenda in een eigen kolom in de dagweergave",

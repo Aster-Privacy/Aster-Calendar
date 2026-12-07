@@ -11402,7 +11402,7 @@ export const pt = {
     go_to_date_title: "Ir para a data",
     go_to_date_action: "Ir",
     settings_holidays: "Feriados",
-    settings_holidays_desc: "Mostrar feriados de uma região",
+    settings_holidays_desc: "Mostrar feriados de um ou mais países",
     settings_info_holidays:
       "Adiciona os feriados da região ao calendário como entradas de dia inteiro somente leitura.",
     holiday_region_us: "Estados Unidos",
@@ -11414,6 +11414,12 @@ export const pt = {
     holiday_region_pt: "Portugal",
     holiday_region_br: "Brasil",
     holiday_region_in: "Índia",
+    holiday_region_es: "Espanha",
+    holiday_region_it: "Itália",
+    holiday_region_gr: "Grécia",
+    holiday_calendar_name: "Feriados: {{ country }}",
+    holiday_add_country: "Adicionar país",
+    holiday_remove_country: "Remover feriados: {{ country }}",
     settings_day_split: "Visualização de dia lado a lado",
     settings_day_split_desc:
       "Mostrar cada calendário em sua própria coluna na visualização de dia",

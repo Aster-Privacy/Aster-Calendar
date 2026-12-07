@@ -39,6 +39,7 @@ const preferences_state: {
   calendar_birthdays_removed?: boolean;
   calendar_holidays_color?: string;
   calendar_holiday_region?: string;
+  calendar_holiday_calendars?: { region: string; color: string }[];
 } = {};
 const edit_dialogs: {
   calendar: DecryptedCalendar | null;
@@ -272,7 +273,7 @@ function birthday_row(): HTMLElement | null {
 
 function holiday_row(): HTMLElement | null {
   return container!.querySelector<HTMLElement>(
-    '[data-visibility-row="holidays"]',
+    '[data-visibility-row="holidays:us"]',
   );
 }
 
@@ -311,6 +312,7 @@ beforeEach(() => {
     delete preferences_state[key as keyof typeof preferences_state];
   }
   preferences_state.calendar_holiday_region = "none";
+  preferences_state.calendar_holiday_calendars = [];
   window.localStorage.clear();
   forget_local_visibility_cache();
 });
@@ -413,6 +415,9 @@ describe("CalendarSidebar holidays calendar", () => {
   it("uses the saved holiday color and changes it from the row menu", () => {
     preferences_state.calendar_holiday_region = "us";
     preferences_state.calendar_holidays_color = PICKER_COLOR_OPTIONS[5].hex;
+    preferences_state.calendar_holiday_calendars = [
+      { region: "us", color: PICKER_COLOR_OPTIONS[5].hex },
+    ];
     render();
 
     const options = swatches(holiday_row()!);
@@ -422,15 +427,21 @@ describe("CalendarSidebar holidays calendar", () => {
 
     act(() => options[1].click());
 
-    expect(update_preference).toHaveBeenCalledWith(
-      "calendar_holidays_color",
-      PICKER_COLOR_OPTIONS[1].hex.toLowerCase(),
-    );
+    expect(update_preferences).toHaveBeenCalledWith({
+      calendar_holiday_calendars: [
+        { region: "us", color: PICKER_COLOR_OPTIONS[1].hex.toLowerCase() },
+      ],
+      calendar_holiday_region: "us",
+      calendar_holidays_color: PICKER_COLOR_OPTIONS[1].hex.toLowerCase(),
+    });
   });
 
   it("marks a color outside the presets as the custom color", () => {
     preferences_state.calendar_holiday_region = "us";
     preferences_state.calendar_holidays_color = "#795548";
+    preferences_state.calendar_holiday_calendars = [
+      { region: "us", color: "#795548" },
+    ];
     render();
 
     const options = swatches(holiday_row()!);

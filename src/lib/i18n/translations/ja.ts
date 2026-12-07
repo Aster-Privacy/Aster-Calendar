@@ -11037,7 +11037,7 @@ export const ja = {
     go_to_date_title: "日付に移動",
     go_to_date_action: "移動",
     settings_holidays: "祝日",
-    settings_holidays_desc: "地域の祝日を表示します",
+    settings_holidays_desc: "1つ以上の国の祝日を表示します",
     settings_info_holidays:
       "選択した地域の祝日を読み取り専用の終日予定として追加します。",
     holiday_region_us: "アメリカ合衆国",
@@ -11049,6 +11049,12 @@ export const ja = {
     holiday_region_pt: "ポルトガル",
     holiday_region_br: "ブラジル",
     holiday_region_in: "インド",
+    holiday_region_es: "スペイン",
+    holiday_region_it: "イタリア",
+    holiday_region_gr: "ギリシャ",
+    holiday_calendar_name: "{{ country }}の祝日",
+    holiday_add_country: "国を追加",
+    holiday_remove_country: "{{ country }}の祝日を削除",
     settings_day_split: "日ビューを並べて表示",
     settings_day_split_desc: "日ビューでカレンダーごとに列を分けて表示します",
     settings_info_day_split:

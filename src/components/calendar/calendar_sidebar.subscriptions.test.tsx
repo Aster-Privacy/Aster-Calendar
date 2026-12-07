@@ -32,17 +32,20 @@ declare global {
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 const update_preference = vi.fn();
+const update_preferences = vi.fn();
 const show_toast = vi.fn();
 const preferences_state: {
   calendar_ics_subscriptions?: IcsSubscription[];
   calendar_birthdays_hidden?: boolean;
   calendar_holiday_region?: string;
+  calendar_holiday_calendars?: { region: string; color: string }[];
 } = {};
 
 vi.mock("@/contexts/preferences_context", () => ({
   use_preferences: () => ({
     preferences: preferences_state,
     update_preference,
+    update_preferences,
   }),
 }));
 
@@ -289,9 +292,9 @@ function birthday_row(): HTMLElement {
   )!;
 }
 
-function holiday_row(): HTMLElement | null {
+function holiday_row(region = "us"): HTMLElement | null {
   return container!.querySelector<HTMLElement>(
-    '[data-visibility-row="holidays"]',
+    `[data-visibility-row="holidays:${region}"]`,
   );
 }
 
@@ -305,12 +308,14 @@ function last_subscriptions(): IcsSubscription[] {
 
 beforeEach(() => {
   update_preference.mockReset();
+  update_preferences.mockReset();
   show_toast.mockReset();
   on_settings_click.mockReset();
   on_toggle_calendar.mockReset();
   preferences_state.calendar_ics_subscriptions = [TEAM, SPORTS];
   preferences_state.calendar_birthdays_hidden = false;
   preferences_state.calendar_holiday_region = "none";
+  preferences_state.calendar_holiday_calendars = [];
   window.localStorage.clear();
   forget_local_visibility_cache();
 });
@@ -538,6 +543,14 @@ describe("CalendarSidebar subscriptions", () => {
   });
 });
 
+function use_holidays(...regions: string[]) {
+  preferences_state.calendar_holiday_region = regions[0] ?? "none";
+  preferences_state.calendar_holiday_calendars = regions.map((region) => ({
+    region,
+    color: "",
+  }));
+}
+
 describe("CalendarSidebar holidays", () => {
   it("has no holiday row without a region", () => {
     render();
@@ -546,7 +559,7 @@ describe("CalendarSidebar holidays", () => {
   });
 
   it("toggles the holiday row on this device only", () => {
-    preferences_state.calendar_holiday_region = "us";
+    use_holidays("us");
     render();
 
     const toggle = () =>
@@ -557,16 +570,17 @@ describe("CalendarSidebar holidays", () => {
     act(() => toggle().click());
 
     expect(update_preference).not.toHaveBeenCalled();
-    expect(stored()?.holidays_hidden).toBe(true);
+    expect(update_preferences).not.toHaveBeenCalled();
+    expect(stored()?.hidden_calendar_ids).toEqual(["__holidays__:us"]);
     expect(toggle().getAttribute("aria-pressed")).toBe("false");
 
     act(() => menu_item(holiday_row()!, "calendar.show_this_calendar").click());
 
-    expect(stored()?.holidays_hidden).toBe(false);
+    expect(stored()?.hidden_calendar_ids).toEqual([]);
   });
 
   it("shows only holidays", () => {
-    preferences_state.calendar_holiday_region = "us";
+    use_holidays("us");
     render();
 
     act(() =>
@@ -579,6 +593,68 @@ describe("CalendarSidebar holidays", () => {
       hidden_subscription_ids: ["sub-1", "sub-2"],
       birthdays_hidden: true,
       holidays_hidden: false,
+    });
+  });
+
+  it("lists one row per holiday country", () => {
+    use_holidays("us", "pt");
+    render();
+
+    expect(holiday_row("us")!.textContent).toContain(
+      "calendar.holiday_calendar_name",
+    );
+    expect(holiday_row("pt")).not.toBeNull();
+  });
+
+  it("hides one holiday country and keeps the other", () => {
+    use_holidays("us", "pt");
+    render();
+
+    act(() =>
+      holiday_row("pt")!.querySelector<HTMLElement>("[aria-pressed]")!.click(),
+    );
+
+    expect(stored()?.hidden_calendar_ids).toEqual(["__holidays__:pt"]);
+    expect(
+      holiday_row("us")!
+        .querySelector("[aria-pressed]")
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(
+      holiday_row("pt")!
+        .querySelector("[aria-pressed]")
+        ?.getAttribute("aria-pressed"),
+    ).toBe("false");
+  });
+
+  it("shows only one holiday country", () => {
+    use_holidays("us", "pt");
+    render();
+
+    act(() =>
+      menu_item(holiday_row("pt")!, "calendar.show_only_this_calendar").click(),
+    );
+
+    expect(stored()).toEqual({
+      hidden_calendar_ids: ["cal-1", "__holidays__:us"],
+      hidden_subscription_ids: ["sub-1", "sub-2"],
+      birthdays_hidden: true,
+      holidays_hidden: false,
+    });
+  });
+
+  it("removes one holiday country and keeps the rest", () => {
+    use_holidays("us", "pt");
+    render();
+
+    act(() =>
+      menu_item(holiday_row("us")!, "calendar.holiday_remove_country").click(),
+    );
+
+    expect(update_preferences).toHaveBeenCalledWith({
+      calendar_holiday_calendars: [{ region: "pt", color: "" }],
+      calendar_holiday_region: "pt",
+      calendar_holidays_color: "",
     });
   });
 });

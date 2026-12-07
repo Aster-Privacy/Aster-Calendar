@@ -225,6 +225,53 @@ describe("event color overrides", () => {
 });
 
 describe("apply_display_colors", () => {
+  it("colors each holiday country with its own color", () => {
+    const us = make_event({
+      id: "holiday-us-2026-07-04-Independence Day",
+      calendar_id: "__holidays__:us",
+      color: HOLIDAY_COLOR,
+    });
+    const pt = make_event({
+      id: "holiday-pt-2026-06-10-Dia de Portugal",
+      calendar_id: "__holidays__:pt",
+      color: HOLIDAY_COLOR,
+    });
+    const de = make_event({
+      id: "holiday-de-2026-10-03-Tag der Deutschen Einheit",
+      calendar_id: "__holidays__:de",
+      color: HOLIDAY_COLOR,
+    });
+    const [us_colored, pt_colored, de_colored] = apply_display_colors(
+      [us, pt, de],
+      {
+        calendar_holidays_color: "#222222",
+        calendar_holiday_calendars: [
+          { region: "us", color: "#222222" },
+          { region: "pt", color: "#555555" },
+          { region: "de", color: "" },
+        ],
+      },
+    );
+
+    expect(us_colored.color).toBe("#222222");
+    expect(pt_colored.color).toBe("#555555");
+    expect(de_colored.color).toBe(HOLIDAY_COLOR);
+  });
+
+  it("resolves a holiday color by region", () => {
+    const prefs = {
+      calendar_holidays_color: "#222222",
+      calendar_holiday_calendars: [
+        { region: "us", color: "#222222" },
+        { region: "pt", color: "#555555" },
+      ],
+    };
+
+    expect(resolve_holidays_color(prefs, "pt")).toBe("#555555");
+    expect(resolve_holidays_color(prefs)).toBe("#222222");
+    expect(resolve_holidays_color(prefs, "gr")).toBe(HOLIDAY_COLOR);
+  });
+
   it("recolors the birthdays and holidays calendars", () => {
     const [holiday, birthday, normal] = apply_display_colors(
       [HOLIDAY_2026, BIRTHDAY, NORMAL],

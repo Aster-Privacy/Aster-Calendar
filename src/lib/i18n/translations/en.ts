@@ -11004,7 +11004,7 @@ export const en: Translations = {
     go_to_date_title: "Go to date",
     go_to_date_action: "Go",
     settings_holidays: "Holidays",
-    settings_holidays_desc: "Show public holidays for a region",
+    settings_holidays_desc: "Show public holidays for one or more countries",
     settings_info_holidays:
       "Adds the region's public holidays to your calendar as read-only all-day entries.",
     holiday_region_us: "United States",
@@ -11016,6 +11016,12 @@ export const en: Translations = {
     holiday_region_pt: "Portugal",
     holiday_region_br: "Brazil",
     holiday_region_in: "India",
+    holiday_region_es: "Spain",
+    holiday_region_it: "Italy",
+    holiday_region_gr: "Greece",
+    holiday_calendar_name: "{{ country }} holidays",
+    holiday_add_country: "Add a country",
+    holiday_remove_country: "Remove {{ country }} holidays",
     settings_day_split: "Side-by-side day view",
     settings_day_split_desc: "Show each calendar in its own column in day view",
     settings_info_day_split:

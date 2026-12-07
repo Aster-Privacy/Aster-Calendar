@@ -11444,7 +11444,7 @@ export const de = {
     go_to_date_title: "Zu Datum springen",
     go_to_date_action: "Los",
     settings_holidays: "Feiertage",
-    settings_holidays_desc: "Gesetzliche Feiertage einer Region anzeigen",
+    settings_holidays_desc: "Gesetzliche Feiertage für ein oder mehrere Länder anzeigen",
     settings_info_holidays:
       "Fügt die Feiertage der Region als schreibgeschützte ganztägige Einträge hinzu.",
     holiday_region_us: "Vereinigte Staaten",
@@ -11456,6 +11456,12 @@ export const de = {
     holiday_region_pt: "Portugal",
     holiday_region_br: "Brasilien",
     holiday_region_in: "Indien",
+    holiday_region_es: "Spanien",
+    holiday_region_it: "Italien",
+    holiday_region_gr: "Griechenland",
+    holiday_calendar_name: "Feiertage: {{ country }}",
+    holiday_add_country: "Land hinzufügen",
+    holiday_remove_country: "Feiertage für {{ country }} entfernen",
     settings_day_split: "Tagesansicht nebeneinander",
     settings_day_split_desc:
       "Jeden Kalender in der Tagesansicht in einer eigenen Spalte anzeigen",

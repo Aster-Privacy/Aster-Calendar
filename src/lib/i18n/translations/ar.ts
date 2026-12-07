@@ -11037,7 +11037,7 @@ export const ar = {
     go_to_date_title: "الانتقال إلى تاريخ",
     go_to_date_action: "انتقال",
     settings_holidays: "العطلات",
-    settings_holidays_desc: "إظهار العطلات الرسمية لمنطقة",
+    settings_holidays_desc: "إظهار العطلات الرسمية لدولة أو أكثر",
     settings_info_holidays:
       "يضيف العطلات الرسمية للمنطقة إلى تقويمك كإدخالات لليوم الكامل للقراءة فقط.",
     holiday_region_us: "الولايات المتحدة",
@@ -11049,6 +11049,12 @@ export const ar = {
     holiday_region_pt: "البرتغال",
     holiday_region_br: "البرازيل",
     holiday_region_in: "الهند",
+    holiday_region_es: "إسبانيا",
+    holiday_region_it: "إيطاليا",
+    holiday_region_gr: "اليونان",
+    holiday_calendar_name: "عطلات {{ country }}",
+    holiday_add_country: "إضافة دولة",
+    holiday_remove_country: "إزالة عطلات {{ country }}",
     settings_day_split: "عرض اليوم جنبًا إلى جنب",
     settings_day_split_desc: "إظهار كل تقويم في عمود خاص به في عرض اليوم",
     settings_info_day_split:

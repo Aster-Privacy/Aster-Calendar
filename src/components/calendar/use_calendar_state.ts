@@ -94,10 +94,13 @@ import {
   trash_entries_from_events,
 } from "@/services/calendar/trash";
 import {
-  HOLIDAY_CALENDAR_ID,
   HOLIDAY_COLOR,
   HOLIDAY_EVENT_PREFIX,
+  holiday_calendar_id,
+  holiday_region_from_event_id,
   holidays_in_range,
+  is_holiday_calendar_id,
+  shown_holiday_calendars,
 } from "@/services/calendar/holidays";
 import {
   BIRTHDAY_CALENDAR_ID,
@@ -141,6 +144,7 @@ import {
 import {
   apply_calendar_visibility,
   apply_subscription_visibility,
+  is_holiday_calendar_hidden,
   seed_local_visibility,
   set_calendar_hidden,
 } from "@/services/calendar/local_visibility";
@@ -925,7 +929,10 @@ export function use_calendar_state() {
     [calendars],
   );
 
-  const holiday_region = preferences.calendar_holiday_region ?? "none";
+  const holiday_calendars = useMemo(
+    () => shown_holiday_calendars(preferences.calendar_holiday_calendars ?? []),
+    [preferences.calendar_holiday_calendars],
+  );
   const birthdays_removed = preferences.calendar_birthdays_removed === true;
   const show_birthdays = !visibility.birthdays_hidden && !birthdays_removed;
   const birthday_kind_shown = birthdays_removed ? null : show_birthdays;
@@ -1320,19 +1327,23 @@ export function use_calendar_state() {
   }, [booking_account_id, range_start, range_end, reload_token, t, view_zone]);
 
   const holiday_events = useMemo(() => {
-    if (holiday_region === "none" || visibility.holidays_hidden) {
+    if (visibility.holidays_hidden) {
       return [] as DecryptedCalendarEvent[];
     }
 
-    return holidays_in_range(holiday_region, range_start, range_end).map(
-      (holiday) => {
+    return holiday_calendars.flatMap(({ region }) => {
+      if (is_holiday_calendar_hidden(visibility, region)) {
+        return [];
+      }
+
+      return holidays_in_range(region, range_start, range_end).map((holiday) => {
         const day_start = start_of_day(holiday.date);
         const day_end = end_of_day(holiday.date);
 
         return {
           attendees: [],
           availability: "free",
-          calendar_id: HOLIDAY_CALENDAR_ID,
+          calendar_id: holiday_calendar_id(region),
           color: HOLIDAY_COLOR,
           conference_url: "",
           created_at: day_start.toISOString(),
@@ -1342,7 +1353,7 @@ export function use_calendar_state() {
           guests_can_invite: false,
           guests_can_modify: false,
           guests_can_see_guests: false,
-          id: `${HOLIDAY_EVENT_PREFIX}${holiday_region}-${day_start.toISOString().slice(0, 10)}-${holiday.title}`,
+          id: `${HOLIDAY_EVENT_PREFIX}${region}-${day_start.toISOString().slice(0, 10)}-${holiday.title}`,
           is_all_day: true,
           is_completed: false,
           location: "",
@@ -1359,9 +1370,9 @@ export function use_calendar_state() {
           visibility: "default",
           working_location: null,
         } as DecryptedCalendarEvent;
-      },
-    );
-  }, [holiday_region, visibility.holidays_hidden, range_start, range_end]);
+      });
+    });
+  }, [holiday_calendars, visibility, range_start, range_end]);
 
   const event_color_overrides = useMemo(
     () =>
@@ -1374,11 +1385,13 @@ export function use_calendar_state() {
     () => ({
       calendar_birthdays_color: preferences.calendar_birthdays_color,
       calendar_holidays_color: preferences.calendar_holidays_color,
+      calendar_holiday_calendars: preferences.calendar_holiday_calendars,
       calendar_event_color_overrides: event_color_overrides,
     }),
     [
       preferences.calendar_birthdays_color,
       preferences.calendar_holidays_color,
+      preferences.calendar_holiday_calendars,
       event_color_overrides,
     ],
   );
@@ -1392,8 +1405,11 @@ export function use_calendar_state() {
 
       if (event.calendar_id === BIRTHDAY_CALENDAR_ID) {
         fallback = resolve_birthdays_color(display_color_preferences);
-      } else if (event.calendar_id === HOLIDAY_CALENDAR_ID) {
-        fallback = resolve_holidays_color(display_color_preferences);
+      } else if (is_holiday_calendar_id(event.calendar_id)) {
+        fallback = resolve_holidays_color(
+          display_color_preferences,
+          holiday_region_from_event_id(event.id),
+        );
       } else if (event.calendar_id === BOOKING_CALENDAR_ID) {
         fallback = BOOKING_COLOR;
       } else if (subscription) {

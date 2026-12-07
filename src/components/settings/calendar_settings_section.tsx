@@ -92,14 +92,26 @@ import { use_preferences } from "@/contexts/preferences_context";
 import { use_i18n } from "@/lib/i18n/context";
 import {
   apply_calendar_visibility,
+  is_holiday_calendar_hidden,
   set_calendar_hidden,
+  set_holiday_calendar_hidden,
 } from "@/services/calendar/local_visibility";
 import { use_local_calendar_visibility } from "@/hooks/use_local_calendar_visibility";
 import { BIRTHDAY_CALENDAR_ID } from "@/services/calendar/birthdays";
+import type { HolidayCalendar } from "@/services/calendar/holidays";
+import {
+  HOLIDAY_COUNTRIES,
+  holiday_calendar_label,
+  holiday_calendar_preferences,
+  holiday_country_key,
+  resolve_holiday_calendars,
+  shown_holiday_calendars,
+} from "@/services/calendar/holidays";
 import {
   normalize_hex,
   resolve_birthdays_color,
   resolve_birthdays_name,
+  resolve_holidays_color,
 } from "@/services/calendar/display_colors";
 import {
   clamp_custom_view_days,
@@ -272,6 +284,92 @@ function DraftInput({
         }
       }}
     />
+  );
+}
+
+function HolidayCalendarsSetting() {
+  const { t } = use_i18n();
+  const { preferences, update_preferences } = use_preferences();
+  const label = t("calendar.settings_holidays");
+  const entries = resolve_holiday_calendars(preferences);
+  const shown = shown_holiday_calendars(entries);
+  const available = HOLIDAY_COUNTRIES.filter(
+    (region) => !entries.some((entry) => entry.region === region),
+  );
+
+  const save = (next: HolidayCalendar[]) =>
+    update_preferences(holiday_calendar_preferences(next));
+
+  return (
+    <>
+      <SettingControlRow
+        control={
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                data-holiday-add=""
+                disabled={available.length === 0}
+                size="md"
+                type="button"
+                variant="secondary"
+              >
+                {t("calendar.holiday_add_country")}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="max-h-[320px] min-w-[200px] overflow-y-auto"
+            >
+              {available.map((region) => (
+                <DropdownMenuItem
+                  key={region}
+                  data-holiday-option={region}
+                  onSelect={() => save([...entries, { region, color: "" }])}
+                >
+                  {t(holiday_country_key(region))}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        }
+        description={t("calendar.settings_holidays_desc")}
+        info={info_popover(label, t("calendar.settings_info_holidays"))}
+        label={label}
+      />
+      {shown.map(({ region }) => {
+        const country = t(holiday_country_key(region));
+
+        return (
+          <IslandRow
+            key={region}
+            data-holiday-row={region}
+            icon={
+              <span
+                className="block h-3 w-3 rounded-[4px]"
+                style={{
+                  backgroundColor: resolve_holidays_color(preferences, region),
+                }}
+              />
+            }
+            label={holiday_calendar_label(region, t)}
+            trailing={
+              <Button
+                aria-label={t("calendar.holiday_remove_country", { country })}
+                className="h-8 w-8 rounded-full"
+                size="icon"
+                type="button"
+                variant="ghost"
+                onClick={() =>
+                  save(entries.filter((entry) => entry.region !== region))
+                }
+              >
+                <XMarkIcon className="h-5 w-5" />
+              </Button>
+            }
+          />
+        );
+      })}
+    </>
   );
 }
 
@@ -526,30 +624,7 @@ export function CalendarViewsSection() {
           }
         />
 
-        <SelectRow
-          description={t("calendar.settings_holidays_desc")}
-          info={t("calendar.settings_info_holidays")}
-          label={t("calendar.settings_holidays")}
-          options={[
-            { value: "none", label: t("calendar.alternate_none") },
-            { value: "us", label: t("calendar.holiday_region_us") },
-            { value: "uk", label: t("calendar.holiday_region_uk") },
-            { value: "de", label: t("calendar.holiday_region_de") },
-            { value: "fr", label: t("calendar.holiday_region_fr") },
-            { value: "ca", label: t("calendar.holiday_region_ca") },
-            { value: "au", label: t("calendar.holiday_region_au") },
-            { value: "pt", label: t("calendar.holiday_region_pt") },
-            { value: "br", label: t("calendar.holiday_region_br") },
-            { value: "in", label: t("calendar.holiday_region_in") },
-          ]}
-          value={preferences.calendar_holiday_region ?? "none"}
-          on_change={(value) =>
-            update_preference(
-              "calendar_holiday_region",
-              value as UserPreferences["calendar_holiday_region"],
-            )
-          }
-        />
+        <HolidayCalendarsSetting />
 
         <SettingToggleRow
           checked={preferences.calendar_day_split_by_calendar}
@@ -1457,6 +1532,9 @@ export function CalendarListSection() {
     [calendar_birthdays_color, calendar_birthdays_name, default_birthdays_name],
   );
   const birthdays_visible = !visibility.birthdays_hidden;
+  const holiday_calendars = shown_holiday_calendars(
+    preferences.calendar_holiday_calendars ?? [],
+  );
 
   const save_birthdays_calendar = (saved: CalendarSavedPayload) => {
     const name = saved.name.trim();
@@ -1683,6 +1761,43 @@ export function CalendarListSection() {
             }
           />
         )}
+
+        {holiday_calendars.map(({ region }) => {
+          const name = holiday_calendar_label(region, t);
+
+          return (
+            <IslandRow
+              key={region}
+              data-holiday-calendar={region}
+              description={t("calendar.settings_holidays")}
+              icon={
+                <span
+                  className="block h-3 w-3 rounded-[4px]"
+                  style={{
+                    backgroundColor: resolve_holidays_color(
+                      preferences,
+                      region,
+                    ),
+                  }}
+                />
+              }
+              label={name}
+              toggle={{
+                aria_label: name,
+                checked: !is_holiday_calendar_hidden(visibility, region),
+                on_change: (next) =>
+                  update_visibility((current) =>
+                    set_holiday_calendar_hidden(
+                      current,
+                      region,
+                      !next,
+                      holiday_calendars.map((entry) => entry.region),
+                    ),
+                  ),
+              }}
+            />
+          );
+        })}
       </IslandSection>
 
       <CalendarBusyFeedSection

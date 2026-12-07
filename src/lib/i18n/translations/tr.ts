@@ -11148,7 +11148,7 @@ export const tr = {
     go_to_date_title: "Tarihe git",
     go_to_date_action: "Git",
     settings_holidays: "Tatiller",
-    settings_holidays_desc: "Bir bölgenin resmi tatillerini göster",
+    settings_holidays_desc: "Bir veya daha fazla ülkenin resmi tatillerini göster",
     settings_info_holidays:
       "Bölgenin resmi tatillerini salt okunur tüm gün girişleri olarak ekler.",
     holiday_region_us: "Amerika Birleşik Devletleri",
@@ -11160,6 +11160,12 @@ export const tr = {
     holiday_region_pt: "Portekiz",
     holiday_region_br: "Brezilya",
     holiday_region_in: "Hindistan",
+    holiday_region_es: "İspanya",
+    holiday_region_it: "İtalya",
+    holiday_region_gr: "Yunanistan",
+    holiday_calendar_name: "{{ country }} tatilleri",
+    holiday_add_country: "Ülke ekle",
+    holiday_remove_country: "{{ country }} tatillerini kaldır",
     settings_day_split: "Yan yana gün görünümü",
     settings_day_split_desc:
       "Gün görünümünde her takvimi kendi sütununda göster",

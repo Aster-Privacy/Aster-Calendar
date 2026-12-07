@@ -11481,7 +11481,7 @@ export const ru = {
     go_to_date_title: "Перейти к дате",
     go_to_date_action: "Перейти",
     settings_holidays: "Праздники",
-    settings_holidays_desc: "Показывать праздники региона",
+    settings_holidays_desc: "Показывать праздники одной или нескольких стран",
     settings_info_holidays:
       "Добавляет праздники региона в календарь как записи на весь день только для чтения.",
     holiday_region_us: "США",
@@ -11493,6 +11493,12 @@ export const ru = {
     holiday_region_pt: "Португалия",
     holiday_region_br: "Бразилия",
     holiday_region_in: "Индия",
+    holiday_region_es: "Испания",
+    holiday_region_it: "Италия",
+    holiday_region_gr: "Греция",
+    holiday_calendar_name: "Праздники: {{ country }}",
+    holiday_add_country: "Добавить страну",
+    holiday_remove_country: "Удалить праздники: {{ country }}",
     settings_day_split: "День: календари рядом",
     settings_day_split_desc:
       "Показывать каждый календарь в отдельном столбце в режиме дня",

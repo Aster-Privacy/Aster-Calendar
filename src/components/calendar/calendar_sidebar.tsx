@@ -122,7 +122,14 @@ import {
 import { use_tag_colors } from "@/components/calendar/use_tag_colors";
 import { use_preferences } from "@/contexts/preferences_context";
 import { BIRTHDAY_CALENDAR_ID } from "@/services/calendar/birthdays";
-import { HOLIDAY_CALENDAR_ID } from "@/services/calendar/holidays";
+import {
+  holiday_calendar_id,
+  holiday_calendar_label,
+  holiday_calendar_preferences,
+  holiday_country_key,
+  resolve_holiday_calendars,
+  shown_holiday_calendars,
+} from "@/services/calendar/holidays";
 import {
   normalize_hex,
   resolve_birthdays_color,
@@ -132,6 +139,8 @@ import {
 import { ConfirmationModal } from "@/components/modals/confirmation_modal";
 import {
   apply_subscription_visibility,
+  is_holiday_calendar_hidden,
+  set_holiday_calendar_hidden,
   set_subscription_hidden,
   show_only_visibility,
 } from "@/services/calendar/local_visibility";
@@ -511,8 +520,10 @@ export function CalendarSidebar({
     synced_subscriptions,
     visibility,
   );
-  const has_holidays =
-    (preferences.calendar_holiday_region ?? "none") !== "none";
+  const holiday_calendars = shown_holiday_calendars(
+    preferences.calendar_holiday_calendars ?? [],
+  );
+  const holiday_regions = holiday_calendars.map(({ region }) => region);
 
   const update_subscription = (
     subscription: IcsSubscription,
@@ -562,7 +573,10 @@ export function CalendarSidebar({
     update_visibility(() =>
       show_only_visibility(
         target,
-        calendars.map((calendar) => calendar.id),
+        [
+          ...calendars.map((calendar) => calendar.id),
+          ...holiday_regions.map(holiday_calendar_id),
+        ],
         synced_subscriptions.map((subscription) => subscription.id),
       ),
     );
@@ -947,10 +961,8 @@ export function CalendarSidebar({
     "";
 
   const birthdays_visible = !visibility.birthdays_hidden;
-  const holidays_visible = !visibility.holidays_hidden;
   const birthdays_removed = preferences.calendar_birthdays_removed === true;
   const birthdays_color = resolve_birthdays_color(preferences);
-  const holidays_color = resolve_holidays_color(preferences);
   const default_birthdays_name = t("calendar.settings_birthdays");
   const birthdays_name = resolve_birthdays_name(
     preferences.calendar_birthdays_name,
@@ -970,8 +982,29 @@ export function CalendarSidebar({
 
   const change_birthdays_color = (color: string) =>
     update_preference("calendar_birthdays_color", normalize_hex(color) ?? "");
-  const change_holidays_color = (color: string) =>
-    update_preference("calendar_holidays_color", normalize_hex(color) ?? "");
+  const change_holiday_calendar_color = (region: string, color: string) => {
+    const next_color = normalize_hex(color) ?? "";
+
+    update_preferences(
+      holiday_calendar_preferences(
+        resolve_holiday_calendars(preferences).map((entry) =>
+          entry.region === region ? { ...entry, color: next_color } : entry,
+        ),
+      ),
+    );
+  };
+  const remove_holiday_calendar = (region: string) => {
+    update_preferences(
+      holiday_calendar_preferences(
+        resolve_holiday_calendars(preferences).filter(
+          (entry) => entry.region !== region,
+        ),
+      ),
+    );
+    update_visibility((current) =>
+      set_holiday_calendar_hidden(current, region, false, holiday_regions),
+    );
+  };
   const save_birthdays_calendar = (saved: CalendarSavedPayload) => {
     const name = saved.name.trim();
 
@@ -1046,11 +1079,15 @@ export function CalendarSidebar({
       birthdays_hidden: birthdays_visible,
     }));
 
-  const toggle_holidays = () =>
-    update_visibility((current) => ({
-      ...current,
-      holidays_hidden: holidays_visible,
-    }));
+  const toggle_holiday_calendar = (region: string) =>
+    update_visibility((current) =>
+      set_holiday_calendar_hidden(
+        current,
+        region,
+        !is_holiday_calendar_hidden(current, region),
+        holiday_regions,
+      ),
+    );
 
   const birthday_row = (
     <AnchoredColorWheel
@@ -1127,13 +1164,19 @@ export function CalendarSidebar({
     </AnchoredColorWheel>
   );
 
-  const holiday_row = (
+  const holiday_rows = holiday_regions.map((region) => {
+    const wheel_target = `holidays:${region}`;
+    const holidays_color = resolve_holidays_color(preferences, region);
+    const holidays_visible = !is_holiday_calendar_hidden(visibility, region);
+    const holidays_label = holiday_calendar_label(region, t);
+
+    return (
     <AnchoredColorWheel
-      key={HOLIDAY_CALENDAR_ID}
-      open={color_wheel_target === "holidays"}
+      key={holiday_calendar_id(region)}
+      open={color_wheel_target === wheel_target}
       value={holidays_color}
       on_close={() => set_color_wheel_target(null)}
-      on_commit={change_holidays_color}
+      on_commit={(color) => change_holiday_calendar_color(region, color)}
     >
       <ContextMenu>
         <ContextMenuTrigger asChild>
@@ -1141,7 +1184,7 @@ export function CalendarSidebar({
             className={`group relative rounded-[var(--aster-radius-item,8px)] data-[state=open]:[&>button]:bg-[var(--aster-hover)] ${
               holidays_visible ? "" : "[&>button_span.flex-1]:opacity-55"
             }`}
-            data-visibility-row="holidays"
+            data-visibility-row={wheel_target}
           >
             <SidebarTagRow
               rail_tip
@@ -1149,8 +1192,8 @@ export function CalendarSidebar({
               color={holidays_color}
               icon_slot={visibility_box(holidays_color, holidays_visible)}
               is_collapsed={is_collapsed}
-              label={t("calendar.settings_holidays")}
-              on_click={toggle_holidays}
+              label={holidays_label}
+              on_click={() => toggle_holiday_calendar(region)}
               trailing={!is_collapsed ? <span className="w-5" /> : undefined}
             />
             {!is_collapsed && (
@@ -1171,11 +1214,11 @@ export function CalendarSidebar({
           className="w-52"
           onCloseAutoFocus={open_pending_color_wheel}
         >
-          <ContextMenuItem onClick={() => show_only({ kind: "holidays" })}>
+          <ContextMenuItem onClick={() => show_only({ kind: "holidays", region })}>
             <EyeIcon className="me-2 h-4 w-4" />
             {t("calendar.show_only_this_calendar")}
           </ContextMenuItem>
-          <ContextMenuItem onClick={toggle_holidays}>
+          <ContextMenuItem onClick={() => toggle_holiday_calendar(region)}>
             {holidays_visible ? (
               <EyeSlashIcon className="me-2 h-4 w-4" />
             ) : (
@@ -1186,11 +1229,23 @@ export function CalendarSidebar({
               : t("calendar.show_this_calendar")}
           </ContextMenuItem>
           <ContextMenuSeparator />
-          {color_submenu("holidays", holidays_color, change_holidays_color)}
+          {color_submenu(wheel_target, holidays_color, (color) =>
+            change_holiday_calendar_color(region, color),
+          )}
+          <ContextMenuItem
+            className="text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400"
+            onClick={() => remove_holiday_calendar(region)}
+          >
+            <TrashIcon className="me-2 h-4 w-4" />
+            {t("calendar.holiday_remove_country", {
+              country: t(holiday_country_key(region)),
+            })}
+          </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
     </AnchoredColorWheel>
-  );
+    );
+  });
 
   const calendar_rows = calendars.map((calendar) => {
     const wheel_target = `calendar:${calendar.id}`;
@@ -1579,7 +1634,7 @@ export function CalendarSidebar({
             <div className={is_collapsed ? undefined : "py-1"}>
               {calendar_rows}
               {calendars.length > 0 && !birthdays_removed && birthday_row}
-              {has_holidays && holiday_row}
+              {holiday_rows}
               {calendars.length === 0 &&
                 !is_collapsed &&
                 unreadable_calendar_count > 0 && (
