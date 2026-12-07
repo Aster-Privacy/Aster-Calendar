@@ -27,6 +27,8 @@ interface QueuedEmail {
   pgp_recipients?: string[];
   pgp_recipient_keys?: Record<string, string>;
   obscure_subject?: boolean;
+  is_plain_text?: boolean;
+  allow_non_post_quantum?: boolean;
   on_complete: () => void;
 }
 
@@ -191,6 +193,13 @@ describe("guest keys on invitations", () => {
 
     expect(email.pgp_recipients).toBeUndefined();
     expect(email.pgp_recipient_keys).toBeUndefined();
+  });
+
+  it("delivers to an internal guest whose keys lack post-quantum support", async () => {
+    const [email] = await invite(["friend@astermail.org"]);
+
+    expect(email.allow_non_post_quantum).toBe(true);
+    expect(email.is_plain_text).toBe(true);
   });
 
   it("leaves internal guests on the existing path", async () => {

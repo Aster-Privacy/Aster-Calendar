@@ -382,6 +382,18 @@ describe("other recipient kinds are unchanged", () => {
     );
   });
 
+  it("marks a plain-text invite as plain text so line breaks survive", async () => {
+    await execute_send(queued());
+
+    expect(last_request().plain_text).toBe(true);
+  });
+
+  it("leaves the plain-text flag off an HTML message", async () => {
+    await execute_send({ ...queued(), is_plain_text: false });
+
+    expect("plain_text" in last_request()).toBe(false);
+  });
+
   it("keeps the sealed path for an internal guest", async () => {
     await execute_send(
       keyed({

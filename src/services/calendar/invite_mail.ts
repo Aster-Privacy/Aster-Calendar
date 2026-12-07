@@ -219,6 +219,7 @@ async function send_one(
         subject,
         body,
         is_plain_text: true,
+        allow_non_post_quantum: true,
         ...(public_key
           ? {
               pgp_recipients: [to],

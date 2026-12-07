@@ -257,6 +257,7 @@ export async function execute_send(
     attachments: encrypted_attachments,
     forward_original_mail_id: email.forward_original_mail_id,
     in_reply_to: email.in_reply_to,
+    ...(email.is_plain_text ? { plain_text: true } : {}),
     ...(client_copies
       ? {
           external_pgp_bodies: client_copies,
