@@ -127,6 +127,7 @@ import {
   cached_subscription_events,
   load_subscription_events,
   refresh_subscription_events,
+  subscription_refresh_due,
   type SubscriptionEventCache,
 } from "@/services/calendar/subscription_event_loader";
 import {
@@ -215,7 +216,6 @@ import { use_load_recovery } from "@/components/calendar/use_load_recovery";
 
 let booking_feature_unavailable_for: string | null = null;
 const SUBSCRIPTION_MAX_RETRIES = 8;
-const SUBSCRIPTION_REFRESH_MS = 15 * 60 * 1000;
 const SUBSCRIPTION_RETRY_MAX_MS = 300000;
 const SUBSCRIPTION_RETRY_BASE_MS = 15000;
 const SEARCH_WINDOW_DAYS = 730;
@@ -1057,14 +1057,22 @@ export function use_calendar_state() {
     };
   }, [subscriptions_key, subscription_retry]);
 
+  const refresh_subscriptions_ref = useRef<(() => Promise<void>) | null>(null);
+  const [is_refreshing_subscriptions, set_is_refreshing_subscriptions] =
+    useState(false);
+
   useEffect(() => {
     if (ics_subscriptions.length === 0) {
+      refresh_subscriptions_ref.current = null;
+      set_is_refreshing_subscriptions(false);
+
       return;
     }
 
     let cancelled = false;
     let running = false;
-    let last_refresh = Date.now();
+    let last_attempt = Date.now();
+    let had_failures = false;
 
     const refresh = async () => {
       if (running || cancelled) {
@@ -1072,6 +1080,7 @@ export function use_calendar_state() {
       }
 
       running = true;
+      set_is_refreshing_subscriptions(true);
 
       try {
         const result = await refresh_subscription_events(
@@ -1082,22 +1091,29 @@ export function use_calendar_state() {
         );
 
         if (result !== null) {
-          last_refresh = Date.now();
+          last_attempt = Date.now();
+          had_failures = result.failed_ids.length > 0;
           set_subscription_events(result.events);
         }
       } finally {
         running = false;
+
+        if (!cancelled) {
+          set_is_refreshing_subscriptions(false);
+        }
       }
     };
 
     const refresh_if_due = () => {
       if (
         document.visibilityState === "visible" &&
-        Date.now() - last_refresh >= SUBSCRIPTION_REFRESH_MS
+        subscription_refresh_due(last_attempt, had_failures, Date.now())
       ) {
         void refresh();
       }
     };
+
+    refresh_subscriptions_ref.current = refresh;
 
     const timer = window.setInterval(refresh_if_due, 60 * 1000);
 
@@ -1106,11 +1122,17 @@ export function use_calendar_state() {
 
     return () => {
       cancelled = true;
+      refresh_subscriptions_ref.current = null;
+      set_is_refreshing_subscriptions(false);
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh_if_due);
       window.removeEventListener("focus", refresh_if_due);
     };
   }, [subscriptions_key]);
+
+  const refresh_subscriptions = useCallback(async () => {
+    await refresh_subscriptions_ref.current?.();
+  }, []);
 
   const displayed_subscriptions = useMemo(
     () => apply_subscription_visibility(ics_subscriptions, visibility),
@@ -3175,6 +3197,8 @@ export function use_calendar_state() {
   return {
     t,
     preferences,
+    refresh_subscriptions,
+    is_refreshing_subscriptions,
     anchor_date,
     selected_date,
     view_mode,

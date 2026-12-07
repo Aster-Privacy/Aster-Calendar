@@ -11334,6 +11334,7 @@ export const en: Translations = {
     back_to_mail: "Back to Mail",
     my_calendars: "My calendars",
     subscribed_calendars: "Subscribed calendars",
+    refresh_subscriptions: "Refresh subscribed calendars",
     subscription_settings: "Subscription settings",
     create: "Create",
     create_menu_task: "Task",

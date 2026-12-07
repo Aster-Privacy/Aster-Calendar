@@ -21,6 +21,21 @@
 import type { DecryptedCalendarEvent } from "@/types/calendar";
 import type { IcsSubscription } from "@/services/calendar/subscriptions";
 
+export const SUBSCRIPTION_REFRESH_MS = 15 * 60 * 1000;
+export const SUBSCRIPTION_FAILED_REFRESH_MS = 2 * 60 * 1000;
+
+export function subscription_refresh_due(
+  last_attempt_at: number,
+  had_failures: boolean,
+  now: number,
+): boolean {
+  const interval = had_failures
+    ? SUBSCRIPTION_FAILED_REFRESH_MS
+    : SUBSCRIPTION_REFRESH_MS;
+
+  return now - last_attempt_at >= interval;
+}
+
 export type SubscriptionEventCache = Map<string, DecryptedCalendarEvent[]>;
 
 export type SubscriptionEventFetcher = (

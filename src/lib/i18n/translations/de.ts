@@ -11791,6 +11791,7 @@ export const de = {
     back_to_mail: "Zurück zu Mail",
     my_calendars: "Meine Kalender",
     subscribed_calendars: "Abonnierte Kalender",
+    refresh_subscriptions: "Abonnierte Kalender aktualisieren",
     subscription_settings: "Abo-Einstellungen",
     create: "Erstellen",
     create_menu_task: "Aufgabe",
