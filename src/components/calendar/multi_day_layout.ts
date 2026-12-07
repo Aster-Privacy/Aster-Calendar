@@ -30,6 +30,8 @@ export interface LaneSegment<T extends LaneEvent> {
   is_start: boolean;
   is_end: boolean;
   span_days: number;
+  continues_before: boolean;
+  continues_after: boolean;
 }
 
 export type LaneSlot<T extends LaneEvent> = LaneSegment<T> | null;
@@ -42,6 +44,7 @@ export interface DayLanes<T extends LaneEvent> {
 export interface DayLaneOptions<T extends LaneEvent> {
   is_joinable: (event: T) => boolean;
   max_lanes?: number;
+  days?: Date[];
 }
 
 interface LaneRun<T extends LaneEvent> {
@@ -194,7 +197,7 @@ function visible_lane_count(lane_total: number, max_lanes?: number): number {
 
 export function layout_day_lanes<T extends LaneEvent>(
   lists: T[][],
-  { is_joinable, max_lanes }: DayLaneOptions<T>,
+  { is_joinable, max_lanes, days }: DayLaneOptions<T>,
 ): DayLanes<T>[] {
   const lanes = assign_lanes(build_runs(lists, is_joinable), lists.length);
   const visible = lanes.map((day_lanes) => {
@@ -219,11 +222,25 @@ export function layout_day_lanes<T extends LaneEvent>(
         span_days += 1;
       }
 
+      const first_day = days?.[day_index];
+      const last_day = days?.[day_index + span_days - 1];
+      const is_bar = is_joinable(run.event);
+
       return {
         event: run.event,
         is_start: shown_at(day_index - 1, lane) !== run,
         is_end: span_days === 1,
         span_days,
+        continues_before:
+          is_bar &&
+          first_day !== undefined &&
+          event_first_day(run.event).getTime() <
+            local_day_start(first_day).getTime(),
+        continues_after:
+          is_bar &&
+          last_day !== undefined &&
+          event_last_day(run.event).getTime() >
+            local_day_start(last_day).getTime(),
       };
     });
     const hidden_count = lanes[day_index]

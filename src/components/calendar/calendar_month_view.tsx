@@ -241,8 +241,10 @@ function month_segment_style(
   is_start: boolean,
   is_end: boolean,
   is_active: boolean,
+  rounds_start: boolean,
+  rounds_end: boolean,
 ): CSSProperties {
-  if (is_start && is_end) {
+  if (is_start && is_end && rounds_start && rounds_end) {
     return base;
   }
 
@@ -269,10 +271,10 @@ function month_segment_style(
   return {
     ...base,
     borderRadius: 0,
-    borderStartStartRadius: is_start ? radius : 0,
-    borderEndStartRadius: is_start ? radius : 0,
-    borderStartEndRadius: is_end ? radius : 0,
-    borderEndEndRadius: is_end ? radius : 0,
+    borderStartStartRadius: rounds_start ? radius : 0,
+    borderEndStartRadius: rounds_start ? radius : 0,
+    borderStartEndRadius: rounds_end ? radius : 0,
+    borderEndEndRadius: rounds_end ? radius : 0,
     boxShadow: shadows.length > 0 ? shadows.join(", ") : "none",
     marginInlineStart: is_start ? undefined : `calc(-1 * ${start_join})`,
     marginInlineEnd: is_end ? undefined : `calc(-1 * ${end_join})`,
@@ -324,7 +326,14 @@ const MonthDayChips = memo(function MonthDayChips({
           );
         }
 
-        const { event, is_start, is_end, span_days } = slot;
+        const {
+          event,
+          is_start,
+          is_end,
+          span_days,
+          continues_before,
+          continues_after,
+        } = slot;
         const calendar = calendar_by_id.get(event.calendar_id);
         const color = resolve_event_color(event, calendar?.color);
         const is_active = event_occurrence_key(event) === active_event_id;
@@ -368,6 +377,8 @@ const MonthDayChips = memo(function MonthDayChips({
                 is_start,
                 is_end,
                 is_active,
+                is_start && !continues_before,
+                is_end && !continues_after,
               )}
               aria-label={
                 event.is_all_day
@@ -1082,7 +1093,11 @@ export const CalendarMonthView = memo(function CalendarMonthView({
       const row = grid.slice(row_start, row_start + column_count);
       const row_lanes = layout_day_lanes(
         row.map((day) => events_by_day.get(day.toDateString()) ?? []),
-        { is_joinable: is_joinable_event, max_lanes: fitted_max_events },
+        {
+          is_joinable: is_joinable_event,
+          max_lanes: fitted_max_events,
+          days: row,
+        },
       );
 
       row.forEach((day, index) => {
