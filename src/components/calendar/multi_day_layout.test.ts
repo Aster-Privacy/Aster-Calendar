@@ -499,3 +499,177 @@ describe("layout_day_lanes across a daylight saving change", () => {
     expect(segment_of(lanes, 0, "spring").span_days).toBe(3);
   });
 });
+
+function lay_out_row(
+  events: DecryptedCalendarEvent[],
+  days: Date[],
+  max_lanes?: number,
+): DayLanes<DecryptedCalendarEvent>[] {
+  return layout_day_lanes(
+    days.map((day) => events_for_day(events, day)),
+    { is_joinable: is_joinable_event, max_lanes, days },
+  );
+}
+
+function bar_of(
+  lanes: DayLanes<DecryptedCalendarEvent>[],
+  id: string,
+): Array<{
+  day: number;
+  span_days: number;
+  continues_before: boolean;
+  continues_after: boolean;
+}> {
+  return lanes.flatMap((day, index) =>
+    day.slots
+      .filter((slot) => slot?.event.id === id && slot.is_start)
+      .map((slot) => ({
+        day: index,
+        span_days: slot!.span_days,
+        continues_before: slot!.continues_before,
+        continues_after: slot!.continues_after,
+      })),
+  );
+}
+
+function december_events(
+  holiday: DecryptedCalendarEvent,
+): DecryptedCalendarEvent[] {
+  return [
+    holiday,
+    all_day("eve", local(2026, 12, 24), local(2026, 12, 24)),
+    all_day("xmas", local(2026, 12, 25), local(2026, 12, 25)),
+    make_event(
+      "dinner",
+      local(2026, 12, 30, 18),
+      local(2026, 12, 30, 20),
+      false,
+    ),
+    all_day("nye", local(2026, 12, 31), local(2026, 12, 31)),
+  ];
+}
+
+function expect_one_bar_per_week(holiday: DecryptedCalendarEvent): void {
+  const events = december_events(holiday);
+  const third = lay_out_row(events, week_of(local(2026, 12, 20)));
+  const last = lay_out_row(events, week_of(local(2026, 12, 27)));
+
+  expect(bar_of(third, "holiday")).toEqual([
+    { day: 1, span_days: 6, continues_before: false, continues_after: true },
+  ]);
+  expect(bar_of(last, "holiday")).toEqual([
+    { day: 0, span_days: 6, continues_before: true, continues_after: false },
+  ]);
+}
+
+describe("layout_day_lanes month week rows", () => {
+  it("keeps a twelve-day all-day event as one bar per week row", () => {
+    expect_one_bar_per_week(
+      all_day("holiday", local(2026, 12, 21), local(2027, 1, 1)),
+    );
+  });
+
+  it("keeps a twelve-day event that ends at midnight as one bar per week row", () => {
+    expect_one_bar_per_week(
+      make_event("holiday", local(2026, 12, 21), local(2027, 1, 2), true),
+    );
+  });
+
+  it("keeps a timed multi-day event as one bar next to earlier events", () => {
+    const holiday = make_event(
+      "holiday",
+      local(2026, 12, 21, 18),
+      local(2027, 1, 1, 10),
+      false,
+    );
+    const breakfast = make_event(
+      "breakfast",
+      local(2026, 12, 21, 8),
+      local(2026, 12, 21, 9),
+      false,
+    );
+    const third = lay_out_row(
+      [...december_events(holiday), breakfast],
+      week_of(local(2026, 12, 20)),
+    );
+
+    expect(bar_of(third, "holiday")).toEqual([
+      { day: 1, span_days: 6, continues_before: false, continues_after: true },
+    ]);
+    expect_one_bar_per_week(holiday);
+  });
+
+  it("rounds a bar only at the true end when the row starts mid-event", () => {
+    const holiday = all_day("holiday", local(2026, 12, 21), local(2027, 1, 1));
+    const first_week = lay_out_row([holiday], week_of(local(2026, 12, 27)));
+    const short = all_day("short", local(2026, 12, 2), local(2026, 12, 3));
+    const short_week = lay_out_row([short], week_of(local(2026, 11, 29)));
+
+    expect(bar_of(first_week, "holiday")[0].continues_before).toBe(true);
+    expect(bar_of(first_week, "holiday")[0].continues_after).toBe(false);
+    expect(bar_of(short_week, "short")).toEqual([
+      { day: 3, span_days: 2, continues_before: false, continues_after: false },
+    ]);
+  });
+
+  it("marks a bar split by a full day as continuing on both sides", () => {
+    const long = all_day("long", local(2026, 12, 7), local(2026, 12, 11));
+    const other = all_day("other", local(2026, 12, 6), local(2026, 12, 11));
+    const busy = [0, 1, 2].map((hour) =>
+      make_event(
+        `busy${hour}`,
+        local(2026, 12, 9, hour),
+        local(2026, 12, 9, hour, 30),
+        false,
+      ),
+    );
+    const week = lay_out_row(
+      [long, other, ...busy],
+      week_of(local(2026, 12, 6)),
+      1,
+    );
+
+    expect(bar_of(week, "long")).toEqual([
+      { day: 1, span_days: 2, continues_before: false, continues_after: true },
+      { day: 4, span_days: 2, continues_before: true, continues_after: false },
+    ]);
+  });
+});
+
+describe("layout_day_lanes month week rows across a daylight saving change", () => {
+  let previous_zone: string | undefined;
+
+  beforeEach(() => {
+    previous_zone = process.env.TZ;
+    process.env.TZ = "America/New_York";
+  });
+
+  afterEach(() => {
+    if (previous_zone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = previous_zone;
+    }
+  });
+
+  it("keeps one bar per row over the spring-forward day", () => {
+    const trip = all_day("trip", local(2027, 3, 12), local(2027, 3, 17));
+    const meeting = make_event(
+      "meeting",
+      local(2027, 3, 15, 9),
+      local(2027, 3, 15, 10),
+      false,
+    );
+
+    expect(
+      bar_of(lay_out_row([trip, meeting], week_of(local(2027, 3, 7))), "trip"),
+    ).toEqual([
+      { day: 5, span_days: 2, continues_before: false, continues_after: true },
+    ]);
+    expect(
+      bar_of(lay_out_row([trip, meeting], week_of(local(2027, 3, 14))), "trip"),
+    ).toEqual([
+      { day: 0, span_days: 4, continues_before: true, continues_after: false },
+    ]);
+  });
+});
