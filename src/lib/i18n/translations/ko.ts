@@ -11699,6 +11699,9 @@ export const ko = {
     invite_card_reply_unchanged: "이 회신으로 일정이 변경되지 않았습니다.",
     invite_card_update_unmatched:
       "이 메시지는 이 일정의 주최자가 보낸 것이 아니므로 일정이 변경되지 않았습니다.",
+    invite_not_sent_toast: "일정을 저장했습니다. 초대장은 보내지 않았습니다.",
+    invite_cancel_not_sent_toast: "취소 알림은 보내지 않았습니다.",
+    invite_reply_not_sent_toast: "응답을 저장했습니다. 주최자에게는 알리지 않았습니다.",
     invite_card_reply_sent: "주최자에게 응답을 보냈습니다.",
     invite_card_reply_send_failed: "응답은 저장되었지만 보내지 못했습니다.",
     invite_card_guests: "게스트",

@@ -11900,6 +11900,9 @@ export const en: Translations = {
     invite_card_reply_unchanged: "This reply did not change your event.",
     invite_card_update_unmatched:
       "This message is not from the organizer of this event, so your event did not change.",
+    invite_not_sent_toast: "The event is saved. No invitations were sent.",
+    invite_cancel_not_sent_toast: "No cancellation notices were sent.",
+    invite_reply_not_sent_toast: "Your response is saved. The organizer wasn't notified.",
     invite_card_reply_sent: "Your reply went to the organizer.",
     invite_card_reply_send_failed: "Your reply was saved but did not send.",
     invite_card_guests: "Guests",

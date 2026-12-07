@@ -59,6 +59,7 @@ import {
 } from "@/components/calendar/calendar_utils";
 import { RsvpReplyConfirmDialog } from "@/components/calendar/rsvp_reply_confirm_dialog";
 import { EncryptionInfoDropdown } from "@/components/common/encryption_info_dropdown";
+import { PostQuantumSendPrompt } from "@/components/calendar/post_quantum_send_prompt";
 import { ActionToast } from "@/components/toast/action_toast";
 import { SimpleToast, show_toast } from "@/components/toast/simple_toast";
 import { use_auth } from "@/contexts/auth/use_auth_hook";
@@ -76,6 +77,8 @@ import { event_organizer_email } from "@/services/calendar/itip";
 import {
   build_rsvp_reply_request,
   deliver_rsvp_reply,
+  rsvp_outcome_message,
+  rsvp_outcome_tone,
   type RsvpReplyOutcome,
   type RsvpReplyRequest,
 } from "@/services/calendar/rsvp_reply";
@@ -406,16 +409,7 @@ export function PanelBody({
 
   const show_rsvp_outcome = useCallback(
     (outcome: RsvpReplyOutcome) => {
-      const sent = outcome === "sent";
-
-      show_toast(
-        t(
-          sent
-            ? "calendar.invite_card_reply_sent"
-            : "calendar.invite_card_reply_send_failed",
-        ),
-        sent ? "success" : "error",
-      );
+      show_toast(t(rsvp_outcome_message(outcome)), rsvp_outcome_tone(outcome));
     },
     [t],
   );
@@ -502,7 +496,7 @@ export function PanelBody({
         confirmed_organizer: true,
       });
 
-      show_rsvp_outcome(outcome === "sent" ? "sent" : "failed");
+      show_rsvp_outcome(outcome);
     } catch {
       show_rsvp_outcome("failed");
     }
@@ -646,6 +640,7 @@ export default function MailPanelPage() {
       {gate === "ready" && <PanelBody />}
       <ActionToast />
       <SimpleToast />
+      <PostQuantumSendPrompt />
     </aside>
   );
 }

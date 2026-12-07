@@ -12380,6 +12380,9 @@ export const de = {
       "Diese Antwort hat deinen Termin nicht geändert.",
     invite_card_update_unmatched:
       "Diese Nachricht stammt nicht vom Organisator dieses Termins, daher wurde dein Termin nicht geändert.",
+    invite_not_sent_toast: "Der Termin ist gespeichert. Es wurden keine Einladungen gesendet.",
+    invite_cancel_not_sent_toast: "Es wurden keine Absagen gesendet.",
+    invite_reply_not_sent_toast: "Deine Antwort ist gespeichert. Der Organisator wurde nicht benachrichtigt.",
     invite_card_reply_sent: "Deine Antwort wurde an den Organisator gesendet.",
     invite_card_reply_send_failed:
       "Deine Antwort wurde gespeichert, aber nicht gesendet.",

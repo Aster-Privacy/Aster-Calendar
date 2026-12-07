@@ -36,6 +36,8 @@ import {
   parse_itip_message,
 } from "@/services/calendar/itip";
 
+const CRLF = String.fromCharCode(13, 10);
+
 describe("owns_event_for_edit", () => {
   const guest = {
     email: "guest@example.com",
@@ -47,10 +49,16 @@ describe("owns_event_for_edit", () => {
 
   it("treats an event without organizer or guests as yours", () => {
     expect(
-      owns_event_for_edit({ attendees: [], organizer_email: null }, "me@example.com"),
+      owns_event_for_edit(
+        { attendees: [], organizer_email: null },
+        "me@example.com",
+      ),
     ).toBe(true);
     expect(
-      owns_event_for_edit({ attendees: [me], organizer_email: null }, "me@example.com"),
+      owns_event_for_edit(
+        { attendees: [me], organizer_email: null },
+        "me@example.com",
+      ),
     ).toBe(true);
   });
 
@@ -197,6 +205,119 @@ describe("build_itip_request", () => {
     expect(ics).toContain("DTSTART;TZID=Europe/Berlin:20260304T100000");
     expect(ics).toContain("RRULE:FREQ=WEEKLY");
     expect(ics).toContain("SEQUENCE:0");
+  });
+
+  it("defines every TZID it uses in a VTIMEZONE block", () => {
+    const ics = unfold(
+      build_itip_request(
+        make_event({
+          start_time_zone: "America/New_York",
+          end_time_zone: "America/New_York",
+        }),
+        { organizer: ORGANIZER, sequence: 0, generated_at: STAMP },
+      ) ?? "",
+    );
+    const zone = ics.split("BEGIN:VEVENT")[0];
+
+    expect(ics).toContain("DTSTART;TZID=America/New_York:20260304T040000");
+    expect(zone).toContain(
+      ["BEGIN:VTIMEZONE", "TZID:America/New_York"].join(CRLF),
+    );
+    expect(zone).toContain(
+      [
+        "BEGIN:DAYLIGHT",
+        "DTSTART:20250309T020000",
+        "TZOFFSETFROM:-0500",
+        "TZOFFSETTO:-0400",
+        "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
+        "END:DAYLIGHT",
+      ].join(CRLF),
+    );
+    expect(zone).toContain(
+      [
+        "BEGIN:STANDARD",
+        "DTSTART:20251102T020000",
+        "TZOFFSETFROM:-0400",
+        "TZOFFSETTO:-0500",
+        "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
+        "END:STANDARD",
+      ].join(CRLF),
+    );
+    expect(zone).not.toContain("DTSTART:2026");
+    expect(zone).toContain("END:VTIMEZONE");
+  });
+
+  it("uses the last weekday rule and a fixed zone where they apply", () => {
+    const berlin = build_itip_request(
+      make_event({
+        recurrence: {
+          frequency: "weekly",
+          interval: 1,
+          by_weekday: [3],
+          count: null,
+          until: null,
+          time_zone: "Europe/Berlin",
+        },
+      }),
+      { organizer: ORGANIZER, sequence: 0, generated_at: STAMP },
+    );
+    const tokyo = build_itip_request(
+      make_event({
+        start_time_zone: "Asia/Tokyo",
+        end_time_zone: "Asia/Tokyo",
+      }),
+      { organizer: ORGANIZER, sequence: 0, generated_at: STAMP },
+    );
+
+    expect(berlin).toContain("TZID:Europe/Berlin");
+    expect(berlin).toContain("RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU");
+    expect(berlin).toContain("RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU");
+    expect(tokyo).toContain(
+      [
+        "BEGIN:STANDARD",
+        "DTSTART:19700101T000000",
+        "TZOFFSETFROM:+0900",
+        "TZOFFSETTO:+0900",
+        "END:STANDARD",
+      ].join(CRLF),
+    );
+  });
+
+  it("does not repeat a rule the zone has since dropped", () => {
+    const ics = unfold(
+      build_itip_request(
+        make_event({
+          starts_at: "2023-06-07T15:00:00.000Z",
+          ends_at: "2023-06-07T15:30:00.000Z",
+          start_time_zone: "America/Mexico_City",
+          end_time_zone: "America/Mexico_City",
+        }),
+        { organizer: ORGANIZER, sequence: 0, generated_at: STAMP },
+      ) ?? "",
+    );
+    const zone = ics.split("BEGIN:VEVENT")[0];
+
+    expect(zone).toContain("TZID:America/Mexico_City");
+    expect(zone).toContain(
+      [
+        "BEGIN:STANDARD",
+        "DTSTART:20221030T020000",
+        "TZOFFSETFROM:-0500",
+        "TZOFFSETTO:-0600",
+        "END:STANDARD",
+      ].join(CRLF),
+    );
+    expect(zone).not.toContain("RRULE");
+  });
+
+  it("adds no VTIMEZONE when every time is in UTC", () => {
+    const ics = build_itip_request(make_event(), {
+      organizer: ORGANIZER,
+      sequence: 0,
+      generated_at: STAMP,
+    });
+
+    expect(ics).not.toContain("BEGIN:VTIMEZONE");
   });
 
   it("writes RECURRENCE-ID for a detached occurrence", () => {
@@ -386,7 +507,7 @@ describe("parse_itip_message", () => {
       "DTEND:20260304T100000Z",
       "SUMMARY:A rather long summary that keeps going past the seventy f",
       " our character limit",
-      "ORGANIZER;CN=\"Folded, Host\":mailto:host@example.com",
+      'ORGANIZER;CN="Folded, Host":mailto:host@example.com',
       "ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION:mailto:me@example.com",
       "END:VEVENT",
       "END:VCALENDAR",
@@ -457,7 +578,9 @@ describe("parse_itip_message", () => {
     const parsed = parse_itip_message(text);
 
     expect(parsed?.recurrence_id).toBeNull();
-    expect(parsed?.event.recurrence_exceptions).toEqual(["2026-03-11T09:00:00.000Z"]);
+    expect(parsed?.event.recurrence_exceptions).toEqual([
+      "2026-03-11T09:00:00.000Z",
+    ]);
   });
 
   it("treats a missing SEQUENCE as 0", () => {
@@ -506,10 +629,16 @@ describe("is_itip_attachment", () => {
       }),
     ).toBe(true);
     expect(
-      is_itip_attachment({ filename: "Meeting.ICS", content_type: "application/octet-stream" }),
+      is_itip_attachment({
+        filename: "Meeting.ICS",
+        content_type: "application/octet-stream",
+      }),
     ).toBe(true);
     expect(
-      is_itip_attachment({ filename: "a.bin", content_type: "application/ics" }),
+      is_itip_attachment({
+        filename: "a.bin",
+        content_type: "application/ics",
+      }),
     ).toBe(true);
     expect(
       is_itip_attachment({ filename: "photo.png", content_type: "image/png" }),

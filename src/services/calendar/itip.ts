@@ -38,6 +38,7 @@ import {
   sanitize_calendar_text,
 } from "@/services/calendar/sanitize";
 import { is_own_address } from "@/services/calendar/own_addresses";
+import { vtimezones_for } from "@/services/calendar/vtimezone";
 
 export type ItipMethod = "REQUEST" | "CANCEL" | "REPLY";
 
@@ -109,6 +110,7 @@ function wrap_calendar(method: ItipMethod, vevent: string[]): string {
     "PRODID:-//Aster//Aster Calendar//EN",
     "CALSCALE:GREGORIAN",
     `METHOD:${method}`,
+    ...vtimezones_for(vevent),
     ...vevent,
     "END:VCALENDAR",
   ];

@@ -12062,6 +12062,9 @@ export const tr = {
     invite_card_reply_unchanged: "Bu yanıt etkinliğinizi değiştirmedi.",
     invite_card_update_unmatched:
       "Bu ileti bu etkinliğin düzenleyicisinden gelmedi, bu nedenle etkinliğiniz değişmedi.",
+    invite_not_sent_toast: "Etkinlik kaydedildi. Davet gönderilmedi.",
+    invite_cancel_not_sent_toast: "İptal bildirimi gönderilmedi.",
+    invite_reply_not_sent_toast: "Yanıtınız kaydedildi. Düzenleyene bildirim gönderilmedi.",
     invite_card_reply_sent: "Yanıtınız düzenleyene gönderildi.",
     invite_card_reply_send_failed: "Yanıtınız kaydedildi ancak gönderilemedi.",
     invite_card_guests: "Konuklar",

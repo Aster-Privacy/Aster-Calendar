@@ -267,3 +267,26 @@ describe("repeat replies to an unverified organizer", () => {
     expect(rsvp_reply_module).not.toHaveProperty("rsvp_confirmation_key");
   });
 });
+
+describe("rsvp outcome toast", () => {
+  it("treats a canceled downgrade as neutral, not as a failure", () => {
+    expect(rsvp_reply_module.rsvp_outcome_message("declined")).toBe(
+      "calendar.invite_reply_not_sent_toast",
+    );
+    expect(rsvp_reply_module.rsvp_outcome_tone("declined")).toBe("info");
+  });
+
+  it("keeps real failures and blocks as errors", () => {
+    expect(rsvp_reply_module.rsvp_outcome_message("failed")).toBe(
+      "calendar.invite_card_reply_send_failed",
+    );
+    expect(rsvp_reply_module.rsvp_outcome_tone("failed")).toBe("error");
+    expect(
+      rsvp_reply_module.rsvp_outcome_message("errors.recipient_key_untrusted"),
+    ).toBe("errors.recipient_key_untrusted");
+    expect(
+      rsvp_reply_module.rsvp_outcome_tone("errors.recipient_key_untrusted"),
+    ).toBe("error");
+    expect(rsvp_reply_module.rsvp_outcome_tone("sent")).toBe("success");
+  });
+});
