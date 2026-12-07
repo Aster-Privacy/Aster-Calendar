@@ -1064,6 +1064,7 @@ export function use_calendar_state() {
   useEffect(() => {
     if (ics_subscriptions.length === 0) {
       refresh_subscriptions_ref.current = null;
+      set_is_refreshing_subscriptions(false);
 
       return;
     }
@@ -1122,6 +1123,7 @@ export function use_calendar_state() {
     return () => {
       cancelled = true;
       refresh_subscriptions_ref.current = null;
+      set_is_refreshing_subscriptions(false);
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh_if_due);
       window.removeEventListener("focus", refresh_if_due);
