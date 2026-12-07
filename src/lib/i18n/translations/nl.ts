@@ -12210,6 +12210,9 @@ export const nl = {
       "Dit antwoord heeft je afspraak niet gewijzigd.",
     invite_card_update_unmatched:
       "Dit bericht komt niet van de organisator van deze afspraak, dus je afspraak is niet gewijzigd.",
+    invite_not_sent_toast: "De afspraak is opgeslagen. Er zijn geen uitnodigingen verstuurd.",
+    invite_cancel_not_sent_toast: "Er zijn geen annuleringen verstuurd.",
+    invite_reply_not_sent_toast: "Je antwoord is opgeslagen. De organisator heeft geen bericht gekregen.",
     invite_card_reply_sent: "Je antwoord is naar de organisator verstuurd.",
     invite_card_reply_send_failed:
       "Je antwoord is opgeslagen maar niet verstuurd.",

@@ -172,6 +172,8 @@ import { use_calendar_now_tick } from "@/components/calendar/use_calendar_now_ti
 import {
   build_rsvp_reply_request,
   deliver_rsvp_reply,
+  rsvp_outcome_message,
+  rsvp_outcome_tone,
   type RsvpReplyOutcome,
   type RsvpReplyRequest,
 } from "@/services/calendar/rsvp_reply";
@@ -2088,16 +2090,7 @@ export function use_calendar_state() {
 
   const show_rsvp_outcome = useCallback(
     (outcome: RsvpReplyOutcome) => {
-      const sent = outcome === "sent";
-
-      show_toast(
-        t(
-          sent
-            ? "calendar.invite_card_reply_sent"
-            : "calendar.invite_card_reply_send_failed",
-        ),
-        sent ? "success" : "error",
-      );
+      show_toast(t(rsvp_outcome_message(outcome)), rsvp_outcome_tone(outcome));
     },
     [t],
   );
@@ -2198,7 +2191,7 @@ export function use_calendar_state() {
         confirmed_organizer: true,
       });
 
-      show_rsvp_outcome(outcome === "sent" ? "sent" : "failed");
+      show_rsvp_outcome(outcome);
     } catch {
       show_rsvp_outcome("failed");
     }

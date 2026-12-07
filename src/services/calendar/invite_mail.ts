@@ -22,6 +22,11 @@ import type { Attachment } from "@/types/attachment";
 import type { TranslationKey } from "@/lib/i18n/types";
 import { discover_external_keys_batch } from "@/services/api/keys";
 import { pinned_guest_key } from "@/services/guest_key_pins";
+import {
+  ensure_post_quantum_consent,
+  type PostQuantumConsent,
+  type PostQuantumConsentBlock,
+} from "@/services/post_quantum_consent";
 import { is_internal_recipient } from "@/services/recipient_classification";
 import { queue_email } from "@/services/send_queue";
 import type {
@@ -55,7 +60,12 @@ export interface InviteSender {
 export interface InviteSendResult {
   sent: number;
   failed: number;
+  blocked_by?: PostQuantumConsentBlock;
+  declined?: boolean;
 }
+
+export type ReplySendResult =
+  "sent" | "failed" | "declined" | PostQuantumConsentBlock;
 
 export interface SendInvitationsOptions {
   event: DecryptedCalendarEvent;
@@ -202,11 +212,25 @@ async function guest_public_key(to: string): Promise<string | undefined> {
   }
 }
 
+async function guest_consent(
+  addresses: string[],
+  sender_email: string,
+): Promise<PostQuantumConsent> {
+  const internal = addresses.filter(is_internal_recipient);
+
+  if (internal.length === 0) {
+    return { proceed: true, allow_non_post_quantum: false };
+  }
+
+  return ensure_post_quantum_consent(internal, sender_email);
+}
+
 async function send_one(
   to: string,
   subject: string,
   body: string,
   attachment: Attachment,
+  allow_non_post_quantum: boolean,
   sender_display_name?: string,
   sender?: InviteSender | null,
 ): Promise<boolean> {
@@ -219,7 +243,7 @@ async function send_one(
         subject,
         body,
         is_plain_text: true,
-        allow_non_post_quantum: true,
+        allow_non_post_quantum,
         ...(public_key
           ? {
               pgp_recipients: [to],
@@ -293,6 +317,17 @@ export async function send_invitations(
         : "calendar.invite_subject";
   const subject = t(subject_key, { title, range });
   const body = request_body(options);
+  const consent = await guest_consent(
+    guests.map((guest) => guest.email),
+    options.sender?.email ?? organizer.email,
+  );
+
+  if (!consent.proceed) {
+    return consent.blocked_by
+      ? { sent: 0, failed: 0, blocked_by: consent.blocked_by }
+      : { sent: 0, failed: 0, declined: true };
+  }
+
   const result: InviteSendResult = { sent: 0, failed: 0 };
 
   for (const guest of guests) {
@@ -322,6 +357,7 @@ export async function send_invitations(
       subject,
       body,
       ics_attachment(ics, method),
+      consent.allow_non_post_quantum,
       organizer.display_name ?? undefined,
       options.sender,
     );
@@ -415,7 +451,9 @@ export function decide_rsvp_reply(
     : { kind: "none" };
 }
 
-export async function send_reply(options: SendReplyOptions): Promise<boolean> {
+export async function send_reply(
+  options: SendReplyOptions,
+): Promise<ReplySendResult> {
   const { event, organizer, attendee, response, t, language } = options;
   const ics = build_itip_reply(event, {
     organizer,
@@ -426,7 +464,7 @@ export async function send_reply(options: SendReplyOptions): Promise<boolean> {
   });
 
   if (!ics) {
-    return false;
+    return "failed";
   }
 
   const title =
@@ -447,15 +485,27 @@ export async function send_reply(options: SendReplyOptions): Promise<boolean> {
   const recipient = sanitize_calendar_email(options.to ?? organizer.email);
 
   if (recipient.length === 0) {
-    return false;
+    return "failed";
   }
 
-  return send_one(
+  const consent = await guest_consent(
+    [recipient],
+    options.sender?.email ?? attendee.email,
+  );
+
+  if (!consent.proceed) {
+    return consent.blocked_by ?? "declined";
+  }
+
+  const sent = await send_one(
     recipient,
     t("calendar.invite_reply_subject", { response: label, title, range }),
     body,
     ics_attachment(ics, "REPLY"),
+    consent.allow_non_post_quantum,
     attendee.display_name ?? undefined,
     options.sender,
   );
+
+  return sent ? "sent" : "failed";
 }

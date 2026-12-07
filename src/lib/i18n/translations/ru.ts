@@ -12409,6 +12409,9 @@ export const ru = {
     invite_card_reply_unchanged: "Этот ответ не изменил ваше событие.",
     invite_card_update_unmatched:
       "Это сообщение не от организатора этого события, поэтому событие не изменилось.",
+    invite_not_sent_toast: "Событие сохранено. Приглашения не отправлены.",
+    invite_cancel_not_sent_toast: "Уведомления об отмене не отправлены.",
+    invite_reply_not_sent_toast: "Ваш ответ сохранен. Организатор не получил уведомление.",
     invite_card_reply_sent: "Ваш ответ отправлен организатору.",
     invite_card_reply_send_failed: "Ваш ответ сохранён, но не отправлен.",
     invite_card_guests: "Гости",

@@ -11926,6 +11926,9 @@ export const ja = {
     invite_card_reply_unchanged: "この返信で予定は変更されていません。",
     invite_card_update_unmatched:
       "このメッセージはこの予定の主催者からではないため、予定は変更されていません。",
+    invite_not_sent_toast: "予定を保存しました。招待状は送信されていません。",
+    invite_cancel_not_sent_toast: "キャンセルの通知は送信されていません。",
+    invite_reply_not_sent_toast: "返答を保存しました。主催者には通知されていません。",
     invite_card_reply_sent: "返答を主催者に送信しました。",
     invite_card_reply_send_failed:
       "返答は保存されましたが送信できませんでした。",

@@ -12456,6 +12456,9 @@ export const pl = {
       "Ta odpowiedź nie zmieniła Twojego wydarzenia.",
     invite_card_update_unmatched:
       "Ta wiadomość nie pochodzi od organizatora tego wydarzenia, więc Twoje wydarzenie się nie zmieniło.",
+    invite_not_sent_toast: "Wydarzenie zostało zapisane. Nie wysłano zaproszeń.",
+    invite_cancel_not_sent_toast: "Nie wysłano powiadomień o odwołaniu.",
+    invite_reply_not_sent_toast: "Twoja odpowiedź została zapisana. Organizator nie został powiadomiony.",
     invite_card_reply_sent: "Twoja odpowiedź trafiła do organizatora.",
     invite_card_reply_send_failed:
       "Twoja odpowiedź została zapisana, ale nie wysłana.",

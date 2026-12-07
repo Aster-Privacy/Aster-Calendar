@@ -11417,6 +11417,9 @@ export const hi = {
     invite_card_reply_unchanged: "इस जवाब से आपका इवेंट नहीं बदला।",
     invite_card_update_unmatched:
       "यह संदेश इस इवेंट के आयोजक का नहीं है, इसलिए आपका इवेंट नहीं बदला।",
+    invite_not_sent_toast: "इवेंट सेव हो गया। कोई आमंत्रण नहीं भेजा गया।",
+    invite_cancel_not_sent_toast: "रद्द करने की कोई सूचना नहीं भेजी गई।",
+    invite_reply_not_sent_toast: "आपका जवाब सेव हो गया। आयोजक को सूचना नहीं भेजी गई।",
     invite_card_reply_sent: "आपका जवाब आयोजक को भेज दिया गया।",
     invite_card_reply_send_failed:
       "आपका जवाब सहेज लिया गया लेकिन भेजा नहीं जा सका।",

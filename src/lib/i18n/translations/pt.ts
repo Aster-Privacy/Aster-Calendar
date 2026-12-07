@@ -12325,6 +12325,9 @@ export const pt = {
     invite_card_reply_unchanged: "Esta resposta não alterou o seu evento.",
     invite_card_update_unmatched:
       "Esta mensagem não é do organizador deste evento, por isso o seu evento não foi alterado.",
+    invite_not_sent_toast: "O evento foi guardado. Nenhum convite foi enviado.",
+    invite_cancel_not_sent_toast: "Nenhum aviso de cancelamento foi enviado.",
+    invite_reply_not_sent_toast: "A sua resposta foi guardada. O organizador não foi avisado.",
     invite_card_reply_sent: "A sua resposta foi enviada ao organizador.",
     invite_card_reply_send_failed:
       "A sua resposta foi guardada, mas não foi enviada.",

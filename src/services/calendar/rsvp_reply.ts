@@ -22,12 +22,39 @@ import type {
   CalendarAttendeeResponse,
   DecryptedCalendarEvent,
 } from "@/types/calendar";
+import type { TranslationKey } from "@/lib/i18n/types";
 import type { ReplyIdentity } from "./invite_sender";
 
-import { decide_rsvp_reply, send_reply, type Translate } from "./invite_mail";
+import {
+  decide_rsvp_reply,
+  send_reply,
+  type ReplySendResult,
+  type Translate,
+} from "./invite_mail";
 import { same_address } from "./itip";
 
-export type RsvpReplyOutcome = "sent" | "failed" | "needs_confirmation";
+export type RsvpReplyOutcome = ReplySendResult | "needs_confirmation";
+
+export function rsvp_outcome_message(
+  outcome: RsvpReplyOutcome,
+): TranslationKey {
+  if (outcome === "sent") return "calendar.invite_card_reply_sent";
+  if (outcome === "declined") return "calendar.invite_reply_not_sent_toast";
+  if (outcome === "failed" || outcome === "needs_confirmation") {
+    return "calendar.invite_card_reply_send_failed";
+  }
+
+  return outcome;
+}
+
+export function rsvp_outcome_tone(
+  outcome: RsvpReplyOutcome,
+): "success" | "info" | "error" {
+  if (outcome === "sent") return "success";
+  if (outcome === "declined") return "info";
+
+  return "error";
+}
 
 export interface RsvpReplyRequest {
   event: DecryptedCalendarEvent;
@@ -69,7 +96,7 @@ export async function deliver_rsvp_reply(
   const organizer_party = request.event.attendees.find((attendee) =>
     same_address(attendee.email, request.organizer_email),
   );
-  const sent = await send_reply({
+  return send_reply({
     event: request.event,
     organizer: {
       email: request.organizer_email,
@@ -85,6 +112,4 @@ export async function deliver_rsvp_reply(
     t: request.t,
     language: request.language,
   });
-
-  return sent ? "sent" : "failed";
 }

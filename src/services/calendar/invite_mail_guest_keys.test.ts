@@ -34,9 +34,16 @@ interface QueuedEmail {
 
 const queue_email = vi.fn();
 const discover_external_keys_batch = vi.fn();
+const check_post_quantum_status = vi.fn();
+const prompt = vi.fn();
 
 vi.mock("@/services/send_queue", () => ({
   queue_email: (...args: unknown[]) => queue_email(...args),
+}));
+
+vi.mock("@/services/send_queue_encryption", () => ({
+  check_post_quantum_status: (...args: unknown[]) =>
+    check_post_quantum_status(...args),
 }));
 
 vi.mock("@/services/api/keys", async (import_original) => {
@@ -49,10 +56,12 @@ vi.mock("@/services/api/keys", async (import_original) => {
   };
 });
 
-const { send_invitations } = await import("@/services/calendar/invite_mail");
-const { clear_guest_key_pins, pin_guest_key } = await import(
-  "@/services/guest_key_pins"
-);
+const { send_invitations, send_reply } =
+  await import("@/services/calendar/invite_mail");
+const { set_post_quantum_prompt_handler } =
+  await import("@/services/post_quantum_consent");
+const { clear_guest_key_pins, pin_guest_key } =
+  await import("@/services/guest_key_pins");
 
 const HOST = { email: "host@astermail.org", display_name: "Host" };
 
@@ -106,8 +115,24 @@ function make_event(emails: string[]): DecryptedCalendarEvent {
   };
 }
 
+function coverage(
+  overrides: Partial<{
+    missing: string[];
+    downgraded: string[];
+    untrusted: string[];
+  }> = {},
+) {
+  return { missing: [], downgraded: [], untrusted: [], ...overrides };
+}
+
 async function invite(emails: string[]): Promise<QueuedEmail[]> {
-  await send_invitations({
+  await invite_result(emails);
+
+  return queue_email.mock.calls.map((call) => call[0] as QueuedEmail);
+}
+
+function invite_result(emails: string[]) {
+  return send_invitations({
     event: make_event(emails),
     guests: emails.map(guest),
     method: "REQUEST",
@@ -116,8 +141,6 @@ async function invite(emails: string[]): Promise<QueuedEmail[]> {
     t,
     language: "en-US",
   });
-
-  return queue_email.mock.calls.map((call) => call[0] as QueuedEmail);
 }
 
 beforeEach(() => {
@@ -130,6 +153,13 @@ beforeEach(() => {
   });
   discover_external_keys_batch.mockReset();
   discover_external_keys_batch.mockResolvedValue({ data: [] });
+  check_post_quantum_status.mockReset();
+  check_post_quantum_status.mockResolvedValue(coverage());
+  prompt.mockReset();
+  prompt.mockResolvedValue(true);
+  set_post_quantum_prompt_handler((recipients, downgraded) =>
+    prompt(recipients, downgraded),
+  );
 });
 
 describe("guest keys on invitations", () => {
@@ -195,11 +225,123 @@ describe("guest keys on invitations", () => {
     expect(email.pgp_recipient_keys).toBeUndefined();
   });
 
-  it("delivers to an internal guest whose keys lack post-quantum support", async () => {
+  it("keeps post-quantum encryption when every guest supports it", async () => {
     const [email] = await invite(["friend@astermail.org"]);
 
-    expect(email.allow_non_post_quantum).toBe(true);
+    expect(prompt).not.toHaveBeenCalled();
+    expect(email.allow_non_post_quantum).toBe(false);
     expect(email.is_plain_text).toBe(true);
+  });
+
+  it("asks once and downgrades only after the organizer agrees", async () => {
+    check_post_quantum_status.mockResolvedValue(
+      coverage({ missing: ["friend@astermail.org"] }),
+    );
+
+    const emails = await invite(["friend@astermail.org", "pal@astermail.org"]);
+
+    expect(check_post_quantum_status).toHaveBeenCalledTimes(1);
+    expect(check_post_quantum_status).toHaveBeenCalledWith(
+      ["friend@astermail.org", "pal@astermail.org"],
+      HOST.email,
+    );
+    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(prompt).toHaveBeenCalledWith(["friend@astermail.org"], []);
+    expect(emails).toHaveLength(2);
+    expect(emails.every((email) => email.allow_non_post_quantum)).toBe(true);
+  });
+
+  it("sends nothing when the organizer declines the downgrade", async () => {
+    check_post_quantum_status.mockResolvedValue(
+      coverage({ missing: ["friend@astermail.org"] }),
+    );
+    prompt.mockResolvedValue(false);
+
+    const result = await invite_result(["friend@astermail.org"]);
+
+    expect(queue_email).not.toHaveBeenCalled();
+    expect(result).toEqual({ sent: 0, failed: 0, declined: true });
+  });
+
+  it("blocks the send when a guest key is untrusted", async () => {
+    check_post_quantum_status.mockResolvedValue(
+      coverage({ untrusted: ["friend@astermail.org"] }),
+    );
+
+    const result = await invite_result(["friend@astermail.org"]);
+
+    expect(prompt).not.toHaveBeenCalled();
+    expect(queue_email).not.toHaveBeenCalled();
+    expect(result).toEqual({
+      sent: 0,
+      failed: 0,
+      blocked_by: "errors.recipient_key_untrusted",
+    });
+  });
+
+  it("blocks the send when the key trust check fails", async () => {
+    check_post_quantum_status.mockRejectedValue(new Error("offline"));
+
+    const result = await invite_result(["friend@astermail.org"]);
+
+    expect(queue_email).not.toHaveBeenCalled();
+    expect(result.blocked_by).toBe("errors.key_trust_check_failed");
+  });
+
+  it("never prompts for external guests", async () => {
+    await invite(["guest@example.com"]);
+
+    expect(check_post_quantum_status).not.toHaveBeenCalled();
+    expect(prompt).not.toHaveBeenCalled();
+  });
+
+  it("asks before a reply downgrades and holds it when declined", async () => {
+    check_post_quantum_status.mockResolvedValue(
+      coverage({ missing: [HOST.email] }),
+    );
+    prompt.mockResolvedValue(false);
+
+    const attendee = { email: "me@astermail.org", display_name: null };
+    const outcome = await send_reply({
+      event: make_event([attendee.email]),
+      attendee,
+      organizer: HOST,
+      response: "accepted",
+      t,
+      language: "en-US",
+    });
+
+    expect(outcome).toBe("declined");
+    expect(prompt).toHaveBeenCalledWith([HOST.email], []);
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("reports a blocked reply and sends with consent otherwise", async () => {
+    const attendee = { email: "me@astermail.org", display_name: null };
+    const reply = () =>
+      send_reply({
+        event: make_event([attendee.email]),
+        attendee,
+        organizer: HOST,
+        response: "accepted",
+        t,
+        language: "en-US",
+      });
+
+    check_post_quantum_status.mockResolvedValue(
+      coverage({ untrusted: [HOST.email] }),
+    );
+    expect(await reply()).toBe("errors.recipient_key_untrusted");
+    expect(queue_email).not.toHaveBeenCalled();
+
+    check_post_quantum_status.mockResolvedValue(
+      coverage({ missing: [HOST.email] }),
+    );
+    prompt.mockResolvedValue(true);
+    expect(await reply()).toBe("sent");
+    expect(
+      (queue_email.mock.calls[0][0] as QueuedEmail).allow_non_post_quantum,
+    ).toBe(true);
   });
 
   it("leaves internal guests on the existing path", async () => {

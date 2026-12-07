@@ -215,6 +215,14 @@ export function use_mail_panel_delete({
         language,
       });
 
+      if (result.blocked_by) {
+        show_toast(t(result.blocked_by), "error");
+      }
+
+      if (result.declined) {
+        show_toast(t("calendar.invite_cancel_not_sent_toast"), "info");
+      }
+
       if (result.sent > 0) {
         show_toast(
           t("calendar.invite_cancel_sent_toast", { count: result.sent }),

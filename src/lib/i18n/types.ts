@@ -1256,6 +1256,9 @@ export interface CalendarTranslations {
   invite_card_reply_unmatched: string;
   invite_card_reply_unchanged: string;
   invite_card_update_unmatched: string;
+  invite_not_sent_toast: string;
+  invite_cancel_not_sent_toast: string;
+  invite_reply_not_sent_toast: string;
   invite_card_reply_sent: string;
   invite_card_reply_send_failed: string;
   invite_card_guests: string;

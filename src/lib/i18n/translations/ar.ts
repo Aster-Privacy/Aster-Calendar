@@ -11934,6 +11934,9 @@ export const ar = {
     invite_card_reply_unchanged: "لم يغيّر هذا الرد حدثك.",
     invite_card_update_unmatched:
       "هذه الرسالة ليست من منظم هذا الحدث، لذا لم يتغير حدثك.",
+    invite_not_sent_toast: "تم حفظ الحدث. لم يتم إرسال أي دعوات.",
+    invite_cancel_not_sent_toast: "لم يتم إرسال أي إشعارات إلغاء.",
+    invite_reply_not_sent_toast: "تم حفظ ردك. لم يتم إخطار المنظم.",
     invite_card_reply_sent: "تم إرسال ردك إلى المنظم.",
     invite_card_reply_send_failed: "تم حفظ ردك لكن لم يتم إرساله.",
     invite_card_guests: "الضيوف",

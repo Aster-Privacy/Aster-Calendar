@@ -281,7 +281,7 @@ describe("send_reply", () => {
       language: "en-US",
     });
 
-    expect(ok).toBe(true);
+    expect(ok).toBe("sent");
 
     const email = queue_email.mock.calls[0][0] as QueuedEmail;
 
@@ -308,7 +308,7 @@ describe("send_reply", () => {
       language: "en-US",
     });
 
-    expect(ok).toBe(false);
+    expect(ok).toBe("failed");
     expect(queue_email).not.toHaveBeenCalled();
   });
 
@@ -323,7 +323,7 @@ describe("send_reply", () => {
       language: "en-US",
     });
 
-    expect(ok).toBe(true);
+    expect(ok).toBe("sent");
 
     const email = queue_email.mock.calls[0][0] as QueuedEmail;
 

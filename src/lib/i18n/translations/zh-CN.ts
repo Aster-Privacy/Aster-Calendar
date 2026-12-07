@@ -10852,6 +10852,9 @@ export const zh_CN = {
     invite_card_reply_unchanged: "此回复未更改您的日程。",
     invite_card_update_unmatched:
       "此消息并非来自此日程的组织者，因此您的日程未更改。",
+    invite_not_sent_toast: "日程已保存，未发送邀请。",
+    invite_cancel_not_sent_toast: "未发送取消通知。",
+    invite_reply_not_sent_toast: "您的答复已保存，未通知组织者。",
     invite_card_reply_sent: "您的答复已发送给组织者。",
     invite_card_reply_send_failed: "您的答复已保存，但未能发送。",
     invite_card_guests: "宾客",

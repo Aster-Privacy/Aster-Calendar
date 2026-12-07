@@ -12377,6 +12377,9 @@ export const fr = {
       "Cette réponse n'a pas modifié votre événement.",
     invite_card_update_unmatched:
       "Ce message ne provient pas de l'organisateur de cet événement, votre événement n'a donc pas été modifié.",
+    invite_not_sent_toast: "L'événement est enregistré. Aucune invitation n'a été envoyée.",
+    invite_cancel_not_sent_toast: "Aucun avis d'annulation n'a été envoyé.",
+    invite_reply_not_sent_toast: "Votre réponse est enregistrée. L'organisateur n'a pas été prévenu.",
     invite_card_reply_sent: "Votre réponse a été envoyée à l'organisateur.",
     invite_card_reply_send_failed:
       "Votre réponse a été enregistrée mais n'a pas été envoyée.",
