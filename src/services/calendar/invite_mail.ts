@@ -225,6 +225,20 @@ async function guest_consent(
   return ensure_post_quantum_consent(internal, sender_email);
 }
 
+function allows_downgrade(
+  consent: PostQuantumConsent,
+  address: string,
+): boolean {
+  const target = address.trim().toLowerCase();
+
+  return (
+    consent.allow_non_post_quantum &&
+    (consent.confirmed ?? []).some(
+      (confirmed) => confirmed.trim().toLowerCase() === target,
+    )
+  );
+}
+
 async function send_one(
   to: string,
   subject: string,
@@ -357,7 +371,7 @@ export async function send_invitations(
       subject,
       body,
       ics_attachment(ics, method),
-      consent.allow_non_post_quantum,
+      allows_downgrade(consent, guest.email),
       organizer.display_name ?? undefined,
       options.sender,
     );
@@ -502,7 +516,7 @@ export async function send_reply(
     t("calendar.invite_reply_subject", { response: label, title, range }),
     body,
     ics_attachment(ics, "REPLY"),
-    consent.allow_non_post_quantum,
+    allows_downgrade(consent, recipient),
     attendee.display_name ?? undefined,
     options.sender,
   );

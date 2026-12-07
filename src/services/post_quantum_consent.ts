@@ -32,6 +32,7 @@ export interface PostQuantumConsent {
   proceed: boolean;
   allow_non_post_quantum: boolean;
   blocked_by?: PostQuantumConsentBlock;
+  confirmed?: string[];
 }
 
 let prompt_handler: PostQuantumPromptHandler | null = null;
@@ -84,5 +85,7 @@ export async function ensure_post_quantum_consent(
     downgraded,
   );
 
-  return { proceed: allowed, allow_non_post_quantum: allowed };
+  return allowed
+    ? { proceed: true, allow_non_post_quantum: true, confirmed: missing }
+    : { proceed: false, allow_non_post_quantum: false };
 }

@@ -77,7 +77,11 @@ describe("ensure_post_quantum_consent", () => {
 
     expect(
       await ensure_post_quantum_consent(["a@astermail.org"], SENDER),
-    ).toEqual({ proceed: true, allow_non_post_quantum: true });
+    ).toEqual({
+      proceed: true,
+      allow_non_post_quantum: true,
+      confirmed: ["a@astermail.org"],
+    });
     expect(handler).toHaveBeenCalledWith(
       ["a@astermail.org"],
       ["a@astermail.org"],

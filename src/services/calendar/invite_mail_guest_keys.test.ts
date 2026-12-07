@@ -248,7 +248,22 @@ describe("guest keys on invitations", () => {
     expect(prompt).toHaveBeenCalledTimes(1);
     expect(prompt).toHaveBeenCalledWith(["friend@astermail.org"], []);
     expect(emails).toHaveLength(2);
-    expect(emails.every((email) => email.allow_non_post_quantum)).toBe(true);
+    expect(
+      emails.map((email) => [email.to[0], email.allow_non_post_quantum]),
+    ).toEqual([
+      ["friend@astermail.org", true],
+      ["pal@astermail.org", false],
+    ]);
+  });
+
+  it("downgrades a confirmed guest whatever the address case", async () => {
+    check_post_quantum_status.mockResolvedValue(
+      coverage({ missing: ["friend@astermail.org"] }),
+    );
+
+    const [email] = await invite(["Friend@AsterMail.org"]);
+
+    expect(email.allow_non_post_quantum).toBe(true);
   });
 
   it("sends nothing when the organizer declines the downgrade", async () => {
