@@ -9690,6 +9690,13 @@ export const pt = {
       "Move frequentemente mensagens de {{sender}} para {{category}}. Pretende fazê-lo automaticamente?",
   },
   auth: {
+    onboarding_address_label: "O seu endereço Aster",
+    onboarding_address_subtitle: "Escolha o endereço da sua conta Aster. Utiliza-o para iniciar sessão no Calendar e no Mail.",
+    notifications_private_note: "Pode escolher que notificações recebe a qualquer momento nas Definições.",
+    turn_on_notifications: "Ativar notificações",
+    password_requirements: "Requisitos da palavra-passe",
+    bring_calendar_start_empty: "Começar com um calendário vazio",
+    recovery_codes_only_way: "A Aster não consegue ver a sua palavra-passe nem ler o seu calendário. Se esquecer a palavra-passe, precisa destes códigos para recuperar a sua conta.",
     continue_with_app: "Continuar com {{app}}",
     sibling_waiting: "Confirme o início de sessão na janela que se abriu.",
     sibling_popup_blocked: "A janela de confirmação foi bloqueada. Permita janelas pop-up para este site e tente novamente.",
@@ -9802,7 +9809,7 @@ export const pt = {
     setting_up_account: "A configurar a sua conta",
     save_recovery_codes: "Guarde os seus códigos de recuperação",
     store_codes_safely:
-      "Guarde estes códigos em segurança. São a ÚNICA forma de recuperar a sua conta caso se esqueça da palavra-passe.",
+      "Guarde estes códigos num local seguro. São a única forma de recuperar a sua conta caso se esqueça da palavra-passe.",
     download_key: "Transferir chave",
     download_as_text: "Transferir como texto",
     recovery_download_failed: "A transferência falhou. Tente novamente.",
@@ -9815,14 +9822,16 @@ export const pt = {
     switch_domain: "Trocar domínio",
     sign_in_domain_hint:
       "Escolha o domínio do seu endereço. Se não tiver a certeza, qualquer uma das opções funciona.",
+    terms_footer_continue: "Ao continuar, confirma que leu e concorda com os seguintes documentos do Aster:",
     terms_footer_next:
       "Ao clicar em Seguinte acima, confirma que leu e concorda com os seguintes documentos do Aster:",
     create_a_password: "Crie uma palavra-passe",
     recommend_strong_password:
-      "Utilize pelo menos 8 caracteres. Uma palavra-passe mais longa com caracteres variados é mais forte.",
+      "Use pelo menos 12 carateres, com letras maiúsculas e minúsculas e um número.",
     downloading: "A transferir...",
     copy_key: "Copiar chave",
     copy_codes: "Copiar códigos",
+    copy_codes_to_clipboard: "Copiar para a área de transferência",
     password_recovery_email: "E-mail de recuperação da palavra-passe",
     recovery_email_step_desc:
       "Adicione um endereço de e-mail para poder voltar a aceder à sua conta caso perca os códigos de recuperação.",
@@ -9889,12 +9898,13 @@ export const pt = {
     password_max_length_register: "Utilize menos de 128 caracteres.",
     password_invalid_chars: "Utilize apenas caracteres padrão do teclado.",
     password_error_length: "Utilize 8 ou mais caracteres na sua palavra-passe.",
+    password_error_length_register: "Utilize 12 ou mais caracteres na sua palavra-passe.",
     complete_captcha_first:
       "Conclua a verificação de segurança para continuar.",
     password_error_uppercase: "Inclua pelo menos uma letra maiúscula.",
     password_error_lowercase: "Inclua pelo menos uma letra minúscula.",
     password_error_number: "Inclua pelo menos um número.",
-    password_rule_length: "Pelo menos 8 caracteres",
+    password_rule_length: "Pelo menos 12 caracteres",
     password_rule_case: "Letras maiúsculas e minúsculas",
     password_rule_number: "Pelo menos um número",
     passwords_match: "As palavras-passe coincidem",

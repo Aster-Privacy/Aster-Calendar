@@ -20,12 +20,17 @@
 import type { UseRegistrationReturn } from "@/components/register/hooks/use_registration";
 
 import {
-  ChevronRightIcon,
   DocumentArrowUpIcon,
+  LockClosedIcon,
 } from "@heroicons/react/24/outline";
 import { useRef, useState } from "react";
 
-import { SkipLink, StepShell } from "@/components/register/register_shared";
+import {
+  OnboardingNote,
+  OptionList,
+  SkipLink,
+  StepShell,
+} from "@/components/register/register_shared";
 import { set_pending_onboarding_import } from "@/lib/calendar_onboarding_import";
 
 interface RegisterStepBringCalendarProps {
@@ -33,22 +38,6 @@ interface RegisterStepBringCalendarProps {
 }
 
 const ICS_ACCEPT = ".ics,.ical,text/calendar";
-
-const LockIcon = () => (
-  <svg
-    className="h-3.5 w-3.5 flex-shrink-0"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    viewBox="0 0 24 24"
-  >
-    <path
-      d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
 
 export const RegisterStepBringCalendar = ({
   reg,
@@ -89,36 +78,26 @@ export const RegisterStepBringCalendar = ({
         type="file"
         onChange={handle_files}
       />
-      <div className="w-full overflow-hidden rounded-2xl bg-black/[0.05] dark:bg-white/[0.08]">
-        <button
-          className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--aster-hover)] disabled:cursor-default disabled:opacity-50"
-          disabled={is_busy}
-          type="button"
-          onClick={() => input_ref.current?.click()}
-        >
-          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white shadow-sm dark:bg-white/[0.08]">
-            <DocumentArrowUpIcon className="h-6 w-6 text-txt-primary" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold text-txt-primary">
-              {reg.t("auth.bring_calendar_import_label")}
-            </span>
-            <span className="block truncate text-xs text-txt-tertiary">
-              {reg.t("auth.bring_calendar_import_hint")}
-            </span>
-          </span>
-          <ChevronRightIcon className="h-4 w-4 flex-shrink-0 text-txt-muted rtl:-scale-x-100" />
-        </button>
-      </div>
+      <OptionList
+        items={[
+          {
+            id: "import_ics",
+            label: reg.t("auth.bring_calendar_import_label"),
+            description: reg.t("auth.bring_calendar_import_hint"),
+            icon: <DocumentArrowUpIcon />,
+            disabled: is_busy,
+            on_press: () => input_ref.current?.click(),
+          },
+        ]}
+      />
 
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-txt-muted">
-        <LockIcon />
-        <span>{reg.t("auth.bring_calendar_privacy_note")}</span>
-      </p>
+      <OnboardingNote className="mt-3" icon={<LockClosedIcon />}>
+        {reg.t("auth.bring_calendar_privacy_note")}
+      </OnboardingNote>
 
       <SkipLink
         disabled={is_busy}
-        label={reg.t("auth.skip_for_now")}
+        label={reg.t("auth.bring_calendar_start_empty")}
         on_click={() => void finish([])}
       />
     </StepShell>

@@ -92,6 +92,8 @@ import {
   on_vault_cleared,
 } from "@/services/crypto/memory_key_store";
 
+const PAGE_HIDE_BODY_LIMIT = 60 * 1024;
+
 export function use_preferences_provider() {
   const {
     vault,
@@ -843,6 +845,13 @@ export function use_preferences_provider() {
         return;
       }
 
+      const body = JSON.stringify({
+        encrypted_preferences: beacon_payload_ref.current.encrypted,
+        preferences_nonce: beacon_payload_ref.current.nonce,
+      });
+
+      if (body.length > PAGE_HIDE_BODY_LIMIT) return;
+
       const csrf = get_csrf_token_from_cookie();
       const headers: Record<string, string> = {
         "Content-Type": "application/json",
@@ -860,10 +869,7 @@ export function use_preferences_provider() {
         headers,
         credentials: "include",
         keepalive: true,
-        body: JSON.stringify({
-          encrypted_preferences: beacon_payload_ref.current.encrypted,
-          preferences_nonce: beacon_payload_ref.current.nonce,
-        }),
+        body,
       })
         .then(async (response) => {
           if (response.status !== 409) return;

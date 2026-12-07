@@ -9635,6 +9635,13 @@ export const pt_br = {
     forward_message_heading: "Encaminhar mensagem",
   },
   auth: {
+    onboarding_address_label: "Seu endereço Aster",
+    onboarding_address_subtitle: "Escolha o endereço da sua conta Aster. Você o usa para entrar no Calendar e no Mail.",
+    notifications_private_note: "Você pode escolher quais notificações receber a qualquer momento em Configurações.",
+    turn_on_notifications: "Ativar notificações",
+    password_requirements: "Requisitos da senha",
+    bring_calendar_start_empty: "Começar com um calendário vazio",
+    recovery_codes_only_way: "A Aster não consegue ver sua senha nem ler seu calendário. Se você esquecer sua senha, vai precisar destes códigos para recuperar sua conta.",
     continue_with_app: "Continuar com {{app}}",
     sibling_waiting: "Confirme o login na janela que foi aberta.",
     sibling_popup_blocked: "A janela de confirmação foi bloqueada. Permita pop-ups para este site e tente novamente.",
@@ -9743,7 +9750,7 @@ export const pt_br = {
     setting_up_account: "Configurando sua conta",
     save_recovery_codes: "Salve seus códigos de recuperação",
     store_codes_safely:
-      "Armazene estes códigos com segurança. Eles são a ÚNICA forma de recuperar sua conta caso você esqueça sua senha.",
+      "Guarde estes códigos em um local seguro. Eles são a única forma de recuperar sua conta caso você esqueça sua senha.",
     download_key: "Baixar chave",
     download_as_text: "Baixar como texto",
     recovery_download_failed: "Falha no download. Tente novamente.",
@@ -9756,14 +9763,16 @@ export const pt_br = {
     switch_domain: "Trocar domínio",
     sign_in_domain_hint:
       "Escolha o domínio do seu endereço. Se não tiver certeza, qualquer um funciona.",
+    terms_footer_continue: "Ao continuar, você confirma que leu e concorda com os seguintes documentos do Aster:",
     terms_footer_next:
       "Ao clicar em Avançar acima, você confirma que leu e concorda com os seguintes documentos do Aster:",
     create_a_password: "Crie uma senha",
     recommend_strong_password:
-      "Use pelo menos 8 caracteres. Uma senha mais longa com caracteres variados é mais forte.",
+      "Use pelo menos 12 caracteres, com letras maiúsculas e minúsculas e um número.",
     downloading: "Baixando...",
     copy_key: "Copiar chave",
     copy_codes: "Copiar códigos",
+    copy_codes_to_clipboard: "Copiar para a área de transferência",
     password_recovery_email: "E-mail de recuperação de senha",
     recovery_email_step_desc:
       "Adicione um endereço de e-mail para voltar a entrar na sua conta caso perca os códigos de recuperação.",
@@ -9830,12 +9839,13 @@ export const pt_br = {
     password_max_length_register: "Use menos de 128 caracteres.",
     password_invalid_chars: "Use apenas caracteres padrão do teclado.",
     password_error_length: "Use 8 caracteres ou mais na sua senha.",
+    password_error_length_register: "Use 12 caracteres ou mais na sua senha.",
     complete_captcha_first:
       "Conclua a verificação de segurança para continuar.",
     password_error_uppercase: "Inclua pelo menos uma letra maiúscula.",
     password_error_lowercase: "Inclua pelo menos uma letra minúscula.",
     password_error_number: "Inclua pelo menos um número.",
-    password_rule_length: "Pelo menos 8 caracteres",
+    password_rule_length: "Pelo menos 12 caracteres",
     password_rule_case: "Letras maiúsculas e minúsculas",
     password_rule_number: "Pelo menos um número",
     passwords_match: "As senhas coincidem",
