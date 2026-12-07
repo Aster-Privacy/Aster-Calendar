@@ -38,6 +38,7 @@ import {
 } from "@/pages/mail_panel/mail_panel_mini_month";
 import { is_read_only_panel_event } from "@/pages/mail_panel/mail_panel_event_view";
 import {
+  build_holiday_calendar_events,
   build_holiday_events,
   is_declined_by,
 } from "@/pages/mail_panel/mail_panel_sources";
@@ -297,5 +298,27 @@ describe("panel sources", () => {
       true,
     );
     expect(holidays.every((event) => event.is_all_day)).toBe(true);
+  });
+
+  it("builds holiday events for every chosen country", () => {
+    const start = new Date(2026, 11, 1);
+    const end = new Date(2026, 11, 31, 23, 59);
+    const events = build_holiday_calendar_events(
+      [
+        { region: "us", color: "" },
+        { region: "pt", color: "#123456" },
+      ],
+      start,
+      end,
+    );
+    const calendar_ids = new Set(events.map((event) => event.calendar_id));
+
+    expect(calendar_ids).toEqual(new Set(["__holidays__:us", "__holidays__:pt"]));
+    expect(
+      events
+        .filter((event) => event.calendar_id === "__holidays__:pt")
+        .every((event) => event.color === "#123456"),
+    ).toBe(true);
+    expect(build_holiday_calendar_events([], start, end)).toEqual([]);
   });
 });

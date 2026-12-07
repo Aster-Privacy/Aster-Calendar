@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import type { DecryptedCalendarEvent } from "@/types/calendar";
+import type { HolidayCalendar } from "@/services/calendar/holidays";
 
 import {
   BIRTHDAY_CALENDAR_ID,
@@ -27,9 +28,12 @@ import {
   is_birthday_kind,
 } from "@/services/calendar/birthdays";
 import {
-  HOLIDAY_CALENDAR_ID,
   HOLIDAY_COLOR,
   HOLIDAY_EVENT_PREFIX,
+  holiday_region_from_calendar_id,
+  holiday_region_from_event_id,
+  is_holiday_calendar_id,
+  sanitize_holiday_calendars,
 } from "@/services/calendar/holidays";
 import { BOOKING_EVENT_PREFIX } from "@/services/calendar/appointments";
 import { SUBSCRIPTION_EVENT_PREFIX } from "@/services/calendar/subscriptions";
@@ -40,6 +44,7 @@ export type EventColorOverrides = Record<string, string>;
 export interface DisplayColorPreferences {
   calendar_birthdays_color?: string;
   calendar_holidays_color?: string;
+  calendar_holiday_calendars?: readonly HolidayCalendar[];
   calendar_event_color_overrides?: EventColorOverrides;
 }
 
@@ -77,7 +82,23 @@ export function resolve_birthdays_color(
   return normalize_hex(prefs.calendar_birthdays_color) ?? BIRTHDAY_COLOR;
 }
 
-export function resolve_holidays_color(prefs: DisplayColorPreferences): string {
+export function resolve_holidays_color(
+  prefs: DisplayColorPreferences,
+  region?: string | null,
+): string {
+  const list = sanitize_holiday_calendars(prefs.calendar_holiday_calendars);
+  const entry = region
+    ? list.find((candidate) => candidate.region === region)
+    : list[0];
+
+  if (entry) {
+    return normalize_hex(entry.color) ?? HOLIDAY_COLOR;
+  }
+
+  if (list.length > 0) {
+    return HOLIDAY_COLOR;
+  }
+
   return normalize_hex(prefs.calendar_holidays_color) ?? HOLIDAY_COLOR;
 }
 
@@ -188,7 +209,6 @@ export function apply_display_colors<T extends DecryptedCalendarEvent>(
   prefs: DisplayColorPreferences,
 ): T[] {
   const birthdays_color = resolve_birthdays_color(prefs);
-  const holidays_color = resolve_holidays_color(prefs);
   const overrides = prefs.calendar_event_color_overrides;
 
   return events.map((event) => {
@@ -196,8 +216,12 @@ export function apply_display_colors<T extends DecryptedCalendarEvent>(
 
     if (event.calendar_id === BIRTHDAY_CALENDAR_ID) {
       color = birthdays_color;
-    } else if (event.calendar_id === HOLIDAY_CALENDAR_ID) {
-      color = holidays_color;
+    } else if (is_holiday_calendar_id(event.calendar_id)) {
+      color = resolve_holidays_color(
+        prefs,
+        holiday_region_from_calendar_id(event.calendar_id) ??
+          holiday_region_from_event_id(event.id),
+      );
     } else if (color === null && is_birthday_kind(event)) {
       color = birthdays_color;
     }

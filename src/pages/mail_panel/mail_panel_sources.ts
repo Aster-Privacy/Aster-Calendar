@@ -20,7 +20,10 @@
 //
 import type { DecryptedCalendarEvent } from "@/types/calendar";
 import type { BirthdaySource } from "@/services/calendar/birthdays";
-import type { HolidayRegion } from "@/services/calendar/holidays";
+import type {
+  HolidayCalendar,
+  HolidayRegion,
+} from "@/services/calendar/holidays";
 import type { IcsSubscription } from "@/services/calendar/subscriptions";
 
 import { end_of_day, start_of_day } from "@/components/calendar/calendar_utils";
@@ -32,10 +35,11 @@ import {
   birthdays_in_range,
 } from "@/services/calendar/birthdays";
 import {
-  HOLIDAY_CALENDAR_ID,
   HOLIDAY_COLOR,
   HOLIDAY_EVENT_PREFIX,
+  holiday_calendar_id,
   holidays_in_range,
+  shown_holiday_calendars,
 } from "@/services/calendar/holidays";
 import {
   try_fetch_subscription_events,
@@ -114,11 +118,21 @@ export function build_holiday_events(
   return holidays_in_range(region, view_start, view_end).map((holiday) =>
     all_day_event(
       `${HOLIDAY_EVENT_PREFIX}${region}-${start_of_day(holiday.date).toISOString().slice(0, 10)}-${holiday.title}`,
-      HOLIDAY_CALENDAR_ID,
+      holiday_calendar_id(region),
       normalize_hex(color) ?? HOLIDAY_COLOR,
       holiday.title,
       holiday.date,
     ),
+  );
+}
+
+export function build_holiday_calendar_events(
+  calendars: readonly HolidayCalendar[],
+  view_start: Date,
+  view_end: Date,
+): DecryptedCalendarEvent[] {
+  return shown_holiday_calendars(calendars).flatMap(({ region, color }) =>
+    build_holiday_events(region, view_start, view_end, color),
   );
 }
 

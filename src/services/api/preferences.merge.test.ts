@@ -28,6 +28,67 @@ import {
 } from "./preferences";
 
 describe("build_merged_preferences", () => {
+  it("turns a single saved holiday country into a one-item list", () => {
+    const server: Record<string, unknown> = {
+      ...DEFAULT_PREFERENCES,
+      calendar_holiday_region: "uk",
+      calendar_holidays_color: "#123456",
+    };
+
+    delete server.calendar_holiday_calendars;
+
+    const merged = build_merged_preferences(server, null);
+
+    expect(merged.calendar_holiday_calendars).toEqual([
+      { region: "uk", color: "#123456" },
+    ]);
+    expect(merged.calendar_holiday_region).toBe("uk");
+  });
+
+  it("keeps every holiday country when an older app changed the first one", () => {
+    const server: Record<string, unknown> = {
+      ...DEFAULT_PREFERENCES,
+      calendar_holiday_calendars: [
+        { region: "us", color: "" },
+        { region: "pt", color: "#654321" },
+      ],
+      calendar_holiday_region: "de",
+      calendar_holidays_color: "",
+    };
+
+    const merged = build_merged_preferences(server, null);
+
+    expect(merged.calendar_holiday_calendars).toEqual([
+      { region: "de", color: "" },
+      { region: "pt", color: "#654321" },
+    ]);
+    expect(merged.calendar_holiday_region).toBe("de");
+  });
+
+  it("restores the holiday list from the cache when a server blob lost it", () => {
+    const cached: UserPreferences = {
+      ...DEFAULT_PREFERENCES,
+      calendar_holiday_calendars: [
+        { region: "us", color: "" },
+        { region: "gr", color: "" },
+      ],
+      calendar_holiday_region: "us",
+    };
+    const server: Record<string, unknown> = {
+      ...DEFAULT_PREFERENCES,
+      calendar_holiday_region: "us",
+    };
+
+    delete server.calendar_holiday_calendars;
+
+    const merged = build_merged_preferences(server, cached);
+
+    expect(merged.calendar_holiday_calendars).toEqual([
+      { region: "us", color: "" },
+      { region: "gr", color: "" },
+    ]);
+  });
+
   it("keeps the cached value when a stale client dropped the key from the server blob", () => {
     const cached: UserPreferences = {
       ...DEFAULT_PREFERENCES,

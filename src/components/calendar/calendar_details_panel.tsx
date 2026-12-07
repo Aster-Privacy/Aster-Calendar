@@ -64,7 +64,11 @@ import { use_synthetic_calendar_display } from "@/hooks/use_synthetic_calendar_d
 import { use_should_reduce_motion } from "@/provider";
 import { format_time } from "@/utils/date_format";
 import { calendar_now } from "@/services/calendar/view_zone";
-import { is_holiday_event } from "@/services/calendar/holidays";
+import {
+  holiday_calendar_label,
+  holiday_region_from_event_id,
+  is_holiday_event,
+} from "@/services/calendar/holidays";
 import { is_event_organizer, same_address } from "@/services/calendar/itip";
 import {
   is_own_address,
@@ -474,7 +478,7 @@ export function CalendarDetailsPanel({
     const calendar_name = is_birthday_kind(event)
       ? birthdays_name
       : is_holiday_event(event)
-        ? t("calendar.settings_holidays")
+        ? holiday_calendar_label(holiday_region_from_event_id(event.id), t)
         : (calendar_by_id.get(event.calendar_id)?.name ??
           t("calendar.calendar"));
     const kind_label =

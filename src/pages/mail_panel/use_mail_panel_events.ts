@@ -28,7 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   build_birthday_events,
-  build_holiday_events,
+  build_holiday_calendar_events,
   expand_subscription_events,
   is_declined_by,
   load_birthday_sources,
@@ -334,8 +334,7 @@ export function use_mail_panel_events(range_start: Date, range_end: Date) {
     };
   }, [has_loaded, show_birthdays, account_id]);
 
-  const holiday_region = preferences.calendar_holiday_region ?? "none";
-  const holidays_color = preferences.calendar_holidays_color;
+  const holiday_calendars = preferences.calendar_holiday_calendars;
   const birthdays_color = preferences.calendar_birthdays_color;
   const show_declined = preferences.calendar_show_declined_events !== false;
 
@@ -365,11 +364,10 @@ export function use_mail_panel_events(range_start: Date, range_end: Date) {
 
     return own
       .concat(
-        build_holiday_events(
-          holiday_region,
+        build_holiday_calendar_events(
+          holiday_calendars ?? [],
           view_start,
           view_end,
-          holidays_color,
         ),
       )
       .concat(
@@ -392,8 +390,7 @@ export function use_mail_panel_events(range_start: Date, range_end: Date) {
     self_email,
     own_addresses_version,
     subscription_raw,
-    holiday_region,
-    holidays_color,
+    holiday_calendars,
     birthday_sources,
     birthdays_color,
     t,

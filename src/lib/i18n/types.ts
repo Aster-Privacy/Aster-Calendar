@@ -443,6 +443,12 @@ export interface CalendarTranslations {
   holiday_region_pt: string;
   holiday_region_br: string;
   holiday_region_in: string;
+  holiday_region_es: string;
+  holiday_region_it: string;
+  holiday_region_gr: string;
+  holiday_calendar_name: string;
+  holiday_add_country: string;
+  holiday_remove_country: string;
   settings_day_split: string;
   settings_day_split_desc: string;
   settings_info_day_split: string;

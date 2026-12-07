@@ -23,6 +23,7 @@ import type { IcsSubscription } from "@/services/calendar/subscriptions";
 
 import { get_derived_encryption_key } from "@/services/crypto/memory_key_store";
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
+import { holiday_calendar_id } from "@/services/calendar/holidays";
 import {
   CALENDAR_VISIBILITY_PREFIX,
   scoped_get,
@@ -46,7 +47,7 @@ export type ShowOnlyTarget =
   | { kind: "calendar"; id: string }
   | { kind: "subscription"; id: string }
   | { kind: "birthdays" }
-  | { kind: "holidays" };
+  | { kind: "holidays"; region?: string };
 
 const STORAGE_PREFIX = CALENDAR_VISIBILITY_PREFIX;
 const LEGACY_PLAIN_PREFIX = "aster_calendar_visibility:";
@@ -343,6 +344,36 @@ export function set_subscription_hidden(
   };
 }
 
+export function is_holiday_calendar_hidden(
+  visibility: LocalVisibility,
+  region: string,
+): boolean {
+  return (
+    visibility.holidays_hidden ||
+    visibility.hidden_calendar_ids.includes(holiday_calendar_id(region))
+  );
+}
+
+export function set_holiday_calendar_hidden(
+  visibility: LocalVisibility,
+  region: string,
+  hidden: boolean,
+  all_regions: readonly string[],
+): LocalVisibility {
+  const expanded = visibility.holidays_hidden
+    ? all_regions.reduce(
+        (ids, entry) => with_id(ids, holiday_calendar_id(entry), true),
+        visibility.hidden_calendar_ids,
+      )
+    : visibility.hidden_calendar_ids;
+
+  return {
+    ...visibility,
+    holidays_hidden: false,
+    hidden_calendar_ids: with_id(expanded, holiday_calendar_id(region), hidden),
+  };
+}
+
 export function show_only_visibility(
   target: ShowOnlyTarget,
   calendar_ids: string[],
@@ -350,7 +381,13 @@ export function show_only_visibility(
 ): LocalVisibility {
   return {
     hidden_calendar_ids: calendar_ids.filter(
-      (id) => !(target.kind === "calendar" && target.id === id),
+      (id) =>
+        !(target.kind === "calendar" && target.id === id) &&
+        !(
+          target.kind === "holidays" &&
+          target.region !== undefined &&
+          holiday_calendar_id(target.region) === id
+        ),
     ),
     hidden_subscription_ids: subscription_ids.filter(
       (id) => !(target.kind === "subscription" && target.id === id),

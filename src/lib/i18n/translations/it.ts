@@ -11355,7 +11355,7 @@ export const it = {
     go_to_date_title: "Vai alla data",
     go_to_date_action: "Vai",
     settings_holidays: "Festività",
-    settings_holidays_desc: "Mostra le festività di una regione",
+    settings_holidays_desc: "Mostra le festività di uno o più paesi",
     settings_info_holidays:
       "Aggiunge le festività della regione al calendario come voci di giornata intera in sola lettura.",
     holiday_region_us: "Stati Uniti",
@@ -11367,6 +11367,12 @@ export const it = {
     holiday_region_pt: "Portogallo",
     holiday_region_br: "Brasile",
     holiday_region_in: "India",
+    holiday_region_es: "Spagna",
+    holiday_region_it: "Italia",
+    holiday_region_gr: "Grecia",
+    holiday_calendar_name: "Festività: {{ country }}",
+    holiday_add_country: "Aggiungi paese",
+    holiday_remove_country: "Rimuovi festività: {{ country }}",
     settings_day_split: "Vista giorno affiancata",
     settings_day_split_desc:
       "Mostra ogni calendario in una colonna separata nella vista giorno",

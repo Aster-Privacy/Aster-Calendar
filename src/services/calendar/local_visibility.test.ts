@@ -47,12 +47,14 @@ import {
   apply_calendar_visibility,
   apply_subscription_visibility,
   forget_local_visibility_cache,
+  is_holiday_calendar_hidden,
   is_local_visibility_loaded,
   load_local_visibility,
   parse_local_visibility,
   read_local_visibility,
   seed_local_visibility,
   set_calendar_hidden,
+  set_holiday_calendar_hidden,
   set_subscription_hidden,
   show_only_visibility,
   subscribe_local_visibility,
@@ -380,5 +382,58 @@ describe("local calendar visibility filtering", () => {
       { id: "team", hidden: false },
       { id: "sports", hidden: true },
     ]);
+  });
+});
+
+describe("holiday calendar visibility", () => {
+  it("hides and shows one country at a time", () => {
+    const hidden = set_holiday_calendar_hidden(EMPTY, "pt", true, ["us", "pt"]);
+
+    expect(hidden.hidden_calendar_ids).toEqual(["__holidays__:pt"]);
+    expect(is_holiday_calendar_hidden(hidden, "pt")).toBe(true);
+    expect(is_holiday_calendar_hidden(hidden, "us")).toBe(false);
+
+    const shown = set_holiday_calendar_hidden(hidden, "pt", false, [
+      "us",
+      "pt",
+    ]);
+
+    expect(shown).toEqual(EMPTY);
+  });
+
+  it("treats the older all-holidays switch as hiding every country", () => {
+    const legacy = { ...EMPTY, holidays_hidden: true };
+
+    expect(is_holiday_calendar_hidden(legacy, "us")).toBe(true);
+    expect(is_holiday_calendar_hidden(legacy, "pt")).toBe(true);
+
+    const next = set_holiday_calendar_hidden(legacy, "us", false, ["us", "pt"]);
+
+    expect(next.holidays_hidden).toBe(false);
+    expect(is_holiday_calendar_hidden(next, "us")).toBe(false);
+    expect(is_holiday_calendar_hidden(next, "pt")).toBe(true);
+  });
+
+  it("shows only one holiday country", () => {
+    expect(
+      show_only_visibility(
+        { kind: "holidays", region: "pt" },
+        ["work", "__holidays__:us", "__holidays__:pt"],
+        ["team"],
+      ),
+    ).toEqual({
+      hidden_calendar_ids: ["work", "__holidays__:us"],
+      hidden_subscription_ids: ["team"],
+      birthdays_hidden: true,
+      holidays_hidden: false,
+    });
+  });
+
+  it("keeps hidden holiday countries across a reload", () => {
+    const visibility = set_holiday_calendar_hidden(EMPTY, "us", true, ["us"]);
+
+    expect(parse_local_visibility(JSON.stringify(visibility))).toEqual(
+      visibility,
+    );
   });
 });

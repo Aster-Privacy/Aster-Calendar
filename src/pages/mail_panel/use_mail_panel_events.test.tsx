@@ -58,7 +58,7 @@ vi.mock("@/services/calendar/birthdays", () => ({
 
 vi.mock("@/pages/mail_panel/mail_panel_sources", () => ({
   build_birthday_events: () => [],
-  build_holiday_events: () => [],
+  build_holiday_calendar_events: () => [],
   expand_subscription_events: () => [],
   is_declined_by: () => false,
   load_birthday_sources: async () => [],

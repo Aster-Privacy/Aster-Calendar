@@ -23,6 +23,10 @@ import type { CustomCategoryRule } from "@/data/category_catalog";
 import type { LanguageCode } from "@/lib/i18n/types";
 import type { ScheduleRange } from "@/services/calendar/schedule_range";
 import type { WorkingWeek } from "@/services/calendar/working_location";
+import type {
+  HolidayCalendar,
+  HolidayRegion,
+} from "@/services/calendar/holidays";
 
 import { api_client } from "./client";
 
@@ -55,6 +59,10 @@ import {
   resolve_schedule_range,
 } from "@/services/calendar/schedule_range";
 import { sanitize_tag_colors } from "@/services/calendar/tag_colors";
+import {
+  holiday_calendar_preferences,
+  resolve_holiday_calendars,
+} from "@/services/calendar/holidays";
 import {
   EMPTY_WORKING_WEEK,
   normalize_working_week,
@@ -297,8 +305,8 @@ export interface UserPreferences {
   calendar_notifications_mode: "off" | "alerts" | "desktop";
   calendar_notification_sound: boolean;
   calendar_notify_only_accepted: boolean;
-  calendar_holiday_region:
-    "none" | "us" | "uk" | "de" | "fr" | "ca" | "au" | "pt" | "br" | "in";
+  calendar_holiday_region: HolidayRegion;
+  calendar_holiday_calendars: HolidayCalendar[];
   calendar_day_split_by_calendar: boolean;
   calendar_show_birthdays: boolean;
   calendar_birthdays_hidden: boolean;
@@ -782,6 +790,7 @@ export const CACHEABLE_PREFERENCE_KEYS: readonly (keyof UserPreferences)[] = [
   "calendar_notification_sound",
   "calendar_notify_only_accepted",
   "calendar_holiday_region",
+  "calendar_holiday_calendars",
   "calendar_day_split_by_calendar",
   "calendar_show_birthdays",
   "calendar_birthdays_hidden",
@@ -1142,6 +1151,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   calendar_notification_sound: false,
   calendar_notify_only_accepted: false,
   calendar_holiday_region: "none",
+  calendar_holiday_calendars: [],
   calendar_day_split_by_calendar: false,
   calendar_show_birthdays: false,
   calendar_birthdays_hidden: false,
@@ -1495,6 +1505,10 @@ export function build_merged_preferences(
   );
 
   merged.calendar_tag_colors = sanitize_tag_colors(merged.calendar_tag_colors);
+  Object.assign(
+    merged,
+    holiday_calendar_preferences(resolve_holiday_calendars(merged)),
+  );
   merged.calendar_busy_feed_calendars = sanitize_busy_feed_calendars(
     merged.calendar_busy_feed_calendars,
   );

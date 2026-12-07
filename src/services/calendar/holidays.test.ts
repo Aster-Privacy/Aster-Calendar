@@ -20,7 +20,22 @@
 //
 import { describe, expect, it } from "vitest";
 
-import { holidays_in_range } from "@/services/calendar/holidays";
+import {
+  HOLIDAY_CALENDAR_ID,
+  HOLIDAY_COUNTRIES,
+  MAX_HOLIDAY_CALENDARS,
+  holiday_calendar_id,
+  holiday_calendar_label,
+  holiday_calendar_preferences,
+  holiday_region_from_calendar_id,
+  holiday_region_from_event_id,
+  holidays_in_range,
+  is_holiday_calendar_id,
+  is_holiday_country,
+  resolve_holiday_calendars,
+  sanitize_holiday_calendars,
+  shown_holiday_calendars,
+} from "@/services/calendar/holidays";
 
 function find(
   region: Parameters<typeof holidays_in_range>[0],
@@ -184,5 +199,273 @@ describe("holidays_in_range", () => {
 
     expect(december).toHaveLength(1);
     expect(december[0].title).toBe("Christmas Day");
+  });
+});
+
+describe("added countries", () => {
+  it("computes Spanish national holidays", () => {
+    expect(find("es", 2026, "Viernes Santo")?.date.getMonth()).toBe(3);
+    expect(find("es", 2026, "Viernes Santo")?.date.getDate()).toBe(3);
+    expect(find("es", 2026, "Fiesta Nacional de España")?.date.getDate()).toBe(
+      12,
+    );
+  });
+
+  it("adds San Francesco to Italy from 2026 only", () => {
+    expect(find("it", 2026, "Lunedì dell'Angelo")?.date.getDate()).toBe(6);
+    expect(find("it", 2026, "San Francesco d'Assisi")).toBeDefined();
+    expect(find("it", 2025, "San Francesco d'Assisi")).toBeUndefined();
+  });
+
+  it("uses Orthodox Easter for Greece", () => {
+    const easter = find("gr", 2026, "Κυριακή του Πάσχα");
+
+    expect(easter?.date.getMonth()).toBe(3);
+    expect(easter?.date.getDate()).toBe(12);
+    expect(find("gr", 2026, "Καθαρά Δευτέρα")?.date.getMonth()).toBe(1);
+    expect(find("gr", 2026, "Καθαρά Δευτέρα")?.date.getDate()).toBe(23);
+  });
+
+  it("returns holidays for every listed country", () => {
+    for (const region of HOLIDAY_COUNTRIES) {
+      expect(
+        holidays_in_range(region, new Date(2026, 0, 1), new Date(2026, 11, 31))
+          .length,
+      ).toBeGreaterThan(5);
+    }
+  });
+});
+
+describe("holiday calendar ids", () => {
+  it("round-trips a region through the calendar id", () => {
+    expect(holiday_calendar_id("us")).toBe("__holidays__:us");
+    expect(holiday_region_from_calendar_id("__holidays__:gr")).toBe("gr");
+    expect(holiday_region_from_calendar_id(HOLIDAY_CALENDAR_ID)).toBeNull();
+    expect(holiday_region_from_calendar_id("cal-1")).toBeNull();
+  });
+
+  it("recognizes legacy and per-country ids", () => {
+    expect(is_holiday_calendar_id(HOLIDAY_CALENDAR_ID)).toBe(true);
+    expect(is_holiday_calendar_id("__holidays__:de")).toBe(true);
+    expect(is_holiday_calendar_id("__birthdays__")).toBe(false);
+  });
+
+  it("reads the region from a holiday event id", () => {
+    expect(holiday_region_from_event_id("holiday-pt-2026-12-25-Natal")).toBe(
+      "pt",
+    );
+    expect(holiday_region_from_event_id("birthday-1-2026-01-01")).toBeNull();
+  });
+
+  it("labels a calendar with its country", () => {
+    const t = (key: string, params?: Record<string, string | number>) =>
+      params ? `${key}(${params.country})` : key;
+
+    expect(holiday_calendar_label("us", t)).toBe(
+      "calendar.holiday_calendar_name(calendar.holiday_region_us)",
+    );
+    expect(holiday_calendar_label("zz", t)).toBe("calendar.settings_holidays");
+    expect(holiday_calendar_label(null, t)).toBe("calendar.settings_holidays");
+  });
+
+  it("knows only the shipped countries", () => {
+    expect(is_holiday_country("us")).toBe(true);
+    expect(is_holiday_country("none")).toBe(false);
+    expect(is_holiday_country("zz")).toBe(false);
+  });
+});
+
+describe("sanitize_holiday_calendars", () => {
+  it("drops duplicates, bad entries, and bad colors", () => {
+    expect(
+      sanitize_holiday_calendars([
+        { region: "us", color: "#ABCDEF" },
+        { region: "us", color: "#000000" },
+        { region: "none", color: "" },
+        { region: "US!", color: "" },
+        { region: "de", color: "red" },
+        "uk",
+        null,
+      ]),
+    ).toEqual([
+      { region: "us", color: "#abcdef" },
+      { region: "de", color: "" },
+    ]);
+  });
+
+  it("returns an empty list for anything that is not an array", () => {
+    expect(sanitize_holiday_calendars(undefined)).toEqual([]);
+    expect(sanitize_holiday_calendars({ region: "us" })).toEqual([]);
+  });
+
+  it("keeps countries this version does not know yet", () => {
+    expect(sanitize_holiday_calendars([{ region: "jp", color: "" }])).toEqual([
+      { region: "jp", color: "" },
+    ]);
+    expect(shown_holiday_calendars([{ region: "jp", color: "" }])).toEqual([]);
+  });
+
+  it("caps the list length", () => {
+    const many = Array.from({ length: 40 }, (_, index) => ({
+      region: `a${String.fromCharCode(97 + (index % 26))}${String.fromCharCode(97 + Math.floor(index / 26))}`,
+      color: "",
+    }));
+
+    expect(sanitize_holiday_calendars(many)).toHaveLength(
+      MAX_HOLIDAY_CALENDARS,
+    );
+  });
+});
+
+describe("resolve_holiday_calendars", () => {
+  it("keeps the list when the older single country is absent", () => {
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_calendars: [
+          { region: "us", color: "" },
+          { region: "pt", color: "" },
+        ],
+      }),
+    ).toEqual([
+      { region: "us", color: "" },
+      { region: "pt", color: "" },
+    ]);
+  });
+
+  it("migrates a single legacy country into the list", () => {
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_region: "us",
+        calendar_holidays_color: "#112233",
+      }),
+    ).toEqual([{ region: "us", color: "#112233" }]);
+  });
+
+  it("returns nothing when holidays were never turned on", () => {
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_region: "none",
+        calendar_holidays_color: "",
+      }),
+    ).toEqual([]);
+    expect(resolve_holiday_calendars({})).toEqual([]);
+  });
+
+  it("keeps a list that matches the legacy mirror", () => {
+    const list = [
+      { region: "us", color: "" },
+      { region: "pt", color: "#123456" },
+    ];
+
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_calendars: list,
+        calendar_holiday_region: "us",
+        calendar_holidays_color: "",
+      }),
+    ).toEqual(list);
+  });
+
+  it("follows an older app that switched the country", () => {
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_calendars: [
+          { region: "us", color: "" },
+          { region: "pt", color: "" },
+        ],
+        calendar_holiday_region: "uk",
+        calendar_holidays_color: "#654321",
+      }),
+    ).toEqual([
+      { region: "uk", color: "#654321" },
+      { region: "pt", color: "" },
+    ]);
+  });
+
+  it("moves a country an older app picked from the list to the front", () => {
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_calendars: [
+          { region: "us", color: "" },
+          { region: "pt", color: "#123456" },
+        ],
+        calendar_holiday_region: "pt",
+        calendar_holidays_color: "#123456",
+      }),
+    ).toEqual([
+      { region: "pt", color: "#123456" },
+      { region: "us", color: "" },
+    ]);
+  });
+
+  it("drops only the first country when an older app turns holidays off", () => {
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_calendars: [
+          { region: "us", color: "" },
+          { region: "pt", color: "" },
+        ],
+        calendar_holiday_region: "none",
+        calendar_holidays_color: "",
+      }),
+    ).toEqual([{ region: "pt", color: "" }]);
+  });
+
+  it("applies a color an older app changed", () => {
+    expect(
+      resolve_holiday_calendars({
+        calendar_holiday_calendars: [
+          { region: "us", color: "" },
+          { region: "pt", color: "" },
+        ],
+        calendar_holiday_region: "us",
+        calendar_holidays_color: "#abcdef",
+      }),
+    ).toEqual([
+      { region: "us", color: "#abcdef" },
+      { region: "pt", color: "" },
+    ]);
+  });
+
+  it("is stable when resolved twice", () => {
+    const prefs = {
+      calendar_holiday_calendars: [
+        { region: "us", color: "" },
+        { region: "jp", color: "" },
+      ],
+      calendar_holiday_region: "de",
+      calendar_holidays_color: "",
+    };
+    const once = holiday_calendar_preferences(resolve_holiday_calendars(prefs));
+
+    expect(resolve_holiday_calendars(once)).toEqual(
+      once.calendar_holiday_calendars,
+    );
+  });
+});
+
+describe("holiday_calendar_preferences", () => {
+  it("mirrors the first country into the legacy keys", () => {
+    expect(
+      holiday_calendar_preferences([
+        { region: "gr", color: "#0b8043" },
+        { region: "us", color: "" },
+      ]),
+    ).toEqual({
+      calendar_holiday_calendars: [
+        { region: "gr", color: "#0b8043" },
+        { region: "us", color: "" },
+      ],
+      calendar_holiday_region: "gr",
+      calendar_holidays_color: "#0b8043",
+    });
+  });
+
+  it("writes none when the list is empty", () => {
+    expect(holiday_calendar_preferences([])).toEqual({
+      calendar_holiday_calendars: [],
+      calendar_holiday_region: "none",
+      calendar_holidays_color: "",
+    });
   });
 });

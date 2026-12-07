@@ -11515,7 +11515,7 @@ export const pl = {
     go_to_date_title: "Przejdź do daty",
     go_to_date_action: "Przejdź",
     settings_holidays: "Święta",
-    settings_holidays_desc: "Pokaż dni wolne dla regionu",
+    settings_holidays_desc: "Pokaż dni wolne dla jednego lub kilku krajów",
     settings_info_holidays:
       "Dodaje dni wolne regionu jako całoroczne wpisy tylko do odczytu.",
     holiday_region_us: "Stany Zjednoczone",
@@ -11527,6 +11527,12 @@ export const pl = {
     holiday_region_pt: "Portugalia",
     holiday_region_br: "Brazylia",
     holiday_region_in: "Indie",
+    holiday_region_es: "Hiszpania",
+    holiday_region_it: "Włochy",
+    holiday_region_gr: "Grecja",
+    holiday_calendar_name: "Święta: {{ country }}",
+    holiday_add_country: "Dodaj kraj",
+    holiday_remove_country: "Usuń święta: {{ country }}",
     settings_day_split: "Widok dnia obok siebie",
     settings_day_split_desc:
       "Pokaż każdy kalendarz w osobnej kolumnie w widoku dnia",

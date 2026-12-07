@@ -18,8 +18,52 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import type { TranslationKey } from "@/lib/i18n";
+
 export type HolidayRegion =
-  "none" | "us" | "uk" | "de" | "fr" | "ca" | "au" | "pt" | "br" | "in";
+  | "none"
+  | "us"
+  | "uk"
+  | "de"
+  | "fr"
+  | "ca"
+  | "au"
+  | "pt"
+  | "br"
+  | "es"
+  | "it"
+  | "gr"
+  | "in";
+
+export type HolidayCountry = Exclude<HolidayRegion, "none">;
+
+export const HOLIDAY_COUNTRIES: readonly HolidayCountry[] = [
+  "us",
+  "uk",
+  "de",
+  "fr",
+  "ca",
+  "au",
+  "pt",
+  "br",
+  "es",
+  "it",
+  "gr",
+  "in",
+];
+
+export const MAX_HOLIDAY_CALENDARS = 32;
+
+export interface HolidayCalendar {
+  region: string;
+  color: string;
+}
+
+const REGION_CODE = /^[a-z]{2,4}$/;
+
+function is_region_code(value: unknown): value is string {
+  return typeof value === "string" && value !== "none" && REGION_CODE.test(value);
+}
 
 export interface Holiday {
   date: Date;
@@ -29,6 +73,65 @@ export interface Holiday {
 export const HOLIDAY_EVENT_PREFIX = "holiday-";
 export const HOLIDAY_CALENDAR_ID = "__holidays__";
 export const HOLIDAY_COLOR = "#0b8043";
+export const HOLIDAY_CALENDAR_ID_PREFIX = `${HOLIDAY_CALENDAR_ID}:`;
+
+export function is_holiday_country(value: unknown): value is HolidayCountry {
+  return (
+    typeof value === "string" &&
+    (HOLIDAY_COUNTRIES as readonly string[]).includes(value)
+  );
+}
+
+export function holiday_country_key(region: HolidayCountry): TranslationKey {
+  return `calendar.holiday_region_${region}` as TranslationKey;
+}
+
+export function holiday_calendar_label(
+  region: string | null,
+  t: (key: TranslationKey, params?: Record<string, string | number>) => string,
+): string {
+  if (!region || !is_holiday_country(region)) {
+    return t("calendar.settings_holidays");
+  }
+
+  return t("calendar.holiday_calendar_name", {
+    country: t(holiday_country_key(region)),
+  });
+}
+
+export function holiday_calendar_id(region: string): string {
+  return `${HOLIDAY_CALENDAR_ID_PREFIX}${region}`;
+}
+
+export function is_holiday_calendar_id(calendar_id: string): boolean {
+  return (
+    calendar_id === HOLIDAY_CALENDAR_ID ||
+    calendar_id.startsWith(HOLIDAY_CALENDAR_ID_PREFIX)
+  );
+}
+
+export function holiday_region_from_calendar_id(
+  calendar_id: string,
+): HolidayCountry | null {
+  if (!calendar_id.startsWith(HOLIDAY_CALENDAR_ID_PREFIX)) {
+    return null;
+  }
+  const region = calendar_id.slice(HOLIDAY_CALENDAR_ID_PREFIX.length);
+
+  return is_holiday_country(region) ? region : null;
+}
+
+export function holiday_region_from_event_id(
+  event_id: string,
+): HolidayCountry | null {
+  if (!event_id.startsWith(HOLIDAY_EVENT_PREFIX)) {
+    return null;
+  }
+  const rest = event_id.slice(HOLIDAY_EVENT_PREFIX.length);
+  const region = rest.slice(0, rest.indexOf("-"));
+
+  return is_holiday_country(region) ? region : null;
+}
 
 function easter_sunday(year: number): Date {
   const a = year % 19;
@@ -47,6 +150,19 @@ function easter_sunday(year: number): Date {
   const day = ((h + l - 7 * m + 114) % 31) + 1;
 
   return new Date(year, month - 1, day);
+}
+
+function orthodox_easter_sunday(year: number): Date {
+  const a = year % 4;
+  const b = year % 7;
+  const c = year % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31);
+  const day = ((d + e + 114) % 31) + 1;
+  const julian_shift = Math.floor(year / 100) - Math.floor(year / 400) - 2;
+
+  return new Date(year, month - 1, day + julian_shift);
 }
 
 function offset(base: Date, days: number): Date {
@@ -260,6 +376,56 @@ function holidays_for_year(region: HolidayRegion, year: number): Holiday[] {
         { date: new Date(year, 10, 20), title: "Consciência Negra" },
         { date: new Date(year, 11, 25), title: "Natal" },
       ];
+    case "es":
+      return [
+        { date: new Date(year, 0, 1), title: "Año Nuevo" },
+        { date: new Date(year, 0, 6), title: "Epifanía del Señor" },
+        { date: offset(easter, -2), title: "Viernes Santo" },
+        { date: new Date(year, 4, 1), title: "Fiesta del Trabajo" },
+        { date: new Date(year, 7, 15), title: "Asunción de la Virgen" },
+        { date: new Date(year, 9, 12), title: "Fiesta Nacional de España" },
+        { date: new Date(year, 10, 1), title: "Todos los Santos" },
+        { date: new Date(year, 11, 6), title: "Día de la Constitución" },
+        { date: new Date(year, 11, 8), title: "Inmaculada Concepción" },
+        { date: new Date(year, 11, 25), title: "Navidad" },
+      ];
+    case "it":
+      return [
+        { date: new Date(year, 0, 1), title: "Capodanno" },
+        { date: new Date(year, 0, 6), title: "Epifania" },
+        { date: easter, title: "Pasqua" },
+        { date: offset(easter, 1), title: "Lunedì dell'Angelo" },
+        { date: new Date(year, 3, 25), title: "Festa della Liberazione" },
+        { date: new Date(year, 4, 1), title: "Festa del Lavoro" },
+        { date: new Date(year, 5, 2), title: "Festa della Repubblica" },
+        { date: new Date(year, 7, 15), title: "Ferragosto" },
+        ...(year >= 2026
+          ? [{ date: new Date(year, 9, 4), title: "San Francesco d'Assisi" }]
+          : []),
+        { date: new Date(year, 10, 1), title: "Ognissanti" },
+        { date: new Date(year, 11, 8), title: "Immacolata Concezione" },
+        { date: new Date(year, 11, 25), title: "Natale" },
+        { date: new Date(year, 11, 26), title: "Santo Stefano" },
+      ];
+    case "gr": {
+      const orthodox = orthodox_easter_sunday(year);
+
+      return [
+        { date: new Date(year, 0, 1), title: "Πρωτοχρονιά" },
+        { date: new Date(year, 0, 6), title: "Θεοφάνεια" },
+        { date: offset(orthodox, -48), title: "Καθαρά Δευτέρα" },
+        { date: new Date(year, 2, 25), title: "Ευαγγελισμός της Θεοτόκου" },
+        { date: offset(orthodox, -2), title: "Μεγάλη Παρασκευή" },
+        { date: orthodox, title: "Κυριακή του Πάσχα" },
+        { date: offset(orthodox, 1), title: "Δευτέρα του Πάσχα" },
+        { date: new Date(year, 4, 1), title: "Πρωτομαγιά" },
+        { date: offset(orthodox, 50), title: "Αγίου Πνεύματος" },
+        { date: new Date(year, 7, 15), title: "Κοίμηση της Θεοτόκου" },
+        { date: new Date(year, 9, 28), title: "Επέτειος του Όχι" },
+        { date: new Date(year, 11, 25), title: "Χριστούγεννα" },
+        { date: new Date(year, 11, 26), title: "Σύναξη της Θεοτόκου" },
+      ];
+    }
     case "in":
       return india_holidays(year, easter);
     default:
@@ -293,4 +459,96 @@ export function holidays_in_range(
 
 export function is_holiday_event(event: { id: string }): boolean {
   return event.id.startsWith(HOLIDAY_EVENT_PREFIX);
+}
+
+const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
+
+function clean_holiday_color(value: unknown): string {
+  return typeof value === "string" && HEX_COLOR.test(value)
+    ? value.toLowerCase()
+    : "";
+}
+
+export function sanitize_holiday_calendars(value: unknown): HolidayCalendar[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const seen = new Set<string>();
+  const result: HolidayCalendar[] = [];
+
+  for (const entry of value) {
+    if (!entry || typeof entry !== "object") {
+      continue;
+    }
+    const record = entry as Record<string, unknown>;
+
+    if (!is_region_code(record.region) || seen.has(record.region)) {
+      continue;
+    }
+    seen.add(record.region);
+    result.push({
+      region: record.region,
+      color: clean_holiday_color(record.color),
+    });
+    if (result.length >= MAX_HOLIDAY_CALENDARS) {
+      break;
+    }
+  }
+
+  return result;
+}
+
+export function shown_holiday_calendars(
+  list: readonly HolidayCalendar[],
+): (HolidayCalendar & { region: HolidayCountry })[] {
+  return list.filter(
+    (entry): entry is HolidayCalendar & { region: HolidayCountry } =>
+      is_holiday_country(entry.region),
+  );
+}
+
+export interface HolidayPreferenceFields {
+  calendar_holiday_region?: unknown;
+  calendar_holidays_color?: unknown;
+  calendar_holiday_calendars?: unknown;
+}
+
+export function resolve_holiday_calendars(
+  prefs: HolidayPreferenceFields,
+): HolidayCalendar[] {
+  const legacy_region = is_region_code(prefs.calendar_holiday_region)
+    ? prefs.calendar_holiday_region
+    : null;
+  const legacy_color = clean_holiday_color(prefs.calendar_holidays_color);
+  const list = sanitize_holiday_calendars(prefs.calendar_holiday_calendars);
+
+  if (prefs.calendar_holiday_region === undefined) {
+    return list;
+  }
+
+  if (!legacy_region) {
+    return list.slice(1);
+  }
+  const primary = { region: legacy_region, color: legacy_color };
+  const listed = list.some((entry) => entry.region === legacy_region);
+  const rest = listed
+    ? list.filter((entry) => entry.region !== legacy_region)
+    : list.slice(1);
+
+  return [primary, ...rest];
+}
+
+export function holiday_calendar_preferences(list: HolidayCalendar[]): {
+  calendar_holiday_calendars: HolidayCalendar[];
+  calendar_holiday_region: HolidayRegion;
+  calendar_holidays_color: string;
+} {
+  const clean = sanitize_holiday_calendars(list);
+  const head = clean[0];
+
+  return {
+    calendar_holiday_calendars: clean,
+    calendar_holiday_region: (head ? head.region : "none") as HolidayRegion,
+    calendar_holidays_color: head ? head.color : "",
+  };
 }

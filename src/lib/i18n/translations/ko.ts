@@ -10821,7 +10821,7 @@ export const ko = {
     go_to_date_title: "날짜로 이동",
     go_to_date_action: "이동",
     settings_holidays: "공휴일",
-    settings_holidays_desc: "지역의 공휴일 표시",
+    settings_holidays_desc: "하나 이상의 국가 공휴일 표시",
     settings_info_holidays:
       "선택한 지역의 공휴일을 읽기 전용 종일 항목으로 추가합니다.",
     holiday_region_us: "미국",
@@ -10833,6 +10833,12 @@ export const ko = {
     holiday_region_pt: "포르투갈",
     holiday_region_br: "브라질",
     holiday_region_in: "인도",
+    holiday_region_es: "스페인",
+    holiday_region_it: "이탈리아",
+    holiday_region_gr: "그리스",
+    holiday_calendar_name: "{{ country }} 공휴일",
+    holiday_add_country: "국가 추가",
+    holiday_remove_country: "{{ country }} 공휴일 삭제",
     settings_day_split: "일간 보기 나란히 표시",
     settings_day_split_desc: "일간 보기에서 캘린더별로 열을 나누어 표시",
     settings_info_day_split:

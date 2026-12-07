@@ -11099,7 +11099,7 @@ export const hi = {
     go_to_date_title: "तारीख पर जाएं",
     go_to_date_action: "जाएं",
     settings_holidays: "छुट्टियां",
-    settings_holidays_desc: "किसी क्षेत्र की सार्वजनिक छुट्टियां दिखाएं",
+    settings_holidays_desc: "एक या अधिक देशों की सार्वजनिक छुट्टियां दिखाएं",
     settings_info_holidays:
       "क्षेत्र की सार्वजनिक छुट्टियों को आपके कैलेंडर में केवल पढ़ने योग्य पूरे दिन की एंट्री के रूप में जोड़ता है।",
     holiday_region_us: "संयुक्त राज्य अमेरिका",
@@ -11111,6 +11111,12 @@ export const hi = {
     holiday_region_pt: "पुर्तगाल",
     holiday_region_br: "ब्राज़ील",
     holiday_region_in: "भारत",
+    holiday_region_es: "स्पेन",
+    holiday_region_it: "इटली",
+    holiday_region_gr: "ग्रीस",
+    holiday_calendar_name: "{{ country }} की छुट्टियां",
+    holiday_add_country: "देश जोड़ें",
+    holiday_remove_country: "{{ country }} की छुट्टियां हटाएं",
     settings_day_split: "साथ-साथ दिन व्यू",
     settings_day_split_desc: "दिन व्यू में हर कैलेंडर को अपने कॉलम में दिखाएं",
     settings_info_day_split:
