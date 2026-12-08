@@ -266,6 +266,7 @@ describe("revision_ledger", () => {
   it("keeps tombstones of own deletes when the server floods deletes", () => {
     observe_revision("event", "mine", 100);
     record_tombstone("event", "mine");
+    settle_revision("event", "mine");
     for (let index = 0; index < 6000; index += 1) {
       observe_revision("event", `junk${index}`, 1_000 + index);
       note_server_delete("event", `junk${index}`);
@@ -284,6 +285,39 @@ describe("revision_ledger", () => {
 
     expect(is_tombstoned("event", "unknown")).toBe(false);
     expect(take_revision_snapshot()).toBeNull();
+  });
+
+  it("shares a local delete only after the server confirms it", () => {
+    observe_revision("event", "acked", 100);
+    observe_revision("event", "refused", 100);
+    record_tombstone("event", "acked");
+    record_tombstone("event", "refused");
+
+    expect(take_own_tombstones().event).toEqual({});
+    expect(is_rolled_back("event", "acked", 100)).toBe(true);
+    expect(is_rolled_back("event", "refused", 100)).toBe(true);
+
+    settle_revision("event", "acked");
+    release_revision("event", "refused");
+
+    expect(take_own_tombstones().event).toEqual({ acked: 100 });
+    expect(is_rolled_back("event", "refused", 100)).toBe(false);
+  });
+
+  it("keeps an unconfirmed delete private after a reload", () => {
+    observe_revision("event", "e1", 100);
+    record_tombstone("event", "e1");
+    const snapshot = take_revision_snapshot();
+
+    reset_revisions();
+    load_revisions(snapshot ?? {});
+
+    expect(is_rolled_back("event", "e1", 100)).toBe(true);
+    expect(take_own_tombstones().event).toEqual({});
+
+    settle_revision("event", "e1");
+
+    expect(take_own_tombstones().event).toEqual({ e1: 100 });
   });
 
   it("keeps server deletes out of the tombstones it shares", () => {

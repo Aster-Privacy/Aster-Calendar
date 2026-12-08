@@ -1350,6 +1350,51 @@ describe("calendar sync engine revision ledger", () => {
     expect(titles()).toEqual(["Moved"]);
   });
 
+  it("finishes a delete the shared tombstone left on the server", async () => {
+    const finisher = vi.fn(async () => undefined);
+
+    calendar_sync_engine.set_tombstone_finisher(finisher);
+    try {
+      serve([stamped("Meeting", 2000, 1)]);
+      await calendar_sync_engine.initial_load();
+      apply_synced_tombstones({ event: { "evt-1": 2000 }, calendar: {} });
+      await calendar_sync_engine.recheck_tombstoned_rows();
+
+      expect(titles()).toEqual([]);
+      expect(calendar_sync_engine.decrypt_failure_count()).toBe(0);
+      expect(calendar_sync_engine.unreadable_event_rows()).toEqual([]);
+      expect(finisher).toHaveBeenCalledTimes(1);
+      expect(
+        (finisher.mock.calls[0] as unknown as [Array<{ id: string }>])[0].map(
+          (row) => row.id,
+        ),
+      ).toEqual(["evt-1"]);
+
+      await calendar_sync_engine.pull_delta();
+
+      expect(finisher).toHaveBeenCalledTimes(1);
+    } finally {
+      calendar_sync_engine.set_tombstone_finisher(null);
+    }
+  });
+
+  it("counts a rolled back copy without a tombstone as unreadable", async () => {
+    const finisher = vi.fn(async () => undefined);
+
+    calendar_sync_engine.set_tombstone_finisher(finisher);
+    try {
+      serve([stamped("Meeting", 3000, 2)]);
+      await calendar_sync_engine.initial_load();
+      serve([stamped("Meeting", 2000, 3)]);
+      await calendar_sync_engine.pull_delta();
+
+      expect(calendar_sync_engine.decrypt_failure_count()).toBe(1);
+      expect(finisher).not.toHaveBeenCalled();
+    } finally {
+      calendar_sync_engine.set_tombstone_finisher(null);
+    }
+  });
+
   it("does not share server deletes as own deletes", async () => {
     serve([stamped("Meeting", 2000, 2)]);
     await calendar_sync_engine.initial_load();

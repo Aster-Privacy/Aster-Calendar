@@ -647,6 +647,23 @@ export class CalendarMutationQueue {
   constructor() {
     calendar_sync_engine.set_pending_lookup((id) => this.is_pending(id));
     calendar_sync_engine.set_id_binder((id) => this.bound_id(id));
+    calendar_sync_engine.set_tombstone_finisher((rows) =>
+      this.finish_deleted_rows(rows),
+    );
+  }
+
+  private async finish_deleted_rows(rows: CachedEventRow[]): Promise<void> {
+    await Promise.all(
+      rows
+        .filter((row) => !this.is_pending(row.id))
+        .map((row) =>
+          this.submit({
+            kind: "event_delete",
+            event_id: row.id,
+            expected_version: expected_version_for(row),
+          }),
+        ),
+    );
   }
 
   subscribe(listener: QueueListener): () => void {

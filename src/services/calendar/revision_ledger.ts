@@ -31,6 +31,8 @@ export interface RevisionSnapshot {
   calendar_tombstones?: Record<string, number>;
   event_observed_tombstones?: Record<string, number>;
   calendar_observed_tombstones?: Record<string, number>;
+  event_unconfirmed_tombstones?: string[];
+  calendar_unconfirmed_tombstones?: string[];
 }
 
 const revisions: Record<RevisionKind, Map<string, number>> = {
@@ -56,6 +58,11 @@ const tombstones: Record<RevisionKind, Map<string, number>> = {
 const own_tombstones: Record<RevisionKind, Map<string, number>> = {
   event: new Map(),
   calendar: new Map(),
+};
+
+const unconfirmed_tombstones: Record<RevisionKind, Set<string>> = {
+  event: new Set(),
+  calendar: new Set(),
 };
 
 const MAX_TOMBSTONES = 5000;
@@ -122,6 +129,7 @@ export function next_revision(kind: RevisionKind, id: string): number {
 }
 
 export function settle_revision(kind: RevisionKind, id: string): void {
+  if (unconfirmed_tombstones[kind].delete(id)) is_dirty = true;
   if (!pending[kind].delete(id)) return;
   is_dirty = true;
 }
@@ -161,6 +169,7 @@ function tombstone_revision(
 }
 
 function drop_tombstone(kind: RevisionKind, id: string): boolean {
+  unconfirmed_tombstones[kind].delete(id);
   const dropped_own = own_tombstones[kind].delete(id);
   const dropped_observed = tombstones[kind].delete(id);
 
@@ -180,8 +189,19 @@ export function record_tombstone(kind: RevisionKind, id: string): void {
   );
 
   if (own_tombstones[kind].get(id) === revision) return;
-  set_own_tombstone(own_tombstones[kind], id, revision);
+  set_own_tombstone(kind, id, revision);
+  unconfirmed_tombstones[kind].add(id);
   is_dirty = true;
+}
+
+export function is_held_by_own_tombstone(
+  kind: RevisionKind,
+  id: string,
+  revision: number,
+): boolean {
+  const own = own_tombstones[kind].get(id);
+
+  return own !== undefined && revision <= own;
 }
 
 export function note_server_delete(kind: RevisionKind, id: string): void {
@@ -191,6 +211,7 @@ export function note_server_delete(kind: RevisionKind, id: string): void {
     confirmed_revision(kind, id),
   );
 
+  if (unconfirmed_tombstones[kind].delete(id)) is_dirty = true;
   if (revision <= 0 || (tombstone_revision(kind, id) ?? 0) >= revision) {
     return;
   }
@@ -203,10 +224,12 @@ export function lift_tombstone(kind: RevisionKind, id: string): void {
 }
 
 function set_own_tombstone(
-  target: Map<string, number>,
+  kind: RevisionKind,
   id: string,
   revision: number,
 ): void {
+  const target = own_tombstones[kind];
+
   target.set(id, revision);
   if (target.size <= MAX_OWN_TOMBSTONES) return;
 
@@ -219,7 +242,9 @@ function set_own_tombstone(
       oldest_revision = value;
     }
   }
-  if (oldest_id !== null) target.delete(oldest_id);
+  if (oldest_id === null) return;
+  target.delete(oldest_id);
+  unconfirmed_tombstones[kind].delete(oldest_id);
 }
 
 function set_tombstone(
@@ -247,6 +272,7 @@ function clear_tombstone_below(
 
     if (tombstone === undefined || revision <= tombstone) continue;
     target.delete(id);
+    if (target === own_tombstones[kind]) unconfirmed_tombstones[kind].delete(id);
     is_dirty = true;
   }
 }
@@ -267,17 +293,29 @@ function load_tombstones(
 }
 
 function load_own_tombstones(
-  target: Map<string, number>,
+  kind: RevisionKind,
   source: Record<string, number> | undefined,
 ): void {
   if (!source || typeof source !== "object") return;
   for (const [id, value] of Object.entries(source)) {
     if (!id) continue;
     set_own_tombstone(
-      target,
+      kind,
       id,
-      Math.max(read_revision(value), target.get(id) ?? 0),
+      Math.max(read_revision(value), own_tombstones[kind].get(id) ?? 0),
     );
+  }
+}
+
+function load_unconfirmed_tombstones(
+  kind: RevisionKind,
+  source: string[] | undefined,
+): void {
+  if (!Array.isArray(source)) return;
+  for (const id of source) {
+    if (typeof id === "string" && own_tombstones[kind].has(id)) {
+      unconfirmed_tombstones[kind].add(id);
+    }
   }
 }
 
@@ -294,7 +332,7 @@ function load_legacy_tombstones(
     else observed[id] = value;
   }
   load_tombstones(tombstones[kind], observed);
-  load_own_tombstones(own_tombstones[kind], own);
+  load_own_tombstones(kind, own);
 }
 
 function load_tombstone_pair(
@@ -303,7 +341,7 @@ function load_tombstone_pair(
   observed: Record<string, number> | undefined,
 ): void {
   if (observed && typeof observed === "object") {
-    load_own_tombstones(own_tombstones[kind], own);
+    load_own_tombstones(kind, own);
     load_tombstones(tombstones[kind], observed);
   } else {
     load_legacy_tombstones(kind, own);
@@ -339,6 +377,11 @@ export function load_revisions(snapshot: Partial<RevisionSnapshot>): void {
     snapshot.calendar_tombstones,
     snapshot.calendar_observed_tombstones,
   );
+  load_unconfirmed_tombstones("event", snapshot.event_unconfirmed_tombstones);
+  load_unconfirmed_tombstones(
+    "calendar",
+    snapshot.calendar_unconfirmed_tombstones,
+  );
 }
 
 export function reset_revisions(): void {
@@ -352,6 +395,8 @@ export function reset_revisions(): void {
   tombstones.calendar.clear();
   own_tombstones.event.clear();
   own_tombstones.calendar.clear();
+  unconfirmed_tombstones.event.clear();
+  unconfirmed_tombstones.calendar.clear();
   is_dirty = false;
 }
 
@@ -370,6 +415,10 @@ export function take_revision_snapshot(): RevisionSnapshot | null {
     calendar_tombstones: Object.fromEntries(own_tombstones.calendar),
     event_observed_tombstones: Object.fromEntries(tombstones.event),
     calendar_observed_tombstones: Object.fromEntries(tombstones.calendar),
+    event_unconfirmed_tombstones: Array.from(unconfirmed_tombstones.event),
+    calendar_unconfirmed_tombstones: Array.from(
+      unconfirmed_tombstones.calendar,
+    ),
   };
 }
 
@@ -395,13 +444,14 @@ export function apply_revision_floors(
   load_map(revisions.calendar, floors.calendar);
 }
 
-function positive_entries(
+function confirmed_entries(
   source: Map<string, number>,
+  unconfirmed: Set<string>,
 ): Record<string, number> {
   const result: Record<string, number> = {};
 
   for (const [id, revision] of source) {
-    if (revision > 0) result[id] = revision;
+    if (revision > 0 && !unconfirmed.has(id)) result[id] = revision;
   }
 
   return result;
@@ -409,8 +459,11 @@ function positive_entries(
 
 export function take_own_tombstones(): RevisionFloors {
   return {
-    event: positive_entries(own_tombstones.event),
-    calendar: positive_entries(own_tombstones.calendar),
+    event: confirmed_entries(own_tombstones.event, unconfirmed_tombstones.event),
+    calendar: confirmed_entries(
+      own_tombstones.calendar,
+      unconfirmed_tombstones.calendar,
+    ),
   };
 }
 
@@ -430,7 +483,8 @@ export function apply_synced_tombstones(
       if (!id || revision <= 0) continue;
       if (confirmed_revision(kind, id) > revision) continue;
       if ((own_tombstones[kind].get(id) ?? 0) >= revision) continue;
-      set_own_tombstone(own_tombstones[kind], id, revision);
+      set_own_tombstone(kind, id, revision);
+      unconfirmed_tombstones[kind].delete(id);
       is_changed = true;
     }
   }

@@ -45,7 +45,9 @@ import {
   note_server_delete,
   observe_revision,
   record_tombstone,
+  release_revision,
   reset_revisions,
+  settle_revision,
 } from "@/services/calendar/revision_ledger";
 import { TEMP_ID_PREFIX } from "@/services/calendar/temp_id";
 
@@ -212,6 +214,7 @@ describe("synced revision floors", () => {
   it("publishes own deletes and leaves server deletes out", () => {
     observe_revision("event", "mine", 300);
     record_tombstone("event", "mine");
+    settle_revision("event", "mine");
     observe_revision("event", "theirs", 400);
     note_server_delete("event", "theirs");
 
@@ -222,6 +225,18 @@ describe("synced revision floors", () => {
     expect(
       tombstones_to_publish({ event: { mine: 300 }, calendar: {} }),
     ).toBeNull();
+  });
+
+  it("never shares a delete the server refused", () => {
+    observe_revision("event", "refused", 300);
+    record_tombstone("event", "refused");
+
+    expect(tombstones_to_publish({ event: {}, calendar: {} })).toBeNull();
+
+    release_revision("event", "refused");
+
+    expect(tombstones_to_publish({ event: {}, calendar: {} })).toBeNull();
+    expect(is_rolled_back("event", "refused", 300)).toBe(false);
   });
 
   it("stops sharing a tombstone once a newer copy is confirmed", () => {
@@ -302,6 +317,7 @@ describe("synced revision floors", () => {
 
     observe_revision("event", "local", 900);
     record_tombstone("event", "local");
+    settle_revision("event", "local");
 
     await act(async () => {
       root?.render(createElement(Probe, { token: 2 }));
