@@ -72,6 +72,8 @@ export interface SyncMeta {
   calendar_tombstones?: Record<string, number>;
   event_observed_tombstones?: Record<string, number>;
   calendar_observed_tombstones?: Record<string, number>;
+  event_unconfirmed_tombstones?: string[];
+  calendar_unconfirmed_tombstones?: string[];
 }
 
 export interface QueueRecord {

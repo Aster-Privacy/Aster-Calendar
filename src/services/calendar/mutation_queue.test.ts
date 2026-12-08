@@ -92,7 +92,7 @@ const { calendar_mutation_queue, generate_temp_id, subscribe_calendar_queue } =
   await import("@/services/calendar/mutation_queue");
 const { MemorySyncStore, set_sync_store_adapter } =
   await import("@/services/calendar/sync_store");
-const { is_tombstoned, next_revision } =
+const { apply_synced_tombstones, is_tombstoned, next_revision } =
   await import("@/services/calendar/revision_ledger");
 
 const ACCOUNT = "acct-1";
@@ -1199,6 +1199,45 @@ describe("calendar mutation queue", () => {
     expect(events.some((event) => event.type === "conflicts_changed")).toBe(
       false,
     );
+  });
+
+  it("sends the delete for a row a shared tombstone still hides", async () => {
+    get.mockImplementation(async (url: string) =>
+      String(url).includes("/calendars")
+        ? empty_page("calendars")
+        : ok({
+            events: [cached_event("evt-1", "Leftover", 1)],
+            total: 1,
+            server_time: "2026-10-09T12:00:00.000Z",
+            has_more: false,
+          }),
+    );
+    del.mockResolvedValue(
+      ok({
+        id: "evt-1",
+        success: true,
+        updated_at: "2026-10-09T12:01:00.000Z",
+        version: 2,
+      }),
+    );
+    await calendar_sync_engine.initial_load();
+
+    expect(calendar_sync_engine.get_event("evt-1")?.title).toBe("Leftover");
+
+    apply_synced_tombstones({ event: { "evt-1": 5 }, calendar: {} });
+    await calendar_sync_engine.recheck_tombstoned_rows();
+    await wait(20);
+    await calendar_mutation_queue.flush();
+
+    expect(del).toHaveBeenCalledTimes(1);
+    expect(String(del.mock.calls[0][0])).toContain("evt-1");
+    expect(calendar_mutation_queue.pending_count()).toBe(0);
+    expect(calendar_sync_engine.decrypt_failure_count()).toBe(0);
+
+    await calendar_sync_engine.pull_delta();
+    await wait(20);
+
+    expect(del).toHaveBeenCalledTimes(1);
   });
 
   it("treats a 409 tombstone for a delete as an ack", async () => {

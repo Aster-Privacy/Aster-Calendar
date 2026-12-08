@@ -62,6 +62,7 @@ import { refresh_vault_from_server } from "@/services/calendar/vault_freshness";
 import {
   accept_revision,
   confirmed_revision,
+  is_held_by_own_tombstone,
   is_rolled_back,
   is_tombstoned,
   load_revisions,
@@ -137,6 +138,8 @@ interface CalendarsDeltaPage extends DeltaPage {
 
 type SyncListener = () => void;
 type PendingLookup = (id: string) => boolean;
+
+type TombstoneFinisher = (rows: CachedEventRow[]) => Promise<void>;
 
 interface OwnEcho {
   ids: Set<string>;
@@ -272,6 +275,9 @@ export class CalendarSyncEngine {
   private readonly listeners = new Set<SyncListener>();
   private readonly own_echoes: OwnEcho[] = [];
   private pending_lookup: PendingLookup = () => false;
+  private tombstone_finisher: TombstoneFinisher | null = null;
+  private readonly finishing_event_ids = new Set<string>();
+  private readonly rejected_event_revisions = new Map<string, number>();
   private readonly event_rows = new Map<string, CachedEventRow>();
   private readonly events = new Map<string, DecryptedCalendarEvent>();
   private readonly calendar_rows = new Map<string, CachedCalendarRow>();
@@ -341,6 +347,7 @@ export class CalendarSyncEngine {
     }
     await this.persist_bound_ledger();
     if (is_changed) this.notify();
+    this.finish_deleted_here_rows();
   }
 
   private in_deleted_calendar(row: CachedEventRow): boolean {
@@ -366,6 +373,50 @@ export class CalendarSyncEngine {
 
   set_pending_lookup(lookup: PendingLookup): void {
     this.pending_lookup = lookup;
+  }
+
+  set_tombstone_finisher(finisher: TombstoneFinisher | null): void {
+    this.tombstone_finisher = finisher;
+  }
+
+  private is_deleted_here(id: string): boolean {
+    if (!this.rejected_event_ids.has(id)) return false;
+    const revision = this.rejected_event_revisions.get(id);
+    const row = this.event_rows.get(id);
+
+    return (
+      revision !== undefined &&
+      row !== undefined &&
+      !this.in_deleted_calendar(row) &&
+      is_held_by_own_tombstone("event", this.id_binder(id), revision)
+    );
+  }
+
+  deleted_here_event_rows(): CachedEventRow[] {
+    const rows: CachedEventRow[] = [];
+
+    for (const id of this.failed_event_ids) {
+      if (is_temp_row(id) || this.pending_lookup(id)) continue;
+      if (!this.is_deleted_here(id)) continue;
+      const row = this.event_rows.get(id);
+
+      if (row) rows.push(row);
+    }
+
+    return rows;
+  }
+
+  private finish_deleted_here_rows(): void {
+    const finisher = this.tombstone_finisher;
+
+    if (!finisher) return;
+    const rows = this.deleted_here_event_rows().filter(
+      (row) => !this.finishing_event_ids.has(row.id),
+    );
+
+    if (rows.length === 0) return;
+    for (const row of rows) this.finishing_event_ids.add(row.id);
+    void finisher(rows).catch(() => undefined);
   }
 
   is_loaded(): boolean {
@@ -434,7 +485,13 @@ export class CalendarSyncEngine {
   }
 
   decrypt_failure_count(): number {
-    return this.failed_event_ids.size + this.failed_calendar_ids.size;
+    let count = this.failed_calendar_ids.size;
+
+    for (const id of this.failed_event_ids) {
+      if (!this.is_deleted_here(id)) count += 1;
+    }
+
+    return count;
   }
 
   unreadable_calendar_count(): number {
@@ -466,6 +523,7 @@ export class CalendarSyncEngine {
 
     for (const id of this.failed_event_ids) {
       if (is_temp_row(id) || this.pending_lookup(id)) continue;
+      if (this.is_deleted_here(id)) continue;
 
       const row = this.event_rows.get(id);
 
@@ -629,6 +687,7 @@ export class CalendarSyncEngine {
       .then((completed) => {
         if (completed && this.is_current(account_id, generation)) {
           this.pull_completed = true;
+          this.finish_deleted_here_rows();
         }
 
         return completed;
@@ -1104,6 +1163,8 @@ export class CalendarSyncEngine {
     this.failed_event_ids.clear();
     this.failed_calendar_ids.clear();
     this.rejected_event_ids.clear();
+    this.rejected_event_revisions.clear();
+    this.finishing_event_ids.clear();
     this.last_vault_refresh_at = 0;
     this.rejected_calendar_ids.clear();
     this.legacy_event_ids.clear();
@@ -1576,6 +1637,8 @@ export class CalendarSyncEngine {
       this.failed_event_ids.add(row.id);
       if (is_downgraded) this.rejected_event_ids.add(row.id);
       else this.rejected_event_ids.delete(row.id);
+      if (decoded) this.rejected_event_revisions.set(row.id, decoded.revision);
+      else this.rejected_event_revisions.delete(row.id);
 
       return is_downgraded ? "rejected" : "failed";
     }
@@ -1587,6 +1650,7 @@ export class CalendarSyncEngine {
     });
     this.failed_event_ids.delete(row.id);
     this.rejected_event_ids.delete(row.id);
+    this.rejected_event_revisions.delete(row.id);
     if (needs_rewrite(decoded, vault)) {
       this.legacy_event_ids.add(row.id);
     } else {
