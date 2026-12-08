@@ -181,7 +181,7 @@ describe("deliver_rsvp_reply", () => {
     ]);
   });
 
-  it("treats an imported ROLE=CHAIR attendee as unverified", async () => {
+  it("does not reply to an imported ROLE=CHAIR attendee", async () => {
     const [imported] = parse_ics_events(
       [
         "BEGIN:VCALENDAR",
@@ -207,11 +207,11 @@ describe("deliver_rsvp_reply", () => {
       uid: imported.uid,
     });
 
-    expect(event_organizer_email(event)).toBe("victim@example.com");
+    expect(event_organizer_email(event)).toBeNull();
 
     const outcome = await deliver_rsvp_reply(request(event));
 
-    expect(outcome).toBe("needs_confirmation");
+    expect(outcome).toBe("failed");
     expect(queue_email).not.toHaveBeenCalled();
   });
 

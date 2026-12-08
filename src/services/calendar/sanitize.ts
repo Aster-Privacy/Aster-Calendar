@@ -70,6 +70,9 @@ export function sanitize_calendar_text(
   return text.length > limit ? text.slice(0, limit).trimEnd() : text;
 }
 
+const EDGE_NOISE =
+  /^[\s\u0000-\u001f\u007f-\u009f]+|[\s\u0000-\u001f\u007f-\u009f]+$/g;
+
 export function sanitize_calendar_email(value: unknown): string {
   const text = sanitize_calendar_text(value, "email")
     .replace(/^mailto:/i, "")
@@ -81,9 +84,39 @@ export function sanitize_calendar_email(value: unknown): string {
 
   const at = text.indexOf("@");
 
-  return at > 0 && at === text.lastIndexOf("@") && at < text.length - 1
-    ? text
-    : "";
+  if (!(at > 0 && at === text.lastIndexOf("@") && at < text.length - 1)) {
+    return "";
+  }
+
+  const raw = String(value)
+    .replace(EDGE_NOISE, "")
+    .replace(/^mailto:/i, "");
+
+  if (/["<>:\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(raw)) {
+    return "";
+  }
+
+  const domain = normalize_email_domain(text.slice(at + 1));
+
+  return domain ? `${text.slice(0, at)}@${domain}` : "";
+}
+
+function normalize_email_domain(raw: string): string | null {
+  const domain = raw.normalize("NFC");
+
+  if (/^[A-Za-z0-9.-]+$/.test(domain)) {
+    return domain;
+  }
+
+  try {
+    const hostname = new URL(`http://${domain}`).hostname;
+
+    return hostname.length > 0 && /^[a-z0-9.-]+$/.test(hostname)
+      ? hostname
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 export function safe_calendar_url(value: unknown): string | null {

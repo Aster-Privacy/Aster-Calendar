@@ -164,6 +164,12 @@ export function format_invite_range(
   return format_range(formatter, start, end);
 }
 
+const HEADER_BREAKS = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g;
+
+export function header_safe(value: string): string {
+  return value.replace(HEADER_BREAKS, " ").replace(/ {2,}/g, " ").trim();
+}
+
 export function party_label(party: ItipParty): string {
   const name = party.display_name?.trim();
 
@@ -248,25 +254,30 @@ async function send_one(
   sender_display_name?: string,
   sender?: InviteSender | null,
 ): Promise<boolean> {
-  const public_key = await guest_public_key(to);
+  const recipient = header_safe(to);
+  const public_key = await guest_public_key(recipient);
+  const display_name =
+    sender_display_name === undefined
+      ? undefined
+      : header_safe(sender_display_name) || undefined;
 
   return new Promise((resolve) => {
     const id = queue_email(
       {
-        to: [to],
-        subject,
+        to: [recipient],
+        subject: header_safe(subject),
         body,
         is_plain_text: true,
         allow_non_post_quantum,
         ...(public_key
           ? {
-              pgp_recipients: [to],
-              pgp_recipient_keys: { [to]: public_key },
+              pgp_recipients: [recipient],
+              pgp_recipient_keys: { [recipient]: public_key },
               obscure_subject: true,
             }
           : {}),
         attachments: [attachment],
-        sender_display_name,
+        sender_display_name: display_name,
         sender_email: sender?.email,
         sender_alias_hash: sender?.address_hash,
         on_complete: () => resolve(true),
@@ -450,6 +461,11 @@ export function decide_rsvp_reply(
   confirmed_organizer = false,
 ): RsvpReplyDecision {
   const organizer = sanitize_calendar_email(organizer_email ?? "");
+
+  if (organizer.length === 0) {
+    return { kind: "none" };
+  }
+
   const target = reply_target(
     organizer,
     sanitize_calendar_email(authenticated_sender ?? ""),

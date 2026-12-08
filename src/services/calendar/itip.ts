@@ -23,20 +23,20 @@ import type {
   CalendarAttendeeResponse,
   DecryptedCalendarEvent,
 } from "@/types/calendar";
-import type { ImportedIcsEvent } from "@/services/calendar/ics_file";
+import type {
+  ImportedIcsEvent,
+  PropertyLine,
+} from "@/services/calendar/ics_file";
 
 import {
   build_vevent_lines,
   fold_line,
   parse_ics_event_sources,
-  parse_params,
+  split_lines,
+  split_property_line,
   to_utc_stamp,
   unfold,
 } from "@/services/calendar/ics_file";
-import {
-  sanitize_calendar_email,
-  sanitize_calendar_text,
-} from "@/services/calendar/sanitize";
 import { is_own_address } from "@/services/calendar/own_addresses";
 import { vtimezones_for } from "@/services/calendar/vtimezone";
 
@@ -181,11 +181,22 @@ export function build_itip_reply(
   return vevent ? wrap_calendar("REPLY", vevent) : null;
 }
 
-function read_property(block: string, name: string): string | null {
-  const pattern = new RegExp(`^${name}(?:;[^:\\r\\n]*)?:([^\\r\\n]*)`, "im");
-  const match = block.match(pattern);
+function find_property(block: string, name: string): PropertyLine | null {
+  for (const line of split_lines(unfold(block))) {
+    const property = split_property_line(line);
 
-  return match ? match[1].trim() : null;
+    if (property && property.name === name) {
+      return property;
+    }
+  }
+
+  return null;
+}
+
+function read_property(block: string, name: string): string | null {
+  const property = find_property(block, name);
+
+  return property ? property.value.trim() : null;
 }
 
 function read_method(unfolded: string): ItipMethod | null {
@@ -214,30 +225,6 @@ function read_sequence(block: string): number {
   }
 
   return Number.parseInt(trimmed, 10);
-}
-
-function read_organizer(block: string): CalendarAttendee | null {
-  const match = block.match(/^ORGANIZER((?:;[^:\r\n]*)?):([^\r\n]*)/im);
-
-  if (!match) {
-    return null;
-  }
-
-  const params = parse_params(match[1] ?? "");
-  const email = sanitize_calendar_email(match[2]);
-
-  if (email.length === 0) {
-    return null;
-  }
-
-  const display_name = sanitize_calendar_text(params.CN, "display_name");
-
-  return {
-    email,
-    display_name: display_name.length > 0 ? display_name : null,
-    response: "accepted",
-    is_organizer: true,
-  };
 }
 
 export function parse_itip_message(text: unknown): ItipMessage | null {
@@ -283,10 +270,10 @@ export function parse_itip_message(text: unknown): ItipMessage | null {
             ),
           }
         : parsed_event;
-    const organizer =
-      read_organizer(block) ??
-      event.attendees.find((attendee) => attendee.is_organizer) ??
-      null;
+    const flagged = event.attendees.find((attendee) => attendee.is_organizer);
+    const organizer: CalendarAttendee | null = flagged
+      ? { ...flagged, response: "accepted" }
+      : null;
     const organizer_key = organizer ? normalize_email(organizer.email) : "";
     const attendees = event.attendees
       .filter((attendee) => normalize_email(attendee.email) !== organizer_key)
