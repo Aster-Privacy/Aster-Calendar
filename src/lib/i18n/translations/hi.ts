@@ -10934,6 +10934,7 @@ export const hi = {
     decrypt_removed: "{{count}} अपठनीय आइटम हटाए गए",
     decrypt_removed_one: "{{count}} अपठनीय आइटम हटाया गया",
     decrypt_remove_title: "{{count}} अपठनीय आइटम हटाएं?",
+    decrypt_remove_title_one: "{{count}} अपठनीय आइटम हटाएं?",
     decrypt_remove_message: "आपकी मौजूदा कुंजियां इन आइटम को नहीं खोल सकतीं, इसलिए इन्हें हटाना स्थायी है। आपके अन्य इवेंट जैसे हैं वैसे ही रहेंगे।",
     decrypt_remove_failed: "कुछ आइटम हटाए नहीं जा सके। फिर से कोशिश करें।",
     decrypt_remove_opened_instead: "आपके आइटम खुल गए, इसलिए कुछ भी नहीं हटाया गया।",

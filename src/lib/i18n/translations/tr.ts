@@ -11287,6 +11287,7 @@ export const tr = {
     decrypt_removed: "{{count}} okunamayan öğe kaldırıldı",
     decrypt_removed_one: "{{count}} okunamayan öğe kaldırıldı",
     decrypt_remove_title: "{{count}} okunamayan öğe kaldırılsın mı?",
+    decrypt_remove_title_one: "{{count}} okunamayan öğe kaldırılsın mı?",
     decrypt_remove_message: "Mevcut anahtarlarınız bu öğeleri açamıyor, bu nedenle kaldırma işlemi kalıcıdır. Diğer etkinlikleriniz olduğu gibi kalır.",
     decrypt_remove_failed: "Bazı öğeler kaldırılamadı. Tekrar deneyin.",
     decrypt_remove_opened_instead: "Öğeleriniz açıldı, bu nedenle hiçbir şey kaldırılmadı.",

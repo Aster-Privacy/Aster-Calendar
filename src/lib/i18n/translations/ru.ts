@@ -11623,6 +11623,7 @@ export const ru = {
     decrypt_removed: "Удалено {{count}} нечитаемых элементов",
     decrypt_removed_one: "Удален {{count}} нечитаемый элемент",
     decrypt_remove_title: "Удалить нечитаемые элементы ({{count}})?",
+    decrypt_remove_title_one: "Удалить {{count}} нечитаемый элемент?",
     decrypt_remove_message: "Ваши текущие ключи не могут открыть эти элементы, поэтому удаление необратимо. Остальные события останутся без изменений.",
     decrypt_remove_failed: "Не удалось удалить некоторые элементы. Повторите попытку.",
     decrypt_remove_opened_instead: "Ваши элементы открылись, поэтому ничего не удалено.",

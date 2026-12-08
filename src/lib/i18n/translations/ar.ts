@@ -11171,6 +11171,7 @@ export const ar = {
     decrypt_removed: "تمت إزالة {{count}} عناصر غير قابلة للقراءة",
     decrypt_removed_one: "تمت إزالة عنصر واحد غير قابل للقراءة ({{count}})",
     decrypt_remove_title: "هل تريد إزالة {{count}} من العناصر غير القابلة للقراءة؟",
+    decrypt_remove_title_one: "هل تريد إزالة عنصر واحد غير قابل للقراءة ({{count}})؟",
     decrypt_remove_message: "لا يمكن لمفاتيحك الحالية فتح هذه العناصر، لذا فإن إزالتها نهائية. تبقى أحداثك الأخرى كما هي.",
     decrypt_remove_failed: "تعذّرت إزالة بعض العناصر. حاول مرة أخرى.",
     decrypt_remove_opened_instead: "تم فتح عناصرك، لذا لم تتم إزالة أي شيء.",

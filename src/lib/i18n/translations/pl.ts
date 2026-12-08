@@ -11660,6 +11660,7 @@ export const pl = {
     decrypt_removed: "Usunięto {{count}} nieczytelnych elementów",
     decrypt_removed_one: "Usunięto {{count}} nieczytelny element",
     decrypt_remove_title: "Usunąć nieczytelne elementy ({{count}})?",
+    decrypt_remove_title_one: "Usunąć {{count}} nieczytelny element?",
     decrypt_remove_message: "Twoje obecne klucze nie mogą otworzyć tych elementów, więc ich usunięcie jest trwałe. Pozostałe wydarzenia pozostaną bez zmian.",
     decrypt_remove_failed: "Nie udało się usunąć niektórych elementów. Spróbuj ponownie.",
     decrypt_remove_opened_instead: "Twoje elementy zostały otwarte, więc nic nie usunięto.",
