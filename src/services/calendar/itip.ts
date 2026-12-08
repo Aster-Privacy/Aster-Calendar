@@ -23,13 +23,16 @@ import type {
   CalendarAttendeeResponse,
   DecryptedCalendarEvent,
 } from "@/types/calendar";
-import type { ImportedIcsEvent } from "@/services/calendar/ics_file";
+import type {
+  ImportedIcsEvent,
+  PropertyLine,
+} from "@/services/calendar/ics_file";
 
 import {
   build_vevent_lines,
   fold_line,
   parse_ics_event_sources,
-  parse_params,
+  split_property_line,
   to_utc_stamp,
   unfold,
 } from "@/services/calendar/ics_file";
@@ -181,11 +184,22 @@ export function build_itip_reply(
   return vevent ? wrap_calendar("REPLY", vevent) : null;
 }
 
-function read_property(block: string, name: string): string | null {
-  const pattern = new RegExp(`^${name}(?:;[^:\\r\\n]*)?:([^\\r\\n]*)`, "im");
-  const match = block.match(pattern);
+function find_property(block: string, name: string): PropertyLine | null {
+  for (const line of unfold(block).split(/\r?\n/)) {
+    const property = split_property_line(line);
 
-  return match ? match[1].trim() : null;
+    if (property && property.name === name) {
+      return property;
+    }
+  }
+
+  return null;
+}
+
+function read_property(block: string, name: string): string | null {
+  const property = find_property(block, name);
+
+  return property ? property.value.trim() : null;
 }
 
 function read_method(unfolded: string): ItipMethod | null {
@@ -217,14 +231,14 @@ function read_sequence(block: string): number {
 }
 
 function read_organizer(block: string): CalendarAttendee | null {
-  const match = block.match(/^ORGANIZER((?:;[^:\r\n]*)?):([^\r\n]*)/im);
+  const property = find_property(block, "ORGANIZER");
 
-  if (!match) {
+  if (!property) {
     return null;
   }
 
-  const params = parse_params(match[1] ?? "");
-  const email = sanitize_calendar_email(match[2]);
+  const params = property.params;
+  const email = sanitize_calendar_email(property.value);
 
   if (email.length === 0) {
     return null;
