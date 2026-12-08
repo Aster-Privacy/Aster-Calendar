@@ -125,6 +125,11 @@ import {
   reminder_fields,
   remap_reminders,
 } from "@/services/calendar/event_reminders";
+import { calendar_sync_engine } from "@/services/calendar/sync_engine";
+import {
+  email_reminder_form_fields,
+  normalize_email_reminder_list,
+} from "@/services/calendar/email_reminders";
 
 const MAX_TITLE_LENGTH = 200;
 const MAX_LOCATION_LENGTH = 500;
@@ -349,6 +354,7 @@ export function EventFormModal({
   const [end_date, set_end_date] = useState("");
   const [end_time, set_end_time] = useState("10:00");
   const [reminders, set_reminders] = useState<number[]>([10]);
+  const [email_reminders, set_email_reminders] = useState<number[]>([]);
   const [recurrence, set_recurrence] = useState<RecurrenceRule | null>(null);
   const [recurrence_exceptions, set_recurrence_exceptions] = useState<string[]>(
     [],
@@ -468,6 +474,7 @@ export function EventFormModal({
       set_start_time(start_fields.time_value);
       set_end_time(end_fields.time_value);
       set_reminders(effective_reminders(event) ?? []);
+      set_email_reminders(normalize_email_reminder_list(event.email_reminders));
       set_attendees(event.attendees.map((attendee) => attendee.email));
       set_guests_can_modify(event.guests_can_modify);
       set_guests_can_invite(event.guests_can_invite);
@@ -526,6 +533,7 @@ export function EventFormModal({
         : default_reminder_minutes;
 
     set_reminders(default_reminder_list(initial_reminder));
+    set_email_reminders([]);
     set_attendees([]);
     set_guests_can_modify(preferences.calendar_default_guests_can_modify);
     set_guests_can_invite(preferences.calendar_default_guests_can_invite);
@@ -757,6 +765,7 @@ export function EventFormModal({
     start_zone: active_start_zone,
     end_zone: active_end_zone,
     reminders,
+    email_reminders,
     attendees,
     guests_can_modify,
     guests_can_invite,
@@ -1082,6 +1091,10 @@ export function EventFormModal({
         ).toISOString(),
         is_all_day,
         ...reminder_fields(reminders),
+        ...email_reminder_form_fields(
+          event ? (calendar_sync_engine.get_event(event.id) ?? event) : null,
+          email_reminders,
+        ),
         color,
         availability:
           event_kind === "default"
@@ -1514,8 +1527,9 @@ export function EventFormModal({
                               : default_reminder_minutes,
                           ),
                         );
+                        set_email_reminders([]);
                       } else {
-                        set_reminders((current) =>
+                        const remap = (current: number[]) =>
                           next
                             ? remap_reminders(
                                 current,
@@ -1526,8 +1540,10 @@ export function EventFormModal({
                                 current,
                                 ALL_DAY_EVENT_REMINDER_CHOICES,
                                 EVENT_REMINDER_CHOICES,
-                              ),
-                        );
+                              );
+
+                        set_reminders(remap);
+                        set_email_reminders(remap);
                       }
                     }}
                   />
@@ -1756,9 +1772,13 @@ export function EventFormModal({
                 icon={<BellIcon className="h-4 w-4" strokeWidth={1.75} />}
               >
                 <EventReminderEditor
+                  email_reminders={email_reminders}
                   is_all_day={is_all_day}
                   reminders={reminders}
-                  on_change={set_reminders}
+                  on_change={(next) => {
+                    set_reminders(next.reminders);
+                    set_email_reminders(next.email_reminders);
+                  }}
                 />
               </FieldRow>
 

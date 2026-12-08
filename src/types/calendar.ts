@@ -18,6 +18,8 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import type { EmailReminderJob } from "@/services/calendar/email_reminders";
+
 export type CalendarViewMode =
   "month" | "week" | "day" | "agenda" | "year" | "custom";
 
@@ -135,6 +137,9 @@ export interface DecryptedCalendarEvent {
   tags: string[];
   reminder_minutes: number | null;
   reminders?: number[] | null;
+  email_reminders?: number[] | null;
+  email_reminder_salt?: string | null;
+  email_reminder_jobs?: EmailReminderJob[] | null;
   color: string | null;
   availability: CalendarEventAvailability;
   visibility: CalendarEventVisibility;
@@ -174,6 +179,9 @@ export interface CalendarEventDraft {
   tags: string[];
   reminder_minutes: number | null;
   reminders?: number[] | null;
+  email_reminders?: number[] | null;
+  email_reminder_salt?: string | null;
+  email_reminder_jobs?: EmailReminderJob[] | null;
   color: string | null;
   availability: CalendarEventAvailability;
   visibility: CalendarEventVisibility;

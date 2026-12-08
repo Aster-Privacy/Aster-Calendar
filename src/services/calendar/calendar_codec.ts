@@ -46,6 +46,12 @@ import type {
   CalendarWriteKey,
   EncryptedRecord,
 } from "@/services/calendar/calendar_crypto";
+import {
+  type EmailReminderJob,
+  email_reminder_blob_fields,
+  normalize_email_reminder_jobs,
+  normalize_email_reminder_salt,
+} from "@/services/calendar/email_reminders";
 
 import {
   decrypt_calendar_payload,
@@ -91,6 +97,9 @@ export interface EventBlob {
   tags?: string[];
   reminder_minutes: number | null;
   reminders?: number[];
+  email_reminders?: number[];
+  email_reminder_salt?: string;
+  email_reminder_jobs?: EmailReminderJob[];
   color?: string | null;
   availability?: CalendarEventAvailability;
   visibility?: CalendarEventVisibility;
@@ -432,6 +441,7 @@ export function draft_to_blob(draft: CalendarEventDraft): EventBlob {
     tags: normalize_tags(draft.tags),
     reminder_minutes: normalize_reminder_minutes(draft.reminder_minutes),
     ...reminder_list_field(draft.reminders),
+    ...email_reminder_blob_fields(draft),
     color: normalize_event_color(draft.color),
     availability: normalize_availability(draft.availability),
     visibility: normalize_visibility(draft.visibility),
@@ -506,6 +516,13 @@ export function blob_to_event(
     attendees: normalize_attendees(blob.attendees),
     reminder_minutes: normalize_reminder_minutes(blob.reminder_minutes),
     reminders: normalize_reminder_list(blob.reminders),
+    email_reminders: normalize_reminder_list(blob.email_reminders),
+    email_reminder_salt: normalize_email_reminder_salt(
+      blob.email_reminder_salt,
+    ),
+    email_reminder_jobs: normalize_email_reminder_jobs(
+      blob.email_reminder_jobs,
+    ),
     tags: normalize_tags(blob.tags),
     color: normalize_event_color(blob.color),
     availability: normalize_availability(blob.availability),
@@ -555,6 +572,9 @@ export function event_to_draft(
     tags: event.tags,
     reminder_minutes: event.reminder_minutes,
     reminders: event.reminders ?? null,
+    email_reminders: event.email_reminders ?? null,
+    email_reminder_salt: event.email_reminder_salt ?? null,
+    email_reminder_jobs: event.email_reminder_jobs ?? null,
     color: event.color,
     availability: event.availability,
     visibility: event.visibility,

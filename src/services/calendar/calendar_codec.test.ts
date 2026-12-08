@@ -187,3 +187,79 @@ describe("event reminders in the blob", () => {
     expect("reminders" in without_list).toBe(false);
   });
 });
+
+describe("email reminders in the blob", () => {
+  const STAMP = "2026-03-01T00:00:00.000Z";
+  const SALT = "0123456789abcdef0123456789abcdef";
+  const JOB = {
+    key: "a".repeat(64),
+    id: "sched-1",
+    fire_at: 1772441400000,
+    digest: "b".repeat(16),
+    occurrence: 1772442000000,
+    offset: 10,
+  };
+  const decode = (fields: Record<string, unknown>) =>
+    blob_to_event(
+      {
+        title: "Standup",
+        starts_at: "2026-03-02T09:00:00.000Z",
+        ends_at: "2026-03-02T10:00:00.000Z",
+        reminder_minutes: 10,
+        reminders: [10],
+        ...fields,
+      } as unknown as Parameters<typeof blob_to_event>[0],
+      "evt-1",
+      "cal-1",
+      STAMP,
+    );
+
+  it("reads the email list, salt, and scheduled jobs", () => {
+    const event = decode(
+      JSON.parse(
+        JSON.stringify({
+          email_reminders: [1440, 60],
+          email_reminder_salt: SALT,
+          email_reminder_jobs: [JOB],
+        }),
+      ),
+    );
+
+    expect(event.email_reminders).toEqual([60, 1440]);
+    expect(event.email_reminder_salt).toBe(SALT);
+    expect(event.email_reminder_jobs).toEqual([JOB]);
+    expect(event.reminders).toEqual([10]);
+  });
+
+  it("keeps the fields through an edit round trip", () => {
+    const event = decode({
+      email_reminders: [60],
+      email_reminder_salt: SALT,
+      email_reminder_jobs: [JOB],
+    });
+    const blob = draft_to_blob(event_to_draft(event));
+
+    expect(blob.email_reminders).toEqual([60]);
+    expect(blob.email_reminder_salt).toBe(SALT);
+    expect(blob.email_reminder_jobs).toEqual([JOB]);
+    expect(blob.reminders).toEqual([10]);
+  });
+
+  it("leaves blobs without email reminders unchanged", () => {
+    const blob = draft_to_blob(event_to_draft(decode({})));
+
+    expect("email_reminders" in blob).toBe(false);
+    expect("email_reminder_salt" in blob).toBe(false);
+    expect("email_reminder_jobs" in blob).toBe(false);
+  });
+
+  it("ignores a malformed salt and jobs", () => {
+    const event = decode({
+      email_reminder_salt: "not-a-salt",
+      email_reminder_jobs: [{ ...JOB, fire_at: "soon" }],
+    });
+
+    expect(event.email_reminder_salt).toBeNull();
+    expect(event.email_reminder_jobs).toEqual([]);
+  });
+});

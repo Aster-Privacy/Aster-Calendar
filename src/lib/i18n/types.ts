@@ -951,6 +951,12 @@ export interface CalendarTranslations {
   reminders_label: string;
   add_reminder: string;
   remove_reminder: string;
+  reminder_channel: string;
+  reminder_channel_notification: string;
+  reminder_channel_email: string;
+  reminder_channel_both: string;
+  email_reminder_subject: string;
+  email_reminder_open_event: string;
   reminder_custom: string;
   custom_reminder_title: string;
   custom_reminder_message: string;
