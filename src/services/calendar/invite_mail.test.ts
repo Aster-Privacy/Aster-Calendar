@@ -371,3 +371,31 @@ describe("reply_target", () => {
     expect(reply_target("", "")).toBeNull();
   });
 });
+
+describe("invitation headers", () => {
+  it("keeps line breaks in titles and names out of the message headers", async () => {
+    const raw_t = (
+      key: string,
+      params: Record<string, string | number> = {},
+    ) => (typeof params.title === "string" ? params.title : key);
+
+    await send_invitations({
+      event: make_event({ title: "Planning\r\nBcc: x@y" }),
+      guests: [GUEST],
+      method: "REQUEST",
+      organizer: {
+        email: "host@example.com",
+        display_name: "Host\r\nBcc: z@y",
+      },
+      sequence: 0,
+      t: raw_t,
+      language: "en-US",
+    });
+
+    const [email] = queue_email.mock.calls[0] as [QueuedEmail, number];
+
+    expect(email.subject).toBe("Planning Bcc: x@y");
+    expect(email.sender_display_name).toBe("Host Bcc: z@y");
+    expect(email.to).toEqual(["guest@example.com"]);
+  });
+});

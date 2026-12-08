@@ -372,11 +372,15 @@ function all_day_inclusive_end(exclusive_end: Date): Date {
   return last_moment;
 }
 
+const UID_CONTROL_CHARS = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g;
+
 export function export_uid(event: DecryptedCalendarEvent): string {
   const stored = typeof event.uid === "string" ? event.uid.trim() : "";
 
-  if (stored.length > 0 && !/[\r\n;]/.test(stored)) {
-    return stored;
+  const cleaned = stored.replace(UID_CONTROL_CHARS, "");
+
+  if (cleaned.length > 0 && !cleaned.includes(";")) {
+    return cleaned;
   }
 
   return `${sanitize_uid(event.recurrence_master_id ?? event.id)}@aster.calendar`;
@@ -678,7 +682,17 @@ function clamp_text(value: string, limit: number): string {
 }
 
 export function unfold(text: string): string {
-  return text.replace(/\r?\n[ \t]/g, "");
+  return text.replace(/(?:\r\n|\r|\n)[ \t]/g, "");
+}
+
+export function split_lines(text: string): string[] {
+  return text.split(/\r\n|\r|\n/);
+}
+
+function decode_param_value(value: string): string {
+  return value.replace(/\^([n^'])/g, (_, code: string) =>
+    code === "n" ? "\n" : code === "'" ? '"' : "^",
+  );
 }
 
 export function parse_params(raw: string): Record<string, string> {
@@ -691,10 +705,12 @@ export function parse_params(raw: string): Record<string, string> {
       continue;
     }
 
-    params[chunk.slice(0, equals).trim().toUpperCase()] = chunk
-      .slice(equals + 1)
-      .trim()
-      .replace(/^"|"$/g, "");
+    params[chunk.slice(0, equals).trim().toUpperCase()] = decode_param_value(
+      chunk
+        .slice(equals + 1)
+        .trim()
+        .replace(/^"|"$/g, ""),
+    );
   }
 
   return params;
@@ -885,6 +901,7 @@ function parse_block(block: string): ParsedBlock | null {
   let conference_url = "";
   const alarm_triggers: { offset_ms: number; related_end: boolean }[] = [];
   let in_alarm = false;
+  let depth = 0;
   let uid: string | null = null;
   let recurrence_id: Date | null = null;
   let start_time_zone: string | null = null;
@@ -893,7 +910,7 @@ function parse_block(block: string): ParsedBlock | null {
   const exception_dates: string[] = [];
   const extra_dates: string[] = [];
   const attendees: CalendarAttendee[] = [];
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
   const dropped_zones = new Set<string>();
   const zone_of = (
     raw: string | undefined,
@@ -918,7 +935,7 @@ function parse_block(block: string): ParsedBlock | null {
     return resolved;
   };
 
-  for (const line of block.split(/\r?\n/)) {
+  for (const line of split_lines(block)) {
     const property = split_property_line(line);
 
     if (!property) {
@@ -928,13 +945,19 @@ function parse_block(block: string): ParsedBlock | null {
     const { name, params, value } = property;
     const block_name = value.trim().toUpperCase();
 
-    if (name === "BEGIN" && block_name === "VALARM") {
-      in_alarm = true;
+    if (name === "BEGIN") {
+      depth += 1;
+      in_alarm = depth === 2 && block_name === "VALARM";
       continue;
     }
 
-    if (name === "END" && block_name === "VALARM") {
+    if (name === "END") {
+      depth = Math.max(0, depth - 1);
       in_alarm = false;
+      continue;
+    }
+
+    if (depth > 2 || (depth === 2 && !in_alarm)) {
       continue;
     }
 
@@ -1029,13 +1052,14 @@ function parse_block(block: string): ParsedBlock | null {
     } else if (name === "ATTENDEE" || name === "ORGANIZER") {
       const email = parse_mailto(value);
       const key = email.toLowerCase();
+      const existing = seen.get(key);
 
-      if (
-        email.length > 0 &&
-        !seen.has(key) &&
-        attendees.length < MAX_ATTENDEES
-      ) {
-        seen.add(key);
+      if (existing !== undefined) {
+        if (name === "ORGANIZER") {
+          attendees[existing] = { ...attendees[existing], is_organizer: true };
+        }
+      } else if (email.length > 0 && attendees.length < MAX_ATTENDEES) {
+        seen.set(key, attendees.length);
         attendees.push({
           email,
           display_name:
@@ -1043,7 +1067,7 @@ function parse_block(block: string): ParsedBlock | null {
               ? sanitize_calendar_text(unescape_text(params.CN), "display_name")
               : null,
           response: response_from_partstat(params.PARTSTAT),
-          is_organizer: name === "ORGANIZER" || params.ROLE === "CHAIR",
+          is_organizer: name === "ORGANIZER",
         });
       }
     }

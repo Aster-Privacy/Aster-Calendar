@@ -24,27 +24,36 @@ export function find_ics_blocks(
   limit: number,
 ): string[] {
   const blocks: string[] = [];
-  const begin_pattern = new RegExp(`BEGIN:${name}`, "gi");
-  const end_pattern = new RegExp(`END:${name}`, "gi");
+  const begin_line = `BEGIN:${name}`.toUpperCase();
+  const end_line = `END:${name}`.toUpperCase();
+  const line_pattern = /[^\r\n]*(?:\r\n|\r|\n|$)/g;
+  let depth = 0;
+  let start = 0;
 
-  while (blocks.length < limit) {
-    const begin = begin_pattern.exec(text);
+  while (blocks.length < limit && line_pattern.lastIndex < text.length) {
+    const match = line_pattern.exec(text);
 
-    if (!begin) {
+    if (!match || match[0].length === 0) {
       break;
     }
 
-    end_pattern.lastIndex = begin.index + begin[0].length;
-    const end = end_pattern.exec(text);
+    const line = match[0].replace(/[\r\n]+$/, "").trim().toUpperCase();
 
-    if (!end) {
-      break;
+    if (line === begin_line) {
+      if (depth === 0) {
+        start = match.index;
+      }
+
+      depth += 1;
+    } else if (line === end_line && depth > 0) {
+      depth -= 1;
+
+      if (depth === 0) {
+        blocks.push(
+          text.slice(start, match.index + match[0].replace(/[\r\n]+$/, "").length),
+        );
+      }
     }
-
-    const stop = end.index + end[0].length;
-
-    blocks.push(text.slice(begin.index, stop));
-    begin_pattern.lastIndex = stop;
   }
 
   return blocks;
