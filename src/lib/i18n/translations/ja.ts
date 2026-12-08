@@ -11173,6 +11173,10 @@ export const ja = {
     decrypt_failed_remove: "読み取れないアイテムを削除",
     decrypt_removed: "読み取れないアイテム{{count}}件を削除しました",
     decrypt_removed_one: "読み取れないアイテム{{count}}件を削除しました",
+    decrypt_remove_title: "読み取れない{{count}}件のアイテムを削除しますか？",
+    decrypt_remove_message: "現在の鍵ではこれらのアイテムを開けないため、削除すると元に戻せません。他の予定はそのまま残ります。",
+    decrypt_remove_failed: "一部のアイテムを削除できませんでした。もう一度お試しください。",
+    decrypt_remove_opened_instead: "アイテムを開けたため、何も削除されませんでした。",
     sync_conflict_title: "この予定は別のデバイスで変更されました",
     sync_conflict_calendar_title:
       "このカレンダーは別のデバイスで変更されました",

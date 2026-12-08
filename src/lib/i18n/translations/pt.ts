@@ -11542,6 +11542,11 @@ export const pt = {
     decrypt_failed_remove: "Remover itens ilegíveis",
     decrypt_removed: "{{count}} itens ilegíveis removidos",
     decrypt_removed_one: "{{count}} item ilegível removido",
+    decrypt_remove_title: "Remover {{count}} itens ilegíveis?",
+    decrypt_remove_title_one: "Remover {{count}} item ilegível?",
+    decrypt_remove_message: "As suas chaves atuais não conseguem abrir estes itens, por isso a remoção é permanente. Os seus outros eventos ficam como estão.",
+    decrypt_remove_failed: "Não foi possível remover alguns itens. Tente novamente.",
+    decrypt_remove_opened_instead: "Os seus itens foram abertos, por isso nada foi removido.",
     sync_conflict_title: "Este evento foi alterado noutro dispositivo",
     sync_conflict_calendar_title:
       "Este calendário foi alterado noutro dispositivo",

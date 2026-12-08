@@ -461,6 +461,20 @@ export class CalendarSyncEngine {
     return rows;
   }
 
+  unreadable_event_rows(): CachedEventRow[] {
+    const rows: CachedEventRow[] = [];
+
+    for (const id of this.failed_event_ids) {
+      if (is_temp_row(id) || this.pending_lookup(id)) continue;
+
+      const row = this.event_rows.get(id);
+
+      if (row) rows.push(row);
+    }
+
+    return rows;
+  }
+
   private unreadable_row_count(): number {
     let count = this.unreadable_calendar_count();
 

@@ -11588,6 +11588,11 @@ export const de = {
     decrypt_failed_remove: "Unlesbare Einträge entfernen",
     decrypt_removed: "{{count}} unlesbare Einträge entfernt",
     decrypt_removed_one: "{{count}} unlesbarer Eintrag entfernt",
+    decrypt_remove_title: "{{count}} unlesbare Einträge entfernen?",
+    decrypt_remove_title_one: "{{count}} unlesbaren Eintrag entfernen?",
+    decrypt_remove_message: "Deine aktuellen Schlüssel können diese Einträge nicht öffnen, daher ist das Entfernen endgültig. Deine anderen Termine bleiben unverändert.",
+    decrypt_remove_failed: "Einige Einträge konnten nicht entfernt werden. Versuche es erneut.",
+    decrypt_remove_opened_instead: "Deine Einträge wurden geöffnet, daher wurde nichts entfernt.",
     sync_conflict_title: "Dieser Termin wurde auf einem anderen Gerät geändert",
     sync_conflict_calendar_title:
       "Dieser Kalender wurde auf einem anderen Gerät geändert",

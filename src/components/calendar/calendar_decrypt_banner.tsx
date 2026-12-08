@@ -22,7 +22,11 @@ import { useEffect, useState } from "react";
 import { Button, ButtonSpinner } from "@aster/ui";
 import { LockClosedIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
-import { use_retry_calendar_decrypts } from "@/components/calendar/use_unreadable_calendars";
+import {
+  use_remove_unreadable_events,
+  use_retry_calendar_decrypts,
+} from "@/components/calendar/use_unreadable_calendars";
+import { ConfirmationModal } from "@/components/modals/confirmation_modal";
 import { use_i18n } from "@/lib/i18n/context";
 import {
   calendar_sync_engine,
@@ -35,12 +39,20 @@ export function CalendarDecryptBanner() {
     calendar_sync_engine.decrypt_failure_count(),
   );
   const { is_retrying, retry } = use_retry_calendar_decrypts();
+  const { is_removing, remove } = use_remove_unreadable_events();
+  const [is_remove_open, set_is_remove_open] = useState(false);
+  const [unreadable_event_count, set_unreadable_event_count] = useState(
+    () => calendar_sync_engine.unreadable_event_rows().length,
+  );
   const [dismissed_count, set_dismissed_count] = useState(0);
 
   useEffect(
     () =>
       subscribe_calendar_sync(() => {
         set_count(calendar_sync_engine.decrypt_failure_count());
+        set_unreadable_event_count(
+          calendar_sync_engine.unreadable_event_rows().length,
+        );
       }),
     [],
   );
@@ -49,56 +61,97 @@ export function CalendarDecryptBanner() {
     if (count === 0) set_dismissed_count(0);
   }, [count]);
 
-  if (count === 0 || count <= dismissed_count) return null;
+  const confirm_remove = async () => {
+    const remaining = await remove();
+
+    set_count(remaining);
+    set_is_remove_open(false);
+  };
+
+  const remove_dialog = (
+    <ConfirmationModal
+      cancel_text={t("common.cancel")}
+      confirm_text={t("calendar.unreadable_remove_confirm")}
+      is_loading={is_removing}
+      is_open={is_remove_open}
+      message={t("calendar.decrypt_remove_message")}
+      on_cancel={() => set_is_remove_open(false)}
+      on_confirm={() => {
+        void confirm_remove();
+      }}
+      title={t("calendar.decrypt_remove_title", {
+        count: unreadable_event_count,
+      })}
+      variant="danger"
+    />
+  );
+
+  if (count === 0 || count <= dismissed_count) return remove_dialog;
 
   return (
-    <div
-      className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-3 md:bottom-auto md:top-3 md:px-4"
-      data-testid="calendar-decrypt-banner"
-      role="alert"
-    >
-      <div className="aster_floating pointer-events-auto flex w-full max-w-[600px] items-center gap-3 rounded-[var(--aster-radius-floating)] py-2.5 pe-2 ps-4">
-        <LockClosedIcon
-          aria-hidden="true"
-          className="h-5 w-5 flex-shrink-0 text-[var(--color-warning)]"
-        />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-[13px] font-semibold leading-5 text-txt-primary">
-            {t("calendar.decrypt_failed_title")}
+    <>
+      <div
+        className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-3 md:bottom-auto md:top-3 md:px-4"
+        data-testid="calendar-decrypt-banner"
+        role="alert"
+      >
+        <div className="aster_floating pointer-events-auto flex w-full max-w-[600px] items-center gap-3 rounded-[var(--aster-radius-floating)] py-2.5 pe-2 ps-4">
+          <LockClosedIcon
+            aria-hidden="true"
+            className="h-5 w-5 flex-shrink-0 text-[var(--color-warning)]"
+          />
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="truncate text-[13px] font-semibold leading-5 text-txt-primary">
+              {t("calendar.decrypt_failed_title")}
+            </span>
+            <span
+              className="line-clamp-2 text-[12px] leading-4 text-txt-secondary"
+              data-testid="calendar-decrypt-banner-count"
+            >
+              {t("calendar.decrypt_failed_banner", { count })}
+            </span>
           </span>
-          <span
-            className="line-clamp-2 text-[12px] leading-4 text-txt-secondary"
-            data-testid="calendar-decrypt-banner-count"
+          <Button
+            className="flex-shrink-0 whitespace-nowrap"
+            data-testid="calendar-decrypt-banner-retry"
+            disabled={is_retrying}
+            size="sm"
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              void retry().then((remaining) => set_count(remaining));
+            }}
           >
-            {t("calendar.decrypt_failed_banner", { count })}
-          </span>
-        </span>
-        <Button
-          className="flex-shrink-0 whitespace-nowrap"
-          data-testid="calendar-decrypt-banner-retry"
-          disabled={is_retrying}
-          size="sm"
-          type="button"
-          variant="secondary"
-          onClick={() => {
-            void retry().then((remaining) => set_count(remaining));
-          }}
-        >
-          {is_retrying && <ButtonSpinner />}
-          {t("calendar.decrypt_failed_retry")}
-        </Button>
-        <Button
-          aria-label={t("common.dismiss")}
-          className="h-8 w-8 flex-shrink-0 text-txt-muted"
-          data-testid="calendar-decrypt-banner-dismiss"
-          size="icon"
-          type="button"
-          variant="ghost"
-          onClick={() => set_dismissed_count(count)}
-        >
-          <XMarkIcon aria-hidden="true" className="h-4 w-4" />
-        </Button>
+            {is_retrying && <ButtonSpinner />}
+            {t("calendar.decrypt_failed_retry")}
+          </Button>
+          {unreadable_event_count > 0 && (
+            <Button
+              className="flex-shrink-0 whitespace-nowrap"
+              data-testid="calendar-decrypt-banner-remove"
+              disabled={is_retrying || is_removing}
+              size="sm"
+              type="button"
+              variant="ghost"
+              onClick={() => set_is_remove_open(true)}
+            >
+              {t("calendar.decrypt_failed_remove")}
+            </Button>
+          )}
+          <Button
+            aria-label={t("common.dismiss")}
+            className="h-8 w-8 flex-shrink-0 text-txt-muted"
+            data-testid="calendar-decrypt-banner-dismiss"
+            size="icon"
+            type="button"
+            variant="ghost"
+            onClick={() => set_dismissed_count(count)}
+          >
+            <XMarkIcon aria-hidden="true" className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
-    </div>
+      {remove_dialog}
+    </>
   );
 }

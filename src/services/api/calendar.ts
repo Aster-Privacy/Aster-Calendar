@@ -479,6 +479,42 @@ export async function remove_unreadable_calendars(): Promise<{
   return { outcome: removed === rows.length ? "removed" : "failed", removed };
 }
 
+export async function remove_unreadable_events(): Promise<{
+  outcome: RemoveUnreadableOutcome;
+  removed: number;
+}> {
+  await calendar_sync_engine.ensure_loaded();
+  await calendar_sync_engine.pull_delta();
+
+  const before = calendar_sync_engine.unreadable_event_rows().length;
+
+  if (before === 0) return { outcome: "nothing_to_remove", removed: 0 };
+
+  const verified = await calendar_sync_engine.refresh_unreadable_calendars();
+
+  if (!verified || !get_vault_from_memory()) {
+    return { outcome: "keys_unavailable", removed: 0 };
+  }
+
+  const rows = calendar_sync_engine.unreadable_event_rows();
+
+  if (rows.length < before) return { outcome: "opened", removed: 0 };
+
+  let removed = 0;
+
+  for (const row of rows) {
+    const result = await delete_event(row.id).catch(() => ({
+      success: false,
+    }));
+
+    if (result.success) removed += 1;
+  }
+
+  if (removed === 0) return { outcome: "failed", removed: 0 };
+
+  return { outcome: removed === rows.length ? "removed" : "failed", removed };
+}
+
 export async function set_calendar_visibility(
   calendar_id: string,
   is_visible: boolean,
@@ -1326,10 +1362,16 @@ export async function list_calendar_event_ids(
   await calendar_sync_engine.ensure_loaded();
   await calendar_sync_engine.pull_delta().catch(() => false);
 
-  return calendar_sync_engine
+  const readable_ids = calendar_sync_engine
     .get_events()
     .filter((event) => is_clearable_calendar_event(event, calendar_id))
     .map((event) => event.id);
+  const unreadable_ids = calendar_sync_engine
+    .unreadable_event_rows()
+    .filter((row) => row.calendar_id === calendar_id)
+    .map((row) => row.id);
+
+  return Array.from(new Set([...readable_ids, ...unreadable_ids]));
 }
 
 export interface ClearCalendarResult {

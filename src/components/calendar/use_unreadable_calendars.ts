@@ -23,7 +23,10 @@ import { useCallback, useEffect, useState } from "react";
 import { show_toast } from "@/components/toast/simple_toast";
 import { ignore_error } from "@/lib/ignore_error";
 import { use_i18n } from "@/lib/i18n/context";
-import { remove_unreadable_calendars } from "@/services/api/calendar";
+import {
+  remove_unreadable_calendars,
+  remove_unreadable_events,
+} from "@/services/api/calendar";
 import {
   calendar_sync_engine,
   subscribe_calendar_sync,
@@ -118,6 +121,43 @@ export function use_remove_unreadable_calendars(): {
     } finally {
       set_is_removing(false);
     }
+  }, [t]);
+
+  return { is_removing, remove };
+}
+
+export function use_remove_unreadable_events(): {
+  is_removing: boolean;
+  remove: () => Promise<number>;
+} {
+  const { t } = use_i18n();
+  const [is_removing, set_is_removing] = useState(false);
+
+  const remove = useCallback(async () => {
+    set_is_removing(true);
+    try {
+      const { outcome, removed } = await remove_unreadable_events();
+
+      if (outcome === "removed") {
+        show_toast(
+          t("calendar.decrypt_removed", { count: removed }),
+          "success",
+        );
+      } else if (outcome === "opened") {
+        show_toast(t("calendar.decrypt_remove_opened_instead"), "success");
+      } else if (outcome === "keys_unavailable") {
+        show_toast(t("calendar.unreadable_remove_keys_unavailable"), "error");
+      } else if (outcome === "failed") {
+        show_toast(t("calendar.decrypt_remove_failed"), "error");
+      }
+    } catch (caught) {
+      ignore_error("calendar/use_unreadable_calendars:remove_events", caught);
+      show_toast(t("calendar.decrypt_remove_failed"), "error");
+    } finally {
+      set_is_removing(false);
+    }
+
+    return calendar_sync_engine.decrypt_failure_count();
   }, [t]);
 
   return { is_removing, remove };
