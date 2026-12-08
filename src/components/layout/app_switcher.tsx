@@ -158,7 +158,7 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
       {app.href ? (
         <ExternalIcon />
       ) : (
-        <span className="flex-shrink-0 text-[12px] leading-4 text-txt-muted">
+        <span className="flex-shrink-0 whitespace-nowrap text-[12px] leading-4 text-txt-muted">
           {t("common.app_you_are_here")}
         </span>
       )}
@@ -183,7 +183,7 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
         <DropdownMenuContent
           align="end"
           aria-label={t("common.aster_apps")}
-          className="w-[304px] p-1.5"
+          className="w-max min-w-[304px] max-w-[calc(100vw-16px)] p-1.5"
           collisionPadding={8}
           sideOffset={8}
         >
