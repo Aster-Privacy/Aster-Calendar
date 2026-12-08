@@ -50,9 +50,24 @@ import {
   replace_reminder,
   split_reminder,
 } from "@/services/calendar/event_reminders";
+import {
+  type ReminderChannel,
+  type ReminderLists,
+  apply_reminder_channel,
+  apply_reminder_minutes,
+  reminder_rows,
+} from "@/services/calendar/email_reminders";
 
 const CUSTOM_VALUE = "custom";
 const MAX_AMOUNT_DIGITS = 5;
+
+const CHANNEL_LABEL_KEYS: Record<ReminderChannel, TranslationKey> = {
+  notification: "calendar.reminder_channel_notification",
+  email: "calendar.reminder_channel_email",
+  both: "calendar.reminder_channel_both",
+};
+
+const CHANNELS: ReminderChannel[] = ["notification", "email", "both"];
 
 const UNIT_LABEL_KEYS: Record<ReminderUnit, TranslationKey> = {
   minutes: "calendar.reminder_unit_minutes",
@@ -63,8 +78,9 @@ const UNIT_LABEL_KEYS: Record<ReminderUnit, TranslationKey> = {
 
 interface EventReminderEditorProps {
   reminders: number[];
+  email_reminders: number[];
   is_all_day: boolean;
-  on_change: (next: number[]) => void;
+  on_change: (next: ReminderLists) => void;
 }
 
 interface CustomTarget {
@@ -72,11 +88,22 @@ interface CustomTarget {
 }
 
 export function EventReminderEditor({
-  reminders,
+  reminders: notification_reminders,
+  email_reminders,
   is_all_day,
-  on_change,
+  on_change: on_lists_change,
 }: EventReminderEditorProps) {
   const { t } = use_i18n();
+  const rows = reminder_rows(notification_reminders, email_reminders);
+  const reminders = rows.map((row) => row.minutes);
+  const on_change = (
+    next: number[],
+    replaced: { from: number; to: number } | null = null,
+  ) => on_lists_change(apply_reminder_minutes(rows, next, replaced));
+  const channel_options = CHANNELS.map((channel) => ({
+    value: channel,
+    label: t(CHANNEL_LABEL_KEYS[channel]),
+  }));
   const [custom_target, set_custom_target] = useState<CustomTarget | null>(
     null,
   );
@@ -127,6 +154,9 @@ export function EventReminderEditor({
       target.replacing === null
         ? add_reminder(reminders, minutes)
         : replace_reminder(reminders, target.replacing, minutes),
+      target.replacing === null
+        ? null
+        : { from: target.replacing, to: minutes },
     );
   };
 
@@ -137,7 +167,7 @@ export function EventReminderEditor({
           {t("calendar.reminder_none")}
         </p>
       )}
-      {reminders.map((minutes) => (
+      {rows.map(({ minutes, channel }) => (
         <div key={minutes} className="flex items-center gap-1.5">
           <div className="min-w-0 flex-1">
             <CalendarSelect
@@ -153,8 +183,28 @@ export function EventReminderEditor({
                   return;
                 }
 
-                on_change(replace_reminder(reminders, minutes, Number(value)));
+                on_change(replace_reminder(reminders, minutes, Number(value)), {
+                  from: minutes,
+                  to: Number(value),
+                });
               }}
+            />
+          </div>
+          <div className="w-[9.5rem] shrink-0">
+            <CalendarSelect
+              aria_label={t("calendar.reminder_channel")}
+              full_width
+              options={channel_options}
+              value={channel}
+              on_change={(value) =>
+                on_lists_change(
+                  apply_reminder_channel(
+                    rows,
+                    minutes,
+                    value as ReminderChannel,
+                  ),
+                )
+              }
             />
           </div>
           <button
