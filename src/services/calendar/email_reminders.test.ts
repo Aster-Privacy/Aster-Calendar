@@ -232,6 +232,60 @@ describe("keys and digests", () => {
   });
 });
 
+describe("shared format vectors", () => {
+  it("matches the key every client derives", async () => {
+    expect(
+      await email_reminder_key(SALT, "evt-1", 1767258000000, 10),
+    ).toBe("69a967e86a2174430dae76bdb106715560ac833d70b3fa5e283b989759a5a780");
+  });
+
+  it("matches the digest every client derives", async () => {
+    expect(
+      await email_reminder_digest({
+        title: "Standup",
+        location: "Room 4",
+        starts_at: new Date(1767258000000).toISOString(),
+        ends_at: new Date(1767259800000).toISOString(),
+        is_all_day: false,
+      }),
+    ).toBe("68fce988275492c0");
+    expect(
+      await email_reminder_digest({
+        title: "Café ☕",
+        location: "Room 4",
+        starts_at: new Date(1767258000000).toISOString(),
+        ends_at: new Date(1767259800000).toISOString(),
+        is_all_day: true,
+      }),
+    ).toBe("b5ea73fed0164907");
+  });
+
+  it("digests each occurrence from its start and the series duration", async () => {
+    const event = make_event({
+      email_reminders: [10],
+      recurrence: {
+        frequency: "daily",
+        interval: 1,
+        by_weekday: [],
+        count: null,
+        until: null,
+      },
+    });
+    const desired = await desired_email_reminders(event, SALT, NOW);
+    const later = desired[1];
+
+    expect(later.digest).toBe(
+      await email_reminder_digest({
+        title: "Planning",
+        location: "Room 4",
+        starts_at: new Date(later.occurrence).toISOString(),
+        ends_at: new Date(later.occurrence + 30 * MINUTE).toISOString(),
+        is_all_day: false,
+      }),
+    );
+  });
+});
+
 describe("desired email reminders", () => {
   it("wants nothing for trashed, canceled, task, or plain events", () => {
     expect(wants_email_reminders(make_event())).toBe(false);

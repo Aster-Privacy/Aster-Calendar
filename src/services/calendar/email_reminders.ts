@@ -321,6 +321,11 @@ export async function desired_email_reminders(
     new Date(now + EMAIL_REMINDER_WINDOW_MS + max_offset_ms),
   );
   const desired: DesiredEmailReminder[] = [];
+  const master_start = new Date(event.starts_at).getTime();
+  const master_end = new Date(event.ends_at).getTime();
+  const duration = Number.isFinite(master_end - master_start)
+    ? Math.max(0, master_end - master_start)
+    : 0;
 
   for (const occurrence of occurrences) {
     const occurrence_ms = new Date(occurrence.starts_at).getTime();
@@ -329,7 +334,13 @@ export async function desired_email_reminders(
       continue;
     }
 
-    const digest = await email_reminder_digest(occurrence);
+    const digest = await email_reminder_digest({
+      title: event.title,
+      location: event.location,
+      starts_at: new Date(occurrence_ms).toISOString(),
+      ends_at: new Date(occurrence_ms + duration).toISOString(),
+      is_all_day: event.is_all_day,
+    });
 
     for (const offset of offsets) {
       const fire_at = occurrence_ms - offset * 60 * 1000;
