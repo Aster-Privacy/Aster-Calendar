@@ -67,9 +67,17 @@ vi.mock("@/services/calendar/calendar_crypto", () => ({
   }),
 }));
 
-const { delete_all_calendar_events, list_calendar_event_ids } = await import(
-  "./calendar"
-);
+const vault_refresh = vi.fn(async () => "current");
+
+vi.mock("@/services/calendar/vault_freshness", () => ({
+  refresh_vault_from_server: () => vault_refresh(),
+}));
+
+const {
+  delete_all_calendar_events,
+  list_calendar_event_ids,
+  remove_unreadable_events,
+} = await import("./calendar");
 const { calendar_sync_engine } = await import(
   "@/services/calendar/sync_engine"
 );
@@ -145,11 +153,25 @@ function single(id: string, overrides: Partial<DecryptedCalendarEvent> = {}) {
   });
 }
 
-function serve_events(events: DecryptedCalendarEvent[]) {
+function unreadable_row(id: string, calendar_id = "cal-1") {
+  return {
+    id,
+    calendar_id,
+    encrypted_blob: "sealed-with-a-missing-key",
+    blob_nonce: "nonce",
+    created_at: MASTER_START,
+    updated_at: MASTER_START,
+  };
+}
+
+function serve_events(
+  events: DecryptedCalendarEvent[],
+  unreadable: ReturnType<typeof unreadable_row>[] = [],
+) {
   get.mockResolvedValue({
     data: {
-      events: events.map(master_row),
-      total: events.length,
+      events: [...events.map(master_row), ...unreadable],
+      total: events.length + unreadable.length,
       server_time: SERVER_TIME,
     },
   });
@@ -182,6 +204,8 @@ function deleted_ids(): string[] {
 }
 
 beforeEach(() => {
+  vault_refresh.mockReset();
+  vault_refresh.mockResolvedValue("current");
   post.mockReset();
   get.mockReset();
   put.mockReset();
@@ -209,6 +233,17 @@ describe("list_calendar_event_ids", () => {
     const ids = (await list_calendar_event_ids("cal-1")).sort();
 
     expect(ids).toEqual(["detached-1", "one-off-1", "recurring-1"]);
+  });
+
+  it("includes rows in the calendar that can't be decrypted", async () => {
+    serve_events(
+      [single("one-off-1")],
+      [unreadable_row("sealed-1"), unreadable_row("sealed-2", "cal-2")],
+    );
+
+    const ids = (await list_calendar_event_ids("cal-1")).sort();
+
+    expect(ids).toEqual(["one-off-1", "sealed-1"]);
   });
 
   it("returns nothing for an empty calendar", async () => {
@@ -289,5 +324,45 @@ describe("delete_all_calendar_events", () => {
 
     expect(result).toEqual({ deleted: 0, failed: 0 });
     expect(post).not.toHaveBeenCalled();
+  });
+});
+
+describe("remove_unreadable_events", () => {
+  it("deletes only the rows that still can't be decrypted, by ID", async () => {
+    serve_events(
+      [single("one-off-1")],
+      [unreadable_row("sealed-1"), unreadable_row("sealed-2", "cal-2")],
+    );
+    del.mockResolvedValue({ data: { updated_at: MASTER_START, version: 2 } });
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "removed", removed: 2 });
+    const urls = del.mock.calls.map((call) => String(call[0])).sort();
+
+    expect(urls).toHaveLength(2);
+    expect(urls[0]).toContain("/sealed-1");
+    expect(urls[1]).toContain("/sealed-2");
+    expect(calendar_sync_engine.unreadable_event_rows()).toEqual([]);
+    expect(calendar_sync_engine.get_event("one-off-1")).toBeDefined();
+  });
+
+  it("removes nothing when the keys can't be verified", async () => {
+    serve_events([], [unreadable_row("sealed-1")]);
+    vault_refresh.mockResolvedValue("unverified");
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(del).not.toHaveBeenCalled();
+  });
+
+  it("reports nothing to remove when every event opens", async () => {
+    serve_events([single("one-off-1")]);
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "nothing_to_remove", removed: 0 });
+    expect(del).not.toHaveBeenCalled();
   });
 });

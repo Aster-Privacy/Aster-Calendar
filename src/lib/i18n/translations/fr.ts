@@ -11575,6 +11575,11 @@ export const fr = {
     decrypt_failed_remove: "Supprimer les éléments illisibles",
     decrypt_removed: "{{count}} éléments illisibles supprimés",
     decrypt_removed_one: "{{count}} élément illisible supprimé",
+    decrypt_remove_title: "Supprimer {{count}} éléments illisibles ?",
+    decrypt_remove_title_one: "Supprimer {{count}} élément illisible ?",
+    decrypt_remove_message: "Vos clés actuelles ne peuvent pas ouvrir ces éléments, leur suppression est donc définitive. Vos autres événements restent inchangés.",
+    decrypt_remove_failed: "Certains éléments n'ont pas pu être supprimés. Réessayez.",
+    decrypt_remove_opened_instead: "Vos éléments se sont ouverts, rien n'a donc été supprimé.",
     sync_conflict_title: "Cet événement a été modifié sur un autre appareil",
     sync_conflict_calendar_title:
       "Ce calendrier a été modifié sur un autre appareil",

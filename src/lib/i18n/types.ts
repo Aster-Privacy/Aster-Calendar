@@ -553,6 +553,11 @@ export interface CalendarTranslations {
   decrypt_failed_remove: string;
   decrypt_removed: string;
   decrypt_removed_one?: string;
+  decrypt_remove_title: string;
+  decrypt_remove_title_one?: string;
+  decrypt_remove_message: string;
+  decrypt_remove_failed: string;
+  decrypt_remove_opened_instead: string;
   sync_conflict_title: string;
   sync_conflict_calendar_title: string;
   sync_conflict_description: string;

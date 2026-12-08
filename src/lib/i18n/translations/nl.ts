@@ -11421,6 +11421,11 @@ export const nl = {
     decrypt_failed_remove: "Onleesbare items verwijderen",
     decrypt_removed: "{{count}} onleesbare items verwijderd",
     decrypt_removed_one: "{{count}} onleesbaar item verwijderd",
+    decrypt_remove_title: "{{count}} onleesbare items verwijderen?",
+    decrypt_remove_title_one: "{{count}} onleesbaar item verwijderen?",
+    decrypt_remove_message: "Je huidige sleutels kunnen deze items niet openen, dus verwijderen is definitief. Je andere afspraken blijven zoals ze zijn.",
+    decrypt_remove_failed: "Sommige items konden niet worden verwijderd. Probeer het opnieuw.",
+    decrypt_remove_opened_instead: "Je items zijn geopend, dus er is niets verwijderd.",
     sync_conflict_title: "Deze afspraak is op een ander apparaat gewijzigd",
     sync_conflict_calendar_title:
       "Deze agenda is op een ander apparaat gewijzigd",
