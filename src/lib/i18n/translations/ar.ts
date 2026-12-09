@@ -9418,7 +9418,7 @@ export const ar = {
   },
   auth: {
     onboarding_address_label: "عنوان Aster الخاص بك",
-    onboarding_address_subtitle: "اختر عنوان حساب Aster الخاص بك. تستخدمه لتسجيل الدخول إلى Calendar وMail.",
+    onboarding_address_subtitle: "اختر عنوانك. حساب Aster واحد يعمل مع جميع خدمات Aster.",
     notifications_private_note: "يمكنك اختيار الإشعارات التي تصلك في أي وقت من الإعدادات.",
     turn_on_notifications: "تشغيل الإشعارات",
     password_requirements: "متطلبات كلمة المرور",
@@ -9740,13 +9740,13 @@ export const ar = {
     recovery_code_replaced:
       "هذا الرمز من مجموعة أقدم استبدلتها. أدخل رمزًا من أحدث قائمة محفوظة لديك.",
     try_another_way: "جرب طريقة أخرى",
-    recovery_email_label: "عنوان Aster Mail",
+    recovery_email_label: "عنوان Aster",
     recovery_domain_hint: "اختر النطاق الذي يطابق حسابك.",
     recovery_code_label: "رمز الاسترداد",
     recovery_code_hint:
       "يعمل كل رمز مرة واحدة. تبدو الرموز هكذا: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "استخدام عنوان آخر",
-    change_account_desc: "استعد حسابًا آخر في Aster Mail.",
+    change_account_desc: "استعد حسابًا آخر في Aster.",
     support_step_title: "التواصل مع الدعم",
     support_step_desc:
       "لا يستطيع Aster Calendar قراءة بياناتك المشفرة، لذلك لا أحد يفتحها بدون رمز استرداد أو بريد الاسترداد. يمكن للدعم مراجعة حسابك ومساعدتك في الخطوات التالية.",

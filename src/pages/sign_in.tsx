@@ -85,7 +85,6 @@ import { is_crypto_module_load_error } from "@/services/crypto/openpgp_loader";
 import { login_safety_error_key } from "@/services/crypto/auth_salt_guard";
 import { api_client } from "@/services/api/client";
 import { same_address_ignoring_dots } from "@/utils/address_dots";
-import { DatedCalendarLogo } from "@/components/calendar/dated_calendar_logo";
 import { sign_in_error_text } from "@/components/guard/sign_in_error_text";
 import { GuardSignInPanel } from "@/components/guard/guard_sign_in_gate";
 import {
@@ -770,7 +769,7 @@ export default function SignInPage() {
 
   return (
     <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
-      <div className="min-h-full flex items-start md:items-center justify-center py-8 md:py-4 px-4">
+      <div className="flex min-h-full items-center justify-center px-5 py-10 sm:py-16">
         <AnimatePresence mode="wait">
           <motion.div
             key="signin"
@@ -806,17 +805,19 @@ export default function SignInPage() {
                 </button>
               )}
 
-            {(
-              <DatedCalendarLogo alt={t("auth.aster_calendar")} className="h-7 w-auto self-start" />
-            )}
+            <img
+              alt="Aster"
+              className="h-10 select-none self-center"
+              decoding="async"
+              draggable={false}
+              src="/text_logo.png"
+            />
 
-            <h1 className="mt-5 text-base font-semibold text-txt-primary">
+            <h1 className="mt-5 w-full text-center text-base font-semibold text-txt-primary">
               {t("auth.sign_in_to_aster")}
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-txt-tertiary">
-              {t(
-                "auth.enter_credentials_calendar",
-              )}
+            <p className="mt-1.5 w-full text-center text-sm leading-relaxed text-txt-tertiary">
+              {t("auth.enter_credentials")}
             </p>
 
             {(() => {
@@ -1135,7 +1136,7 @@ export default function SignInPage() {
                 <Checkbox
                   checked={remember_me}
                   disabled={is_loading}
-                  label={`${t("auth.keep_signed_in")} - ${t("auth.secure_devices_only")}`}
+                  label={t("auth.keep_signed_in")}
                   onChange={() => set_remember_me(!remember_me)}
                 />
               </div>
@@ -1160,14 +1161,17 @@ export default function SignInPage() {
               </Button>
             </form>
 
-            <Button
-              className="w-full mt-3"
-              size="xl"
-              variant="secondary"
-              onClick={() => navigate("/register" + location.search)}
-            >
-              {t("auth.create_account")}
-            </Button>
+            <p className="mt-5 w-full text-center text-sm text-txt-tertiary">
+              {t("auth.dont_have_account")}{" "}
+              <button
+                className="font-medium text-[var(--accent-color)] hover:underline disabled:opacity-50"
+                disabled={is_loading}
+                type="button"
+                onClick={() => navigate("/register" + location.search)}
+              >
+                {t("auth.create_account")}
+              </button>
+            </p>
 
             {!is_adding_account && <SignInAppsRow />}
           </motion.div>

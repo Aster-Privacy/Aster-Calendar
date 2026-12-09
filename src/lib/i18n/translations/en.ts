@@ -9352,7 +9352,7 @@ export const en: Translations = {
   },
   auth: {
     onboarding_address_label: "Your Aster address",
-    onboarding_address_subtitle: "Choose the address for your Aster account. You use it to sign in to Calendar and Mail.",
+    onboarding_address_subtitle: "Choose your address. One Aster account works across all Aster services.",
     notifications_private_note: "You can choose which notifications you get at any time in Settings.",
     turn_on_notifications: "Turn on notifications",
     password_requirements: "Password requirements",
@@ -9390,7 +9390,7 @@ export const en: Translations = {
     forgot_password: "Forgot password?",
     reset_password: "Reset Password",
     remember_me: "Remember me",
-    create_account: "Create Account",
+    create_account: "Create account",
     already_have_account: "Already have an account?",
     dont_have_account: "Don't have an account?",
     terms_of_service: "Terms of Service",
@@ -9742,13 +9742,13 @@ export const en: Translations = {
     recovery_code_replaced:
       "That code is from an older set that you replaced. Enter a code from your newest saved list.",
     try_another_way: "Try another way",
-    recovery_email_label: "Aster Mail address",
+    recovery_email_label: "Aster address",
     recovery_domain_hint: "Pick the domain that matches your account.",
     recovery_code_label: "Recovery code",
     recovery_code_hint:
       "Each code works once. Codes look like ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "Use a different address",
-    change_account_desc: "Recover a different Aster Mail account.",
+    change_account_desc: "Recover a different Aster account.",
     support_step_title: "Contact support",
     support_step_desc:
       "Aster Calendar cannot read your encrypted data, so no one can unlock it without a recovery code or your recovery email. Support can check your account and help you with what comes next.",

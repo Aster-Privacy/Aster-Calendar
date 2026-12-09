@@ -9217,7 +9217,7 @@ export const ko = {
   },
   auth: {
     onboarding_address_label: "Aster 주소",
-    onboarding_address_subtitle: "Aster 계정 주소를 선택하세요. 이 주소로 Calendar와 Mail에 로그인합니다.",
+    onboarding_address_subtitle: "주소를 선택하세요. 하나의 Aster 계정으로 모든 Aster 서비스를 이용할 수 있습니다.",
     notifications_private_note: "받을 알림은 설정에서 언제든지 선택할 수 있습니다.",
     turn_on_notifications: "알림 켜기",
     password_requirements: "비밀번호 요구 사항",
@@ -9542,13 +9542,13 @@ export const ko = {
     recovery_code_replaced:
       "이 코드는 교체한 이전 세트의 코드입니다. 가장 최근에 저장한 목록에서 코드를 입력하세요.",
     try_another_way: "다른 방법 사용",
-    recovery_email_label: "Aster Mail 주소",
+    recovery_email_label: "Aster 주소",
     recovery_domain_hint: "계정에 해당하는 도메인을 선택하세요.",
     recovery_code_label: "복구 코드",
     recovery_code_hint:
       "각 코드는 한 번만 사용할 수 있습니다. 코드 형식은 ASTER-XXXX-XXXX-XXXX-XXXX입니다.",
     change_account: "다른 주소 사용",
-    change_account_desc: "다른 Aster Mail 계정을 복구합니다.",
+    change_account_desc: "다른 Aster 계정을 복구합니다.",
     support_step_title: "고객 지원에 문의",
     support_step_desc:
       "Aster Calendar은 암호화된 데이터를 읽을 수 없으므로 복구 코드나 복구 이메일 없이는 누구도 잠금을 해제할 수 없습니다. 고객 지원이 계정을 확인하고 다음 단계를 안내합니다.",

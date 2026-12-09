@@ -9392,7 +9392,7 @@ export const ja = {
   },
   auth: {
     onboarding_address_label: "Aster アドレス",
-    onboarding_address_subtitle: "Aster アカウントのアドレスを選んでください。Calendar と Mail へのサインインに使います。",
+    onboarding_address_subtitle: "アドレスを選んでください。1 つの Aster アカウントで、すべての Aster サービスを利用できます。",
     notifications_private_note: "受け取る通知は「設定」でいつでも選べます。",
     turn_on_notifications: "通知をオンにする",
     password_requirements: "パスワードの条件",
@@ -9728,13 +9728,13 @@ export const ja = {
     recovery_code_replaced:
       "このコードは置き換え済みの古いセットのものです。最新の保存したリストからコードを入力してください。",
     try_another_way: "別の方法を試す",
-    recovery_email_label: "Aster Mail のアドレス",
+    recovery_email_label: "Aster のアドレス",
     recovery_domain_hint: "アカウントのドメインを選択してください。",
     recovery_code_label: "リカバリーコード",
     recovery_code_hint:
       "各コードは 1 回だけ使えます。コードの形式は ASTER-XXXX-XXXX-XXXX-XXXX です。",
     change_account: "別のアドレスを使う",
-    change_account_desc: "別の Aster Mail アカウントを復元します。",
+    change_account_desc: "別の Aster アカウントを復元します。",
     support_step_title: "サポートに問い合わせる",
     support_step_desc:
       "Aster Calendar は暗号化されたデータを読み取れないため、リカバリーコードまたは復旧用メールなしで解除できる人はいません。サポートがアカウントを確認し、次の手順を案内します。",

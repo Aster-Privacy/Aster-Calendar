@@ -9487,7 +9487,7 @@ export const tr = {
   },
   auth: {
     onboarding_address_label: "Aster adresiniz",
-    onboarding_address_subtitle: "Aster hesabınızın adresini seçin. Calendar ve Mail'de oturum açmak için bunu kullanırsınız.",
+    onboarding_address_subtitle: "Adresinizi seçin. Tek bir Aster hesabı tüm Aster hizmetlerinde çalışır.",
     notifications_private_note: "Hangi bildirimleri alacağınızı istediğiniz zaman Ayarlar’dan seçebilirsiniz.",
     turn_on_notifications: "Bildirimleri aç",
     password_requirements: "Parola gereksinimleri",
@@ -9826,13 +9826,13 @@ export const tr = {
     recovery_code_replaced:
       "Bu kod, değiştirdiğiniz eski bir kümeye ait. En yeni kayıtlı listenizden bir kod girin.",
     try_another_way: "Başka bir yol deneyin",
-    recovery_email_label: "Aster Mail adresi",
+    recovery_email_label: "Aster adresi",
     recovery_domain_hint: "Hesabınıza ait alan adını seçin.",
     recovery_code_label: "Kurtarma kodu",
     recovery_code_hint:
       "Her kod bir kez çalışır. Kodlar şöyle görünür: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "Başka bir adres kullan",
-    change_account_desc: "Başka bir Aster Mail hesabını kurtarın.",
+    change_account_desc: "Başka bir Aster hesabını kurtarın.",
     support_step_title: "Destek ile iletişime geçin",
     support_step_desc:
       "Aster Calendar şifreli verilerinizi okuyamaz, bu yüzden kurtarma kodu veya kurtarma e-postanız olmadan kimse bunları açamaz. Destek ekibi hesabınızı kontrol edip sonraki adımlarda yardımcı olabilir.",

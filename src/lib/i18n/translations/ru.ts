@@ -9793,7 +9793,7 @@ export const ru = {
   },
   auth: {
     onboarding_address_label: "Ваш адрес Aster",
-    onboarding_address_subtitle: "Выберите адрес для аккаунта Aster. С ним вы входите в Calendar и Mail.",
+    onboarding_address_subtitle: "Выберите адрес. Один аккаунт Aster для всех сервисов Aster.",
     notifications_private_note: "Выбрать, какие уведомления получать, можно в любое время в настройках.",
     turn_on_notifications: "Включить уведомления",
     password_requirements: "Требования к паролю",
@@ -10129,13 +10129,13 @@ export const ru = {
     recovery_code_replaced:
       "Этот код из старого набора, который вы заменили. Введите код из последнего сохраненного списка.",
     try_another_way: "Другой способ",
-    recovery_email_label: "Адрес Aster Mail",
+    recovery_email_label: "Адрес Aster",
     recovery_domain_hint: "Выберите домен вашего аккаунта.",
     recovery_code_label: "Код восстановления",
     recovery_code_hint:
       "Каждый код работает один раз. Коды выглядят так: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "Указать другой адрес",
-    change_account_desc: "Восстановите другой аккаунт Aster Mail.",
+    change_account_desc: "Восстановите другой аккаунт Aster.",
     support_step_title: "Связаться с поддержкой",
     support_step_desc:
       "Aster Calendar не может прочитать ваши зашифрованные данные, поэтому никто не откроет их без кода восстановления или резервного адреса. Поддержка проверит аккаунт и подскажет, что делать дальше.",
