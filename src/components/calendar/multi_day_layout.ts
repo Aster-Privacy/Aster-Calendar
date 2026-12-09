@@ -199,12 +199,52 @@ export function layout_day_lanes<T extends LaneEvent>(
   lists: T[][],
   { is_joinable, max_lanes, days }: DayLaneOptions<T>,
 ): DayLanes<T>[] {
-  const lanes = assign_lanes(build_runs(lists, is_joinable), lists.length);
-  const visible = lanes.map((day_lanes) => {
-    const shown = visible_lane_count(day_lanes.length, max_lanes);
+  const runs = build_runs(lists, is_joinable);
+  const lanes = assign_lanes(runs, lists.length);
+  const hidden = new Set<LaneRun<T>>();
+  let shown_counts: number[] = [];
 
-    return Array.from({ length: shown }, (_, lane) => day_lanes[lane] ?? null);
-  });
+  while (true) {
+    shown_counts = lanes.map((day_lanes, day_index) => {
+      const hides_bar = [...hidden].some(
+        (run) => run.first <= day_index && day_index <= run.last,
+      );
+
+      if (hides_bar && max_lanes !== undefined) {
+        return Math.min(day_lanes.length, Math.max(0, max_lanes));
+      }
+
+      return visible_lane_count(day_lanes.length, max_lanes);
+    });
+
+    const newly_hidden = runs.filter((run) => {
+      if (hidden.has(run) || run.first === run.last) {
+        return false;
+      }
+
+      for (let day_index = run.first; day_index <= run.last; day_index += 1) {
+        if (run.lane >= shown_counts[day_index]) {
+          return true;
+        }
+      }
+
+      return false;
+    });
+
+    if (newly_hidden.length === 0) {
+      break;
+    }
+
+    newly_hidden.forEach((run) => hidden.add(run));
+  }
+
+  const visible = lanes.map((day_lanes, day_index) =>
+    Array.from({ length: shown_counts[day_index] }, (_, lane) => {
+      const run = day_lanes[lane];
+
+      return run && !hidden.has(run) ? run : null;
+    }),
+  );
   const shown_at = (day_index: number, lane: number) =>
     day_index >= 0 && day_index < visible.length
       ? (visible[day_index][lane] ?? null)
@@ -243,9 +283,10 @@ export function layout_day_lanes<T extends LaneEvent>(
             local_day_start(last_day).getTime(),
       };
     });
-    const hidden_count = lanes[day_index]
-      .slice(day_runs.length)
-      .filter((run) => run !== undefined).length;
+    const hidden_count = lanes[day_index].filter(
+      (run, lane) =>
+        run !== undefined && (lane >= day_runs.length || hidden.has(run)),
+    ).length;
 
     return { slots, hidden_count };
   });
