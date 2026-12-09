@@ -61,6 +61,10 @@ import { safe_local_get } from "@/lib/safe_storage";
 import { capture_support_return } from "@/lib/support_return";
 import { lazy_with_retry } from "@/utils/lazy_with_retry";
 import {
+  reveal_boot_fallback,
+  when_boot_root_has_content,
+} from "@/lib/boot_loader";
+import {
   is_mail_panel_path,
   read_initial_panel_appearance,
 } from "@/pages/mail_panel/mail_panel_bridge";
@@ -192,7 +196,7 @@ window.addEventListener("unhandledrejection", (event) => {
 
   if (is_chunk_load_error(message)) {
     event.preventDefault();
-    trigger_chunk_recovery();
+    if (!trigger_chunk_recovery()) reveal_boot_fallback();
 
     return;
   }
@@ -219,7 +223,7 @@ window.addEventListener(
         (target.tagName === "SCRIPT" || target.tagName === "LINK") &&
         url.includes("/assets/")
       ) {
-        trigger_chunk_recovery();
+        if (!trigger_chunk_recovery()) reveal_boot_fallback();
       }
 
       return;
@@ -228,7 +232,7 @@ window.addEventListener(
     const message = event.message || "";
 
     if (is_chunk_load_error(message)) {
-      trigger_chunk_recovery();
+      if (!trigger_chunk_recovery()) reveal_boot_fallback();
     }
   },
   true,
@@ -410,15 +414,20 @@ async function run_boot_version_check(): Promise<void> {
 }
 
 function mount_app(): void {
-  ReactDOM.createRoot(document.getElementById("root")!).render(
-    <Router basename={router_basename}>
-      <Provider>
-        <ErrorBoundary>
-          <RootShell />
-        </ErrorBoundary>
-      </Provider>
-    </Router>,
-  );
+  try {
+    ReactDOM.createRoot(document.getElementById("root")!).render(
+      <Router basename={router_basename}>
+        <Provider>
+          <ErrorBoundary>
+            <RootShell />
+          </ErrorBoundary>
+        </Provider>
+      </Router>,
+    );
+  } catch (caught) {
+    ignore_error("main:mount_app", caught);
+    reveal_boot_fallback();
+  }
 }
 
 mount_app();
@@ -456,4 +465,4 @@ window.addEventListener("astermail:auth-loaded", () => {
   }
 });
 
-setTimeout(dismiss_once, 5000);
+setTimeout(() => when_boot_root_has_content(dismiss_once), 5000);
