@@ -104,6 +104,26 @@ export function parse_time_input(raw: string): string | null {
   return `${pad_two(hours)}:${pad_two(minutes)}`;
 }
 
+export function with_typed_time(
+  options: string[],
+  typed: string | null,
+): string[] {
+  if (!typed || options.includes(typed)) {
+    return options;
+  }
+
+  const target = time_value_to_minutes(typed);
+  const position = options.findIndex(
+    (option) => time_value_to_minutes(option) > target,
+  );
+
+  if (position < 0) {
+    return [...options, typed];
+  }
+
+  return [...options.slice(0, position), typed, ...options.slice(position)];
+}
+
 function nearest_index(options: string[], value: string | null): number {
   if (!value || options.length === 0) {
     return -1;
@@ -157,6 +177,8 @@ export function TimeField({
   const [has_error, set_has_error] = useState(false);
 
   const display = draft ?? format_label(value);
+  const typed_time = draft === null ? null : parse_time_input(draft);
+  const list_options = with_typed_time(options, typed_time);
 
   useEffect(() => {
     if (!is_open || highlight < 0) {
@@ -244,9 +266,10 @@ export function TimeField({
       const step = key_event.key === "ArrowDown" ? 1 : -1;
 
       set_highlight((current) => {
-        const start = current < 0 ? nearest_index(options, value) : current;
+        const start =
+          current < 0 ? nearest_index(list_options, value) : current;
 
-        return Math.min(Math.max(start + step, 0), options.length - 1);
+        return Math.min(Math.max(start + step, 0), list_options.length - 1);
       });
 
       return;
@@ -256,7 +279,7 @@ export function TimeField({
       key_event.preventDefault();
 
       if (draft === null && is_open && highlight >= 0) {
-        const picked = options[highlight];
+        const picked = list_options[highlight];
 
         if (picked) {
           commit(picked);
@@ -335,10 +358,13 @@ export function TimeField({
           }}
           onChange={(input_event) => {
             const text = input_event.target.value;
+            const parsed = parse_time_input(text);
 
             set_draft(text);
             set_has_error(false);
-            set_highlight(nearest_index(options, parse_time_input(text)));
+            set_highlight(
+              nearest_index(with_typed_time(options, parsed), parsed),
+            );
             set_is_open(true);
           }}
           onClick={() => {
@@ -390,7 +416,7 @@ export function TimeField({
           id={list_id}
           role="listbox"
         >
-          {options.map((option, index) => {
+          {list_options.map((option, index) => {
             const is_selected = option === value;
             const is_highlighted = index === highlight;
 
