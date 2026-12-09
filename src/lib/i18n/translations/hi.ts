@@ -9395,7 +9395,7 @@ export const hi = {
   },
   auth: {
     onboarding_address_label: "आपका Aster पता",
-    onboarding_address_subtitle: "अपने Aster खाते का पता चुनें। आप इससे Calendar और Mail में साइन इन करते हैं।",
+    onboarding_address_subtitle: "अपना पता चुनें। एक Aster खाता सभी Aster सेवाओं में काम करता है।",
     notifications_private_note: "आप किसी भी समय सेटिंग में चुन सकते हैं कि आपको कौन-सी सूचनाएं मिलें।",
     turn_on_notifications: "सूचनाएं चालू करें",
     password_requirements: "पासवर्ड की ज़रूरतें",
@@ -9788,13 +9788,13 @@ export const hi = {
     recovery_code_replaced:
       "यह कोड एक पुराने सेट का है जिसे आपने बदल दिया है। अपनी सबसे नई सेव की गई सूची से कोई कोड डालें।",
     try_another_way: "दूसरा तरीका आज़माएं",
-    recovery_email_label: "Aster Mail पता",
+    recovery_email_label: "Aster पता",
     recovery_domain_hint: "वह डोमेन चुनें जो आपके खाते से मेल खाता है।",
     recovery_code_label: "रिकवरी कोड",
     recovery_code_hint:
       "हर कोड एक बार काम करता है। कोड ऐसे दिखते हैं: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "दूसरा पता इस्तेमाल करें",
-    change_account_desc: "कोई दूसरा Aster Mail खाता पुनर्प्राप्त करें।",
+    change_account_desc: "कोई दूसरा Aster खाता पुनर्प्राप्त करें।",
     support_step_title: "सहायता से संपर्क करें",
     support_step_desc:
       "Aster Calendar आपका एन्क्रिप्टेड डेटा नहीं पढ़ सकता, इसलिए रिकवरी कोड या रिकवरी ईमेल के बिना कोई उसे नहीं खोल सकता। सहायता टीम आपका खाता देख सकती है और आगे के कदमों में मदद कर सकती है।",

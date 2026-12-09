@@ -9645,7 +9645,7 @@ export const it = {
   },
   auth: {
     onboarding_address_label: "Il tuo indirizzo Aster",
-    onboarding_address_subtitle: "Scegli l'indirizzo del tuo account Aster. Lo usi per accedere a Calendar e Mail.",
+    onboarding_address_subtitle: "Scegli il tuo indirizzo. Un unico account Aster per tutti i servizi Aster.",
     notifications_private_note: "Puoi scegliere in qualsiasi momento quali notifiche ricevere nelle Impostazioni.",
     turn_on_notifications: "Attiva le notifiche",
     password_requirements: "Requisiti della password",
@@ -9990,13 +9990,13 @@ export const it = {
     recovery_code_replaced:
       "Questo codice appartiene a un set precedente che hai sostituito. Inserisci un codice dall'elenco salvato più recente.",
     try_another_way: "Prova in un altro modo",
-    recovery_email_label: "Indirizzo Aster Mail",
+    recovery_email_label: "Indirizzo Aster",
     recovery_domain_hint: "Scegli il dominio del tuo account.",
     recovery_code_label: "Codice di recupero",
     recovery_code_hint:
       "Ogni codice funziona una volta sola. I codici hanno questo formato: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "Usa un altro indirizzo",
-    change_account_desc: "Recupera un altro account Aster Mail.",
+    change_account_desc: "Recupera un altro account Aster.",
     support_step_title: "Contatta l'assistenza",
     support_step_desc:
       "Aster Calendar non può leggere i tuoi dati cifrati, quindi nessuno può sbloccarli senza un codice di recupero o la tua email di recupero. L'assistenza può controllare il tuo account e aiutarti con i passaggi successivi.",

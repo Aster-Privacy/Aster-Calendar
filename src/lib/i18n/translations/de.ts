@@ -9706,7 +9706,7 @@ export const de = {
   },
   auth: {
     onboarding_address_label: "Deine Aster-Adresse",
-    onboarding_address_subtitle: "Wähle die Adresse für dein Aster-Konto. Damit meldest du dich bei Calendar und Mail an.",
+    onboarding_address_subtitle: "Wählen Sie Ihre Adresse. Ein Aster-Konto für alle Aster-Dienste.",
     notifications_private_note: "In den Einstellungen kannst du jederzeit festlegen, welche Mitteilungen du erhältst.",
     turn_on_notifications: "Mitteilungen aktivieren",
     password_requirements: "Passwortanforderungen",
@@ -9976,13 +9976,13 @@ export const de = {
     recovery_code_replaced:
       "Dieser Code stammt aus einem älteren Satz, den Sie ersetzt haben. Geben Sie einen Code aus Ihrer neuesten gespeicherten Liste ein.",
     try_another_way: "Anders versuchen",
-    recovery_email_label: "Aster Mail-Adresse",
+    recovery_email_label: "Aster-Adresse",
     recovery_domain_hint: "Wähle die Domain, die zu deinem Konto passt.",
     recovery_code_label: "Wiederherstellungscode",
     recovery_code_hint:
       "Jeder Code funktioniert einmal. Codes sehen so aus: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "Andere Adresse verwenden",
-    change_account_desc: "Stelle ein anderes Aster Mail-Konto wieder her.",
+    change_account_desc: "Stelle ein anderes Aster-Konto wieder her.",
     support_step_title: "Support kontaktieren",
     support_step_desc:
       "Aster Calendar kann deine verschlüsselten Daten nicht lesen. Ohne Wiederherstellungscode oder Wiederherstellungs-E-Mail kann sie niemand entsperren. Der Support prüft dein Konto und hilft dir bei den nächsten Schritten.",

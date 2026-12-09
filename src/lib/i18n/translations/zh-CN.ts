@@ -8533,7 +8533,7 @@ export const zh_CN = {
   },
   auth: {
     onboarding_address_label: "你的 Aster 地址",
-    onboarding_address_subtitle: "选择你的 Aster 账户地址。你将用它登录 Calendar 和 Mail。",
+    onboarding_address_subtitle: "选择你的地址。一个 Aster 账户即可使用所有 Aster 服务。",
     notifications_private_note: "你可以随时在“设置”中选择接收哪些通知。",
     turn_on_notifications: "开启通知",
     password_requirements: "密码要求",
@@ -8839,13 +8839,13 @@ export const zh_CN = {
     recovery_code_replaced:
       "该代码属于已被替换的旧代码集。请从最新保存的列表中输入代码。",
     try_another_way: "尝试其他方式",
-    recovery_email_label: "Aster Mail 地址",
+    recovery_email_label: "Aster 地址",
     recovery_domain_hint: "选择与你的账户匹配的域名。",
     recovery_code_label: "恢复代码",
     recovery_code_hint:
       "每个代码只能使用一次。代码格式为 ASTER-XXXX-XXXX-XXXX-XXXX。",
     change_account: "使用其他地址",
-    change_account_desc: "恢复其他 Aster Mail 账户。",
+    change_account_desc: "恢复其他 Aster 账户。",
     support_step_title: "联系支持团队",
     support_step_desc:
       "Aster Calendar 无法读取你的加密数据，因此没有恢复代码或恢复邮箱，任何人都无法解锁。支持团队可以检查你的账户并说明后续步骤。",

@@ -9574,7 +9574,7 @@ export const nl = {
   },
   auth: {
     onboarding_address_label: "Je Aster-adres",
-    onboarding_address_subtitle: "Kies het adres voor je Aster-account. Hiermee log je in bij Calendar en Mail.",
+    onboarding_address_subtitle: "Kies je adres. Eén Aster-account voor alle Aster-diensten.",
     notifications_private_note: "In Instellingen kies je op elk moment welke meldingen je krijgt.",
     turn_on_notifications: "Meldingen inschakelen",
     password_requirements: "Wachtwoordvereisten",
@@ -9906,13 +9906,13 @@ export const nl = {
     recovery_code_replaced:
       "Deze code hoort bij een oudere set die je hebt vervangen. Voer een code in uit je nieuwste opgeslagen lijst.",
     try_another_way: "Probeer het anders",
-    recovery_email_label: "Aster Mail-adres",
+    recovery_email_label: "Aster-adres",
     recovery_domain_hint: "Kies het domein dat bij je account hoort.",
     recovery_code_label: "Herstelcode",
     recovery_code_hint:
       "Elke code werkt één keer. Codes zien er zo uit: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "Een ander adres gebruiken",
-    change_account_desc: "Herstel een ander Aster Mail-account.",
+    change_account_desc: "Herstel een ander Aster-account.",
     support_step_title: "Contact opnemen met support",
     support_step_desc:
       "Aster Calendar kan je versleutelde gegevens niet lezen, dus niemand kan ze ontgrendelen zonder een herstelcode of je herstel-e-mail. Support kan je account controleren en je helpen met de volgende stappen.",

@@ -9825,7 +9825,7 @@ export const pl = {
   },
   auth: {
     onboarding_address_label: "Twój adres Aster",
-    onboarding_address_subtitle: "Wybierz adres konta Aster. Używasz go do logowania w Calendar i Mail.",
+    onboarding_address_subtitle: "Wybierz swój adres. Jedno konto Aster do wszystkich usług Aster.",
     notifications_private_note: "W Ustawieniach możesz w każdej chwili wybrać, jakie powiadomienia otrzymujesz.",
     turn_on_notifications: "Włącz powiadomienia",
     password_requirements: "Wymagania dotyczące hasła",
@@ -10157,13 +10157,13 @@ export const pl = {
     recovery_code_replaced:
       "Ten kod pochodzi ze starszego zestawu, który został zastąpiony. Wpisz kod z najnowszej zapisanej listy.",
     try_another_way: "Spróbuj inaczej",
-    recovery_email_label: "Adres Aster Mail",
+    recovery_email_label: "Adres Aster",
     recovery_domain_hint: "Wybierz domenę pasującą do Twojego konta.",
     recovery_code_label: "Kod odzyskiwania",
     recovery_code_hint:
       "Każdy kod działa raz. Kody wyglądają tak: ASTER-XXXX-XXXX-XXXX-XXXX.",
     change_account: "Użyj innego adresu",
-    change_account_desc: "Odzyskaj inne konto Aster Mail.",
+    change_account_desc: "Odzyskaj inne konto Aster.",
     support_step_title: "Skontaktuj się z pomocą",
     support_step_desc:
       "Aster Calendar nie odczytuje Twoich zaszyfrowanych danych, więc nikt ich nie odblokuje bez kodu odzyskiwania ani adresu odzyskiwania. Pomoc techniczna sprawdzi konto i podpowie, co dalej.",
