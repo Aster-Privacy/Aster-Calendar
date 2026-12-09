@@ -11511,6 +11511,7 @@ export const pt_br = {
     insights_busiest_day: "Dia mais cheio: {{day}} ({{time}})",
     insights_by_calendar: "Por calendário",
     insights_unknown_calendar: "Outro calendário",
+    insights_include_subscribed: "Incluir calendários assinados",
     insights_top_guests: "Mais tempo com",
     insights_meetings_count: "{{count}} reuniões",
     insights_meetings_count_one: "{{count}} reunião",

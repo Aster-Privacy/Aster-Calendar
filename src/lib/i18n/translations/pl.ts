@@ -11690,6 +11690,7 @@ export const pl = {
     insights_busiest_day: "Najbardziej zajęty dzień: {{day}} ({{time}})",
     insights_by_calendar: "Według kalendarza",
     insights_unknown_calendar: "Inny kalendarz",
+    insights_include_subscribed: "Uwzględnij subskrybowane kalendarze",
     insights_top_guests: "Najwięcej czasu z",
     insights_meetings_count: "{{count}} spotkań",
     insights_meetings_count_one: "{{count}} spotkanie",

@@ -308,6 +308,7 @@ export interface UserPreferences {
   calendar_holiday_region: HolidayRegion;
   calendar_holiday_calendars: HolidayCalendar[];
   calendar_day_split_by_calendar: boolean;
+  calendar_insights_include_subscriptions: boolean;
   calendar_show_birthdays: boolean;
   calendar_birthdays_hidden: boolean;
   calendar_birthdays_name: string;
@@ -792,6 +793,7 @@ export const CACHEABLE_PREFERENCE_KEYS: readonly (keyof UserPreferences)[] = [
   "calendar_holiday_region",
   "calendar_holiday_calendars",
   "calendar_day_split_by_calendar",
+  "calendar_insights_include_subscriptions",
   "calendar_show_birthdays",
   "calendar_birthdays_hidden",
   "calendar_birthdays_name",
@@ -1153,6 +1155,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   calendar_holiday_region: "none",
   calendar_holiday_calendars: [],
   calendar_day_split_by_calendar: false,
+  calendar_insights_include_subscriptions: true,
   calendar_show_birthdays: false,
   calendar_birthdays_hidden: false,
   calendar_birthdays_name: "",

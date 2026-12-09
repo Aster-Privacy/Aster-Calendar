@@ -142,6 +142,11 @@ import {
   without_hidden_subscriptions,
 } from "@/services/calendar/subscriptions";
 import {
+  insights_calendars,
+  insights_events,
+  subscription_events_in_range,
+} from "@/services/calendar/insights_sources";
+import {
   apply_calendar_visibility,
   apply_subscription_visibility,
   is_holiday_calendar_hidden,
@@ -1839,6 +1844,57 @@ export function use_calendar_state() {
     [view_zone],
   );
 
+  const insights_include_subscriptions =
+    preferences.calendar_insights_include_subscriptions !== false;
+
+  const load_insights_events = useCallback(
+    async (start: Date, end: Date): Promise<DecryptedCalendarEvent[]> => {
+      const real_start = from_view_date(start, view_zone);
+      const real_end = from_view_date(end, view_zone);
+      const result = await list_events(real_start, real_end);
+      const subscribed = insights_include_subscriptions
+        ? subscription_events_in_range(
+            subscription_events,
+            displayed_subscriptions,
+            real_start,
+            real_end,
+          )
+        : [];
+
+      return shift_events_to_view(
+        insights_events(
+          result.data,
+          subscribed,
+          insights_include_subscriptions,
+        ),
+        view_zone,
+      );
+    },
+    [
+      view_zone,
+      insights_include_subscriptions,
+      subscription_events,
+      displayed_subscriptions,
+    ],
+  );
+
+  const insights_calendar_by_id = useMemo(
+    () =>
+      insights_calendars(
+        calendar_by_id,
+        displayed_subscriptions,
+        insights_include_subscriptions,
+      ),
+    [calendar_by_id, displayed_subscriptions, insights_include_subscriptions],
+  );
+
+  const set_insights_include_subscriptions = useCallback(
+    (include: boolean) => {
+      update_preference("calendar_insights_include_subscriptions", include);
+    },
+    [update_preference],
+  );
+
   const handle_quick_more_options = useCallback((draft: QuickCreateDraft) => {
     set_quick_range(null);
     set_editing_event(null);
@@ -3323,6 +3379,11 @@ export function use_calendar_state() {
     is_insights_open,
     set_is_insights_open,
     load_events_in_range,
+    load_insights_events,
+    insights_calendar_by_id,
+    insights_include_subscriptions,
+    set_insights_include_subscriptions,
+    insights_subscription_count: ics_subscriptions.length,
     search_input_ref,
     nav_direction,
     nav_token,

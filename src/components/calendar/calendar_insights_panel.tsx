@@ -52,6 +52,7 @@ import {
   IslandIconButton,
   SegmentedToggle,
   Spinner,
+  Switch,
   Tooltip,
 } from "@aster/ui";
 
@@ -124,6 +125,9 @@ interface CalendarInsightsPanelProps {
   week_start_day: number;
   load_events: (start: Date, end: Date) => Promise<DecryptedCalendarEvent[]>;
   on_dismiss: () => void;
+  subscription_count?: number;
+  include_subscriptions?: boolean;
+  on_include_subscriptions_change?: (include: boolean) => void;
 }
 
 type Translate = CalendarInsightsPanelProps["t"];
@@ -422,6 +426,9 @@ export function CalendarInsightsPanel({
   week_start_day,
   load_events,
   on_dismiss,
+  subscription_count = 0,
+  include_subscriptions = true,
+  on_include_subscriptions_change,
 }: CalendarInsightsPanelProps) {
   const reduce_motion = use_should_reduce_motion();
   const [period, set_period] = useState<InsightsPeriod>("week");
@@ -821,6 +828,20 @@ export function CalendarInsightsPanel({
               <ChevronRightIcon className="h-4 w-4 rtl:-scale-x-100" />
             </IslandIconButton>
           </div>
+          {subscription_count > 0 && on_include_subscriptions_change && (
+            <label className="flex min-h-9 cursor-pointer items-center justify-between gap-3 ps-1 text-[13px] text-txt-primary">
+              <span className="min-w-0 truncate">
+                {t("calendar.insights_include_subscribed")}
+              </span>
+              <Switch
+                aria-label={t("calendar.insights_include_subscribed")}
+                checked={include_subscriptions}
+                data-testid="calendar-insights-include-subscriptions"
+                size="sm"
+                onCheckedChange={on_include_subscriptions_change}
+              />
+            </label>
+          )}
         </div>
 
         <div

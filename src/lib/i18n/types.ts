@@ -589,6 +589,7 @@ export interface CalendarTranslations {
   insights_busiest_day: string;
   insights_by_calendar: string;
   insights_unknown_calendar: string;
+  insights_include_subscribed: string;
   insights_top_guests: string;
   insights_meetings_count: string;
   insights_meetings_count_one?: string;

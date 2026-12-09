@@ -11219,6 +11219,7 @@ export const hi = {
     insights_busiest_day: "सबसे व्यस्त दिन: {{day}} ({{time}})",
     insights_by_calendar: "कैलेंडर के अनुसार",
     insights_unknown_calendar: "अन्य कैलेंडर",
+    insights_include_subscribed: "सब्सक्राइब किए गए कैलेंडर शामिल करें",
     insights_top_guests: "सबसे ज़्यादा समय इनके साथ",
     insights_meetings_count: "{{count}} मीटिंग",
     insights_meetings_count_one: "{{count}} मीटिंग",

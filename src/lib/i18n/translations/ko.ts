@@ -10983,6 +10983,7 @@ export const ko = {
     insights_busiest_day: "가장 바쁜 날: {{day}} ({{time}})",
     insights_by_calendar: "캘린더별",
     insights_unknown_calendar: "기타 캘린더",
+    insights_include_subscribed: "구독한 캘린더 포함",
     insights_top_guests: "가장 많이 만난 사람",
     insights_meetings_count: "회의 {{count}}회",
     insights_hours: "{{count}}시간",

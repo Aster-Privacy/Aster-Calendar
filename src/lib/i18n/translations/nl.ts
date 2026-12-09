@@ -11451,6 +11451,7 @@ export const nl = {
     insights_busiest_day: "Drukste dag: {{day}} ({{time}})",
     insights_by_calendar: "Per agenda",
     insights_unknown_calendar: "Andere agenda",
+    insights_include_subscribed: "Geabonneerde agenda's meenemen",
     insights_top_guests: "Meeste tijd met",
     insights_meetings_count: "{{count}} vergaderingen",
     insights_meetings_count_one: "{{count}} vergadering",

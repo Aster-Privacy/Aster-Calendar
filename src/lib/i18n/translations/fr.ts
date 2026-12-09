@@ -11606,6 +11606,7 @@ export const fr = {
     insights_busiest_day: "Journée la plus chargée : {{day}} ({{time}})",
     insights_by_calendar: "Par agenda",
     insights_unknown_calendar: "Autre agenda",
+    insights_include_subscribed: "Inclure les agendas abonnés",
     insights_top_guests: "Plus de temps avec",
     insights_meetings_count: "{{count}} réunions",
     insights_meetings_count_one: "{{count}} réunion",

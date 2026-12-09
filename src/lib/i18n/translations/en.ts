@@ -11168,6 +11168,7 @@ export const en: Translations = {
     insights_busiest_day: "Busiest day: {{day}} ({{time}})",
     insights_by_calendar: "By calendar",
     insights_unknown_calendar: "Other calendar",
+    insights_include_subscribed: "Include subscribed calendars",
     insights_top_guests: "Most time with",
     insights_meetings_count: "{{count}} meetings",
     insights_meetings_count_one: "{{count}} meeting",
