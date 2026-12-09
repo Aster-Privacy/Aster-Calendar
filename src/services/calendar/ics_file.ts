@@ -66,6 +66,7 @@ export interface ImportedIcsEvent {
   conference_url: string;
   reminder_minutes: number | null;
   reminders?: number[];
+  email_reminders?: number[];
   uid: string | null;
   recurrence_id: string | null;
   dropped_time_zones?: string[];
@@ -899,8 +900,21 @@ function parse_block(block: string): ParsedBlock | null {
   let availability: CalendarEventAvailability = "busy";
   let visibility: CalendarEventVisibility = "default";
   let conference_url = "";
-  const alarm_triggers: { offset_ms: number; related_end: boolean }[] = [];
+  const alarm_triggers: {
+    offset_ms: number;
+    related_end: boolean;
+    is_email: boolean;
+  }[] = [];
+  let alarm_offsets: { offset_ms: number; related_end: boolean }[] = [];
+  let alarm_is_email = false;
   let in_alarm = false;
+  const flush_alarm = () => {
+    for (const offset of alarm_offsets) {
+      alarm_triggers.push({ ...offset, is_email: alarm_is_email });
+    }
+    alarm_offsets = [];
+    alarm_is_email = false;
+  };
   let depth = 0;
   let uid: string | null = null;
   let recurrence_id: Date | null = null;
@@ -946,12 +960,14 @@ function parse_block(block: string): ParsedBlock | null {
     const block_name = value.trim().toUpperCase();
 
     if (name === "BEGIN") {
+      flush_alarm();
       depth += 1;
       in_alarm = depth === 2 && block_name === "VALARM";
       continue;
     }
 
     if (name === "END") {
+      flush_alarm();
       depth = Math.max(0, depth - 1);
       in_alarm = false;
       continue;
@@ -966,11 +982,13 @@ function parse_block(block: string): ParsedBlock | null {
         const offset = parse_duration(value);
 
         if (offset !== null) {
-          alarm_triggers.push({
+          alarm_offsets.push({
             offset_ms: offset,
             related_end: params.RELATED?.toUpperCase() === "END",
           });
         }
+      } else if (name === "ACTION") {
+        alarm_is_email = value.trim().toUpperCase() === "EMAIL";
       }
 
       continue;
@@ -1073,6 +1091,8 @@ function parse_block(block: string): ParsedBlock | null {
     }
   }
 
+  flush_alarm();
+
   if (
     !starts &&
     early_start &&
@@ -1108,18 +1128,28 @@ function parse_block(block: string): ParsedBlock | null {
 
   const final_end = is_all_day ? all_day_inclusive_end(base_end) : base_end;
   const span_ms = final_end.getTime() - starts.getTime();
-  const alarm_minutes = alarm_triggers.flatMap(({ offset_ms, related_end }) => {
-    const relative_to_start = related_end ? offset_ms + span_ms : offset_ms;
+  const alarm_minutes = (want_email: boolean) =>
+    alarm_triggers.flatMap(({ offset_ms, related_end, is_email }) => {
+      const relative_to_start = related_end ? offset_ms + span_ms : offset_ms;
 
-    if (relative_to_start > 0) {
-      return [];
-    }
+      if (is_email !== want_email || relative_to_start > 0) {
+        return [];
+      }
 
-    return [
-      Math.min(Math.round(-relative_to_start / 60000), MAX_REMINDER_MINUTES),
-    ];
-  });
-  const imported_reminders = normalize_reminder_list(alarm_minutes) ?? [];
+      return [
+        Math.min(Math.round(-relative_to_start / 60000), MAX_REMINDER_MINUTES),
+      ];
+    });
+  const notification_minutes = alarm_minutes(false);
+  const email_minutes = alarm_minutes(true);
+  const kept_minutes =
+    normalize_reminder_list([...notification_minutes, ...email_minutes]) ?? [];
+  const imported_reminders = (
+    normalize_reminder_list(notification_minutes) ?? []
+  ).filter((minutes) => kept_minutes.includes(minutes));
+  const imported_email_reminders = (
+    normalize_reminder_list(email_minutes) ?? []
+  ).filter((minutes) => kept_minutes.includes(minutes));
 
   if (recurrence) {
     recurrence = {
@@ -1145,6 +1175,9 @@ function parse_block(block: string): ParsedBlock | null {
     conference_url,
     reminder_minutes: imported_reminders[0] ?? null,
     ...(imported_reminders.length > 1 ? { reminders: imported_reminders } : {}),
+    ...(imported_email_reminders.length > 0
+      ? { email_reminders: imported_email_reminders }
+      : {}),
     uid,
     ...(start_time_zone && !is_all_day ? { start_time_zone } : {}),
     ...(end_time_zone && !is_all_day ? { end_time_zone } : {}),

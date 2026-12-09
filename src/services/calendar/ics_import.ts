@@ -70,6 +70,9 @@ export async function import_ics_text(
       recurrence_id: entry.recurrence_id,
       reminder_minutes: entry.reminder_minutes,
       ...(entry.reminders ? { reminders: entry.reminders } : {}),
+      ...(entry.email_reminders
+        ? { email_reminders: entry.email_reminders }
+        : {}),
       starts_at: entry.starts_at,
       status: entry.status,
       tags: [],
@@ -246,6 +249,7 @@ export function import_entry_draft(
     recurrence_id: entry.recurrence_id,
     reminder_minutes: entry.reminder_minutes,
     ...(entry.reminders ? { reminders: entry.reminders } : {}),
+    ...(entry.email_reminders ? { email_reminders: entry.email_reminders } : {}),
     starts_at: entry.starts_at,
     status: entry.status,
     tags: [],
