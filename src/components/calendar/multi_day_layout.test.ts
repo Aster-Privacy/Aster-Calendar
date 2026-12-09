@@ -401,7 +401,7 @@ describe("layout_day_lanes", () => {
     expect(lanes[1].hidden_count).toBe(0);
   });
 
-  it("ends a segment where the next day hides its lane", () => {
+  it("hides a bar for the whole row when one of its days overflows", () => {
     const days = week_of(SUNDAY);
     const blocker = all_day("blocker", local(2026, 11, 8), local(2026, 11, 11));
     const bar = all_day("bar", local(2026, 11, 9), local(2026, 11, 11));
@@ -410,16 +410,43 @@ describe("layout_day_lanes", () => {
     );
     const lanes = lay_out([blocker, bar, ...crowd], days, 1);
 
-    expect(lane_of(lanes, 1, "bar")).toBe(1);
-    expect(segment_of(lanes, 1, "bar")).toEqual({
+    for (const day_index of [1, 2, 3]) {
+      expect(lane_of(lanes, day_index, "bar")).toBe(-1);
+      expect(lanes[day_index].slots).toHaveLength(1);
+    }
+    expect(lanes.map((day) => day.hidden_count)).toEqual([0, 1, 1, 3, 0, 0, 0]);
+    expect(segment_of(lanes, 0, "blocker")).toEqual({
       is_start: true,
       is_end: false,
-      span_days: 2,
+      span_days: 4,
     });
-    expect(segment_of(lanes, 2, "bar").is_end).toBe(true);
-    expect(lanes[3].slots).toHaveLength(1);
-    expect(lanes[3].hidden_count).toBe(3);
-    expect(segment_of(lanes, 2, "blocker").is_end).toBe(false);
+  });
+
+  it("keeps a twelve-day bar whole next to overlapping events on a busy day", () => {
+    const days = week_of(local(2026, 12, 20));
+    const holiday = all_day("holiday", local(2026, 12, 21), local(2027, 1, 1));
+    const trip = all_day("trip", local(2026, 12, 22), local(2026, 12, 26));
+    const eve = all_day("eve", local(2026, 12, 24), local(2026, 12, 24));
+    const xmas = all_day("xmas", local(2026, 12, 25), local(2026, 12, 25));
+    const busy = [9, 10, 11].map((hour) =>
+      make_event(
+        `busy${hour}`,
+        local(2026, 12, 24, hour),
+        local(2026, 12, 24, hour, 30),
+        false,
+      ),
+    );
+    const lanes = lay_out([holiday, trip, eve, xmas, ...busy], days, 1);
+    const holiday_segments = lanes
+      .map((day) => day.slots.find((slot) => slot?.event.id === "holiday"))
+      .filter((slot) => slot?.is_start);
+
+    expect(holiday_segments).toHaveLength(1);
+    expect(segment_of(lanes, 1, "holiday").span_days).toBe(6);
+    for (const day_index of [2, 3, 4, 5, 6]) {
+      expect(lane_of(lanes, day_index, "trip")).toBe(-1);
+    }
+    expect(lanes.map((day) => day.hidden_count)).toEqual([0, 0, 1, 1, 5, 2, 1]);
   });
 
   it("joins across columns when weekends are hidden", () => {
@@ -612,7 +639,7 @@ describe("layout_day_lanes month week rows", () => {
     ]);
   });
 
-  it("marks a bar split by a full day as continuing on both sides", () => {
+  it("hides a bar for the whole row instead of splitting it around a full day", () => {
     const long = all_day("long", local(2026, 12, 7), local(2026, 12, 11));
     const other = all_day("other", local(2026, 12, 6), local(2026, 12, 11));
     const busy = [0, 1, 2].map((hour) =>
@@ -629,10 +656,11 @@ describe("layout_day_lanes month week rows", () => {
       1,
     );
 
-    expect(bar_of(week, "long")).toEqual([
-      { day: 1, span_days: 2, continues_before: false, continues_after: true },
-      { day: 4, span_days: 2, continues_before: true, continues_after: false },
+    expect(bar_of(week, "long")).toEqual([]);
+    expect(bar_of(week, "other")).toEqual([
+      { day: 0, span_days: 6, continues_before: false, continues_after: false },
     ]);
+    expect(week.map((day) => day.hidden_count)).toEqual([0, 1, 1, 4, 1, 1, 0]);
   });
 });
 
