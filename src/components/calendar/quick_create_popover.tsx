@@ -135,6 +135,28 @@ function snap_minutes(value: number): number {
   return Math.min(Math.max(snapped, 0), MINUTES_PER_DAY - TIME_STEP_MINUTES);
 }
 
+export function parsed_time_window(
+  start_minutes: number,
+  end_minutes: number | null,
+): { start: number; end: number } {
+  const start = Math.min(Math.max(start_minutes, 0), MINUTES_PER_DAY - 1);
+  const end = end_minutes ?? Math.min(start + 60, MINUTES_PER_DAY);
+
+  return { start, end };
+}
+
+export function effective_end_minutes(
+  start_minutes: number,
+  end_minutes: number,
+): number {
+  const end =
+    end_minutes > start_minutes
+      ? end_minutes
+      : start_minutes + TIME_STEP_MINUTES;
+
+  return Math.min(start_minutes + MINUTES_PER_DAY, end);
+}
+
 function minutes_to_time_value(value: number): string {
   return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
 }
@@ -365,14 +387,14 @@ export function QuickCreatePopover({
     set_day_value(parsed.date ? to_iso_date(parsed.date) : defaults.day);
 
     if (parsed.start_minutes !== null) {
-      set_is_all_day(false);
-      set_start_minutes(snap_minutes(parsed.start_minutes));
-      set_end_minutes(
-        snap_minutes(
-          parsed.end_minutes ??
-            Math.min(parsed.start_minutes + 60, MINUTES_PER_DAY),
-        ),
+      const parsed_window = parsed_time_window(
+        parsed.start_minutes,
+        parsed.end_minutes,
       );
+
+      set_is_all_day(false);
+      set_start_minutes(parsed_window.start);
+      set_end_minutes(parsed_window.end);
 
       return;
     }
@@ -421,10 +443,7 @@ export function QuickCreatePopover({
         ? end_of_all_day_span(preview_day, span_days)
         : apply_minutes(
             preview_day,
-            Math.min(
-              start_minutes + MINUTES_PER_DAY,
-              Math.max(end_minutes, start_minutes + TIME_STEP_MINUTES),
-            ),
+            effective_end_minutes(start_minutes, end_minutes),
           ),
       is_all_day,
       range_key,
@@ -646,14 +665,12 @@ export function QuickCreatePopover({
       : is_pending && latest.is_all_day
         ? true
         : is_all_day;
-  const draft_start =
-    pending_start !== null ? snap_minutes(pending_start) : start_minutes;
-  const draft_end =
+  const pending_window =
     pending_start !== null
-      ? snap_minutes(
-          latest.end_minutes ?? Math.min(pending_start + 60, MINUTES_PER_DAY),
-        )
-      : end_minutes;
+      ? parsed_time_window(pending_start, latest.end_minutes)
+      : null;
+  const draft_start = pending_window ? pending_window.start : start_minutes;
+  const draft_end = pending_window ? pending_window.end : end_minutes;
 
   const day =
     (draft_day_value ? from_iso_date(draft_day_value) : undefined) ??
@@ -663,13 +680,7 @@ export function QuickCreatePopover({
     : apply_minutes(day, draft_start);
   const effective_end = draft_all_day
     ? end_of_all_day_span(day, span_days)
-    : apply_minutes(
-        day,
-        Math.min(
-          draft_start + MINUTES_PER_DAY,
-          Math.max(draft_end, draft_start + TIME_STEP_MINUTES),
-        ),
-      );
+    : apply_minutes(day, effective_end_minutes(draft_start, draft_end));
 
   const build_draft = (): QuickCreateDraft => ({
     attendees: [],
