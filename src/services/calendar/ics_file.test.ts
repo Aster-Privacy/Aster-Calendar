@@ -401,6 +401,120 @@ describe("parse_ics_events", () => {
     expect(parsed[0].reminders).toBeUndefined();
   });
 
+  it("keeps email alarms apart from notification alarms", () => {
+    const parsed = parse_ics_events(
+      [
+        "BEGIN:VCALENDAR",
+        "BEGIN:VEVENT",
+        "UID:alarm-email-1",
+        "DTSTART:20260302T090000Z",
+        "DTEND:20260302T100000Z",
+        "SUMMARY:Standup",
+        "BEGIN:VALARM",
+        "ACTION:EMAIL",
+        "TRIGGER:-PT1H",
+        "SUMMARY:Standup",
+        "DESCRIPTION:Standup",
+        "ATTENDEE:mailto:someone@example.com",
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT10M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Standup",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n"),
+    );
+
+    expect(parsed[0].email_reminders).toEqual([60]);
+    expect(parsed[0].reminder_minutes).toBe(10);
+    expect(parsed[0].reminders).toBeUndefined();
+  });
+
+  it("treats an alarm without an action as a notification", () => {
+    const parsed = parse_ics_events(
+      [
+        "BEGIN:VCALENDAR",
+        "BEGIN:VEVENT",
+        "UID:alarm-email-2",
+        "DTSTART:20260302T090000Z",
+        "DTEND:20260302T100000Z",
+        "SUMMARY:Standup",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT15M",
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "ACTION:AUDIO",
+        "TRIGGER:-PT30M",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n"),
+    );
+
+    expect(parsed[0].reminder_minutes).toBe(15);
+    expect(parsed[0].reminders).toEqual([15, 30]);
+    expect(parsed[0].email_reminders).toBeUndefined();
+  });
+
+  it("keeps an offset in both lists when email and display alarms share it", () => {
+    const parsed = parse_ics_events(
+      [
+        "BEGIN:VCALENDAR",
+        "BEGIN:VEVENT",
+        "UID:alarm-email-3",
+        "DTSTART:20260302T090000Z",
+        "DTEND:20260302T100000Z",
+        "SUMMARY:Standup",
+        "BEGIN:VALARM",
+        "ACTION:EMAIL",
+        "TRIGGER:-PT1H",
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "TRIGGER:-PT1H",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n"),
+    );
+
+    expect(parsed[0].email_reminders).toEqual([60]);
+    expect(parsed[0].reminder_minutes).toBe(60);
+  });
+
+  it("caps imported email and notification alarms at the editor limit", () => {
+    const alarm = (action: string, trigger: string) => [
+      "BEGIN:VALARM",
+      `ACTION:${action}`,
+      `TRIGGER:${trigger}`,
+      "END:VALARM",
+    ];
+    const parsed = parse_ics_events(
+      [
+        "BEGIN:VCALENDAR",
+        "BEGIN:VEVENT",
+        "UID:alarm-email-4",
+        "DTSTART:20260302T090000Z",
+        "DTEND:20260302T100000Z",
+        "SUMMARY:Standup",
+        ...alarm("DISPLAY", "-PT5M"),
+        ...alarm("DISPLAY", "-PT10M"),
+        ...alarm("DISPLAY", "-PT15M"),
+        ...alarm("EMAIL", "-PT30M"),
+        ...alarm("EMAIL", "-PT1H"),
+        ...alarm("EMAIL", "-PT2H"),
+        ...alarm("DISPLAY", "-P1D"),
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n"),
+    );
+
+    expect(parsed[0].reminders).toEqual([5, 10, 15]);
+    expect(parsed[0].email_reminders).toEqual([30, 60]);
+  });
+
   it("round-trips several long reminders through export and import", () => {
     const parsed = parse_ics_events(
       build_ics(

@@ -85,6 +85,38 @@ beforeEach(() => {
 });
 
 describe("import_ics_text", () => {
+  it("passes email alarms through as email reminders", async () => {
+    create_event.mockResolvedValue({ data: { id: "e1" } });
+
+    await import_ics_text(
+      [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        "UID:mail-alarm",
+        "SUMMARY:Review",
+        "DTSTART:20260310T090000Z",
+        "DTEND:20260310T100000Z",
+        "BEGIN:VALARM",
+        "ACTION:EMAIL",
+        "TRIGGER:-PT1H",
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "TRIGGER:-PT10M",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n"),
+      "cal-1",
+    );
+
+    expect(create_event.mock.calls[0][0]).toMatchObject({
+      email_reminders: [60],
+      reminder_minutes: 10,
+    });
+  });
+
   it("creates one event per parsed entry and counts the ones that saved", async () => {
     create_event
       .mockResolvedValueOnce({ data: { id: "e1" } })
@@ -105,6 +137,16 @@ describe("import_ics_text", () => {
 });
 
 describe("import_entry_draft", () => {
+  it("passes email reminders into the draft", () => {
+    const draft = import_entry_draft(
+      { ...entry("x"), email_reminders: [60] },
+      "cal-9",
+    );
+
+    expect(draft.email_reminders).toEqual([60]);
+    expect(draft.reminder_minutes).toBe(10);
+  });
+
   it("copies the entry into a draft for the chosen calendar", () => {
     const draft = import_entry_draft(entry("x"), "cal-9");
 
