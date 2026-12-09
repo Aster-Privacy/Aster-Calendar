@@ -9481,14 +9481,6 @@ export interface AuthTranslations {
   password_requirements: string;
   recovery_codes_only_way: string;
   turn_on_notifications: string;
-  continue_with_app: string;
-  sibling_waiting: string;
-  sibling_popup_blocked: string;
-  sibling_failed: string;
-  handoff_approve_title: string;
-  handoff_approve_body: string;
-  handoff_approve_done: string;
-  handoff_approve_signed_out: string;
   captcha_load_failed: string;
   sign_in: string;
   sign_out: string;

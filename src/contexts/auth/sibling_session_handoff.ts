@@ -28,10 +28,11 @@ import type { User } from "@/services/account_manager";
 import { decrypt_vault_with_lock } from "./vault_decryption";
 
 import {
-  await_sibling_approval,
+  AUTO_SIGN_IN_BUDGET_MS,
   open_bridge_channel,
   renew_sibling_session,
   request_sibling_session,
+  request_sibling_session_auto,
 } from "@/lib/session_handoff/session_handoff_client";
 import {
   generate_grant_id,
@@ -39,12 +40,15 @@ import {
   write_grant,
 } from "@/lib/session_handoff/session_handoff_grant";
 import {
-  SESSION_APPROVAL_HASH_PREFIX,
-  SESSION_BRIDGE_PATH,
   get_handoff_sibling_origin,
   is_handoff_grant_id,
+  is_handoff_user_id,
+  type HandoffSession,
 } from "@/lib/session_handoff/session_handoff_protocol";
 import {
+  safe_local_get,
+  safe_local_remove,
+  safe_local_set,
   safe_session_get,
   safe_session_remove,
   safe_session_set,
@@ -73,11 +77,11 @@ const SKIPPED_PATH_PREFIXES = [
 export const HANDOFF_GRANT_HASH_PREFIX = "#handoff=";
 
 const PENDING_GRANT_KEY = "aster_session_handoff_grant";
-const APPROVAL_WINDOW_FEATURES = "popup=yes,width=440,height=400";
 const PANEL_GRANT_TTL_MS = 60 * 1000;
 const SHARED_ACCOUNT_MARKER_PREFIX = "astermail_shared_grant_epoch_";
-
-export type SiblingSignInResult = "approved" | "blocked" | "failed";
+const AUTO_SIGN_IN_PAUSED_KEY = "aster:sibling_auto_sign_in_paused";
+const AUTO_SIGN_IN_ATTEMPT_KEY = "aster:sibling_auto_sign_in_attempt";
+const AUTO_SIGN_IN_RETRY_GAP_MS = 15_000;
 
 export interface SiblingSessionLogin {
   user: User;
@@ -152,31 +156,72 @@ export function take_pending_handoff_grant(): string | null {
   return is_handoff_grant_id(stored) ? stored : null;
 }
 
-export async function start_sibling_sign_in(): Promise<SiblingSignInResult> {
-  const sibling_origin = sibling_app_origin();
+export function pause_sibling_auto_sign_in(): void {
+  safe_local_set(AUTO_SIGN_IN_PAUSED_KEY, "1");
+}
 
-  if (!sibling_origin || !has_sibling_session_cookie()) return "failed";
+export function resume_sibling_auto_sign_in(): void {
+  safe_local_remove(AUTO_SIGN_IN_PAUSED_KEY);
+}
 
-  const grant = generate_grant_id();
-  const popup = window.open(
-    `${sibling_origin}${SESSION_BRIDGE_PATH}${SESSION_APPROVAL_HASH_PREFIX}${grant}`,
-    "_blank",
-    APPROVAL_WINDOW_FEATURES,
+export function is_sibling_auto_sign_in_paused(): boolean {
+  return safe_local_get(AUTO_SIGN_IN_PAUSED_KEY) !== null;
+}
+
+function claim_auto_sign_in_attempt(now: number): boolean {
+  const last = Number.parseInt(
+    safe_session_get(AUTO_SIGN_IN_ATTEMPT_KEY) ?? "",
+    10,
   );
 
-  if (!popup) return "blocked";
+  if (
+    Number.isFinite(last) &&
+    now >= last &&
+    now - last < AUTO_SIGN_IN_RETRY_GAP_MS
+  ) {
+    return false;
+  }
 
-  const approved = await await_sibling_approval(
-    window.location.origin,
-    grant,
-    open_bridge_channel,
-  );
+  return safe_session_set(AUTO_SIGN_IN_ATTEMPT_KEY, String(now));
+}
 
-  if (!approved) return "failed";
+export function can_attempt_auto_sign_in(): boolean {
+  if (is_sibling_auto_sign_in_paused()) return false;
+  if (!has_sibling_session_cookie()) return false;
 
-  safe_session_set(PENDING_GRANT_KEY, grant);
+  return claim_auto_sign_in_attempt(Date.now());
+}
 
-  return "approved";
+export async function fetch_cookie_user_id(
+  fetch_me: typeof fetch = fetch,
+): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), AUTO_SIGN_IN_BUDGET_MS);
+
+  try {
+    const response = await fetch_me(`${API_BASE_URL}/core/v1/auth/me`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+      redirect: "error",
+      headers: {
+        Accept: "application/json",
+        "X-Aster-Client": "web",
+      },
+      signal: controller.signal,
+    });
+
+    if (response.status !== 200) return null;
+
+    const body = (await response.json()) as { user_id?: unknown } | null;
+    const user_id = body?.user_id;
+
+    return is_handoff_user_id(user_id) ? user_id : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function is_shared_account(user_id: string): boolean {
@@ -362,26 +407,51 @@ export function start_handoff_renewal(
   return renewal;
 }
 
+function blocks_handoff(user_id: string): boolean {
+  return get_app_lock_config(user_id) !== null || is_shared_account(user_id);
+}
+
+async function obtain_handoff_session(
+  grant: string | null,
+  expected_user_id: string | undefined,
+  allow_auto: boolean,
+): Promise<HandoffSession | null> {
+  if (grant) {
+    return request_sibling_session(
+      {
+        origin: window.location.origin,
+        has_session_cookie: has_sibling_session_cookie,
+        verify_server_session: (access_token) =>
+          verify_server_session(access_token, expected_user_id),
+        has_local_lock: (user_id) => get_app_lock_config(user_id) !== null,
+        open_channel: open_bridge_channel,
+      },
+      { grant, expected_user_id },
+    );
+  }
+
+  if (!allow_auto || expected_user_id !== undefined) return null;
+  if (!can_attempt_auto_sign_in()) return null;
+
+  return request_sibling_session_auto({
+    origin: window.location.origin,
+    cookie_user_id: () => fetch_cookie_user_id(),
+    has_local_lock: blocks_handoff,
+    open_channel: open_bridge_channel,
+  });
+}
+
 export async function obtain_sibling_session(
   pathname: string,
   expected_user_id?: string,
+  allow_auto: boolean = false,
 ): Promise<SiblingSessionLogin | null> {
   if (!can_attempt_sibling_handoff(pathname)) return null;
 
-  const grant = take_pending_handoff_grant();
-
-  if (!grant) return null;
-
-  const session = await request_sibling_session(
-    {
-      origin: window.location.origin,
-      has_session_cookie: has_sibling_session_cookie,
-      verify_server_session: (access_token) =>
-        verify_server_session(access_token, expected_user_id),
-      has_local_lock: (user_id) => get_app_lock_config(user_id) !== null,
-      open_channel: open_bridge_channel,
-    },
-    { grant, expected_user_id },
+  const session = await obtain_handoff_session(
+    take_pending_handoff_grant(),
+    expected_user_id,
+    allow_auto,
   );
 
   if (!session) return null;
