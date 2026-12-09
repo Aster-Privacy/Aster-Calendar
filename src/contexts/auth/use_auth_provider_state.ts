@@ -43,6 +43,7 @@ import {
   run_pending_sign_out,
 } from "./pending_sign_out";
 import { use_auth_account_state } from "./use_auth_account_state";
+import { pause_sibling_auto_sign_in } from "./sibling_session_handoff";
 
 import { user_facing_error } from "@/utils/user_facing_error";
 import { login_safety_error_key } from "@/services/crypto/auth_salt_guard";
@@ -450,6 +451,7 @@ export function use_auth_provider_state() {
     }, SIGN_OUT_FALLBACK_MS);
 
     if (!keeps_survivor) mark_explicit_sign_out();
+    pause_sibling_auto_sign_in();
 
     try {
       api_client.allow_shared_session_end();
@@ -584,6 +586,7 @@ export function use_auth_provider_state() {
     }, SIGN_OUT_FALLBACK_MS);
 
     mark_explicit_sign_out();
+    pause_sibling_auto_sign_in();
 
     try {
       api_client.allow_shared_session_end();

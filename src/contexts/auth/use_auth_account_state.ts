@@ -36,6 +36,7 @@ import {
 import { decrypt_vault_with_lock } from "./vault_decryption";
 import {
   obtain_sibling_session,
+  resume_sibling_auto_sign_in,
   start_handoff_renewal,
   stop_handoff_renewal,
   should_attempt_boot_handoff,
@@ -168,13 +169,17 @@ export function use_auth_account_state() {
   >(null);
 
   const try_sibling_handoff = useCallback(
-    async (expected_user_id?: string): Promise<boolean> => {
+    async (
+      expected_user_id?: string,
+      allow_auto: boolean = false,
+    ): Promise<boolean> => {
       let handoff: SiblingSessionLogin | null = null;
 
       try {
         handoff = await obtain_sibling_session(
           app_pathname(),
           expected_user_id,
+          allow_auto,
         );
       } catch (caught) {
         ignore_error("contexts/auth/use_auth_account_state:handoff", caught);
@@ -341,7 +346,10 @@ export function use_auth_account_state() {
         if (
           (should_attempt_boot_handoff(current !== null) ||
             needs_requested_handoff(requested, current?.id ?? null)) &&
-          (await try_sibling_handoff(requested ?? undefined))
+          (await try_sibling_handoff(
+            requested ?? undefined,
+            requested === null && data.accounts.length === 0,
+          ))
         ) {
           return;
         }
@@ -919,6 +927,8 @@ export function use_auth_account_state() {
       remember_on_device: boolean = true,
     ) => {
       const previous_owner_id = get_last_vault_owner_id();
+
+      resume_sibling_auto_sign_in();
 
       if (previous_owner_id !== null && previous_owner_id !== user.id) {
         try {

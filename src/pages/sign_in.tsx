@@ -88,7 +88,6 @@ import { same_address_ignoring_dots } from "@/utils/address_dots";
 import { DatedCalendarLogo } from "@/components/calendar/dated_calendar_logo";
 import { sign_in_error_text } from "@/components/guard/sign_in_error_text";
 import { GuardSignInPanel } from "@/components/guard/guard_sign_in_gate";
-import { SiblingSessionButton } from "@/pages/sign_in/sibling_session_button";
 import {
   clear_pending_login_enrollment,
   derive_sign_in_proof,
@@ -1170,7 +1169,6 @@ export default function SignInPage() {
               {t("auth.create_account")}
             </Button>
 
-            {!is_adding_account && <SiblingSessionButton />}
             {!is_adding_account && <SignInAppsRow />}
           </motion.div>
         </AnimatePresence>
