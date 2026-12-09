@@ -11202,6 +11202,7 @@ export const ja = {
     insights_busiest_day: "最も忙しい日: {{day}}（{{time}}）",
     insights_by_calendar: "カレンダー別",
     insights_unknown_calendar: "その他のカレンダー",
+    insights_include_subscribed: "登録済みのカレンダーを含める",
     insights_top_guests: "よく会う相手",
     insights_meetings_count: "{{count}} 件の会議",
     insights_hours: "{{count}} 時間",

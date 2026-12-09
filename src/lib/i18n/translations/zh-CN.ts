@@ -10174,6 +10174,7 @@ export const zh_CN = {
     insights_busiest_day: "最忙的一天：{{day}}（{{time}}）",
     insights_by_calendar: "按日历",
     insights_unknown_calendar: "其他日历",
+    insights_include_subscribed: "包括已订阅的日历",
     insights_top_guests: "共处时间最多",
     insights_meetings_count: "{{count}} 场会议",
     insights_hours: "{{count}} 小时",

@@ -11199,6 +11199,7 @@ export const ar = {
     insights_busiest_day: "أكثر الأيام انشغالًا: {{day}} ({{time}})",
     insights_by_calendar: "حسب التقويم",
     insights_unknown_calendar: "تقويم آخر",
+    insights_include_subscribed: "تضمين التقويمات المشترك بها",
     insights_top_guests: "أكثر الوقت مع",
     insights_meetings_count: "{{count}} اجتماعًا",
     insights_meetings_count_one: "اجتماع واحد",

@@ -11315,6 +11315,7 @@ export const tr = {
     insights_busiest_day: "En yoğun gün: {{day}} ({{time}})",
     insights_by_calendar: "Takvime göre",
     insights_unknown_calendar: "Diğer takvim",
+    insights_include_subscribed: "Abone olunan takvimleri dahil et",
     insights_top_guests: "En çok zaman geçirilen",
     insights_meetings_count: "{{count}} toplantı",
     insights_meetings_count_one: "{{count}} toplantı",

@@ -11651,6 +11651,7 @@ export const ru = {
     insights_busiest_day: "Самый загруженный день: {{day}} ({{time}})",
     insights_by_calendar: "По календарям",
     insights_unknown_calendar: "Другой календарь",
+    insights_include_subscribed: "Учитывать календари по подписке",
     insights_top_guests: "Больше всего времени с",
     insights_meetings_count: "Встреч: {{count}}",
     insights_meetings_count_one: "{{count}} встреча",

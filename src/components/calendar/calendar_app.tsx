@@ -433,10 +433,19 @@ export function CalendarApp({ on_open_settings }: CalendarAppProps) {
                       ) : (
                         <CalendarInsightsPanel
                           key="calendar-insights-panel"
-                          calendar_by_id={state.calendar_by_id}
+                          calendar_by_id={state.insights_calendar_by_id}
+                          include_subscriptions={
+                            state.insights_include_subscriptions
+                          }
                           language={language}
-                          load_events={state.load_events_in_range}
+                          load_events={state.load_insights_events}
                           on_dismiss={() => state.set_is_insights_open(false)}
+                          on_include_subscriptions_change={
+                            state.set_insights_include_subscriptions
+                          }
+                          subscription_count={
+                            state.insights_subscription_count
+                          }
                           self_email={state.self_email}
                           t={state.t}
                           week_start_day={state.week_start_day}

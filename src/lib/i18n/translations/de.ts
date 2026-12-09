@@ -11619,6 +11619,7 @@ export const de = {
     insights_busiest_day: "Vollster Tag: {{day}} ({{time}})",
     insights_by_calendar: "Nach Kalender",
     insights_unknown_calendar: "Anderer Kalender",
+    insights_include_subscribed: "Abonnierte Kalender einbeziehen",
     insights_top_guests: "Meiste Zeit mit",
     insights_meetings_count: "{{count}} Termine",
     insights_meetings_count_one: "{{count}} Termin",

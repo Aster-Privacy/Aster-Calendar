@@ -11524,6 +11524,7 @@ export const it = {
     insights_busiest_day: "Giorno più impegnato: {{day}} ({{time}})",
     insights_by_calendar: "Per calendario",
     insights_unknown_calendar: "Altro calendario",
+    insights_include_subscribed: "Includi i calendari a cui sei iscritto",
     insights_top_guests: "Più tempo con",
     insights_meetings_count: "{{count}} riunioni",
     insights_meetings_count_one: "{{count}} riunione",
