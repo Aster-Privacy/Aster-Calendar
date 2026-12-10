@@ -53,7 +53,11 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 
-import { resolve_event_color } from "@/components/calendar/calendar_utils";
+import {
+  PAST_EVENT_TEXT,
+  past_event_color,
+  resolve_event_color,
+} from "@/components/calendar/calendar_utils";
 import {
   event_result_key,
   group_search_results,
@@ -1000,12 +1004,15 @@ const ResultRow = memo(function ResultRow({
         <span
           aria-hidden="true"
           className="h-2.5 w-2.5 rounded-full"
-          style={{ backgroundColor: color, opacity: is_past ? 0.5 : 1 }}
+          style={{
+            backgroundColor: is_past ? past_event_color(color) : color,
+          }}
         />
       </span>
       <span className="min-w-0 flex-1">
         <span
-          className={`block text-[13px] truncate ${is_past ? "text-[var(--text-secondary)]" : "text-[var(--text-primary)]"}`}
+          className="block text-[13px] truncate"
+          style={{ color: is_past ? PAST_EVENT_TEXT : "var(--text-primary)" }}
         >
           {event.title ? (
             <Highlighted terms={terms} text={event.title} />

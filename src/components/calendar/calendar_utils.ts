@@ -1213,9 +1213,42 @@ export function selected_event_color_name(
   return name !== null && PICKER_COLOR_NAMES.includes(name) ? name : null;
 }
 
-const PAST_EVENT_FILTER = "saturate(0.6)";
+export const SEGMENT_JOIN_OVERLAP_PX = 1;
 
-export const PAST_EVENT_OPACITY = 0.75;
+export const PAST_EVENT_COLOR_WEIGHT = 20;
+
+export const PAST_EVENT_THEME = {
+  light: { fill: "#c4c7cc", ink: "#111827" },
+  dark: { fill: "#3f444b", ink: "#ffffff" },
+} as const;
+
+export const PAST_EVENT_INK = "var(--cal_past_ink)";
+
+export const PAST_EVENT_TEXT = "var(--text-tertiary)";
+
+export function past_event_color(color: string): string {
+  return `color-mix(in srgb, ${event_color_token(color)} ${PAST_EVENT_COLOR_WEIGHT}%, var(--cal_past_fill))`;
+}
+
+export function mix_past_event_hex(
+  color: string,
+  theme: keyof typeof PAST_EVENT_THEME,
+): string | null {
+  const source = parse_color_channels(color);
+  const fill = parse_color_channels(PAST_EVENT_THEME[theme].fill);
+
+  if (source === null || fill === null) {
+    return null;
+  }
+
+  const weight = PAST_EVENT_COLOR_WEIGHT / 100;
+  const mix = (from: number, to: number) =>
+    Math.round(from * weight + to * (1 - weight))
+      .toString(16)
+      .padStart(2, "0");
+
+  return `#${mix(source.red, fill.red)}${mix(source.green, fill.green)}${mix(source.blue, fill.blue)}`;
+}
 
 export interface EventBlockOptions {
   is_active?: boolean;
@@ -1229,12 +1262,11 @@ export function build_event_block_style(
   { is_active = false, is_past = false }: EventBlockOptions = {},
 ): EventBlockStyle {
   return {
-    "--cal_color": event_color_token(color),
+    "--cal_color": is_past ? past_event_color(color) : event_color_token(color),
     backgroundColor: "var(--cal_color)",
     borderRadius: "var(--calendar_event_radius, 6px)",
     boxShadow: "0 0 0 1px var(--bg-primary)",
-    color: ink_on_fill(event_color_token(color)),
-    filter: is_past ? PAST_EVENT_FILTER : undefined,
+    color: is_past ? PAST_EVENT_INK : ink_on_fill(event_color_token(color)),
     outline: is_active ? "2px solid var(--accent-color)" : undefined,
     outlineOffset: is_active ? "-2px" : undefined,
   };
@@ -1259,12 +1291,9 @@ export function build_month_chip_style(
   }
 
   return {
-    "--cal_color": event_color_token(color),
+    "--cal_color": is_past ? past_event_color(color) : event_color_token(color),
     borderRadius: "var(--calendar_event_radius, 6px)",
-    color: is_past
-      ? "color-mix(in srgb, var(--text-primary) 72%, transparent)"
-      : "var(--text-primary)",
-    filter: is_past ? PAST_EVENT_FILTER : undefined,
+    color: is_past ? PAST_EVENT_TEXT : "var(--text-primary)",
     outline: is_active ? "2px solid var(--accent-color)" : undefined,
     outlineOffset: is_active ? "-2px" : undefined,
   };

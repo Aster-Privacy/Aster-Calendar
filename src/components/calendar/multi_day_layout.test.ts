@@ -701,3 +701,56 @@ describe("layout_day_lanes month week rows across a daylight saving change", () 
     ]);
   });
 });
+
+function holiday_lanes_of(
+  lanes: DayLanes<DecryptedCalendarEvent>[],
+  id: string,
+): number[] {
+  return lanes.flatMap((day) =>
+    day.slots.flatMap((slot, lane) => (slot?.event.id === id ? [lane] : [])),
+  );
+}
+
+describe("layout_day_lanes december holiday bar", () => {
+  const holiday_variants = [
+    ["all-day", all_day("holiday", local(2026, 12, 21), local(2027, 1, 1))],
+    [
+      "midnight end",
+      make_event("holiday", local(2026, 12, 21), local(2027, 1, 2), true),
+    ],
+    [
+      "timed",
+      make_event(
+        "holiday",
+        local(2026, 12, 21, 9),
+        local(2027, 1, 1, 17),
+        false,
+      ),
+    ],
+  ] as const;
+
+  for (const [label, holiday] of holiday_variants) {
+    for (const row_start of [local(2026, 12, 20), local(2026, 12, 21)]) {
+      it(`keeps the ${label} bar in one lane on every day of a row starting ${row_start.getDate()}`, () => {
+        const events = december_events(holiday);
+
+        for (const first of [row_start, add_days(row_start, 7)]) {
+          const row = lay_out_row(events, week_of(first));
+          const covered = row.filter((day) =>
+            day.slots.some((slot) => slot?.event.id === "holiday"),
+          );
+          const lanes = holiday_lanes_of(row, "holiday");
+
+          expect(new Set(lanes).size).toBe(1);
+          expect(lanes).toHaveLength(covered.length);
+          expect(bar_of(row, "holiday")).toHaveLength(1);
+          expect(bar_of(row, "holiday")[0].span_days).toBe(covered.length);
+
+          for (const id of ["eve", "xmas", "dinner", "nye"]) {
+            expect(holiday_lanes_of(row, id)).not.toContain(lanes[0]);
+          }
+        }
+      });
+    }
+  }
+});

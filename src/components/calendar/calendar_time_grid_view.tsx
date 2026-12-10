@@ -72,13 +72,13 @@ import {
   iso_week_number,
   is_offset_in_view,
   minutes_from_midnight,
-  PAST_EVENT_OPACITY,
   resolve_event_color,
   build_event_block_style,
   event_color_token,
   ink_on_fill,
   event_occurrence_key,
   start_of_day,
+  SEGMENT_JOIN_OVERLAP_PX,
 } from "@/components/calendar/calendar_utils";
 import {
   layout_day_lanes,
@@ -167,8 +167,9 @@ function all_day_segment_style(
     }
   }
 
+  const end_join_px = ALL_DAY_JOIN_END_PX + SEGMENT_JOIN_OVERLAP_PX;
   const extra_px =
-    (is_start ? 0 : ALL_DAY_JOIN_START_PX) + (is_end ? 0 : ALL_DAY_JOIN_END_PX);
+    (is_start ? 0 : ALL_DAY_JOIN_START_PX) + (is_end ? 0 : end_join_px);
 
   return {
     ...base,
@@ -179,7 +180,7 @@ function all_day_segment_style(
     borderEndEndRadius: is_end ? radius : 0,
     boxShadow: shadows.join(", "),
     marginInlineStart: is_start ? undefined : -ALL_DAY_JOIN_START_PX,
-    marginInlineEnd: is_end ? undefined : -ALL_DAY_JOIN_END_PX,
+    marginInlineEnd: is_end ? undefined : -end_join_px,
     outline: undefined,
     outlineOffset: undefined,
     width: `calc(100% + ${extra_px}px)`,
@@ -2271,11 +2272,7 @@ export const CalendarTimeGridView = memo(function CalendarTimeGridView({
                               is_active,
                             ),
                             cursor: is_dragging ? "grabbing" : "pointer",
-                            opacity: is_dragging
-                              ? 0.85
-                              : is_all_day_past
-                                ? PAST_EVENT_OPACITY
-                                : undefined,
+                            opacity: is_dragging ? 0.85 : undefined,
                             transition: is_dragging ? "none" : undefined,
                             overflow: title_span > 1 ? "visible" : undefined,
                             zIndex: title_span > 1 ? 1 : undefined,
@@ -2742,6 +2739,7 @@ export const CalendarTimeGridView = memo(function CalendarTimeGridView({
                     );
                     const is_past =
                       dim_past_events &&
+                      !is_active &&
                       new Date(event.ends_at).getTime() < now.getTime();
                     const title_text =
                       event.title || t("calendar.untitled_event");
@@ -2799,11 +2797,7 @@ export const CalendarTimeGridView = memo(function CalendarTimeGridView({
                               is_past,
                             }),
                             cursor: is_live_drag ? "grabbing" : "pointer",
-                            opacity: is_live_drag
-                              ? 0.35
-                              : is_past && !is_active
-                                ? PAST_EVENT_OPACITY
-                                : undefined,
+                            opacity: is_live_drag ? 0.35 : undefined,
                             transition: is_dragging ? "none" : undefined,
                             zIndex: is_active
                               ? 25

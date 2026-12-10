@@ -881,17 +881,19 @@ describe("event color palette", () => {
     expect(default_event_color("task", undefined)).toBe("var(--accent-color)");
   });
 
-  it("builds solid blocks with the shared radius and a past fade", () => {
+  it("builds solid blocks with the shared radius and a past gray", () => {
     const style = build_event_block_style("#be123c", { is_past: true });
 
-    expect(style["--cal_color"]).toBe("var(--cal_color_red)");
-    expect(style.color).toBe("#ffffff");
+    expect(style["--cal_color"]).toBe(
+      "color-mix(in srgb, var(--cal_color_red) 20%, var(--cal_past_fill))",
+    );
+    expect(style.color).toBe("var(--cal_past_ink)");
     expect(style.backgroundColor).toBe("var(--cal_color)");
     expect(style.borderRadius).toBe("var(--calendar_event_radius, 6px)");
     expect(style.borderInlineStart).toBeUndefined();
     expect(style.boxShadow).toBe("0 0 0 1px var(--bg-primary)");
     expect(style.opacity).toBeUndefined();
-    expect(style.filter).toBe("saturate(0.6)");
+    expect(style.filter).toBeUndefined();
     expect(style.outline).toBeUndefined();
     expect(
       build_event_block_style("#be123c", { is_active: true }).outline,

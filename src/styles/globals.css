@@ -5039,6 +5039,8 @@ html[data-input-modality="keyboard"]
   --cal_color_pink: #b8237a;
   --cal_color_brown: #86501f;
   --cal_color_gray: #9aa0a6;
+  --cal_past_fill: #c4c7cc;
+  --cal_past_ink: #111827;
   --cal_color_rose: var(--cal_color_red);
   --cal_color_amber: var(--cal_color_orange);
   --cal_color_lime: var(--cal_color_green);
@@ -5049,6 +5051,13 @@ html[data-input-modality="keyboard"]
   --cal_color_violet: var(--cal_color_purple);
   --cal_color_fuchsia: var(--cal_color_purple);
   --cal_color_slate: var(--cal_color_gray);
+}
+
+.dark,
+.dark .calendar_surface,
+.dark [data-calendar-surface] {
+  --cal_past_fill: #3f444b;
+  --cal_past_ink: #ffffff;
 }
 
 :is(.calendar_surface, [data-calendar-surface]) [data-event-block] {
