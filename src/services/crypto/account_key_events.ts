@@ -37,3 +37,49 @@ export function notify_account_keys_added(): void {
     }
   });
 }
+
+const account_key_load_settled_listeners: Set<() => void> = new Set();
+let account_key_load_running = false;
+let account_key_load_complete = false;
+
+export function mark_account_key_load_started(): void {
+  account_key_load_running = true;
+  account_key_load_complete = false;
+}
+
+export function mark_account_key_load_settled(succeeded: boolean): void {
+  const was_running = account_key_load_running;
+
+  account_key_load_running = false;
+  account_key_load_complete = succeeded;
+  if (!was_running && !succeeded) return;
+
+  account_key_load_settled_listeners.forEach((callback) => {
+    try {
+      callback();
+    } catch {
+      return;
+    }
+  });
+}
+
+export function reset_account_key_load_state(): void {
+  account_key_load_running = false;
+  account_key_load_complete = false;
+}
+
+export function is_account_key_load_running(): boolean {
+  return account_key_load_running;
+}
+
+export function account_keys_fully_loaded(): boolean {
+  return !account_key_load_running && account_key_load_complete;
+}
+
+export function on_account_key_load_settled(callback: () => void): () => void {
+  account_key_load_settled_listeners.add(callback);
+
+  return () => {
+    account_key_load_settled_listeners.delete(callback);
+  };
+}

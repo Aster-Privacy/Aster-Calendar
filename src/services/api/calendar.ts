@@ -71,6 +71,7 @@ import {
 } from "@/services/calendar/calendar_crypto_v3";
 import { AccountKeyUnavailableError } from "@/services/crypto/account_data_writer";
 import { get_account_data_write_base_key } from "@/services/crypto/legacy_keks";
+import { account_keys_fully_loaded } from "@/services/crypto/account_key_events";
 import { get_vault_from_memory } from "@/services/crypto/memory_key_store";
 
 export { event_to_draft };
@@ -440,6 +441,7 @@ export async function remove_unreadable_calendars(): Promise<{
   if (
     !verified ||
     !vault ||
+    !account_keys_fully_loaded() ||
     !get_account_data_write_base_key(CALENDAR_V3_CONTEXT)
   ) {
     return { outcome: "keys_unavailable", removed: 0 };
@@ -492,7 +494,7 @@ export async function remove_unreadable_events(): Promise<{
 
   const verified = await calendar_sync_engine.refresh_unreadable_calendars();
 
-  if (!verified || !get_vault_from_memory()) {
+  if (!verified || !get_vault_from_memory() || !account_keys_fully_loaded()) {
     return { outcome: "keys_unavailable", removed: 0 };
   }
 

@@ -127,6 +127,12 @@ const { apply_synced_tombstones, take_own_tombstones } = await import(
   "@/services/calendar/revision_ledger"
 );
 
+const {
+  mark_account_key_load_settled,
+  mark_account_key_load_started,
+  notify_account_keys_added,
+} = await import("@/services/crypto/account_key_events");
+
 const ACCOUNT = "acct-1";
 
 function event_blob(title: string) {
@@ -434,6 +440,64 @@ describe("calendar sync engine", () => {
       calendar_sync_engine.get_events().map((event) => event.title),
     ).toEqual(["Late key standup"]);
     expect(calendar_sync_engine.decrypt_failure_count()).toBe(0);
+  });
+
+  async function load_with_history_key_missing(title: string) {
+    key_store.missing_key_ids.add("history");
+    await store.apply_page(ACCOUNT, {
+      events: [
+        {
+          ...cached_event("evt-1", title),
+          encrypted_blob: JSON.stringify({
+            ...JSON.parse(event_blob(title)),
+            test_key_id: "history",
+          }),
+        },
+      ],
+      meta: {
+        events_cursor: {
+          server_time: new Date().toISOString(),
+          cursor_id: null,
+        },
+        calendars_cursor: {
+          server_time: new Date().toISOString(),
+          cursor_id: null,
+        },
+      },
+    });
+    get.mockImplementation(async () => empty_calendars());
+    mark_account_key_load_started();
+
+    await calendar_sync_engine.initial_load();
+
+    expect(calendar_sync_engine.decrypt_failure_count()).toBe(1);
+  }
+
+  it("opens rows once the account key load finishes after the wait gave up", async () => {
+    await load_with_history_key_missing("Slow phone standup");
+
+    key_store.missing_key_ids.delete("history");
+    mark_account_key_load_settled(true);
+    await wait(10);
+
+    expect(
+      calendar_sync_engine.get_events().map((event) => event.title),
+    ).toEqual(["Slow phone standup"]);
+    expect(calendar_sync_engine.decrypt_failure_count()).toBe(0);
+  });
+
+  it("opens rows as soon as an older account key is added", async () => {
+    await load_with_history_key_missing("History key standup");
+
+    key_store.missing_key_ids.delete("history");
+    notify_account_keys_added();
+    await wait(400);
+
+    expect(
+      calendar_sync_engine.get_events().map((event) => event.title),
+    ).toEqual(["History key standup"]);
+    expect(calendar_sync_engine.decrypt_failure_count()).toBe(0);
+    mark_account_key_load_settled(true);
   });
 
   it("advances the events cursor only after every page is applied", async () => {

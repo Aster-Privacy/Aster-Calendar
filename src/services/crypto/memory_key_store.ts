@@ -51,6 +51,11 @@ import {
   append_legacy_key_raw_bytes,
 } from "./legacy_keks";
 import { pin_vault_generation } from "./vault_generation";
+import {
+  mark_account_key_load_settled,
+  mark_account_key_load_started,
+  reset_account_key_load_state,
+} from "./account_key_events";
 
 import { clear_preview_memo } from "@/utils/preview_text";
 import { HASH_ALG } from "@/services/crypto/constants";
@@ -320,12 +325,15 @@ let account_key_load_pending = false;
 let account_key_load_sequence = 0;
 let account_key_load_waiters: Array<() => void> = [];
 
-function settle_account_key_load(): void {
+function settle_account_key_load(succeeded: boolean | null): void {
   account_key_load_pending = false;
   const waiters = account_key_load_waiters;
 
   account_key_load_waiters = [];
   for (const resolve of waiters) resolve();
+
+  if (succeeded === null) reset_account_key_load_state();
+  else mark_account_key_load_settled(succeeded);
 }
 
 export function is_account_key_load_pending(): boolean {
@@ -369,13 +377,15 @@ function run_account_key_load(
       load_account_keys_for_session(vault, passphrase),
     )
     .then(() => {
-      if (sequence === account_key_load_sequence) settle_account_key_load();
+      if (sequence === account_key_load_sequence) {
+        settle_account_key_load(true);
+      }
     })
     .catch(() => {
       if (sequence !== account_key_load_sequence) return;
 
       if (account_key_load_generation !== generation) {
-        settle_account_key_load();
+        settle_account_key_load(false);
 
         return;
       }
@@ -384,7 +394,7 @@ function run_account_key_load(
 
       if (delay === undefined || generation !== get_account_key_generation()) {
         account_key_load_generation = null;
-        settle_account_key_load();
+        settle_account_key_load(false);
 
         return;
       }
@@ -404,7 +414,7 @@ function run_account_key_load(
 
         if (!latest_vault || !latest_passphrase) {
           account_key_load_generation = null;
-          settle_account_key_load();
+          settle_account_key_load(false);
 
           return;
         }
@@ -438,6 +448,7 @@ function request_account_key_load(
   account_key_load_generation = generation;
   account_key_load_key_set = key_set;
   account_key_load_pending = true;
+  mark_account_key_load_started();
   account_key_load_sequence += 1;
   clear_account_data_write_keys();
   cancel_account_key_retry();
@@ -679,7 +690,7 @@ export function clear_vault_from_memory(
     clear_account_key_derived_keks();
     account_key_load_generation = null;
     account_key_load_key_set = null;
-    settle_account_key_load();
+    settle_account_key_load(null);
   }
   vault_in_memory = null;
   vault_owner_id = null;
