@@ -27,6 +27,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   build_duplicate_draft,
+  build_duplicate_form_source,
   resolve_duplicate_calendar_id,
 } from "@/services/calendar/duplicate_event";
 import {
@@ -196,5 +197,115 @@ describe("build_duplicate_draft", () => {
     expect(draft.color).toBe("#9333ea");
     expect(draft.uid).toBeNull();
     expect(draft.sequence).toBe(0);
+  });
+});
+
+describe("build_duplicate_form_source", () => {
+  const series = make_event({
+    attendees: [
+      {
+        email: "me@astermail.org",
+        display_name: null,
+        response: "accepted",
+        is_organizer: true,
+      },
+      {
+        email: "guest@example.org",
+        display_name: "Guest",
+        response: "accepted",
+        is_organizer: false,
+        responded_at: "2026-11-21T10:00:00.000Z",
+      },
+    ],
+    color: "#ef4444",
+    is_completed: true,
+    organizer_email: "me@astermail.org",
+    recurrence: {
+      frequency: "weekly",
+      interval: 1,
+      by_weekday: [1],
+      count: null,
+      until: null,
+      extra_dates: ["2026-11-30T09:00:00.000Z"],
+    },
+    recurrence_exceptions: ["2026-12-01T09:00:00.000Z"],
+    reminders: [15, 60],
+    sequence: 3,
+    uid: "series-uid@astermail.org",
+  });
+
+  it("keeps the title, time, calendar, reminders, location, and notes", () => {
+    const copy = build_duplicate_form_source(series, WORK.id, "Copy of Standup");
+
+    expect(copy.title).toBe("Copy of Standup");
+    expect(copy.starts_at).toBe(series.starts_at);
+    expect(copy.ends_at).toBe(series.ends_at);
+    expect(copy.calendar_id).toBe(WORK.id);
+    expect(copy.reminders).toEqual([15, 60]);
+    expect(copy.location).toBe("Main office");
+    expect(copy.description).toBe("Room 4");
+    expect(copy.color).toBe("#ef4444");
+  });
+
+  it("opens as a new item with no shared identity", () => {
+    const copy = build_duplicate_form_source(series, WORK.id, "Copy");
+
+    expect(copy.id).toBe("");
+    expect(copy.uid).toBeNull();
+    expect(copy.sequence).toBe(0);
+    expect(copy.organizer_email).toBeNull();
+    expect(copy.recurrence_master_id).toBeNull();
+    expect(copy.is_completed).toBe(false);
+    expect(copy.status).toBe("confirmed");
+  });
+
+  it("keeps the series rule without the old exceptions", () => {
+    const copy = build_duplicate_form_source(series, WORK.id, "Copy");
+
+    expect(copy.recurrence?.frequency).toBe("weekly");
+    expect(copy.recurrence?.by_weekday).toEqual([1]);
+    expect(copy.recurrence?.extra_dates).toBeUndefined();
+    expect(copy.recurrence_exceptions).toEqual([]);
+  });
+
+  it("does not repeat a copy of a moved occurrence", () => {
+    const moved = { ...series, recurrence_id: "20261124T090000Z" };
+
+    expect(build_duplicate_form_source(moved, WORK.id, "Copy").recurrence).toBe(
+      null,
+    );
+  });
+
+  it("drops the organizer and resets guest replies until the copy is saved", () => {
+    const copy = build_duplicate_form_source(series, WORK.id, "Copy");
+
+    expect(copy.attendees).toEqual([
+      {
+        email: "guest@example.org",
+        display_name: "Guest",
+        response: "needs_action",
+        is_organizer: false,
+      },
+    ]);
+  });
+
+  it("keeps an untitled item untitled", () => {
+    const untitled = { ...series, title: "  " };
+
+    expect(build_duplicate_form_source(untitled, WORK.id, "Copy of").title).toBe(
+      "",
+    );
+  });
+
+  it("does not carry a subscribed color into an owned calendar", () => {
+    const copy = build_duplicate_form_source(
+      make_subscription_event(),
+      PERSONAL.id,
+      "Copy",
+    );
+
+    expect(copy.color).toBeNull();
+    expect(copy.calendar_id).toBe(PERSONAL.id);
+    expect(copy.recurrence).toBeNull();
   });
 });

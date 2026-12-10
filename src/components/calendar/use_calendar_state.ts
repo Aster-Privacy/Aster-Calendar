@@ -123,6 +123,7 @@ import {
 import { decrypt_contact, list_contacts } from "@/services/api/contacts";
 import {
   build_duplicate_draft,
+  build_duplicate_form_source,
   NoDuplicateTargetError,
   resolve_duplicate_calendar_id,
 } from "@/services/calendar/duplicate_event";
@@ -363,6 +364,8 @@ export function use_calendar_state() {
     useState<CalendarEventKind | null>(null);
   const [form_initial_draft, set_form_initial_draft] =
     useState<QuickCreateDraft | null>(null);
+  const [form_copy_source, set_form_copy_source] =
+    useState<DecryptedCalendarEvent | null>(null);
   const [event_to_delete, set_event_to_delete] =
     useState<DecryptedCalendarEvent | null>(null);
   const [booking_to_cancel, set_booking_to_cancel] =
@@ -2583,6 +2586,7 @@ export function use_calendar_state() {
     set_editing_event(null);
     set_form_initial_date(null);
     set_form_initial_draft(null);
+    set_form_copy_source(null);
     set_form_initial_kind(null);
     scope_edit_origin_ref.current = null;
   }, []);
@@ -2686,6 +2690,36 @@ export function use_calendar_state() {
       reload,
       t,
     ],
+  );
+
+  const handle_duplicate_to_form = useCallback(
+    (event: DecryptedCalendarEvent) => {
+      const calendar_id = resolve_duplicate_calendar_id(
+        event,
+        calendars,
+        preferences.calendar_default_calendar_id,
+      );
+
+      if (!calendar_id) {
+        throw new NoDuplicateTargetError();
+      }
+
+      set_selected_event(null);
+      set_quick_range(null);
+      set_editing_event(null);
+      set_form_initial_date(new Date(event.starts_at));
+      set_form_initial_kind(null);
+      set_form_initial_draft(null);
+      set_form_copy_source(
+        build_duplicate_form_source(
+          event,
+          calendar_id,
+          t("calendar.duplicate_title_prefix", { title: event.title.trim() }),
+        ),
+      );
+      set_is_form_open(true);
+    },
+    [calendars, preferences.calendar_default_calendar_id, t],
   );
 
   const handle_set_event_color = useCallback(
@@ -3350,10 +3384,12 @@ export function use_calendar_state() {
     cancel_rsvp_reply,
     handle_edit_event,
     form_initial_draft,
+    form_copy_source,
     form_initial_kind,
     handle_form_close,
     handle_form_submit,
     handle_duplicate_event,
+    handle_duplicate_to_form,
     handle_toggle_task_done,
     handle_move_event_to_calendar,
     handle_set_event_color,

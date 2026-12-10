@@ -43,6 +43,7 @@ import {
   CalendarDaysIcon,
   CheckIcon,
   ClipboardDocumentIcon,
+  DocumentDuplicateIcon,
   ClockIcon,
   EllipsisHorizontalIcon,
   MapPinIcon,
@@ -203,6 +204,7 @@ interface EventDetailPopoverProps {
   language: string;
   on_dismiss: () => void;
   on_edit: (event: DecryptedCalendarEvent) => void;
+  on_duplicate?: (event: DecryptedCalendarEvent) => void;
   on_delete_request: (event: DecryptedCalendarEvent) => void;
   self_email?: string;
   on_respond?: (
@@ -266,6 +268,7 @@ export function EventDetailPopover({
   language,
   on_dismiss,
   on_edit,
+  on_duplicate,
   on_delete_request,
   self_email = "",
   on_respond,
@@ -846,6 +849,19 @@ export function EventDetailPopover({
                   onClick={() => on_edit(event)}
                 >
                   <PencilIcon />
+                </IslandIconButton>
+              </Tooltip>
+            )}
+            {on_duplicate && !is_booking && !read_only && (
+              <Tooltip tip={t("calendar.menu_duplicate")}>
+                <IslandIconButton
+                  className={icon_button_class}
+                  data-testid="event-detail-duplicate"
+                  label={t("calendar.menu_duplicate")}
+                  size="sm"
+                  onClick={() => on_duplicate(event)}
+                >
+                  <DocumentDuplicateIcon />
                 </IslandIconButton>
               </Tooltip>
             )}

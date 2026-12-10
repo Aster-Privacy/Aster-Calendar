@@ -82,3 +82,46 @@ export function build_duplicate_draft(
     trashed_at: null,
   };
 }
+
+export function build_duplicate_form_source(
+  event: DecryptedCalendarEvent,
+  calendar_id: string,
+  title: string,
+): DecryptedCalendarEvent {
+  const from_read_only_source = is_read_only_event(event);
+  const is_detached_occurrence = Boolean(event.recurrence_id);
+  const recurrence =
+    is_detached_occurrence || !event.recurrence
+      ? null
+      : { ...event.recurrence, extra_dates: undefined };
+
+  return {
+    ...event,
+    id: "",
+    calendar_id,
+    title: event.title.trim() ? title : "",
+    color: from_read_only_source ? null : event.color,
+    attendees: event.attendees
+      .filter((attendee) => !attendee.is_organizer)
+      .map((attendee) => ({
+        email: attendee.email,
+        display_name: attendee.display_name,
+        response: "needs_action",
+        is_organizer: false,
+      })),
+    is_completed: false,
+    status: "confirmed",
+    recurrence,
+    recurrence_exceptions: [],
+    recurrence_master_id: null,
+    occurrence_start: null,
+    recurrence_id: null,
+    uid: null,
+    sequence: 0,
+    organizer_email: null,
+    trashed_at: null,
+    task_meta: null,
+    email_reminder_salt: null,
+    email_reminder_jobs: null,
+  };
+}
