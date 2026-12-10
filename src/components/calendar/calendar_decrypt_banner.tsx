@@ -116,17 +116,19 @@ export function CalendarDecryptBanner() {
                 {t("calendar.decrypt_failed_banner", { count })}
               </span>
             </span>
-            <Button
-              aria-label={t("common.dismiss")}
-              className="-me-1 -mt-1 h-8 w-8 flex-shrink-0 text-txt-muted md:hidden"
-              data-testid="calendar-decrypt-banner-dismiss-compact"
-              size="icon"
-              type="button"
-              variant="ghost"
-              onClick={() => set_dismissed_count(count)}
-            >
-              <XMarkIcon aria-hidden="true" className="h-4 w-4" />
-            </Button>
+            <span className="-me-1 -mt-1 flex flex-shrink-0 md:hidden">
+              <Button
+                aria-label={t("common.dismiss")}
+                className="h-8 w-8 text-txt-muted"
+                data-testid="calendar-decrypt-banner-dismiss-compact"
+                size="icon"
+                type="button"
+                variant="ghost"
+                onClick={() => set_dismissed_count(count)}
+              >
+                <XMarkIcon aria-hidden="true" className="h-4 w-4" />
+              </Button>
+            </span>
           </div>
           <div
             className="flex flex-wrap items-center justify-end gap-2 md:flex-nowrap"
@@ -159,17 +161,19 @@ export function CalendarDecryptBanner() {
                 {t("calendar.decrypt_failed_remove")}
               </Button>
             )}
-            <Button
-              aria-label={t("common.dismiss")}
-              className="hidden h-8 w-8 flex-shrink-0 text-txt-muted md:inline-flex"
-              data-testid="calendar-decrypt-banner-dismiss"
-              size="icon"
-              type="button"
-              variant="ghost"
-              onClick={() => set_dismissed_count(count)}
-            >
-              <XMarkIcon aria-hidden="true" className="h-4 w-4" />
-            </Button>
+            <span className="hidden flex-shrink-0 md:flex">
+              <Button
+                aria-label={t("common.dismiss")}
+                className="h-8 w-8 text-txt-muted"
+                data-testid="calendar-decrypt-banner-dismiss"
+                size="icon"
+                type="button"
+                variant="ghost"
+                onClick={() => set_dismissed_count(count)}
+              >
+                <XMarkIcon aria-hidden="true" className="h-4 w-4" />
+              </Button>
+            </span>
           </div>
         </div>
       </div>

@@ -160,4 +160,22 @@ describe("CalendarDecryptBanner", () => {
       }
     }
   });
+
+  it("shows one dismiss button per layout without hiding the button itself", () => {
+    render();
+
+    const compact = find("calendar-decrypt-banner-dismiss-compact")!;
+    const wide = find("calendar-decrypt-banner-dismiss")!;
+
+    for (const button of [compact, wide]) {
+      expect(button.className.split(/\s+/)).not.toContain("hidden");
+      expect(button.className).not.toMatch(/md:(hidden|inline-flex|flex)/);
+    }
+    expect(compact.parentElement!.className.split(/\s+/)).toContain(
+      "md:hidden",
+    );
+    expect(wide.parentElement!.className.split(/\s+/)).toEqual(
+      expect.arrayContaining(["hidden", "md:flex"]),
+    );
+  });
 });
