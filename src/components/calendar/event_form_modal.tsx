@@ -274,6 +274,7 @@ interface EventFormModalProps {
   events?: DecryptedCalendarEvent[];
   initial_date: Date | null;
   initial_draft?: QuickCreateDraft | null;
+  copy_source?: DecryptedCalendarEvent | null;
   initial_event_kind?: CalendarEventKind | null;
   default_duration_minutes: number;
   default_calendar_id: string;
@@ -310,6 +311,7 @@ export function EventFormModal({
   events,
   initial_date,
   initial_draft = null,
+  copy_source = null,
   initial_event_kind = null,
   default_duration_minutes,
   default_calendar_id,
@@ -445,27 +447,29 @@ export function EventFormModal({
     set_recurrence_touched(false);
     set_confirm_discard(false);
 
-    if (event) {
-      const event_start = new Date(event.starts_at);
-      const event_end = new Date(event.ends_at);
+    const source = event ?? copy_source;
 
-      set_title(event.title);
-      set_location(event.location);
-      set_description(event.description);
-      set_calendar_id(event.calendar_id);
-      const stored_start_zone = event.is_all_day
+    if (source) {
+      const event_start = new Date(source.starts_at);
+      const event_end = new Date(source.ends_at);
+
+      set_title(source.title);
+      set_location(source.location);
+      set_description(source.description);
+      set_calendar_id(source.calendar_id);
+      const stored_start_zone = source.is_all_day
         ? null
-        : normalize_event_time_zone(event.start_time_zone);
-      const stored_end_zone = event.is_all_day
+        : normalize_event_time_zone(source.start_time_zone);
+      const stored_end_zone = source.is_all_day
         ? null
-        : normalize_event_time_zone(event.end_time_zone);
+        : normalize_event_time_zone(source.end_time_zone);
       const start_fields = view_date_to_zoned_fields(
         event_start,
         stored_start_zone,
       );
       const end_fields = view_date_to_zoned_fields(event_end, stored_end_zone);
 
-      set_is_all_day(event.is_all_day);
+      set_is_all_day(source.is_all_day);
       set_start_zone(stored_start_zone ?? CALENDAR_ZONE);
       set_end_zone(stored_end_zone ?? CALENDAR_ZONE);
       set_show_zones(stored_start_zone !== null || stored_end_zone !== null);
@@ -473,27 +477,27 @@ export function EventFormModal({
       set_end_date(end_fields.date_value);
       set_start_time(start_fields.time_value);
       set_end_time(end_fields.time_value);
-      set_reminders(effective_reminders(event) ?? []);
-      set_email_reminders(normalize_email_reminder_list(event.email_reminders));
-      set_attendees(event.attendees.map((attendee) => attendee.email));
-      set_guests_can_modify(event.guests_can_modify);
-      set_guests_can_invite(event.guests_can_invite);
-      set_guests_can_see_guests(event.guests_can_see_guests);
+      set_reminders(effective_reminders(source) ?? []);
+      set_email_reminders(normalize_email_reminder_list(source.email_reminders));
+      set_attendees(source.attendees.map((attendee) => attendee.email));
+      set_guests_can_modify(source.guests_can_modify);
+      set_guests_can_invite(source.guests_can_invite);
+      set_guests_can_see_guests(source.guests_can_see_guests);
       set_show_more(
-        event.tags.length > 0 ||
-          event.color !== null ||
-          event.availability !== "busy" ||
-          event.visibility !== "default",
+        source.tags.length > 0 ||
+          source.color !== null ||
+          source.availability !== "busy" ||
+          source.visibility !== "default",
       );
-      set_tags(event.tags);
-      set_recurrence(event.recurrence);
-      set_recurrence_exceptions(event.recurrence_exceptions);
-      set_color(event.color);
-      set_availability(event.availability);
-      set_visibility(event.visibility);
-      set_event_kind(event.event_kind);
-      set_working_location(event.working_location ?? "office");
-      set_conference_url(event.conference_url);
+      set_tags(source.tags);
+      set_recurrence(source.recurrence);
+      set_recurrence_exceptions(source.recurrence_exceptions);
+      set_color(source.color);
+      set_availability(source.availability);
+      set_visibility(source.visibility);
+      set_event_kind(source.event_kind);
+      set_working_location(source.working_location ?? "office");
+      set_conference_url(source.conference_url);
       set_conference_url_touched(false);
 
       return;
@@ -552,6 +556,7 @@ export function EventFormModal({
   }, [
     is_open,
     event,
+    copy_source,
     initial_date,
     initial_draft,
     initial_event_kind,
@@ -1243,7 +1248,9 @@ export function EventFormModal({
             className="truncate text-sm font-semibold text-txt-primary"
             id={heading_id}
           >
-            {t(FORM_TITLE_KEYS[event_kind][event ? "edit" : "create"])}
+            {event === null && copy_source
+              ? t("calendar.menu_duplicate")
+              : t(FORM_TITLE_KEYS[event_kind][event ? "edit" : "create"])}
           </h2>
           <Tooltip tip={t("common.close")}>
             <IslandIconButton

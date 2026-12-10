@@ -1655,6 +1655,13 @@ export function CalendarContent({
           language={language}
           on_delete_request={state.set_event_to_delete}
           on_dismiss={() => state.set_selected_event(null)}
+          on_duplicate={(event) => {
+            try {
+              state.handle_duplicate_to_form(event);
+            } catch {
+              show_toast(state.t("calendar.duplicate_needs_calendar"), "error");
+            }
+          }}
           on_edit={state.handle_edit_event}
           on_respond={(event, response) => {
             void state.handle_event_respond(event, response);
@@ -1689,6 +1696,7 @@ export function CalendarContent({
         event={state.editing_event}
         events={state.events}
         initial_date={state.form_initial_date}
+        copy_source={state.form_copy_source}
         initial_draft={state.form_initial_draft}
         initial_event_kind={state.form_initial_kind}
         is_open={state.is_form_open}
