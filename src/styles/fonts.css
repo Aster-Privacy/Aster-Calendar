@@ -526,7 +526,7 @@
 }
 
 :root {
-  --font-sans: 'Google Sans Flex';
+  --font-sans: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 @font-face {
