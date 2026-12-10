@@ -33,6 +33,10 @@ import {
   get_account_write_epoch,
   load_account_key_derived_keks_into_memory,
 } from "./legacy_keks";
+import {
+  account_keys_fully_loaded,
+  on_account_key_load_settled,
+} from "./account_key_events";
 
 import { subtle_crypto_mock } from "@/tests/setup";
 
@@ -269,5 +273,66 @@ describe("waiting for the account key load", () => {
     await store_vault_in_memory(build_vault(), "pw", "user-a");
 
     expect(get_account_data_write_key("astermail-draft-v2")).toBeNull();
+  });
+});
+
+describe("account key load state", () => {
+  beforeEach(() => {
+    subtle_crypto_mock.importKey.mockResolvedValue({} as CryptoKey);
+    subtle_crypto_mock.deriveBits.mockResolvedValue(new Uint8Array(32).buffer);
+    subtle_crypto_mock.digest.mockResolvedValue(new Uint8Array(32).buffer);
+    loader.load_account_keys_for_session.mockReset();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    clear_vault_from_memory();
+  });
+
+  it("reports the keys as fully loaded only after the load finishes", async () => {
+    const load = deferred();
+    const on_settled = vi.fn();
+    const unsubscribe = on_account_key_load_settled(on_settled);
+
+    loader.load_account_keys_for_session.mockReturnValue(load.promise);
+    await store_vault_in_memory(build_vault(), "pw", "user-a");
+    await flush();
+
+    expect(account_keys_fully_loaded()).toBe(false);
+    expect(on_settled).not.toHaveBeenCalled();
+
+    load.resolve();
+    await flush();
+
+    expect(account_keys_fully_loaded()).toBe(true);
+    expect(on_settled).toHaveBeenCalledTimes(1);
+    unsubscribe();
+  });
+
+  it("does not report the keys as fully loaded when every retry fails", async () => {
+    vi.useFakeTimers();
+    const on_settled = vi.fn();
+    const unsubscribe = on_account_key_load_settled(on_settled);
+
+    loader.load_account_keys_for_session.mockRejectedValue(
+      new Error("offline"),
+    );
+    await store_vault_in_memory(build_vault(), "pw", "user-a");
+    await vi.advanceTimersByTimeAsync(200000);
+
+    expect(on_settled).toHaveBeenCalledTimes(1);
+    expect(account_keys_fully_loaded()).toBe(false);
+    unsubscribe();
+  });
+
+  it("forgets the loaded state on sign-out", async () => {
+    loader.load_account_keys_for_session.mockResolvedValue(1);
+    await store_vault_in_memory(build_vault(), "pw", "user-a");
+    await flush();
+    expect(account_keys_fully_loaded()).toBe(true);
+
+    clear_vault_from_memory();
+
+    expect(account_keys_fully_loaded()).toBe(false);
   });
 });

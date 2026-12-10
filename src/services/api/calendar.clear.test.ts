@@ -85,6 +85,9 @@ const { MemorySyncStore, set_sync_store_adapter } = await import(
   "@/services/calendar/sync_store"
 );
 
+const { mark_account_key_load_settled, mark_account_key_load_started } =
+  await import("@/services/crypto/account_key_events");
+
 const SERVER_TIME = new Date().toISOString();
 const MASTER_START = "2026-10-05T09:00:00.000Z";
 const MASTER_END = "2026-10-05T10:00:00.000Z";
@@ -328,6 +331,31 @@ describe("delete_all_calendar_events", () => {
 });
 
 describe("remove_unreadable_events", () => {
+  beforeEach(() => {
+    mark_account_key_load_settled(true);
+  });
+
+  it("removes nothing while the account keys are still loading", async () => {
+    serve_events([], [unreadable_row("sealed-1")]);
+    mark_account_key_load_started();
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(del).not.toHaveBeenCalled();
+    mark_account_key_load_settled(true);
+  });
+
+  it("removes nothing when the account keys failed to load", async () => {
+    serve_events([], [unreadable_row("sealed-1")]);
+    mark_account_key_load_settled(false);
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(del).not.toHaveBeenCalled();
+  });
+
   it("deletes only the rows that still can't be decrypted, by ID", async () => {
     serve_events(
       [single("one-off-1")],

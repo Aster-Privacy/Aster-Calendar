@@ -9,7 +9,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Google Sans Flex"'],
+        sans: [
+          '"Google Sans Flex"',
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"Segoe UI"',
+          "Roboto",
+          "sans-serif",
+        ],
       },
     },
   },

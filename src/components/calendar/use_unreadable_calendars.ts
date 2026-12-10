@@ -48,6 +48,35 @@ export function use_unreadable_calendar_count(): number {
   return count;
 }
 
+export function use_account_keys_state(): {
+  loading: boolean;
+  ready: boolean;
+} {
+  const read_state = () => ({
+    loading: calendar_sync_engine.account_keys_loading(),
+    ready: calendar_sync_engine.account_keys_ready(),
+  });
+  const [state, set_state] = useState(read_state);
+
+  useEffect(() => {
+    const sync_state = () => {
+      const next = read_state();
+
+      set_state((previous) =>
+        previous.loading === next.loading && previous.ready === next.ready
+          ? previous
+          : next,
+      );
+    };
+
+    sync_state();
+
+    return subscribe_calendar_sync(sync_state);
+  }, []);
+
+  return state;
+}
+
 export function use_retry_calendar_decrypts(): {
   is_retrying: boolean;
   retry: () => Promise<number>;

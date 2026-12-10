@@ -67,6 +67,7 @@ import {
 
 import { CalendarEmptyState } from "@/components/calendar/calendar_empty_state";
 import {
+  use_account_keys_state,
   use_remove_unreadable_calendars,
   use_retry_calendar_decrypts,
   use_unreadable_calendar_count,
@@ -214,6 +215,10 @@ export function CalendarSidebar({
 }: CalendarSidebarProps) {
   const { t, language } = use_i18n();
   const unreadable_calendar_count = use_unreadable_calendar_count();
+  const { loading: account_keys_loading, ready: account_keys_ready } =
+    use_account_keys_state();
+  const show_unreadable_calendars =
+    !account_keys_loading && unreadable_calendar_count > 0;
   const { is_retrying: is_retrying_decrypts, retry: retry_decrypts } =
     use_retry_calendar_decrypts();
   const { is_removing: is_removing_unreadable, remove: remove_unreadable } =
@@ -1637,11 +1642,12 @@ export function CalendarSidebar({
               {holiday_rows}
               {calendars.length === 0 &&
                 !is_collapsed &&
-                unreadable_calendar_count > 0 && (
+                show_unreadable_calendars && (
                   <CalendarEmptyState
                     action={
                       <div className="flex flex-wrap items-center justify-center gap-2">
                         <Button
+                          className="whitespace-nowrap"
                           data-testid="calendar-sidebar-unreadable-retry"
                           disabled={
                             is_retrying_decrypts || is_removing_unreadable
@@ -1652,17 +1658,20 @@ export function CalendarSidebar({
                         >
                           {t("calendar.decrypt_failed_retry")}
                         </Button>
-                        <Button
-                          data-testid="calendar-sidebar-unreadable-remove"
-                          disabled={
-                            is_retrying_decrypts || is_removing_unreadable
-                          }
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => set_is_remove_unreadable_open(true)}
-                        >
-                          {t("calendar.unreadable_remove_action")}
-                        </Button>
+                        {account_keys_ready && (
+                          <Button
+                            className="whitespace-nowrap"
+                            data-testid="calendar-sidebar-unreadable-remove"
+                            disabled={
+                              is_retrying_decrypts || is_removing_unreadable
+                            }
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => set_is_remove_unreadable_open(true)}
+                          >
+                            {t("calendar.unreadable_remove_action")}
+                          </Button>
+                        )}
                       </div>
                     }
                     body={t("calendar.unreadable_calendars_body")}
@@ -1674,18 +1683,20 @@ export function CalendarSidebar({
                 )}
               {calendars.length > 0 &&
                 !is_collapsed &&
-                unreadable_calendar_count > 0 && (
+                show_unreadable_calendars && (
                   <div
-                    className="mx-2 mt-2 rounded-md px-2 py-2 text-xs text-txt-muted"
+                    className="mx-2 mt-2 flex min-w-0 flex-col gap-2 rounded-md px-2 py-2 text-xs text-txt-muted"
                     data-testid="calendar-sidebar-unreadable-partial"
                   >
-                    <p>
+                    <p className="break-words">
                       {t("calendar.unreadable_partial_body", {
                         count: unreadable_calendar_count,
                       })}
                     </p>
-                    <div className="mt-1 flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <Button
+                        className="whitespace-nowrap"
+                        data-testid="calendar-sidebar-unreadable-partial-retry"
                         disabled={
                           is_retrying_decrypts || is_removing_unreadable
                         }
@@ -1695,17 +1706,20 @@ export function CalendarSidebar({
                       >
                         {t("calendar.decrypt_failed_retry")}
                       </Button>
-                      <Button
-                        data-testid="calendar-sidebar-unreadable-partial-remove"
-                        disabled={
-                          is_retrying_decrypts || is_removing_unreadable
-                        }
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => set_is_remove_unreadable_open(true)}
-                      >
-                        {t("calendar.unreadable_remove_action")}
-                      </Button>
+                      {account_keys_ready && (
+                        <Button
+                          className="whitespace-nowrap"
+                          data-testid="calendar-sidebar-unreadable-partial-remove"
+                          disabled={
+                            is_retrying_decrypts || is_removing_unreadable
+                          }
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => set_is_remove_unreadable_open(true)}
+                        >
+                          {t("calendar.unreadable_remove_action")}
+                        </Button>
+                      )}
                     </div>
                   </div>
                 )}

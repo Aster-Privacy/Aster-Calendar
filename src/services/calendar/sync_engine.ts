@@ -34,6 +34,12 @@ import {
 } from "@/services/calendar/calendar_crypto";
 import { vault_pq_secrets } from "@/services/calendar/calendar_crypto_v3";
 import {
+  account_keys_fully_loaded,
+  is_account_key_load_running,
+  on_account_key_load_settled,
+  on_account_keys_added,
+} from "@/services/crypto/account_key_events";
+import {
   decode_calendar_row,
   decode_event_row,
 } from "@/services/calendar/calendar_codec";
@@ -84,6 +90,7 @@ const CURSOR_MAX_AGE_MS = 20 * 24 * 60 * 60 * 1000;
 const RETRY_DELAYS_MS = [500, 1500, 4000];
 const OWN_ECHO_WINDOW_MS = 30_000;
 const ACCOUNT_KEY_WAIT_MS = 10_000;
+const ACCOUNT_KEY_REDECODE_DELAY_MS = 250;
 const VAULT_REFRESH_INTERVAL_MS = 30_000;
 const MAX_PAGES = 200;
 const FULL_SYNC_PAGE_SIZE = 500;
@@ -271,6 +278,7 @@ export class CalendarSyncEngine {
   private own_session_id: string | null | undefined;
   private own_session_promise: Promise<string | null> | null = null;
   private listeners_attached = false;
+  private key_redecode_timer: ReturnType<typeof setTimeout> | null = null;
   private change_channel: BroadcastChannel | null = null;
   private readonly listeners = new Set<SyncListener>();
   private readonly own_echoes: OwnEcho[] = [];
@@ -484,6 +492,14 @@ export class CalendarSyncEngine {
     return this.calendar_rows.get(id);
   }
 
+  account_keys_loading(): boolean {
+    return is_account_key_load_running();
+  }
+
+  account_keys_ready(): boolean {
+    return account_keys_fully_loaded();
+  }
+
   decrypt_failure_count(): number {
     let count = this.failed_calendar_ids.size;
 
@@ -612,6 +628,21 @@ export class CalendarSyncEngine {
       });
 
     return this.vault_refresh_promise;
+  }
+
+  private schedule_key_redecode(delay_ms: number, heal: boolean): void {
+    if (!this.loaded || this.decrypt_failure_count() === 0) return;
+    if (this.key_redecode_timer) clearTimeout(this.key_redecode_timer);
+
+    const generation = this.generation;
+
+    this.key_redecode_timer = setTimeout(() => {
+      this.key_redecode_timer = null;
+      if (generation !== this.generation) return;
+      void this.decode_failed_rows().then(() =>
+        heal ? this.heal_unreadable_rows() : undefined,
+      );
+    }, delay_ms);
   }
 
   private async decode_failed_rows(): Promise<number> {
@@ -1827,6 +1858,14 @@ export class CalendarSyncEngine {
         .then(() => this.decode_failed_rows())
         .then(() => this.heal_unreadable_rows());
     });
+    on_account_keys_added(() => {
+      this.schedule_key_redecode(ACCOUNT_KEY_REDECODE_DELAY_MS, false);
+    });
+    on_account_key_load_settled(() => {
+      this.schedule_key_redecode(0, true);
+      this.notify();
+    });
+    if (!is_account_key_load_running()) this.schedule_key_redecode(0, false);
   }
 }
 

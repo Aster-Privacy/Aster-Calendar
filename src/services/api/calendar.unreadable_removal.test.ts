@@ -134,6 +134,8 @@ vi.mock("@/services/crypto/memory_key_store", () => ({
 }));
 
 const { remove_unreadable_calendars } = await import("./calendar");
+const { mark_account_key_load_settled, mark_account_key_load_started } =
+  await import("@/services/crypto/account_key_events");
 
 function row(id: string, blob: string): FakeRow {
   return {
@@ -167,6 +169,27 @@ describe("remove_unreadable_calendars", () => {
     state.submitted = [];
     state.calendar_count = 0;
     state.seeded = 0;
+    mark_account_key_load_settled(true);
+  });
+
+  it("never removes while older account keys are still loading", async () => {
+    state.unreadable = [row("cal-a", "v3:history")];
+    mark_account_key_load_started();
+
+    const result = await remove_unreadable_calendars();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(deletes()).toEqual([]);
+  });
+
+  it("never removes when the account keys failed to load", async () => {
+    state.unreadable = [row("cal-a", "v3:history")];
+    mark_account_key_load_settled(false);
+
+    const result = await remove_unreadable_calendars();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(deletes()).toEqual([]);
   });
 
   it("does nothing when every calendar opens", async () => {
