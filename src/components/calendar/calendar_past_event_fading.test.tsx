@@ -129,6 +129,18 @@ const EVENTS = [
     true,
   ),
   make_event(
+    "now_timed",
+    new Date(2026, 10, 12, 11),
+    new Date(2026, 10, 12, 13),
+    false,
+  ),
+  make_event(
+    "now_all_day",
+    new Date(2026, 10, 12),
+    new Date(2026, 10, 12, 23, 59, 59, 999),
+    true,
+  ),
+  make_event(
     "future_all_day",
     new Date(2026, 10, 13),
     new Date(2026, 10, 13, 23, 59, 59, 999),
@@ -155,10 +167,33 @@ function is_faded(element: HTMLElement): boolean {
     ...Array.from(element.querySelectorAll<HTMLElement>("*")),
   ];
 
+  return nodes.some((node) => {
+    const inline = node.getAttribute("style") ?? "";
+
+    return (
+      inline.includes("var(--cal_past_fill)") ||
+      inline.includes("var(--cal_past_ink)")
+    );
+  });
+}
+
+function is_washed_out(element: HTMLElement): boolean {
+  const nodes = [
+    element,
+    ...Array.from(element.querySelectorAll<HTMLElement>("*")),
+  ];
+
   return nodes.some(
     (node) =>
-      node.style.filter === "saturate(0.6)" || node.style.opacity === "0.75",
+      node.style.filter !== "" ||
+      (node.style.opacity !== "" && Number(node.style.opacity) < 1),
   );
+}
+
+function washed_out_of(host: HTMLElement, id: string): boolean[] {
+  return Array.from(
+    host.querySelectorAll<HTMLElement>(`[data-event-id="${id}"]`),
+  ).map(is_washed_out);
 }
 
 function fading_of(host: HTMLElement, id: string): boolean[] {
@@ -299,6 +334,45 @@ describe("past event fading preference", () => {
 });
 
 describe("past event fading in every view", () => {
+  it("grays past events instead of lowering their opacity or saturation", () => {
+    for (const render_view of [
+      () => render_month(default_fading),
+      () => render_time_grid(default_fading, false),
+      () => render_time_grid(default_fading, true),
+      () => render_agenda(default_fading),
+    ]) {
+      const host = render_view();
+
+      expect(washed_out_of(host, "past_timed")).not.toContain(true);
+      expect(washed_out_of(host, "past_all_day")).not.toContain(true);
+      act(() => root?.unmount());
+      container?.remove();
+      root = null;
+      container = null;
+    }
+  });
+
+  it("keeps events that are happening now in full color", () => {
+    for (const render_view of [
+      () => render_month(default_fading),
+      () => render_agenda(default_fading),
+    ]) {
+      const host = render_view();
+
+      expect(fading_of(host, "now_timed")).not.toContain(true);
+      expect(fading_of(host, "now_all_day")).not.toContain(true);
+      act(() => root?.unmount());
+      container?.remove();
+      root = null;
+      container = null;
+    }
+
+    const week = render_time_grid(default_fading, false);
+
+    expect(fading_of(week, "now_timed")).not.toContain(true);
+    expect(fading_of(week, "now_all_day")).not.toContain(true);
+  });
+
   it("fades past timed and all-day events in month view", () => {
     const host = render_month(default_fading);
 

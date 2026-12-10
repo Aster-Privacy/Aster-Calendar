@@ -44,6 +44,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 
 import { CalendarEventContextMenu } from "@/components/calendar/calendar_event_context_menu";
@@ -55,7 +56,8 @@ import {
   end_of_day,
   task_title_class,
   is_same_day,
-  PAST_EVENT_OPACITY,
+  PAST_EVENT_TEXT,
+  past_event_color,
   resolve_event_color,
   start_of_day,
   event_occurrence_key,
@@ -585,6 +587,7 @@ export const CalendarAgendaView = memo(function CalendarAgendaView({
                     event_occurrence_key(event) === selected_event_id;
                   const is_past =
                     dim_past_events &&
+                    !is_active &&
                     new Date(event.ends_at).getTime() < today.getTime();
 
                   return (
@@ -605,10 +608,6 @@ export const CalendarAgendaView = memo(function CalendarAgendaView({
                           }`}
                           data-event-id={event.id}
                           style={{
-                            opacity:
-                              is_past && !is_active
-                                ? PAST_EVENT_OPACITY
-                                : undefined,
                             outlineColor: "var(--accent-color)",
                           }}
                           title={event.title}
@@ -624,11 +623,23 @@ export const CalendarAgendaView = memo(function CalendarAgendaView({
                           <span
                             aria-hidden="true"
                             className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
-                            style={{ backgroundColor: color }}
+                            style={
+                              is_past
+                                ? ({
+                                    "--cal_color": past_event_color(color),
+                                    backgroundColor: "var(--cal_color)",
+                                  } as CSSProperties)
+                                : { backgroundColor: color }
+                            }
                           />
 
                           <span className="flex min-w-0 flex-1 items-center gap-2">
-                            <span className="flex min-w-0 items-center gap-1.5 text-[14px] font-medium text-txt-primary">
+                            <span
+                              className="flex min-w-0 items-center gap-1.5 text-[14px] font-medium text-txt-primary"
+                              style={
+                                is_past ? { color: PAST_EVENT_TEXT } : undefined
+                              }
+                            >
                               <EventKindIcon kind={event.event_kind} />
                               <span
                                 className={`truncate${task_title_class(event)}`}

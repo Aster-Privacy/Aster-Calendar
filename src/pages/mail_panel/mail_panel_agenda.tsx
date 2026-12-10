@@ -30,6 +30,8 @@ import { EventKindIcon } from "@/components/calendar/event_kind_icon";
 import {
   add_days,
   is_same_day,
+  PAST_EVENT_TEXT,
+  past_event_color,
   resolve_event_color,
   start_of_day,
   task_title_class,
@@ -162,7 +164,8 @@ export const MailPanelAgenda = memo(function MailPanelAgenda({
                   calendar_by_id.get(event.calendar_id)?.color,
                 );
                 const is_active = event.id === selected_event_id;
-                const is_past = new Date(event.ends_at).getTime() < now_ms;
+                const is_past =
+                  !is_active && new Date(event.ends_at).getTime() < now_ms;
                 const title =
                   event.title.trim() || t("calendar.untitled_event");
 
@@ -177,9 +180,6 @@ export const MailPanelAgenda = memo(function MailPanelAgenda({
                           : "hover:bg-[var(--aster-hover)]"
                       }`}
                       data-event-id={event.id}
-                      style={{
-                        opacity: is_past && !is_active ? 0.6 : undefined,
-                      }}
                       title={title}
                       type="button"
                       onClick={() => on_event_click(event)}
@@ -197,9 +197,16 @@ export const MailPanelAgenda = memo(function MailPanelAgenda({
                       <span
                         aria-hidden="true"
                         className="mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full"
-                        style={{ backgroundColor: color }}
+                        style={{
+                          backgroundColor: is_past
+                            ? past_event_color(color)
+                            : color,
+                        }}
                       />
-                      <span className="flex min-w-0 flex-1 items-start gap-1.5 text-[14px] font-medium leading-[18px] text-txt-primary">
+                      <span
+                        className="flex min-w-0 flex-1 items-start gap-1.5 text-[14px] font-medium leading-[18px] text-txt-primary"
+                        style={is_past ? { color: PAST_EVENT_TEXT } : undefined}
+                      >
                         <EventKindIcon
                           className="mt-[3px] h-3 w-3 flex-shrink-0"
                           kind={event.event_kind}

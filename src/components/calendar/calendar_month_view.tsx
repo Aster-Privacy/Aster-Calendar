@@ -60,6 +60,7 @@ import {
   build_month_chip_style,
   event_color_token,
   event_occurrence_key,
+  SEGMENT_JOIN_OVERLAP_PX,
 } from "@/components/calendar/calendar_utils";
 import { calendar_now } from "@/services/calendar/view_zone";
 import { use_calendar_today } from "@/components/calendar/use_calendar_now_tick";
@@ -266,7 +267,9 @@ function month_segment_style(
   }
 
   const start_join = is_start ? "0px" : "var(--month_join_start)";
-  const end_join = is_end ? "0px" : "var(--month_join_end)";
+  const end_join = is_end
+    ? "0px"
+    : `calc(var(--month_join_end) + ${SEGMENT_JOIN_OVERLAP_PX}px)`;
 
   return {
     ...base,
