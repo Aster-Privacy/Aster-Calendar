@@ -86,6 +86,7 @@ import {
 import {
   get_passphrase_from_memory,
   get_vault_from_memory,
+  wait_for_account_key_load,
 } from "@/services/crypto/memory_key_store";
 import {
   expired_trash_ids,
@@ -269,6 +270,8 @@ const NON_TEXT_INPUT_TYPES = new Set([
   "reset",
   "submit",
 ]);
+
+const ACCOUNT_KEY_WAIT_MS = 15000;
 
 export function use_calendar_state() {
   const { t, language } = use_i18n();
@@ -623,6 +626,10 @@ export function use_calendar_state() {
       if (!vault || !passphrase) return false;
       if (await calendar_write_key(vault)) return false;
 
+      await wait_for_account_key_load(ACCOUNT_KEY_WAIT_MS);
+
+      if (await calendar_write_key(vault)) return true;
+
       try {
         const { load_account_keys_for_session } =
           await import("@/services/crypto/account_key_loader");
@@ -672,6 +679,12 @@ export function use_calendar_state() {
 
         set_trashed_events((current) => merge_by_id(current, visible_trash));
         set_load_failed(false);
+
+        if (calendars_result.data.length === 0 && (await recover_write_key())) {
+          if (!cancelled) reload();
+
+          return;
+        }
 
         const expired = expired_trash_ids(visible_trash);
 

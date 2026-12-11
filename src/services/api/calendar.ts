@@ -311,8 +311,12 @@ export async function list_calendars(): Promise<{ data: DecryptedCalendar[] }> {
 
   await calendar_sync_engine.ensure_loaded();
 
-  if (await ensure_seeded(vault)) {
-    await calendar_sync_engine.pull_delta();
+  try {
+    if (await ensure_seeded(vault)) {
+      await calendar_sync_engine.pull_delta();
+    }
+  } catch (error) {
+    if (!(error instanceof AccountKeyUnavailableError)) throw error;
   }
 
   return { data: calendar_sync_engine.get_calendars() };

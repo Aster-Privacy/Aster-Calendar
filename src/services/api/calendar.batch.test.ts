@@ -742,3 +742,31 @@ describe("ensure_seeded retry and names", () => {
     set_default_calendar_names([]);
   });
 });
+
+describe("ensure_seeded without a write key", () => {
+  it("returns an empty list instead of failing when the account key is not loaded", async () => {
+    reset_calendar_seeding();
+    calendar_sync_engine.reset();
+    const { AccountKeyUnavailableError } = await import(
+      "@/services/crypto/account_data_writer"
+    );
+
+    get.mockResolvedValue({ data: { calendars: [], total: 0, server_time: SERVER_TIME } });
+    post.mockRejectedValueOnce(
+      new AccountKeyUnavailableError("calendar write key is not loaded"),
+    );
+
+    await expect(list_calendars()).resolves.toEqual({ data: [] });
+
+    get
+      .mockResolvedValueOnce({ data: { calendars: [], total: 0 } })
+      .mockResolvedValue({ data: { calendars: [], total: 2, server_time: SERVER_TIME } });
+    post.mockResolvedValue({
+      data: { id: "cal-default", success: true, updated_at: MASTER_START },
+    });
+
+    await list_calendars();
+
+    expect(post.mock.calls.at(-1)?.[1]).toMatchObject({ is_default: true });
+  });
+});
