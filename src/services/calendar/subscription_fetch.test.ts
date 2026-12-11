@@ -35,9 +35,8 @@ vi.mock("@tauri-apps/api/core", () => ({
   invoke: (...args: unknown[]) => mocks.invoke(...args),
 }));
 
-const { check_subscription, fetch_subscription_events } = await import(
-  "@/services/calendar/subscriptions"
-);
+const { check_subscription, fetch_subscription_events } =
+  await import("@/services/calendar/subscriptions");
 const FEED_RELAY_PATH = "/calendar/v1/subscriptions/fetch";
 
 const FEED_URL = "https://feeds.example.com/team.ics?token=private-token";
@@ -96,7 +95,22 @@ describe("subscription feeds load without the browser contacting the feed host",
     expect(events.map((event) => event.title)).toEqual(["Standup"]);
     expect(direct_fetch).not.toHaveBeenCalled();
     expect(mocks.post).toHaveBeenCalledTimes(1);
-    expect(mocks.post).toHaveBeenCalledWith(FEED_RELAY_PATH, { url: FEED_URL });
+    expect(mocks.post).toHaveBeenCalledWith(
+      FEED_RELAY_PATH,
+      { url: FEED_URL },
+      { silent_statuses: [502] },
+    );
+  });
+
+  it("does not report a feed whose server is down as an app error", async () => {
+    mocks.post.mockResolvedValue({
+      data: null,
+      error: "upstream",
+      status: 502,
+    });
+
+    expect(await fetch_subscription_events(SUBSCRIPTION)).toEqual([]);
+    expect(mocks.post.mock.calls[0][2]).toEqual({ silent_statuses: [502] });
   });
 
   it("checks a browser feed only through the relay", async () => {
@@ -104,7 +118,11 @@ describe("subscription feeds load without the browser contacting the feed host",
 
     expect(await check_subscription(FEED_URL)).toBe(1);
     expect(direct_fetch).not.toHaveBeenCalled();
-    expect(mocks.post).toHaveBeenCalledWith(FEED_RELAY_PATH, { url: FEED_URL });
+    expect(mocks.post).toHaveBeenCalledWith(
+      FEED_RELAY_PATH,
+      { url: FEED_URL },
+      { silent_statuses: [502] },
+    );
   });
 
   it("sends a webcal feed to the relay as https", async () => {
@@ -113,9 +131,13 @@ describe("subscription feeds load without the browser contacting the feed host",
       url: "webcal://feeds.example.com/team.ics",
     });
 
-    expect(mocks.post).toHaveBeenCalledWith(FEED_RELAY_PATH, {
-      url: "https://feeds.example.com/team.ics",
-    });
+    expect(mocks.post).toHaveBeenCalledWith(
+      FEED_RELAY_PATH,
+      {
+        url: "https://feeds.example.com/team.ics",
+      },
+      { silent_statuses: [502] },
+    );
     expect(direct_fetch).not.toHaveBeenCalled();
   });
 

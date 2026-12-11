@@ -71,9 +71,11 @@ async function fetch_feed_natively(url: string): Promise<string | null> {
 
 async function fetch_feed_through_relay(url: string): Promise<string | null> {
   try {
-    const response = await api_client.post<{ ics: string }>(FEED_RELAY_PATH, {
-      url,
-    });
+    const response = await api_client.post<{ ics: string }>(
+      FEED_RELAY_PATH,
+      { url },
+      { silent_statuses: [502] },
+    );
 
     return accept_feed(response.data?.ics);
   } catch {

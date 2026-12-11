@@ -82,9 +82,11 @@ describe("subscription events", () => {
 
     await fetch_subscription_events(SUBSCRIPTION);
 
-    expect(post).toHaveBeenCalledWith("/calendar/v1/subscriptions/fetch", {
-      url: SUBSCRIPTION.url,
-    });
+    expect(post).toHaveBeenCalledWith(
+      "/calendar/v1/subscriptions/fetch",
+      { url: SUBSCRIPTION.url },
+      { silent_statuses: [502] },
+    );
   });
 
   it("returns nothing when the proxy has no body", async () => {
@@ -125,9 +127,23 @@ describe("subscription events", () => {
     const feed = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      ...vevent(["SUMMARY:No uid", "DTSTART:20260310T090000Z", "DTEND:20260310T093000Z"]),
-      ...vevent(["UID:same", "SUMMARY:First", "DTSTART:20260311T090000Z", "DTEND:20260311T093000Z"]),
-      ...vevent(["UID:same", "SUMMARY:Second", "DTSTART:20260312T090000Z", "DTEND:20260312T093000Z"]),
+      ...vevent([
+        "SUMMARY:No uid",
+        "DTSTART:20260310T090000Z",
+        "DTEND:20260310T093000Z",
+      ]),
+      ...vevent([
+        "UID:same",
+        "SUMMARY:First",
+        "DTSTART:20260311T090000Z",
+        "DTEND:20260311T093000Z",
+      ]),
+      ...vevent([
+        "UID:same",
+        "SUMMARY:Second",
+        "DTSTART:20260312T090000Z",
+        "DTEND:20260312T093000Z",
+      ]),
       ...vevent([
         "UID:same",
         "RECURRENCE-ID:20260313T090000Z",
@@ -140,7 +156,9 @@ describe("subscription events", () => {
 
     post.mockResolvedValue({ data: { ics: feed } });
 
-    const ids = (await fetch_subscription_events(SUBSCRIPTION)).map((event) => event.id);
+    const ids = (await fetch_subscription_events(SUBSCRIPTION)).map(
+      (event) => event.id,
+    );
 
     expect(ids).toHaveLength(3);
     expect(ids[0]).toBe("subscription-sub-1-n0");
@@ -153,7 +171,11 @@ describe("subscription events", () => {
   it("caps the recurring events a feed can add", async () => {
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0"];
 
-    for (let index = 0; index < MAX_SUBSCRIPTION_RECURRING_EVENTS + 5; index += 1) {
+    for (
+      let index = 0;
+      index < MAX_SUBSCRIPTION_RECURRING_EVENTS + 5;
+      index += 1
+    ) {
       lines.push(
         ...vevent([
           `UID:r-${index}`,
@@ -166,7 +188,12 @@ describe("subscription events", () => {
     }
 
     lines.push(
-      ...vevent(["UID:single", "SUMMARY:Once", "DTSTART:20260310T090000Z", "DTEND:20260310T093000Z"]),
+      ...vevent([
+        "UID:single",
+        "SUMMARY:Once",
+        "DTSTART:20260310T090000Z",
+        "DTEND:20260310T093000Z",
+      ]),
       "END:VCALENDAR",
     );
     post.mockResolvedValue({ data: { ics: lines.join("\r\n") } });
@@ -281,16 +308,17 @@ describe("subscription visibility", () => {
 
     expect(without_hidden_subscriptions(events, [SUBSCRIPTION])).toBe(events);
     expect(
-      without_hidden_subscriptions(events, [{ ...SUBSCRIPTION, hidden: false }]),
+      without_hidden_subscriptions(events, [
+        { ...SUBSCRIPTION, hidden: false },
+      ]),
     ).toBe(events);
   });
 });
 
 describe("subscription url and color helpers", () => {
   it("turns a webcal link into https and leaves https alone", async () => {
-    const { normalize_subscription_url } = await import(
-      "@/services/calendar/subscriptions"
-    );
+    const { normalize_subscription_url } =
+      await import("@/services/calendar/subscriptions");
 
     expect(normalize_subscription_url(" webcal://example.com/a.ics ")).toBe(
       "https://example.com/a.ics",
@@ -304,9 +332,8 @@ describe("subscription url and color helpers", () => {
   });
 
   it("skips colors that are already taken", async () => {
-    const { pick_subscription_color, SUBSCRIPTION_COLORS } = await import(
-      "@/services/calendar/subscriptions"
-    );
+    const { pick_subscription_color, SUBSCRIPTION_COLORS } =
+      await import("@/services/calendar/subscriptions");
 
     expect(pick_subscription_color([])).toBe(SUBSCRIPTION_COLORS[0]);
     expect(pick_subscription_color(["#0b8043"])).not.toBe("#0b8043");
