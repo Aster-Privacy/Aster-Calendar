@@ -671,7 +671,7 @@ export function EventFormModal({
 
     set_start_time(next);
 
-    if (Number.isNaN(previous_duration) || previous_duration <= 0) {
+    if (Number.isNaN(previous_duration) || previous_duration < 0) {
       return;
     }
 
@@ -744,7 +744,6 @@ export function EventFormModal({
       end_time,
       start_zone: active_start_zone,
       end_zone: active_end_zone,
-      default_duration_minutes,
     });
 
   const form_signature = JSON.stringify({

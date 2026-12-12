@@ -150,11 +150,20 @@ export function effective_end_minutes(
   end_minutes: number,
 ): number {
   const end =
-    end_minutes > start_minutes
+    end_minutes >= start_minutes
       ? end_minutes
       : start_minutes + TIME_STEP_MINUTES;
 
   return Math.min(start_minutes + MINUTES_PER_DAY, end);
+}
+
+export function chosen_end_minutes(
+  start_minutes: number,
+  chosen_minutes: number,
+): number {
+  return chosen_minutes >= start_minutes
+    ? chosen_minutes
+    : chosen_minutes + MINUTES_PER_DAY;
 }
 
 function minutes_to_time_value(value: number): string {
@@ -723,7 +732,7 @@ export function QuickCreatePopover({
 
   const handle_start_change = (value: string) => {
     const next = Math.min(time_value_to_minutes(value), MINUTES_PER_DAY - 1);
-    const span = Math.max(end_minutes - start_minutes, TIME_STEP_MINUTES);
+    const span = Math.max(end_minutes - start_minutes, 0);
 
     set_has_manual_time(true);
     set_start_minutes(next);
@@ -754,7 +763,7 @@ export function QuickCreatePopover({
     const next = time_value_to_minutes(value);
 
     set_has_manual_time(true);
-    set_end_minutes(next > start_minutes ? next : next + MINUTES_PER_DAY);
+    set_end_minutes(chosen_end_minutes(start_minutes, next));
   };
 
   const card_style: React.CSSProperties = is_mobile

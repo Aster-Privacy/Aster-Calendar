@@ -72,6 +72,7 @@ import {
   iso_week_number,
   is_offset_in_view,
   minutes_from_midnight,
+  resized_event_end,
   resolve_event_color,
   build_event_block_style,
   event_color_token,
@@ -1574,16 +1575,20 @@ export const CalendarTimeGridView = memo(function CalendarTimeGridView({
     const origin_bounds = get_event_day_bounds(finished.event, origin_day);
 
     if (finished.mode === "resize") {
-      const delta_minutes = finished.end_minute - origin_bounds.end_minute;
+      const next_end = resized_event_end(
+        finished.event,
+        origin_day,
+        finished.end_minute,
+      );
 
-      if (delta_minutes === 0) {
+      if (next_end === null) {
         return;
       }
 
       on_event_reschedule(
         finished.event,
         new Date(finished.event.starts_at),
-        shifted_by_minutes(finished.event.ends_at, delta_minutes),
+        next_end,
       );
 
       return;

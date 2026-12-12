@@ -376,6 +376,30 @@ export function get_event_day_bounds(
   return { start_minute, end_minute };
 }
 
+export function resized_event_end(
+  event: DecryptedCalendarEvent,
+  day: Date,
+  target_end_minute: number,
+): Date | null {
+  const bounds = get_event_day_bounds(event, day);
+  const delta_minutes = target_end_minute - bounds.end_minute;
+
+  if (delta_minutes === 0) {
+    return null;
+  }
+
+  const event_start = new Date(event.starts_at).getTime();
+  const event_end = new Date(event.ends_at).getTime();
+  const actual_minutes = Math.round((event_end - event_start) / 60_000);
+  const shown_minutes = bounds.end_minute - bounds.start_minute;
+  const padded_minutes =
+    event_start >= start_of_day(day).getTime() && actual_minutes < shown_minutes
+      ? shown_minutes - actual_minutes
+      : 0;
+
+  return new Date(event_end + (delta_minutes + padded_minutes) * 60_000);
+}
+
 export function build_agenda_groups(
   events: DecryptedCalendarEvent[],
   range_start?: Date,

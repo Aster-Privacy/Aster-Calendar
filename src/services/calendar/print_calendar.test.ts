@@ -127,6 +127,18 @@ describe("group_events_by_day", () => {
     expect(grouped.get("2026_0_6")).toHaveLength(1);
   });
 
+  it("places a zero length event at midnight on its own day", () => {
+    const midnight = new Date(2026, 0, 6, 0, 0).toISOString();
+    const grouped = group_events_by_day(
+      [new Date(2026, 0, 5), new Date(2026, 0, 6)],
+      [make_event({ starts_at: midnight, ends_at: midnight })],
+      false,
+    );
+
+    expect(grouped.get("2026_0_5")).toHaveLength(0);
+    expect(grouped.get("2026_0_6")).toHaveLength(1);
+  });
+
   it("hides declined events unless requested", () => {
     const declined = make_event({
       attendees: [

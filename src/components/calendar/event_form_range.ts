@@ -28,7 +28,6 @@ export interface EventFormRangeFields {
   end_time: string;
   start_zone: string | null;
   end_zone: string | null;
-  default_duration_minutes: number;
 }
 
 export interface EventFormRange {
@@ -52,7 +51,7 @@ export function resolve_event_form_range(
         fields.start_time,
         fields.start_zone,
       );
-  const raw_range_end = fields.is_all_day
+  const range_end = fields.is_all_day
     ? build_form_date(fields.end_date, "23:59")
     : zoned_fields_to_view_date(
         fields.end_date,
@@ -64,17 +63,13 @@ export function resolve_event_form_range(
     !fields.start_date ||
     !fields.end_date ||
     Number.isNaN(range_start.getTime()) ||
-    Number.isNaN(raw_range_end.getTime());
-  const has_range_error = !has_invalid_dates && raw_range_end < range_start;
-  const range_end =
-    !fields.is_all_day &&
-    !has_invalid_dates &&
-    raw_range_end.getTime() === range_start.getTime()
-      ? new Date(
-          range_start.getTime() +
-            Math.max(fields.default_duration_minutes, 1) * 60_000,
-        )
-      : raw_range_end;
+    Number.isNaN(range_end.getTime());
+  const has_range_error = !has_invalid_dates && range_end < range_start;
 
-  return { range_start, range_end, has_invalid_dates, has_range_error };
+  return {
+    range_start,
+    range_end,
+    has_invalid_dates,
+    has_range_error,
+  };
 }

@@ -165,6 +165,10 @@ function occurs_on(event: DecryptedCalendarEvent, day: Date): boolean {
   const starts = new Date(event.starts_at).getTime();
   const ends = new Date(event.ends_at).getTime();
 
+  if (ends <= starts) {
+    return starts >= day_start.getTime() && starts < day_end.getTime();
+  }
+
   return starts < day_end.getTime() && ends > day_start.getTime();
 }
 

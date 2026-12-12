@@ -24,6 +24,7 @@ import { createRoot, type Root } from "react-dom/client";
 
 import { TimeField, with_typed_time } from "./time_field";
 import {
+  chosen_end_minutes,
   effective_end_minutes,
   parsed_time_window,
 } from "./quick_create_popover";
@@ -139,9 +140,15 @@ describe("quick create parsed times", () => {
     });
   });
 
+  it("keeps an end equal to the start as a zero length event", () => {
+    expect(chosen_end_minutes(17 * 60, 17 * 60)).toBe(17 * 60);
+    expect(chosen_end_minutes(17 * 60, 18 * 60)).toBe(18 * 60);
+    expect(chosen_end_minutes(23 * 60, 1 * 60)).toBe(25 * 60);
+  });
+
   it("keeps a short span that ends after the start", () => {
     expect(effective_end_minutes(9 * 60, 9 * 60 + 5)).toBe(9 * 60 + 5);
-    expect(effective_end_minutes(9 * 60, 9 * 60)).toBe(9 * 60 + 15);
+    expect(effective_end_minutes(9 * 60, 9 * 60)).toBe(9 * 60);
     expect(effective_end_minutes(9 * 60, 8 * 60)).toBe(9 * 60 + 15);
   });
 

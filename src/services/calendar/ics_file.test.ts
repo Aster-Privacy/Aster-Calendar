@@ -250,6 +250,61 @@ describe("parse_ics_events", () => {
     expect(span(1)).toBe(60 * 60 * 1000);
   });
 
+  it("keeps a timed event whose end equals its start at zero length", () => {
+    const parsed = parse_ics_events(
+      [
+        "BEGIN:VCALENDAR",
+        "BEGIN:VEVENT",
+        "UID:zero-1",
+        "DTSTART:20260302T170000Z",
+        "DTEND:20260302T170000Z",
+        "SUMMARY:Deadline",
+        "END:VEVENT",
+        "BEGIN:VEVENT",
+        "UID:zero-2",
+        "DTSTART:20260302T080000Z",
+        "DURATION:PT0S",
+        "SUMMARY:Medication",
+        "END:VEVENT",
+        "BEGIN:VEVENT",
+        "UID:backwards-1",
+        "DTSTART:20260302T090000Z",
+        "DTEND:20260302T080000Z",
+        "SUMMARY:Backwards",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n"),
+    );
+    const span = (index: number) =>
+      new Date(parsed[index].ends_at).getTime() -
+      new Date(parsed[index].starts_at).getTime();
+
+    expect(parsed).toHaveLength(3);
+    expect(parsed[0].ends_at).toBe(parsed[0].starts_at);
+    expect(span(1)).toBe(0);
+    expect(span(2)).toBe(60 * 60 * 1000);
+  });
+
+  it("round trips a zero length event with DTEND equal to DTSTART", () => {
+    const ics = build_ics(
+      [
+        make_event({
+          starts_at: "2026-03-04T17:00:00.000Z",
+          ends_at: "2026-03-04T17:00:00.000Z",
+        }),
+      ],
+      STAMP,
+    );
+
+    expect(ics).toContain("DTSTART:20260304T170000Z");
+    expect(ics).toContain("DTEND:20260304T170000Z");
+
+    const parsed = parse_ics_events(ics);
+
+    expect(parsed[0].starts_at).toBe("2026-03-04T17:00:00.000Z");
+    expect(parsed[0].ends_at).toBe("2026-03-04T17:00:00.000Z");
+  });
+
   it("maps attendee status safely and ignores unknown values", () => {
     const parsed = parse_ics_events(
       [
