@@ -1350,6 +1350,8 @@ export const tr = {
       "Bu kod hiçbir verinin kilidini açmadı. Sıfırlamadan önce kaydettiğiniz bir kod girin.",
     recover_data_partial:
       "Önceki postalarınızın bir kısmının kilidi açıldı. Kalanının kilidini açmak için önceki parolanızı girin.",
+    recover_data_password_partial:
+      "Eski verilerinizin bir kısmının kilidi açıldı. Kalanının kilidini açmak için önceki başka bir parolayı, bir kurtarma kodunu veya bir anahtar dosyasını deneyin.",
     recover_data_rate_limited:
       "Çok fazla deneme yapıldı. 30 dakika bekleyip tekrar deneyin.",
     recover_data_failed:

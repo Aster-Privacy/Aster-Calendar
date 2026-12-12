@@ -55,6 +55,7 @@ import {
 import { open_external } from "@/utils/open_link";
 import { Spinner } from "@/components/ui/spinner";
 import { apply_input_transform } from "@/utils/input_transform";
+import { RecoveryCodeList } from "@/components/common/recovery_code_list";
 
 const SUPPORT_MAIL_URL = "mailto:support@astermail.org";
 const HELP_CENTER_URL = "https://astermail.org/help";
@@ -120,8 +121,6 @@ export default function ForgotPasswordPage() {
     set_error,
     processing_status,
     new_recovery_codes,
-    is_key_visible,
-    set_is_key_visible,
     copy_success,
     codes_saved,
     set_codes_saved,
@@ -585,18 +584,6 @@ export default function ForgotPasswordPage() {
                 </span>
                 <div className="flex items-center gap-1">
                   <button
-                    aria-label={
-                      is_key_visible
-                        ? t("settings.hide_password_toggle")
-                        : t("settings.show_password_toggle")
-                    }
-                    className="p-1.5 rounded transition-colors hover:opacity-80 text-txt-muted"
-                    type="button"
-                    onClick={() => set_is_key_visible(!is_key_visible)}
-                  >
-                    {is_key_visible ? <EyeSlashIcon /> : <EyeIcon />}
-                  </button>
-                  <button
                     aria-label={t("auth.copy_codes")}
                     className="p-1.5 rounded transition-colors hover:opacity-80"
                     style={{
@@ -611,24 +598,7 @@ export default function ForgotPasswordPage() {
                   </button>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                {new_recovery_codes.map((code, index) => (
-                  <div
-                    key={index}
-                    className="rounded-lg px-3 py-2.5 border text-center bg-surf-tertiary border-edge-secondary"
-                  >
-                    <span
-                      className="text-xs font-mono text-txt-primary break-all"
-                      style={{
-                        filter: is_key_visible ? "none" : "blur(4px)",
-                        userSelect: is_key_visible ? "text" : "none",
-                      }}
-                    >
-                      {code}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <RecoveryCodeList codes={new_recovery_codes} />
             </div>
 
             <div className="w-full mt-5 grid grid-cols-3 gap-2">

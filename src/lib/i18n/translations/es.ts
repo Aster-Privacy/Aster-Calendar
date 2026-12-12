@@ -1375,6 +1375,8 @@ export const es = {
       "Ese código no desbloqueó ningún dato. Introduce un código que guardaste antes del restablecimiento.",
     recover_data_partial:
       "Parte de tu correo anterior está desbloqueado. Para desbloquear el resto, introduce tu contraseña anterior.",
+    recover_data_password_partial:
+      "Parte de tus datos antiguos está desbloqueada. Para desbloquear el resto, prueba otra contraseña anterior, un código de recuperación o un archivo de clave.",
     recover_data_rate_limited:
       "Demasiados intentos. Espera 30 minutos y vuelve a intentarlo.",
     recover_data_failed:

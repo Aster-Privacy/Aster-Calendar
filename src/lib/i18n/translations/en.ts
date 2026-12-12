@@ -1376,6 +1376,8 @@ export const en: Translations = {
       "That code didn't unlock any data. Enter a code you saved before the reset.",
     recover_data_partial:
       "Some of your earlier mail is unlocked. To unlock the rest, enter your previous password.",
+    recover_data_password_partial:
+      "Some of your older data is unlocked. To unlock the rest, try another previous password, a recovery code, or a key file.",
     recover_data_rate_limited:
       "Too many attempts. Wait 30 minutes, then try again.",
     recover_data_failed:
