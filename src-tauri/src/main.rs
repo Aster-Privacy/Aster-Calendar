@@ -25,6 +25,7 @@ mod badges_data;
 mod boot_guard;
 mod calendar_feed;
 mod device;
+mod feed_fit;
 mod http_client;
 mod sync_socket;
 

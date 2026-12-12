@@ -27,10 +27,13 @@ use hyper_util::client::proxy::matcher::Matcher;
 use reqwest::dns::{Addrs, Name, Resolve, Resolving};
 use reqwest::Url;
 
+use crate::feed_fit::{fit_feed, today_key};
+
 pub const FEED_MAX_BYTES: usize = 2 * 1024 * 1024;
+const FEED_MAX_DOWNLOAD_BYTES: usize = 16 * 1024 * 1024;
 const FEED_MAX_URL_LEN: usize = 2048;
 const FEED_MAX_REDIRECTS: usize = 5;
-const FEED_TIMEOUT: Duration = Duration::from_secs(15);
+const FEED_TIMEOUT: Duration = Duration::from_secs(25);
 const FEED_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 const FEED_USER_AGENT: &str = "AsterCalendar/1.0";
 const BLOCKED_HOST_SUFFIXES: [&str; 6] = [
@@ -260,13 +263,13 @@ fn redirect_policy(route: Arc<FeedRoute>) -> reqwest::redirect::Policy {
 async fn read_capped(mut response: reqwest::Response) -> Result<Vec<u8>, String> {
     if response
         .content_length()
-        .is_some_and(|length| length > FEED_MAX_BYTES as u64)
+        .is_some_and(|length| length > FEED_MAX_DOWNLOAD_BYTES as u64)
     {
         return Err("feed is too large".to_string());
     }
     let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(|_| LOAD_FAILED.to_string())? {
-        if body.len() + chunk.len() > FEED_MAX_BYTES {
+        if body.len() + chunk.len() > FEED_MAX_DOWNLOAD_BYTES {
             return Err("feed is too large".to_string());
         }
         body.extend_from_slice(&chunk);
@@ -312,11 +315,15 @@ async fn fetch_feed_with(raw: &str, lookup: HostLookup, route: FeedRoute) -> Res
         return Err(LOAD_FAILED.to_string());
     }
     let body = read_capped(response).await?;
-    let text = String::from_utf8_lossy(&body).into_owned();
+    finish_feed(&body, &today_key())
+}
+
+fn finish_feed(body: &[u8], today: &str) -> Result<String, String> {
+    let text = String::from_utf8_lossy(body);
     if !is_ics_document(&text) {
         return Err("response is not a calendar feed".to_string());
     }
-    Ok(text)
+    fit_feed(&text, FEED_MAX_BYTES, today).ok_or_else(|| "feed is too large".to_string())
 }
 
 #[tauri::command]
@@ -331,6 +338,43 @@ pub async fn fetch_calendar_feed(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn private_feed_fixture() -> String {
+        let description = format!("DESCRIPTION:{}\r\n", "Join the meeting ".repeat(60));
+        let mut text = String::from(
+            "BEGIN:VCALENDAR\r\nPRODID:-//Example//Calendar//EN\r\nVERSION:2.0\r\nX-WR-CALNAME:person%40example.com\r\n",
+        );
+        for index in 0..3_000 {
+            let day = format!("{}{:02}{:02}", 2014 + index / 300, 1 + index % 12, 1 + index % 28);
+            text.push_str(&format!(
+                "BEGIN:VEVENT\r\nDTSTART:{day}T090000Z\r\nDTEND:{day}T100000Z\r\nUID:past-{index}@example.com\r\nATTENDEE;CN=person@example.com;PARTSTAT=ACCEPTED:mailto:person@example.com\r\n{description}SUMMARY:Past {index}\r\nEND:VEVENT\r\n"
+            ));
+        }
+        text.push_str(&format!(
+            "BEGIN:VEVENT\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nUID:next@example.com\r\n{description}SUMMARY:Next\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        ));
+        text
+    }
+
+    #[test]
+    fn a_private_feed_over_the_cap_is_trimmed_instead_of_rejected() {
+        let body = private_feed_fixture();
+        assert!(body.len() > FEED_MAX_BYTES);
+        assert!(body.len() <= FEED_MAX_DOWNLOAD_BYTES);
+
+        let text = finish_feed(body.as_bytes(), "20261212").unwrap();
+
+        assert!(text.len() <= FEED_MAX_BYTES);
+        assert!(is_ics_document(&text));
+        assert!(text.contains("UID:next@example.com\r\n"));
+        assert!(text.contains("UID:past-2999@example.com\r\n"));
+        assert!(text.ends_with("END:VCALENDAR\r\n"));
+    }
+
+    #[test]
+    fn a_non_calendar_body_is_still_rejected() {
+        assert!(finish_feed(b"<html>sign in</html>", "20261212").is_err());
+    }
 
     #[test]
     fn accepts_a_public_https_feed() {
