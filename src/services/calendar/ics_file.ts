@@ -1112,17 +1112,22 @@ function parse_block(block: string): ParsedBlock | null {
     return null;
   }
 
+  const allows_zero_length = !is_all_day;
   const fallback_ms =
-    duration_ms !== null && duration_ms > 0 ? duration_ms : DEFAULT_DURATION_MS;
+    duration_ms !== null &&
+    (duration_ms > 0 || (duration_ms === 0 && allows_zero_length))
+      ? duration_ms
+      : DEFAULT_DURATION_MS;
   const resolved_end =
     ends && !Number.isNaN(ends.getTime())
       ? ends
       : new Date(starts.getTime() + fallback_ms);
+  const resolved_span_ms = resolved_end.getTime() - starts.getTime();
 
   const base_end =
-    resolved_end.getTime() <= starts.getTime()
+    resolved_span_ms < 0 || (resolved_span_ms === 0 && !allows_zero_length)
       ? new Date(starts.getTime() + DEFAULT_DURATION_MS)
-      : resolved_end.getTime() - starts.getTime() > MAX_OCCURRENCE_SPAN_MS
+      : resolved_span_ms > MAX_OCCURRENCE_SPAN_MS
         ? new Date(starts.getTime() + MAX_OCCURRENCE_SPAN_MS)
         : resolved_end;
 

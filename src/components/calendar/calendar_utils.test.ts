@@ -35,6 +35,7 @@ import {
   build_year_months,
   clamp_custom_view_days,
   get_event_day_bounds,
+  resized_event_end,
   get_visible_range,
   iso_week_number,
   trim_month_grid,
@@ -420,6 +421,44 @@ describe("get_event_day_bounds", () => {
   });
 });
 
+describe("resized_event_end", () => {
+  const day = new Date(2026, 2, 10);
+
+  it("measures a resize of a zero length event from its real end", () => {
+    const event = timed_event(
+      "z",
+      new Date(2026, 2, 10, 9, 0),
+      new Date(2026, 2, 10, 9, 0),
+    );
+
+    expect(resized_event_end(event, day, 570)).toEqual(
+      new Date(2026, 2, 10, 9, 30),
+    );
+  });
+
+  it("returns null when the shown end does not move", () => {
+    const event = timed_event(
+      "z",
+      new Date(2026, 2, 10, 9, 0),
+      new Date(2026, 2, 10, 9, 0),
+    );
+
+    expect(resized_event_end(event, day, 555)).toBeNull();
+  });
+
+  it("shifts a regular event end by the drag distance", () => {
+    const event = timed_event(
+      "r",
+      new Date(2026, 2, 10, 9, 0),
+      new Date(2026, 2, 10, 10, 0),
+    );
+
+    expect(resized_event_end(event, day, 630)).toEqual(
+      new Date(2026, 2, 10, 10, 30),
+    );
+  });
+});
+
 describe("assign_overlap_columns", () => {
   const day = new Date(2026, 2, 10);
 
@@ -442,6 +481,21 @@ describe("assign_overlap_columns", () => {
       column: 0,
       column_count: 1,
       cluster_index: 1,
+    });
+  });
+
+  it("places a zero length event beside an event that covers it", () => {
+    const layout = assign_overlap_columns(
+      [timed_event("a", at(9), at(10)), timed_event("z", at(9, 30), at(9, 30))],
+      day,
+    );
+
+    expect(layout.get("a")).toMatchObject({ column: 0, column_count: 2 });
+    expect(layout.get("z")).toMatchObject({
+      column: 1,
+      column_count: 2,
+      start_minute: 570,
+      end_minute: 585,
     });
   });
 

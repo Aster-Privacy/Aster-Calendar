@@ -77,6 +77,7 @@ import {
   ink_on_fill,
 } from "@/components/calendar/calendar_utils";
 import { calendar_now } from "@/services/calendar/view_zone";
+import { resolve_event_form_range } from "@/components/calendar/event_form_range";
 import {
   normalize_event_time_zone,
   view_date_to_zoned_fields,
@@ -670,7 +671,7 @@ export function EventFormModal({
 
     set_start_time(next);
 
-    if (Number.isNaN(previous_duration) || previous_duration <= 0) {
+    if (Number.isNaN(previous_duration) || previous_duration < 0) {
       return;
     }
 
@@ -734,28 +735,16 @@ export function EventFormModal({
     conference_url.trim().length > 0 &&
     safe_http_url_from_input(conference_url) === "";
 
-  const range_start = is_all_day
-    ? build_date(start_date, "00:00")
-    : zoned_fields_to_view_date(start_date, start_time, active_start_zone);
-  const raw_range_end = is_all_day
-    ? build_date(end_date, "23:59")
-    : zoned_fields_to_view_date(end_date, end_time, active_end_zone);
-
-  const has_invalid_dates =
-    !start_date ||
-    !end_date ||
-    Number.isNaN(range_start.getTime()) ||
-    Number.isNaN(raw_range_end.getTime());
-  const has_range_error = !has_invalid_dates && raw_range_end < range_start;
-  const range_end =
-    !is_all_day &&
-    !has_invalid_dates &&
-    raw_range_end.getTime() === range_start.getTime()
-      ? new Date(
-          range_start.getTime() +
-            Math.max(default_duration_minutes, 1) * 60_000,
-        )
-      : raw_range_end;
+  const { range_start, range_end, has_invalid_dates, has_range_error } =
+    resolve_event_form_range({
+      is_all_day,
+      start_date,
+      end_date,
+      start_time,
+      end_time,
+      start_zone: active_start_zone,
+      end_zone: active_end_zone,
+    });
 
   const form_signature = JSON.stringify({
     title,
