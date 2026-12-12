@@ -1382,6 +1382,8 @@ export const pl = {
       "Ten kod nie odblokował żadnych danych. Wpisz kod zapisany przed resetowaniem.",
     recover_data_partial:
       "Część wcześniejszej poczty jest odblokowana. Aby odblokować resztę, wpisz poprzednie hasło.",
+    recover_data_password_partial:
+      "Część starszych danych jest odblokowana. Aby odblokować resztę, spróbuj innego poprzedniego hasła, kodu odzyskiwania lub pliku klucza.",
     recover_data_rate_limited:
       "Zbyt wiele prób. Odczekaj 30 minut i spróbuj ponownie.",
     recover_data_failed:

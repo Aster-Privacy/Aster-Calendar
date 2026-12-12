@@ -36,11 +36,15 @@ import { use_i18n } from "@/lib/i18n/context";
 import { BillingSegmented } from "@/components/settings/billing/billing_segmented";
 import { clamp_password } from "@/services/sanitize";
 import { is_valid_recovery_code } from "@/services/crypto/recovery_key";
-import { KEY_FILE_MAX_BYTES } from "@/services/identity_key_file_import";
+import {
+  KEY_FILE_MAX_BYTES,
+  type KeyFileImportResult,
+} from "@/services/identity_key_file_import";
 import {
   recover_locked_data,
   recover_locked_data_with_code,
   recover_locked_data_with_key_file,
+  type LockedDataRecovery,
 } from "@/services/locked_data";
 import { apply_input_transform } from "@/utils/input_transform";
 import { is_composing } from "@/utils/ime";
@@ -48,6 +52,14 @@ import { is_composing } from "@/utils/ime";
 type RecoverMethod = "code" | "password" | "key_file";
 
 const RECOVERY_CODE_MAX_LENGTH = 32;
+const FAILED_RECOVERY: LockedDataRecovery = {
+  restored_key_sets: 0,
+  recovered_sent_mail: 0,
+  failed: true,
+  incomplete: false,
+  rate_limited: false,
+  wrong_password: false,
+};
 const FIELD_CLASS =
   "w-full px-3 py-2.5 rounded-xl text-sm text-txt-primary bg-surf-secondary border border-edge-secondary focus:border-brand focus:outline-none transition-colors";
 
@@ -107,12 +119,15 @@ export function RecoverDataModal({
 
     set_recovering(true);
 
-    const result = await recover_locked_data_with_code(
-      account_id,
-      entered_code,
-    );
+    let result: LockedDataRecovery;
 
-    set_recovering(false);
+    try {
+      result = await recover_locked_data_with_code(account_id, entered_code);
+    } catch {
+      result = { ...FAILED_RECOVERY };
+    } finally {
+      set_recovering(false);
+    }
 
     if (result.rate_limited) {
       show_toast(t("common.recover_data_rate_limited"), "error");
@@ -151,11 +166,32 @@ export function RecoverDataModal({
 
     set_recovering(true);
 
-    const result = await recover_locked_data(account_id, password);
+    let result: LockedDataRecovery;
 
-    set_recovering(false);
+    try {
+      result = await recover_locked_data(account_id, password);
+    } catch {
+      result = { ...FAILED_RECOVERY };
+    } finally {
+      set_recovering(false);
+    }
 
     if (result.restored_key_sets > 0 || result.recovered_sent_mail > 0) {
+      if (result.failed || result.incomplete) {
+        show_toast(
+          t(
+            result.failed
+              ? "common.recover_data_failed"
+              : "common.recover_data_password_partial",
+          ),
+          "warning",
+        );
+        set_password("");
+        set_show_password(false);
+
+        return;
+      }
+
       show_toast(t("common.recover_data_success"), "success");
       reset_fields();
       on_close();
@@ -186,20 +222,23 @@ export function RecoverDataModal({
 
     set_recovering(true);
 
-    let key_file_text = "";
+    let result: KeyFileImportResult;
 
     try {
-      key_file_text = await key_file.text();
+      let key_file_text = "";
+
+      try {
+        key_file_text = await key_file.text();
+      } catch {
+        key_file_text = "";
+      }
+
+      result = await recover_locked_data_with_key_file(key_file_text, password);
     } catch {
-      key_file_text = "";
+      result = { status: "failed", unlocked: false };
+    } finally {
+      set_recovering(false);
     }
-
-    const result = await recover_locked_data_with_key_file(
-      key_file_text,
-      password,
-    );
-
-    set_recovering(false);
 
     if (result.status === "imported") {
       show_toast(
@@ -308,6 +347,7 @@ export function RecoverDataModal({
       </ModalHeader>
       <ModalBody>
         <BillingSegmented
+          fill
           aria_label={t("common.recover_data_title")}
           on_change={(next) => {
             if (recovering) return;

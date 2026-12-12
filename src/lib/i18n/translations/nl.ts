@@ -1356,6 +1356,8 @@ export const nl = {
       "Die code heeft geen gegevens ontgrendeld. Voer een code in die je vóór het herstel hebt opgeslagen.",
     recover_data_partial:
       "Een deel van je eerdere e-mail is ontgrendeld. Voer je vorige wachtwoord in om de rest te ontgrendelen.",
+    recover_data_password_partial:
+      "Een deel van je oudere gegevens is ontgrendeld. Probeer een ander vorig wachtwoord, een herstelcode of een sleutelbestand om de rest te ontgrendelen.",
     recover_data_rate_limited:
       "Te veel pogingen. Wacht 30 minuten en probeer het dan opnieuw.",
     recover_data_failed:
