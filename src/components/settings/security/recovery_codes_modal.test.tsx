@@ -303,7 +303,7 @@ describe("RecoveryCodesModal", () => {
     await submit_password("settings.recovery_codes_regenerate");
     await wait_until(() => mocked_save.mock.calls.length === 1);
     await wait_until(
-      () => container.querySelectorAll(".font-mono").length === 10,
+      () => container.querySelectorAll('[data-testid="recovery-code"]').length === 10,
     );
 
     expect(mocked_step_up).toHaveBeenCalledWith(
@@ -325,7 +325,7 @@ describe("RecoveryCodesModal", () => {
     expect(api_client.put).not.toHaveBeenCalled();
 
     const shown_codes = Array.from(
-      container.querySelectorAll(".font-mono"),
+      container.querySelectorAll('[data-testid="recovery-code"]'),
     ).map((el) => el.textContent?.trim() ?? "");
 
     for (const code of shown_codes) {
@@ -377,7 +377,7 @@ describe("RecoveryCodesModal", () => {
 
     await submit_password("settings.recovery_codes_regenerate");
     await wait_until(
-      () => container.querySelectorAll(".font-mono").length === 10,
+      () => container.querySelectorAll('[data-testid="recovery-code"]').length === 10,
     );
 
     expect(mocked_save).toHaveBeenCalledTimes(2);
@@ -411,7 +411,7 @@ describe("RecoveryCodesModal", () => {
     );
 
     expect(mocked_save).toHaveBeenCalledTimes(4);
-    expect(container.querySelectorAll(".font-mono")).toHaveLength(0);
+    expect(container.querySelectorAll('[data-testid="recovery-code"]')).toHaveLength(0);
   });
 
   it("does not save when the step-up fails", async () => {
@@ -531,10 +531,10 @@ describe("RecoveryCodesModal", () => {
 
     await submit_password("settings.recovery_codes_show");
     await wait_until(
-      () => container.querySelectorAll(".font-mono").length === 2,
+      () => container.querySelectorAll('[data-testid="recovery-code"]').length === 2,
     );
 
-    const rendered = Array.from(container.querySelectorAll(".font-mono"));
+    const rendered = Array.from(container.querySelectorAll('[data-testid="recovery-code"]'));
 
     expect(mocked_save).not.toHaveBeenCalled();
     expect(rendered[0].className).not.toContain("line-through");
