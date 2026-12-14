@@ -62,7 +62,7 @@ core-foundation = "0.10"
 webview2-com = "0.39"
 windows-core = "0.62"
 rfd = "0.18"
-windows-registry = "0.100"
+windows-registry = "0.101"
 
 [patch.crates-io]
 glib = { path = "patches/glib-0.18.5" }
