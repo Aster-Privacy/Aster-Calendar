@@ -34,6 +34,7 @@ const banner_state = {
   unreadable_events: 41,
   loading: false,
   ready: true,
+  restorable: false,
 };
 
 vi.mock("@/lib/i18n/context", () => ({
@@ -59,6 +60,15 @@ vi.mock("@/components/calendar/use_unreadable_calendars", () => ({
     is_removing: false,
     remove: remove_events,
   }),
+  use_restorable_calendar_keys: () => ({
+    restorable: banner_state.restorable,
+    account_id: "account-1",
+  }),
+}));
+
+vi.mock("@/components/common/recover_data_modal", () => ({
+  RecoverDataModal: ({ is_open }: { is_open: boolean }) =>
+    is_open ? <div data-testid="recover-data-modal" /> : null,
 }));
 
 vi.mock("@/components/modals/confirmation_modal", () => ({
@@ -99,6 +109,7 @@ beforeEach(() => {
   banner_state.unreadable_events = 41;
   banner_state.loading = false;
   banner_state.ready = true;
+  banner_state.restorable = false;
   remove_events.mockReset();
   remove_events.mockResolvedValue(0);
   retry.mockReset();
@@ -112,6 +123,19 @@ afterEach(() => {
 });
 
 describe("CalendarDecryptBanner", () => {
+  it("offers recovery instead of removal when an earlier key set can be restored", () => {
+    banner_state.restorable = true;
+    render();
+
+    expect(find("calendar-decrypt-banner-remove")).toBeNull();
+    expect(find("calendar-decrypt-banner-recover")).not.toBeNull();
+
+    act(() => find("calendar-decrypt-banner-recover")!.click());
+
+    expect(find("recover-data-modal")).not.toBeNull();
+    expect(remove_events).not.toHaveBeenCalled();
+  });
+
   it("stays hidden while the account keys are still loading", () => {
     banner_state.loading = true;
     banner_state.ready = false;

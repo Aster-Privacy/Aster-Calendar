@@ -21,6 +21,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { show_toast } from "@/components/toast/simple_toast";
+import { use_auth_safe } from "@/contexts/auth/use_auth_hook";
 import { ignore_error } from "@/lib/ignore_error";
 import { use_i18n } from "@/lib/i18n/context";
 import {
@@ -31,6 +32,8 @@ import {
   calendar_sync_engine,
   subscribe_calendar_sync,
 } from "@/services/calendar/sync_engine";
+import { restorable_key_set_count } from "@/services/calendar/restorable_keys";
+import { LOCKED_DATA_CHANGED_EVENT } from "@/services/locked_sent_mail_store";
 
 export function use_unreadable_calendar_count(): number {
   const [count, set_count] = useState(() =>
@@ -46,6 +49,73 @@ export function use_unreadable_calendar_count(): number {
   }, []);
 
   return count;
+}
+
+export function use_decrypt_failure_count(): number {
+  const [count, set_count] = useState(() =>
+    calendar_sync_engine.decrypt_failure_count(),
+  );
+
+  useEffect(() => {
+    set_count(calendar_sync_engine.decrypt_failure_count());
+
+    return subscribe_calendar_sync(() => {
+      set_count(calendar_sync_engine.decrypt_failure_count());
+    });
+  }, []);
+
+  return count;
+}
+
+export function use_restorable_calendar_keys(active: boolean): {
+  restorable: boolean;
+  account_id: string | null;
+} {
+  const auth = use_auth_safe();
+  const account_id = auth?.user?.id ?? null;
+  const [restorable, set_restorable] = useState(false);
+
+  useEffect(() => {
+    if (!active || !account_id) {
+      set_restorable(false);
+
+      return;
+    }
+
+    let cancelled = false;
+
+    const check = () => {
+      void restorable_key_set_count()
+        .then((count) => {
+          if (!cancelled) set_restorable((count ?? 0) > 0);
+        })
+        .catch((caught) =>
+          ignore_error("calendar/use_unreadable_calendars:restorable", caught),
+        );
+    };
+
+    const on_locked_data_changed = () => {
+      check();
+      void calendar_sync_engine
+        .retry_failed_decrypts()
+        .catch((caught) =>
+          ignore_error("calendar/use_unreadable_calendars:recovered", caught),
+        );
+    };
+
+    check();
+    window.addEventListener(LOCKED_DATA_CHANGED_EVENT, on_locked_data_changed);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener(
+        LOCKED_DATA_CHANGED_EVENT,
+        on_locked_data_changed,
+      );
+    };
+  }, [active, account_id]);
+
+  return { restorable: active && restorable, account_id };
 }
 
 export function use_account_keys_state(): {
@@ -141,6 +211,8 @@ export function use_remove_unreadable_calendars(): {
         show_toast(t("calendar.unreadable_opened_instead"), "success");
       } else if (outcome === "keys_unavailable") {
         show_toast(t("calendar.unreadable_remove_keys_unavailable"), "error");
+      } else if (outcome === "recoverable") {
+        show_toast(t("calendar.unreadable_recoverable"), "error");
       } else if (outcome === "failed") {
         show_toast(t("calendar.unreadable_remove_failed"), "error");
       }
@@ -176,6 +248,8 @@ export function use_remove_unreadable_events(): {
         show_toast(t("calendar.decrypt_remove_opened_instead"), "success");
       } else if (outcome === "keys_unavailable") {
         show_toast(t("calendar.unreadable_remove_keys_unavailable"), "error");
+      } else if (outcome === "recoverable") {
+        show_toast(t("calendar.unreadable_recoverable"), "error");
       } else if (outcome === "failed") {
         show_toast(t("calendar.decrypt_remove_failed"), "error");
       }

@@ -11171,6 +11171,12 @@ export const ja = {
     decrypt_remove_message: "現在の鍵ではこれらのアイテムを開けないため、削除すると元に戻せません。他の予定はそのまま残ります。",
     decrypt_remove_failed: "一部のアイテムを削除できませんでした。もう一度お試しください。",
     decrypt_remove_opened_instead: "アイテムを開けたため、何も削除されませんでした。",
+    decrypt_failed_recoverable_banner: "一部のカレンダー項目は、パスワードをリセットする前のキーを使用しています。開くには、データを復元してください。",
+    unreadable_recover_action: "データを復元",
+    unreadable_recoverable: "これらの項目はまだ復元できるキーを使用しているため、何も削除されませんでした。開くには、データを復元してください。",
+    locked_state_title: "カレンダー項目をまだ開けません",
+    locked_state_body: "現在のキーではこれらの項目を開けません。もう一度試すか、読み取れないカレンダーを削除して新しいカレンダーを始めてください。",
+    locked_state_recoverable_body: "これらの項目は、パスワードをリセットする前のキーを使用しています。開くには、以前のパスワード、リカバリーコード、またはキーファイルでデータを復元してください。",
     sync_conflict_title: "この予定は別のデバイスで変更されました",
     sync_conflict_calendar_title:
       "このカレンダーは別のデバイスで変更されました",

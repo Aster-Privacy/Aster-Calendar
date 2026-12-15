@@ -69,9 +69,11 @@ import { CalendarEmptyState } from "@/components/calendar/calendar_empty_state";
 import {
   use_account_keys_state,
   use_remove_unreadable_calendars,
+  use_restorable_calendar_keys,
   use_retry_calendar_decrypts,
   use_unreadable_calendar_count,
 } from "@/components/calendar/use_unreadable_calendars";
+import { RecoverDataModal } from "@/components/common/recover_data_modal";
 import { NoCalendarsIllustration } from "@/components/calendar/illustrations/calendar_illustrations";
 
 import {
@@ -225,6 +227,9 @@ export function CalendarSidebar({
     use_remove_unreadable_calendars();
   const [is_remove_unreadable_open, set_is_remove_unreadable_open] =
     useState(false);
+  const { restorable: has_restorable_keys, account_id: recover_account_id } =
+    use_restorable_calendar_keys(show_unreadable_calendars);
+  const [is_recover_open, set_is_recover_open] = useState(false);
   const confirm_remove_unreadable = () => {
     set_is_remove_unreadable_open(false);
     void remove_unreadable();
@@ -1658,7 +1663,21 @@ export function CalendarSidebar({
                         >
                           {t("calendar.decrypt_failed_retry")}
                         </Button>
-                        {account_keys_ready && (
+                        {has_restorable_keys && (
+                          <Button
+                            className="whitespace-nowrap"
+                            data-testid="calendar-sidebar-unreadable-recover"
+                            disabled={
+                              is_retrying_decrypts || is_removing_unreadable
+                            }
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => set_is_recover_open(true)}
+                          >
+                            {t("calendar.unreadable_recover_action")}
+                          </Button>
+                        )}
+                        {account_keys_ready && !has_restorable_keys && (
                           <Button
                             className="whitespace-nowrap"
                             data-testid="calendar-sidebar-unreadable-remove"
@@ -1674,7 +1693,11 @@ export function CalendarSidebar({
                         )}
                       </div>
                     }
-                    body={t("calendar.unreadable_calendars_body")}
+                    body={t(
+                      has_restorable_keys
+                        ? "calendar.locked_state_recoverable_body"
+                        : "calendar.unreadable_calendars_body",
+                    )}
                     compact
                     data-testid="calendar-sidebar-unreadable"
                     illustration={<NoCalendarsIllustration />}
@@ -1706,7 +1729,21 @@ export function CalendarSidebar({
                       >
                         {t("calendar.decrypt_failed_retry")}
                       </Button>
-                      {account_keys_ready && (
+                      {has_restorable_keys && (
+                        <Button
+                          className="whitespace-nowrap"
+                          data-testid="calendar-sidebar-unreadable-partial-recover"
+                          disabled={
+                            is_retrying_decrypts || is_removing_unreadable
+                          }
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => set_is_recover_open(true)}
+                        >
+                          {t("calendar.unreadable_recover_action")}
+                        </Button>
+                      )}
+                      {account_keys_ready && !has_restorable_keys && (
                         <Button
                           className="whitespace-nowrap"
                           data-testid="calendar-sidebar-unreadable-partial-remove"
@@ -1914,6 +1951,13 @@ export function CalendarSidebar({
         })}
         variant="warning"
       />
+      {recover_account_id && (
+        <RecoverDataModal
+          account_id={recover_account_id}
+          is_open={is_recover_open}
+          on_close={() => set_is_recover_open(false)}
+        />
+      )}
       <ConfirmationModal
         cancel_text={t("common.cancel")}
         confirm_text={t("calendar.unreadable_remove_confirm")}

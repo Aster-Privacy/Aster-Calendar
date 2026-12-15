@@ -11658,6 +11658,12 @@ export const pl = {
     decrypt_remove_message: "Twoje obecne klucze nie mogą otworzyć tych elementów, więc ich usunięcie jest trwałe. Pozostałe wydarzenia pozostaną bez zmian.",
     decrypt_remove_failed: "Nie udało się usunąć niektórych elementów. Spróbuj ponownie.",
     decrypt_remove_opened_instead: "Twoje elementy zostały otwarte, więc nic nie usunięto.",
+    decrypt_failed_recoverable_banner: "Niektóre elementy kalendarza używają klucza sprzed zresetowania hasła. Aby je otworzyć, odzyskaj dane.",
+    unreadable_recover_action: "Odzyskaj dane",
+    unreadable_recoverable: "Te elementy używają klucza, który nadal możesz odzyskać, więc nic nie zostało usunięte. Aby je otworzyć, odzyskaj dane.",
+    locked_state_title: "Elementów kalendarza nie można jeszcze otworzyć",
+    locked_state_body: "Twoje obecne klucze nie mogą otworzyć tych elementów. Spróbuj ponownie lub usuń nieczytelne kalendarze, aby zacząć nowy kalendarz.",
+    locked_state_recoverable_body: "Te elementy używają klucza sprzed zresetowania hasła. Aby je otworzyć, odzyskaj dane za pomocą poprzedniego hasła, kodu odzyskiwania lub pliku klucza.",
     sync_conflict_title: "To wydarzenie zostało zmienione na innym urządzeniu",
     sync_conflict_calendar_title:
       "Ten kalendarz został zmieniony na innym urządzeniu",

@@ -11216,6 +11216,12 @@ export const pt_br = {
     decrypt_remove_message: "Suas chaves atuais não conseguem abrir esses itens, então a remoção é permanente. Seus outros eventos continuam como estão.",
     decrypt_remove_failed: "Não foi possível remover alguns itens. Tente novamente.",
     decrypt_remove_opened_instead: "Seus itens foram abertos, então nada foi removido.",
+    decrypt_failed_recoverable_banner: "Alguns itens da agenda usam uma chave anterior à redefinição da sua senha. Para abri-los, recupere seus dados.",
+    unreadable_recover_action: "Recuperar dados",
+    unreadable_recoverable: "Esses itens usam uma chave que você ainda pode recuperar, então nada foi removido. Para abri-los, recupere seus dados.",
+    locked_state_title: "Ainda não é possível abrir os itens da sua agenda",
+    locked_state_body: "Suas chaves atuais não conseguem abrir esses itens. Tente novamente ou remova as agendas ilegíveis para começar uma nova agenda.",
+    locked_state_recoverable_body: "Esses itens usam uma chave anterior à redefinição da sua senha. Para abri-los, recupere seus dados com sua senha anterior, um código de recuperação ou um arquivo de chave.",
     sync_conflict_title: "Este evento foi alterado em outro dispositivo",
     sync_conflict_calendar_title:
       "Esta agenda foi alterada em outro dispositivo",

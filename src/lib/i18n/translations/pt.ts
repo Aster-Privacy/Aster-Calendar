@@ -11541,6 +11541,12 @@ export const pt = {
     decrypt_remove_message: "As suas chaves atuais não conseguem abrir estes itens, por isso a remoção é permanente. Os seus outros eventos ficam como estão.",
     decrypt_remove_failed: "Não foi possível remover alguns itens. Tente novamente.",
     decrypt_remove_opened_instead: "Os seus itens foram abertos, por isso nada foi removido.",
+    decrypt_failed_recoverable_banner: "Alguns itens do calendário usam uma chave anterior à reposição da tua palavra-passe. Para os abrir, recupera os teus dados.",
+    unreadable_recover_action: "Recuperar dados",
+    unreadable_recoverable: "Estes itens usam uma chave que ainda podes recuperar, por isso nada foi removido. Para os abrir, recupera os teus dados.",
+    locked_state_title: "Ainda não é possível abrir os itens do teu calendário",
+    locked_state_body: "As tuas chaves atuais não conseguem abrir estes itens. Tenta novamente ou remove os calendários ilegíveis para começar um novo calendário.",
+    locked_state_recoverable_body: "Estes itens usam uma chave anterior à reposição da tua palavra-passe. Para os abrir, recupera os teus dados com a palavra-passe anterior, um código de recuperação ou um ficheiro de chave.",
     sync_conflict_title: "Este evento foi alterado noutro dispositivo",
     sync_conflict_calendar_title:
       "Este calendário foi alterado noutro dispositivo",

@@ -558,6 +558,12 @@ export interface CalendarTranslations {
   decrypt_remove_message: string;
   decrypt_remove_failed: string;
   decrypt_remove_opened_instead: string;
+  decrypt_failed_recoverable_banner: string;
+  unreadable_recover_action: string;
+  unreadable_recoverable: string;
+  locked_state_title: string;
+  locked_state_body: string;
+  locked_state_recoverable_body: string;
   sync_conflict_title: string;
   sync_conflict_calendar_title: string;
   sync_conflict_description: string;
