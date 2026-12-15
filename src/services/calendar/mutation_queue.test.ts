@@ -836,6 +836,152 @@ describe("calendar mutation queue", () => {
     expect(calendar_sync_engine.get_event_row("evt-1")?.version).toBe(8);
   });
 
+  it("re-sends silently when a 409 carries the same event content under a different nonce", async () => {
+    await seed_event("evt-same", "Commencement", 2);
+    put.mockResolvedValueOnce({
+      data: null,
+      error: "conflict",
+      status: 409,
+      body: {
+        error: "conflict",
+        event: {
+          id: "evt-same",
+          calendar_id: "cal-1",
+          encrypted_blob: event_blob("Commencement"),
+          blob_nonce: "nonce-other-device",
+          updated_at: "2026-10-09T12:30:00.000Z",
+          version: 7,
+        },
+      },
+    });
+    put.mockResolvedValueOnce(
+      ok({
+        id: "evt-same",
+        success: true,
+        updated_at: "2026-10-09T12:31:00.000Z",
+        version: 8,
+      }),
+    );
+
+    await calendar_mutation_queue.submit(
+      update_op("evt-same", "Commencement", 2),
+    );
+    await wait(20);
+
+    expect(calendar_mutation_queue.get_conflicts()).toEqual([]);
+    expect(events.some((event) => event.type === "conflicts_changed")).toBe(
+      false,
+    );
+    expect(put).toHaveBeenCalledTimes(2);
+    expect(put.mock.calls[1][1]).toMatchObject({ expected_version: 7 });
+    expect(calendar_mutation_queue.pending_count()).toBe(0);
+    expect(calendar_sync_engine.get_event_row("evt-same")?.version).toBe(8);
+  });
+
+  it("re-sends a batch silently when every 409 carries matching content", async () => {
+    await seed_event("evt-b1", "Commencement", 2);
+    await seed_event("evt-b2", "Orientation", 3);
+    post.mockResolvedValueOnce({
+      data: null,
+      error: "conflict",
+      status: 409,
+      body: {
+        error: "conflict",
+        event: {
+          id: "evt-b1",
+          calendar_id: "cal-1",
+          encrypted_blob: event_blob("Commencement"),
+          blob_nonce: "nonce-other-device",
+          updated_at: "2026-10-09T12:30:00.000Z",
+          version: 9,
+        },
+      },
+    });
+    post.mockResolvedValueOnce(
+      ok({
+        results: [
+          {
+            event_id: "evt-b1",
+            updated_at: "2026-10-09T12:31:00.000Z",
+            version: 10,
+          },
+          {
+            event_id: "evt-b2",
+            updated_at: "2026-10-09T12:31:00.000Z",
+            version: 4,
+          },
+        ],
+      }),
+    );
+
+    await calendar_mutation_queue.submit({
+      kind: "event_batch",
+      operations: [
+        {
+          op: "update",
+          event_id: "evt-b1",
+          calendar_id: "cal-1",
+          encrypted_blob: event_blob("Commencement"),
+          blob_nonce: "nonce-mine-1",
+          expected_version: 2,
+        },
+        {
+          op: "update",
+          event_id: "evt-b2",
+          calendar_id: "cal-1",
+          encrypted_blob: event_blob("Orientation"),
+          blob_nonce: "nonce-mine-2",
+          expected_version: 3,
+        },
+      ],
+    });
+    await wait(20);
+
+    expect(calendar_mutation_queue.get_conflicts()).toEqual([]);
+    expect(post).toHaveBeenCalledTimes(2);
+    const resent = post.mock.calls[1][1] as {
+      operations: Array<{ event_id: string; expected_version: number }>;
+    };
+
+    expect(
+      resent.operations.find((item) => item.event_id === "evt-b1"),
+    ).toMatchObject({ expected_version: 9 });
+    expect(
+      resent.operations.find((item) => item.event_id === "evt-b2"),
+    ).toMatchObject({ expected_version: 3 });
+    expect(calendar_mutation_queue.pending_count()).toBe(0);
+  });
+
+  it("still asks when a 409 carries the same title but a different time", async () => {
+    await seed_event("evt-time", "Commencement", 2);
+    put.mockResolvedValueOnce({
+      data: null,
+      error: "conflict",
+      status: 409,
+      body: {
+        error: "conflict",
+        event: {
+          id: "evt-time",
+          calendar_id: "cal-1",
+          encrypted_blob: JSON.stringify({
+            ...JSON.parse(event_blob("Commencement")),
+            ends_at: "2026-10-09T11:30:00.000Z",
+          }),
+          blob_nonce: "nonce-other-device",
+          updated_at: "2026-10-09T12:30:00.000Z",
+          version: 7,
+        },
+      },
+    });
+
+    await calendar_mutation_queue.submit(
+      update_op("evt-time", "Commencement", 2),
+    );
+
+    expect(calendar_mutation_queue.get_conflicts()).toHaveLength(1);
+    expect(put).toHaveBeenCalledTimes(1);
+  });
+
   it("keep mine re-sends with a revision above the server copy", async () => {
     const server_revision = Date.now() + 10 * 60_000;
 

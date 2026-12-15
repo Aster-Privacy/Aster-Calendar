@@ -490,6 +490,23 @@ function conflict_target(op: QueuedOperation): "event" | "calendar" {
   return op.kind.startsWith("calendar") ? "calendar" : "event";
 }
 
+function canonical_json(value: unknown): string {
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonical_json(item)).join(",")}]`;
+  }
+  if (value !== null && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+
+    return `{${Object.keys(record)
+      .filter((key) => record[key] !== undefined)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonical_json(record[key])}`)
+      .join(",")}}`;
+  }
+
+  return JSON.stringify(value ?? null);
+}
+
 function blob_matches(
   row: Record<string, unknown>,
   sent: { encrypted_blob: string; blob_nonce: string },
@@ -638,6 +655,7 @@ export class CalendarMutationQueue {
   private readonly unreadable_attempts = new Map<string, number>();
   private readonly foreign_conflict_attempts = new Map<string, number>();
   private readonly stale_conflict_attempts = new Map<string, number>();
+  private readonly identical_conflict_attempts = new Map<string, number>();
   private readonly resolved_ids = new Map<string, string>();
   private readonly waiters = new Map<
     string,
@@ -918,6 +936,7 @@ export class CalendarMutationQueue {
     this.unreadable_attempts.clear();
     this.foreign_conflict_attempts.clear();
     this.stale_conflict_attempts.clear();
+    this.identical_conflict_attempts.clear();
     this.waiters.clear();
     if (this.retry_timer) clearTimeout(this.retry_timer);
     this.retry_timer = null;
@@ -1764,6 +1783,7 @@ export class CalendarMutationQueue {
     const is_calendar = conflict_target(entry.op) === "calendar";
 
     this.stale_conflict_attempts.delete(entry.id);
+    this.identical_conflict_attempts.delete(entry.id);
     this.finish_revisions(entry, false);
 
     for (const [temp_id, real_id] of Object.entries(outcome.id_map)) {
@@ -1936,6 +1956,7 @@ export class CalendarMutationQueue {
     this.unreadable_attempts.delete(entry.id);
     this.foreign_conflict_attempts.delete(entry.id);
     this.stale_conflict_attempts.delete(entry.id);
+    this.identical_conflict_attempts.delete(entry.id);
     await this.drop_entry(entry);
     this.settle(entry, {
       ok: false,
@@ -2054,6 +2075,34 @@ export class CalendarMutationQueue {
 
     this.unreadable_attempts.delete(entry.id);
 
+    if (
+      !server.unreadable &&
+      (await this.local_matches_server(entry, outcome.target, target_id, row))
+    ) {
+      const attempts =
+        (this.identical_conflict_attempts.get(entry.id) ?? 0) + 1;
+
+      this.identical_conflict_attempts.set(entry.id, attempts);
+      this.server_rows.set(entry.id, row);
+      this.rebase_entry(entry, target_id, server_version);
+      await this.reseal_entry(entry, {
+        id: entry.id,
+        target: outcome.target,
+        target_id,
+      });
+      this.server_rows.delete(entry.id);
+      await this.persist(entry);
+      this.settle(entry, { ok: true, queued: true, id_map: {}, acks: {} });
+      this.schedule_flush(
+        attempts <= UNREADABLE_CONFLICT_RETRIES
+          ? 0
+          : RETRY_DELAYS_MS[RETRY_DELAYS_MS.length - 1],
+      );
+
+      return;
+    }
+
+    this.identical_conflict_attempts.delete(entry.id);
     this.server_rows.set(entry.id, row);
     this.conflicts.push({
       id: entry.id,
@@ -2065,6 +2114,117 @@ export class CalendarMutationQueue {
     });
     this.settle(entry, { ok: true, queued: true, id_map: {}, acks: {} });
     this.emit({ type: "conflicts_changed" });
+  }
+
+  private local_payload_for(
+    entry: QueueEntry,
+    target_id: string,
+  ): {
+    calendar_id?: string;
+    encrypted_blob: string;
+    blob_nonce: string;
+  } | null {
+    const op = entry.op;
+    const bound = this.bound_id(target_id);
+
+    if (op.kind === "event_update" || op.kind === "event_create") {
+      const id = op.kind === "event_update" ? op.event_id : op.temp_id;
+
+      return this.bound_id(id) === bound ? op : null;
+    }
+    if (op.kind === "event_batch") {
+      for (const item of op.operations) {
+        if (item.op === "delete") continue;
+        const id = item.op === "update" ? item.event_id : item.temp_id;
+
+        if (this.bound_id(id) === bound) return item;
+      }
+
+      return null;
+    }
+    if (op.kind === "calendar_update" || op.kind === "calendar_create") {
+      const id = op.kind === "calendar_update" ? op.calendar_id : op.temp_id;
+
+      return this.bound_id(id) === bound
+        ? { encrypted_blob: op.encrypted_blob, blob_nonce: op.blob_nonce }
+        : null;
+    }
+
+    return null;
+  }
+
+  private async local_matches_server(
+    entry: QueueEntry,
+    target: "event" | "calendar",
+    target_id: string,
+    row: Record<string, unknown>,
+  ): Promise<boolean> {
+    const vault = get_vault_from_memory();
+    const local = this.local_payload_for(entry, target_id);
+
+    if (!vault || !local || row.deleted === true) return false;
+
+    const bound = this.bound_id(target_id);
+
+    if (target === "calendar") {
+      const [mine, theirs] = await Promise.all([
+        decode_calendar_row(
+          {
+            id: bound,
+            is_visible: true,
+            is_default: false,
+            encrypted_blob: local.encrypted_blob,
+            blob_nonce: local.blob_nonce,
+          },
+          vault,
+        ),
+        calendar_sync_engine.read_server_calendar(
+          row as unknown as ServerCalendarRowLike,
+          true,
+        ),
+      ]);
+
+      if (!mine || !theirs) return false;
+
+      return (
+        canonical_json({
+          name: mine.calendar.name,
+          color: mine.calendar.color,
+          icon: mine.calendar.icon,
+        }) ===
+        canonical_json({
+          name: theirs.name,
+          color: theirs.color,
+          icon: theirs.icon,
+        })
+      );
+    }
+
+    if (local.calendar_id === undefined) return false;
+
+    const [mine, theirs] = await Promise.all([
+      decode_event_row(
+        {
+          id: bound,
+          calendar_id: this.bound_id(local.calendar_id),
+          encrypted_blob: local.encrypted_blob,
+          blob_nonce: local.blob_nonce,
+          updated_at: now_iso(),
+        },
+        vault,
+      ),
+      calendar_sync_engine.read_server_event(
+        row as unknown as ServerEventRowLike,
+        true,
+      ),
+    ]);
+
+    if (!mine || !theirs) return false;
+
+    return (
+      canonical_json(event_to_draft(mine.event)) ===
+      canonical_json(event_to_draft(theirs))
+    );
   }
 
   private describe_local(
