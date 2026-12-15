@@ -1370,11 +1370,11 @@ export const es = {
     recover_data_no_match:
       "Esa contraseña no desbloqueó ningún dato. Prueba con otra contraseña anterior.",
     recover_data_code_description:
-      "Para desbloquear el correo anterior a un restablecimiento de contraseña, introduce uno de los códigos de recuperación que guardaste antes del restablecimiento.",
+      "Para desbloquear los datos del calendario anteriores a un restablecimiento de contraseña, introduce uno de los códigos de recuperación que guardaste antes del restablecimiento.",
     recover_data_code_no_match:
       "Ese código no desbloqueó ningún dato. Introduce un código que guardaste antes del restablecimiento.",
     recover_data_partial:
-      "Parte de tu correo anterior está desbloqueado. Para desbloquear el resto, introduce tu contraseña anterior.",
+      "Parte de los datos anteriores de tu calendario está desbloqueada. Para desbloquear el resto, introduce tu contraseña anterior.",
     recover_data_password_partial:
       "Parte de tus datos antiguos está desbloqueada. Para desbloquear el resto, prueba otra contraseña anterior, un código de recuperación o un archivo de clave.",
     recover_data_rate_limited:
@@ -1383,7 +1383,7 @@ export const es = {
       "No se pudieron desbloquear algunos datos. Comprueba tu conexión e inténtalo de nuevo.",
     recover_data_key_file_label: "Archivo de clave",
     recover_data_key_file_description:
-      "Para desbloquear correos anteriores con una clave privada que exportaste de Aster, elige el archivo .asc. Para desbloquear también los correos cifrados con PGP, introduce la contraseña que tenía tu cuenta cuando exportaste la clave.",
+      "Para desbloquear datos antiguos del calendario con una clave privada que exportaste de Aster, elige el archivo .asc.",
     recover_data_choose_file: "Elegir archivo",
     recover_data_key_file_password: "Contraseña al exportar (opcional)",
     recover_data_key_file_invalid:
@@ -11413,6 +11413,8 @@ export const es = {
     unreadable_remove_title: "¿Eliminar {{count}} calendarios ilegibles?",
     unreadable_remove_title_one: "¿Eliminar {{count}} calendario ilegible?",
     unreadable_remove_message: "Tus claves actuales no pueden abrir estos calendarios ni sus eventos, así que se eliminarán de forma permanente. Tus otros calendarios no cambian y puedes volver a importar tus eventos después.",
+    unreadable_remove_recoverable_message:
+      "Todavía puedes abrir estos calendarios con tu contraseña anterior, un código de recuperación o un archivo de clave de antes del restablecimiento. Si los eliminas, no podrás recuperarlos. Tus otros calendarios no cambian y, si no queda ninguno, recibes un calendario nuevo y vacío.",
     unreadable_remove_confirm: "Eliminar",
     unreadable_removed: "Se eliminaron {{count}} calendarios ilegibles",
     unreadable_removed_one: "Se eliminó {{count}} calendario ilegible",

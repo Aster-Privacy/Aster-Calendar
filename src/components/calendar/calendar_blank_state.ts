@@ -25,6 +25,7 @@ export interface CalendarBlankStateInput {
   keys_loading: boolean;
   decrypt_failure_count: number;
   unreadable_calendar_count: number;
+  notice_dismissed?: boolean;
 }
 
 export function resolve_calendar_blank_state(
@@ -35,7 +36,9 @@ export function resolve_calendar_blank_state(
   const has_unreadable =
     input.decrypt_failure_count > 0 || input.unreadable_calendar_count > 0;
 
-  if (has_unreadable) return input.keys_loading ? "none" : "locked";
+  if (has_unreadable) {
+    return input.keys_loading || input.notice_dismissed ? "none" : "locked";
+  }
   if (input.keys_loading) return "none";
 
   return "first_run";

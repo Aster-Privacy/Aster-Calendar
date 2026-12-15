@@ -1389,11 +1389,11 @@ export const ko = {
     recover_data_no_match:
       "이 비밀번호로 잠금 해제된 데이터가 없습니다. 다른 이전 비밀번호를 사용해 보세요.",
     recover_data_code_description:
-      "비밀번호 재설정 이전의 메일을 잠금 해제하려면 재설정 전에 저장한 복구 코드 중 하나를 입력하세요.",
+      "비밀번호 재설정 이전의 캘린더 데이터를 잠금 해제하려면 재설정 전에 저장한 복구 코드 중 하나를 입력하세요.",
     recover_data_code_no_match:
       "해당 코드로 잠금 해제된 데이터가 없습니다. 재설정 전에 저장한 코드를 입력하세요.",
     recover_data_partial:
-      "이전 메일의 일부가 잠금 해제되었습니다. 나머지를 잠금 해제하려면 이전 비밀번호를 입력하세요.",
+      "이전 캘린더 데이터의 일부가 잠금 해제되었습니다. 나머지를 잠금 해제하려면 이전 비밀번호를 입력하세요.",
     recover_data_password_partial:
       "이전 데이터의 일부가 잠금 해제되었습니다. 나머지를 잠금 해제하려면 다른 이전 비밀번호, 복구 코드 또는 키 파일을 사용해 보세요.",
     recover_data_rate_limited:
@@ -1402,7 +1402,7 @@ export const ko = {
       "일부 데이터를 잠금 해제하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
     recover_data_key_file_label: "키 파일",
     recover_data_key_file_description:
-      "Aster에서 내보낸 개인 키로 이전 메일의 잠금을 해제하려면 .asc 파일을 선택하세요. PGP로 암호화된 메일의 잠금도 해제하려면 키를 내보낼 때의 계정 비밀번호를 입력하세요.",
+      "Aster에서 내보낸 개인 키로 이전 캘린더 데이터의 잠금을 해제하려면 .asc 파일을 선택하세요.",
     recover_data_choose_file: "파일 선택",
     recover_data_key_file_password: "내보낼 때의 비밀번호(선택 사항)",
     recover_data_key_file_invalid:
@@ -10937,6 +10937,8 @@ export const ko = {
     unreadable_remove_title: "읽을 수 없는 캘린더 {{count}}개를 제거할까요?",
     unreadable_remove_title_one: "읽을 수 없는 캘린더 {{count}}개를 제거할까요?",
     unreadable_remove_message: "현재 키로는 이 캘린더와 일정을 열 수 없으므로 제거하면 되돌릴 수 없습니다. 다른 캘린더는 그대로 유지되며, 나중에 일정을 다시 가져올 수 있습니다.",
+    unreadable_remove_recoverable_message:
+      "재설정 전의 이전 비밀번호, 복구 코드 또는 키 파일로 이 캘린더를 아직 열 수 있습니다. 대신 제거하면 되돌릴 수 없습니다. 다른 캘린더는 그대로 유지되며, 남은 캘린더가 없으면 새 빈 캘린더가 만들어집니다.",
     unreadable_remove_confirm: "제거",
     unreadable_removed: "읽을 수 없는 캘린더 {{count}}개를 제거했습니다",
     unreadable_removed_one: "읽을 수 없는 캘린더 {{count}}개를 제거했습니다",

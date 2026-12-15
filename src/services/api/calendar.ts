@@ -438,7 +438,13 @@ async function removal_blocked_by_restorable_keys(): Promise<RemoveUnreadableOut
   return null;
 }
 
-export async function remove_unreadable_calendars(): Promise<{
+export interface RemoveUnreadableOptions {
+  include_recoverable?: boolean;
+}
+
+export async function remove_unreadable_calendars(
+  options: RemoveUnreadableOptions = {},
+): Promise<{
   outcome: RemoveUnreadableOutcome;
   removed: number;
 }> {
@@ -466,7 +472,9 @@ export async function remove_unreadable_calendars(): Promise<{
 
   if (remaining.length < before) return { outcome: "opened", removed: 0 };
 
-  const blocked = await removal_blocked_by_restorable_keys();
+  const blocked = options.include_recoverable
+    ? null
+    : await removal_blocked_by_restorable_keys();
 
   if (blocked) return { outcome: blocked, removed: 0 };
 
@@ -500,7 +508,9 @@ export async function remove_unreadable_calendars(): Promise<{
   return { outcome: removed === rows.length ? "removed" : "failed", removed };
 }
 
-export async function remove_unreadable_events(): Promise<{
+export async function remove_unreadable_events(
+  options: RemoveUnreadableOptions = {},
+): Promise<{
   outcome: RemoveUnreadableOutcome;
   removed: number;
 }> {
@@ -527,7 +537,9 @@ export async function remove_unreadable_events(): Promise<{
 
   if (remaining.length < before) return { outcome: "opened", removed: 0 };
 
-  const blocked = await removal_blocked_by_restorable_keys();
+  const blocked = options.include_recoverable
+    ? null
+    : await removal_blocked_by_restorable_keys();
 
   if (blocked) return { outcome: blocked, removed: 0 };
 

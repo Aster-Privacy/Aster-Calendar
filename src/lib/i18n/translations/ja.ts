@@ -1385,11 +1385,11 @@ export const ja = {
     recover_data_no_match:
       "そのパスワードではデータのロックを解除できませんでした。別の以前のパスワードをお試しください。",
     recover_data_code_description:
-      "パスワードのリセット前のメールのロックを解除するには、リセット前に保存したリカバリーコードのいずれかを入力してください。",
+      "パスワードのリセット前のカレンダーデータのロックを解除するには、リセット前に保存したリカバリーコードのいずれかを入力してください。",
     recover_data_code_no_match:
       "そのコードではデータのロックを解除できませんでした。リセット前に保存したコードを入力してください。",
     recover_data_partial:
-      "以前のメールの一部のロックが解除されました。残りを解除するには、以前のパスワードを入力してください。",
+      "以前のカレンダーデータの一部のロックが解除されました。残りを解除するには、以前のパスワードを入力してください。",
     recover_data_password_partial:
       "古いデータの一部のロックを解除しました。残りのロックを解除するには、別の以前のパスワード、リカバリーコード、または鍵ファイルを試してください。",
     recover_data_rate_limited:
@@ -1398,7 +1398,7 @@ export const ja = {
       "一部のデータのロックを解除できませんでした。接続を確認して、もう一度お試しください。",
     recover_data_key_file_label: "鍵ファイル",
     recover_data_key_file_description:
-      "Aster からエクスポートした秘密鍵で以前のメールのロックを解除するには、.asc ファイルを選択します。PGP で暗号化されたメールのロックも解除するには、鍵をエクスポートしたときのアカウントのパスワードを入力します。",
+      "Aster からエクスポートした秘密鍵で以前のカレンダーデータのロックを解除するには、.asc ファイルを選択します。",
     recover_data_choose_file: "ファイルを選択",
     recover_data_key_file_password: "エクスポート時のパスワード (任意)",
     recover_data_key_file_invalid:
@@ -11155,6 +11155,8 @@ export const ja = {
     unreadable_remove_title: "読み取れないカレンダー{{count}}件を削除しますか?",
     unreadable_remove_title_one: "読み取れないカレンダー{{count}}件を削除しますか?",
     unreadable_remove_message: "現在の鍵ではこれらのカレンダーとその予定を開けないため、削除すると元に戻せません。ほかのカレンダーはそのまま残り、予定は後で再度インポートできます。",
+    unreadable_remove_recoverable_message:
+      "これらのカレンダーは、リセット前の以前のパスワード、リカバリーコード、または鍵ファイルでまだ開くことができます。削除すると元に戻せません。ほかのカレンダーはそのまま残り、カレンダーが1つも残らない場合は新しい空のカレンダーが作成されます。",
     unreadable_remove_confirm: "削除",
     unreadable_removed: "読み取れないカレンダーを{{count}}件削除しました",
     unreadable_removed_one: "読み取れないカレンダーを{{count}}件削除しました",

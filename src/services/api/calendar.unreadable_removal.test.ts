@@ -203,6 +203,22 @@ describe("remove_unreadable_calendars", () => {
     expect(state.seeded).toBe(0);
   });
 
+  it("removes recoverable calendars when you choose to and recreates a default", async () => {
+    state.unreadable = [
+      row("cal-a", "v3:lost"),
+      row("cal-b", "v3:lost"),
+    ];
+    state.inactive = 2;
+
+    const result = await remove_unreadable_calendars({
+      include_recoverable: true,
+    });
+
+    expect(result).toEqual({ outcome: "removed", removed: 2 });
+    expect(deletes()).toEqual(["cal-a", "cal-b"]);
+    expect(state.seeded).toBe(1);
+  });
+
   it("never removes when the restorable key sets can't be checked", async () => {
     state.unreadable = [row("cal-a", "v3:lost")];
     state.inactive = null;

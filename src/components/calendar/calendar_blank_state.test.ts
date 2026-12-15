@@ -63,6 +63,17 @@ describe("resolve_calendar_blank_state", () => {
     ).toBe("none");
   });
 
+  it("hides the locked state once you dismiss it", () => {
+    expect(
+      resolve_calendar_blank_state({
+        ...BLANK,
+        decrypt_failure_count: 5,
+        unreadable_calendar_count: 5,
+        notice_dismissed: true,
+      }),
+    ).toBe("none");
+  });
+
   it("shows nothing when there are events to display", () => {
     expect(
       resolve_calendar_blank_state({

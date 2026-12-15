@@ -1351,11 +1351,11 @@ export const nl = {
     recover_data_no_match:
       "Met dat wachtwoord zijn geen gegevens ontgrendeld. Probeer een ander eerder wachtwoord.",
     recover_data_code_description:
-      "Om e-mail van vóór een wachtwoordherstel te ontgrendelen, voer je een van de herstelcodes in die je vóór het herstel hebt opgeslagen.",
+      "Om agendagegevens van vóór een wachtwoordherstel te ontgrendelen, voer je een van de herstelcodes in die je vóór het herstel hebt opgeslagen.",
     recover_data_code_no_match:
       "Die code heeft geen gegevens ontgrendeld. Voer een code in die je vóór het herstel hebt opgeslagen.",
     recover_data_partial:
-      "Een deel van je eerdere e-mail is ontgrendeld. Voer je vorige wachtwoord in om de rest te ontgrendelen.",
+      "Een deel van je eerdere agendagegevens is ontgrendeld. Voer je vorige wachtwoord in om de rest te ontgrendelen.",
     recover_data_password_partial:
       "Een deel van je oudere gegevens is ontgrendeld. Probeer een ander vorig wachtwoord, een herstelcode of een sleutelbestand om de rest te ontgrendelen.",
     recover_data_rate_limited:
@@ -1364,7 +1364,7 @@ export const nl = {
       "Sommige gegevens konden niet worden ontgrendeld. Controleer je verbinding en probeer het opnieuw.",
     recover_data_key_file_label: "Sleutelbestand",
     recover_data_key_file_description:
-      "Kies het .asc-bestand om oudere e-mail te ontgrendelen met een privésleutel die je uit Aster hebt geëxporteerd. Voer het wachtwoord in dat je account had toen je de sleutel exporteerde om ook met PGP versleutelde e-mail te ontgrendelen.",
+      "Kies het .asc-bestand om oudere agendagegevens te ontgrendelen met een privésleutel die je uit Aster hebt geëxporteerd.",
     recover_data_choose_file: "Bestand kiezen",
     recover_data_key_file_password: "Wachtwoord bij export (optioneel)",
     recover_data_key_file_invalid:
@@ -11403,6 +11403,8 @@ export const nl = {
     unreadable_remove_title: "{{count}} onleesbare agenda's verwijderen?",
     unreadable_remove_title_one: "{{count}} onleesbare agenda verwijderen?",
     unreadable_remove_message: "Je huidige sleutels kunnen deze agenda's en hun afspraken niet openen, dus het verwijderen is definitief. Je andere agenda's blijven ongewijzigd en je kunt je afspraken daarna opnieuw importeren.",
+    unreadable_remove_recoverable_message:
+      "Je kunt deze agenda's nog openen met je vorige wachtwoord, een herstelcode of een sleutelbestand van vóór het herstel. Als je ze verwijdert, kun je ze niet terugkrijgen. Je andere agenda's blijven ongewijzigd, en als er geen over zijn, krijg je een nieuwe, lege agenda.",
     unreadable_remove_confirm: "Verwijderen",
     unreadable_removed: "{{count}} onleesbare agenda's verwijderd",
     unreadable_removed_one: "{{count}} onleesbare agenda verwijderd",

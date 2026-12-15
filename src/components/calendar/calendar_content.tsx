@@ -50,6 +50,7 @@ import {
   use_account_keys_state,
   use_decrypt_failure_count,
   use_unreadable_calendar_count,
+  use_unreadable_notice_dismissal,
 } from "@/components/calendar/use_unreadable_calendars";
 import {
   EmptyRangeIllustration,
@@ -670,6 +671,8 @@ export function CalendarContent({
   const decrypt_failure_count = use_decrypt_failure_count();
   const unreadable_calendar_count = use_unreadable_calendar_count();
   const { loading: account_keys_loading } = use_account_keys_state();
+  const { dismissed: unreadable_notice_dismissed } =
+    use_unreadable_notice_dismissal();
 
   const blank_state = resolve_calendar_blank_state({
     is_blank:
@@ -683,6 +686,7 @@ export function CalendarContent({
     keys_loading: account_keys_loading,
     decrypt_failure_count,
     unreadable_calendar_count,
+    notice_dismissed: unreadable_notice_dismissed,
   });
   const is_first_run = blank_state === "first_run";
   const show_locked_state = blank_state === "locked";

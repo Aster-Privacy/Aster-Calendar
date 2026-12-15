@@ -1345,11 +1345,11 @@ export const tr = {
     recover_data_no_match:
       "Bu parola hiçbir verinin kilidini açmadı. Başka bir eski parola deneyin.",
     recover_data_code_description:
-      "Parola sıfırlamadan önceki postaların kilidini açmak için sıfırlamadan önce kaydettiğiniz kurtarma kodlarından birini girin.",
+      "Parola sıfırlamadan önceki takvim verilerinin kilidini açmak için sıfırlamadan önce kaydettiğiniz kurtarma kodlarından birini girin.",
     recover_data_code_no_match:
       "Bu kod hiçbir verinin kilidini açmadı. Sıfırlamadan önce kaydettiğiniz bir kod girin.",
     recover_data_partial:
-      "Önceki postalarınızın bir kısmının kilidi açıldı. Kalanının kilidini açmak için önceki parolanızı girin.",
+      "Önceki takvim verilerinizin bir kısmının kilidi açıldı. Kalanının kilidini açmak için önceki parolanızı girin.",
     recover_data_password_partial:
       "Eski verilerinizin bir kısmının kilidi açıldı. Kalanının kilidini açmak için önceki başka bir parolayı, bir kurtarma kodunu veya bir anahtar dosyasını deneyin.",
     recover_data_rate_limited:
@@ -1358,7 +1358,7 @@ export const tr = {
       "Bazı verilerin kilidi açılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     recover_data_key_file_label: "Anahtar dosyası",
     recover_data_key_file_description:
-      "Aster'dan dışa aktardığınız özel anahtarla eski e-postaların kilidini açmak için .asc dosyasını seçin. PGP ile şifrelenmiş e-postaların da kilidini açmak için anahtarı dışa aktardığınızda hesabınızın şifresini girin.",
+      "Aster'dan dışa aktardığınız özel anahtarla eski takvim verilerinin kilidini açmak için .asc dosyasını seçin.",
     recover_data_choose_file: "Dosya seç",
     recover_data_key_file_password: "Dışa aktarma şifresi (isteğe bağlı)",
     recover_data_key_file_invalid:
@@ -11268,6 +11268,8 @@ export const tr = {
     unreadable_remove_title: "{{count}} okunamayan takvim kaldırılsın mı?",
     unreadable_remove_title_one: "{{count}} okunamayan takvim kaldırılsın mı?",
     unreadable_remove_message: "Geçerli anahtarlarınız bu takvimleri ve etkinliklerini açamıyor, bu nedenle kaldırma işlemi kalıcıdır. Diğer takvimleriniz olduğu gibi kalır ve etkinliklerinizi daha sonra yeniden içe aktarabilirsiniz.",
+    unreadable_remove_recoverable_message:
+      "Bu takvimleri sıfırlamadan önceki parolanız, bir kurtarma kodu veya bir anahtar dosyasıyla hâlâ açabilirsiniz. Bunun yerine kaldırırsanız geri alamazsınız. Diğer takvimleriniz olduğu gibi kalır ve hiç takvim kalmazsa yeni, boş bir takvim alırsınız.",
     unreadable_remove_confirm: "Kaldır",
     unreadable_removed: "{{count}} okunamayan takvim kaldırıldı",
     unreadable_removed_one: "{{count}} okunamayan takvim kaldırıldı",
