@@ -69,6 +69,55 @@ vi.mock("@/services/calendar/calendar_crypto", () => ({
 
 const vault_refresh = vi.fn(async () => "current");
 
+const key_state = vi.hoisted(() => ({
+  inactive: 0 as number | null,
+  read_ids: new Set<string>(["current"]),
+}));
+
+vi.mock("@/services/api/recovery", () => ({
+  list_inactive_key_sets: async () =>
+    key_state.inactive === null
+      ? { error: "unavailable" }
+      : {
+          data: {
+            inactive_key_sets: Array.from(
+              { length: key_state.inactive },
+              (_, index) => ({ id: `inactive-${index}` }),
+            ),
+          },
+        },
+}));
+
+vi.mock("@/services/calendar/calendar_crypto_v3", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@/services/calendar/calendar_crypto_v3")
+    >();
+
+  return {
+    ...actual,
+    calendar_v3_keyring: async () => ({
+      has_pq: true,
+      write: { id: "current", key: {} },
+      read: new Map(
+        [...key_state.read_ids].map((id) => [id, { id, key: {} }] as const),
+      ),
+    }),
+    v3_blob_key_id: (blob: string) =>
+      blob.startsWith("v3:") ? blob.slice(3) : null,
+  };
+});
+
+vi.mock("@/services/crypto/legacy_keks", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/services/crypto/legacy_keks")>();
+
+  return {
+    ...actual,
+    get_account_data_write_base_key: () => ({}),
+  };
+});
+
 vi.mock("@/services/calendar/vault_freshness", () => ({
   refresh_vault_from_server: () => vault_refresh(),
 }));
@@ -156,11 +205,15 @@ function single(id: string, overrides: Partial<DecryptedCalendarEvent> = {}) {
   });
 }
 
-function unreadable_row(id: string, calendar_id = "cal-1") {
+function unreadable_row(
+  id: string,
+  calendar_id = "cal-1",
+  encrypted_blob = "v3:lost",
+) {
   return {
     id,
     calendar_id,
-    encrypted_blob: "sealed-with-a-missing-key",
+    encrypted_blob,
     blob_nonce: "nonce",
     created_at: MASTER_START,
     updated_at: MASTER_START,
@@ -333,6 +386,62 @@ describe("delete_all_calendar_events", () => {
 describe("remove_unreadable_events", () => {
   beforeEach(() => {
     mark_account_key_load_settled(true);
+    key_state.inactive = 0;
+    key_state.read_ids = new Set(["current"]);
+  });
+
+  it("removes nothing when an earlier key set can still be restored", async () => {
+    serve_events(
+      [],
+      [unreadable_row("sealed-1"), unreadable_row("sealed-2")],
+    );
+    key_state.inactive = 2;
+    del.mockResolvedValue({ data: { updated_at: MASTER_START, version: 2 } });
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "recoverable", removed: 0 });
+    expect(del).not.toHaveBeenCalled();
+  });
+
+  it("removes nothing when the restorable key sets can't be checked", async () => {
+    serve_events([], [unreadable_row("sealed-1")]);
+    key_state.inactive = null;
+    del.mockResolvedValue({ data: { updated_at: MASTER_START, version: 2 } });
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(del).not.toHaveBeenCalled();
+  });
+
+  it("keeps events whose key is still in the keyring", async () => {
+    serve_events(
+      [],
+      [
+        unreadable_row("sealed-1", "cal-1", "v3:current"),
+        unreadable_row("sealed-2", "cal-1", "v3:lost"),
+      ],
+    );
+    del.mockResolvedValue({ data: { updated_at: MASTER_START, version: 2 } });
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "removed", removed: 1 });
+    const urls = del.mock.calls.map((call) => String(call[0]));
+
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toContain("/sealed-2");
+  });
+
+  it("keeps events that are not v3 blobs", async () => {
+    serve_events([], [unreadable_row("sealed-1", "cal-1", "legacy-blob")]);
+    del.mockResolvedValue({ data: { updated_at: MASTER_START, version: 2 } });
+
+    const result = await remove_unreadable_events();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(del).not.toHaveBeenCalled();
   });
 
   it("removes nothing while the account keys are still loading", async () => {

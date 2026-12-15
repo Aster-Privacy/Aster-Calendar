@@ -43,6 +43,21 @@ const state = vi.hoisted(() => ({
   submitted: [] as Array<Record<string, unknown>>,
   calendar_count: 0,
   seeded: 0,
+  inactive: 0 as number | null,
+}));
+
+vi.mock("@/services/api/recovery", () => ({
+  list_inactive_key_sets: async () =>
+    state.inactive === null
+      ? { error: "unavailable" }
+      : {
+          data: {
+            inactive_key_sets: Array.from(
+              { length: state.inactive },
+              (_, index) => ({ id: `inactive-${index}` }),
+            ),
+          },
+        },
 }));
 
 vi.mock("./client", () => ({
@@ -169,7 +184,33 @@ describe("remove_unreadable_calendars", () => {
     state.submitted = [];
     state.calendar_count = 0;
     state.seeded = 0;
+    state.inactive = 0;
     mark_account_key_load_settled(true);
+  });
+
+  it("keeps calendars when an earlier key set can still be restored", async () => {
+    state.unreadable = [
+      row("cal-a", "v3:lost"),
+      row("cal-b", "v3:lost"),
+      row("cal-c", "v3:lost"),
+    ];
+    state.inactive = 2;
+
+    const result = await remove_unreadable_calendars();
+
+    expect(result).toEqual({ outcome: "recoverable", removed: 0 });
+    expect(deletes()).toEqual([]);
+    expect(state.seeded).toBe(0);
+  });
+
+  it("never removes when the restorable key sets can't be checked", async () => {
+    state.unreadable = [row("cal-a", "v3:lost")];
+    state.inactive = null;
+
+    const result = await remove_unreadable_calendars();
+
+    expect(result).toEqual({ outcome: "keys_unavailable", removed: 0 });
+    expect(deletes()).toEqual([]);
   });
 
   it("never removes while older account keys are still loading", async () => {

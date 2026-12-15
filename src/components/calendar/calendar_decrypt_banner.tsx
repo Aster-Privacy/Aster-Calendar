@@ -25,8 +25,10 @@ import { LockClosedIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import {
   use_account_keys_state,
   use_remove_unreadable_events,
+  use_restorable_calendar_keys,
   use_retry_calendar_decrypts,
 } from "@/components/calendar/use_unreadable_calendars";
+import { RecoverDataModal } from "@/components/common/recover_data_modal";
 import { ConfirmationModal } from "@/components/modals/confirmation_modal";
 import { use_i18n } from "@/lib/i18n/context";
 import {
@@ -47,6 +49,8 @@ export function CalendarDecryptBanner() {
     () => calendar_sync_engine.unreadable_event_rows().length,
   );
   const [dismissed_count, set_dismissed_count] = useState(0);
+  const { restorable, account_id } = use_restorable_calendar_keys(count > 0);
+  const [is_recover_open, set_is_recover_open] = useState(false);
 
   useEffect(
     () =>
@@ -71,7 +75,15 @@ export function CalendarDecryptBanner() {
   };
 
   const remove_dialog = (
-    <ConfirmationModal
+    <>
+      {account_id && (
+        <RecoverDataModal
+          account_id={account_id}
+          is_open={is_recover_open}
+          on_close={() => set_is_recover_open(false)}
+        />
+      )}
+      <ConfirmationModal
       cancel_text={t("common.cancel")}
       confirm_text={t("calendar.unreadable_remove_confirm")}
       is_loading={is_removing}
@@ -86,6 +98,7 @@ export function CalendarDecryptBanner() {
       })}
       variant="danger"
     />
+    </>
   );
 
   if (keys_loading || count === 0 || count <= dismissed_count) {
@@ -113,7 +126,12 @@ export function CalendarDecryptBanner() {
                 className="text-[12px] leading-4 text-txt-secondary md:line-clamp-2"
                 data-testid="calendar-decrypt-banner-count"
               >
-                {t("calendar.decrypt_failed_banner", { count })}
+                {t(
+                  restorable
+                    ? "calendar.decrypt_failed_recoverable_banner"
+                    : "calendar.decrypt_failed_banner",
+                  { count },
+                )}
               </span>
             </span>
             <span className="-me-1 -mt-1 flex flex-shrink-0 md:hidden">
@@ -148,7 +166,20 @@ export function CalendarDecryptBanner() {
               {is_retrying && <ButtonSpinner />}
               {t("calendar.decrypt_failed_retry")}
             </Button>
-            {keys_ready && unreadable_event_count > 0 && (
+            {restorable && (
+              <Button
+                className="flex-shrink-0 whitespace-nowrap"
+                data-testid="calendar-decrypt-banner-recover"
+                disabled={is_retrying}
+                size="sm"
+                type="button"
+                variant="secondary"
+                onClick={() => set_is_recover_open(true)}
+              >
+                {t("calendar.unreadable_recover_action")}
+              </Button>
+            )}
+            {keys_ready && !restorable && unreadable_event_count > 0 && (
               <Button
                 className="flex-shrink-0 whitespace-nowrap"
                 data-testid="calendar-decrypt-banner-remove"

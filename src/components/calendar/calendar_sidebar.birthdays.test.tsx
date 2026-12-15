@@ -61,6 +61,7 @@ vi.mock("@/contexts/preferences_context", () => ({
 
 vi.mock("@/contexts/auth/use_auth_hook", () => ({
   use_auth: () => ({ user: { id: "user-1" } }),
+  use_auth_safe: () => ({ user: { id: "user-1" } }),
 }));
 
 vi.mock("@/lib/i18n/context", () => ({

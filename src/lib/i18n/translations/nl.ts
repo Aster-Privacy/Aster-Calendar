@@ -11420,6 +11420,12 @@ export const nl = {
     decrypt_remove_message: "Je huidige sleutels kunnen deze items niet openen, dus verwijderen is definitief. Je andere afspraken blijven zoals ze zijn.",
     decrypt_remove_failed: "Sommige items konden niet worden verwijderd. Probeer het opnieuw.",
     decrypt_remove_opened_instead: "Je items zijn geopend, dus er is niets verwijderd.",
+    decrypt_failed_recoverable_banner: "Sommige agenda-items gebruiken een sleutel van voordat je je wachtwoord opnieuw hebt ingesteld. Herstel je gegevens om ze te openen.",
+    unreadable_recover_action: "Gegevens herstellen",
+    unreadable_recoverable: "Deze items gebruiken een sleutel die je nog kunt herstellen, dus er is niets verwijderd. Herstel je gegevens om ze te openen.",
+    locked_state_title: "Je agenda-items kunnen nog niet worden geopend",
+    locked_state_body: "Je huidige sleutels kunnen deze items niet openen. Probeer het opnieuw of verwijder de onleesbare agenda's om een nieuwe agenda te beginnen.",
+    locked_state_recoverable_body: "Deze items gebruiken een sleutel van voordat je je wachtwoord opnieuw hebt ingesteld. Herstel je gegevens met je vorige wachtwoord, een herstelcode of een sleutelbestand om ze te openen.",
     sync_conflict_title: "Deze afspraak is op een ander apparaat gewijzigd",
     sync_conflict_calendar_title:
       "Deze agenda is op een ander apparaat gewijzigd",

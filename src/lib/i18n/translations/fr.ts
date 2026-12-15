@@ -11574,6 +11574,12 @@ export const fr = {
     decrypt_remove_message: "Vos clés actuelles ne peuvent pas ouvrir ces éléments, leur suppression est donc définitive. Vos autres événements restent inchangés.",
     decrypt_remove_failed: "Certains éléments n'ont pas pu être supprimés. Réessayez.",
     decrypt_remove_opened_instead: "Vos éléments se sont ouverts, rien n'a donc été supprimé.",
+    decrypt_failed_recoverable_banner: "Certains éléments du calendrier utilisent une clé antérieure à la réinitialisation de votre mot de passe. Pour les ouvrir, récupérez vos données.",
+    unreadable_recover_action: "Récupérer les données",
+    unreadable_recoverable: "Ces éléments utilisent une clé que vous pouvez encore récupérer, donc rien n'a été supprimé. Pour les ouvrir, récupérez vos données.",
+    locked_state_title: "Vos éléments de calendrier ne peuvent pas encore être ouverts",
+    locked_state_body: "Vos clés actuelles ne peuvent pas ouvrir ces éléments. Réessayez ou supprimez les calendriers illisibles pour commencer un nouveau calendrier.",
+    locked_state_recoverable_body: "Ces éléments utilisent une clé antérieure à la réinitialisation de votre mot de passe. Pour les ouvrir, récupérez vos données avec votre ancien mot de passe, un code de récupération ou un fichier de clé.",
     sync_conflict_title: "Cet événement a été modifié sur un autre appareil",
     sync_conflict_calendar_title:
       "Ce calendrier a été modifié sur un autre appareil",

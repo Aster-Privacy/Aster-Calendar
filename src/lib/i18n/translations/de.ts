@@ -11587,6 +11587,12 @@ export const de = {
     decrypt_remove_message: "Deine aktuellen Schlüssel können diese Einträge nicht öffnen, daher ist das Entfernen endgültig. Deine anderen Termine bleiben unverändert.",
     decrypt_remove_failed: "Einige Einträge konnten nicht entfernt werden. Versuche es erneut.",
     decrypt_remove_opened_instead: "Deine Einträge wurden geöffnet, daher wurde nichts entfernt.",
+    decrypt_failed_recoverable_banner: "Einige Kalendereinträge verwenden einen Schlüssel aus der Zeit vor dem Zurücksetzen deines Passworts. Stelle deine Daten wieder her, um sie zu öffnen.",
+    unreadable_recover_action: "Daten wiederherstellen",
+    unreadable_recoverable: "Diese Einträge verwenden einen Schlüssel, den du noch wiederherstellen kannst, daher wurde nichts entfernt. Stelle deine Daten wieder her, um sie zu öffnen.",
+    locked_state_title: "Deine Kalendereinträge können noch nicht geöffnet werden",
+    locked_state_body: "Deine aktuellen Schlüssel können diese Einträge nicht öffnen. Versuche es erneut oder entferne die unlesbaren Kalender, um einen neuen Kalender zu beginnen.",
+    locked_state_recoverable_body: "Diese Einträge verwenden einen Schlüssel aus der Zeit vor dem Zurücksetzen deines Passworts. Stelle deine Daten mit deinem vorherigen Passwort, einem Wiederherstellungscode oder einer Schlüsseldatei wieder her, um sie zu öffnen.",
     sync_conflict_title: "Dieser Termin wurde auf einem anderen Gerät geändert",
     sync_conflict_calendar_title:
       "Dieser Kalender wurde auf einem anderen Gerät geändert",

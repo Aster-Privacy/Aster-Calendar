@@ -11492,6 +11492,12 @@ export const it = {
     decrypt_remove_message: "Le tue chiavi attuali non possono aprire questi elementi, quindi la rimozione è definitiva. Gli altri eventi restano invariati.",
     decrypt_remove_failed: "Non è stato possibile rimuovere alcuni elementi. Riprova.",
     decrypt_remove_opened_instead: "I tuoi elementi si sono aperti, quindi non è stato rimosso nulla.",
+    decrypt_failed_recoverable_banner: "Alcuni elementi del calendario usano una chiave precedente alla reimpostazione della password. Per aprirli, recupera i tuoi dati.",
+    unreadable_recover_action: "Recupera dati",
+    unreadable_recoverable: "Questi elementi usano una chiave che puoi ancora recuperare, quindi non è stato rimosso nulla. Per aprirli, recupera i tuoi dati.",
+    locked_state_title: "Non è ancora possibile aprire gli elementi del calendario",
+    locked_state_body: "Le tue chiavi attuali non possono aprire questi elementi. Riprova oppure rimuovi i calendari illeggibili per iniziare un nuovo calendario.",
+    locked_state_recoverable_body: "Questi elementi usano una chiave precedente alla reimpostazione della password. Per aprirli, recupera i tuoi dati con la password precedente, un codice di recupero o un file chiave.",
     sync_conflict_title: "Questo evento è cambiato su un altro dispositivo",
     sync_conflict_calendar_title:
       "Questo calendario è cambiato su un altro dispositivo",

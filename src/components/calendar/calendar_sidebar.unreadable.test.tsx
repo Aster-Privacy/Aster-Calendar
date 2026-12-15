@@ -36,7 +36,12 @@ const show_toast = vi.fn();
 const preferences_state: Record<string, unknown> = {};
 const remove_unreadable = vi.fn();
 const retry_decrypts = vi.fn();
-const unreadable_state = { count: 3, loading: false, ready: true };
+const unreadable_state = {
+  count: 3,
+  loading: false,
+  ready: true,
+  restorable: false,
+};
 
 vi.mock("@/contexts/preferences_context", () => ({
   use_preferences: () => ({
@@ -91,6 +96,15 @@ vi.mock("@/components/calendar/use_unreadable_calendars", () => ({
     is_removing: false,
     remove: remove_unreadable,
   }),
+  use_restorable_calendar_keys: () => ({
+    restorable: unreadable_state.restorable,
+    account_id: "account-1",
+  }),
+}));
+
+vi.mock("@/components/common/recover_data_modal", () => ({
+  RecoverDataModal: ({ is_open }: { is_open: boolean }) =>
+    is_open ? <div data-testid="recover-data-modal" /> : null,
 }));
 
 vi.mock("@/components/modals/confirmation_modal", () => ({
@@ -270,6 +284,7 @@ beforeEach(() => {
   unreadable_state.count = 3;
   unreadable_state.loading = false;
   unreadable_state.ready = true;
+  unreadable_state.restorable = false;
   remove_unreadable.mockReset();
   retry_decrypts.mockReset();
 });
@@ -282,6 +297,27 @@ afterEach(() => {
 });
 
 describe("CalendarSidebar unreadable calendars", () => {
+  it("offers recovery instead of removal when an earlier key set can be restored", () => {
+    unreadable_state.restorable = true;
+    render([]);
+
+    expect(find("calendar-sidebar-unreadable-remove")).toBeNull();
+    expect(find("calendar-sidebar-unreadable-recover")).not.toBeNull();
+
+    act(() => find("calendar-sidebar-unreadable-recover")!.click());
+
+    expect(find("recover-data-modal")).not.toBeNull();
+    expect(remove_unreadable).not.toHaveBeenCalled();
+  });
+
+  it("offers recovery for partly unreadable calendars when keys can be restored", () => {
+    unreadable_state.restorable = true;
+    render([CALENDAR]);
+
+    expect(find("calendar-sidebar-unreadable-partial-remove")).toBeNull();
+    expect(find("calendar-sidebar-unreadable-partial-recover")).not.toBeNull();
+  });
+
   it("hides the unreadable notice while the account keys are loading", () => {
     unreadable_state.loading = true;
     unreadable_state.ready = false;

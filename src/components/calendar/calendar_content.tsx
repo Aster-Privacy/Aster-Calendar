@@ -44,6 +44,13 @@ import {
 import { Button } from "@aster/ui";
 
 import { CalendarEmptyState } from "@/components/calendar/calendar_empty_state";
+import { CalendarLockedState } from "@/components/calendar/calendar_locked_state";
+import { resolve_calendar_blank_state } from "@/components/calendar/calendar_blank_state";
+import {
+  use_account_keys_state,
+  use_decrypt_failure_count,
+  use_unreadable_calendar_count,
+} from "@/components/calendar/use_unreadable_calendars";
 import {
   EmptyRangeIllustration,
   NoResultsIllustration,
@@ -643,7 +650,7 @@ export function CalendarContent({
   const is_search_settling =
     state.is_search_pending || (is_searching && state.is_search_window_loading);
 
-  const show_empty_state =
+  const raw_show_empty_state =
     !has_load_error &&
     !state.is_loading &&
     !is_search_settling &&
@@ -660,14 +667,26 @@ export function CalendarContent({
     state.selected_tags.length > 0 ||
     state.calendars.some((calendar) => !calendar.is_visible);
 
-  const is_first_run =
-    !has_load_error &&
-    !state.is_loading &&
-    !is_searching &&
-    !is_search_settling &&
-    !is_filtering_events &&
-    state.events.length === 0 &&
-    !has_any_events;
+  const decrypt_failure_count = use_decrypt_failure_count();
+  const unreadable_calendar_count = use_unreadable_calendar_count();
+  const { loading: account_keys_loading } = use_account_keys_state();
+
+  const blank_state = resolve_calendar_blank_state({
+    is_blank:
+      !has_load_error &&
+      !state.is_loading &&
+      !is_searching &&
+      !is_search_settling &&
+      !is_filtering_events &&
+      state.events.length === 0 &&
+      !has_any_events,
+    keys_loading: account_keys_loading,
+    decrypt_failure_count,
+    unreadable_calendar_count,
+  });
+  const is_first_run = blank_state === "first_run";
+  const show_locked_state = blank_state === "locked";
+  const show_empty_state = raw_show_empty_state && !show_locked_state;
 
   const [is_first_run_dismissed, set_is_first_run_dismissed] = useState(false);
 
@@ -1584,6 +1603,15 @@ export function CalendarContent({
                     ? "calendar.first_run_title"
                     : "calendar.empty_range_title",
               )}
+            />
+          </div>
+        )}
+
+        {show_locked_state && (
+          <div className="absolute inset-0 z-[60] flex items-center justify-center p-4 pointer-events-none">
+            <CalendarLockedState
+              className="aster_floating pointer-events-auto max-h-full w-full max-w-[360px] overflow-y-auto rounded-[var(--aster-radius-floating)]"
+              compact={is_phone}
             />
           </div>
         )}

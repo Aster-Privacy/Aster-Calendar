@@ -73,6 +73,7 @@ import { AccountKeyUnavailableError } from "@/services/crypto/account_data_write
 import { get_account_data_write_base_key } from "@/services/crypto/legacy_keks";
 import { account_keys_fully_loaded } from "@/services/crypto/account_key_events";
 import { get_vault_from_memory } from "@/services/crypto/memory_key_store";
+import { restorable_key_set_count } from "@/services/calendar/restorable_keys";
 
 export { event_to_draft };
 
@@ -425,7 +426,17 @@ export type RemoveUnreadableOutcome =
   | "opened"
   | "nothing_to_remove"
   | "keys_unavailable"
+  | "recoverable"
   | "failed";
+
+async function removal_blocked_by_restorable_keys(): Promise<RemoveUnreadableOutcome | null> {
+  const restorable = await restorable_key_set_count();
+
+  if (restorable === null) return "keys_unavailable";
+  if (restorable > 0) return "recoverable";
+
+  return null;
+}
 
 export async function remove_unreadable_calendars(): Promise<{
   outcome: RemoveUnreadableOutcome;
@@ -454,6 +465,10 @@ export async function remove_unreadable_calendars(): Promise<{
   const remaining = calendar_sync_engine.unreadable_calendar_rows();
 
   if (remaining.length < before) return { outcome: "opened", removed: 0 };
+
+  const blocked = await removal_blocked_by_restorable_keys();
+
+  if (blocked) return { outcome: blocked, removed: 0 };
 
   const keyring = await calendar_v3_keyring(vault);
 
@@ -497,14 +512,38 @@ export async function remove_unreadable_events(): Promise<{
   if (before === 0) return { outcome: "nothing_to_remove", removed: 0 };
 
   const verified = await calendar_sync_engine.refresh_unreadable_calendars();
+  const vault = get_vault_from_memory();
 
-  if (!verified || !get_vault_from_memory() || !account_keys_fully_loaded()) {
+  if (
+    !verified ||
+    !vault ||
+    !account_keys_fully_loaded() ||
+    !get_account_data_write_base_key(CALENDAR_V3_CONTEXT)
+  ) {
     return { outcome: "keys_unavailable", removed: 0 };
   }
 
-  const rows = calendar_sync_engine.unreadable_event_rows();
+  const remaining = calendar_sync_engine.unreadable_event_rows();
 
-  if (rows.length < before) return { outcome: "opened", removed: 0 };
+  if (remaining.length < before) return { outcome: "opened", removed: 0 };
+
+  const blocked = await removal_blocked_by_restorable_keys();
+
+  if (blocked) return { outcome: blocked, removed: 0 };
+
+  const keyring = await calendar_v3_keyring(vault);
+
+  if (!keyring.has_pq || !keyring.write) {
+    return { outcome: "keys_unavailable", removed: 0 };
+  }
+
+  const rows = remaining.filter((row) => {
+    const key_id = v3_blob_key_id(row.encrypted_blob);
+
+    return key_id !== null && !keyring.read.has(key_id);
+  });
+
+  if (rows.length === 0) return { outcome: "keys_unavailable", removed: 0 };
 
   let removed = 0;
 
