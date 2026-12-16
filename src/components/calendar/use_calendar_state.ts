@@ -180,6 +180,7 @@ import {
 } from "@/services/calendar/view_zone";
 import { show_toast } from "@/components/toast/simple_toast";
 import { register_event_render_alias } from "@/services/calendar/event_render_key";
+import { use_calendar_breakpoint } from "@/components/calendar/use_calendar_breakpoint";
 import { use_calendar_now_tick } from "@/components/calendar/use_calendar_now_tick";
 import {
   build_rsvp_reply_request,
@@ -308,8 +309,9 @@ export function use_calendar_state() {
   );
   const schedule_custom_start = preferences.calendar_schedule_custom_start ?? "";
   const schedule_custom_end = preferences.calendar_schedule_custom_end ?? "";
+  const { is_phone } = use_calendar_breakpoint();
   const schedule_range = resolve_schedule_range(
-    preferences.calendar_schedule_range,
+    is_phone ? "upcoming" : preferences.calendar_schedule_range,
     schedule_custom_start,
     schedule_custom_end,
   );
@@ -3308,6 +3310,7 @@ export function use_calendar_state() {
 
   return {
     t,
+    is_phone,
     preferences,
     refresh_subscriptions,
     is_refreshing_subscriptions,

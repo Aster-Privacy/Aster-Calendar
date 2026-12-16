@@ -82,7 +82,6 @@ import { CalendarPrintDialog } from "@/components/calendar/calendar_print_dialog
 import { CalendarMonthView } from "@/components/calendar/calendar_month_view";
 import { CalendarTimeGridView } from "@/components/calendar/calendar_time_grid_view";
 import { CalendarYearView } from "@/components/calendar/calendar_year_view";
-import { use_calendar_breakpoint } from "@/components/calendar/use_calendar_breakpoint";
 import { EventDetailPopover } from "@/components/calendar/event_detail_popover";
 import { EventFormModal } from "@/components/calendar/event_form_modal";
 import {
@@ -265,7 +264,7 @@ export function CalendarContent({
   const [has_details_panel, set_has_details_panel] = useState(
     () => window.matchMedia(DETAILS_PANEL_QUERY).matches,
   );
-  const { is_phone } = use_calendar_breakpoint();
+  const { is_phone } = state;
 
   const effective_default_duration = apply_speedy_meetings(
     state.preferences.calendar_default_event_duration,
@@ -1370,7 +1369,7 @@ export function CalendarContent({
         view_mode={state.view_mode}
       />
 
-      {state.view_mode === "agenda" && !is_searching && (
+      {state.view_mode === "agenda" && !is_phone && !is_searching && (
         <CalendarScheduleRangeBar
           custom_end={state.schedule_custom_end}
           custom_start={state.schedule_custom_start}
