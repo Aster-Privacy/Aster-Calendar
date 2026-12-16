@@ -11818,7 +11818,7 @@ export const ko = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "{{ name }}에 연결할 수 없습니다. URL을 확인한 후 다시 시도하세요.",
     ie_sub_failed_invalid_url:
       "{{ name }}의 URL을 사용할 수 없습니다. https:// 또는 webcal://로 시작하는 공개 캘린더 링크를 사용하세요.",
     ie_sub_failed_not_calendar:

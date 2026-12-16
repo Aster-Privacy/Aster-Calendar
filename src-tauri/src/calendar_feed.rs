@@ -18,7 +18,6 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-use std::borrow::Cow;
 use std::collections::HashSet;
 use std::io::Read;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
@@ -41,6 +40,7 @@ const FEED_USER_AGENT: &str = "AsterCalendar/1.0";
 const GZIP_MAGIC: [u8; 2] = [0x1f, 0x8b];
 const UTF8_BOM: [u8; 3] = [0xef, 0xbb, 0xbf];
 const FEED_PREFIX_PROBE_BYTES: usize = 4096;
+const FEED_MAX_DECODED_BYTES: usize = 8 * 1024 * 1024;
 const NOT_CALENDAR: &str = "response is not a calendar feed";
 const TOO_LARGE: &str = "feed is too large";
 const BLOCKED_HOST_SUFFIXES: [&str; 6] = [
@@ -324,7 +324,7 @@ async fn fetch_feed_with(raw: &str, lookup: HostLookup, route: FeedRoute) -> Res
     }
     let body = read_capped(response).await?;
     let today = today_key();
-    tokio::task::spawn_blocking(move || finish_feed(&body, &today))
+    tokio::task::spawn_blocking(move || finish_feed(body, &today))
         .await
         .map_err(|_| LOAD_FAILED.to_string())?
 }
@@ -340,35 +340,51 @@ fn starts_like_ics(head: &[u8]) -> bool {
         .is_some_and(|word| word.eq_ignore_ascii_case(b"BEGIN:VCALENDAR"))
 }
 
-fn decode_feed_body(body: &[u8]) -> Result<Cow<'_, [u8]>, String> {
+fn decode_feed_body(body: Vec<u8>) -> Result<String, String> {
     if !body.starts_with(&GZIP_MAGIC) {
         if !starts_like_ics(&body[..body.len().min(FEED_PREFIX_PROBE_BYTES)]) {
             return Err(NOT_CALENDAR.to_string());
         }
-        return Ok(Cow::Borrowed(body));
+        return Ok(into_feed_text(body));
     }
-    let mut decoder =
-        flate2::read::MultiGzDecoder::new(body).take(FEED_MAX_DOWNLOAD_BYTES as u64 + 1);
-    let mut decoded = Vec::new();
-    (&mut decoder)
+    inflate_feed(flate2::read::MultiGzDecoder::new(body.as_slice()))
+}
+
+fn inflate_feed(reader: impl Read) -> Result<String, String> {
+    let mut limited = reader.take(FEED_MAX_DECODED_BYTES as u64 + 1);
+    let mut decoded = Vec::with_capacity(FEED_PREFIX_PROBE_BYTES);
+    (&mut limited)
         .take(FEED_PREFIX_PROBE_BYTES as u64)
         .read_to_end(&mut decoded)
         .map_err(|_| NOT_CALENDAR.to_string())?;
     if !starts_like_ics(&decoded) {
         return Err(NOT_CALENDAR.to_string());
     }
-    decoder
+    decoded.reserve_exact(FEED_MAX_DECODED_BYTES + 1 - decoded.len());
+    limited
         .read_to_end(&mut decoded)
         .map_err(|_| NOT_CALENDAR.to_string())?;
-    if decoded.len() > FEED_MAX_DOWNLOAD_BYTES {
+    if decoded.len() > FEED_MAX_DECODED_BYTES {
         return Err(TOO_LARGE.to_string());
     }
-    Ok(Cow::Owned(decoded))
+    Ok(into_feed_text(decoded))
 }
 
-fn finish_feed(body: &[u8], today: &str) -> Result<String, String> {
-    let body = decode_feed_body(body)?;
-    let text = String::from_utf8_lossy(&body);
+fn into_feed_text(mut bytes: Vec<u8>) -> String {
+    let mut start = 0;
+    while let Err(error) = std::str::from_utf8(&bytes[start..]) {
+        let bad_start = start + error.valid_up_to();
+        let bad_end = error
+            .error_len()
+            .map_or(bytes.len(), |length| bad_start + length);
+        bytes[bad_start..bad_end].fill(b'?');
+        start = bad_end;
+    }
+    String::from_utf8(bytes).unwrap_or_default()
+}
+
+fn finish_feed(body: Vec<u8>, today: &str) -> Result<String, String> {
+    let text = decode_feed_body(body)?;
     if !is_ics_document(&text) {
         return Err(NOT_CALENDAR.to_string());
     }
@@ -411,7 +427,7 @@ mod tests {
         assert!(body.len() > FEED_MAX_BYTES);
         assert!(body.len() <= FEED_MAX_DOWNLOAD_BYTES);
 
-        let text = finish_feed(body.as_bytes(), "20261212").unwrap();
+        let text = finish_feed(body.into_bytes(), "20261212").unwrap();
 
         assert!(text.len() <= FEED_MAX_BYTES);
         assert!(is_ics_document(&text));
@@ -427,47 +443,119 @@ mod tests {
     fn a_gzip_provider_feed_sent_without_being_asked_is_decoded() {
         assert!(PROVIDER_HOLIDAYS_GZIP.starts_with(&GZIP_MAGIC));
 
-        let text = finish_feed(PROVIDER_HOLIDAYS_GZIP, "20261216").unwrap();
+        let text = finish_feed(PROVIDER_HOLIDAYS_GZIP.to_vec(), "20261216").unwrap();
 
         assert!(is_ics_document(&text));
         assert!(text.contains("X-WR-CALNAME:US Holidays\r\n"));
         assert_eq!(text.matches("BEGIN:VEVENT\r\n").count(), 122);
     }
 
-    #[test]
-    fn a_gzip_body_that_expands_past_the_download_cap_is_rejected() {
-        use std::io::Write;
+    struct CountingReader<R> {
+        inner: R,
+        read: std::rc::Rc<std::cell::Cell<usize>>,
+    }
 
-        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
-        encoder.write_all(b"BEGIN:VCALENDAR\r\n").unwrap();
-        let filler = vec![b'A'; 1024 * 1024];
-        for _ in 0..(FEED_MAX_DOWNLOAD_BYTES / filler.len() + 1) {
-            encoder.write_all(&filler).unwrap();
+    impl<R: Read> Read for CountingReader<R> {
+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+            let count = self.inner.read(buf)?;
+            self.read.set(self.read.get() + count);
+            Ok(count)
         }
-        let bomb = encoder.finish().unwrap();
+    }
 
-        assert_eq!(decode_feed_body(&bomb), Err(TOO_LARGE.to_string()));
-        assert_eq!(finish_feed(&bomb, "20261216"), Err(TOO_LARGE.to_string()));
+    fn counting(
+        prefix: &'static [u8],
+        filler: u8,
+        length: u64,
+    ) -> (impl Read, std::rc::Rc<std::cell::Cell<usize>>) {
+        let read = std::rc::Rc::new(std::cell::Cell::new(0));
+        let reader = CountingReader {
+            inner: prefix.chain(std::io::repeat(filler).take(length)),
+            read: read.clone(),
+        };
+        (reader, read)
+    }
+
+    fn gzip_of(prefix: &[u8], filler: u8, length: usize) -> Vec<u8> {
+        use std::io::Write;
+        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
+        encoder.write_all(prefix).unwrap();
+        let chunk = vec![filler; 1024 * 1024];
+        for _ in 0..length / chunk.len() {
+            encoder.write_all(&chunk).unwrap();
+        }
+        encoder.finish().unwrap()
     }
 
     #[test]
-    fn a_gzip_body_that_inflates_to_non_calendar_bytes_stops_at_the_first_bytes() {
+    fn a_gzip_body_that_expands_past_the_decoded_cap_is_rejected() {
+        let bomb = gzip_of(b"BEGIN:VCALENDAR\r\n", b'A', 2 * FEED_MAX_DECODED_BYTES);
+        assert!(bomb.len() < FEED_MAX_DECODED_BYTES / 100);
+
+        assert_eq!(decode_feed_body(bomb.clone()), Err(TOO_LARGE.to_string()));
+        assert_eq!(finish_feed(bomb, "20261216"), Err(TOO_LARGE.to_string()));
+    }
+
+    #[test]
+    fn a_feed_that_decodes_to_twelve_megabytes_is_rejected() {
+        let body = gzip_of(b"BEGIN:VCALENDAR\r\n", b'A', 12 * 1024 * 1024);
+
+        assert_eq!(decode_feed_body(body), Err(TOO_LARGE.to_string()));
+    }
+
+    #[test]
+    fn inflating_a_calendar_shaped_bomb_stops_reading_at_the_decoded_cap() {
+        let (reader, read) = counting(b"BEGIN:VCALENDAR\r\n", b'A', 64 * 1024 * 1024);
+
+        assert_eq!(inflate_feed(reader), Err(TOO_LARGE.to_string()));
+        assert!(read.get() <= FEED_MAX_DECODED_BYTES + 1);
+    }
+
+    #[test]
+    fn inflating_non_calendar_bytes_stops_after_the_first_bytes() {
+        let (reader, read) = counting(b"", 0xff, 64 * 1024 * 1024);
+
+        assert_eq!(inflate_feed(reader), Err(NOT_CALENDAR.to_string()));
+        assert!(read.get() <= FEED_PREFIX_PROBE_BYTES);
+    }
+
+    #[test]
+    fn a_gzip_body_that_inflates_to_non_calendar_bytes_is_rejected() {
+        let bomb = gzip_of(b"", 0xff, 2 * FEED_MAX_DECODED_BYTES);
+
+        assert_eq!(decode_feed_body(bomb), Err(NOT_CALENDAR.to_string()));
+    }
+
+    #[test]
+    fn a_real_feed_size_fits_under_the_decoded_cap() {
         use std::io::Write;
+        let body = private_feed_fixture();
+        assert!(body.len() < FEED_MAX_DECODED_BYTES);
+        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+        encoder.write_all(body.as_bytes()).unwrap();
 
-        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
-        let filler = vec![0xffu8; 1024 * 1024];
-        for _ in 0..(FEED_MAX_DOWNLOAD_BYTES / filler.len()) {
-            encoder.write_all(&filler).unwrap();
-        }
-        let bomb = encoder.finish().unwrap();
+        let text = finish_feed(encoder.finish().unwrap(), "20261212").unwrap();
 
-        assert_eq!(decode_feed_body(&bomb), Err(NOT_CALENDAR.to_string()));
+        assert!(text.contains("UID:next@example.com\r\n"));
+    }
+
+    #[test]
+    fn invalid_text_is_repaired_in_the_same_buffer() {
+        let mut bytes = b"BEGIN:VCALENDAR\r\nSUMMARY:caf".to_vec();
+        bytes.extend_from_slice(&[0xe9, 0xff, 0xc3]);
+        bytes.extend_from_slice(b" \xe2\x80\x99\r\nEND:VCALENDAR\r\n");
+        let buffer = bytes.as_ptr();
+
+        let text = into_feed_text(bytes);
+
+        assert_eq!(text.as_ptr(), buffer);
+        assert!(text.contains("SUMMARY:caf??? \u{2019}\r\n"));
     }
 
     #[test]
     fn a_non_calendar_body_is_still_rejected() {
         assert_eq!(
-            finish_feed(b"<html>sign in</html>", "20261212"),
+            finish_feed(b"<html>sign in</html>".to_vec(), "20261212"),
             Err(NOT_CALENDAR.to_string())
         );
     }

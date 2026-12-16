@@ -12182,7 +12182,7 @@ export const tr = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster, {{ name }} adresine ulaşamıyor. URL'yi kontrol edip tekrar deneyin.",
     ie_sub_failed_invalid_url:
       "Aster, {{ name }} için URL'yi kullanamıyor. https:// veya webcal:// ile başlayan herkese açık bir takvim bağlantısı kullanın.",
     ie_sub_failed_not_calendar:

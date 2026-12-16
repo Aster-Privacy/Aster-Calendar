@@ -218,6 +218,7 @@ describe("a failed subscription says why", () => {
       "not_calendar",
       "too_large",
       "rate_limited",
+      "unreachable",
     ] as const) {
       const key = feed_module
         .feed_failure_message_key(reason)
@@ -226,6 +227,17 @@ describe("a failed subscription says why", () => {
       expect(table[key]).toContain("{{ name }}");
       expect(table[key]).not.toBe(english[key]);
     }
+  });
+
+  it("words the Polish rate-limit message for refresh as well as add", async () => {
+    const { pl } = (await import("@/lib/i18n/translations/pl.ts")) as {
+      pl: { calendar: Record<string, string> };
+    };
+    const key = feed_module
+      .feed_failure_message_key("rate_limited")
+      .replace("calendar.", "");
+
+    expect(pl.calendar[key]).not.toMatch(/doda/i);
   });
 
   it("keeps the failure toast up long enough to read", () => {

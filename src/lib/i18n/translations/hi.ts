@@ -11532,7 +11532,7 @@ export const hi = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster, {{ name }} तक नहीं पहुंच पा रहा है। URL जांचें और फिर से कोशिश करें।",
     ie_sub_failed_invalid_url:
       "Aster, {{ name }} के URL का उपयोग नहीं कर सकता। https:// या webcal:// से शुरू होने वाला सार्वजनिक कैलेंडर लिंक इस्तेमाल करें।",
     ie_sub_failed_not_calendar:

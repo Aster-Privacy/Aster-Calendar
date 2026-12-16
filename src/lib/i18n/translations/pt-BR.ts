@@ -11827,7 +11827,7 @@ export const pt_br = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "O Aster não consegue acessar {{ name }}. Verifique a URL e tente novamente.",
     ie_sub_failed_invalid_url:
       "O Aster não consegue usar a URL de {{ name }}. Use um link público de calendário que comece com https:// ou webcal://.",
     ie_sub_failed_not_calendar:

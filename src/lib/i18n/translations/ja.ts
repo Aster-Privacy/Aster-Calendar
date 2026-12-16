@@ -12047,7 +12047,7 @@ export const ja = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "{{ name }} に接続できません。URL を確認して、もう一度お試しください。",
     ie_sub_failed_invalid_url:
       "{{ name }} の URL を使用できません。https:// または webcal:// で始まる公開カレンダーのリンクを使用してください。",
     ie_sub_failed_not_calendar:

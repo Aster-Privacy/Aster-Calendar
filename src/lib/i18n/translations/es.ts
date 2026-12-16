@@ -12345,7 +12345,7 @@ export const es = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster no puede conectar con {{ name }}. Comprueba la URL e inténtalo de nuevo.",
     ie_sub_failed_invalid_url:
       "Aster no puede usar la URL de {{ name }}. Usa un enlace de calendario público que empiece por https:// o webcal://.",
     ie_sub_failed_not_calendar:

@@ -12531,7 +12531,7 @@ export const ru = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster не удаётся подключиться к «{{ name }}». Проверьте URL и попробуйте снова.",
     ie_sub_failed_invalid_url:
       "Aster не может использовать URL календаря «{{ name }}». Укажите публичную ссылку на календарь, которая начинается с https:// или webcal://.",
     ie_sub_failed_not_calendar:

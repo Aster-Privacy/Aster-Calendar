@@ -12579,7 +12579,7 @@ export const pl = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster nie może połączyć się z kalendarzem {{ name }}. Sprawdź adres URL i spróbuj ponownie.",
     ie_sub_failed_invalid_url:
       "Aster nie może użyć adresu URL kalendarza {{ name }}. Użyj publicznego linku do kalendarza, który zaczyna się od https:// lub webcal://.",
     ie_sub_failed_not_calendar:
@@ -12587,7 +12587,7 @@ export const pl = {
     ie_sub_failed_too_large:
       "Kalendarz {{ name }} ma zbyt wiele wydarzeń, aby go wczytać.",
     ie_sub_failed_rate_limited:
-      "Aster sprawdza teraz zbyt wiele kalendarzy. Spróbuj ponownie dodać {{ name }} za kilka minut.",
+      "Aster sprawdza teraz zbyt wiele kalendarzy. Spróbuj ponownie za kilka minut, aby wczytać kalendarz {{ name }}.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

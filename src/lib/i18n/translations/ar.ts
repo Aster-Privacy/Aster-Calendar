@@ -12055,7 +12055,7 @@ export const ar = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "يتعذر على Aster الوصول إلى {{ name }}. تحقق من عنوان URL وحاول مجددًا.",
     ie_sub_failed_invalid_url:
       "لا يمكن لـ Aster استخدام عنوان URL الخاص بـ {{ name }}. استخدم رابط تقويم عامًا يبدأ بـ https:// أو webcal://.",
     ie_sub_failed_not_calendar:

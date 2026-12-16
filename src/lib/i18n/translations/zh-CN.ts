@@ -10972,7 +10972,7 @@ export const zh_CN = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster 无法连接到 {{ name }}。请检查 URL，然后重试。",
     ie_sub_failed_invalid_url:
       "Aster 无法使用 {{ name }} 的 URL。请使用以 https:// 或 webcal:// 开头的公开日历链接。",
     ie_sub_failed_not_calendar:
