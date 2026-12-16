@@ -1377,11 +1377,11 @@ export const pl = {
     recover_data_no_match:
       "To hasło nie odblokowało żadnych danych. Spróbuj innego wcześniejszego hasła.",
     recover_data_code_description:
-      "Aby odblokować pocztę sprzed resetowania hasła, wpisz jeden z kodów odzyskiwania zapisanych przed resetowaniem.",
+      "Aby odblokować dane kalendarza sprzed resetowania hasła, wpisz jeden z kodów odzyskiwania zapisanych przed resetowaniem.",
     recover_data_code_no_match:
       "Ten kod nie odblokował żadnych danych. Wpisz kod zapisany przed resetowaniem.",
     recover_data_partial:
-      "Część wcześniejszej poczty jest odblokowana. Aby odblokować resztę, wpisz poprzednie hasło.",
+      "Część wcześniejszych danych kalendarza jest odblokowana. Aby odblokować resztę, wpisz poprzednie hasło.",
     recover_data_password_partial:
       "Część starszych danych jest odblokowana. Aby odblokować resztę, spróbuj innego poprzedniego hasła, kodu odzyskiwania lub pliku klucza.",
     recover_data_rate_limited:
@@ -1390,7 +1390,7 @@ export const pl = {
       "Nie udało się odblokować części danych. Sprawdź połączenie i spróbuj ponownie.",
     recover_data_key_file_label: "Plik klucza",
     recover_data_key_file_description:
-      "Aby odblokować starsze wiadomości kluczem prywatnym wyeksportowanym z Aster, wybierz plik .asc. Aby odblokować także wiadomości zaszyfrowane PGP, wpisz hasło, które miało Twoje konto w chwili eksportu klucza.",
+      "Aby odblokować starsze dane kalendarza kluczem prywatnym wyeksportowanym z Aster, wybierz plik .asc.",
     recover_data_choose_file: "Wybierz plik",
     recover_data_key_file_password: "Hasło przy eksporcie (opcjonalnie)",
     recover_data_key_file_invalid:
@@ -11641,6 +11641,8 @@ export const pl = {
     unreadable_remove_title: "Usunąć nieczytelne kalendarze ({{count}})?",
     unreadable_remove_title_one: "Usunąć {{count}} nieczytelny kalendarz?",
     unreadable_remove_message: "Twoje obecne klucze nie mogą otworzyć tych kalendarzy ani ich wydarzeń, więc usunięcie jest trwałe. Pozostałe kalendarze się nie zmienią, a wydarzenia możesz potem zaimportować ponownie.",
+    unreadable_remove_recoverable_message:
+      "Nadal możesz otworzyć te kalendarze poprzednim hasłem, kodem odzyskiwania lub plikiem klucza sprzed resetowania. Jeśli je usuniesz, nie odzyskasz ich. Pozostałe kalendarze się nie zmienią, a jeśli nie zostanie żaden, dostaniesz nowy, pusty kalendarz.",
     unreadable_remove_confirm: "Usuń",
     unreadable_removed: "Usunięto nieczytelne kalendarze: {{count}}",
     unreadable_removed_one: "Usunięto {{count}} nieczytelny kalendarz",

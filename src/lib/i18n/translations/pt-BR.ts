@@ -1253,11 +1253,11 @@ export const pt_br = {
     recover_data_no_match:
       "Essa senha não desbloqueou nenhum dado. Tente outra senha anterior.",
     recover_data_code_description:
-      "Para desbloquear e-mails anteriores a uma redefinição de senha, digite um dos códigos de recuperação que você salvou antes da redefinição.",
+      "Para desbloquear dados da agenda anteriores a uma redefinição de senha, digite um dos códigos de recuperação que você salvou antes da redefinição.",
     recover_data_code_no_match:
       "Esse código não desbloqueou nenhum dado. Digite um código que você salvou antes da redefinição.",
     recover_data_partial:
-      "Parte dos seus e-mails anteriores está desbloqueada. Para desbloquear o restante, digite sua senha anterior.",
+      "Parte dos dados anteriores da sua agenda está desbloqueada. Para desbloquear o restante, digite sua senha anterior.",
     recover_data_password_partial:
       "Parte dos seus dados antigos está desbloqueada. Para desbloquear o restante, tente outra senha anterior, um código de recuperação ou um arquivo de chave.",
     recover_data_rate_limited:
@@ -1266,7 +1266,7 @@ export const pt_br = {
       "Não foi possível desbloquear alguns dados. Verifique sua conexão e tente novamente.",
     recover_data_key_file_label: "Arquivo de chave",
     recover_data_key_file_description:
-      "Para desbloquear e-mails antigos com uma chave privada que você exportou do Aster, escolha o arquivo .asc. Para desbloquear também e-mails criptografados com PGP, digite a senha que sua conta tinha quando você exportou a chave.",
+      "Para desbloquear dados antigos da agenda com uma chave privada que você exportou do Aster, escolha o arquivo .asc.",
     recover_data_choose_file: "Escolher arquivo",
     recover_data_key_file_password: "Senha na exportação (opcional)",
     recover_data_key_file_invalid:
@@ -11199,6 +11199,8 @@ export const pt_br = {
     unreadable_remove_title: "Remover {{count}} agendas ilegíveis?",
     unreadable_remove_title_one: "Remover {{count}} agenda ilegível?",
     unreadable_remove_message: "Suas chaves atuais não conseguem abrir essas agendas nem os eventos delas, então a remoção é permanente. Suas outras agendas continuam como estão, e você pode importar seus eventos de novo depois.",
+    unreadable_remove_recoverable_message:
+      "Você ainda pode abrir essas agendas com sua senha anterior, um código de recuperação ou um arquivo de chave de antes da redefinição. Se você removê-las, não poderá recuperá-las. Suas outras agendas continuam como estão e, se não sobrar nenhuma, você recebe uma agenda nova e vazia.",
     unreadable_remove_confirm: "Remover",
     unreadable_removed: "{{count}} agendas ilegíveis removidas",
     unreadable_removed_one: "{{count}} agenda ilegível removida",

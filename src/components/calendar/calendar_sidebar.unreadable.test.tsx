@@ -36,11 +36,13 @@ const show_toast = vi.fn();
 const preferences_state: Record<string, unknown> = {};
 const remove_unreadable = vi.fn();
 const retry_decrypts = vi.fn();
+const dismiss_notice = vi.fn();
 const unreadable_state = {
   count: 3,
   loading: false,
   ready: true,
   restorable: false,
+  dismissed: false,
 };
 
 vi.mock("@/contexts/preferences_context", () => ({
@@ -100,6 +102,10 @@ vi.mock("@/components/calendar/use_unreadable_calendars", () => ({
     restorable: unreadable_state.restorable,
     account_id: "account-1",
   }),
+  use_unreadable_notice_dismissal: () => ({
+    dismissed: unreadable_state.dismissed,
+    dismiss: dismiss_notice,
+  }),
 }));
 
 vi.mock("@/components/common/recover_data_modal", () => ({
@@ -111,15 +117,18 @@ vi.mock("@/components/modals/confirmation_modal", () => ({
   ConfirmationModal: ({
     is_open,
     title,
+    message,
     on_confirm,
   }: {
     is_open: boolean;
     title: string;
+    message: string;
     on_confirm: () => void;
   }) =>
     is_open ? (
       <div data-testid="confirm-modal">
         <span>{title}</span>
+        <span data-testid="confirm-modal-message">{message}</span>
         <button data-testid="confirm-modal-ok" type="button" onClick={on_confirm}>
           ok
         </button>
@@ -285,8 +294,10 @@ beforeEach(() => {
   unreadable_state.loading = false;
   unreadable_state.ready = true;
   unreadable_state.restorable = false;
+  unreadable_state.dismissed = false;
   remove_unreadable.mockReset();
   retry_decrypts.mockReset();
+  dismiss_notice.mockReset();
 });
 
 afterEach(() => {
@@ -297,11 +308,10 @@ afterEach(() => {
 });
 
 describe("CalendarSidebar unreadable calendars", () => {
-  it("offers recovery instead of removal when an earlier key set can be restored", () => {
+  it("offers recovery when an earlier key set can be restored", () => {
     unreadable_state.restorable = true;
     render([]);
 
-    expect(find("calendar-sidebar-unreadable-remove")).toBeNull();
     expect(find("calendar-sidebar-unreadable-recover")).not.toBeNull();
 
     act(() => find("calendar-sidebar-unreadable-recover")!.click());
@@ -310,12 +320,55 @@ describe("CalendarSidebar unreadable calendars", () => {
     expect(remove_unreadable).not.toHaveBeenCalled();
   });
 
-  it("offers recovery for partly unreadable calendars when keys can be restored", () => {
+  it("lets you remove recoverable calendars after a warning", async () => {
+    unreadable_state.restorable = true;
+    render([]);
+
+    act(() => find("calendar-sidebar-unreadable-remove")!.click());
+
+    expect(find("confirm-modal-message")!.textContent).toBe(
+      "calendar.unreadable_remove_recoverable_message",
+    );
+    expect(remove_unreadable).not.toHaveBeenCalled();
+
+    await act(async () => {
+      find("confirm-modal-ok")!.click();
+    });
+
+    expect(remove_unreadable).toHaveBeenCalledWith({
+      include_recoverable: true,
+    });
+  });
+
+  it("offers recovery and removal for partly unreadable calendars when keys can be restored", () => {
     unreadable_state.restorable = true;
     render([CALENDAR]);
 
-    expect(find("calendar-sidebar-unreadable-partial-remove")).toBeNull();
+    expect(find("calendar-sidebar-unreadable-partial-remove")).not.toBeNull();
     expect(find("calendar-sidebar-unreadable-partial-recover")).not.toBeNull();
+  });
+
+  it("dismisses the unreadable notice", () => {
+    render([]);
+
+    act(() => find("calendar-sidebar-unreadable-dismiss")!.click());
+
+    expect(dismiss_notice).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows the regular empty state once the notice is dismissed", () => {
+    unreadable_state.dismissed = true;
+    render([]);
+
+    expect(find("calendar-sidebar-unreadable")).toBeNull();
+    expect(find("calendar-sidebar-empty")).not.toBeNull();
+  });
+
+  it("hides the partial notice once it is dismissed", () => {
+    unreadable_state.dismissed = true;
+    render([CALENDAR]);
+
+    expect(find("calendar-sidebar-unreadable-partial")).toBeNull();
   });
 
   it("hides the unreadable notice while the account keys are loading", () => {
@@ -363,7 +416,9 @@ describe("CalendarSidebar unreadable calendars", () => {
       find("confirm-modal-ok")!.click();
     });
 
-    expect(remove_unreadable).toHaveBeenCalledTimes(1);
+    expect(remove_unreadable).toHaveBeenCalledWith({
+      include_recoverable: false,
+    });
   });
 
   it("keeps each action label on one line on narrow screens", () => {
@@ -372,7 +427,7 @@ describe("CalendarSidebar unreadable calendars", () => {
     const notice = find("calendar-sidebar-unreadable-partial")!;
     const buttons = Array.from(notice.querySelectorAll("button"));
 
-    expect(buttons).toHaveLength(2);
+    expect(buttons).toHaveLength(3);
     for (const button of buttons) {
       expect(button.className).toContain("whitespace-nowrap");
     }

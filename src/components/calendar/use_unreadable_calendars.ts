@@ -25,6 +25,7 @@ import { use_auth_safe } from "@/contexts/auth/use_auth_hook";
 import { ignore_error } from "@/lib/ignore_error";
 import { use_i18n } from "@/lib/i18n/context";
 import {
+  type RemoveUnreadableOptions,
   remove_unreadable_calendars,
   remove_unreadable_events,
 } from "@/services/api/calendar";
@@ -33,6 +34,12 @@ import {
   subscribe_calendar_sync,
 } from "@/services/calendar/sync_engine";
 import { restorable_key_set_count } from "@/services/calendar/restorable_keys";
+import {
+  UNREADABLE_NOTICE_CHANGED_EVENT,
+  dismiss_unreadable_notice,
+  is_unreadable_notice_dismissed,
+  unreadable_notice_signature,
+} from "@/services/calendar/unreadable_notice_dismissal";
 import { LOCKED_DATA_CHANGED_EVENT } from "@/services/locked_sent_mail_store";
 
 export function use_unreadable_calendar_count(): number {
@@ -190,17 +197,75 @@ export function use_retry_calendar_decrypts(): {
   return { is_retrying, retry };
 }
 
+function current_unreadable_signature(): string {
+  return unreadable_notice_signature(
+    calendar_sync_engine.unreadable_calendar_rows().map((row) => row.id),
+    calendar_sync_engine.unreadable_event_rows().map((row) => row.id),
+  );
+}
+
+export function use_unreadable_notice_dismissal(): {
+  dismissed: boolean;
+  dismiss: () => void;
+} {
+  const auth = use_auth_safe();
+  const account_id = auth?.user?.id ?? null;
+  const read_dismissed = useCallback(
+    () =>
+      is_unreadable_notice_dismissed(
+        account_id,
+        current_unreadable_signature(),
+      ),
+    [account_id],
+  );
+  const [dismissed, set_dismissed] = useState(read_dismissed);
+
+  useEffect(() => {
+    const sync_dismissed = () => set_dismissed(read_dismissed());
+
+    sync_dismissed();
+    window.addEventListener(UNREADABLE_NOTICE_CHANGED_EVENT, sync_dismissed);
+    const unsubscribe = subscribe_calendar_sync(sync_dismissed);
+
+    return () => {
+      window.removeEventListener(
+        UNREADABLE_NOTICE_CHANGED_EVENT,
+        sync_dismissed,
+      );
+      unsubscribe();
+    };
+  }, [read_dismissed]);
+
+  const dismiss = useCallback(() => {
+    dismiss_unreadable_notice(account_id, current_unreadable_signature());
+  }, [account_id]);
+
+  return { dismissed, dismiss };
+}
+
 export function use_remove_unreadable_calendars(): {
   is_removing: boolean;
-  remove: () => Promise<void>;
+  remove: (options?: RemoveUnreadableOptions) => Promise<void>;
 } {
   const { t } = use_i18n();
   const [is_removing, set_is_removing] = useState(false);
 
-  const remove = useCallback(async () => {
+  const remove = useCallback(async (options: RemoveUnreadableOptions = {}) => {
     set_is_removing(true);
     try {
-      const { outcome, removed } = await remove_unreadable_calendars();
+      const { outcome, removed } = await remove_unreadable_calendars(options);
+
+      if (
+        outcome === "removed" &&
+        calendar_sync_engine.unreadable_event_rows().length > 0
+      ) {
+        await remove_unreadable_events(options).catch((caught) =>
+          ignore_error(
+            "calendar/use_unreadable_calendars:remove_leftover_events",
+            caught,
+          ),
+        );
+      }
 
       if (outcome === "removed") {
         show_toast(

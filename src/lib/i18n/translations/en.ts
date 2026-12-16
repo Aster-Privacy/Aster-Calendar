@@ -1371,11 +1371,11 @@ export const en: Translations = {
     recover_data_no_match:
       "That password didn't unlock any data. Try another previous password.",
     recover_data_code_description:
-      "To unlock mail from before a password reset, enter one of the recovery codes you saved before the reset.",
+      "To unlock calendar data from before a password reset, enter one of the recovery codes you saved before the reset.",
     recover_data_code_no_match:
       "That code didn't unlock any data. Enter a code you saved before the reset.",
     recover_data_partial:
-      "Some of your earlier mail is unlocked. To unlock the rest, enter your previous password.",
+      "Some of your earlier calendar data is unlocked. To unlock the rest, enter your previous password.",
     recover_data_password_partial:
       "Some of your older data is unlocked. To unlock the rest, try another previous password, a recovery code, or a key file.",
     recover_data_rate_limited:
@@ -1384,7 +1384,7 @@ export const en: Translations = {
       "Some data couldn't be unlocked. Check your connection and try again.",
     recover_data_key_file_label: "Key file",
     recover_data_key_file_description:
-      "To unlock older mail with a private key you exported from Aster, choose the .asc file. To also unlock PGP-encrypted mail, enter the password your account had when you exported the key.",
+      "To unlock older calendar data with a private key you exported from Aster, choose the .asc file.",
     recover_data_choose_file: "Choose file",
     recover_data_key_file_password: "Password at export (optional)",
     recover_data_key_file_invalid:
@@ -11121,6 +11121,8 @@ export const en: Translations = {
     unreadable_remove_title: "Remove {{count}} unreadable calendars?",
     unreadable_remove_title_one: "Remove {{count}} unreadable calendar?",
     unreadable_remove_message: "Your current keys can't open these calendars or their events, so removing them is permanent. Your other calendars stay as they are, and you can import your events again afterward.",
+    unreadable_remove_recoverable_message:
+      "You can still open these calendars with your previous password, a recovery code, or a key file from before the reset. If you remove them instead, you can't get them back. Your other calendars stay as they are, and if none are left, you get a new, empty calendar.",
     unreadable_remove_confirm: "Remove",
     unreadable_removed: "Removed {{count}} unreadable calendars",
     unreadable_removed_one: "Removed {{count}} unreadable calendar",

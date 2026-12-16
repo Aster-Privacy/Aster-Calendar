@@ -1282,11 +1282,11 @@ export const de = {
     recover_data_no_match:
       "Mit diesem Passwort wurden keine Daten entsperrt. Versuchen Sie ein anderes früheres Passwort.",
     recover_data_code_description:
-      "Um E-Mails aus der Zeit vor einer Passwortzurücksetzung zu entsperren, geben Sie einen der Wiederherstellungscodes ein, die Sie vor der Zurücksetzung gespeichert haben.",
+      "Um Kalenderdaten aus der Zeit vor einer Passwortzurücksetzung zu entsperren, geben Sie einen der Wiederherstellungscodes ein, die Sie vor der Zurücksetzung gespeichert haben.",
     recover_data_code_no_match:
       "Dieser Code hat keine Daten entsperrt. Geben Sie einen Code ein, den Sie vor der Zurücksetzung gespeichert haben.",
     recover_data_partial:
-      "Ein Teil Ihrer früheren E-Mails ist entsperrt. Um den Rest zu entsperren, geben Sie Ihr vorheriges Passwort ein.",
+      "Ein Teil Ihrer früheren Kalenderdaten ist entsperrt. Um den Rest zu entsperren, geben Sie Ihr vorheriges Passwort ein.",
     recover_data_password_partial:
       "Ein Teil Ihrer älteren Daten ist entsperrt. Um den Rest zu entsperren, versuchen Sie ein anderes früheres Passwort, einen Wiederherstellungscode oder eine Schlüsseldatei.",
     recover_data_rate_limited:
@@ -1295,7 +1295,7 @@ export const de = {
       "Einige Daten konnten nicht entsperrt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     recover_data_key_file_label: "Schlüsseldatei",
     recover_data_key_file_description:
-      "Um ältere E-Mails mit einem aus Aster exportierten privaten Schlüssel zu entsperren, wählen Sie die .asc-Datei aus. Um auch PGP-verschlüsselte E-Mails zu entsperren, geben Sie das Passwort ein, das Ihr Konto beim Export des Schlüssels hatte.",
+      "Um ältere Kalenderdaten mit einem aus Aster exportierten privaten Schlüssel zu entsperren, wählen Sie die .asc-Datei aus.",
     recover_data_choose_file: "Datei auswählen",
     recover_data_key_file_password: "Passwort beim Export (optional)",
     recover_data_key_file_invalid:
@@ -11570,6 +11570,8 @@ export const de = {
     unreadable_remove_title: "{{count}} nicht lesbare Kalender entfernen?",
     unreadable_remove_title_one: "{{count}} nicht lesbaren Kalender entfernen?",
     unreadable_remove_message: "Mit deinen aktuellen Schlüsseln lassen sich diese Kalender und ihre Termine nicht öffnen, daher werden sie endgültig entfernt. Deine anderen Kalender bleiben unverändert, und du kannst deine Termine danach erneut importieren.",
+    unreadable_remove_recoverable_message:
+      "Du kannst diese Kalender noch mit deinem vorherigen Passwort, einem Wiederherstellungscode oder einer Schlüsseldatei von vor der Zurücksetzung öffnen. Wenn du sie stattdessen entfernst, kannst du sie nicht wiederherstellen. Deine anderen Kalender bleiben unverändert, und wenn keiner übrig bleibt, erhältst du einen neuen, leeren Kalender.",
     unreadable_remove_confirm: "Entfernen",
     unreadable_removed: "{{count}} nicht lesbare Kalender entfernt",
     unreadable_removed_one: "{{count}} nicht lesbarer Kalender entfernt",

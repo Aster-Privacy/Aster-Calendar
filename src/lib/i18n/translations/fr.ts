@@ -1379,11 +1379,11 @@ export const fr = {
     recover_data_no_match:
       "Ce mot de passe n'a déverrouillé aucune donnée. Essayez un autre ancien mot de passe.",
     recover_data_code_description:
-      "Pour déverrouiller les e-mails antérieurs à une réinitialisation du mot de passe, saisissez l'un des codes de récupération que vous avez enregistrés avant la réinitialisation.",
+      "Pour déverrouiller les données de calendrier antérieures à une réinitialisation du mot de passe, saisissez l'un des codes de récupération que vous avez enregistrés avant la réinitialisation.",
     recover_data_code_no_match:
       "Ce code n'a déverrouillé aucune donnée. Saisissez un code que vous avez enregistré avant la réinitialisation.",
     recover_data_partial:
-      "Une partie de vos anciens e-mails est déverrouillée. Pour déverrouiller le reste, saisissez votre ancien mot de passe.",
+      "Une partie de vos anciennes données de calendrier est déverrouillée. Pour déverrouiller le reste, saisissez votre ancien mot de passe.",
     recover_data_password_partial:
       "Une partie de vos anciennes données est déverrouillée. Pour déverrouiller le reste, essayez un autre ancien mot de passe, un code de récupération ou un fichier de clé.",
     recover_data_rate_limited:
@@ -1392,7 +1392,7 @@ export const fr = {
       "Certaines données n'ont pas pu être déverrouillées. Vérifiez votre connexion et réessayez.",
     recover_data_key_file_label: "Fichier de clé",
     recover_data_key_file_description:
-      "Pour déverrouiller d'anciens e-mails avec une clé privée exportée depuis Aster, choisissez le fichier .asc. Pour déverrouiller aussi les e-mails chiffrés avec PGP, saisissez le mot de passe de votre compte au moment de l'exportation de la clé.",
+      "Pour déverrouiller d'anciennes données de calendrier avec une clé privée exportée depuis Aster, choisissez le fichier .asc.",
     recover_data_choose_file: "Choisir un fichier",
     recover_data_key_file_password:
       "Mot de passe lors de l'exportation (facultatif)",
@@ -11557,6 +11557,8 @@ export const fr = {
     unreadable_remove_title: "Supprimer {{count}} calendriers illisibles ?",
     unreadable_remove_title_one: "Supprimer {{count}} calendrier illisible ?",
     unreadable_remove_message: "Vos clés actuelles ne peuvent pas ouvrir ces calendriers ni leurs événements, leur suppression est donc définitive. Vos autres calendriers restent inchangés, et vous pourrez importer à nouveau vos événements ensuite.",
+    unreadable_remove_recoverable_message:
+      "Vous pouvez encore ouvrir ces calendriers avec votre ancien mot de passe, un code de récupération ou un fichier de clé d'avant la réinitialisation. Si vous les supprimez, vous ne pourrez plus les récupérer. Vos autres calendriers restent inchangés et, s'il n'en reste aucun, vous obtenez un nouveau calendrier vide.",
     unreadable_remove_confirm: "Supprimer",
     unreadable_removed: "{{count}} calendriers illisibles supprimés",
     unreadable_removed_one: "{{count}} calendrier illisible supprimé",

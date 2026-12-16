@@ -72,6 +72,7 @@ import {
   use_restorable_calendar_keys,
   use_retry_calendar_decrypts,
   use_unreadable_calendar_count,
+  use_unreadable_notice_dismissal,
 } from "@/components/calendar/use_unreadable_calendars";
 import { RecoverDataModal } from "@/components/common/recover_data_modal";
 import { NoCalendarsIllustration } from "@/components/calendar/illustrations/calendar_illustrations";
@@ -219,8 +220,12 @@ export function CalendarSidebar({
   const unreadable_calendar_count = use_unreadable_calendar_count();
   const { loading: account_keys_loading, ready: account_keys_ready } =
     use_account_keys_state();
-  const show_unreadable_calendars =
+  const { dismissed: unreadable_notice_dismissed, dismiss: dismiss_unreadable } =
+    use_unreadable_notice_dismissal();
+  const has_unreadable_calendars =
     !account_keys_loading && unreadable_calendar_count > 0;
+  const show_unreadable_calendars =
+    has_unreadable_calendars && !unreadable_notice_dismissed;
   const { is_retrying: is_retrying_decrypts, retry: retry_decrypts } =
     use_retry_calendar_decrypts();
   const { is_removing: is_removing_unreadable, remove: remove_unreadable } =
@@ -228,11 +233,11 @@ export function CalendarSidebar({
   const [is_remove_unreadable_open, set_is_remove_unreadable_open] =
     useState(false);
   const { restorable: has_restorable_keys, account_id: recover_account_id } =
-    use_restorable_calendar_keys(show_unreadable_calendars);
+    use_restorable_calendar_keys(has_unreadable_calendars);
   const [is_recover_open, set_is_recover_open] = useState(false);
   const confirm_remove_unreadable = () => {
     set_is_remove_unreadable_open(false);
-    void remove_unreadable();
+    void remove_unreadable({ include_recoverable: has_restorable_keys });
   };
   const reduce_motion = use_should_reduce_motion();
   const [mini_anchor, set_mini_anchor] = useState<Date | null>(null);
@@ -1677,7 +1682,7 @@ export function CalendarSidebar({
                             {t("calendar.unreadable_recover_action")}
                           </Button>
                         )}
-                        {account_keys_ready && !has_restorable_keys && (
+                        {account_keys_ready && (
                           <Button
                             className="whitespace-nowrap"
                             data-testid="calendar-sidebar-unreadable-remove"
@@ -1691,6 +1696,18 @@ export function CalendarSidebar({
                             {t("calendar.unreadable_remove_action")}
                           </Button>
                         )}
+                        <Button
+                          className="whitespace-nowrap"
+                          data-testid="calendar-sidebar-unreadable-dismiss"
+                          disabled={
+                            is_retrying_decrypts || is_removing_unreadable
+                          }
+                          size="sm"
+                          variant="ghost"
+                          onClick={dismiss_unreadable}
+                        >
+                          {t("common.dismiss")}
+                        </Button>
                       </div>
                     }
                     body={t(
@@ -1743,7 +1760,7 @@ export function CalendarSidebar({
                           {t("calendar.unreadable_recover_action")}
                         </Button>
                       )}
-                      {account_keys_ready && !has_restorable_keys && (
+                      {account_keys_ready && (
                         <Button
                           className="whitespace-nowrap"
                           data-testid="calendar-sidebar-unreadable-partial-remove"
@@ -1757,12 +1774,25 @@ export function CalendarSidebar({
                           {t("calendar.unreadable_remove_action")}
                         </Button>
                       )}
+                      <Button
+                        className="whitespace-nowrap"
+                        data-testid="calendar-sidebar-unreadable-partial-dismiss"
+                        disabled={
+                          is_retrying_decrypts || is_removing_unreadable
+                        }
+                        size="sm"
+                        variant="ghost"
+                        onClick={dismiss_unreadable}
+                      >
+                        {t("common.dismiss")}
+                      </Button>
                     </div>
                   </div>
                 )}
               {calendars.length === 0 &&
                 !is_collapsed &&
-                unreadable_calendar_count === 0 && (
+                (unreadable_calendar_count === 0 ||
+                  (has_unreadable_calendars && unreadable_notice_dismissed)) && (
                   <CalendarEmptyState
                     action={
                       <Button
@@ -1963,9 +1993,12 @@ export function CalendarSidebar({
         confirm_text={t("calendar.unreadable_remove_confirm")}
         is_loading={is_removing_unreadable}
         is_open={is_remove_unreadable_open}
-        message={t("calendar.unreadable_remove_message", {
-          count: unreadable_calendar_count,
-        })}
+        message={t(
+          has_restorable_keys
+            ? "calendar.unreadable_remove_recoverable_message"
+            : "calendar.unreadable_remove_message",
+          { count: unreadable_calendar_count },
+        )}
         on_cancel={() => set_is_remove_unreadable_open(false)}
         on_confirm={confirm_remove_unreadable}
         title={t("calendar.unreadable_remove_title", {

@@ -537,6 +537,7 @@ export interface CalendarTranslations {
   unreadable_remove_title: string;
   unreadable_remove_title_one?: string;
   unreadable_remove_message: string;
+  unreadable_remove_recoverable_message: string;
   unreadable_remove_confirm: string;
   unreadable_removed: string;
   unreadable_removed_one?: string;

@@ -1163,18 +1163,18 @@ export const zh_CN = {
     recover_data_success: "您的较早数据已解锁。",
     recover_data_no_match: "该密码未解锁任何数据。请尝试其他以前的密码。",
     recover_data_code_description:
-      "要解锁密码重置之前的邮件，请输入您在重置前保存的恢复代码之一。",
+      "要解锁密码重置之前的日历数据，请输入您在重置前保存的恢复代码之一。",
     recover_data_code_no_match:
       "该代码未解锁任何数据。请输入您在重置前保存的代码。",
     recover_data_partial:
-      "您之前的部分邮件已解锁。要解锁其余邮件，请输入先前的密码。",
+      "您之前的部分日历数据已解锁。要解锁其余数据，请输入先前的密码。",
     recover_data_password_partial:
       "你的部分较早数据已解锁。要解锁其余数据，请尝试其他以前的密码、恢复代码或密钥文件。",
     recover_data_rate_limited: "尝试次数过多。请等待 30 分钟后重试。",
     recover_data_failed: "部分数据无法解锁。请检查网络连接后重试。",
     recover_data_key_file_label: "密钥文件",
     recover_data_key_file_description:
-      "要使用从 Aster 导出的私钥解锁较早的邮件，请选择 .asc 文件。要同时解锁 PGP 加密的邮件，请输入导出密钥时账户使用的密码。",
+      "要使用从 Aster 导出的私钥解锁较早的日历数据，请选择 .asc 文件。",
     recover_data_choose_file: "选择文件",
     recover_data_key_file_password: "导出时的密码（可选）",
     recover_data_key_file_invalid:
@@ -10128,6 +10128,8 @@ export const zh_CN = {
     unreadable_remove_title: "要移除 {{count}} 个无法读取的日历吗?",
     unreadable_remove_title_one: "要移除 {{count}} 个无法读取的日历吗?",
     unreadable_remove_message: "你当前的密钥无法打开这些日历及其中的活动,因此移除后无法恢复。你的其他日历保持不变,之后你可以重新导入活动。",
+    unreadable_remove_recoverable_message:
+      "你仍可以使用重置前的旧密码、恢复代码或密钥文件打开这些日历。如果改为移除它们,将无法恢复。你的其他日历保持不变;如果一个日历都不剩,你会得到一个新的空日历。",
     unreadable_remove_confirm: "移除",
     unreadable_removed: "已移除 {{count}} 个无法读取的日历",
     unreadable_removed_one: "已移除 {{count}} 个无法读取的日历",

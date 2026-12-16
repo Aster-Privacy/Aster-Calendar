@@ -29,6 +29,7 @@ import {
   use_restorable_calendar_keys,
   use_retry_calendar_decrypts,
   use_unreadable_calendar_count,
+  use_unreadable_notice_dismissal,
 } from "@/components/calendar/use_unreadable_calendars";
 import { RecoverDataModal } from "@/components/common/recover_data_modal";
 import { ConfirmationModal } from "@/components/modals/confirmation_modal";
@@ -51,8 +52,9 @@ export function CalendarLockedState({
   const { is_removing, remove } = use_remove_unreadable_calendars();
   const [is_recover_open, set_is_recover_open] = useState(false);
   const [is_remove_open, set_is_remove_open] = useState(false);
+  const { dismiss } = use_unreadable_notice_dismissal();
   const is_busy = is_retrying || is_removing;
-  const can_remove = !restorable && keys_ready && unreadable_calendar_count > 0;
+  const can_remove = keys_ready && unreadable_calendar_count > 0;
 
   return (
     <>
@@ -100,8 +102,10 @@ export function CalendarLockedState({
             : "calendar.locked_state_body",
         )}
         className={className}
+        close_label={t("common.dismiss")}
         compact={compact}
         data-testid="calendar-locked-state"
+        on_close={dismiss}
         illustration={<NoCalendarsIllustration />}
         title={t("calendar.locked_state_title")}
       />
@@ -117,13 +121,16 @@ export function CalendarLockedState({
         confirm_text={t("calendar.unreadable_remove_confirm")}
         is_loading={is_removing}
         is_open={is_remove_open}
-        message={t("calendar.unreadable_remove_message", {
-          count: unreadable_calendar_count,
-        })}
+        message={t(
+          restorable
+            ? "calendar.unreadable_remove_recoverable_message"
+            : "calendar.unreadable_remove_message",
+          { count: unreadable_calendar_count },
+        )}
         on_cancel={() => set_is_remove_open(false)}
         on_confirm={() => {
           set_is_remove_open(false);
-          void remove();
+          void remove({ include_recoverable: restorable });
         }}
         title={t("calendar.unreadable_remove_title", {
           count: unreadable_calendar_count,
