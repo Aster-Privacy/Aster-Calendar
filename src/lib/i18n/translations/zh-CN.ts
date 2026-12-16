@@ -10974,13 +10974,13 @@ export const zh_CN = {
     ie_sub_refresh_failed:
       "Aster couldn't reach {{ name }}. Check the URL and try again.",
     ie_sub_failed_invalid_url:
-      "Aster can't use the URL for {{ name }}. Use a public calendar link that starts with https:// or webcal://.",
+      "Aster 无法使用 {{ name }} 的 URL。请使用以 https:// 或 webcal:// 开头的公开日历链接。",
     ie_sub_failed_not_calendar:
-      "The link for {{ name }} doesn't return a calendar. Check that it's a public iCal link and try again.",
+      "{{ name }} 的链接没有返回日历。请确认这是公开的 iCal 链接，然后重试。",
     ie_sub_failed_too_large:
-      "{{ name }} has too many events to load.",
+      "{{ name }} 的活动太多，无法加载。",
     ie_sub_failed_rate_limited:
-      "Aster is checking too many calendars right now. Try {{ name }} again in a few minutes.",
+      "Aster 当前正在检查的日历过多。请在几分钟后重试 {{ name }}。",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

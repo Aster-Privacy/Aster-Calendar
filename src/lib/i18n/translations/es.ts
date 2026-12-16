@@ -12347,13 +12347,13 @@ export const es = {
     ie_sub_refresh_failed:
       "Aster couldn't reach {{ name }}. Check the URL and try again.",
     ie_sub_failed_invalid_url:
-      "Aster can't use the URL for {{ name }}. Use a public calendar link that starts with https:// or webcal://.",
+      "Aster no puede usar la URL de {{ name }}. Usa un enlace de calendario público que empiece por https:// o webcal://.",
     ie_sub_failed_not_calendar:
-      "The link for {{ name }} doesn't return a calendar. Check that it's a public iCal link and try again.",
+      "El enlace de {{ name }} no devuelve un calendario. Comprueba que sea un enlace iCal público e inténtalo de nuevo.",
     ie_sub_failed_too_large:
-      "{{ name }} has too many events to load.",
+      "{{ name }} tiene demasiados eventos para cargarlo.",
     ie_sub_failed_rate_limited:
-      "Aster is checking too many calendars right now. Try {{ name }} again in a few minutes.",
+      "Aster está comprobando demasiados calendarios ahora mismo. Vuelve a intentarlo con {{ name }} en unos minutos.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

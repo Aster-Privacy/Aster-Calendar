@@ -119,9 +119,23 @@ export function native_feed_failure(error: unknown): FeedFailureReason {
   return "unreachable";
 }
 
+const FEED_SERVER_CODE_REASONS = new Map<string, FeedFailureReason>([
+  ["FEED_INVALID_URL", "invalid_url"],
+  ["FEED_NOT_CALENDAR", "not_calendar"],
+  ["FEED_TOO_LARGE", "too_large"],
+  ["FEED_UNREACHABLE", "unreachable"],
+]);
+
 export function relay_feed_failure(
   status: number | undefined,
+  server_code?: string,
 ): FeedFailureReason {
+  const coded = server_code ? FEED_SERVER_CODE_REASONS.get(server_code) : undefined;
+
+  if (coded) {
+    return coded;
+  }
+
   if (status === 400 || status === 422) {
     return "invalid_url";
   }
@@ -156,7 +170,9 @@ async function fetch_feed_through_relay(url: string): Promise<FeedLoadResult> {
     );
 
     if (response.data === undefined) {
-      return feed_failed(relay_feed_failure(response.status));
+      return feed_failed(
+        relay_feed_failure(response.status, response.server_code),
+      );
     }
 
     return accept_feed(response.data.ics);

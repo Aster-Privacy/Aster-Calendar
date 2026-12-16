@@ -12334,13 +12334,13 @@ export const nl = {
     ie_sub_refresh_failed:
       "Aster couldn't reach {{ name }}. Check the URL and try again.",
     ie_sub_failed_invalid_url:
-      "Aster can't use the URL for {{ name }}. Use a public calendar link that starts with https:// or webcal://.",
+      "Aster kan de URL voor {{ name }} niet gebruiken. Gebruik een openbare agendalink die begint met https:// of webcal://.",
     ie_sub_failed_not_calendar:
-      "The link for {{ name }} doesn't return a calendar. Check that it's a public iCal link and try again.",
+      "De link voor {{ name }} levert geen agenda op. Controleer of het een openbare iCal-link is en probeer het opnieuw.",
     ie_sub_failed_too_large:
-      "{{ name }} has too many events to load.",
+      "{{ name }} heeft te veel afspraken om te laden.",
     ie_sub_failed_rate_limited:
-      "Aster is checking too many calendars right now. Try {{ name }} again in a few minutes.",
+      "Aster controleert nu te veel agenda's. Probeer {{ name }} over een paar minuten opnieuw.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

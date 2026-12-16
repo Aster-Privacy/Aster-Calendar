@@ -11820,13 +11820,13 @@ export const ko = {
     ie_sub_refresh_failed:
       "Aster couldn't reach {{ name }}. Check the URL and try again.",
     ie_sub_failed_invalid_url:
-      "Aster can't use the URL for {{ name }}. Use a public calendar link that starts with https:// or webcal://.",
+      "{{ name }}의 URL을 사용할 수 없습니다. https:// 또는 webcal://로 시작하는 공개 캘린더 링크를 사용하세요.",
     ie_sub_failed_not_calendar:
-      "The link for {{ name }} doesn't return a calendar. Check that it's a public iCal link and try again.",
+      "{{ name }} 링크가 캘린더를 반환하지 않습니다. 공개 iCal 링크인지 확인한 후 다시 시도하세요.",
     ie_sub_failed_too_large:
-      "{{ name }} has too many events to load.",
+      "{{ name }}에 일정이 너무 많아 불러올 수 없습니다.",
     ie_sub_failed_rate_limited:
-      "Aster is checking too many calendars right now. Try {{ name }} again in a few minutes.",
+      "지금 확인 중인 캘린더가 너무 많습니다. 몇 분 후 {{ name }}을(를) 다시 시도하세요.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

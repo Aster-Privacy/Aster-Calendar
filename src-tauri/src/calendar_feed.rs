@@ -39,6 +39,10 @@ const FEED_TIMEOUT: Duration = Duration::from_secs(25);
 const FEED_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 const FEED_USER_AGENT: &str = "AsterCalendar/1.0";
 const GZIP_MAGIC: [u8; 2] = [0x1f, 0x8b];
+const UTF8_BOM: [u8; 3] = [0xef, 0xbb, 0xbf];
+const FEED_PREFIX_PROBE_BYTES: usize = 4096;
+const NOT_CALENDAR: &str = "response is not a calendar feed";
+const TOO_LARGE: &str = "feed is too large";
 const BLOCKED_HOST_SUFFIXES: [&str; 6] = [
     ".localhost",
     ".local",
@@ -319,20 +323,45 @@ async fn fetch_feed_with(raw: &str, lookup: HostLookup, route: FeedRoute) -> Res
         return Err(LOAD_FAILED.to_string());
     }
     let body = read_capped(response).await?;
-    finish_feed(&body, &today_key())
+    let today = today_key();
+    tokio::task::spawn_blocking(move || finish_feed(&body, &today))
+        .await
+        .map_err(|_| LOAD_FAILED.to_string())?
+}
+
+fn starts_like_ics(head: &[u8]) -> bool {
+    let head = head.strip_prefix(&UTF8_BOM).unwrap_or(head);
+    let start = head
+        .iter()
+        .position(|byte| !byte.is_ascii_whitespace())
+        .unwrap_or(head.len());
+    head[start..]
+        .get(..15)
+        .is_some_and(|word| word.eq_ignore_ascii_case(b"BEGIN:VCALENDAR"))
 }
 
 fn decode_feed_body(body: &[u8]) -> Result<Cow<'_, [u8]>, String> {
     if !body.starts_with(&GZIP_MAGIC) {
+        if !starts_like_ics(&body[..body.len().min(FEED_PREFIX_PROBE_BYTES)]) {
+            return Err(NOT_CALENDAR.to_string());
+        }
         return Ok(Cow::Borrowed(body));
     }
+    let mut decoder =
+        flate2::read::MultiGzDecoder::new(body).take(FEED_MAX_DOWNLOAD_BYTES as u64 + 1);
     let mut decoded = Vec::new();
-    flate2::read::MultiGzDecoder::new(body)
-        .take(FEED_MAX_DOWNLOAD_BYTES as u64 + 1)
+    (&mut decoder)
+        .take(FEED_PREFIX_PROBE_BYTES as u64)
         .read_to_end(&mut decoded)
-        .map_err(|_| LOAD_FAILED.to_string())?;
+        .map_err(|_| NOT_CALENDAR.to_string())?;
+    if !starts_like_ics(&decoded) {
+        return Err(NOT_CALENDAR.to_string());
+    }
+    decoder
+        .read_to_end(&mut decoded)
+        .map_err(|_| NOT_CALENDAR.to_string())?;
     if decoded.len() > FEED_MAX_DOWNLOAD_BYTES {
-        return Err("feed is too large".to_string());
+        return Err(TOO_LARGE.to_string());
     }
     Ok(Cow::Owned(decoded))
 }
@@ -341,9 +370,9 @@ fn finish_feed(body: &[u8], today: &str) -> Result<String, String> {
     let body = decode_feed_body(body)?;
     let text = String::from_utf8_lossy(&body);
     if !is_ics_document(&text) {
-        return Err("response is not a calendar feed".to_string());
+        return Err(NOT_CALENDAR.to_string());
     }
-    fit_feed(&text, FEED_MAX_BYTES, today).ok_or_else(|| "feed is too large".to_string())
+    fit_feed(&text, FEED_MAX_BYTES, today).ok_or_else(|| TOO_LARGE.to_string())
 }
 
 #[tauri::command]
@@ -417,12 +446,30 @@ mod tests {
         }
         let bomb = encoder.finish().unwrap();
 
-        assert!(finish_feed(&bomb, "20261216").is_err());
+        assert_eq!(decode_feed_body(&bomb), Err(TOO_LARGE.to_string()));
+        assert_eq!(finish_feed(&bomb, "20261216"), Err(TOO_LARGE.to_string()));
+    }
+
+    #[test]
+    fn a_gzip_body_that_inflates_to_non_calendar_bytes_stops_at_the_first_bytes() {
+        use std::io::Write;
+
+        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
+        let filler = vec![0xffu8; 1024 * 1024];
+        for _ in 0..(FEED_MAX_DOWNLOAD_BYTES / filler.len()) {
+            encoder.write_all(&filler).unwrap();
+        }
+        let bomb = encoder.finish().unwrap();
+
+        assert_eq!(decode_feed_body(&bomb), Err(NOT_CALENDAR.to_string()));
     }
 
     #[test]
     fn a_non_calendar_body_is_still_rejected() {
-        assert!(finish_feed(b"<html>sign in</html>", "20261212").is_err());
+        assert_eq!(
+            finish_feed(b"<html>sign in</html>", "20261212"),
+            Err(NOT_CALENDAR.to_string())
+        );
     }
 
     #[test]

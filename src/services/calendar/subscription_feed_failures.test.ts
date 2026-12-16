@@ -49,8 +49,8 @@ const HOLIDAY_FEED = readFileSync(
   "utf-8",
 );
 
-function relay_error(status: number) {
-  return { error: "failed", code: "ERROR", status };
+function relay_error(status: number, server_code?: string) {
+  return { error: "failed", code: "ERROR", status, server_code };
 }
 
 beforeEach(() => {
@@ -109,6 +109,21 @@ describe("a failed subscription says why", () => {
       reason,
     });
     expect(mocks.post.mock.calls[0][2].silent_statuses).toContain(status);
+  });
+
+  it.each([
+    [502, "FEED_NOT_CALENDAR", "not_calendar"],
+    [502, "FEED_TOO_LARGE", "too_large"],
+    [502, "FEED_UNREACHABLE", "unreachable"],
+    [400, "FEED_INVALID_URL", "invalid_url"],
+    [502, "SOMETHING_NEW", "unreachable"],
+  ])("maps a relay %i with %s to %s", async (status, server_code, reason) => {
+    mocks.post.mockResolvedValue(relay_error(status, server_code));
+
+    expect(await check_subscription_feed(HOLIDAY_URL)).toEqual({
+      ok: false,
+      reason,
+    });
   });
 
   it("reports a relay body that is not a calendar", async () => {
@@ -173,6 +188,44 @@ describe("a failed subscription says why", () => {
       expect(message).toContain("{{ name }}");
     }
     expect(new Set(messages).size).toBe(reasons.length);
+  });
+
+  it.each([
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "pt-BR",
+    "ru",
+    "tr",
+    "zh-CN",
+  ])("translates the failure reasons into %s", async (locale) => {
+    const table_module = (await import(
+      `@/lib/i18n/translations/${locale}.ts`
+    )) as Record<string, { calendar: Record<string, string> }>;
+    const table = Object.values(table_module)[0].calendar;
+    const english = en.calendar as unknown as Record<string, string>;
+
+    for (const reason of [
+      "invalid_url",
+      "not_calendar",
+      "too_large",
+      "rate_limited",
+    ] as const) {
+      const key = feed_module
+        .feed_failure_message_key(reason)
+        .replace("calendar.", "");
+
+      expect(table[key]).toContain("{{ name }}");
+      expect(table[key]).not.toBe(english[key]);
+    }
   });
 
   it("keeps the failure toast up long enough to read", () => {
