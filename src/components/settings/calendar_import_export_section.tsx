@@ -21,6 +21,7 @@
 import type { DecryptedCalendar } from "@/types/calendar";
 import type { ImportPreview } from "@/services/calendar/ics_import";
 import type { IcsSubscription } from "@/services/calendar/subscriptions";
+import type { FeedFailureReason } from "@/services/calendar/subscription_feed";
 import type { DragEvent, ReactNode } from "react";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -59,6 +60,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { export_calendar_events } from "@/services/calendar/calendar_export";
+import {
+  FEED_FAILURE_TOAST_MS,
+  feed_failure_message_key,
+} from "@/services/calendar/subscription_feed";
 import { use_preferences } from "@/contexts/preferences_context";
 import { use_i18n } from "@/lib/i18n/context";
 import { format_bytes } from "@/lib/utils";
@@ -77,7 +82,7 @@ import {
   undo_import,
 } from "@/services/calendar/ics_import";
 import {
-  check_subscription,
+  check_subscription_feed,
   normalize_subscription_url,
   pick_subscription_color,
   subscription_color,
@@ -935,6 +940,17 @@ export function CalendarSubscriptionsCard() {
       ? t("calendar.ie_sub_name_error")
       : null;
 
+  const show_subscription_failure = (
+    name: string,
+    reason: FeedFailureReason,
+  ) => {
+    show_toast(
+      t(feed_failure_message_key(reason), { name }),
+      "error",
+      FEED_FAILURE_TOAST_MS,
+    );
+  };
+
   const handle_add = () => {
     if (
       trimmed_name.length === 0 ||
@@ -946,13 +962,16 @@ export function CalendarSubscriptionsCard() {
       return;
     }
 
+    const added_name = trimmed_name.slice(0, MAX_SUBSCRIPTION_NAME_LENGTH);
+    const added_url = trimmed_url;
+
     update_preference("calendar_ics_subscriptions", [
       ...subscriptions,
       {
         color: new_color,
         id: crypto.randomUUID(),
-        name: trimmed_name.slice(0, MAX_SUBSCRIPTION_NAME_LENGTH),
-        url: trimmed_url,
+        name: added_name,
+        url: added_url,
       },
     ]);
     set_name("");
@@ -961,6 +980,11 @@ export function CalendarSubscriptionsCard() {
     set_show_errors(false);
     set_url_touched(false);
     show_toast(t("calendar.settings_subscription_added"), "success");
+    void check_subscription_feed(added_url).then((result) => {
+      if (!result.ok) {
+        show_subscription_failure(added_name, result.reason);
+      }
+    });
   };
 
   const handle_remove = (subscription: IcsSubscription) => {
@@ -988,21 +1012,21 @@ export function CalendarSubscriptionsCard() {
   const handle_refresh = async (subscription: IcsSubscription) => {
     set_checking_id(subscription.id);
 
-    const count = await check_subscription(subscription.url);
+    const result = await check_subscription_feed(subscription.url);
 
     set_checking_id(null);
 
-    if (count === null) {
-      show_toast(
-        t("calendar.ie_sub_refresh_failed", { name: subscription.name }),
-        "error",
-      );
+    if (!result.ok) {
+      show_subscription_failure(subscription.name, result.reason);
 
       return;
     }
 
     show_toast(
-      t("calendar.ie_sub_refreshed", { name: subscription.name, count }),
+      t("calendar.ie_sub_refreshed", {
+        name: subscription.name,
+        count: result.count,
+      }),
       "success",
     );
   };

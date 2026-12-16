@@ -85,7 +85,7 @@ describe("subscription events", () => {
     expect(post).toHaveBeenCalledWith(
       "/calendar/v1/subscriptions/fetch",
       { url: SUBSCRIPTION.url },
-      { silent_statuses: [502] },
+      { silent_statuses: [400, 413, 422, 429, 502, 503] },
     );
   });
 

@@ -18,7 +18,9 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+use std::borrow::Cow;
 use std::collections::HashSet;
+use std::io::Read;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -36,6 +38,7 @@ const FEED_MAX_REDIRECTS: usize = 5;
 const FEED_TIMEOUT: Duration = Duration::from_secs(25);
 const FEED_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 const FEED_USER_AGENT: &str = "AsterCalendar/1.0";
+const GZIP_MAGIC: [u8; 2] = [0x1f, 0x8b];
 const BLOCKED_HOST_SUFFIXES: [&str; 6] = [
     ".localhost",
     ".local",
@@ -308,6 +311,7 @@ async fn fetch_feed_with(raw: &str, lookup: HostLookup, route: FeedRoute) -> Res
     let response = client
         .get(url)
         .header("accept", "text/calendar, text/plain, */*")
+        .header("accept-encoding", "gzip")
         .send()
         .await
         .map_err(|_| LOAD_FAILED.to_string())?;
@@ -318,8 +322,24 @@ async fn fetch_feed_with(raw: &str, lookup: HostLookup, route: FeedRoute) -> Res
     finish_feed(&body, &today_key())
 }
 
+fn decode_feed_body(body: &[u8]) -> Result<Cow<'_, [u8]>, String> {
+    if !body.starts_with(&GZIP_MAGIC) {
+        return Ok(Cow::Borrowed(body));
+    }
+    let mut decoded = Vec::new();
+    flate2::read::MultiGzDecoder::new(body)
+        .take(FEED_MAX_DOWNLOAD_BYTES as u64 + 1)
+        .read_to_end(&mut decoded)
+        .map_err(|_| LOAD_FAILED.to_string())?;
+    if decoded.len() > FEED_MAX_DOWNLOAD_BYTES {
+        return Err("feed is too large".to_string());
+    }
+    Ok(Cow::Owned(decoded))
+}
+
 fn finish_feed(body: &[u8], today: &str) -> Result<String, String> {
-    let text = String::from_utf8_lossy(body);
+    let body = decode_feed_body(body)?;
+    let text = String::from_utf8_lossy(&body);
     if !is_ics_document(&text) {
         return Err("response is not a calendar feed".to_string());
     }
@@ -369,6 +389,35 @@ mod tests {
         assert!(text.contains("UID:next@example.com\r\n"));
         assert!(text.contains("UID:past-2999@example.com\r\n"));
         assert!(text.ends_with("END:VCALENDAR\r\n"));
+    }
+
+    const PROVIDER_HOLIDAYS_GZIP: &[u8] =
+        include_bytes!("../../src/services/calendar/fixtures/us_holidays.ics.gz");
+
+    #[test]
+    fn a_gzip_provider_feed_sent_without_being_asked_is_decoded() {
+        assert!(PROVIDER_HOLIDAYS_GZIP.starts_with(&GZIP_MAGIC));
+
+        let text = finish_feed(PROVIDER_HOLIDAYS_GZIP, "20261216").unwrap();
+
+        assert!(is_ics_document(&text));
+        assert!(text.contains("X-WR-CALNAME:US Holidays\r\n"));
+        assert_eq!(text.matches("BEGIN:VEVENT\r\n").count(), 122);
+    }
+
+    #[test]
+    fn a_gzip_body_that_expands_past_the_download_cap_is_rejected() {
+        use std::io::Write;
+
+        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
+        encoder.write_all(b"BEGIN:VCALENDAR\r\n").unwrap();
+        let filler = vec![b'A'; 1024 * 1024];
+        for _ in 0..(FEED_MAX_DOWNLOAD_BYTES / filler.len() + 1) {
+            encoder.write_all(&filler).unwrap();
+        }
+        let bomb = encoder.finish().unwrap();
+
+        assert!(finish_feed(&bomb, "20261216").is_err());
     }
 
     #[test]
