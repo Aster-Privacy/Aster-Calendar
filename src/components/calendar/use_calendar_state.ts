@@ -215,7 +215,7 @@ import {
   jump_upcoming_window,
   is_schedule_range_pageable,
   month_start_offset,
-  resolve_schedule_range,
+  resolve_visible_schedule_range,
   shift_schedule_anchor,
   type ScheduleRange,
   type UpcomingWindow,
@@ -310,10 +310,11 @@ export function use_calendar_state() {
   const schedule_custom_start = preferences.calendar_schedule_custom_start ?? "";
   const schedule_custom_end = preferences.calendar_schedule_custom_end ?? "";
   const { is_phone } = use_calendar_breakpoint();
-  const schedule_range = resolve_schedule_range(
-    is_phone ? "upcoming" : preferences.calendar_schedule_range,
+  const schedule_range = resolve_visible_schedule_range(
+    preferences.calendar_schedule_range,
     schedule_custom_start,
     schedule_custom_end,
+    is_phone,
   );
   const view_zone = resolve_view_zone(preferences.calendar_timezone);
 

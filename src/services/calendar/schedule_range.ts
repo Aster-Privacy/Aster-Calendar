@@ -170,6 +170,19 @@ export function resolve_schedule_range(
   return range;
 }
 
+export function resolve_visible_schedule_range(
+  range: unknown,
+  custom_start: unknown,
+  custom_end: unknown,
+  is_phone: boolean,
+): ScheduleRange {
+  if (is_phone) {
+    return "upcoming";
+  }
+
+  return resolve_schedule_range(range, custom_start, custom_end);
+}
+
 export function get_schedule_range(
   range: ScheduleRange,
   anchor: Date,
