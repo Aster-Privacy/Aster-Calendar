@@ -21,7 +21,11 @@
 import type { DecryptedCalendarEvent } from "@/types/calendar";
 
 import { parse_ics_events } from "@/services/calendar/ics_file";
-import { fetch_subscription_feed } from "@/services/calendar/subscription_feed";
+import {
+  type FeedFailureReason,
+  fetch_subscription_feed,
+  load_subscription_feed,
+} from "@/services/calendar/subscription_feed";
 
 export const SUBSCRIPTION_EVENT_PREFIX = "subscription-";
 export const SUBSCRIPTION_CALENDAR_PREFIX = "__subscription_";
@@ -221,16 +225,28 @@ export async function try_fetch_subscription_events(
   }));
 }
 
-export async function check_subscription(url: string): Promise<number | null> {
-  try {
-    const ics = await fetch_subscription_feed(url);
+export type SubscriptionCheckResult =
+  | { ok: true; count: number }
+  | { ok: false; reason: FeedFailureReason };
 
-    if (ics === null) {
-      return null;
+export async function check_subscription_feed(
+  url: string,
+): Promise<SubscriptionCheckResult> {
+  try {
+    const result = await load_subscription_feed(url);
+
+    if (!result.ok) {
+      return result;
     }
 
-    return parse_ics_events(ics).length;
+    return { ok: true, count: parse_ics_events(result.ics).length };
   } catch {
-    return null;
+    return { ok: false, reason: "not_calendar" };
   }
+}
+
+export async function check_subscription(url: string): Promise<number | null> {
+  const result = await check_subscription_feed(url);
+
+  return result.ok ? result.count : null;
 }

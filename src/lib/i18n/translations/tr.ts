@@ -12182,7 +12182,15 @@ export const tr = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster, {{ name }} adresine ulaşamıyor. URL'yi kontrol edip tekrar deneyin.",
+    ie_sub_failed_invalid_url:
+      "Aster, {{ name }} için URL'yi kullanamıyor. https:// veya webcal:// ile başlayan herkese açık bir takvim bağlantısı kullanın.",
+    ie_sub_failed_not_calendar:
+      "{{ name }} bağlantısı bir takvim döndürmüyor. Bağlantının herkese açık bir iCal bağlantısı olduğunu kontrol edip tekrar deneyin.",
+    ie_sub_failed_too_large:
+      "{{ name }} yüklenemeyecek kadar çok etkinlik içeriyor.",
+    ie_sub_failed_rate_limited:
+      "Aster şu anda çok fazla takvimi kontrol ediyor. {{ name }} için birkaç dakika sonra tekrar deneyin.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

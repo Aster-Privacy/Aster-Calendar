@@ -12345,7 +12345,15 @@ export const es = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster no puede conectar con {{ name }}. Comprueba la URL e inténtalo de nuevo.",
+    ie_sub_failed_invalid_url:
+      "Aster no puede usar la URL de {{ name }}. Usa un enlace de calendario público que empiece por https:// o webcal://.",
+    ie_sub_failed_not_calendar:
+      "El enlace de {{ name }} no devuelve un calendario. Comprueba que sea un enlace iCal público e inténtalo de nuevo.",
+    ie_sub_failed_too_large:
+      "{{ name }} tiene demasiados eventos para cargarlo.",
+    ie_sub_failed_rate_limited:
+      "Aster está comprobando demasiados calendarios ahora mismo. Vuelve a intentarlo con {{ name }} en unos minutos.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

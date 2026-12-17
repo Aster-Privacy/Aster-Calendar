@@ -1379,6 +1379,10 @@ export interface CalendarTranslations {
   ie_sub_refreshed_one: string;
   ie_sub_refreshed_other: string;
   ie_sub_refresh_failed: string;
+  ie_sub_failed_invalid_url: string;
+  ie_sub_failed_not_calendar: string;
+  ie_sub_failed_too_large: string;
+  ie_sub_failed_rate_limited: string;
   ie_sub_remove: string;
   ie_sub_remove_named: string;
   ie_sub_color: string;

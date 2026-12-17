@@ -98,7 +98,7 @@ describe("subscription feeds load without the browser contacting the feed host",
     expect(mocks.post).toHaveBeenCalledWith(
       FEED_RELAY_PATH,
       { url: FEED_URL },
-      { silent_statuses: [502] },
+      { silent_statuses: [400, 413, 422, 429, 502, 503] },
     );
   });
 
@@ -110,7 +110,7 @@ describe("subscription feeds load without the browser contacting the feed host",
     });
 
     expect(await fetch_subscription_events(SUBSCRIPTION)).toEqual([]);
-    expect(mocks.post.mock.calls[0][2]).toEqual({ silent_statuses: [502] });
+    expect(mocks.post.mock.calls[0][2]).toEqual({ silent_statuses: [400, 413, 422, 429, 502, 503] });
   });
 
   it("checks a browser feed only through the relay", async () => {
@@ -121,7 +121,7 @@ describe("subscription feeds load without the browser contacting the feed host",
     expect(mocks.post).toHaveBeenCalledWith(
       FEED_RELAY_PATH,
       { url: FEED_URL },
-      { silent_statuses: [502] },
+      { silent_statuses: [400, 413, 422, 429, 502, 503] },
     );
   });
 
@@ -136,7 +136,7 @@ describe("subscription feeds load without the browser contacting the feed host",
       {
         url: "https://feeds.example.com/team.ics",
       },
-      { silent_statuses: [502] },
+      { silent_statuses: [400, 413, 422, 429, 502, 503] },
     );
     expect(direct_fetch).not.toHaveBeenCalled();
   });

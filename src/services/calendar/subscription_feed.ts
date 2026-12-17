@@ -24,6 +24,7 @@ import { is_tauri_env } from "@/services/api/client/helpers";
 export const FEED_MAX_BYTES = 2 * 1024 * 1024;
 export const NATIVE_FEED_COMMAND = "fetch_calendar_feed";
 export const FEED_RELAY_PATH = "/calendar/v1/subscriptions/fetch";
+export const FEED_RELAY_SILENT_STATUSES = [400, 413, 422, 429, 502, 503];
 
 const WEBCAL_SCHEME_PATTERN = /^webcals?:\/\//i;
 const VCALENDAR_PATTERN = /^\uFEFF?\s*BEGIN:VCALENDAR/i;
@@ -51,45 +52,142 @@ export function feed_request_url(value: string): string | null {
   }
 }
 
-function accept_feed(text: unknown): string | null {
-  if (typeof text !== "string" || text.length > FEED_MAX_BYTES) {
-    return null;
-  }
+export type FeedFailureReason =
+  | "invalid_url"
+  | "not_calendar"
+  | "too_large"
+  | "rate_limited"
+  | "unreachable";
 
-  return is_ics_document(text) ? text : null;
+export type FeedLoadResult =
+  | { ok: true; ics: string }
+  | { ok: false; reason: FeedFailureReason };
+
+const FEED_FAILURE_MESSAGE_KEYS = {
+  invalid_url: "calendar.ie_sub_failed_invalid_url",
+  not_calendar: "calendar.ie_sub_failed_not_calendar",
+  too_large: "calendar.ie_sub_failed_too_large",
+  rate_limited: "calendar.ie_sub_failed_rate_limited",
+  unreachable: "calendar.ie_sub_refresh_failed",
+} as const;
+
+export const FEED_FAILURE_TOAST_MS = 8000;
+
+export function feed_failure_message_key(
+  reason: FeedFailureReason,
+): (typeof FEED_FAILURE_MESSAGE_KEYS)[FeedFailureReason] {
+  return FEED_FAILURE_MESSAGE_KEYS[reason];
 }
 
-async function fetch_feed_natively(url: string): Promise<string | null> {
+function feed_failed(reason: FeedFailureReason): FeedLoadResult {
+  return { ok: false, reason };
+}
+
+function accept_feed(text: unknown): FeedLoadResult {
+  if (typeof text !== "string") {
+    return feed_failed("unreachable");
+  }
+
+  if (text.length > FEED_MAX_BYTES) {
+    return feed_failed("too_large");
+  }
+
+  return is_ics_document(text)
+    ? { ok: true, ics: text }
+    : feed_failed("not_calendar");
+}
+
+export function native_feed_failure(error: unknown): FeedFailureReason {
+  const message = typeof error === "string" ? error : "";
+
+  if (
+    message.startsWith("feed url") ||
+    message === "invalid feed url" ||
+    message === "feed host is not allowed"
+  ) {
+    return "invalid_url";
+  }
+
+  if (message === "response is not a calendar feed") {
+    return "not_calendar";
+  }
+
+  if (message === "feed is too large") {
+    return "too_large";
+  }
+
+  return "unreachable";
+}
+
+const FEED_SERVER_CODE_REASONS = new Map<string, FeedFailureReason>([
+  ["FEED_INVALID_URL", "invalid_url"],
+  ["FEED_NOT_CALENDAR", "not_calendar"],
+  ["FEED_TOO_LARGE", "too_large"],
+  ["FEED_UNREACHABLE", "unreachable"],
+]);
+
+export function relay_feed_failure(
+  status: number | undefined,
+  server_code?: string,
+): FeedFailureReason {
+  const coded = server_code ? FEED_SERVER_CODE_REASONS.get(server_code) : undefined;
+
+  if (coded) {
+    return coded;
+  }
+
+  if (status === 400 || status === 422) {
+    return "invalid_url";
+  }
+
+  if (status === 413) {
+    return "too_large";
+  }
+
+  if (status === 429 || status === 503) {
+    return "rate_limited";
+  }
+
+  return "unreachable";
+}
+
+async function fetch_feed_natively(url: string): Promise<FeedLoadResult> {
   try {
     const core = await import("@tauri-apps/api/core");
 
     return accept_feed(await core.invoke<string>(NATIVE_FEED_COMMAND, { url }));
-  } catch {
-    return null;
+  } catch (error) {
+    return feed_failed(native_feed_failure(error));
   }
 }
 
-async function fetch_feed_through_relay(url: string): Promise<string | null> {
+async function fetch_feed_through_relay(url: string): Promise<FeedLoadResult> {
   try {
     const response = await api_client.post<{ ics: string }>(
       FEED_RELAY_PATH,
       { url },
-      { silent_statuses: [502] },
+      { silent_statuses: FEED_RELAY_SILENT_STATUSES },
     );
 
-    return accept_feed(response.data?.ics);
+    if (response.data === undefined) {
+      return feed_failed(
+        relay_feed_failure(response.status, response.server_code),
+      );
+    }
+
+    return accept_feed(response.data.ics);
   } catch {
-    return null;
+    return feed_failed("unreachable");
   }
 }
 
-export async function fetch_subscription_feed(
+export async function load_subscription_feed(
   value: string,
-): Promise<string | null> {
+): Promise<FeedLoadResult> {
   const url = feed_request_url(value);
 
   if (!url) {
-    return null;
+    return feed_failed("invalid_url");
   }
 
   if (is_tauri_env()) {
@@ -97,4 +195,12 @@ export async function fetch_subscription_feed(
   }
 
   return fetch_feed_through_relay(url);
+}
+
+export async function fetch_subscription_feed(
+  value: string,
+): Promise<string | null> {
+  const result = await load_subscription_feed(value);
+
+  return result.ok ? result.ics : null;
 }

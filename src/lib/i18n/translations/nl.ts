@@ -12332,7 +12332,15 @@ export const nl = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "Aster kan {{ name }} niet bereiken. Controleer de URL en probeer het opnieuw.",
+    ie_sub_failed_invalid_url:
+      "Aster kan de URL voor {{ name }} niet gebruiken. Gebruik een openbare agendalink die begint met https:// of webcal://.",
+    ie_sub_failed_not_calendar:
+      "De link voor {{ name }} levert geen agenda op. Controleer of het een openbare iCal-link is en probeer het opnieuw.",
+    ie_sub_failed_too_large:
+      "{{ name }} heeft te veel afspraken om te laden.",
+    ie_sub_failed_rate_limited:
+      "Aster controleert nu te veel agenda's. Probeer {{ name }} over een paar minuten opnieuw.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

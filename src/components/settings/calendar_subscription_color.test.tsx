@@ -23,6 +23,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 const update_preference = vi.fn();
+const check_subscription_feed = vi.fn();
+const show_toast = vi.fn();
 let subscriptions: Array<{
   id: string;
   url: string;
@@ -45,7 +47,14 @@ vi.mock("@/contexts/preferences_context", () => ({
 }));
 
 vi.mock("@/components/toast/simple_toast", () => ({
-  show_toast: vi.fn(),
+  show_toast: (...args: unknown[]) => show_toast(...args),
+}));
+
+vi.mock("@/services/calendar/subscriptions", async (import_original) => ({
+  ...(await import_original<
+    typeof import("@/services/calendar/subscriptions")
+  >()),
+  check_subscription_feed: (url: string) => check_subscription_feed(url),
 }));
 
 vi.mock("@/services/api/calendar", () => ({
@@ -111,10 +120,10 @@ function type_into(id: string, value: string) {
   });
 }
 
-function submit_form() {
+async function submit_form() {
   const form = document.querySelector("form")!;
 
-  act(() => {
+  await act(async () => {
     form.dispatchEvent(
       new Event("submit", { bubbles: true, cancelable: true }),
     );
@@ -139,6 +148,9 @@ function open_picker_for(button: HTMLButtonElement): HTMLButtonElement[] {
 
 beforeEach(() => {
   update_preference.mockReset();
+  show_toast.mockReset();
+  check_subscription_feed.mockReset();
+  check_subscription_feed.mockResolvedValue({ ok: true, count: 3 });
   subscriptions = [
     {
       id: "sub-1",
@@ -244,7 +256,7 @@ describe("adding a subscription", () => {
     );
   });
 
-  it("saves the color picked in the form", () => {
+  it("saves the color picked in the form", async () => {
     render_card();
 
     const options = open_picker_for(new_color_button());
@@ -260,7 +272,7 @@ describe("adding a subscription", () => {
 
     type_into("calendar_subscription_name", "Club");
     type_into("calendar_subscription_url", "https://example.com/club.ics");
-    submit_form();
+    await submit_form();
 
     expect(update_preference).toHaveBeenCalledTimes(1);
 
@@ -277,17 +289,98 @@ describe("adding a subscription", () => {
     );
   });
 
-  it("accepts a webcal link and stores it as https", () => {
+  it("accepts a webcal link and stores it as https", async () => {
     render_card();
 
     type_into("calendar_subscription_name", "Club");
     type_into("calendar_subscription_url", "webcal://example.com/club.ics");
-    submit_form();
+    await submit_form();
 
     expect(update_preference).toHaveBeenCalledTimes(1);
 
     const value = update_preference.mock.calls[0][1];
 
     expect(value[value.length - 1].url).toBe("https://example.com/club.ics");
+  });
+
+  it("saves a feed that loads and shows one success message", async () => {
+    render_card();
+
+    type_into("calendar_subscription_name", "Club");
+    type_into("calendar_subscription_url", "https://example.com/club.ics");
+    await submit_form();
+
+    expect(check_subscription_feed).toHaveBeenCalledWith(
+      "https://example.com/club.ics",
+    );
+    expect(update_preference).toHaveBeenCalledTimes(1);
+    expect(show_toast).toHaveBeenCalledTimes(1);
+    expect(show_toast).toHaveBeenCalledWith(
+      "calendar.settings_subscription_added",
+      "success",
+    );
+  });
+
+  it("keeps a removal and a recolor made while the new feed loads", async () => {
+    let finish_check: (value: { ok: true; count: number }) => void = () => {};
+
+    check_subscription_feed.mockReturnValue(
+      new Promise((resolve) => {
+        finish_check = resolve;
+      }),
+    );
+    render_card();
+
+    type_into("calendar_subscription_name", "Club");
+    type_into("calendar_subscription_url", "https://example.com/club.ics");
+    await submit_form();
+
+    expect(update_preference).not.toHaveBeenCalled();
+
+    subscriptions = [{ ...subscriptions[1], color: "#d50000" }];
+    act(() => {
+      mounted[0].root.render(<CalendarSubscriptionsCard />);
+    });
+
+    await act(async () => {
+      finish_check({ ok: true, count: 3 });
+    });
+
+    expect(update_preference).toHaveBeenCalledTimes(1);
+
+    const value = update_preference.mock.calls[0][1];
+
+    expect(value).toHaveLength(2);
+    expect(value[0]).toEqual({
+      id: "sub-2",
+      url: "https://example.com/two.ics",
+      name: "Team",
+      color: "#d50000",
+    });
+    expect(value[1].name).toBe("Club");
+    expect(value[1].url).toBe("https://example.com/club.ics");
+  });
+
+  it("shows one error and saves nothing when the feed fails to load", async () => {
+    check_subscription_feed.mockResolvedValue({
+      ok: false,
+      reason: "not_calendar",
+    });
+    render_card();
+
+    type_into("calendar_subscription_name", "Club");
+    type_into("calendar_subscription_url", "https://example.com/page.html");
+    await submit_form();
+
+    expect(update_preference).not.toHaveBeenCalled();
+    expect(show_toast).toHaveBeenCalledTimes(1);
+    expect(show_toast.mock.calls[0][0]).toBe(
+      'calendar.ie_sub_failed_not_calendar:{"name":"Club"}',
+    );
+    expect(show_toast.mock.calls[0][1]).toBe("error");
+    expect(
+      (document.getElementById("calendar_subscription_url") as HTMLInputElement)
+        .value,
+    ).toBe("https://example.com/page.html");
   });
 });

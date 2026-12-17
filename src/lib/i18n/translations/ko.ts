@@ -11818,7 +11818,15 @@ export const ko = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "{{ name }}에 연결할 수 없습니다. URL을 확인한 후 다시 시도하세요.",
+    ie_sub_failed_invalid_url:
+      "{{ name }}의 URL을 사용할 수 없습니다. https:// 또는 webcal://로 시작하는 공개 캘린더 링크를 사용하세요.",
+    ie_sub_failed_not_calendar:
+      "{{ name }} 링크가 캘린더를 반환하지 않습니다. 공개 iCal 링크인지 확인한 후 다시 시도하세요.",
+    ie_sub_failed_too_large:
+      "{{ name }}에 일정이 너무 많아 불러올 수 없습니다.",
+    ie_sub_failed_rate_limited:
+      "지금 확인 중인 캘린더가 너무 많습니다. 몇 분 후 {{ name }}을(를) 다시 시도하세요.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",

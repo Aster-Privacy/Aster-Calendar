@@ -12448,7 +12448,15 @@ export const pt = {
     ie_sub_refreshed_one: "{{ name }} has {{ count }} event",
     ie_sub_refreshed_other: "{{ name }} has {{ count }} events",
     ie_sub_refresh_failed:
-      "Aster couldn't reach {{ name }}. Check the URL and try again.",
+      "O Aster não consegue aceder a {{ name }}. Verifique o URL e tente novamente.",
+    ie_sub_failed_invalid_url:
+      "O Aster não consegue usar o URL de {{ name }}. Utilize uma ligação pública de calendário que comece por https:// ou webcal://.",
+    ie_sub_failed_not_calendar:
+      "A ligação de {{ name }} não devolve um calendário. Confirme que é uma ligação iCal pública e tente novamente.",
+    ie_sub_failed_too_large:
+      "{{ name }} tem demasiados eventos para carregar.",
+    ie_sub_failed_rate_limited:
+      "O Aster está a verificar demasiados calendários neste momento. Tente {{ name }} novamente dentro de alguns minutos.",
     ie_sub_remove: "Unsubscribe",
     ie_sub_remove_named: "Unsubscribe from {{ name }}",
     ie_sub_color: "Change color",
