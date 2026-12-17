@@ -321,6 +321,46 @@ describe("adding a subscription", () => {
     );
   });
 
+  it("keeps a removal and a recolor made while the new feed loads", async () => {
+    let finish_check: (value: { ok: true; count: number }) => void = () => {};
+
+    check_subscription_feed.mockReturnValue(
+      new Promise((resolve) => {
+        finish_check = resolve;
+      }),
+    );
+    render_card();
+
+    type_into("calendar_subscription_name", "Club");
+    type_into("calendar_subscription_url", "https://example.com/club.ics");
+    await submit_form();
+
+    expect(update_preference).not.toHaveBeenCalled();
+
+    subscriptions = [{ ...subscriptions[1], color: "#d50000" }];
+    act(() => {
+      mounted[0].root.render(<CalendarSubscriptionsCard />);
+    });
+
+    await act(async () => {
+      finish_check({ ok: true, count: 3 });
+    });
+
+    expect(update_preference).toHaveBeenCalledTimes(1);
+
+    const value = update_preference.mock.calls[0][1];
+
+    expect(value).toHaveLength(2);
+    expect(value[0]).toEqual({
+      id: "sub-2",
+      url: "https://example.com/two.ics",
+      name: "Team",
+      color: "#d50000",
+    });
+    expect(value[1].name).toBe("Club");
+    expect(value[1].url).toBe("https://example.com/club.ics");
+  });
+
   it("shows one error and saves nothing when the feed fails to load", async () => {
     check_subscription_feed.mockResolvedValue({
       ok: false,

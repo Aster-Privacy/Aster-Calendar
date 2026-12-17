@@ -914,6 +914,9 @@ export function CalendarSubscriptionsCard() {
   const [picked_color, set_picked_color] = useState<string | null>(null);
   const subscriptions: IcsSubscription[] =
     preferences.calendar_ics_subscriptions ?? [];
+  const latest_subscriptions = useRef(subscriptions);
+
+  latest_subscriptions.current = subscriptions;
   const suggested_color = pick_subscription_color([
     ...subscriptions.map((subscription) => subscription.color),
     holidays_color,
@@ -982,15 +985,23 @@ export function CalendarSubscriptionsCard() {
       return;
     }
 
-    update_preference("calendar_ics_subscriptions", [
-      ...subscriptions,
-      {
-        color: new_color,
-        id: crypto.randomUUID(),
-        name: added_name,
-        url: added_url,
-      },
-    ]);
+    const current_subscriptions = latest_subscriptions.current;
+
+    if (
+      !current_subscriptions.some(
+        (subscription) => subscription.url === added_url,
+      )
+    ) {
+      update_preference("calendar_ics_subscriptions", [
+        ...current_subscriptions,
+        {
+          color: new_color,
+          id: crypto.randomUUID(),
+          name: added_name,
+          url: added_url,
+        },
+      ]);
+    }
     set_name("");
     set_url("");
     set_picked_color(null);
