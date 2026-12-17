@@ -910,6 +910,7 @@ export function CalendarSubscriptionsCard() {
   const [show_errors, set_show_errors] = useState(false);
   const [url_touched, set_url_touched] = useState(false);
   const [checking_id, set_checking_id] = useState<string | null>(null);
+  const [is_adding, set_is_adding] = useState(false);
   const [picked_color, set_picked_color] = useState<string | null>(null);
   const subscriptions: IcsSubscription[] =
     preferences.calendar_ics_subscriptions ?? [];
@@ -951,7 +952,11 @@ export function CalendarSubscriptionsCard() {
     );
   };
 
-  const handle_add = () => {
+  const handle_add = async () => {
+    if (is_adding) {
+      return;
+    }
+
     if (
       trimmed_name.length === 0 ||
       !is_https_url(trimmed_url) ||
@@ -964,6 +969,18 @@ export function CalendarSubscriptionsCard() {
 
     const added_name = trimmed_name.slice(0, MAX_SUBSCRIPTION_NAME_LENGTH);
     const added_url = trimmed_url;
+
+    set_is_adding(true);
+
+    const result = await check_subscription_feed(added_url);
+
+    set_is_adding(false);
+
+    if (!result.ok) {
+      show_subscription_failure(added_name, result.reason);
+
+      return;
+    }
 
     update_preference("calendar_ics_subscriptions", [
       ...subscriptions,
@@ -980,11 +997,6 @@ export function CalendarSubscriptionsCard() {
     set_show_errors(false);
     set_url_touched(false);
     show_toast(t("calendar.settings_subscription_added"), "success");
-    void check_subscription_feed(added_url).then((result) => {
-      if (!result.ok) {
-        show_subscription_failure(added_name, result.reason);
-      }
-    });
   };
 
   const handle_remove = (subscription: IcsSubscription) => {
@@ -1045,7 +1057,7 @@ export function CalendarSubscriptionsCard() {
           className="flex flex-col gap-4"
           onSubmit={(event) => {
             event.preventDefault();
-            handle_add();
+            void handle_add();
           }}
         >
           <p className="text-sm leading-relaxed text-txt-muted">
@@ -1109,7 +1121,13 @@ export function CalendarSubscriptionsCard() {
                 {t("calendar.ie_sub_color_label")}
               </span>
             </div>
-            <Button size="md" type="submit" variant="primary">
+            <Button
+              disabled={is_adding}
+              is_loading={is_adding}
+              size="md"
+              type="submit"
+              variant="primary"
+            >
               {t("calendar.settings_subscription_add")}
             </Button>
           </div>

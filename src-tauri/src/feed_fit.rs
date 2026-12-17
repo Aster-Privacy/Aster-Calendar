@@ -20,15 +20,17 @@
 //
 use std::ops::Range;
 
+pub const FEED_MAX_EVENTS: usize = 50_000;
+
 struct FeedEvent {
     span: Range<usize>,
     ends_on: Option<String>,
     is_series: bool,
 }
 
-fn property_name(line: &str) -> String {
+fn property_name(line: &str) -> &str {
     let end = line.find([':', ';']).unwrap_or(line.len());
-    line[..end].trim().to_ascii_uppercase()
+    line[..end].trim()
 }
 
 fn property_value(line: &str) -> &str {
@@ -40,7 +42,7 @@ fn date_key(value: &str) -> Option<String> {
     (digits.len() == 8 && digits.chars().all(|c| c.is_ascii_digit())).then_some(digits)
 }
 
-fn scan_events(text: &str) -> Vec<FeedEvent> {
+fn scan_events(text: &str) -> Option<Vec<FeedEvent>> {
     let mut events = Vec::new();
     let mut offset = 0usize;
     let mut open: Option<(usize, usize)> = None;
@@ -57,7 +59,7 @@ fn scan_events(text: &str) -> Vec<FeedEvent> {
         let name = property_name(line);
         let value = property_value(line);
 
-        if name == "BEGIN" {
+        if name.eq_ignore_ascii_case("BEGIN") {
             match open.as_mut() {
                 Some((_, depth)) => *depth += 1,
                 None if value.eq_ignore_ascii_case("VEVENT") => {
@@ -75,10 +77,13 @@ fn scan_events(text: &str) -> Vec<FeedEvent> {
             continue;
         };
 
-        if name == "END" {
+        if name.eq_ignore_ascii_case("END") {
             if *depth > 0 {
                 *depth -= 1;
                 continue;
+            }
+            if events.len() == FEED_MAX_EVENTS {
+                return None;
             }
             events.push(FeedEvent {
                 span: *event_start..offset,
@@ -93,15 +98,19 @@ fn scan_events(text: &str) -> Vec<FeedEvent> {
             continue;
         }
 
-        match name.as_str() {
-            "DTSTART" => starts_on = date_key(value),
-            "DTEND" => ends_on = date_key(value),
-            "RRULE" | "RDATE" | "RECURRENCE-ID" => is_series = true,
-            _ => {}
+        if name.eq_ignore_ascii_case("DTSTART") {
+            starts_on = date_key(value);
+        } else if name.eq_ignore_ascii_case("DTEND") {
+            ends_on = date_key(value);
+        } else if ["RRULE", "RDATE", "RECURRENCE-ID"]
+            .iter()
+            .any(|series| name.eq_ignore_ascii_case(series))
+        {
+            is_series = true;
         }
     }
 
-    events
+    Some(events)
 }
 
 pub fn fit_feed(text: &str, max_bytes: usize, today: &str) -> Option<String> {
@@ -109,7 +118,7 @@ pub fn fit_feed(text: &str, max_bytes: usize, today: &str) -> Option<String> {
         return Some(text.to_owned());
     }
 
-    let mut past: Vec<FeedEvent> = scan_events(text)
+    let mut past: Vec<FeedEvent> = scan_events(text)?
         .into_iter()
         .filter(|event| {
             !event.is_series
@@ -270,5 +279,42 @@ mod tests {
         assert_eq!(fitted.matches("UID:next-").count(), 50);
         assert!(fitted.contains("UID:past-3999\r\n"));
         assert!(!fitted.contains("UID:past-0\r\n"));
+    }
+
+    fn tiny_past_feed(count: usize) -> String {
+        let events: String = (0..count)
+            .map(|index| {
+                format!(
+                    "BEGIN:VEVENT\r\nDTSTART:2015{:02}{:02}\r\nEND:VEVENT\r\n",
+                    1 + index % 12,
+                    1 + index % 28
+                )
+            })
+            .collect();
+        format!("BEGIN:VCALENDAR\r\n{events}END:VCALENDAR\r\n")
+    }
+
+    #[test]
+    fn a_feed_with_more_events_than_the_cap_is_rejected() {
+        let text = tiny_past_feed(FEED_MAX_EVENTS + 1);
+
+        assert!(fit_feed(&text, text.len() - 1, TODAY).is_none());
+    }
+
+    #[test]
+    fn a_feed_at_the_event_cap_is_still_trimmed() {
+        let text = tiny_past_feed(FEED_MAX_EVENTS);
+
+        let fitted = fit_feed(&text, text.len() - 1, TODAY).unwrap();
+
+        assert_eq!(fitted.matches("BEGIN:VEVENT").count(), FEED_MAX_EVENTS - 1);
+    }
+
+    #[test]
+    fn lowercase_property_names_still_mark_series() {
+        let series = event("series", "20100101", "20100101", "rrule:FREQ=WEEKLY\r\n");
+        let text = feed(&[series]).replace("BEGIN:VEVENT", "begin:vevent");
+
+        assert!(fit_feed(&text, text.len() - 1, TODAY).is_none());
     }
 }

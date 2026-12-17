@@ -40,7 +40,7 @@ const FEED_USER_AGENT: &str = "AsterCalendar/1.0";
 const GZIP_MAGIC: [u8; 2] = [0x1f, 0x8b];
 const UTF8_BOM: [u8; 3] = [0xef, 0xbb, 0xbf];
 const FEED_PREFIX_PROBE_BYTES: usize = 4096;
-const FEED_MAX_DECODED_BYTES: usize = 8 * 1024 * 1024;
+const FEED_MAX_DECODED_BYTES: usize = FEED_MAX_DOWNLOAD_BYTES;
 const NOT_CALENDAR: &str = "response is not a calendar feed";
 const TOO_LARGE: &str = "feed is too large";
 const BLOCKED_HOST_SUFFIXES: [&str; 6] = [
@@ -342,6 +342,9 @@ fn starts_like_ics(head: &[u8]) -> bool {
 
 fn decode_feed_body(body: Vec<u8>) -> Result<String, String> {
     if !body.starts_with(&GZIP_MAGIC) {
+        if body.len() > FEED_MAX_DECODED_BYTES {
+            return Err(TOO_LARGE.to_string());
+        }
         if !starts_like_ics(&body[..body.len().min(FEED_PREFIX_PROBE_BYTES)]) {
             return Err(NOT_CALENDAR.to_string());
         }
@@ -496,11 +499,58 @@ mod tests {
         assert_eq!(finish_feed(bomb, "20261216"), Err(TOO_LARGE.to_string()));
     }
 
-    #[test]
-    fn a_feed_that_decodes_to_twelve_megabytes_is_rejected() {
-        let body = gzip_of(b"BEGIN:VCALENDAR\r\n", b'A', 12 * 1024 * 1024);
+    fn past_feed(target_bytes: usize) -> String {
+        let description = format!("DESCRIPTION:{}\r\n", "Weekly review ".repeat(70));
+        let mut text = String::from("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n");
+        let mut index = 0usize;
+        while text.len() < target_bytes {
+            let day = format!(
+                "{}{:02}{:02}",
+                2000 + index % 25,
+                1 + index % 12,
+                1 + index % 28
+            );
+            text.push_str(&format!(
+                "BEGIN:VEVENT\r\nDTSTART:{day}T090000Z\r\nUID:past-{index}\r\n{description}END:VEVENT\r\n"
+            ));
+            index += 1;
+        }
+        text.push_str("BEGIN:VEVENT\r\nDTSTART:20270115T090000Z\r\nUID:next\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n");
+        text
+    }
 
-        assert_eq!(decode_feed_body(body), Err(TOO_LARGE.to_string()));
+    fn gzip_text(text: &str) -> Vec<u8> {
+        use std::io::Write;
+
+        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+        encoder.write_all(text.as_bytes()).unwrap();
+        encoder.finish().unwrap()
+    }
+
+    #[test]
+    fn a_twelve_megabyte_feed_loads_the_same_plain_or_gzipped() {
+        let text = past_feed(12 * 1024 * 1024);
+
+        let plain = finish_feed(text.clone().into_bytes(), "20261212").unwrap();
+        let gzipped = finish_feed(gzip_text(&text), "20261212").unwrap();
+
+        assert_eq!(plain, gzipped);
+        assert!(plain.len() <= FEED_MAX_BYTES);
+        assert!(plain.contains("UID:next\r\n"));
+    }
+
+    #[test]
+    fn a_feed_over_the_decoded_limit_is_rejected_plain_or_gzipped() {
+        let text = past_feed(FEED_MAX_DECODED_BYTES + 1024);
+
+        for body in [text.clone().into_bytes(), gzip_text(&text)] {
+            assert_eq!(finish_feed(body, "20261212"), Err(TOO_LARGE.to_string()));
+        }
+    }
+
+    #[test]
+    fn the_decoded_limit_matches_the_download_limit() {
+        assert_eq!(FEED_MAX_DECODED_BYTES, FEED_MAX_DOWNLOAD_BYTES);
     }
 
     #[test]
