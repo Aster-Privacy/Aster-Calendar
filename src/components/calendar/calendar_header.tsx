@@ -157,7 +157,8 @@ export function CalendarHeader({
 
   if (is_phone) {
     const show_phone_year =
-      Boolean(period_year) && (view_mode === "month" || view_mode === "year");
+      Boolean(period_year) &&
+      (view_mode === "month" || view_mode === "year" || view_mode === "agenda");
     const phone_title = (
       <span className="flex min-w-0 flex-wrap items-baseline gap-x-1 text-start">
         {render_period_parts(period_month_short || period_month)}
@@ -183,26 +184,26 @@ export function CalendarHeader({
 
         <CalendarOfflinePill />
 
-        <div
-          className={`-mx-0.5 flex-shrink-0 items-center ${can_page ? "flex" : "hidden"}`}
-        >
-          <button
-            aria-label={t("calendar.previous_period")}
-            className={PHONE_ICON_BUTTON}
-            type="button"
-            onClick={on_previous}
-          >
-            <ChevronLeftIcon className="w-5 h-5 rtl:-scale-x-100" />
-          </button>
-          <button
-            aria-label={t("calendar.next_period")}
-            className={PHONE_ICON_BUTTON}
-            type="button"
-            onClick={on_next}
-          >
-            <ChevronRightIcon className="w-5 h-5 rtl:-scale-x-100" />
-          </button>
-        </div>
+        {can_page && view_mode !== "agenda" && (
+          <div className="-mx-0.5 flex flex-shrink-0 items-center">
+            <button
+              aria-label={t("calendar.previous_period")}
+              className={PHONE_ICON_BUTTON}
+              type="button"
+              onClick={on_previous}
+            >
+              <ChevronLeftIcon className="w-5 h-5 rtl:-scale-x-100" />
+            </button>
+            <button
+              aria-label={t("calendar.next_period")}
+              className={PHONE_ICON_BUTTON}
+              type="button"
+              onClick={on_next}
+            >
+              <ChevronRightIcon className="w-5 h-5 rtl:-scale-x-100" />
+            </button>
+          </div>
+        )}
 
         <h1 className="flex min-w-0 flex-1 text-[15px] font-semibold leading-tight tabular-nums text-txt-primary">
           {on_period_click ? (

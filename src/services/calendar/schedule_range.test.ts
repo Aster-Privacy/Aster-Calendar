@@ -28,6 +28,7 @@ import {
   is_schedule_range_pageable,
   parse_schedule_date,
   resolve_schedule_range,
+  resolve_visible_schedule_range,
   schedule_day_count,
   SCHEDULE_CUSTOM_MAX_DAYS,
   SCHEDULE_RANGES,
@@ -110,6 +111,36 @@ describe("schedule dates", () => {
     const date = parse_schedule_date("2026-11-10") as Date;
 
     expect(format_schedule_date(date)).toBe("2026-11-10");
+  });
+});
+
+describe("resolve_visible_schedule_range", () => {
+  it("uses the upcoming range on phones whatever range is saved", () => {
+    expect(resolve_visible_schedule_range("next_7_days", "", "", true)).toBe(
+      "upcoming",
+    );
+    expect(
+      resolve_visible_schedule_range(
+        "custom",
+        "2026-11-01",
+        "2026-11-20",
+        true,
+      ),
+    ).toBe("upcoming");
+  });
+
+  it("keeps the saved range on larger layouts", () => {
+    expect(resolve_visible_schedule_range("next_7_days", "", "", false)).toBe(
+      "next_7_days",
+    );
+    expect(
+      resolve_visible_schedule_range(
+        "custom",
+        "2026-11-01",
+        "2026-11-20",
+        false,
+      ),
+    ).toBe("custom");
   });
 });
 
