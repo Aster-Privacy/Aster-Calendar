@@ -204,6 +204,82 @@ function weekday_before(
   return new Date(year, month, day - shift);
 }
 
+function nearest_weekday(
+  year: number,
+  month: number,
+  day: number,
+  weekday: number,
+): Date {
+  const anchor = new Date(year, month, day);
+  const after = (weekday - anchor.getDay() + 7) % 7;
+
+  return new Date(year, month, after <= 3 ? day + after : day + after - 7);
+}
+
+function canada_holidays(year: number, easter: Date): Holiday[] {
+  const family_day = nth_weekday(year, 1, 1, 3);
+  const victoria_day = weekday_before(year, 4, 25, 1);
+  const civic_holiday = nth_weekday(year, 7, 1, 1);
+
+  return [
+    { date: new Date(year, 0, 1), title: "New Year's Day" },
+    { date: new Date(year, 1, 14), title: "Valentine's Day" },
+    { date: family_day, title: "Family Day (AB, BC, NB, ON, SK)" },
+    { date: family_day, title: "Louis Riel Day (MB)" },
+    { date: family_day, title: "Islander Day (PE)" },
+    { date: family_day, title: "Nova Scotia Heritage Day (NS)" },
+    {
+      date: offset(last_weekday(year, 1, 0), -2),
+      title: "Yukon Heritage Day (YT)",
+    },
+    { date: new Date(year, 2, 17), title: "Saint Patrick's Day" },
+    { date: offset(easter, -2), title: "Good Friday" },
+    { date: easter, title: "Easter Sunday" },
+    { date: offset(easter, 1), title: "Easter Monday" },
+    {
+      date: nearest_weekday(year, 3, 23, 1),
+      title: "Saint George's Day (NL)",
+    },
+    { date: nth_weekday(year, 4, 0, 2), title: "Mother's Day" },
+    { date: victoria_day, title: "Victoria Day" },
+    { date: victoria_day, title: "National Patriots' Day (QC)" },
+    { date: nth_weekday(year, 5, 0, 3), title: "Father's Day" },
+    { date: new Date(year, 5, 21), title: "National Indigenous Peoples Day" },
+    { date: nearest_weekday(year, 5, 24, 1), title: "June Holiday (NL)" },
+    { date: new Date(year, 5, 24), title: "St. Jean-Baptiste Day (QC)" },
+    { date: new Date(year, 6, 1), title: "Canada Day" },
+    { date: new Date(year, 6, 1), title: "Memorial Day (NL)" },
+    { date: new Date(year, 6, 9), title: "Nunavut Day (NU)" },
+    { date: nearest_weekday(year, 6, 12, 1), title: "Orangemen's Day (NL)" },
+    { date: new Date(year, 6, 28), title: "Great Upheaval Day (NB)" },
+    { date: civic_holiday, title: "British Columbia Day (BC)" },
+    { date: civic_holiday, title: "New Brunswick Day (NB)" },
+    { date: civic_holiday, title: "Terry Fox Day (MB)" },
+    { date: civic_holiday, title: "Natal Day (NS)" },
+    { date: civic_holiday, title: "Saskatchewan Day (SK)" },
+    {
+      date: nth_weekday(year, 7, 3, 1),
+      title: "Royal St. John's Regatta Day (NL)",
+    },
+    { date: new Date(year, 7, 15), title: "National Acadian Day" },
+    { date: nth_weekday(year, 7, 1, 3), title: "Discovery Day (YT)" },
+    { date: nth_weekday(year, 7, 5, 3), title: "Gold Cup Parade Day (PE)" },
+    { date: nth_weekday(year, 8, 1, 1), title: "Labour Day" },
+    {
+      date: new Date(year, 8, 30),
+      title: "National Day for Truth and Reconciliation",
+    },
+    { date: nth_weekday(year, 9, 1, 2), title: "Thanksgiving" },
+    { date: new Date(year, 9, 31), title: "Halloween" },
+    { date: new Date(year, 10, 11), title: "Remembrance Day" },
+    { date: new Date(year, 11, 13), title: "Acadian Remembrance Day (NB)" },
+    { date: new Date(year, 11, 24), title: "Christmas Eve" },
+    { date: new Date(year, 11, 25), title: "Christmas Day" },
+    { date: new Date(year, 11, 26), title: "Boxing Day" },
+    { date: new Date(year, 11, 31), title: "New Year's Eve" },
+  ];
+}
+
 type DatedHoliday = [month: number, day: number, title: string];
 
 const INDIA_GAZETTED_LUNAR_HOLIDAYS: Readonly<
@@ -326,17 +402,7 @@ function holidays_for_year(region: HolidayRegion, year: number): Holiday[] {
         { date: new Date(year, 11, 25), title: "Noël" },
       ];
     case "ca":
-      return [
-        { date: new Date(year, 0, 1), title: "New Year's Day" },
-        { date: offset(easter, -2), title: "Good Friday" },
-        { date: weekday_before(year, 4, 25, 1), title: "Victoria Day" },
-        { date: new Date(year, 6, 1), title: "Canada Day" },
-        { date: nth_weekday(year, 8, 1, 1), title: "Labour Day" },
-        { date: nth_weekday(year, 9, 1, 2), title: "Thanksgiving" },
-        { date: new Date(year, 10, 11), title: "Remembrance Day" },
-        { date: new Date(year, 11, 25), title: "Christmas Day" },
-        { date: new Date(year, 11, 26), title: "Boxing Day" },
-      ];
+      return canada_holidays(year, easter);
     case "au":
       return [
         { date: new Date(year, 0, 1), title: "New Year's Day" },

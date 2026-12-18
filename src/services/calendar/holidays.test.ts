@@ -80,6 +80,63 @@ describe("holidays_in_range", () => {
     expect(find("ca", 2026, "Victoria Day")?.date.getDate()).toBe(18);
   });
 
+  it("computes Canadian Thanksgiving as the second Monday of October", () => {
+    const thanksgiving_2027 = find("ca", 2027, "Thanksgiving");
+
+    expect(thanksgiving_2027?.date.getMonth()).toBe(9);
+    expect(thanksgiving_2027?.date.getDate()).toBe(11);
+    expect(find("ca", 2026, "Thanksgiving")?.date.getDate()).toBe(12);
+  });
+
+  it("includes Canadian observances and provincial holidays for 2027", () => {
+    const expected: Array<[string, number, number]> = [
+      ["Good Friday", 2, 26],
+      ["Easter Sunday", 2, 28],
+      ["Easter Monday", 2, 29],
+      ["Valentine's Day", 1, 14],
+      ["Family Day (AB, BC, NB, ON, SK)", 1, 15],
+      ["Louis Riel Day (MB)", 1, 15],
+      ["Islander Day (PE)", 1, 15],
+      ["Nova Scotia Heritage Day (NS)", 1, 15],
+      ["Yukon Heritage Day (YT)", 1, 26],
+      ["Saint Patrick's Day", 2, 17],
+      ["Saint George's Day (NL)", 3, 26],
+      ["Mother's Day", 4, 9],
+      ["National Patriots' Day (QC)", 4, 24],
+      ["Father's Day", 5, 20],
+      ["National Indigenous Peoples Day", 5, 21],
+      ["June Holiday (NL)", 5, 21],
+      ["St. Jean-Baptiste Day (QC)", 5, 24],
+      ["Memorial Day (NL)", 6, 1],
+      ["Nunavut Day (NU)", 6, 9],
+      ["Orangemen's Day (NL)", 6, 12],
+      ["Great Upheaval Day (NB)", 6, 28],
+      ["British Columbia Day (BC)", 7, 2],
+      ["New Brunswick Day (NB)", 7, 2],
+      ["Terry Fox Day (MB)", 7, 2],
+      ["Natal Day (NS)", 7, 2],
+      ["Saskatchewan Day (SK)", 7, 2],
+      ["Royal St. John's Regatta Day (NL)", 7, 4],
+      ["National Acadian Day", 7, 15],
+      ["Discovery Day (YT)", 7, 16],
+      ["Gold Cup Parade Day (PE)", 7, 20],
+      ["National Day for Truth and Reconciliation", 8, 30],
+      ["Halloween", 9, 31],
+      ["Acadian Remembrance Day (NB)", 11, 13],
+      ["Christmas Eve", 11, 24],
+      ["New Year's Eve", 11, 31],
+    ];
+
+    for (const [title, month, day] of expected) {
+      const holiday = find("ca", 2027, title);
+
+      expect(holiday, title).toBeDefined();
+      expect([title, holiday?.date.getMonth(), holiday?.date.getDate()]).toEqual(
+        [title, month, day],
+      );
+    }
+  });
+
   it("includes national holidays for Portugal and Brazil", () => {
     const corpo_de_deus = find("pt", 2026, "Corpo de Deus");
 
