@@ -20,8 +20,14 @@
 //
 import {
   create_session_renewal,
+  renewal_delay_ms,
   type SessionRenewal,
 } from "./session_renewal";
+import {
+  clear_handoff_token,
+  read_handoff_token,
+  save_handoff_token,
+} from "./handoff_token_store";
 import type { EncryptedVault } from "@/services/crypto/key_manager";
 import type { User } from "@/services/account_manager";
 
@@ -388,7 +394,10 @@ export function start_handoff_renewal(
       },
       renew: renew_handoff_token,
       is_active_user: (id) => api_client.get_expected_user_id() === id,
-      apply_token: (token, id) => api_client.set_dev_token(token, undefined, id),
+      apply_token: (token, id) => {
+        save_handoff_token(id, token);
+        api_client.set_dev_token(token, undefined, id);
+      },
       on_failure: () => {
         if (active_renewal === renewal) {
           active_renewal = null;
@@ -402,9 +411,45 @@ export function start_handoff_renewal(
   );
 
   active_renewal = renewal;
+  save_handoff_token(user_id, access_token);
   api_client.set_session_renewer(() => renewal.renew_now());
 
   return renewal;
+}
+
+export async function resume_handoff_session(
+  user_id: string,
+  on_failure: () => void,
+): Promise<boolean> {
+  const stored = read_handoff_token(user_id);
+
+  if (!stored) return false;
+
+  if (
+    get_app_lock_config(user_id) !== null ||
+    (has_sibling_session_cookie() &&
+      (await fetch_cookie_user_id()) === user_id)
+  ) {
+    clear_handoff_token(user_id);
+
+    return false;
+  }
+
+  const token =
+    renewal_delay_ms(stored, Date.now()) === 0
+      ? await renew_handoff_token(user_id, stored)
+      : stored;
+
+  if (!token) {
+    clear_handoff_token(user_id);
+
+    return false;
+  }
+
+  api_client.set_dev_token(token, undefined, user_id);
+  start_handoff_renewal(user_id, token, on_failure);
+
+  return true;
 }
 
 function blocks_handoff(user_id: string): boolean {
