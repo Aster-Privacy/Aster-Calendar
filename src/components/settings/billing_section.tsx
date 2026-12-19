@@ -42,6 +42,8 @@ import {
   consume_payment_method_request,
   OPEN_PAYMENT_METHODS_EVENT,
 } from "@/lib/payment_action";
+import { payment_url_or_throw } from "@/lib/payment_url";
+import { has_tauri_runtime } from "@/lib/tauri_runtime";
 import {
   get_subscription,
   get_available_plans,
@@ -52,6 +54,7 @@ import {
   get_plan_limits,
   get_storage_addons,
   purchase_storage_addon,
+  open_payment_url,
   get_credits,
   get_stripe_config,
   start_hosted_checkout,
@@ -1071,19 +1074,15 @@ export function BillingSection() {
       const url = response.data?.url;
 
       if (url) {
+        const safe_url = payment_url_or_throw(url);
+
         remember_addon_target(addon.id);
-        const is_tauri =
-          typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+        await open_payment_url(safe_url);
 
-        if (is_tauri) {
-          const core = await import("@tauri-apps/api/core");
-
-          await core.invoke("open_external_url", { url });
+        if (has_tauri_runtime()) {
           plan_before_checkout_ref.current = subscription?.plan.code ?? null;
           pending_tauri_checkout_ref.current = true;
           set_is_action_loading(false);
-        } else {
-          window.location.assign(url);
         }
       } else {
         show_toast(
