@@ -66,6 +66,7 @@ import {
   clear_all_session_login_salts,
   clear_session_login_salt,
 } from "@/services/crypto/session_login_salt";
+import { clear_handoff_token } from "./handoff_token_store";
 
 const ENCRYPTED_VAULT_KEY_PREFIX = "astermail_encrypted_vault_";
 const VAULT_NONCE_KEY_PREFIX = "astermail_vault_nonce_";
@@ -406,6 +407,7 @@ export async function clear_session_passphrase(
   clear_pending_passphrase(account_id);
   remove_stored_passphrase(account_id);
   clear_session_login_salt(account_id);
+  clear_handoff_token(account_id);
   safe_local_remove(LEGACY_SESSION_PASSPHRASE_FB_KEY_PREFIX + account_id);
   safe_local_remove(LEGACY_SESSION_PASSPHRASE_FB_IV_KEY_PREFIX + account_id);
 }

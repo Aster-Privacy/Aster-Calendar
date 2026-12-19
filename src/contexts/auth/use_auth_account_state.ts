@@ -37,6 +37,7 @@ import { decrypt_vault_with_lock } from "./vault_decryption";
 import {
   obtain_sibling_session,
   resume_sibling_auto_sign_in,
+  resume_handoff_session,
   start_handoff_renewal,
   stop_handoff_renewal,
   should_attempt_boot_handoff,
@@ -168,6 +169,14 @@ export function use_auth_account_state() {
     | null
   >(null);
 
+  const report_lost_handoff = useCallback(
+    (email: string) => {
+      show_toast(t("errors.session_sign_in_as", { email }), "info");
+      window.dispatchEvent(new CustomEvent("astermail:identity-mismatch"));
+    },
+    [t],
+  );
+
   const try_sibling_handoff = useCallback(
     async (
       expected_user_id?: string,
@@ -216,13 +225,9 @@ export function use_auth_account_state() {
       if (handoff.access_token) {
         const renewed_email = handoff.user.email;
 
-        start_handoff_renewal(handoff.user.id, handoff.access_token, () => {
-          show_toast(
-            t("errors.session_sign_in_as", { email: renewed_email }),
-            "info",
-          );
-          window.dispatchEvent(new CustomEvent("astermail:identity-mismatch"));
-        });
+        start_handoff_renewal(handoff.user.id, handoff.access_token, () =>
+          report_lost_handoff(renewed_email),
+        );
       }
 
       setTimeout(() => emit_auth_ready(), 50);
@@ -233,9 +238,8 @@ export function use_auth_account_state() {
 
       return true;
     },
-    [navigate, t],
+    [navigate, report_lost_handoff],
   );
-
 
   const handle_identity_mismatch = useCallback(
     async (actual_user_id?: string) => {
@@ -385,6 +389,12 @@ export function use_auth_account_state() {
 
         await api_client.load_tokens_for_account(current.id);
         api_client.set_expected_user_id(current.user.id);
+
+        const resumed_email = current.user.email;
+
+        await resume_handoff_session(current.id, () =>
+          report_lost_handoff(resumed_email),
+        );
 
         if ("__TAURI_INTERNALS__" in window) {
           await init_desktop_device_auth(current.device_id ?? null);
