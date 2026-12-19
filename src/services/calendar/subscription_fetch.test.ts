@@ -23,12 +23,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   post: vi.fn(),
   invoke: vi.fn(),
+  lockdown: vi.fn(),
 }));
 
 vi.mock("@/services/api/client", () => ({
   api_client: {
     post: (...args: unknown[]) => mocks.post(...args),
   },
+}));
+
+vi.mock("@/services/lockdown_store", () => ({
+  is_any_lockdown_active: mocks.lockdown,
 }));
 
 vi.mock("@tauri-apps/api/core", () => ({
@@ -70,11 +75,8 @@ function feed_response(body: string, init?: ResponseInit): Response {
   });
 }
 
-function sent_to_server(): string {
-  return JSON.stringify(mocks.post.mock.calls);
-}
-
 beforeEach(() => {
+  mocks.lockdown.mockReturnValue(false);
   mocks.post.mockReset();
   mocks.post.mockResolvedValue({ data: { ics: FEED } });
   mocks.invoke.mockReset();
@@ -83,6 +85,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   delete (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__;
 });
 
@@ -141,26 +144,50 @@ describe("subscription feeds load without the browser contacting the feed host",
     expect(direct_fetch).not.toHaveBeenCalled();
   });
 
-  it("uses the native fetch in the desktop app and never the server", async () => {
+  it("uses the relay for desktop subscriptions", async () => {
     (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {};
-    mocks.invoke.mockResolvedValue(FEED);
 
     const events = await fetch_subscription_events(SUBSCRIPTION);
 
     expect(events).toHaveLength(1);
-    expect(mocks.invoke).toHaveBeenCalledWith("fetch_calendar_feed", {
-      url: FEED_URL,
-    });
+    expect(mocks.post).toHaveBeenCalledWith(
+      FEED_RELAY_PATH,
+      { url: FEED_URL },
+      { silent_statuses: [400, 413, 422, 429, 502, 503] },
+    );
+    expect(mocks.invoke).not.toHaveBeenCalled();
     expect(direct_fetch).not.toHaveBeenCalled();
-    expect(mocks.post).not.toHaveBeenCalled();
   });
 
-  it("keeps the address on the desktop even when the native fetch fails", async () => {
+  it("does not try another route on desktop if the relay fails", async () => {
     (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {};
-    mocks.invoke.mockRejectedValue(new Error("feed could not be loaded"));
+    mocks.post.mockRejectedValue(new Error("offline"));
 
     expect(await fetch_subscription_events(SUBSCRIPTION)).toEqual([]);
-    expect(sent_to_server()).not.toContain("private-token");
+    expect(mocks.post).toHaveBeenCalledTimes(1);
+    expect(mocks.invoke).not.toHaveBeenCalled();
+    expect(direct_fetch).not.toHaveBeenCalled();
+  });
+
+  it.each(["desktop", "web"])("pauses %s feeds during Lockdown", async (client) => {
+    if (client === "desktop") {
+      (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {};
+    }
+    mocks.lockdown.mockReturnValue(true);
+
+    expect(await fetch_subscription_events(SUBSCRIPTION)).toEqual([]);
+    expect(await check_subscription(FEED_URL)).toBeNull();
+    expect(mocks.post).not.toHaveBeenCalled();
+    expect(mocks.invoke).not.toHaveBeenCalled();
+    expect(direct_fetch).not.toHaveBeenCalled();
+
+    mocks.lockdown.mockReturnValue(false);
+    expect(await check_subscription(FEED_URL)).toBe(1);
+  });
+
+  it("rejects nonstandard ports before submitting the feed", async () => {
+    expect(await check_subscription("https://example.org:8443/feed.ics")).toBeNull();
+    expect(mocks.post).not.toHaveBeenCalled();
   });
 
   it("shows no events when the relay fails", async () => {

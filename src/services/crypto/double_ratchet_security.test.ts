@@ -268,6 +268,12 @@ describe("DoubleRatchet header version downgrade", () => {
       nonce: btoa(String.fromCharCode(...nonce)),
     };
 
+    await expect(
+      DoubleRatchet.decrypt_with_message_key(
+        { ...v1, header: enc.header },
+        message_key,
+      ),
+    ).rejects.toThrow();
     expect(await DoubleRatchet.decrypt_with_message_key(v1, message_key)).toBe(
       "legacy v1 mail",
     );

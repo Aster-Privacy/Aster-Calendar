@@ -21,6 +21,8 @@
 
 import { clear_account_scoped_caches } from "./auth_helpers";
 
+import { purge_signed_out_reminders } from "@/lib/reminder_sign_out";
+import { clear_handoff_grants } from "@/lib/session_handoff/session_handoff_grant";
 import { clear_escrow_miss_cache } from "@/services/crypto/message_escrow";
 import {
   clear_billing_cache,
@@ -44,6 +46,8 @@ function run_clearer(clear: () => void): void {
 export async function clear_signed_out_account_caches(
   account_id?: string | null,
 ): Promise<void> {
+  clear_handoff_grants(account_id ?? null);
+  purge_signed_out_reminders(account_id ?? null);
   run_clearer(() => clear_escrow_miss_cache());
   run_clearer(() => clear_billing_cache());
   run_clearer(() => clear_family_cache());

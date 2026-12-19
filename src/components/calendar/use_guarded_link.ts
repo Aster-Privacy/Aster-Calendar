@@ -28,14 +28,14 @@ export function use_guarded_link() {
   const { handle_external_link } = use_external_link();
 
   const guard_link_click = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>) => {
+    (url: string) => (event: MouseEvent<HTMLButtonElement>) => {
       if (event.type === "auxclick" && event.button !== 1) {
         return;
       }
 
       event.preventDefault();
       handle_external_link(
-        event.currentTarget.href,
+        url,
         event.currentTarget.textContent,
         event.currentTarget,
       );

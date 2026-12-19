@@ -61,6 +61,7 @@ interface ProfileAvatarProps {
   image_url?: string;
   size?: "xs" | "sm_compact" | "sm" | "md" | "lg" | "xl";
   className?: string;
+  local_only?: boolean;
   use_domain_logo?: boolean;
   clickable?: boolean;
   on_compose?: (email: string) => void;
@@ -127,6 +128,7 @@ export const ProfileAvatar = memo(function ProfileAvatar({
   image_url,
   size = "md",
   className = "",
+  local_only = false,
   use_domain_logo = false,
   clickable = false,
   on_compose,
@@ -135,7 +137,7 @@ export const ProfileAvatar = memo(function ProfileAvatar({
 }: ProfileAvatarProps) {
   const { user } = use_auth();
   const { preferences } = use_preferences();
-  const low_network = preferences.low_network_mode;
+  const low_network = preferences.low_network_mode || local_only;
   const domain_logos_allowed =
     use_domain_logo && preferences.show_profile_pictures !== false;
   const is_current_user =

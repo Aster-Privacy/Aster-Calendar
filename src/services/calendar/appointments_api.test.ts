@@ -48,6 +48,7 @@ const {
   list_schedules,
 } = await import("@/services/calendar/appointments");
 
+const SCHEDULE_ID = "6f1c2b9e-3d4a-4b5c-8d6e-7f8091a2b3c4";
 const BOOKING = {
   starts_at: "2026-10-12T09:00:00.000Z",
   guest_name: "Guest",
@@ -65,7 +66,7 @@ async function page_sealing() {
     await crypto.subtle.exportKey("raw", keypair.publicKey),
   );
 
-  return { schedule_id: null, sealing_key: { ecdh, pq: null } };
+  return { schedule_id: SCHEDULE_ID, sealing_key: { ecdh, pq: null } };
 }
 
 function http(status: number, body: unknown = {}) {
@@ -145,7 +146,7 @@ describe("appointment schedule api", () => {
 describe("sealed booking details", () => {
   const sealed = {
     id: "b1",
-    schedule_id: "s1",
+    schedule_id: SCHEDULE_ID,
     schedule_title: "Coffee",
     starts_at: "2026-10-12T09:00:00.000Z",
     ends_at: "2026-10-12T09:30:00.000Z",
@@ -156,6 +157,8 @@ describe("sealed booking details", () => {
   it("opens the guest details with the mail envelope key", async () => {
     get.mockResolvedValue({ data: [sealed] });
     decrypt_mail_envelope.mockResolvedValue({
+      schedule_id: SCHEDULE_ID,
+      starts_at: sealed.starts_at,
       guest_name: "Guest",
       guest_email: "guest@example.com",
       note: "Hi",
@@ -166,11 +169,13 @@ describe("sealed booking details", () => {
     expect(decrypt_mail_envelope).toHaveBeenCalledWith(
       sealed.sealed_details,
       sealed.details_nonce,
+      undefined,
+      sealed.schedule_id,
     );
     expect(response.data).toEqual([
       {
         id: "b1",
-        schedule_id: "s1",
+        schedule_id: SCHEDULE_ID,
         schedule_title: "Coffee",
         starts_at: sealed.starts_at,
         ends_at: sealed.ends_at,
@@ -180,6 +185,28 @@ describe("sealed booking details", () => {
       },
     ]);
   });
+
+  it.each([{}, { starts_at: sealed.starts_at }, { schedule_id: SCHEDULE_ID }])(
+    "keeps a slot without displaying incomplete guest details",
+    async (context) => {
+      get.mockResolvedValue({ data: [sealed] });
+      decrypt_mail_envelope.mockResolvedValue({
+        ...context,
+        guest_name: "Guest",
+        guest_email: "guest@example.com",
+        note: "Hi",
+      });
+
+      const response = await list_bookings(new Date(0), new Date(1));
+
+      expect(response.data?.[0]).toMatchObject({
+        id: "b1",
+        guest_name: "",
+        guest_email: "",
+        note: "",
+      });
+    },
+  );
 
   it("never reads booking details that are not sealed", async () => {
     get.mockResolvedValue({
@@ -214,7 +241,12 @@ describe("sealed booking details", () => {
 
   it("ignores details that are not strings", async () => {
     get.mockResolvedValue({ data: [sealed] });
-    decrypt_mail_envelope.mockResolvedValue({ guest_name: 7, note: null });
+    decrypt_mail_envelope.mockResolvedValue({
+      schedule_id: SCHEDULE_ID,
+      starts_at: sealed.starts_at,
+      guest_name: 7,
+      note: null,
+    });
 
     const response = await list_bookings(new Date(0), new Date(1));
 
@@ -318,7 +350,7 @@ describe("public booking page", () => {
     fetch_mock.mockResolvedValueOnce(http(201));
     expect(
       await book_public_slot("coffee", BOOKING, {
-        schedule_id: null,
+        schedule_id: SCHEDULE_ID,
         sealing_key: { ecdh, pq: null },
       }),
     ).toBe("booked");
@@ -334,6 +366,19 @@ describe("public booking page", () => {
     expect(init.body).not.toContain(BOOKING.guest_email);
     expect(init.body).not.toContain(BOOKING.guest_name);
   });
+
+  it.each([null, "", "missing"])(
+    "does not submit a booking without a valid schedule id",
+    async (schedule_id) => {
+      const sealing = await page_sealing();
+
+      expect(await book_public_slot("coffee", BOOKING, {
+        ...sealing,
+        schedule_id,
+      })).toBe("sealing_unavailable");
+      expect(fetch_mock).not.toHaveBeenCalled();
+    },
+  );
 
   it("refuses to send the booking when the page has no sealing key", async () => {
     fetch_mock.mockResolvedValue(http(201));
@@ -370,6 +415,7 @@ describe("public booking page", () => {
         windows: [],
         timezone: "UTC",
         booked_starts: [],
+        id: SCHEDULE_ID,
         sealing_key: { ecdh: btoa(binary), pq: btoa("short") },
       }),
     );

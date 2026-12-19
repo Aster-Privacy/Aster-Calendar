@@ -57,6 +57,13 @@ import {
   revoke_busy_feed,
 } from "@/services/calendar/busy_feed";
 
+import {
+  grant_busy_permission,
+  prepare_busy_permission,
+  permitted_busy_calendars,
+  revoke_busy_permission,
+} from "@/services/calendar/busy_feed_consent";
+
 export interface BusyFeedsState {
   feeds: Map<string, BusyFeedSummary>;
   is_available: boolean | null;
@@ -141,9 +148,10 @@ export function CalendarBusyFeedSection({
   busy_feeds,
 }: CalendarBusyFeedSectionProps) {
   const { t, language } = use_i18n();
-  const { user } = use_auth();
-  const { preferences, update_preference } = use_preferences();
+  const { user, current_account_id } = use_auth();
+  const { preferences, update_preference, has_loaded_from_server } = use_preferences();
   const opt_ins = preferences.calendar_busy_feed_calendars ?? [];
+  const permitted = permitted_busy_calendars(current_account_id, opt_ins);
   const { feeds, is_available, reload } = busy_feeds;
   const [working_id, set_working_id] = useState<string | null>(null);
   const [link_dialog, set_link_dialog] = useState<LinkDialogState | null>(null);
@@ -201,7 +209,7 @@ export function CalendarBusyFeedSection({
         (await publish_busy_calendar(
           calendar_id,
           user?.email ?? null,
-          () => allowed,
+          () => permitted_busy_calendars(current_account_id, allowed),
           { force: true },
         )) !== null
       );
@@ -211,14 +219,15 @@ export function CalendarBusyFeedSection({
   };
 
   const issue_link = async (calendar: DecryptedCalendar) => {
-    if (working_id) return;
+    if (working_id || !current_account_id || !has_loaded_from_server) return;
 
     set_working_id(calendar.id);
 
     try {
+      const confirm = prepare_busy_permission(current_account_id, calendar.id);
       const created = await create_busy_feed_link(calendar.id);
 
-      if (!created.data) {
+      if (!created.data || !confirm()) {
         show_toast(t("calendar.busy_feed_error"), "error");
 
         return;
@@ -243,7 +252,12 @@ export function CalendarBusyFeedSection({
   };
 
   const resume_sharing = async (calendar: DecryptedCalendar) => {
-    if (working_id) return;
+    if (working_id || !current_account_id || !has_loaded_from_server) return;
+    if (!grant_busy_permission(current_account_id, calendar.id)) {
+      show_toast(t("calendar.busy_feed_error"), "error");
+
+      return;
+    }
 
     set_working_id(calendar.id);
 
@@ -265,27 +279,16 @@ export function CalendarBusyFeedSection({
   const stop_sharing = async () => {
     const calendar = stop_target;
 
-    if (!calendar || working_id) return;
+    if (!calendar || working_id || !current_account_id) return;
 
     set_working_id(calendar.id);
-    const previous_opt_ins = opt_ins;
-    const restore_opt_in = () => {
-      if (previous_opt_ins.includes(calendar.id)) {
-        update_preference(
-          "calendar_busy_feed_calendars",
-          previous_opt_ins,
-          true,
-        );
-      }
-    };
-
+    revoke_busy_permission(current_account_id, calendar.id);
     opt_out(calendar.id);
 
     try {
       const result = await revoke_busy_feed(calendar.id);
 
       if (result.error && result.status !== 404) {
-        restore_opt_in();
         show_toast(t("calendar.busy_feed_error"), "error");
 
         return;
@@ -295,7 +298,6 @@ export function CalendarBusyFeedSection({
       set_stop_target(null);
       await reload();
     } catch {
-      restore_opt_in();
       show_toast(t("calendar.busy_feed_error"), "error");
     } finally {
       set_working_id(null);
@@ -328,7 +330,7 @@ export function CalendarBusyFeedSection({
         {calendars.map((calendar) => {
           const feed = feeds.get(calendar.id);
           const has_link = feed !== undefined;
-          const is_shared = has_link && opt_ins.includes(calendar.id);
+          const is_shared = has_link && permitted.includes(calendar.id);
           const is_paused = has_link && !is_shared;
 
           return (
@@ -353,7 +355,7 @@ export function CalendarBusyFeedSection({
                   name: calendar.name,
                 }),
                 checked: is_shared,
-                disabled: working_id !== null,
+                disabled: working_id !== null || !current_account_id || !has_loaded_from_server,
                 on_change: (next) => {
                   if (next && is_paused) {
                     void resume_sharing(calendar);

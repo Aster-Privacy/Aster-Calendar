@@ -27,6 +27,7 @@ import { use_i18n } from "@/lib/i18n/context";
 import { use_preferences } from "@/contexts/preferences_context";
 import { list_events, subscribe_calendar_changes } from "@/services/api/calendar";
 import { MAX_REMINDER_MINUTES } from "@/services/calendar/event_reminders";
+import { on_reminder_sign_out } from "@/lib/reminder_sign_out";
 import { BACKGROUND_REMINDER_SHOWN } from "@/lib/calendar_reminder_messages";
 import { calendar_sync_engine } from "@/services/calendar/sync_engine";
 import {
@@ -114,10 +115,11 @@ export function use_calendar_reminders(): void {
   };
 
   useEffect(() => {
-    if (mode === "off") {
+    if (mode === "off" || !current_account_id || !user?.id) {
       return;
     }
 
+    const started_at = Date.now();
     let cancelled = false;
     let pending_targets: ReminderTarget[] = [];
     const timers = new Map<string, number>();
@@ -129,6 +131,12 @@ export function use_calendar_reminders(): void {
 
       timers.clear();
     };
+
+    const stop_listening = on_reminder_sign_out(current_account_id, () => {
+      cancelled = true;
+      clear_timers();
+      pending_targets = [];
+    });
 
     const should_conceal = () =>
       is_any_lockdown_active() ||
@@ -170,11 +178,12 @@ export function use_calendar_reminders(): void {
     const fire = async (target: ReminderTarget) => {
       timers.delete(target.key);
 
-      if (cancelled || !(await claim_reminder(target.key))) {
+      if (cancelled) return;
+      if (!(await claim_reminder(target.key)) || cancelled) {
         return;
       }
 
-      report_background_reminder_fired(target.key);
+      report_background_reminder_fired(current_account_id, target.key);
 
       const current = latest.current;
       const { message, time_label, title } = describe(target);
@@ -255,18 +264,19 @@ export function use_calendar_reminders(): void {
         }
       }
 
-      if (claimed.length === 0) {
+      if (cancelled || claimed.length === 0) {
         return;
       }
 
       for (const target of claimed) {
-        report_background_reminder_fired(target.key);
+        report_background_reminder_fired(current_account_id, target.key);
       }
 
       show_toast(describe_missed(claimed), "info", MISSED_TOAST_MS);
     };
 
     const hand_to_service_worker = (targets: ReminderTarget[]) => {
+      if (cancelled) return;
       if (latest.current.mode !== "desktop" || !desktop_reminders_allowed()) {
         clear_background_reminders();
 
@@ -274,6 +284,8 @@ export function use_calendar_reminders(): void {
       }
 
       sync_background_reminders(
+        current_account_id,
+        started_at,
         targets.map((target) => {
           const { time_label, title } = describe(target);
 
@@ -288,7 +300,13 @@ export function use_calendar_reminders(): void {
     };
 
     const handle_shown_in_background = (event: MessageEvent) => {
-      const data = event.data as { type?: string; key?: unknown } | null;
+      const data = event.data as {
+        type?: string;
+        key?: unknown;
+        account_id?: string;
+      } | null;
+
+      if (cancelled || (data?.account_id && data.account_id !== current_account_id)) return;
 
       if (data?.type !== BACKGROUND_REMINDER_SHOWN || typeof data.key !== "string") {
         return;
@@ -305,6 +323,7 @@ export function use_calendar_reminders(): void {
     };
 
     const refresh = async () => {
+      if (cancelled) return;
       const now = Date.now();
 
       try {
@@ -370,6 +389,7 @@ export function use_calendar_reminders(): void {
 
     return () => {
       cancelled = true;
+      stop_listening();
       clear_timers();
       clear_background_reminders();
       window.clearInterval(interval);
@@ -395,5 +415,6 @@ export function use_calendar_reminders(): void {
     play_sound,
     time_format,
     user?.email,
+    user?.id,
   ]);
 }

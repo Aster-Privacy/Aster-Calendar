@@ -69,7 +69,7 @@ function schedule_with(overrides: Partial<PublicSchedule>): PublicSchedule {
     timezone: "UTC",
     booked_starts: [],
     show_branding: false,
-    schedule_id: null,
+    schedule_id: "6f1c2b9e-3d4a-4b5c-8d6e-7f8091a2b3c4",
     sealing_key: SEALING_KEY,
     booking_unavailable: false,
     ...overrides,
@@ -127,6 +127,15 @@ describe("BookingPage booking availability", () => {
     expect(container.textContent).not.toContain(
       "calendar.booking_sealing_unavailable",
     );
+  });
+
+  it("disables booking when the schedule identifier is missing", async () => {
+    await render_page(schedule_with({ schedule_id: null }));
+
+    expect(container.textContent).toContain(
+      "calendar.booking_sealing_unavailable",
+    );
+    expect(slot_buttons().every((button) => button.disabled)).toBe(true);
   });
 
   it("shows booking as unavailable on load when the page has no sealing key", async () => {

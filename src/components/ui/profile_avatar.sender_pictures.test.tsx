@@ -34,8 +34,10 @@ vi.mock("@/contexts/preferences_context", () => ({
   use_preferences: () => ({ preferences: prefs.value }),
 }));
 
+const peer_lookup = vi.hoisted(() => vi.fn(() => null));
+
 vi.mock("@/hooks/use_peer_profile", () => ({
-  use_peer_profile: () => null,
+  use_peer_profile: peer_lookup,
 }));
 
 const favicon_calls = vi.hoisted(() => [] as Array<[string, boolean]>);
@@ -106,6 +108,17 @@ function api_requests(container: HTMLElement): string[] {
 }
 
 describe("sender pictures setting", () => {
+  it("uses initials without a profile lookup for local-only avatars", () => {
+    peer_lookup.mockClear();
+    const container = render(
+      <ProfileAvatar local_only email="alice@astermail.org" name="Alice" />,
+    );
+
+    expect(peer_lookup).toHaveBeenCalledWith(null);
+    expect(container.querySelector("img")).toBeNull();
+    expect(favicon_calls.every(([, enabled]) => !enabled)).toBe(true);
+  });
+
   it("loads the sender domain logo when the setting is on", () => {
     const container = render(
       <ProfileAvatar use_domain_logo email="news@shop.example" name="Shop" />,

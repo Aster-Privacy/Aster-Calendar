@@ -18,8 +18,18 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { zlibSync } from "fflate";
 import { p256 } from "@noble/curves/nist";
 import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
+
+import {
+  INBOUND_ECIES_BOUND_MARKER,
+  INBOUND_PQ_HYBRID_BOUND_MARKER,
+  INBOUND_ECIES_BOUND_INFO,
+  INBOUND_PQ_HYBRID_BOUND_INFO,
+  inbound_owner_bytes,
+  inbound_gcm_params,
+} from "@/services/crypto/inbound_binding";
 
 export interface BookingSealingKey {
   ecdh: Uint8Array;
@@ -42,14 +52,15 @@ interface SealedBookingDetails {
   details_nonce: string;
 }
 
-const ECIES_MARKER = 0x02;
-const ECIES_COMPRESSED_MARKER = 0x03;
-const PQ_HYBRID_MARKER = 0x04;
+const SCHEDULE_ID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function valid_schedule_id(value: unknown): value is string {
+  return typeof value === "string" && SCHEDULE_ID_PATTERN.test(value);
+}
+
 const P256_UNCOMPRESSED_LEN = 65;
 const ML_KEM_768_EK_LEN = 1184;
-const ECIES_INFO = new TextEncoder().encode("aster-inbound-v1");
-const PQ_HYBRID_INFO = new TextEncoder().encode("aster-inbound-pq-v1");
-
 function decode_base64(value: unknown): Uint8Array | null {
   if (typeof value !== "string" || value.length === 0) return null;
 
@@ -106,16 +117,6 @@ export function parse_booking_sealing_key(
   return is_valid_sealing_key(key) ? key : "invalid";
 }
 
-async function deflate(bytes: Uint8Array): Promise<Uint8Array | null> {
-  if (typeof CompressionStream === "undefined") return null;
-
-  const stream = new Blob([bytes])
-    .stream()
-    .pipeThrough(new CompressionStream("deflate"));
-
-  return new Uint8Array(await new Response(stream).arrayBuffer());
-}
-
 async function aes_key_from(
   ikm: Uint8Array,
   info: Uint8Array,
@@ -164,53 +165,70 @@ export async function seal_booking_details(
     throw new Error("booking sealing key is not valid");
   }
 
+  if (
+    !valid_schedule_id(context.schedule_id) ||
+    typeof context.starts_at !== "string" ||
+    !Number.isFinite(Date.parse(context.starts_at))
+  ) {
+    throw new Error("booking context is not valid");
+  }
+
+  const scope = inbound_owner_bytes(context.schedule_id);
+
+  if (!scope) throw new Error("booking context is not valid");
+
   const bound = {
     ...details,
     starts_at: context.starts_at,
-    ...(context.schedule_id ? { schedule_id: context.schedule_id } : {}),
+    schedule_id: context.schedule_id.toLowerCase(),
   };
   const plaintext = new TextEncoder().encode(JSON.stringify(bound));
   const ephemeral_secret = p256.utils.randomPrivateKey();
+  let compressed: Uint8Array | undefined;
+  let shared_x: Uint8Array | undefined;
+  let pq: ReturnType<typeof pq_encapsulation> = null;
+  let ikm: Uint8Array | undefined;
 
   try {
+    const payload = zlibSync(plaintext);
+
+    compressed = payload;
     const ephemeral_public = p256.getPublicKey(ephemeral_secret, false);
-    const shared_x = p256
+
+    shared_x = p256
       .getSharedSecret(ephemeral_secret, key.ecdh, false)
       .slice(1, 33);
-    const compressed = await deflate(plaintext);
-    const pq = compressed ? pq_encapsulation(key.pq) : null;
+    pq = pq_encapsulation(key.pq);
     const nonce = crypto.getRandomValues(new Uint8Array(12));
     const header = pq ? [ephemeral_public, pq.cipher_text] : [ephemeral_public];
     const marker = pq
-      ? PQ_HYBRID_MARKER
-      : compressed
-        ? ECIES_COMPRESSED_MARKER
-        : ECIES_MARKER;
-    const aes_key = pq
-      ? await aes_key_from(
-          concat([shared_x, pq.shared_secret.slice(0, 32)]),
-          PQ_HYBRID_INFO,
-        )
-      : await aes_key_from(shared_x, ECIES_INFO);
+      ? INBOUND_PQ_HYBRID_BOUND_MARKER
+      : INBOUND_ECIES_BOUND_MARKER;
+    const prefix = concat([Uint8Array.of(marker), ...header]);
 
-    pq?.shared_secret.fill(0);
-    shared_x.fill(0);
+    ikm = pq ? concat([shared_x, pq.shared_secret]) : shared_x;
+    const aes_key = await aes_key_from(
+      ikm,
+      pq ? INBOUND_PQ_HYBRID_BOUND_INFO : INBOUND_ECIES_BOUND_INFO,
+    );
 
     const ciphertext = new Uint8Array(
       await crypto.subtle.encrypt(
-        { name: "AES-GCM", iv: nonce },
+        inbound_gcm_params(prefix, nonce, prefix.length - 1, scope),
         aes_key,
-        compressed ?? plaintext,
+        payload,
       ),
     );
 
     return {
       details_nonce: encode_base64(nonce),
-      sealed_details: encode_base64(
-        concat([Uint8Array.of(marker), ...header, ciphertext]),
-      ),
+      sealed_details: encode_base64(concat([prefix, ciphertext])),
     };
   } finally {
+    ikm?.fill(0);
+    pq?.shared_secret.fill(0);
+    shared_x?.fill(0);
+    compressed?.fill(0);
     ephemeral_secret.fill(0);
     plaintext.fill(0);
   }

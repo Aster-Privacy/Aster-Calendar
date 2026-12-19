@@ -47,9 +47,15 @@ import {
 import { open_booking } from "@/services/calendar/appointments";
 import {
   decrypt_inbound_ecies,
+  inbound_owner_bytes,
   decrypt_inbound_pq_hybrid,
 } from "@/services/crypto/decrypt_envelope";
 import { array_to_base64 } from "@/services/crypto/base64";
+import {
+  compute_agreement_bits,
+  derive_aes_key_from_bytes,
+  import_ke_public_key,
+} from "@/services/crypto/key_manager";
 
 const DETAILS = {
   guest_email: "Guest@Example.com",
@@ -172,7 +178,16 @@ describe("seal_booking_details", () => {
     );
     const bytes = bytes_of(sealed.sealed_details);
 
-    expect(bytes[0]).toBe(0x03);
+    expect(bytes[0]).toBe(0x05);
+    expect(
+      await decrypt_inbound_ecies(
+        bytes,
+        bytes_of(sealed.details_nonce),
+        identity.private_jwk_str,
+        true,
+        inbound_owner_bytes(OTHER_SCHEDULE_ID),
+      ),
+    ).toBeNull();
     expect(sealed.sealed_details).not.toContain("Guest");
     expect(
       parsed_details(
@@ -181,6 +196,7 @@ describe("seal_booking_details", () => {
           bytes_of(sealed.details_nonce),
           identity.private_jwk_str,
           true,
+          inbound_owner_bytes(SCHEDULE_ID),
         ),
       ),
     ).toEqual(BOUND_DETAILS);
@@ -193,6 +209,7 @@ describe("seal_booking_details", () => {
         bytes_of(sealed.details_nonce),
         other.private_jwk_str,
         true,
+        inbound_owner_bytes(SCHEDULE_ID),
       ),
     ).toBeNull();
   });
@@ -206,7 +223,7 @@ describe("seal_booking_details", () => {
     );
     const bytes = bytes_of(sealed.sealed_details);
 
-    expect(bytes[0]).toBe(0x04);
+    expect(bytes[0]).toBe(0x06);
     expect(
       parsed_details(
         await decrypt_inbound_pq_hybrid(
@@ -214,9 +231,53 @@ describe("seal_booking_details", () => {
           bytes_of(sealed.details_nonce),
           identity.private_jwk_str,
           identity.pq_secret_b64,
+          inbound_owner_bytes(SCHEDULE_ID),
         ),
       ),
     ).toEqual(BOUND_DETAILS);
+  });
+
+  it("uses the hybrid format without browser compression support", async () => {
+    const identity = await generate_identity();
+
+    vi.stubGlobal("CompressionStream", undefined);
+    try {
+      const sealed = await seal_booking_details(
+        DETAILS,
+        { ecdh: identity.public_raw, pq: identity.pq_public },
+        CONTEXT,
+      );
+      const bytes = bytes_of(sealed.sealed_details);
+
+      expect(bytes[0]).toBe(0x06);
+      expect(
+        parsed_details(
+          await decrypt_inbound_pq_hybrid(
+            bytes,
+            bytes_of(sealed.details_nonce),
+            identity.private_jwk_str,
+            identity.pq_secret_b64,
+            inbound_owner_bytes(SCHEDULE_ID),
+          ),
+        ),
+      ).toEqual(BOUND_DETAILS);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each([
+    { ...CONTEXT, schedule_id: null },
+    { ...CONTEXT, schedule_id: "unknown" },
+    { ...CONTEXT, starts_at: "" },
+  ])("requires a complete booking context", async (context) => {
+    const identity = await generate_identity();
+
+    await expect(seal_booking_details(
+      DETAILS,
+      { ecdh: identity.public_raw, pq: null },
+      context,
+    )).rejects.toThrow();
   });
 
   it("refuses to seal to a malformed key", async () => {
@@ -256,6 +317,57 @@ describe("seal_booking_details", () => {
 describe("open_booking with guest-sealed details", () => {
   beforeEach(() => {
     h.vault = null;
+  });
+
+  it("reads older sealed bookings only with a matching schedule and slot", async () => {
+    const identity = await generate_identity();
+
+    h.vault = {
+      identity_key: "",
+      ratchet_identity_key: identity.private_jwk_str,
+      ratchet_identity_public: array_to_base64(identity.public_raw),
+    };
+
+    const ephemeral = await crypto.subtle.generateKey(
+      { name: "ECDH", namedCurve: "P-256" },
+      true,
+      ["deriveBits"],
+    );
+    const public_key = new Uint8Array(
+      await crypto.subtle.exportKey("raw", ephemeral.publicKey),
+    );
+    const shared = await compute_agreement_bits(
+      ephemeral.privateKey,
+      await import_ke_public_key(identity.public_raw),
+    );
+    const key = await derive_aes_key_from_bytes(
+      shared,
+      new Uint8Array(0),
+      new TextEncoder().encode("aster-inbound-v1"),
+    );
+    const nonce = crypto.getRandomValues(new Uint8Array(12));
+    const ciphertext = new Uint8Array(
+      await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv: nonce },
+        key,
+        new TextEncoder().encode(JSON.stringify(BOUND_DETAILS)),
+      ),
+    );
+    const record = {
+      ...CONTEXT,
+      details_nonce: array_to_base64(nonce),
+      ends_at: "2030-01-01T10:30:00Z",
+      id: "legacy-booking",
+      schedule_title: "Intro call",
+      sealed_details: array_to_base64(
+        new Uint8Array([0x02, ...public_key, ...ciphertext]),
+      ),
+    };
+
+    expect(await open_booking(record)).toMatchObject(DETAILS);
+    expect(
+      await open_booking({ ...record, schedule_id: OTHER_SCHEDULE_ID }),
+    ).toMatchObject({ guest_email: "", guest_name: "", note: "" });
   });
 
   it("opens details the guest sealed in the browser", async () => {

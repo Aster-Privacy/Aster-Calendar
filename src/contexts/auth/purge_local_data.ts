@@ -21,6 +21,12 @@
 import { clear_all_session_passphrases } from "./session_passphrase";
 import { clear_account_memory_stores } from "./account_memory_stores";
 
+import { purge_signed_out_reminders } from "@/lib/reminder_sign_out";
+import {
+  clear_handoff_grants,
+  handoff_paused,
+  remember_paused_handoff,
+} from "@/lib/session_handoff/session_handoff_grant";
 import { api_client } from "@/services/api/client";
 import { logout_user } from "@/services/api/auth";
 import { purge_favicon_cache } from "@/lib/favicon_cache_db";
@@ -83,6 +89,10 @@ function settle_within<T>(task: Promise<T>, ms: number): Promise<T | null> {
 export async function purge_all_local_data(): Promise<boolean> {
   const errors: Error[] = [];
 
+  const paused = handoff_paused();
+
+  clear_handoff_grants();
+  purge_signed_out_reminders(null);
   stop_session_timeout();
 
   sync_client.disconnect();
@@ -114,6 +124,8 @@ export async function purge_all_local_data(): Promise<boolean> {
     errors.push(e instanceof Error ? e : new Error(String(e)));
   }
 
+  if (!clear_handoff_grants()) errors.push(new Error("session_handoff"));
+  if (paused) remember_paused_handoff();
   clear_all_app_lock_data();
   for (const key of safe_local_keys()) {
     if (
@@ -144,7 +156,6 @@ export async function purge_all_local_data(): Promise<boolean> {
   await import("@/services/calendar/reminder_scheduler")
     .then((module) => {
       module.clear_fired_reminders();
-      module.clear_background_reminders();
     })
     .catch(() => undefined);
   clear_recovery_email_cache();

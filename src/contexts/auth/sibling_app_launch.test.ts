@@ -184,6 +184,9 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
+  vi.stubGlobal("navigator", {
+    locks: { request: async (_name: string, take: () => unknown) => take() },
+  });
   mocks.cached_user = { user_id: ACTIVE_ACCOUNT_ID };
   mocks.locked.clear();
   mocks.tauri = false;
@@ -193,6 +196,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   Object.defineProperty(window, "location", {
     configurable: true,
     value: original_location,

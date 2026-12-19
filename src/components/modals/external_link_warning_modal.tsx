@@ -32,7 +32,6 @@ import {
   type LinkSignal,
 } from "@/lib/link_destination";
 import { copy_text } from "@/utils/copy_text";
-import { use_favicon_src } from "@/hooks/use_favicon_src";
 import { show_toast } from "@/components/toast/simple_toast";
 import {
   AlertDialog,
@@ -155,7 +154,6 @@ export function ExternalLinkWarningModal({
   const [internal_open, set_internal_open] = useState(false);
   const [expanded, set_expanded] = useState(false);
   const [copied, set_copied] = useState(false);
-  const [favicon_failed, set_favicon_failed] = useState(false);
   const closing_ref = useRef(false);
   const copied_timer_ref = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancel_button_ref = useRef<HTMLButtonElement>(null);
@@ -175,18 +173,6 @@ export function ExternalLinkWarningModal({
   const can_open = !lockdown_active && !is_blocked;
   const is_long = destination.href.length > LONG_ADDRESS_LENGTH;
   const show_toggle = is_long && !is_mail;
-  const wants_favicon =
-    destination.kind === "web" &&
-    !destination.is_ip &&
-    !has_signal &&
-    destination.site.length > 0;
-  const favicon_src = use_favicon_src(
-    wants_favicon ? destination.site : "",
-    wants_favicon,
-  );
-  const show_favicon =
-    wants_favicon && !favicon_failed && !favicon_src.startsWith("data:");
-
   useEffect(() => {
     if (is_open) {
       closing_ref.current = false;
@@ -199,10 +185,6 @@ export function ExternalLinkWarningModal({
       set_copied(false);
     }
   }, [is_open]);
-
-  useEffect(() => {
-    set_favicon_failed(false);
-  }, [favicon_src]);
 
   useEffect(
     () => () => {
@@ -310,19 +292,6 @@ export function ExternalLinkWarningModal({
 
             <div className="mt-5">
               <div className="flex items-start gap-2.5">
-                {show_favicon && (
-                  <img
-                    alt=""
-                    aria-hidden="true"
-                    className="mt-0.5 h-4 w-4 shrink-0 rounded-[3px]"
-                    data-testid="link_destination_favicon"
-                    decoding="async"
-                    draggable={false}
-                    referrerPolicy="no-referrer"
-                    src={favicon_src}
-                    onError={() => set_favicon_failed(true)}
-                  />
-                )}
                 <p
                   className="min-w-0 flex-1 text-start text-[16px] font-semibold leading-5 text-txt-primary [overflow-wrap:anywhere]"
                   data-testid="link_destination_site"

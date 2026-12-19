@@ -1616,6 +1616,7 @@ export function EventFormModal({
                       >
                         <span aria-hidden="true" className="shrink-0">
                           <ProfileAvatar
+                            local_only
                             email={attendee}
                             name={attendee}
                             size="xs"

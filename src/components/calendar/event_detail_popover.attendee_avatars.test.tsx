@@ -30,15 +30,18 @@ import { createRoot, type Root } from "react-dom/client";
 vi.mock("@/components/ui/profile_avatar", () => ({
   ProfileAvatar: ({
     email,
+    local_only,
     name,
     size,
   }: {
     email?: string;
+    local_only?: boolean;
     name: string;
     size?: string;
   }) => (
     <span
       data-email={email}
+      data-local-only={local_only}
       data-name={name}
       data-size={size}
       data-testid="attendee-avatar"
@@ -46,8 +49,10 @@ vi.mock("@/components/ui/profile_avatar", () => ({
   ),
 }));
 
+const handle_external_link = vi.hoisted(() => vi.fn());
+
 vi.mock("@/contexts/external_link_context", () => ({
-  use_external_link: () => ({ handle_external_link: vi.fn() }),
+  use_external_link: () => ({ handle_external_link }),
 }));
 
 vi.mock("@/hooks/use_synthetic_calendar_display", () => ({
@@ -117,7 +122,10 @@ function attendee(
   } as CalendarAttendee;
 }
 
-function render_popover(attendees: CalendarAttendee[]) {
+function render_popover(
+  attendees: CalendarAttendee[],
+  overrides: Partial<DecryptedCalendarEvent> = {},
+) {
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -126,7 +134,7 @@ function render_popover(attendees: CalendarAttendee[]) {
       <EventDetailPopover
         calendar={undefined}
         date_format="MM/DD/YYYY"
-        event={make_event(attendees)}
+        event={{ ...make_event(attendees), ...overrides }}
         language="en"
         on_delete_request={() => {}}
         on_dismiss={() => {}}
@@ -166,7 +174,31 @@ describe("EventDetailPopover attendee avatars", () => {
       "Sam Okafor",
       "alex@example.com",
     ]);
+    expect(avatars.every((a) => a.dataset.localOnly === "true")).toBe(true);
     expect(avatars.every((a) => a.dataset.size === "xs")).toBe(true);
+  });
+
+  it("opens event destinations through the shared link control", () => {
+    const conference_url = "https://meet.example.org/meeting";
+    const location = "https://rooms.example.org/room";
+
+    render_popover([], { conference_url, location });
+    const buttons = Array.from(document.querySelectorAll("button"));
+
+    expect(document.querySelector("a[href]")).toBeNull();
+    for (const url of [conference_url, location]) {
+      const button = buttons.find((item) =>
+        item.textContent?.includes(new URL(url).hostname),
+      );
+
+      expect(button).toBeDefined();
+      act(() => button!.click());
+      expect(handle_external_link).toHaveBeenLastCalledWith(
+        url,
+        button!.textContent,
+        button,
+      );
+    }
   });
 
   it("keeps every row when an address repeats", () => {

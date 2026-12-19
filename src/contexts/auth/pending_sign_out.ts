@@ -26,6 +26,8 @@ import {
   clear_session_passphrase,
 } from "./session_passphrase";
 
+import { purge_signed_out_reminders } from "@/lib/reminder_sign_out";
+import { clear_handoff_grants } from "@/lib/session_handoff/session_handoff_grant";
 import { api_client } from "@/services/api/client";
 import { clear_vault_from_memory } from "@/services/crypto/memory_key_store";
 import {
@@ -53,6 +55,8 @@ export type PendingSignOut =
   | { kind: "account"; account_id: string; survivor_id: string };
 
 export function mark_sign_out_pending(pending: PendingSignOut): void {
+  purge_signed_out_reminders(pending.kind === "account" ? pending.account_id : null);
+  clear_handoff_grants(pending.kind === "account" ? pending.account_id : null);
   safe_local_set(PENDING_SIGN_OUT_KEY, JSON.stringify(pending));
 }
 
