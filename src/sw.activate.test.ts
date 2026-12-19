@@ -34,7 +34,7 @@ let deleted: string[];
 let window_clients: Array<{ visibilityState: string; postMessage: Listener }>;
 let shown: ReturnType<typeof vi.fn>;
 
-async function dispatch(type: string, data?: unknown): Promise<void> {
+async function dispatch(type: string, data?: unknown, id = "tab-1"): Promise<void> {
   const pending: Promise<unknown>[] = [];
   const listener = listeners.get(type);
 
@@ -42,6 +42,7 @@ async function dispatch(type: string, data?: unknown): Promise<void> {
   listener!({
     data,
     origin: "",
+    source: { id },
     waitUntil: (promise: Promise<unknown>) => pending.push(promise),
   });
   await Promise.all(pending);
@@ -81,6 +82,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -144,6 +146,76 @@ describe("background calendar reminders", () => {
     key: "evt-1:2026-03-04T10:00:00.000Z:30",
     title: "Standup",
   };
+
+  it("clears every owner for the selected account and keeps the other account", async () => {
+    vi.useFakeTimers();
+    const started_at = Date.now();
+    const set = (account_id: string, tab: string) =>
+      dispatch("message", {
+        type: "CALENDAR_REMINDERS_SET",
+        account_id,
+        started_at,
+        reminders: [{ ...reminder, title: account_id, fire_at: started_at + 500 }],
+      }, tab);
+
+    await set("first", "one");
+    await set("first", "two");
+    await set("second", "three");
+    await dispatch("message", { type: "LOGOUT_PURGE", account_id: "first" });
+    await set("first", "two");
+    await vi.advanceTimersByTimeAsync(500);
+
+    expect(shown).toHaveBeenCalledTimes(1);
+    expect(shown.mock.calls[0][0]).toBe("second");
+    expect(deleted).toEqual([]);
+  });
+
+  it("clears all owners, including older tabs, and accepts a new session", async () => {
+    vi.useFakeTimers();
+    const set = (account_id?: string) =>
+      dispatch("message", {
+        type: "CALENDAR_REMINDERS_SET",
+        account_id,
+        started_at: account_id ? Date.now() : undefined,
+        reminders: [{ ...reminder, fire_at: Date.now() + 500 }],
+      }, account_id);
+
+    await set("one");
+    await set("two");
+    await set();
+    await dispatch("message", { type: "LOGOUT_PURGE" });
+    await vi.advanceTimersByTimeAsync(500);
+    expect(shown).not.toHaveBeenCalled();
+    await set("one");
+    await vi.advanceTimersByTimeAsync(500);
+    expect(shown).toHaveBeenCalledTimes(1);
+  });
+
+  it("cancels a reminder while the worker is checking tab visibility", async () => {
+    vi.useFakeTimers();
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+
+    vi.mocked((self as unknown as ServiceWorkerGlobalScope).clients.matchAll)
+      .mockImplementationOnce(async () => {
+        await pending;
+
+        return [];
+      });
+    await dispatch("message", {
+      type: "CALENDAR_REMINDERS_SET",
+      account_id: "one",
+      reminders: [{ ...reminder, fire_at: Date.now() + 500 }],
+    });
+    await vi.advanceTimersByTimeAsync(500);
+    await dispatch("message", { type: "LOGOUT_PURGE", account_id: "one" });
+    finish();
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(shown).not.toHaveBeenCalled();
+  });
 
   it("shows a reminder from the worker when every tab is hidden", async () => {
     vi.useFakeTimers();

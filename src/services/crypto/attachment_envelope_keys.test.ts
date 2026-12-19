@@ -64,7 +64,7 @@ import {
   decrypt_attachment_meta,
   resolve_attachment_meta,
 } from "./attachment_crypto";
-import { array_to_base64 } from "./envelope";
+import { array_to_base64, encrypt_envelope_with_bytes } from "./envelope";
 import * as registry from "./inbound_attachment_keys";
 
 const file_bytes = new TextEncoder().encode("%PDF-1.7 the real attachment");
@@ -183,7 +183,7 @@ describe("attachments of mail whose envelope lists keys", () => {
     });
 
     expect(meta.session_key).toBe(envelope_key);
-    expect(meta.filename).toBe("row.pdf");
+    expect(meta.filename).toBeNull();
   });
 
   it("refuses a row the envelope does not list", async () => {
@@ -317,9 +317,13 @@ describe("attachments of mail whose envelope lists no keys", () => {
     const sealed = await seal(key, file_bytes);
     const key_b64 = array_to_base64(key);
 
+    const row = await encrypt_envelope_with_bytes(
+      { filename: "draft.pdf", content_type: "application/pdf", session_key: key_b64 },
+      new Uint8Array(32).fill(7),
+    );
     const meta = await decrypt_attachment_meta(
-      row_meta(key_b64, "draft.pdf"),
-      zero_nonce,
+      row.encrypted,
+      row.nonce,
       "mail-2",
       0,
     );
@@ -338,23 +342,13 @@ describe("attachments of mail whose envelope lists no keys", () => {
     expect(new Uint8Array(opened)).toEqual(file_bytes);
   });
 
-  it("opens imported attachments stored without encryption", async () => {
-    const meta = await decrypt_attachment_meta(
-      row_meta("", "imported.pdf"),
-      zero_nonce,
-      "mail-2",
-      0,
-    );
-
-    const opened = await decrypt_attachment_data(
-      array_to_base64(file_bytes),
-      zero_nonce,
-      meta.session_key,
-      "mail-2",
-      0,
-    );
-
-    expect(new Uint8Array(opened)).toEqual(file_bytes);
+  it("refuses imported attachments stored without encryption", async () => {
+    await expect(
+      decrypt_attachment_meta(row_meta("", "imported.pdf"), zero_nonce, "mail-2", 0),
+    ).rejects.toThrow();
+    await expect(
+      decrypt_attachment_data(array_to_base64(file_bytes), zero_nonce, "", "mail-2", 0),
+    ).rejects.toThrow();
   });
 
   it("is not affected by keys listed for another message", async () => {

@@ -23,6 +23,8 @@ import { createElement, act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 const profiles = vi.hoisted(() => ({
+  locked: false,
+  pictures: true,
   cache: new Map<string, unknown>(),
   pending: [] as Array<(value: unknown) => void>,
 }));
@@ -38,8 +40,17 @@ vi.mock("@/services/api/profiles", () => ({
   subscribe_profile_updates: () => () => {},
 }));
 
+vi.mock("@/services/lockdown_store", () => ({
+  is_any_lockdown_active: () => profiles.locked,
+}));
+
 vi.mock("@/contexts/preferences_context", () => ({
-  use_preferences: () => ({ preferences: { low_network_mode: false } }),
+  use_preferences: () => ({
+    preferences: {
+      low_network_mode: false,
+      show_profile_pictures: profiles.pictures,
+    },
+  }),
 }));
 
 (
@@ -77,8 +88,35 @@ function render_probe(email: string) {
 
 describe("use_peer_profile", () => {
   beforeEach(() => {
+    profiles.locked = false;
+    profiles.pictures = true;
     profiles.cache.clear();
     profiles.pending.length = 0;
+  });
+
+  it("skips lookups in Lockdown and with pictures disabled", () => {
+    profiles.locked = true;
+    const probe = render_probe("first@astermail.org");
+
+    profiles.locked = false;
+    profiles.pictures = false;
+    probe.rerender("second@astermail.org");
+    expect(profiles.pending).toHaveLength(0);
+    expect(probe.seen.at(-1)).toBeNull();
+  });
+
+  it("only passes inline raster profile pictures to avatars", () => {
+    const inline = "data:image/png;base64,AAAA";
+
+    profiles.cache.set("first@astermail.org", {
+      profile_picture: "https://example.org/photo.png",
+    });
+    profiles.cache.set("second@astermail.org", { profile_picture: inline });
+    const probe = render_probe("first@astermail.org");
+
+    expect(probe.seen.at(-1)).toMatchObject({ profile_picture: null });
+    probe.rerender("second@astermail.org");
+    expect(probe.seen.at(-1)).toMatchObject({ profile_picture: inline });
   });
 
   it("does not report the previous peer's profile while the next one loads", () => {

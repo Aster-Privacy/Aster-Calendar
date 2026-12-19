@@ -139,13 +139,13 @@ describe("decrypt_attachment_data for imported mail", () => {
     ).rejects.toThrow();
   });
 
-  it("returns stored bytes when no key exists and the nonce is zero", async () => {
-    const result = await decrypt_attachment_data(
-      array_to_base64(pdf_bytes),
-      array_to_base64(zero_nonce),
-      "",
-    );
-
-    expect(new Uint8Array(result)).toEqual(pdf_bytes);
+  it("requires a key even when the nonce is zero", async () => {
+    await expect(
+      decrypt_attachment_data(
+        array_to_base64(pdf_bytes),
+        array_to_base64(zero_nonce),
+        "",
+      ),
+    ).rejects.toThrow();
   });
 });

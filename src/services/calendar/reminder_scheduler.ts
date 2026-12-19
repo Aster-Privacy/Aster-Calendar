@@ -258,6 +258,8 @@ function service_worker_controller(): ServiceWorker | null {
 }
 
 export function sync_background_reminders(
+  account_id: string,
+  started_at: number,
   reminders: BackgroundReminder[],
 ): boolean {
   const controller = service_worker_controller();
@@ -266,7 +268,12 @@ export function sync_background_reminders(
     return false;
   }
 
-  controller.postMessage({ type: BACKGROUND_REMINDERS_SET, reminders });
+  controller.postMessage({
+    type: BACKGROUND_REMINDERS_SET,
+    account_id,
+    started_at,
+    reminders,
+  });
 
   return true;
 }
@@ -277,10 +284,11 @@ export function clear_background_reminders(): void {
   });
 }
 
-export function report_background_reminder_fired(key: string): void {
+export function report_background_reminder_fired(account_id: string, key: string): void {
   service_worker_controller()?.postMessage({
     key,
     type: BACKGROUND_REMINDER_FIRED,
+    account_id,
   });
 }
 

@@ -23,9 +23,7 @@
 mod badge;
 mod badges_data;
 mod boot_guard;
-mod calendar_feed;
 mod device;
-mod feed_fit;
 mod http_client;
 mod sync_socket;
 
@@ -516,7 +514,6 @@ fn main() {
             set_tray_labels,
             set_content_protection,
             open_external_url,
-            calendar_feed::fetch_calendar_feed,
             device::crypto::device_get_pubkeys,
             device::crypto::device_set_id,
             device::crypto::device_sign_challenge,
@@ -886,10 +883,9 @@ mod navigation_tests {
 
 #[cfg(test)]
 mod command_gate_tests {
-    const SOURCES: [(&str, &str); 6] = [
+    const SOURCES: [(&str, &str); 5] = [
         ("main.rs", include_str!("main.rs")),
         ("badge.rs", include_str!("badge.rs")),
-        ("calendar_feed.rs", include_str!("calendar_feed.rs")),
         ("sync_socket.rs", include_str!("sync_socket.rs")),
         ("webkit_sandbox.rs", include_str!("webkit_sandbox.rs")),
         ("device/crypto.rs", include_str!("device/crypto.rs")),
@@ -941,7 +937,7 @@ mod command_gate_tests {
                 );
             }
         }
-        assert!(seen >= 37, "{seen}");
+        assert!(seen >= 36, "{seen}");
     }
 
     #[test]

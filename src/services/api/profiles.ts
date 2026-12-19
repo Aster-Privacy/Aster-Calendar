@@ -21,6 +21,7 @@
 import type { Badge } from "./user";
 
 import { api_client } from "./client";
+import { is_any_lockdown_active } from "@/services/lockdown_store";
 
 export interface PublicProfile {
   display_name?: string | null;
@@ -180,6 +181,14 @@ function notify_subscribers() {
 async function flush_pending() {
   flush_timer = null;
   if (pending.size === 0) return;
+  if (is_any_lockdown_active()) {
+    for (const list of pending.values()) {
+      for (const resolver of list) resolver.resolve(null);
+    }
+    pending.clear();
+
+    return;
+  }
 
   const emails = Array.from(pending.keys()).slice(0, MAX_BATCH);
   const resolvers_by_email: Map<string, PendingResolver[]> = new Map();

@@ -1122,6 +1122,10 @@ async function decrypt_ratchet_for_recipient(
       };
     }
 
+    if (identity_unverified) {
+      throw new SenderIdentityUnverifiedError(sender_email, identity_status);
+    }
+
     for (const keys of await order_key_sets_for_signed_prekey(
       key_sets,
       data,
@@ -1329,10 +1333,6 @@ async function decrypt_ratchet_for_recipient(
             return lane_plaintext(recovered_refreshed);
           }
         }
-      }
-
-      if (identity_unverified) {
-        throw new SenderIdentityUnverifiedError(sender_email, identity_status);
       }
 
       if (last_error) {

@@ -82,6 +82,23 @@ describe("signing out one account clears its decrypted caches", () => {
     hoisted.deleted_accounts.length = 0;
   });
 
+  it("asks the controller to cancel the selected account before returning", async () => {
+    const postMessage = vi.fn();
+
+    vi.stubGlobal("navigator", { serviceWorker: { controller: { postMessage } } });
+    try {
+      const clearing = clear_signed_out_account_caches("acct-2");
+
+      expect(postMessage).toHaveBeenCalledWith({
+        type: "LOGOUT_PURGE",
+        account_id: "acct-2",
+      });
+      await clearing;
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("clears every cache a full sign-out clears", async () => {
     await clear_signed_out_account_caches();
 

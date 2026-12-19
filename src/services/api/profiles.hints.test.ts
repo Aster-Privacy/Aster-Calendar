@@ -20,6 +20,12 @@
 //
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const locked = vi.hoisted(() => ({ value: false }));
+
+vi.mock("@/services/lockdown_store", () => ({
+  is_any_lockdown_active: () => locked.value,
+}));
+
 vi.mock("./client", () => ({
   api_client: {
     post: vi.fn(async () => ({
@@ -33,11 +39,25 @@ vi.mock("./client", () => ({
 describe("peer profile hints", () => {
   beforeEach(() => {
     vi.resetModules();
+    locked.value = false;
     window.localStorage.clear();
   });
 
   afterEach(() => {
     window.localStorage.clear();
+  });
+
+  it("cancels queued profile requests when Lockdown starts", async () => {
+    const mod = await import("./profiles");
+    const { api_client } = await import("./client");
+
+    vi.mocked(api_client.post).mockClear();
+    const result = mod.fetch_peer_profile("peer@astermail.org");
+
+    locked.value = true;
+    expect(await result).toBeNull();
+    expect(api_client.post).not.toHaveBeenCalled();
+    expect(mod.get_peer_profile_hint("peer@astermail.org")).toBeNull();
   });
 
   it("remembers a fetched profile across a reload", async () => {

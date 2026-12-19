@@ -79,9 +79,9 @@ describe("the provider holiday feed", () => {
     });
   });
 
-  it("subscribes through the desktop fetcher and counts its events", async () => {
+  it("subscribes on desktop through the relay and counts its events", async () => {
     (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {};
-    mocks.invoke.mockResolvedValue(HOLIDAY_FEED);
+    mocks.post.mockResolvedValue({ data: { ics: HOLIDAY_FEED } });
 
     const webcal_url = `webcal${HOLIDAY_URL.slice(5)}`;
 
@@ -89,9 +89,12 @@ describe("the provider holiday feed", () => {
       ok: true,
       count: 122,
     });
-    expect(mocks.invoke).toHaveBeenCalledWith("fetch_calendar_feed", {
-      url: HOLIDAY_URL,
-    });
+    expect(mocks.post).toHaveBeenCalledWith(
+      feed_module.FEED_RELAY_PATH,
+      { url: HOLIDAY_URL },
+      expect.any(Object),
+    );
+    expect(mocks.invoke).not.toHaveBeenCalled();
   });
 });
 
@@ -149,22 +152,6 @@ describe("a failed subscription says why", () => {
     expect(await check_subscription_feed(HOLIDAY_URL)).toEqual({
       ok: false,
       reason: "unreachable",
-    });
-  });
-
-  it.each([
-    ["feed host is not allowed", "invalid_url"],
-    ["feed url must use https", "invalid_url"],
-    ["response is not a calendar feed", "not_calendar"],
-    ["feed is too large", "too_large"],
-    ["feed could not be loaded", "unreachable"],
-  ])("maps the desktop error %s to %s", async (message, reason) => {
-    (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {};
-    mocks.invoke.mockRejectedValue(message);
-
-    expect(await check_subscription_feed(HOLIDAY_URL)).toEqual({
-      ok: false,
-      reason,
     });
   });
 

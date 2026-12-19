@@ -30,6 +30,7 @@ import { zone_offset_ms } from "@/services/calendar/recurrence";
 import {
   parse_booking_sealing_key,
   seal_booking_details,
+  valid_schedule_id,
 } from "@/services/calendar/booking_seal";
 
 export const BOOKING_EVENT_PREFIX = "booking-";
@@ -91,11 +92,8 @@ function details_text(
   return typeof value === "string" ? value.slice(0, max_length) : "";
 }
 
-const SCHEDULE_ID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 function same_instant(left: unknown, right: string): boolean {
-  if (typeof left !== "string") return false;
+  if (typeof left !== "string" || typeof right !== "string") return false;
 
   const parsed = Date.parse(left);
 
@@ -106,15 +104,12 @@ function details_match_booking(
   details: BookingDetails,
   sealed: SealedAppointmentBooking,
 ): boolean {
-  const starts_match =
-    details.starts_at === undefined ||
-    same_instant(details.starts_at, sealed.starts_at);
-  const schedule_matches =
-    details.schedule_id === undefined ||
-    (typeof details.schedule_id === "string" &&
-      details.schedule_id.toLowerCase() === sealed.schedule_id.toLowerCase());
-
-  return starts_match && schedule_matches;
+  return (
+    valid_schedule_id(details.schedule_id) &&
+    valid_schedule_id(sealed.schedule_id) &&
+    details.schedule_id.toLowerCase() === sealed.schedule_id.toLowerCase() &&
+    same_instant(details.starts_at, sealed.starts_at)
+  );
 }
 
 function is_sealed_nonce(value: string): boolean {
@@ -131,12 +126,17 @@ export async function open_booking(
   let details: BookingDetails | null = null;
 
   try {
-    if (!is_sealed_nonce(sealed.details_nonce)) {
+    if (
+      !valid_schedule_id(sealed.schedule_id) ||
+      !is_sealed_nonce(sealed.details_nonce)
+    ) {
       throw new Error("booking details are not sealed");
     }
     const opened = await decrypt_mail_envelope<BookingDetails>(
       sealed.sealed_details,
       sealed.details_nonce,
+      undefined,
+      sealed.schedule_id,
     );
 
     details = opened && details_match_booking(opened, sealed) ? opened : null;
@@ -170,9 +170,10 @@ export interface PublicSchedule {
 }
 
 export function is_public_booking_available(
-  schedule: Pick<PublicSchedule, "sealing_key" | "booking_unavailable">,
+  schedule: Pick<PublicSchedule, "sealing_key" | "booking_unavailable" | "schedule_id">,
 ): boolean {
   return (
+    valid_schedule_id(schedule.schedule_id) &&
     !schedule.booking_unavailable &&
     schedule.sealing_key !== null &&
     schedule.sealing_key !== "invalid"
@@ -331,7 +332,7 @@ export function sanitize_public_schedule(raw: unknown): PublicSchedule | null {
       .slice(0, MAX_PUBLIC_BOOKED),
     show_branding: value.show_branding !== false,
     schedule_id:
-      typeof value.id === "string" && SCHEDULE_ID_PATTERN.test(value.id)
+      valid_schedule_id(value.id)
         ? value.id.toLowerCase()
         : null,
     sealing_key: parse_booking_sealing_key(value.sealing_key),
@@ -358,6 +359,8 @@ async function booking_request_body(
   }
 
   const schedule_id = sealing?.schedule_id ?? null;
+
+  if (!valid_schedule_id(schedule_id)) return null;
 
   return {
     ...rest,

@@ -46,7 +46,6 @@ import {
   has_envelope_attachment_keys,
   type InboundAttachmentEntry,
 } from "@/services/crypto/inbound_attachment_keys";
-import { decrypt_aes_gcm_with_fallback } from "@/services/crypto/legacy_keks";
 import { decrypt_legacy_ios_envelope } from "@/services/crypto/legacy_ios_envelope";
 import { get_account_key_capabilities } from "@/services/api/account_key";
 
@@ -520,21 +519,6 @@ async function decrypt_client_authored_meta(
   const meta_bytes = base64_to_array(encrypted_meta);
   const meta_text = new TextDecoder().decode(meta_bytes);
 
-  try {
-    const parsed = JSON.parse(meta_text);
-
-    if (
-      parsed &&
-      typeof parsed.filename === "string" &&
-      typeof parsed.content_type === "string" &&
-      typeof parsed.session_key === "string"
-    ) {
-      return parsed as AttachmentMeta;
-    }
-  } catch {
-    /* not plaintext JSON, continue with decryption */
-  }
-
   if (meta_text.startsWith("-----BEGIN PGP MESSAGE-----")) {
     const vault = get_vault_from_memory();
     const passphrase_bytes = get_passphrase_bytes();
@@ -611,24 +595,6 @@ async function decrypt_mobile_authored_meta(
   };
 }
 
-const UNENCRYPTED_NONCE_LENGTH = 12;
-
-function is_unencrypted_stored_attachment(data_nonce_b64: string): boolean {
-  if (!data_nonce_b64) return false;
-
-  let nonce: Uint8Array;
-
-  try {
-    nonce = base64_to_array(data_nonce_b64);
-  } catch {
-    return false;
-  }
-
-  return (
-    nonce.length === UNENCRYPTED_NONCE_LENGTH && nonce.every((b) => b === 0)
-  );
-}
-
 export async function decrypt_attachment_data(
   encrypted_data_b64: string,
   data_nonce_b64: string,
@@ -657,10 +623,6 @@ export async function decrypt_attachment_data(
         : "";
 
   if (!resolved_key || resolved_key.length === 0) {
-    if (is_unencrypted_stored_attachment(data_nonce_b64)) {
-      return read_unencrypted_attachment(encrypted_data_b64);
-    }
-
     throw new AttachmentKeyUnavailableError(
       "attachment decryption key unavailable; refusing to return ciphertext",
     );
@@ -697,7 +659,7 @@ export async function decrypt_attachment_data(
     }
   }
 
-  return decrypt_aes_gcm_with_fallback(session_key, encrypted_data, nonce);
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce }, session_key, encrypted_data);
 }
 
 async function decrypt_listed_attachment_data(
@@ -737,7 +699,7 @@ async function decrypt_listed_attachment_data(
       encrypted_data,
     )
     .catch(() =>
-      decrypt_aes_gcm_with_fallback(session_key, encrypted_data, nonce),
+      crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce }, session_key, encrypted_data),
     );
 
   if (entry.size !== undefined && plaintext.byteLength !== entry.size) {
@@ -745,17 +707,4 @@ async function decrypt_listed_attachment_data(
   }
 
   return plaintext;
-}
-
-function read_unencrypted_attachment(data_b64: string): ArrayBuffer {
-  const bytes = base64_to_array(data_b64);
-
-  if (bytes.byteLength === 0) {
-    throw new Error("attachment payload is empty; storage fetch failed upstream");
-  }
-
-  return bytes.buffer.slice(
-    bytes.byteOffset,
-    bytes.byteOffset + bytes.byteLength,
-  ) as ArrayBuffer;
 }

@@ -29,6 +29,12 @@ import {
   publish_all_busy_feeds,
 } from "@/services/calendar/busy_feed";
 
+import {
+  forget_busy_permissions,
+  permitted_busy_calendars,
+  retain_busy_permissions,
+} from "@/services/calendar/busy_feed_consent";
+
 const FIRST_PUBLISH_DELAY_MS = 5_000;
 const CHANGE_DEBOUNCE_MS = 30_000;
 const REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000;
@@ -36,7 +42,7 @@ const VISIBLE_REFRESH_MS = 60 * 60 * 1000;
 
 export function use_busy_feed_publisher(): void {
   const { user, current_account_id } = use_auth();
-  const { preferences } = use_preferences();
+  const { preferences, has_loaded_from_server } = use_preferences();
   const email_ref = useRef<{ account_id: string | null; email: string | null }>(
     { account_id: current_account_id, email: user?.email ?? null },
   );
@@ -46,7 +52,9 @@ export function use_busy_feed_publisher(): void {
     email: user?.email ?? null,
   };
 
-  const opt_ins = preferences.calendar_busy_feed_calendars ?? [];
+  const opt_ins = has_loaded_from_server
+    ? preferences.calendar_busy_feed_calendars ?? []
+    : [];
   const opt_ins_ref = useRef<readonly string[]>(opt_ins);
   const schedule_soon_ref = useRef<(() => void) | null>(null);
   const opt_ins_key = JSON.stringify(opt_ins);
@@ -54,10 +62,10 @@ export function use_busy_feed_publisher(): void {
   opt_ins_ref.current = opt_ins;
 
   useEffect(() => {
-    if (opt_ins_key) {
-      schedule_soon_ref.current?.();
-    }
-  }, [opt_ins_key]);
+    if (!current_account_id) return;
+    retain_busy_permissions(current_account_id, opt_ins_ref.current);
+    schedule_soon_ref.current?.();
+  }, [current_account_id, opt_ins_key]);
 
   useEffect(() => {
     if (!current_account_id) {
@@ -94,7 +102,7 @@ export function use_busy_feed_publisher(): void {
       try {
         await publish_all_busy_feeds(
           email_ref.current.email,
-          () => opt_ins_ref.current,
+          () => permitted_busy_calendars(current_account_id, opt_ins_ref.current),
           {
             force,
             should_continue: owns_session,
@@ -161,6 +169,7 @@ export function use_busy_feed_publisher(): void {
 
     return () => {
       cancelled = true;
+      forget_busy_permissions(current_account_id);
       schedule_soon_ref.current = null;
       window.clearTimeout(first_timer);
 

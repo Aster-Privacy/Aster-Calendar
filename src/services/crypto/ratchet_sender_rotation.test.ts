@@ -328,7 +328,7 @@ describe("sender identity rotation", () => {
     expect(await receive(after, receiver_vault, "m2")).toBe("after rotation");
   });
 
-  it("keeps the conversation readable when the published history has dropped the sending identity", async () => {
+  it("keeps the conversation readable when the published history is incomplete", async () => {
     const receiver_vault = make_vault((await generate_ratchet_keys())!);
     let sender_vault = make_vault((await generate_ratchet_keys())!);
 
@@ -361,6 +361,7 @@ describe("sender identity rotation", () => {
 
     const after = await send("after rotation", sender_vault);
 
+    h.history_complete = false;
     const stranger = make_vault((await generate_ratchet_keys())!);
 
     h.directory.set("davidw", {

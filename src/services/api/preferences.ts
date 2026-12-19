@@ -43,6 +43,11 @@ import {
   is_usable_identity_key,
   with_identity_key,
 } from "@/services/crypto/identity_key_required";
+import {
+  accept_preferences_snapshot,
+  accepted_preferences_version,
+  may_initialize_preferences,
+} from "@/services/calendar/preference_checkpoint";
 import { hold_calendar_floors } from "@/services/calendar/preferences_floor_hold";
 import { array_to_base64, base64_to_array } from "@/services/crypto/envelope";
 import {
@@ -447,6 +452,7 @@ interface GetPreferencesApiResponse {
 }
 
 interface SavePreferencesApiResponse {
+  preferences_version?: number;
   success: boolean;
 }
 
@@ -556,6 +562,7 @@ function is_preferences_object(bytes: Uint8Array): boolean {
 export async function convert_preferences_to_account_key(
   vault: EncryptedVault,
 ): Promise<PreferencesConversionResult> {
+  const account_id = floor_account_id();
   const write_key = await account_data_write_key(PREFERENCES_CONTEXT);
 
   if (!write_key) return "unavailable";
@@ -602,7 +609,12 @@ export async function convert_preferences_to_account_key(
       () => false,
     );
 
-  if (already_converted) return "already_converted";
+  if (already_converted) {
+    return account_id === floor_account_id() &&
+      (await accept_preferences_snapshot(account_id, preferences_version, encrypted_preferences))
+      ? "already_converted"
+      : "failed";
+  }
 
   let plaintext: Uint8Array;
 
@@ -622,6 +634,9 @@ export async function convert_preferences_to_account_key(
 
   try {
     if (!is_preferences_object(plaintext)) return "failed";
+    if (!(await accept_preferences_snapshot(account_id, preferences_version, encrypted_preferences))) {
+      return "failed";
+    }
 
     const nonce = crypto.getRandomValues(new Uint8Array(12));
     const sealed = new Uint8Array(
@@ -641,6 +656,8 @@ export async function convert_preferences_to_account_key(
 
     if (!equal_bytes(reopened, plaintext)) return "failed";
     reopened.fill(0);
+
+    if (account_id !== floor_account_id()) return "failed";
 
     const saved = await api_client.put<SavePreferencesApiResponse>(
       "/settings/v1/preferences",
@@ -662,7 +679,9 @@ export async function convert_preferences_to_account_key(
       return "conflict";
     }
 
-    return !saved.error && saved.data?.success === true
+    return !saved.error && saved.data?.success === true &&
+      account_id === floor_account_id() &&
+      (await accept_preferences_snapshot(account_id, saved.data.preferences_version, array_to_base64(sealed)))
       ? "converted"
       : "failed";
   } catch {
@@ -1301,6 +1320,7 @@ async function get_preferences_via_http(
   vault: EncryptedVault,
   skip_cache = false,
 ): Promise<GetPreferencesViaHttpResult> {
+  const account_id = floor_account_id();
   let response;
 
   try {
@@ -1316,19 +1336,25 @@ async function get_preferences_via_http(
     return null;
   }
 
-  const { encrypted_preferences, preferences_nonce } = response.data;
+  const { encrypted_preferences, preferences_nonce, preferences_version } = response.data;
+
+  if (account_id !== floor_account_id()) return null;
 
   if (!encrypted_preferences || !preferences_nonce) {
-    return "not_found";
+    return may_initialize_preferences(account_id) ? "not_found" : null;
   }
 
+  let preferences: UserPreferences;
+
   try {
-    return await decrypt_preferences(
+    preferences = await decrypt_preferences(
       encrypted_preferences,
       preferences_nonce,
       vault,
     );
   } catch {
+    if (!may_initialize_preferences(account_id)) return null;
+
     return (await preferences_await_mail_rewrap(
       encrypted_preferences,
       preferences_nonce,
@@ -1336,6 +1362,14 @@ async function get_preferences_via_http(
       ? "awaiting_rewrap"
       : "decrypt_failed";
   }
+
+  if (!preferences || typeof preferences !== "object" || Array.isArray(preferences)) return null;
+
+  if (!(await accept_preferences_snapshot(account_id, preferences_version, encrypted_preferences))) {
+    return null;
+  }
+
+  return account_id === floor_account_id() ? preferences : null;
 }
 
 async function preferences_await_mail_rewrap(
@@ -1358,13 +1392,18 @@ async function save_preferences_via_http(
   preferences: UserPreferences,
   vault: EncryptedVault,
 ): Promise<SavePreferencesOutcome> {
+  const account_id = floor_account_id();
+  const expected_version = accepted_preferences_version(account_id);
   const { encrypted, nonce } = await encrypt_preferences(preferences, vault);
+
+  if (account_id !== floor_account_id()) return "session_user_mismatch";
 
   const response = await api_client.put<SavePreferencesApiResponse>(
     "/settings/v1/preferences",
     {
       encrypted_preferences: encrypted,
       preferences_nonce: nonce,
+      ...(expected_version !== undefined && { expected_version }),
     },
     { headers: expected_user_headers() },
   );
@@ -1375,7 +1414,9 @@ async function save_preferences_via_http(
     return "session_user_mismatch";
   }
 
-  return !response.error && response.data?.success === true
+  return !response.error && response.data?.success === true &&
+    account_id === floor_account_id() &&
+    (await accept_preferences_snapshot(account_id, response.data.preferences_version, encrypted))
     ? "saved"
     : "failed";
 }

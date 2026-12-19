@@ -63,22 +63,25 @@ import { ignore_error } from "@/lib/ignore_error";
 
 import { get_current_account } from "@/services/account_manager";
 
+import {
+  INBOUND_ECIES_BOUND_MARKER,
+  INBOUND_PQ_HYBRID_BOUND_MARKER,
+  INBOUND_ECIES_BOUND_INFO,
+  INBOUND_PQ_HYBRID_BOUND_INFO,
+  inbound_owner_bytes,
+  inbound_gcm_params,
+  is_inbound_bound_marker,
+} from "@/services/crypto/inbound_binding";
+
+export { inbound_owner_bytes };
+
 const INBOUND_ECIES_MARKER = 0x02;
 const INBOUND_ECIES_COMPRESSED_MARKER = 0x03;
 const INBOUND_PQ_HYBRID_MARKER = 0x04;
-const INBOUND_ECIES_BOUND_MARKER = 0x05;
-const INBOUND_PQ_HYBRID_BOUND_MARKER = 0x06;
 const INBOUND_ECIES_EPH_KEY_LEN = 65;
 const INBOUND_ML_KEM_CT_LEN = 1088;
 const INBOUND_ECIES_INFO = new TextEncoder().encode("aster-inbound-v1");
 const INBOUND_PQ_HYBRID_INFO = new TextEncoder().encode("aster-inbound-pq-v1");
-const INBOUND_ECIES_BOUND_INFO = new TextEncoder().encode("aster-inbound-v2");
-const INBOUND_PQ_HYBRID_BOUND_INFO = new TextEncoder().encode(
-  "aster-inbound-pq-v2",
-);
-const INBOUND_BOUND_AAD_LABEL = new TextEncoder().encode("aster-inbound-v2");
-const INBOUND_BOUND_OWNER_LEN = 16;
-
 const MAX_DECOMPRESSED_BYTES = 48 * 1024 * 1024;
 
 async function decompress_zlib(compressed: Uint8Array): Promise<Uint8Array> {
@@ -164,13 +167,6 @@ function is_inbound_pq_marker(marker: number): boolean {
   );
 }
 
-function is_inbound_bound_marker(marker: number): boolean {
-  return (
-    marker === INBOUND_ECIES_BOUND_MARKER ||
-    marker === INBOUND_PQ_HYBRID_BOUND_MARKER
-  );
-}
-
 function is_inbound_marker(marker: number): boolean {
   return (
     marker === INBOUND_ECIES_MARKER ||
@@ -178,63 +174,6 @@ function is_inbound_marker(marker: number): boolean {
     is_inbound_pq_marker(marker) ||
     is_inbound_bound_marker(marker)
   );
-}
-
-export function inbound_owner_bytes(
-  user_id: string | null | undefined,
-): Uint8Array | null {
-  const hex = (user_id ?? "").trim().replace(/-/g, "");
-
-  if (!/^[0-9a-fA-F]{32}$/.test(hex)) return null;
-
-  const out = new Uint8Array(INBOUND_BOUND_OWNER_LEN);
-
-  for (let i = 0; i < INBOUND_BOUND_OWNER_LEN; i++) {
-    out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
-  }
-
-  return out;
-}
-
-function inbound_bound_aad(
-  enc_bytes: Uint8Array,
-  header_len: number,
-  owner: Uint8Array,
-): Uint8Array {
-  const aad = new Uint8Array(
-    INBOUND_BOUND_AAD_LABEL.length + 1 + owner.length + header_len,
-  );
-  let offset = 0;
-
-  aad.set(INBOUND_BOUND_AAD_LABEL, offset);
-  offset += INBOUND_BOUND_AAD_LABEL.length;
-  aad[offset] = enc_bytes[0];
-  offset += 1;
-  aad.set(owner, offset);
-  offset += owner.length;
-  aad.set(enc_bytes.subarray(1, 1 + header_len), offset);
-
-  return aad;
-}
-
-function inbound_gcm_params(
-  enc_bytes: Uint8Array,
-  nonce_bytes: Uint8Array,
-  header_len: number,
-  owner: Uint8Array | null,
-): AesGcmParams {
-  if (!is_inbound_bound_marker(enc_bytes[0])) {
-    return { name: "AES-GCM", iv: nonce_bytes };
-  }
-  if (!owner || owner.length !== INBOUND_BOUND_OWNER_LEN) {
-    throw new Error("bound inbound envelope needs its owner");
-  }
-
-  return {
-    name: "AES-GCM",
-    iv: nonce_bytes,
-    additionalData: inbound_bound_aad(enc_bytes, header_len, owner),
-  };
 }
 
 async function derive_pq_hybrid_aes_key(
@@ -542,6 +481,7 @@ export async function decrypt_mail_envelope<T = DecryptedEnvelope>(
   encrypted_envelope: string,
   envelope_nonce: string,
   mail_item_id?: string,
+  booking_schedule_id?: string,
 ): Promise<T | null> {
   const nonce_bytes = envelope_nonce
     ? base64_to_array(envelope_nonce)
@@ -692,7 +632,12 @@ export async function decrypt_mail_envelope<T = DecryptedEnvelope>(
     const enc_bytes = base64_to_array(encrypted_envelope);
 
     const marker = enc_bytes[0];
-    const inbound_owner = await resolve_inbound_owner(marker);
+    const inbound_owner =
+      booking_schedule_id === undefined
+        ? await resolve_inbound_owner(marker)
+        : inbound_owner_bytes(booking_schedule_id);
+
+    if (booking_schedule_id !== undefined && !inbound_owner) return null;
     const is_ecies_marker =
       is_inbound_marker(marker) &&
       (!is_inbound_bound_marker(marker) || inbound_owner !== null);
@@ -748,6 +693,10 @@ export async function decrypt_mail_envelope<T = DecryptedEnvelope>(
 
         return normalize_parsed_envelope(parsed_obj) as T;
       }
+    }
+
+    if (booking_schedule_id !== undefined && is_inbound_bound_marker(marker)) {
+      return null;
     }
 
     const finalize_envelope = (plaintext: ArrayBuffer): T => {

@@ -478,6 +478,11 @@ const PRESERVED_LOCAL_KEYS: ReadonlySet<string> = new Set([
 ]);
 
 const PRESERVED_LOCAL_KEY_PREFIXES: readonly string[] = [
+  "astermail_vault_generation_",
+  "astermail_vault_lineage_",
+  "astermail_vault_retired_lineage_",
+  "aster_calendar_v3_floor:",
+  "aster_calendar_prefs_floor:",
   "aster_family_setup_",
   "aster_family_welcome_seen_",
   "aster_family_2fa_banner_dismissed",
@@ -505,7 +510,7 @@ function overwrite_and_remove_local_key(key: string): void {
   safe_local_remove(key);
 }
 
-function secure_clear_local_storage(): void {
+export function secure_clear_local_storage(): void {
   for (const key of SENSITIVE_STORAGE_KEYS) {
     overwrite_and_remove_local_key(key);
   }

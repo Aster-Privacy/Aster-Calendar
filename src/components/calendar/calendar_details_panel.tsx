@@ -450,7 +450,7 @@ export function CalendarDetailsPanel({
 
     return (
       <li key={attendee.email} className="flex items-center gap-2.5 py-1.5">
-        <ProfileAvatar email={attendee.email} name={name} size="xs" />
+        <ProfileAvatar local_only email={attendee.email} name={name} size="xs" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-[13px] leading-5 text-txt-primary">
             {name}
@@ -562,16 +562,14 @@ export function CalendarDetailsPanel({
             {conference_url && (
               <>
                 <Button as_child className="gap-2" size="sm" variant="depth">
-                  <a
-                    href={conference_url}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    onAuxClick={guard_link_click}
-                    onClick={guard_link_click}
+                  <button
+                    type="button"
+                    onAuxClick={guard_link_click(conference_url)}
+                    onClick={guard_link_click(conference_url)}
                   >
                     <VideoCameraIcon aria-hidden="true" className="h-4 w-4" />
                     {t("calendar.join_conference")}
-                  </a>
+                  </button>
                 </Button>
                 {render_icon_button(
                   t("common.copy"),

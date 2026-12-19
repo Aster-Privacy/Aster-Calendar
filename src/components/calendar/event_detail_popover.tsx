@@ -786,7 +786,7 @@ export function EventDetailPopover({
 
   const icon_button_class = "text-[var(--icon-secondary)]";
   const link_class =
-    "inline-flex items-start gap-1 break-all text-[var(--calendar_accent_text,var(--accent-color))] hover:underline focus:outline-none focus-visible:underline";
+    "inline-flex items-start gap-1 break-all text-start text-[var(--calendar_accent_text,var(--accent-color))] hover:underline focus:outline-none focus-visible:underline";
   const toggle_button_class =
     "mt-1 text-[12px] font-medium text-[var(--calendar_accent_text,var(--accent-color))] hover:underline focus:outline-none focus-visible:underline";
 
@@ -970,13 +970,11 @@ export function EventDetailPopover({
 
           {conference_url && (
             <PopoverRow icon={<VideoCameraIcon />}>
-              <a
+              <button
                 className={link_class}
-                href={conference_url}
-                rel="noopener noreferrer"
-                target="_blank"
-                onAuxClick={guard_link_click}
-                onClick={guard_link_click}
+                type="button"
+                onAuxClick={guard_link_click(conference_url)}
+                onClick={guard_link_click(conference_url)}
               >
                 <span className="min-w-0 break-words">
                   {t("calendar.join_conference")}
@@ -987,7 +985,7 @@ export function EventDetailPopover({
                   )}
                 </span>
                 <ArrowTopRightOnSquareIcon className="mt-[3px] h-3.5 w-3.5 flex-shrink-0" />
-              </a>
+              </button>
             </PopoverRow>
           )}
 
@@ -996,14 +994,12 @@ export function EventDetailPopover({
               icon={location_is_call ? <VideoCameraIcon /> : <MapPinIcon />}
             >
               {location_href ? (
-                <a
+                <button
                   className={link_class}
-                  href={location_href}
-                  rel="noopener noreferrer"
-                  target="_blank"
                   title={location_is_link ? undefined : map_label}
-                  onAuxClick={guard_link_click}
-                  onClick={guard_link_click}
+                  type="button"
+                  onAuxClick={guard_link_click(location_href)}
+                  onClick={guard_link_click(location_href)}
                 >
                   <span className="min-w-0 break-words">
                     {location_is_call ? (
@@ -1018,7 +1014,7 @@ export function EventDetailPopover({
                     )}
                   </span>
                   <ArrowTopRightOnSquareIcon className="mt-[3px] h-3.5 w-3.5 flex-shrink-0" />
-                </a>
+                </button>
               ) : (
                 <span className="break-words">{location_value}</span>
               )}
@@ -1057,6 +1053,7 @@ export function EventDetailPopover({
                     >
                       <span aria-hidden="true" className="flex-shrink-0">
                         <ProfileAvatar
+                          local_only
                           email={attendee.email}
                           name={name}
                           size="xs"

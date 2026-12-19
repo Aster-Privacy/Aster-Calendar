@@ -37,6 +37,10 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
+  is_any_lockdown_active,
+  LOCKDOWN_CHANGED_EVENT,
+} from "@/services/lockdown_store";
+import {
   add_days,
   add_months,
   add_years,
@@ -1026,6 +1030,21 @@ export function use_calendar_state() {
     );
   }, [show_birthdays, birthday_sources, range_start, range_end, t]);
 
+  const [feeds_paused, set_feeds_paused] = useState(is_any_lockdown_active);
+
+  useEffect(() => {
+    const update = () => set_feeds_paused(is_any_lockdown_active());
+
+    window.addEventListener(LOCKDOWN_CHANGED_EVENT, update);
+    window.addEventListener("storage", update);
+    update();
+
+    return () => {
+      window.removeEventListener(LOCKDOWN_CHANGED_EVENT, update);
+      window.removeEventListener("storage", update);
+    };
+  }, []);
+
   const ics_subscriptions = preferences.calendar_ics_subscriptions ?? [];
   const subscriptions_key = JSON.stringify(
     ics_subscriptions.map((subscription) => subscription.id + subscription.url),
@@ -1047,6 +1066,8 @@ export function use_calendar_state() {
     set_subscription_events(
       cached_subscription_events(ics_subscriptions, subscription_cache_ref.current),
     );
+
+    if (feeds_paused) return;
 
     let cancelled = false;
     let retry_timer: number | null = null;
@@ -1088,14 +1109,14 @@ export function use_calendar_state() {
         window.clearTimeout(retry_timer);
       }
     };
-  }, [subscriptions_key, subscription_retry]);
+  }, [subscriptions_key, subscription_retry, feeds_paused]);
 
   const refresh_subscriptions_ref = useRef<(() => Promise<void>) | null>(null);
   const [is_refreshing_subscriptions, set_is_refreshing_subscriptions] =
     useState(false);
 
   useEffect(() => {
-    if (ics_subscriptions.length === 0) {
+    if (feeds_paused || ics_subscriptions.length === 0) {
       refresh_subscriptions_ref.current = null;
       set_is_refreshing_subscriptions(false);
 
@@ -1161,7 +1182,7 @@ export function use_calendar_state() {
       document.removeEventListener("visibilitychange", refresh_if_due);
       window.removeEventListener("focus", refresh_if_due);
     };
-  }, [subscriptions_key]);
+  }, [subscriptions_key, feeds_paused]);
 
   const refresh_subscriptions = useCallback(async () => {
     await refresh_subscriptions_ref.current?.();

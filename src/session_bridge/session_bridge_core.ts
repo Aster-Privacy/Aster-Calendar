@@ -20,6 +20,7 @@
 //
 import {
   HANDOFF_GRANT_WAIT_MS,
+  claim_handoff_grant,
   check_grant,
   consume_grant,
   type GrantStorage,
@@ -257,7 +258,16 @@ async function read_confirmed_session(
     return null;
   }
 
-  if (!passphrase) return null;
+  const current = read_local_session(deps.storage, user_id, deps.now());
+
+  if (
+    !passphrase ||
+    !current ||
+    current.encrypted_passphrase !== local.encrypted_passphrase ||
+    current.passphrase_iv !== local.passphrase_iv ||
+    current.encrypted_vault !== local.encrypted_vault ||
+    current.vault_nonce !== local.vault_nonce
+  ) return null;
 
   return {
     user,
@@ -267,24 +277,17 @@ async function read_confirmed_session(
   };
 }
 
-export async function handle_auto(
-  deps: BridgeDeps,
-  user_id: string,
-): Promise<HandoffSession | null> {
-  if (!is_handoff_user_id(user_id)) return null;
-
-  return read_confirmed_session(deps, user_id);
-}
-
 export async function handle_request(
   deps: BridgeDeps,
   grant_id: string,
   audience: string,
   user_id: string,
 ): Promise<HandoffSession | null> {
-  if (!consume_grant(deps.storage, grant_id, audience, user_id, deps.now())) {
-    return null;
-  }
+  const granted = await claim_handoff_grant(deps.storage, () =>
+    consume_grant(deps.storage, grant_id, audience, user_id, deps.now()),
+  );
+
+  if (!granted) return null;
 
   return read_confirmed_session(deps, user_id);
 }
@@ -312,9 +315,7 @@ export async function answer_port_message(
   }
 
   if (request.type === "auto") {
-    const session = await handle_auto(deps, request.user_id);
-
-    return session ? { type: "session", session } : { type: "unavailable" };
+    return { type: "unavailable" };
   }
 
   const session = await handle_request(

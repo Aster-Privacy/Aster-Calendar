@@ -76,7 +76,8 @@ beforeAll(async () => {
 beforeEach(() => {
   h.expected_user_id = USER_ID;
   h.put_calls = [];
-  h.put_response = { data: { success: true } };
+  localStorage.removeItem("aster:calendar-preferences:" + USER_ID);
+  h.put_response = { data: { success: true, preferences_version: 1 } };
   h.confirm_calls = 0;
 });
 
@@ -100,6 +101,26 @@ describe("preferences expected user header", () => {
     expect(h.put_calls[0].config).toEqual({
       headers: { [EXPECTED_USER_HEADER]: USER_ID },
     });
+  });
+
+  it("carries the acknowledged version into the next save", async () => {
+    const id = "calendar-writer";
+
+    h.expected_user_id = id;
+    localStorage.removeItem("aster:calendar-preferences:" + id);
+    h.put_response = { data: { success: true, preferences_version: 7 } };
+    const first = await save_preferences(DEFAULT_PREFERENCES, vault);
+
+    expect(first.data.success).toBe(true);
+    h.put_response = { data: { success: true, preferences_version: 8 } };
+    const second = await save_preferences(DEFAULT_PREFERENCES, vault);
+
+    expect(second.data.success).toBe(true);
+    expect(h.put_calls[1].body.expected_version).toBe(7);
+    expect(h.put_calls[1].body.encrypted_preferences).not.toBe(
+      h.put_calls[0].body.encrypted_preferences,
+    );
+    localStorage.removeItem("aster:calendar-preferences:" + id);
   });
 
   it("treats a session mismatch as an identity change and never retries", async () => {

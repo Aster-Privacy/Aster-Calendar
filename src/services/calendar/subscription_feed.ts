@@ -19,10 +19,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { api_client } from "@/services/api/client";
-import { is_tauri_env } from "@/services/api/client/helpers";
+import { is_any_lockdown_active } from "@/services/lockdown_store";
 
 export const FEED_MAX_BYTES = 2 * 1024 * 1024;
-export const NATIVE_FEED_COMMAND = "fetch_calendar_feed";
 export const FEED_RELAY_PATH = "/calendar/v1/subscriptions/fetch";
 export const FEED_RELAY_SILENT_STATUSES = [400, 413, 422, 429, 502, 503];
 
@@ -42,7 +41,13 @@ export function feed_request_url(value: string): string | null {
   try {
     const parsed = new URL(normalized);
 
-    if (parsed.protocol !== "https:" || parsed.hostname.length === 0) {
+    if (
+      parsed.protocol !== "https:" ||
+      !parsed.hostname ||
+      parsed.port ||
+      parsed.username ||
+      parsed.password
+    ) {
       return null;
     }
 
@@ -97,28 +102,6 @@ function accept_feed(text: unknown): FeedLoadResult {
     : feed_failed("not_calendar");
 }
 
-export function native_feed_failure(error: unknown): FeedFailureReason {
-  const message = typeof error === "string" ? error : "";
-
-  if (
-    message.startsWith("feed url") ||
-    message === "invalid feed url" ||
-    message === "feed host is not allowed"
-  ) {
-    return "invalid_url";
-  }
-
-  if (message === "response is not a calendar feed") {
-    return "not_calendar";
-  }
-
-  if (message === "feed is too large") {
-    return "too_large";
-  }
-
-  return "unreachable";
-}
-
 const FEED_SERVER_CODE_REASONS = new Map<string, FeedFailureReason>([
   ["FEED_INVALID_URL", "invalid_url"],
   ["FEED_NOT_CALENDAR", "not_calendar"],
@@ -151,16 +134,6 @@ export function relay_feed_failure(
   return "unreachable";
 }
 
-async function fetch_feed_natively(url: string): Promise<FeedLoadResult> {
-  try {
-    const core = await import("@tauri-apps/api/core");
-
-    return accept_feed(await core.invoke<string>(NATIVE_FEED_COMMAND, { url }));
-  } catch (error) {
-    return feed_failed(native_feed_failure(error));
-  }
-}
-
 async function fetch_feed_through_relay(url: string): Promise<FeedLoadResult> {
   try {
     const response = await api_client.post<{ ics: string }>(
@@ -190,8 +163,8 @@ export async function load_subscription_feed(
     return feed_failed("invalid_url");
   }
 
-  if (is_tauri_env()) {
-    return fetch_feed_natively(url);
+  if (is_any_lockdown_active()) {
+    return feed_failed("unreachable");
   }
 
   return fetch_feed_through_relay(url);

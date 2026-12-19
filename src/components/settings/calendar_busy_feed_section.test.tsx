@@ -94,11 +94,12 @@ vi.mock("@/components/modals/confirmation_modal", () => ({
 }));
 
 vi.mock("@/contexts/auth/use_auth_hook", () => ({
-  use_auth: () => ({ user: { email: "me@aster.test" } }),
+  use_auth: () => ({ current_account_id: "account_1", user: { email: "me@aster.test" } }),
 }));
 
 vi.mock("@/contexts/preferences_context", () => ({
   use_preferences: () => ({
+    has_loaded_from_server: true,
     preferences: {
       calendar_busy_feed_calendars: mocks.opt_ins,
       time_format: "24h",
@@ -118,6 +119,11 @@ vi.mock("@/services/calendar/busy_feed", () => ({
   revoke_busy_feed: mocks.revoke_busy_feed,
 }));
 
+import {
+  forget_busy_permissions,
+  grant_busy_permission,
+  permitted_busy_calendars,
+} from "@/services/calendar/busy_feed_consent";
 import {
   CalendarBusyFeedSection,
   forget_busy_feeds_cache,
@@ -191,6 +197,7 @@ describe("CalendarBusyFeedSection", () => {
       mocks.order.push(`update:${key}`);
     });
     forget_busy_feeds_cache();
+    forget_busy_permissions("account_1");
     mocks.list_busy_feeds.mockReset();
     mocks.list_busy_feeds.mockResolvedValue({
       data: {
@@ -243,6 +250,32 @@ describe("CalendarBusyFeedSection", () => {
     expect(first.description).toBe("calendar.busy_feed_paused");
     expect(first.toggle.dataset.checked).toBe("false");
     expect(mocks.publish_busy_calendar).not.toHaveBeenCalled();
+  });
+
+  it("keeps a synced preference paused without local confirmation", async () => {
+    mocks.opt_ins = ["calendar_1"];
+
+    const container = await render_section();
+
+    expect(row(container, 0).toggle.dataset.checked).toBe("false");
+    await click(row(container, 0).toggle);
+    expect(mocks.publish_busy_calendar).toHaveBeenCalledTimes(1);
+    expect(mocks.create_busy_feed_link).not.toHaveBeenCalled();
+  });
+
+  it("keeps local publication off even when link revocation fails", async () => {
+    mocks.opt_ins = ["calendar_1"];
+    grant_busy_permission("account_1", "calendar_1");
+    mocks.revoke_busy_feed.mockResolvedValue({ error: "offline" });
+
+    const container = await render_section();
+
+    await click(row(container, 0).toggle);
+    await click(container.querySelector<HTMLButtonElement>(
+      '[data-confirm="calendar.busy_feed_stop"]',
+    )!);
+    expect(mocks.update_preference).toHaveBeenCalledTimes(1);
+    expect(permitted_busy_calendars("account_1", mocks.opt_ins)).toEqual([]);
   });
 
   it("resumes a paused link in one step without issuing a new link", async () => {
@@ -301,6 +334,7 @@ describe("CalendarBusyFeedSection", () => {
 
   it("removes the calendar before revoking the link when you stop sharing", async () => {
     mocks.opt_ins = ["calendar_1", "calendar_2"];
+    grant_busy_permission("account_1", "calendar_1");
 
     const container = await render_section();
     const first = row(container, 0);

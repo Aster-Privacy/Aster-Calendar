@@ -28,6 +28,7 @@ import { create_background_reminder_registry } from "@/lib/background_reminder_r
 import {
   create_indexed_db_shown_store,
   record_shown_reminder,
+  reminder_digest,
 } from "@/lib/shown_reminder_log";
 import type { BackgroundReminder } from "@/lib/calendar_reminder_messages";
 
@@ -80,6 +81,8 @@ const shown_reminder_log = create_indexed_db_shown_store();
 
 async function show_background_reminder(
   reminder: BackgroundReminder,
+  account_id: string,
+  active: () => boolean,
 ): Promise<void> {
   try {
     const clients = await self.clients.matchAll({
@@ -87,20 +90,34 @@ async function show_background_reminder(
       includeUncontrolled: true,
     });
 
-    if (clients.some((client) => client.visibilityState === "visible")) {
+    if (!active() || clients.some((client) => client.visibilityState === "visible")) {
       return;
     }
+
+    const scope = account_id ? reminder_digest(account_id) : "";
+    const tag = CALENDAR_NOTIFICATION_TAG_PREFIX +
+      (scope ? scope + ":" : "") + reminder.key;
 
     await self.registration.showNotification(reminder.title, {
       body: reminder.body,
       icon: "/pwa-192x192.png",
       badge: "/favicon-32x32.png",
-      tag: `${CALENDAR_NOTIFICATION_TAG_PREFIX}${reminder.key}`,
-      data: { url: "/" },
+      tag,
+      data: { url: "/", reminder_scope: scope },
     });
 
+    if (!active()) {
+      await close_reminder_notifications(account_id, tag);
+
+      return;
+    }
+
     for (const client of clients) {
-      client.postMessage({ type: BACKGROUND_REMINDER_SHOWN, key: reminder.key });
+      client.postMessage({
+        type: BACKGROUND_REMINDER_SHOWN,
+        key: reminder.key,
+        ...(account_id ? { account_id } : {}),
+      });
     }
 
     await record_shown_reminder(shown_reminder_log, reminder.key);
@@ -109,9 +126,60 @@ async function show_background_reminder(
   }
 }
 
-const background_reminders = create_background_reminder_registry(
-  (reminder) => void show_background_reminder(reminder),
-);
+type Registry = ReturnType<typeof create_background_reminder_registry>;
+
+const registries = new Map<string, Registry>();
+const signed_out_at = new Map<string, number>();
+let all_signed_out_at = 0;
+
+function reminders_for(account_id: string): Registry {
+  const existing = registries.get(account_id);
+
+  if (existing) return existing;
+  const registry: Registry = create_background_reminder_registry(
+    (reminder) => void show_background_reminder(
+      reminder,
+      account_id,
+      () => registries.get(account_id) === registry,
+    ),
+  );
+
+  registries.set(account_id, registry);
+
+  return registry;
+}
+
+async function close_reminder_notifications(account_id: string, tag?: string) {
+  try {
+    if (!self.registration.getNotifications) return;
+    const notifications = await self.registration.getNotifications({ tag });
+    const scope = account_id ? reminder_digest(account_id) : "";
+
+    for (const notification of notifications) {
+      if (!notification.tag.startsWith(CALENDAR_NOTIFICATION_TAG_PREFIX)) continue;
+      const owner = notification.data?.reminder_scope;
+
+      if (!scope || !owner || owner === scope) notification.close();
+    }
+  } catch (caught) {
+    ignore_error("sw", caught);
+  }
+}
+
+function purge_reminders(account_id: string): void {
+  if (account_id) {
+    signed_out_at.set(account_id, Date.now());
+    signed_out_at.set("", Date.now());
+  } else {
+    all_signed_out_at = Date.now();
+    signed_out_at.clear();
+  }
+  for (const [owner, registry] of registries) {
+    if (account_id && owner && owner !== account_id) continue;
+    registry.clear_all();
+    registries.delete(owner);
+  }
+}
 
 function message_client_id(event: ExtendableMessageEvent): string {
   const source = event.source as { id?: unknown } | null;
@@ -128,19 +196,30 @@ self.addEventListener("message", (event: ExtendableMessageEvent) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
   }
-  if (event.data && event.data.type === BACKGROUND_REMINDERS_SET) {
-    background_reminders.set(message_client_id(event), event.data.reminders);
+  const account_id = typeof event.data?.account_id === "string"
+    ? event.data.account_id
+    : "";
+
+  if (event.data?.type === BACKGROUND_REMINDERS_SET) {
+    const cutoff = Math.max(all_signed_out_at, signed_out_at.get(account_id) ?? 0);
+    const started_at = event.data.started_at;
+
+    if (cutoff && (!Number.isFinite(started_at) || started_at <= cutoff)) return;
+    reminders_for(account_id).set(message_client_id(event), event.data.reminders);
   }
-  if (event.data && event.data.type === BACKGROUND_REMINDERS_CLEAR) {
-    background_reminders.clear(message_client_id(event));
+  if (event.data?.type === BACKGROUND_REMINDERS_CLEAR) {
+    for (const registry of registries.values()) {
+      registry.clear(message_client_id(event));
+    }
   }
-  if (event.data && event.data.type === BACKGROUND_REMINDER_FIRED) {
-    background_reminders.drop(event.data.key);
+  if (event.data?.type === BACKGROUND_REMINDER_FIRED) {
+    registries.get(account_id)?.drop(event.data.key);
   }
-  if (event.data && event.data.type === "LOGOUT_PURGE") {
-    if (logout_purge_in_progress) return;
+  if (event.data?.type === "LOGOUT_PURGE") {
+    purge_reminders(account_id);
+    event.waitUntil(close_reminder_notifications(account_id));
+    if (account_id || logout_purge_in_progress) return;
     logout_purge_in_progress = true;
-    background_reminders.clear_all();
     event.waitUntil(
       (async () => {
         try {

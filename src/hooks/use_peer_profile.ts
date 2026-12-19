@@ -28,6 +28,7 @@ import {
   subscribe_profile_updates,
   type PublicProfile,
 } from "@/services/api/profiles";
+import { is_any_lockdown_active } from "@/services/lockdown_store";
 import { use_preferences } from "@/contexts/preferences_context";
 import {
   get_local_address_avatar,
@@ -51,7 +52,12 @@ export function use_peer_profile(
   const { preferences } = use_preferences();
   const low_network = preferences.low_network_mode;
   const normalized = email ? email.trim().toLowerCase() : "";
-  const enabled = !low_network && !!normalized && is_aster_email(normalized);
+  const enabled =
+    !!normalized &&
+    !low_network &&
+    preferences.show_profile_pictures !== false &&
+    is_aster_email(normalized) &&
+    !is_any_lockdown_active();
   const read_cache = () => {
     if (!enabled) return null;
 
@@ -98,13 +104,22 @@ export function use_peer_profile(
     };
   }, [normalized, enabled]);
 
-  const remote = entry.email === normalized ? entry.profile : read_cache();
+  const candidate = entry.email === normalized ? entry.profile : read_cache();
+  const remote = enabled ? candidate : null;
+  const picture = remote?.profile_picture;
+  const safe_remote =
+    picture != null &&
+    (typeof picture !== "string" ||
+      !/^data:image\/(?:png|jpeg|webp|gif|avif);base64,/i.test(picture))
+      ? { ...remote, profile_picture: null }
+      : remote;
 
-  if (!local) return remote;
+  if (!local) return safe_remote;
 
   return {
-    ...(remote ?? {}),
+    ...(safe_remote ?? {}),
     display_name: remote?.display_name ?? local.display_name ?? null,
-    profile_picture: local.profile_picture ?? remote?.profile_picture ?? null,
+    profile_picture:
+      local.profile_picture ?? safe_remote?.profile_picture ?? null,
   };
 }

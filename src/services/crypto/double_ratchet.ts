@@ -352,7 +352,7 @@ async function decrypt_with_key(
         nonce,
         ciphertext,
         associated_data,
-        "accept_unbound",
+        "refuse_unbound",
       )
     : await crypto.subtle.decrypt(
         { name: "AES-GCM", iv: nonce },

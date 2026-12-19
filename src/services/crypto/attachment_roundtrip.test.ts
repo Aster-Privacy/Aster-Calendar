@@ -62,7 +62,7 @@ function make_attachment(bytes: Uint8Array): Attachment {
 }
 
 describe("attachment encrypt -> decrypt real round-trip", () => {
-  it("recovers the exact attachment bytes through the real crypto path", async () => {
+  it("recovers the exact bytes using the sender metadata stored by imports", async () => {
     const original = crypto.getRandomValues(new Uint8Array(4096));
 
     const [encrypted] = await encrypt_attachments_for_send(
@@ -72,7 +72,8 @@ describe("attachment encrypt -> decrypt real round-trip", () => {
     );
 
     const meta = await decrypt_attachment_meta(
-      encrypted.recipient_encrypted_meta!,
+      encrypted.sender_encrypted_meta,
+      encrypted.sender_meta_nonce,
     );
 
     expect(meta.filename).toBe("report.bin");
