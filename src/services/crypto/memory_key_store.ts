@@ -722,6 +722,10 @@ export function has_vault_in_memory(): boolean {
   return vault_in_memory !== null;
 }
 
+export function get_vault_account_epoch(): number {
+  return vault_account_epoch;
+}
+
 export function get_vault_owner_id(): string | null {
   return vault_owner_id;
 }
@@ -848,7 +852,6 @@ function validate_passphrase(entered: string): string | null {
 export function verify_passphrase_for_export(entered: string): boolean {
   return validate_passphrase(entered) === null;
 }
-
 
 export function store_ke_crypto_key(id: string, key: CryptoKey): void {
   refresh_session();
