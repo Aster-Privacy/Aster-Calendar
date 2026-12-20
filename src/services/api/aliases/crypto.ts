@@ -18,19 +18,18 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { DecryptedEmailAlias, EmailAlias } from "./types";
+import { parse_websites_payload } from "./website";
+
 import { HASH_ALG } from "@/services/crypto/constants";
 import type {} from "@/lib/i18n/types";
-
 import {
   get_or_create_derived_encryption_crypto_key,
   get_derived_encryption_key,
 } from "@/services/crypto/memory_key_store";
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
+import { account_field_reader } from "@/services/crypto/account_row_field";
 import { decrypt_aes_gcm_with_fallback } from "@/services/crypto/legacy_keks";
-
-import { DecryptedEmailAlias, EmailAlias } from "./types";
-import { parse_websites_payload } from "./website";
-
 import { ignore_error } from "@/lib/ignore_error";
 import { get_active_translations } from "@/lib/i18n/translations";
 
@@ -149,11 +148,18 @@ export async function encrypt_alias_field(value: string): Promise<{
 export async function decrypt_alias_field(
   encrypted: string,
   nonce: string,
+  binding?: {
+    id: string;
+    field: "display_name" | "local_part";
+    read: ReturnType<typeof account_field_reader>;
+  },
 ): Promise<string> {
   const key = await get_alias_encryption_key();
   const ciphertext = base64_to_array(encrypted);
   const iv = base64_to_array(nonce);
-  const decrypted = await decrypt_aes_gcm_with_fallback(key, ciphertext, iv);
+  const decrypted = binding
+    ? await binding.read(key, ciphertext, iv, binding.id, binding.field)
+    : await decrypt_aes_gcm_with_fallback(key, ciphertext, iv);
   const decoder = new TextDecoder();
 
   return decoder.decode(decrypted);
@@ -162,7 +168,9 @@ export async function decrypt_alias_field(
 export async function decrypt_alias(
   alias: EmailAlias,
 ): Promise<DecryptedEmailAlias> {
-  if (alias.is_random) {
+  const read = account_field_reader();
+
+  if (alias.is_random && alias.local_part_nonce === "") {
     const local_part = new TextDecoder().decode(
       base64_to_array(alias.encrypted_local_part),
     );
@@ -174,6 +182,7 @@ export async function decrypt_alias(
         display_name = await decrypt_alias_field(
           alias.encrypted_display_name,
           alias.display_name_nonce,
+          { id: alias.id, field: "display_name", read },
         );
       } catch (caught) {
         ignore_error("services/api/aliases/crypto:decrypt_alias", caught);
@@ -237,6 +246,7 @@ export async function decrypt_alias(
     const local_part = await decrypt_alias_field(
       alias.encrypted_local_part,
       alias.local_part_nonce,
+      { id: alias.id, field: "local_part", read },
     );
 
     let display_name: string | undefined;
@@ -246,6 +256,7 @@ export async function decrypt_alias(
         display_name = await decrypt_alias_field(
           alias.encrypted_display_name,
           alias.display_name_nonce,
+          { id: alias.id, field: "display_name", read },
         );
       } catch (caught) {
         ignore_error("services/api/aliases/crypto:decrypt_alias", caught);

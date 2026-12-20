@@ -44,6 +44,7 @@ import { api_client, type ApiResponse } from "./client";
 
 import { user_facing_error } from "@/utils/user_facing_error";
 import { HASH_ALG } from "@/services/crypto/constants";
+import { account_field_reader } from "@/services/crypto/account_row_field";
 import { decrypt_aes_gcm_with_fallback } from "@/services/crypto/legacy_keks";
 import { CONTACT_DATA_VERSION } from "@/types/contacts";
 import {
@@ -362,7 +363,10 @@ export async function decrypt_contact_data(
   data_nonce: string,
   integrity_hash?: string,
   data_version?: number,
+  id?: string,
 ): Promise<ContactFormData> {
+  const read = account_field_reader();
+
   if (integrity_hash && data_version) {
     const is_valid = await verify_integrity_hash(
       encrypted_data,
@@ -379,7 +383,7 @@ export async function decrypt_contact_data(
   const key = await get_contacts_encryption_key();
   const ciphertext = base64_to_array(encrypted_data);
   const nonce = base64_to_array(data_nonce);
-  const decrypted = await decrypt_aes_gcm_with_fallback(key, ciphertext, nonce);
+  const decrypted = await read(key, ciphertext, nonce, id, "data");
   const decoder = new TextDecoder();
   const parsed = JSON.parse(decoder.decode(decrypted), (key, value) => {
     if (key === "__proto__" || key === "constructor" || key === "prototype") {
@@ -414,6 +418,7 @@ export async function decrypt_contact(
     contact.data_nonce,
     contact.integrity_hash,
     contact.data_version,
+    contact.id,
   );
 
   return {
