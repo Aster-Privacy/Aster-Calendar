@@ -22,6 +22,8 @@ import type { EncryptedVault } from "../key_manager";
 
 import { hash_recovery_email } from "../key_manager";
 
+import { has_revision, open_record } from "@/services/calendar/preference_record";
+import { accept_preferences_snapshot } from "@/services/calendar/preference_checkpoint";
 import { api_client } from "@/services/api/client";
 import type {} from "@/services/api/signatures";
 import type {} from "@/services/api/templates";
@@ -45,9 +47,11 @@ export async function re_encrypt_preferences(
   new_identity_key: string,
   vault: EncryptedVault,
 ): Promise<void> {
+  const account = api_client.get_expected_user_id();
   const resp = await api_client.get<{
     encrypted_preferences: string | null;
     preferences_nonce: string | null;
+    preferences_version?: number;
   }>("/settings/v1/preferences");
 
   if (resp.error || !resp.data) return;
@@ -73,14 +77,14 @@ export async function re_encrypt_preferences(
       c.charCodeAt(0),
     );
 
+    const version = resp.data.preferences_version;
+    const open = (key: CryptoKey) => has_revision(enc_data)
+      ? open_record([key], nonce_data, enc_data, account, version)
+      : crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce_data }, key, enc_data);
     let pt: ArrayBuffer;
 
     try {
-      pt = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: nonce_data },
-        old_key,
-        enc_data,
-      );
+      pt = await open(old_key);
     } catch {
       if (old_identity_key === new_identity_key) return;
       const current_key_raw =
@@ -94,25 +98,26 @@ export async function re_encrypt_preferences(
       );
 
       try {
-        pt = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: nonce_data },
-          current_key,
-          enc_data,
-        );
+        pt = await open(current_key);
       } catch {
         return;
       }
     }
 
     const preferences = JSON.parse(new TextDecoder().decode(pt));
+    if (!preferences || typeof preferences !== "object" || Array.isArray(preferences)) return;
+    if (!account || account !== api_client.get_expected_user_id()) return;
+    if (!(await accept_preferences_snapshot(account, version, encrypted_preferences))) return;
+    if (account !== api_client.get_expected_user_id()) return;
     const new_vault = { ...vault, identity_key: new_identity_key };
     const payload = await prepare_preferences_payload(preferences, new_vault);
 
-    if (!payload) return;
+    if (!payload || account !== api_client.get_expected_user_id() || payload.expected_version !== version) return;
 
     await api_client.put("/settings/v1/preferences", {
       encrypted_preferences: payload.encrypted,
       preferences_nonce: payload.nonce,
+      expected_version: version,
     });
   } catch {
     return;
