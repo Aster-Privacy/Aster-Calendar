@@ -201,7 +201,7 @@ export function get_level2_admission_generation(): number {
 export async function request_level2_admission(
   api: AdmissionApi,
 ): Promise<Level2Admission> {
-  if (admission !== "unknown") return admission;
+  if (admission === "admitted") return admission;
   if (admission_request) return admission_request;
 
   const generation = admission_generation;
@@ -215,7 +215,7 @@ export async function request_level2_admission(
 
       if (!response.error && response.data?.level2_admitted === true) {
         admission = "admitted";
-      } else if (is_level2_refusal(response)) {
+      } else if (is_level2_refusal(response) && admission !== "admitted") {
         admission = "refused";
       }
 
@@ -281,26 +281,10 @@ export async function write_vault_at_level<R extends object>(
     sealed: SealedVault,
     field: { vault_kdf_iterations?: VaultKdfIterations },
   ) => Promise<R>,
-  own_vault = true,
+  _own_vault = true,
 ): Promise<{ response: R; sealed: SealedVault; iterations: VaultKdfIterations }> {
   const sealed = await seal(first);
   const response = await send(sealed, vault_kdf_field(first));
-
-  if (
-    first === VAULT_KDF_ITERATIONS_LEVEL2 &&
-    (!own_vault || current_vault_iterations !== VAULT_KDF_ITERATIONS_LEVEL2) &&
-    is_level2_refusal(response as { status?: number; server_code?: string })
-  ) {
-    if (own_vault) mark_level2_refused();
-    const fallback = await seal(VAULT_KDF_ITERATIONS_LEGACY);
-    const retried = await send(fallback, {});
-
-    return {
-      response: retried,
-      sealed: fallback,
-      iterations: VAULT_KDF_ITERATIONS_LEGACY,
-    };
-  }
 
   if (
     first !== VAULT_KDF_ITERATIONS_LEVEL2 &&
@@ -327,7 +311,7 @@ export function note_vault_written(
   iterations: VaultKdfIterations,
 ): void {
   record_vault_kdf_iterations(sealed.encrypted_vault, iterations);
-  note_current_vault_iterations(iterations);
+  note_opened_vault_iterations(iterations);
 }
 
 export function reset_level2_admission(): void {
