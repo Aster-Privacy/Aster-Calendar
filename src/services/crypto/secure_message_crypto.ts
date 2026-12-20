@@ -19,41 +19,48 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
+import { argon2idAsync } from "@noble/hashes/argon2.js";
 
 import { array_to_base64, base64_to_array } from "./envelope";
 import { zero_uint8_array } from "./secure_memory";
 
 import { HASH_ALG } from "@/services/crypto/constants";
 
-//
-// Hybrid post-quantum encryption for password-protected messages sent to
-// external recipients.
-//
-// Key derivation chain:
-//   PBKDF2-SHA256(password, kdf_salt, 310000) → 64 bytes:
-//     bytes[0..32] = kdf_key      (encrypts KEM seed; used as HKDF salt)
-//     bytes[32..64] = auth_verifier (SHA-256 hash → auth_proof for server)
-//
-//   ML-KEM-768 ephemeral keypair generated from a random 64-byte seed:
-//     (kem_pk, kem_sk) = ML-KEM-768.KeyGen(kem_seed)
-//     (kem_ct, kem_ss) = ML-KEM-768.Encaps(kem_pk)
-//
-//   kem_seed is AES-256-GCM encrypted under kdf_key so the recipient can
-//   regenerate the keypair and decapsulate kem_ct to recover kem_ss.
-//
-//   content_key = HKDF-SHA256(ikm=kem_ss, salt=kdf_key, info="aster-secure-send-v2")
-//
-// The server stores: kem_ct, AES-GCM(kem_seed), kdf_salt, SHA-256(auth_verifier),
-// and opaque AES-GCM ciphertexts for subject/body/attachments.  It never holds
-// kem_ss or content_key.
-//
-// For harvest-now-decrypt-later: a quantum adversary who can break AES-256 still
-// cannot recover kem_ss without also breaking ML-KEM-768's lattice problem.
-//
-
 const AEAD_BINDING_WRITE_ENABLED = true;
 
 const PBKDF2_ITERATIONS = 310000;
+const ARGON2ID_MEMORY_KIB = 65536;
+const ARGON2ID_ITERATIONS = 3;
+const ARGON2ID_PARALLELISM = 1;
+const ARGON2ID_VERSION = 0x13;
+
+export const SECURE_KDF_V1 = 1;
+export const SECURE_KDF_V2 = 2;
+
+export type SecureKdfVersion = typeof SECURE_KDF_V1 | typeof SECURE_KDF_V2;
+
+let secure_kdf_write_v2 = false;
+
+export function set_secure_kdf_write_v2(enabled: boolean): void {
+  secure_kdf_write_v2 = enabled;
+}
+
+export function secure_kdf_write_version(): SecureKdfVersion {
+  return secure_kdf_write_v2 ? SECURE_KDF_V2 : SECURE_KDF_V1;
+}
+
+export function parse_secure_kdf_version(
+  value: number | null | undefined,
+): SecureKdfVersion {
+  if (value === undefined || value === null || value === SECURE_KDF_V1) {
+    return SECURE_KDF_V1;
+  }
+  if (value === SECURE_KDF_V2) {
+    return SECURE_KDF_V2;
+  }
+
+  throw new Error("secure_view_kdf_unsupported");
+}
 const SALT_LENGTH = 16;
 const KEM_SEED_LENGTH = 64;
 const NONCE_LENGTH = 12;
@@ -97,6 +104,7 @@ export interface SecureAttachmentInput {
 
 export interface EncryptedSecureMessage {
   kdf_salt: string;
+  kdf_version: SecureKdfVersion;
   auth_proof: string;
   kem_ciphertext: string;
   encrypted_kem_seed: string;
@@ -124,10 +132,23 @@ interface RawMaterial {
   auth_verifier: Uint8Array;
 }
 
-async function derive_raw_material(
+async function derive_argon2id_bytes(
   password_bytes: Uint8Array,
   salt: Uint8Array,
-): Promise<RawMaterial> {
+): Promise<Uint8Array> {
+  return argon2idAsync(password_bytes, salt, {
+    m: ARGON2ID_MEMORY_KIB,
+    t: ARGON2ID_ITERATIONS,
+    p: ARGON2ID_PARALLELISM,
+    dkLen: KDF_KEY_BYTES + AUTH_VERIFIER_BYTES,
+    version: ARGON2ID_VERSION,
+  });
+}
+
+async function derive_pbkdf2_bytes(
+  password_bytes: Uint8Array,
+  salt: Uint8Array,
+): Promise<Uint8Array> {
   const key_material = await crypto.subtle.importKey(
     "raw",
     password_bytes,
@@ -147,7 +168,18 @@ async function derive_raw_material(
     DERIVED_BITS,
   );
 
-  const derived_bytes = new Uint8Array(derived);
+  return new Uint8Array(derived);
+}
+
+async function derive_raw_material(
+  password_bytes: Uint8Array,
+  salt: Uint8Array,
+  kdf_version: SecureKdfVersion,
+): Promise<RawMaterial> {
+  const derived_bytes =
+    kdf_version === SECURE_KDF_V2
+      ? await derive_argon2id_bytes(password_bytes, salt)
+      : await derive_pbkdf2_bytes(password_bytes, salt);
   const kdf_key_bytes = new Uint8Array(derived_bytes.slice(0, KDF_KEY_BYTES));
   const auth_verifier = new Uint8Array(
     derived_bytes.slice(KDF_KEY_BYTES, KDF_KEY_BYTES + AUTH_VERIFIER_BYTES),
@@ -275,11 +307,13 @@ export async function encrypt_secure_message(
   password: string,
   plaintext: SecureMessagePlaintext,
   attachments: SecureAttachmentInput[] = [],
+  kdf_version: SecureKdfVersion = secure_kdf_write_version(),
 ): Promise<EncryptedSecureMessage> {
+  const version = parse_secure_kdf_version(kdf_version);
   const encoder = new TextEncoder();
   const password_bytes = encoder.encode(password);
   const salt = crypto.getRandomValues(new Uint8Array(SALT_LENGTH));
-  const material = await derive_raw_material(password_bytes, salt);
+  const material = await derive_raw_material(password_bytes, salt, version);
 
   zero_uint8_array(password_bytes);
 
@@ -381,6 +415,7 @@ export async function encrypt_secure_message(
 
     return {
       kdf_salt: array_to_base64(salt),
+      kdf_version: version,
       auth_proof,
       kem_ciphertext: array_to_base64(kem_ct),
       encrypted_kem_seed: array_to_base64(
@@ -399,11 +434,13 @@ export async function encrypt_secure_message(
 export async function derive_auth_proof(
   password: string,
   kdf_salt: string,
+  kdf_version: number | null = SECURE_KDF_V1,
 ): Promise<string> {
+  const version = parse_secure_kdf_version(kdf_version);
   const encoder = new TextEncoder();
   const password_bytes = encoder.encode(password);
   const salt = base64_to_array(kdf_salt);
-  const material = await derive_raw_material(password_bytes, salt);
+  const material = await derive_raw_material(password_bytes, salt, version);
 
   zero_uint8_array(password_bytes);
   zero_uint8_array(material.kdf_key_bytes);
@@ -429,12 +466,14 @@ export async function decrypt_secure_message(
   password: string,
   kdf_salt: string,
   bundle: SecureMessageBundle,
+  kdf_version: number | null = SECURE_KDF_V1,
 ): Promise<DecryptedSecureMessage> {
+  const version = parse_secure_kdf_version(kdf_version);
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
   const password_bytes = encoder.encode(password);
   const salt = base64_to_array(kdf_salt);
-  const material = await derive_raw_material(password_bytes, salt);
+  const material = await derive_raw_material(password_bytes, salt, version);
 
   zero_uint8_array(password_bytes);
 
