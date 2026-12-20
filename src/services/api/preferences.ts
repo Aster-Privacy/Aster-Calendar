@@ -1328,6 +1328,16 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   iconic_sounds_enabled: false,
 };
 
+export function registration_preferences(): UserPreferences {
+  return {
+    ...DEFAULT_PREFERENCES,
+    block_remote_images: false,
+    load_remote_images: "always",
+    external_content_blocking_mode: "trackers",
+    migration_tracker_blocking_v2_done: true,
+  };
+}
+
 type GetPreferencesViaHttpResult =
   UserPreferences | "not_found" | "decrypt_failed" | "awaiting_rewrap" | null;
 

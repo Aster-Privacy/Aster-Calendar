@@ -84,7 +84,7 @@ import {
 } from "@/services/api/recovery_email";
 import {
   save_preferences,
-  DEFAULT_PREFERENCES,
+  registration_preferences,
 } from "@/services/api/preferences";
 import {
   generate_recovery_pdf,
@@ -1086,7 +1086,7 @@ export function use_registration(options?: RegistrationClaimOptions) {
         await Promise.race([
           save_preferences(
             {
-              ...DEFAULT_PREFERENCES,
+              ...registration_preferences(),
               profile_color,
               theme: theme as "light" | "dark",
             },
