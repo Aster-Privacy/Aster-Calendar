@@ -1173,6 +1173,10 @@ export const en: Translations = {
     key_trust_change_message:
       "The encryption key for {{recipients}} changed since the last lookup. Check the new fingerprint with the recipient over another channel before you send.",
     key_trust_change_detail: "{{email}}: was {{prior}}, now {{current}}.",
+    key_trust_unconfirmed_title: "Encryption key not confirmed",
+    key_trust_unconfirmed_message:
+      "This device hasn't confirmed the encryption key for {{recipients}}. Before you continue, compare the fingerprint with them another way.",
+    key_trust_unconfirmed_confirm: "Trust key",
     key_trust_change_confirm: "Trust new key",
     post_quantum_downgrade_title:
       "Send without the expected post-quantum keys?",
@@ -10709,6 +10713,33 @@ export const en: Translations = {
     delete_confirm_message:
       "Delete {{address}}? The address stops receiving mail and cannot be registered again.",
     delete_confirm_title: "Delete shared mailbox",
+    member_key_unconfirmed:
+      "This device hasn't confirmed a member's encryption key, so their access wasn't updated. To continue, try again, compare the fingerprint with them another way, and then choose Trust key.",
+    granter_key_unconfirmed:
+      "This shared mailbox didn't open because the encryption key of the member who shared it changed before it could be checked. Try again, and compare the new fingerprint with them another way before you accept.",
+    granter_prompt_title: "Accept a shared mailbox?",
+    granter_prompt_message:
+      "{{granter}} shared {{mailbox}} with you. Accept only if you expect this mailbox from this person.",
+    granter_prompt_fingerprint: "Encryption key fingerprint for {{granter}}",
+    granter_prompt_scope:
+      "Before you accept, compare this fingerprint with the person another way, such as in person or by phone. Accepting lets this key open mailboxes this person shares with you on this device. It doesn't change how your mail to them is encrypted.",
+    granter_prompt_accept: "Accept",
+    granter_prompt_decline: "Decline",
+    granter_declined:
+      "The shared mailbox stays closed. You can open it later from Settings.",
+    shared_by: "Shared by {{email}}",
+    awaiting_confirmation: "Needs review",
+    granter_changed_title: "Encryption key changed",
+    granter_changed_message:
+      "The encryption key of {{granter}}, who shared {{mailbox}} with you, changed since you accepted it. This happens when they reset their account, but it can also mean that someone else is trying to open this mailbox. Accept the new key only after you confirm it with them another way.",
+    granter_previous_fingerprint: "Previous fingerprint",
+    granter_new_fingerprint: "New fingerprint",
+    granter_changed_accept: "Accept new key",
+    granter_address_warning:
+      "This address contains hidden or unusual characters. They aren't shown here, so check the address carefully before you accept.",
+    granter_access_unverified:
+      "This shared mailbox couldn't be verified on this device, so it stays closed. Try again later, or ask the member who shared it to share it again.",
+    access_unverified_tag: "Not verified",
     access_unavailable: "This shared mailbox is no longer available",
   },
   review_prompt: {

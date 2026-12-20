@@ -1836,6 +1836,10 @@ export const de = {
     key_trust_change_message:
       "Der Verschlüsselungsschlüssel von {{recipients}} hat sich seit der letzten Abfrage geändert. Prüfen Sie den neuen Fingerabdruck über einen anderen Kanal mit der Empfängerin oder dem Empfänger, bevor Sie senden.",
     key_trust_change_detail: "{{email}}: vorher {{prior}}, jetzt {{current}}.",
+    key_trust_unconfirmed_title: "Verschlüsselungsschlüssel nicht bestätigt",
+    key_trust_unconfirmed_message:
+      "Dieses Gerät hat den Verschlüsselungsschlüssel für {{recipients}} nicht bestätigt. Vergleichen Sie den Fingerabdruck auf anderem Weg mit der Person, bevor Sie fortfahren.",
+    key_trust_unconfirmed_confirm: "Schlüssel vertrauen",
     key_trust_change_confirm: "Neuem Schlüssel vertrauen",
     post_quantum_downgrade_title:
       "Ohne die erwarteten post-quantensicheren Schlüssel senden?",
@@ -11135,6 +11139,34 @@ export const de = {
     delete_confirm_message:
       "{{address}} löschen? Die Adresse empfängt keine Mails mehr und kann nicht erneut registriert werden.",
     delete_confirm_title: "Geteiltes Postfach löschen",
+    member_key_unconfirmed:
+      "Dieses Gerät hat den Verschlüsselungsschlüssel eines Mitglieds nicht bestätigt, daher wurde der Zugriff nicht aktualisiert. Um fortzufahren, versuchen Sie es erneut, vergleichen Sie den Fingerabdruck auf anderem Weg mit der Person und wählen Sie dann „Schlüssel vertrauen“.",
+    granter_key_unconfirmed:
+      "Dieses geteilte Postfach wurde nicht geöffnet, weil sich der Verschlüsselungsschlüssel des Mitglieds, das es freigegeben hat, vor der Prüfung geändert hat. Versuchen Sie es erneut und vergleichen Sie den neuen Fingerabdruck auf anderem Weg mit der Person, bevor Sie annehmen.",
+    granter_prompt_title: "Geteiltes Postfach annehmen?",
+    granter_prompt_message:
+      "{{granter}} hat {{mailbox}} mit Ihnen geteilt. Nehmen Sie es nur an, wenn Sie dieses Postfach von dieser Person erwarten.",
+    granter_prompt_fingerprint:
+      "Fingerabdruck des Verschlüsselungsschlüssels von {{granter}}",
+    granter_prompt_scope:
+      "Vergleichen Sie diesen Fingerabdruck vor dem Annehmen auf anderem Weg mit der Person, zum Beispiel persönlich oder telefonisch. Wenn Sie annehmen, kann dieser Schlüssel auf diesem Gerät Postfächer öffnen, die diese Person mit Ihnen teilt. Wie Ihre E-Mails an diese Person verschlüsselt werden, ändert sich dadurch nicht.",
+    granter_prompt_accept: "Annehmen",
+    granter_prompt_decline: "Ablehnen",
+    granter_declined:
+      "Das geteilte Postfach bleibt geschlossen. Sie können es später in den Einstellungen öffnen.",
+    shared_by: "Geteilt von {{email}}",
+    awaiting_confirmation: "Prüfung nötig",
+    granter_changed_title: "Verschlüsselungsschlüssel geändert",
+    granter_changed_message:
+      "Der Verschlüsselungsschlüssel von {{granter}}, der {{mailbox}} mit Ihnen geteilt hat, hat sich geändert, seit Sie ihn angenommen haben. Das passiert, wenn das Konto zurückgesetzt wird, kann aber auch bedeuten, dass jemand anderes versucht, dieses Postfach zu öffnen. Nehmen Sie den neuen Schlüssel erst an, nachdem Sie ihn auf anderem Weg mit der Person bestätigt haben.",
+    granter_previous_fingerprint: "Bisheriger Fingerabdruck",
+    granter_new_fingerprint: "Neuer Fingerabdruck",
+    granter_changed_accept: "Neuen Schlüssel annehmen",
+    granter_address_warning:
+      "Diese Adresse enthält versteckte oder ungewöhnliche Zeichen. Sie werden hier nicht angezeigt. Prüfen Sie die Adresse daher sorgfältig, bevor Sie annehmen.",
+    granter_access_unverified:
+      "Dieses geteilte Postfach konnte auf diesem Gerät nicht überprüft werden und bleibt daher geschlossen. Versuchen Sie es später erneut oder bitten Sie das Mitglied, es erneut zu teilen.",
+    access_unverified_tag: "Nicht überprüft",
     access_unavailable: "Dieses geteilte Postfach ist nicht mehr verfügbar",
   },
   review_prompt: {

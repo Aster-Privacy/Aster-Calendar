@@ -1930,6 +1930,10 @@ export const pt = {
     key_trust_change_message:
       "A chave de encriptação de {{recipients}} mudou desde a última consulta. Confirme a nova impressão digital com o destinatário por outro canal antes de enviar.",
     key_trust_change_detail: "{{email}}: antes {{prior}}, agora {{current}}.",
+    key_trust_unconfirmed_title: "Chave de encriptação não confirmada",
+    key_trust_unconfirmed_message:
+      "Este dispositivo não confirmou a chave de encriptação de {{recipients}}. Antes de continuar, compare a impressão digital com essa pessoa por outro meio.",
+    key_trust_unconfirmed_confirm: "Confiar na chave",
     key_trust_change_confirm: "Confiar na nova chave",
     post_quantum_downgrade_title:
       "Enviar sem as chaves pós-quânticas esperadas?",
@@ -11103,6 +11107,34 @@ export const pt = {
     delete_confirm_message:
       "Eliminar {{address}}? O endereço deixará de receber e-mails e não poderá ser registado novamente.",
     delete_confirm_title: "Eliminar caixa partilhada",
+    member_key_unconfirmed:
+      "Este dispositivo não confirmou a chave de encriptação de um membro, pelo que o acesso dele não foi atualizado. Para continuar, tente novamente, compare a impressão digital com essa pessoa por outro meio e depois escolha Confiar na chave.",
+    granter_key_unconfirmed:
+      "Esta caixa de correio partilhada não foi aberta porque a chave de encriptação do membro que a partilhou mudou antes de poder ser verificada. Tente novamente e compare a nova impressão digital com essa pessoa por outro meio antes de aceitar.",
+    granter_prompt_title: "Aceitar uma caixa de correio partilhada?",
+    granter_prompt_message:
+      "{{granter}} partilhou {{mailbox}} consigo. Aceite apenas se espera esta caixa de correio desta pessoa.",
+    granter_prompt_fingerprint:
+      "Impressão digital da chave de encriptação de {{granter}}",
+    granter_prompt_scope:
+      "Antes de aceitar, compare esta impressão digital com a pessoa por outro meio, por exemplo pessoalmente ou por telefone. Ao aceitar, esta chave pode abrir neste dispositivo as caixas de correio que esta pessoa partilha consigo. Isto não altera a forma como o seu correio para esta pessoa é encriptado.",
+    granter_prompt_accept: "Aceitar",
+    granter_prompt_decline: "Recusar",
+    granter_declined:
+      "A caixa de correio partilhada continua fechada. Pode abri-la mais tarde nas Definições.",
+    shared_by: "Partilhada por {{email}}",
+    awaiting_confirmation: "Revisão pendente",
+    granter_changed_title: "A chave de encriptação mudou",
+    granter_changed_message:
+      "A chave de encriptação de {{granter}}, que partilhou {{mailbox}} consigo, mudou desde que a aceitou. Isto acontece quando a conta é reposta, mas também pode significar que outra pessoa está a tentar abrir esta caixa de correio. Aceite a nova chave apenas depois de a confirmar com essa pessoa por outro meio.",
+    granter_previous_fingerprint: "Impressão digital anterior",
+    granter_new_fingerprint: "Nova impressão digital",
+    granter_changed_accept: "Aceitar nova chave",
+    granter_address_warning:
+      "Este endereço contém caracteres ocultos ou invulgares. Não são mostrados aqui, por isso verifique o endereço com cuidado antes de aceitar.",
+    granter_access_unverified:
+      "Não foi possível verificar esta caixa de correio partilhada neste dispositivo, por isso continua fechada. Tente novamente mais tarde ou peça ao membro que a partilhou para a partilhar de novo.",
+    access_unverified_tag: "Não verificada",
     access_unavailable: "Esta caixa partilhada já não está disponível",
   },
   review_prompt: {

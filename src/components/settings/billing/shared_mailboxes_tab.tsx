@@ -76,7 +76,6 @@ import {
 } from "@/services/api/shared_mailboxes";
 import {
   generate_shared_mailbox_material,
-  fetch_member_public_key,
   seal_grant,
   generate_rotated_credential,
   get_grant_signing_keys,
@@ -89,7 +88,13 @@ import {
   sync_shared_mailbox_grants,
   clear_shared_mailbox_session,
   cache_shared_mailbox_secret,
+  ensure_shared_grant_access,
 } from "@/services/shared_mailbox_session";
+import {
+  get_all_accounts,
+  reload_accounts_from_storage,
+} from "@/services/account_manager";
+import { fetch_confirmed_member_key } from "@/services/shared_mailbox_member_keys";
 import { get_session_passphrase } from "@/contexts/auth/session_passphrase";
 import { ignore_error } from "@/lib/ignore_error";
 import { is_composing } from "@/utils/ime";
@@ -217,7 +222,12 @@ export function SharedMailboxesTab({
       }
 
       const email = `${username}@${email_domain}`;
-      const public_key = await fetch_member_public_key(username, email);
+      const public_key = await fetch_confirmed_member_key(
+        my_user_id,
+        mailbox,
+        username,
+        email,
+      );
       const wrapped = await seal_grant(
         {
           v: SHARED_MAILBOX_GRANT_VERSION,
@@ -240,7 +250,7 @@ export function SharedMailboxesTab({
         throw new Error(response.error);
       }
     },
-    [t],
+    [t, my_user_id],
   );
 
   const handle_create = useCallback(async () => {
@@ -416,7 +426,12 @@ export function SharedMailboxesTab({
           const public_key =
             grant.member_user_id === my_user_id
               ? await get_own_grant_public_key()
-              : await fetch_member_public_key(grant.username, member_email);
+              : await fetch_confirmed_member_key(
+                  my_user_id,
+                  mailbox,
+                  grant.username,
+                  member_email,
+                );
           const wrapped = await seal_grant(
             {
               v: SHARED_MAILBOX_GRANT_VERSION,
@@ -577,16 +592,45 @@ export function SharedMailboxesTab({
 
   const handle_open = useCallback(
     async (mailbox: SharedMailboxInfo) => {
-      const synced = await sync_shared_mailbox_grants().catch((caught) => {
-        ignore_error(
-          "components/settings/billing/shared_mailboxes_tab:SharedMailboxesTab",
-          caught,
-        );
+      const sync_grants = () =>
+        sync_shared_mailbox_grants().catch((caught) => {
+          ignore_error(
+            "components/settings/billing/shared_mailboxes_tab:SharedMailboxesTab",
+            caught,
+          );
 
-        return [] as SharedMailboxInfo[];
-      });
+          return [] as SharedMailboxInfo[];
+        });
+      const synced = await sync_grants();
+      const access = await ensure_shared_grant_access(
+        mailbox.mailbox_user_id,
+      ).catch(() => "unconfirmed" as const);
+
+      if (access === "declined") {
+        show_toast(t("shared_mailboxes.granter_declined"), "info");
+
+        return;
+      }
+      if (access === "unconfirmed") {
+        show_toast(t("shared_mailboxes.granter_key_unconfirmed"), "error");
+
+        return;
+      }
+      if (access === "unavailable") {
+        show_toast(t("shared_mailboxes.granter_access_unverified"), "error");
+
+        return;
+      }
 
       if (!synced.some((m) => m.mailbox_user_id === mailbox.mailbox_user_id)) {
+        show_toast(t("shared_mailboxes.access_unavailable"), "error");
+
+        return;
+      }
+      await reload_accounts_from_storage();
+      const known_accounts = await get_all_accounts();
+
+      if (!known_accounts.some((a) => a.id === mailbox.mailbox_user_id)) {
         show_toast(t("shared_mailboxes.access_unavailable"), "error");
 
         return;

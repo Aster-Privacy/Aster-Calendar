@@ -19,6 +19,13 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import {
+  holds_current_shared_session,
+  shared_sign_in_withdrawn,
+  take_shared_sign_in,
+  withdrawn_since,
+  withdraw_shared_session,
+} from "./shared_session_withdrawal";
+import {
   device_store,
   device_retrieve_strict,
 } from "@/services/crypto/secure_storage";
@@ -92,6 +99,7 @@ export interface StoredAccount {
   user: User;
   added_at: number;
   kind?: "personal" | "shared";
+  shared_by?: string;
   access_token?: string;
   refresh_token?: string;
   device_id?: string;
@@ -487,10 +495,20 @@ export async function repair_stale_plan_flags(): Promise<boolean> {
 
 export async function add_account(
   user: User,
+  shared_sign_in: ReturnType<typeof take_shared_sign_in> = take_shared_sign_in(
+    user.id,
+  ),
 ): Promise<{ success: boolean; error?: string }> {
   const data = await get_accounts_data_async();
 
   const existing = data.accounts.find((a) => a.id === user.id);
+
+  if (
+    shared_sign_in &&
+    (existing?.kind !== "shared" || withdrawn_since(user.id, shared_sign_in.mark))
+  ) {
+    return { success: false };
+  }
 
   if (existing) {
     existing.user = merge_user(existing.user, user);
@@ -533,19 +551,25 @@ export async function add_account(
   return { success: true };
 }
 
-export async function upsert_shared_account(user: User): Promise<void> {
+export async function upsert_shared_account(
+  user: User,
+  shared_by: string | null = null,
+): Promise<void> {
   const data = await get_accounts_data_async();
   const existing = data.accounts.find((a) => a.id === user.id);
 
   if (existing) {
     existing.user = merge_user(existing.user, user);
     existing.kind = "shared";
+    if (shared_by) existing.shared_by = shared_by;
+    else delete existing.shared_by;
   } else {
     data.accounts.push({
       id: user.id,
       user,
       added_at: Date.now(),
       kind: "shared",
+      ...(shared_by ? { shared_by } : {}),
     });
   }
 
@@ -566,6 +590,7 @@ export async function remove_stale_shared_accounts(
 
   if (stale.length === 0) return [];
 
+  for (const account of stale) withdraw_shared_session(account.id);
   data.accounts = data.accounts.filter((a) => !stale.includes(a));
   await save_accounts_data(data);
 
@@ -666,6 +691,7 @@ export async function remove_account(
     return { removed: false, switched_to: null };
   }
 
+  if (data.accounts[index]?.kind === "shared") withdraw_shared_session(account_id);
   data.accounts.splice(index, 1);
 
   let switched_to: StoredAccount | null = null;
@@ -711,6 +737,14 @@ export async function update_account_device_id(
   });
 }
 
+function shared_tokens_refused(account: StoredAccount): boolean {
+  return (
+    account.kind === "shared" &&
+    (!holds_current_shared_session(account.id) ||
+      shared_sign_in_withdrawn(account.id))
+  );
+}
+
 export async function update_account_tokens(
   account_id: string,
   access_token: string | null,
@@ -721,6 +755,10 @@ export async function update_account_tokens(
     const account = data.accounts.find((a) => a.id === account_id);
 
     if (!account) return false;
+
+    if ((access_token || refresh_token) && shared_tokens_refused(account)) {
+      return false;
+    }
 
     const persist_access = api_client.can_persist_session();
 
@@ -748,7 +786,9 @@ export async function get_account_tokens(
   const data = await get_accounts_data_async();
   const account = data.accounts.find((a) => a.id === account_id);
 
-  if (!account) return { access_token: null, refresh_token: null };
+  if (!account || shared_tokens_refused(account)) {
+    return { access_token: null, refresh_token: null };
+  }
 
   return {
     access_token: account.access_token ?? null,

@@ -1930,6 +1930,10 @@ export const pl = {
     key_trust_change_message:
       "Klucz szyfrowania dla {{recipients}} zmienił się od ostatniego sprawdzenia. Przed wysłaniem potwierdź nowy odcisk klucza z odbiorcą innym kanałem.",
     key_trust_change_detail: "{{email}}: było {{prior}}, jest {{current}}.",
+    key_trust_unconfirmed_title: "Klucz szyfrowania niepotwierdzony",
+    key_trust_unconfirmed_message:
+      "To urządzenie nie potwierdziło klucza szyfrowania dla {{recipients}}. Zanim przejdziesz dalej, porównaj odcisk klucza z tą osobą w inny sposób.",
+    key_trust_unconfirmed_confirm: "Zaufaj kluczowi",
     key_trust_change_confirm: "Zaufaj nowemu kluczowi",
     post_quantum_downgrade_title:
       "Wysłać bez oczekiwanych kluczy postkwantowych?",
@@ -11214,6 +11218,33 @@ export const pl = {
     delete_confirm_message:
       "Usunąć {{address}}? Adres przestanie odbierać pocztę i nie będzie mógł zostać ponownie zarejestrowany.",
     delete_confirm_title: "Usuń wspólną skrzynkę",
+    member_key_unconfirmed:
+      "To urządzenie nie potwierdziło klucza szyfrowania członka, więc jego dostęp nie został zaktualizowany. Aby kontynuować, spróbuj ponownie, porównaj odcisk klucza z tą osobą w inny sposób, a następnie wybierz Zaufaj kluczowi.",
+    granter_key_unconfirmed:
+      "Ta wspólna skrzynka pocztowa nie została otwarta, ponieważ klucz szyfrowania członka, który ją udostępnił, zmienił się, zanim można go było sprawdzić. Spróbuj ponownie i przed zaakceptowaniem porównaj nowy odcisk palca z tą osobą w inny sposób.",
+    granter_prompt_title: "Zaakceptować wspólną skrzynkę pocztową?",
+    granter_prompt_message:
+      "{{granter}} udostępnia Ci skrzynkę {{mailbox}}. Zaakceptuj tylko wtedy, gdy spodziewasz się tej skrzynki od tej osoby.",
+    granter_prompt_fingerprint: "Odcisk palca klucza szyfrowania {{granter}}",
+    granter_prompt_scope:
+      "Przed zaakceptowaniem porównaj ten odcisk palca z tą osobą w inny sposób, na przykład osobiście lub telefonicznie. Po zaakceptowaniu ten klucz może otwierać na tym urządzeniu skrzynki, które ta osoba Ci udostępnia. Nie zmienia to sposobu szyfrowania Twojej poczty do tej osoby.",
+    granter_prompt_accept: "Akceptuj",
+    granter_prompt_decline: "Odrzuć",
+    granter_declined:
+      "Wspólna skrzynka pocztowa pozostaje zamknięta. Możesz ją otworzyć później w Ustawieniach.",
+    shared_by: "Udostępnia: {{email}}",
+    awaiting_confirmation: "Wymaga sprawdzenia",
+    granter_changed_title: "Klucz szyfrowania się zmienił",
+    granter_changed_message:
+      "Klucz szyfrowania osoby {{granter}}, która udostępniła Ci skrzynkę {{mailbox}}, zmienił się od czasu, gdy go zaakceptowano. Dzieje się tak po zresetowaniu konta, ale może też oznaczać, że ktoś inny próbuje otworzyć tę skrzynkę. Zaakceptuj nowy klucz dopiero po potwierdzeniu go z tą osobą w inny sposób.",
+    granter_previous_fingerprint: "Poprzedni odcisk",
+    granter_new_fingerprint: "Nowy odcisk",
+    granter_changed_accept: "Zaakceptuj nowy klucz",
+    granter_address_warning:
+      "Ten adres zawiera ukryte lub nietypowe znaki. Nie są tu wyświetlane, więc przed zaakceptowaniem dokładnie sprawdź adres.",
+    granter_access_unverified:
+      "Nie udało się zweryfikować tej wspólnej skrzynki na tym urządzeniu, więc pozostaje zamknięta. Spróbuj ponownie później lub poproś członka, który ją udostępnił, o ponowne udostępnienie.",
+    access_unverified_tag: "Niezweryfikowana",
     access_unavailable: "Ta wspólna skrzynka nie jest już dostępna",
   },
   review_prompt: {

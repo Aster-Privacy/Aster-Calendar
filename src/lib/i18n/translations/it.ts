@@ -1913,6 +1913,10 @@ export const it = {
     key_trust_change_message:
       "La chiave di crittografia di {{recipients}} è cambiata dall’ultima ricerca. Verifica la nuova impronta con il destinatario su un altro canale prima di inviare.",
     key_trust_change_detail: "{{email}}: prima {{prior}}, ora {{current}}.",
+    key_trust_unconfirmed_title: "Chiave di crittografia non confermata",
+    key_trust_unconfirmed_message:
+      "Questo dispositivo non ha confermato la chiave di crittografia di {{recipients}}. Prima di continuare, confronta l'impronta con questa persona in un altro modo.",
+    key_trust_unconfirmed_confirm: "Considera attendibile la chiave",
     key_trust_change_confirm: "Considera attendibile la nuova chiave",
     post_quantum_downgrade_title:
       "Inviare senza le chiavi post-quantistiche previste?",
@@ -11051,6 +11055,34 @@ export const it = {
     delete_confirm_message:
       "Eliminare {{address}}? L'indirizzo smetterà di ricevere posta e non potrà essere registrato di nuovo.",
     delete_confirm_title: "Elimina casella condivisa",
+    member_key_unconfirmed:
+      "Questo dispositivo non ha confermato la chiave di crittografia di un membro, quindi il suo accesso non è stato aggiornato. Per continuare, riprova, confronta l'impronta con questa persona in un altro modo e poi scegli Considera attendibile la chiave.",
+    granter_key_unconfirmed:
+      "Questa casella di posta condivisa non è stata aperta perché la chiave di crittografia del membro che l'ha condivisa è cambiata prima che potesse essere verificata. Riprova e confronta la nuova impronta digitale con questa persona in un altro modo prima di accettare.",
+    granter_prompt_title: "Accettare una casella di posta condivisa?",
+    granter_prompt_message:
+      "{{granter}} ha condiviso {{mailbox}} con te. Accetta solo se ti aspetti questa casella di posta da questa persona.",
+    granter_prompt_fingerprint:
+      "Impronta digitale della chiave di crittografia di {{granter}}",
+    granter_prompt_scope:
+      "Prima di accettare, confronta questa impronta digitale con la persona in un altro modo, ad esempio di persona o per telefono. Se accetti, questa chiave potrà aprire su questo dispositivo le caselle di posta che questa persona condivide con te. Non cambia il modo in cui viene crittografata la posta che invii a questa persona.",
+    granter_prompt_accept: "Accetta",
+    granter_prompt_decline: "Rifiuta",
+    granter_declined:
+      "La casella di posta condivisa resta chiusa. Puoi aprirla più tardi dalle Impostazioni.",
+    shared_by: "Condivisa da {{email}}",
+    awaiting_confirmation: "Da verificare",
+    granter_changed_title: "Chiave di crittografia cambiata",
+    granter_changed_message:
+      "La chiave di crittografia di {{granter}}, che ha condiviso {{mailbox}} con te, è cambiata da quando l'hai accettata. Succede quando l'account viene reimpostato, ma può anche significare che qualcun altro sta cercando di aprire questa casella di posta. Accetta la nuova chiave solo dopo averla confermata con questa persona in un altro modo.",
+    granter_previous_fingerprint: "Impronta precedente",
+    granter_new_fingerprint: "Nuova impronta",
+    granter_changed_accept: "Accetta la nuova chiave",
+    granter_address_warning:
+      "Questo indirizzo contiene caratteri nascosti o insoliti. Non vengono mostrati qui, quindi controlla attentamente l'indirizzo prima di accettare.",
+    granter_access_unverified:
+      "Non è stato possibile verificare questa casella di posta condivisa su questo dispositivo, quindi resta chiusa. Riprova più tardi o chiedi al membro che l'ha condivisa di condividerla di nuovo.",
+    access_unverified_tag: "Non verificata",
     access_unavailable: "Questa casella condivisa non è più disponibile",
   },
   review_prompt: {

@@ -1438,6 +1438,25 @@ export interface SharedMailboxesTranslations {
   delete_confirm_button: string;
   delete_confirm_message: string;
   delete_confirm_title: string;
+  member_key_unconfirmed: string;
+  granter_key_unconfirmed: string;
+  granter_prompt_title: string;
+  granter_prompt_message: string;
+  granter_prompt_fingerprint: string;
+  granter_prompt_scope: string;
+  granter_prompt_accept: string;
+  granter_prompt_decline: string;
+  granter_declined: string;
+  shared_by: string;
+  awaiting_confirmation: string;
+  granter_changed_title: string;
+  granter_changed_message: string;
+  granter_previous_fingerprint: string;
+  granter_new_fingerprint: string;
+  granter_changed_accept: string;
+  granter_address_warning: string;
+  granter_access_unverified: string;
+  access_unverified_tag: string;
   access_unavailable: string;
 }
 
@@ -1835,6 +1854,9 @@ export interface CommonTranslations {
   key_trust_change_title: string;
   key_trust_change_message: string;
   key_trust_change_detail: string;
+  key_trust_unconfirmed_title: string;
+  key_trust_unconfirmed_message: string;
+  key_trust_unconfirmed_confirm: string;
   key_trust_change_confirm: string;
   post_quantum_downgrade_title: string;
   post_quantum_downgrade_message: string;
