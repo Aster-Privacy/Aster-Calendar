@@ -848,6 +848,7 @@ export function use_preferences_provider() {
       const body = JSON.stringify({
         encrypted_preferences: beacon_payload_ref.current.encrypted,
         preferences_nonce: beacon_payload_ref.current.nonce,
+        expected_version: beacon_payload_ref.current.expected_version,
       });
 
       if (body.length > PAGE_HIDE_BODY_LIMIT) return;
