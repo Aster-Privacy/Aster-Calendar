@@ -124,6 +124,32 @@ describe("level 2 admission", () => {
     expect(vault_write_iterations()).toBe(VAULT_KDF_ITERATIONS_LEVEL2);
   });
 
+  it("allows a new admission check after an earlier refusal", async () => {
+    const post = vi
+      .fn()
+      .mockResolvedValueOnce({
+        status: 409,
+        server_code: "VAULT_LEVEL2_NOT_ADMITTED",
+      })
+      .mockResolvedValueOnce({ data: { level2_admitted: true } });
+
+    expect(await request_level2_admission({ post })).toBe("refused");
+    expect(await request_level2_admission({ post })).toBe("admitted");
+  });
+
+  it("keeps admission granted while a previous request was pending", async () => {
+    const post = vi.fn().mockResolvedValue({
+      status: 409,
+      server_code: "VAULT_LEVEL2_NOT_ADMITTED",
+    });
+    const pending = request_level2_admission({ post });
+
+    mark_level2_admitted();
+
+    expect(await pending).toBe("admitted");
+    expect(vault_write_iterations()).toBe(VAULT_KDF_ITERATIONS_LEVEL2);
+  });
+
   it("records a refusal and keeps the lower work factor", async () => {
     const post = vi.fn().mockResolvedValue({
       error: "x",
@@ -175,7 +201,7 @@ describe("level 2 admission", () => {
     );
   });
 
-  it("follows a server-mandated fallback to 310k", () => {
+  it("keeps the known work factor after a lower write hint", () => {
     note_vault_written(
       { encrypted_vault: "high", vault_nonce: "n" },
       VAULT_KDF_ITERATIONS_LEVEL2,
@@ -185,7 +211,7 @@ describe("level 2 admission", () => {
       VAULT_KDF_ITERATIONS_LEGACY,
     );
 
-    expect(vault_write_iterations()).toBe(VAULT_KDF_ITERATIONS_LEGACY);
+    expect(vault_write_iterations()).toBe(VAULT_KDF_ITERATIONS_LEVEL2);
   });
 
   it("does not let a later 310k open lower a known 600k vault", () => {
@@ -268,7 +294,7 @@ describe("write_vault_at_level", () => {
     );
   });
 
-  it("falls back to 310k without the field on a refusal", async () => {
+  it("keeps the chosen work factor on a refusal", async () => {
     mark_level2_admitted();
     const seal = vi.fn(async (iterations: number) => ({
       encrypted_vault: `v${iterations}`,
@@ -288,13 +314,12 @@ describe("write_vault_at_level", () => {
       send,
     );
 
-    expect(result.iterations).toBe(VAULT_KDF_ITERATIONS_LEGACY);
-    expect(result.sealed.encrypted_vault).toBe("v310000");
-    expect(send).toHaveBeenLastCalledWith(
-      { encrypted_vault: "v310000", vault_nonce: "n" },
-      {},
-    );
-    expect(get_level2_admission()).toBe("refused");
+    expect(result.iterations).toBe(VAULT_KDF_ITERATIONS_LEVEL2);
+    expect(result.sealed.encrypted_vault).toBe("v600000");
+    expect(result.response).toMatchObject({ status: 409 });
+    expect(seal).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(get_level2_admission()).toBe("admitted");
   });
 
   it("does not retry other conflicts", async () => {
