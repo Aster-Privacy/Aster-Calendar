@@ -24,7 +24,12 @@ import {
   safe_local_set,
 } from "@/lib/safe_storage";
 
-const grants = new Map<string, Map<string, string>>();
+interface BusyPermission {
+  token: string;
+  confirmed: boolean;
+}
+
+const grants = new Map<string, Map<string, BusyPermission>>();
 
 function grant_key(account_id: string, calendar_id: string): string {
   return "aster_busy_permission:" + JSON.stringify([account_id, calendar_id]);
@@ -41,15 +46,20 @@ export function prepare_busy_permission(
 
   if (!safe_local_set(key, token)) return () => false;
 
-  const entries = grants.get(account_id) ?? new Map<string, string>();
+  const entries = grants.get(account_id) ?? new Map<string, BusyPermission>();
+  const permission = { token, confirmed: false };
 
+  entries.set(calendar_id, permission);
   grants.set(account_id, entries);
 
   return () => {
-    if (grants.get(account_id) !== entries || safe_local_get(key) !== token) {
+    if (
+      grants.get(account_id)?.get(calendar_id) !== permission ||
+      safe_local_get(key) !== token
+    ) {
       return false;
     }
-    entries.set(calendar_id, token);
+    permission.confirmed = true;
 
     return true;
   };
@@ -70,15 +80,22 @@ export function permitted_busy_calendars(
   if (!entries) return [];
 
   return calendars.filter((id) => {
-    const token = entries.get(id);
+    const permission = entries.get(id);
 
-    return token !== undefined && token === safe_local_get(grant_key(account_id, id));
+    return (
+      permission?.confirmed &&
+      permission.token === safe_local_get(grant_key(account_id, id))
+    );
   });
 }
 
 export function revoke_busy_permission(account_id: string, id: string): void {
   grants.get(account_id)?.delete(id);
-  safe_local_remove(grant_key(account_id, id));
+  const key = grant_key(account_id, id);
+  const current = safe_local_get(key);
+
+  safe_local_remove(key);
+  if (current && current === safe_local_get(key)) safe_local_set(key, "");
 }
 
 export function forget_busy_permissions(account_id: string): void {
