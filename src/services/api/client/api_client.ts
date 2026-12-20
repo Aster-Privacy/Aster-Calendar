@@ -2023,6 +2023,7 @@ export class ApiClient {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
       "X-Aster-Client": CLIENT_PLATFORM_HEADER,
+      "X-Aster-Client-Level": "1",
       [VAULT_LEVEL_HEADER]: CLIENT_VAULT_LEVEL,
       [GUARD_HEADER]: "1",
       ...((options.headers as Record<string, string>) || {}),
