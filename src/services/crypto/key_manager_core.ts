@@ -155,6 +155,7 @@ export interface EncryptedVault {
   vault_generation_ready?: boolean;
   retired_identity_fingerprints?: string[];
   recovery_backup_generation?: number;
+  recovery_backup_v2?: boolean;
   ratchet_state_v2?: boolean;
   ratchet_sync_floors?: Record<string, number>;
 }

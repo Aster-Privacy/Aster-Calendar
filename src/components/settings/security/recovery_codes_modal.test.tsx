@@ -39,6 +39,7 @@ import {
   hash_recovery_code,
   decrypt_recovery_key_with_code,
   decrypt_vault_backup,
+  read_vault_backup,
 } from "@/services/crypto/recovery_key";
 
 vi.mock("@/services/api/client", () => ({
@@ -60,6 +61,7 @@ vi.mock("@/services/api/recovery", () => ({
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
   get_vault_from_memory: vi.fn(),
+  get_vault_owner_id: () => owner_id,
   get_passphrase_from_memory: vi.fn(() => "correct horse battery staple"),
   store_vault_in_memory: vi.fn(),
 }));
@@ -168,6 +170,7 @@ const mocked_get = vi.mocked(api_client.get);
 const mocked_save = vi.mocked(save_recovery_backup);
 const mocked_step_up = vi.mocked(verify_codes_step_up);
 const mocked_key_assertion = vi.mocked(step_up_key_assertion_if_enrolled);
+let owner_id = "user-1";
 const mocked_vault = vi.mocked(get_vault_from_memory);
 
 const vault_fixture = {
@@ -258,6 +261,7 @@ describe("RecoveryCodesModal", () => {
     vi.mocked(read_latest_vault).mockClear();
     mocked_step_up.mockReset();
     mocked_key_assertion.mockReset().mockResolvedValue(undefined);
+    owner_id = "user-1";
     mocked_vault.mockReset();
     mocked_vault.mockReturnValue(vault_fixture as never);
     mocked_get.mockResolvedValue({
@@ -362,6 +366,89 @@ describe("RecoveryCodesModal", () => {
       ...vault_fixture,
       recovery_codes: shown_codes,
     });
+  });
+
+  it("keeps the current backup format when replacing codes", async () => {
+    vi.useRealTimers();
+    mocked_vault.mockReturnValue({
+      ...vault_fixture,
+      recovery_backup_generation: 8,
+    } as never);
+    render_modal();
+    await submit_password("settings.recovery_codes_regenerate");
+    await wait_until(
+      () => container.querySelectorAll('[data-testid="recovery-code"]').length === 10,
+    );
+
+    const [encrypted_data, nonce, salt, shares] = mocked_save.mock.calls[0];
+    const code = container.querySelector('[data-testid="recovery-code"]')!.textContent!.trim();
+    const hash = await hash_recovery_code(code);
+    const share = shares.find((item) => item.code_hash === hash)!;
+    const key = await decrypt_recovery_key_with_code(
+      {
+        encrypted_key: share.encrypted_recovery_key,
+        nonce: share.recovery_key_nonce,
+        salt: share.code_salt,
+      },
+      code,
+    );
+    const opened = await read_vault_backup({ encrypted_data, nonce, salt }, key);
+
+    expect(opened.user_id).toBe("user-1");
+    expect(opened.generation).toBe(9);
+    expect(opened.vault.recovery_codes).toContain(code);
+  });
+
+  it.each([-1, 1.5, Number.MAX_SAFE_INTEGER])(
+    "keeps the existing set when generation %i cannot advance",
+    async (generation) => {
+      vi.useRealTimers();
+      mocked_vault.mockReturnValue({
+        ...vault_fixture,
+        recovery_backup_generation: generation,
+      } as never);
+      render_modal();
+      await submit_password("settings.recovery_codes_regenerate");
+      await wait_until(() =>
+        Boolean(container.textContent?.includes("settings.recovery_codes_save_failed")),
+      );
+      expect(mocked_save).not.toHaveBeenCalled();
+    },
+  );
+
+  it("keeps the existing set when a retry returns an older backup", async () => {
+    vi.useRealTimers();
+    vi.mocked(read_latest_vault).mockResolvedValueOnce({
+      vault: { ...vault_fixture, recovery_backup_generation: 4 },
+      vault_sha256: "sha",
+    } as never);
+    mocked_save.mockResolvedValueOnce({
+      error: "conflict",
+      status: 409,
+      code: "CONFLICT",
+    } as never);
+    render_modal();
+    await submit_password("settings.recovery_codes_regenerate");
+    await wait_until(() =>
+      Boolean(container.textContent?.includes("settings.recovery_codes_save_failed")),
+    );
+    expect(mocked_save).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(read_latest_vault)).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not replace codes after the account changes", async () => {
+    vi.useRealTimers();
+    mocked_vault.mockReturnValue({
+      ...vault_fixture,
+      recovery_backup_generation: 8,
+    } as never);
+    render_modal();
+    owner_id = "user-2";
+    await submit_password("settings.recovery_codes_regenerate");
+    await wait_until(() => mocked_save.mock.calls.length > 0 ||
+      Boolean(container.textContent?.includes("settings.recovery_codes_save_failed")));
+
+    expect(mocked_save).not.toHaveBeenCalled();
   });
 
   it("rebuilds the backup and vault from the server after a conflict", async () => {

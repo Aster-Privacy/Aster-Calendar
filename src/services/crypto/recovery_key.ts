@@ -102,7 +102,55 @@ export function generate_recovery_key(): Uint8Array {
   return crypto.getRandomValues(new Uint8Array(32));
 }
 
+interface RecoveryBackupBinding {
+  user_id: string;
+  generation: number;
+}
+
 export async function encrypt_vault_backup(
+  vault: EncryptedVault,
+  recovery_key: Uint8Array,
+  binding: RecoveryBackupBinding | null = null,
+): Promise<VaultBackup> {
+  if (!binding) return encrypt_v1_backup(vault, recovery_key);
+
+  const header = encode_backup_header(binding);
+  const vault_data = new TextEncoder().encode(
+    JSON.stringify({
+      ...vault,
+      backup_generation: binding.generation,
+      backup_user_id: binding.user_id,
+    }),
+  );
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const nonce = crypto.getRandomValues(new Uint8Array(12));
+  const aes_key = await derive_backup_key(
+    recovery_key,
+    salt,
+    BACKUP_V2_INFO,
+    "encrypt",
+  );
+
+  const encrypted = new Uint8Array(
+    await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv: nonce, additionalData: backup_aad(header) },
+      aes_key,
+      vault_data,
+    ),
+  );
+  const sealed = new Uint8Array(header.length + encrypted.length);
+
+  sealed.set(header, 0);
+  sealed.set(encrypted, header.length);
+
+  return {
+    encrypted_data: array_to_base64(sealed),
+    nonce: array_to_base64(nonce),
+    salt: array_to_base64(salt),
+  };
+}
+
+async function encrypt_v1_backup(
   vault: EncryptedVault,
   recovery_key: Uint8Array,
 ): Promise<VaultBackup> {
@@ -157,10 +205,34 @@ export interface OpenedVaultBackup {
   user_id: string;
 }
 
+const MAX_BACKUP_USER_ID_BYTES = 0xffff;
+
 interface BackupHeader {
   bytes: Uint8Array;
   generation: number;
   user_id: string;
+}
+
+function encode_backup_header(binding: RecoveryBackupBinding): Uint8Array {
+  const user_id = new TextEncoder().encode(binding.user_id);
+
+  if (user_id.length > MAX_BACKUP_USER_ID_BYTES) {
+    throw new Error("recovery backup user id is too long");
+  }
+
+  if (!Number.isSafeInteger(binding.generation) || binding.generation < 0) {
+    throw new Error("recovery backup generation is invalid");
+  }
+
+  const header = new Uint8Array(BACKUP_V2_FIXED_HEADER + user_id.length);
+  const view = new DataView(header.buffer);
+
+  header.set(BACKUP_V2_MAGIC, 0);
+  view.setBigUint64(BACKUP_V2_MAGIC.length, BigInt(binding.generation));
+  view.setUint16(BACKUP_V2_MAGIC.length + 8, user_id.length);
+  header.set(user_id, BACKUP_V2_FIXED_HEADER);
+
+  return header;
 }
 
 function parse_backup_header(data: Uint8Array): BackupHeader | null {

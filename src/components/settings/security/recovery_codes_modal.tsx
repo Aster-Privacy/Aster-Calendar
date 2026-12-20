@@ -57,6 +57,7 @@ import {
 } from "@/services/crypto/vault_cas_write";
 import {
   get_vault_from_memory,
+  get_vault_owner_id,
   get_passphrase_from_memory,
   store_vault_in_memory,
 } from "@/services/crypto/memory_key_store";
@@ -254,6 +255,13 @@ export function RecoveryCodesModal({
     new_codes: string[],
     recovery_key: Uint8Array,
   ) => {
+    const owner = user?.id;
+    const failed = { failed: t("settings.recovery_codes_save_failed") };
+
+    if (!owner || get_vault_owner_id() !== owner) return failed;
+
+    let previous = 0;
+
     for (let attempt = 0; attempt <= MAX_VAULT_CONFLICT_RETRIES; attempt++) {
       const latest = await read_latest_vault(passphrase);
 
@@ -263,10 +271,36 @@ export function RecoveryCodesModal({
         return { failed: t("errors.vault_rolled_back") };
       }
 
-      const updated_vault = { ...latest.vault, recovery_codes: new_codes };
+      if (get_vault_owner_id() !== owner) return failed;
+
+      const memory = get_vault_from_memory();
+      const generation = latest.vault.recovery_backup_generation ?? 0;
+      const remembered = memory?.recovery_backup_generation ?? 0;
+
+      if (
+        !Number.isSafeInteger(generation) ||
+        !Number.isSafeInteger(remembered) ||
+        generation < 0 ||
+        generation >= Number.MAX_SAFE_INTEGER - 1 ||
+        generation < Math.max(previous, remembered) ||
+        (!generation && (latest.vault.recovery_backup_v2 || memory?.recovery_backup_v2))
+      ) {
+        return failed;
+      }
+      previous = generation;
+
+      const binding = generation ? { user_id: owner, generation: generation + 1 } : null;
+      const updated_vault = {
+        ...latest.vault,
+        recovery_codes: new_codes,
+        ...(binding
+          ? { recovery_backup_generation: binding.generation, recovery_backup_v2: true }
+          : {}),
+      };
       const new_backup = await encrypt_vault_backup(
         await build_backup_vault(updated_vault, passphrase),
         recovery_key,
+        binding,
       );
       const new_shares = await generate_all_recovery_shares(
         new_codes,
@@ -280,8 +314,12 @@ export function RecoveryCodesModal({
       const {
         response: save_response,
         sealed: { encrypted_vault, vault_nonce },
-      } = await vault_write.write((sealed, kdf_field) =>
-        save_recovery_backup(
+      } = await vault_write.write((sealed, kdf_field) => {
+        if (get_vault_owner_id() !== owner) {
+          throw new Error("Account changed while saving recovery codes");
+        }
+
+        return save_recovery_backup(
           new_backup.encrypted_data,
           new_backup.nonce,
           new_backup.salt,
@@ -296,9 +334,10 @@ export function RecoveryCodesModal({
               : {}),
             ...kdf_field,
           },
-        ),
-      );
+        );
+      });
 
+      if (get_vault_owner_id() !== owner) return failed;
       if (is_vault_conflict(save_response)) continue;
 
       if (save_response.error || !save_response.data?.success) {
