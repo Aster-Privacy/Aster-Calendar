@@ -30,6 +30,7 @@ import {
 import { payment_url_or_throw } from "@/lib/payment_url";
 import { mark_payment_navigation } from "@/lib/payment_navigation";
 import { public_web_origin } from "@/lib/public_origin";
+import { has_tauri_runtime } from "@/lib/tauri_runtime";
 import { app_locale, get_display_time_zone } from "@/utils/date_format";
 
 export interface PlanInfo {
@@ -373,7 +374,7 @@ export async function start_hosted_checkout(
 export async function open_payment_url(url: string): Promise<void> {
   const safe = payment_url_or_throw(url);
 
-  if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window) {
+  if (has_tauri_runtime()) {
     const core = await import("@tauri-apps/api/core");
 
     await core.invoke("open_external_url", { url: safe });

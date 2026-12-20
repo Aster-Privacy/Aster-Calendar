@@ -80,11 +80,13 @@ import {
   format_price,
   get_credits,
   get_storage_addons,
+  open_payment_url,
   purchase_storage_addon,
   type CreditBalanceResponse,
   type StorageAddonItem,
   type UserActiveAddon,
 } from "@/services/api/billing";
+import { has_tauri_runtime } from "@/lib/tauri_runtime";
 import {
   convert_cents,
   detect_currency_from_locale,
@@ -358,16 +360,10 @@ export function StorageSection() {
         return;
       }
 
-      const is_tauri =
-        typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+      await open_payment_url(url);
 
-      if (is_tauri) {
-        const core = await import("@tauri-apps/api/core");
-
-        await core.invoke("open_external_url", { url });
+      if (has_tauri_runtime()) {
         set_is_action_loading(false);
-      } else {
-        window.location.assign(url);
       }
     } catch {
       show_toast(t("settings.addon_purchase_failed"), "error");
