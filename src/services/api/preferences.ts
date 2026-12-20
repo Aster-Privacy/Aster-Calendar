@@ -37,16 +37,19 @@ import {
 } from "@/services/crypto/account_data_writer";
 import {
   decrypt_aes_gcm_with_fallback,
+  get_account_data_crypto_keys,
   sealed_under_public_constant,
 } from "@/services/crypto/legacy_keks";
 import {
   is_usable_identity_key,
   with_identity_key,
 } from "@/services/crypto/identity_key_required";
+import { has_revision, open_record, seal_record } from "@/services/calendar/preference_record";
 import {
   accept_preferences_snapshot,
   accepted_preferences_version,
   may_initialize_preferences,
+  requires_revision,
 } from "@/services/calendar/preference_checkpoint";
 import { hold_calendar_floors } from "@/services/calendar/preferences_floor_hold";
 import { array_to_base64, base64_to_array } from "@/services/crypto/envelope";
@@ -483,23 +486,30 @@ async function derive_preferences_key(
   );
 }
 
+function revision_writes(account: string | null): boolean {
+  return import.meta.env.VITE_PREFERENCE_REVISION === "true" || requires_revision(account);
+}
+
 async function encrypt_preferences(
   preferences: UserPreferences,
   vault: EncryptedVault,
+  account: string | null,
+  expected: number | undefined,
 ): Promise<{ encrypted: string; nonce: string }> {
+  const bound = revision_writes(account);
+
+  if (bound && expected === undefined) throw new Error("Load preferences first");
   const key =
     (await account_data_write_key("astermail-preferences-v1")) ??
     (await derive_preferences_key(vault));
   const nonce = crypto.getRandomValues(new Uint8Array(12));
   const data = new TextEncoder().encode(
-    JSON.stringify(hold_calendar_floors(preferences, floor_account_id())),
+    JSON.stringify(hold_calendar_floors(preferences, account)),
   );
 
-  const encrypted = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv: nonce },
-    key,
-    data,
-  );
+  const encrypted = bound && expected !== undefined
+    ? await seal_record(key, nonce, data, account, expected + 1)
+    : new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, data));
 
   return {
     encrypted: array_to_base64(encrypted),
@@ -511,6 +521,8 @@ async function decrypt_preferences(
   encrypted: string,
   nonce: string,
   vault: EncryptedVault,
+  account: string | null,
+  version: number | undefined,
 ): Promise<UserPreferences> {
   const key = is_usable_identity_key(vault.identity_key)
     ? await derive_preferences_key(vault)
@@ -521,7 +533,12 @@ async function decrypt_preferences(
   const nonce_data = Uint8Array.from(atob(nonce), (c) => c.charCodeAt(0));
 
   const decrypted = await retry_after_account_key_load(() =>
-    decrypt_aes_gcm_with_fallback(key, encrypted_data, nonce_data),
+    has_revision(encrypted_data)
+      ? open_record(
+          [...(key ? [key] : []), ...get_account_data_crypto_keys(PREFERENCES_CONTEXT)],
+          nonce_data, encrypted_data, account, version,
+        )
+      : decrypt_aes_gcm_with_fallback(key, encrypted_data, nonce_data),
   );
 
   return JSON.parse(new TextDecoder().decode(decrypted));
@@ -602,12 +619,14 @@ export async function convert_preferences_to_account_key(
     return "failed";
   }
 
-  const already_converted = await crypto.subtle
-    .decrypt({ name: "AES-GCM", iv: stored_nonce }, write_key, ciphertext)
-    .then(
-      () => true,
-      () => false,
-    );
+  const bound = has_revision(ciphertext);
+  const already_converted = await (bound
+    ? open_record([write_key], stored_nonce, ciphertext, account_id, preferences_version)
+    : crypto.subtle.decrypt({ name: "AES-GCM", iv: stored_nonce }, write_key, ciphertext)
+  ).then(
+    (data) => is_preferences_object(new Uint8Array(data)),
+    () => false,
+  );
 
   if (already_converted) {
     return account_id === floor_account_id() &&
@@ -619,15 +638,16 @@ export async function convert_preferences_to_account_key(
   let plaintext: Uint8Array;
 
   try {
-    plaintext = new Uint8Array(
-      await decrypt_aes_gcm_with_fallback(
-        is_usable_identity_key(vault.identity_key)
-          ? await derive_preferences_key(vault)
-          : null,
-        ciphertext,
-        stored_nonce,
-      ),
-    );
+    const identity = is_usable_identity_key(vault.identity_key)
+      ? await derive_preferences_key(vault)
+      : null;
+
+    plaintext = new Uint8Array(bound
+      ? await open_record(
+          [...(identity ? [identity] : []), ...get_account_data_crypto_keys(PREFERENCES_CONTEXT)],
+          stored_nonce, ciphertext, account_id, preferences_version,
+        )
+      : await decrypt_aes_gcm_with_fallback(identity, ciphertext, stored_nonce));
   } catch {
     return "failed";
   }
@@ -639,20 +659,14 @@ export async function convert_preferences_to_account_key(
     }
 
     const nonce = crypto.getRandomValues(new Uint8Array(12));
-    const sealed = new Uint8Array(
-      await crypto.subtle.encrypt(
-        { name: "AES-GCM", iv: nonce },
-        write_key,
-        plaintext,
-      ),
-    );
-    const reopened = new Uint8Array(
-      await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: nonce },
-        write_key,
-        sealed,
-      ),
-    );
+    const bind = bound || revision_writes(account_id);
+    const next = preferences_version + 1;
+    const sealed = bind
+      ? await seal_record(write_key, nonce, plaintext, account_id, next)
+      : new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, write_key, plaintext));
+    const reopened = new Uint8Array(bind
+      ? await open_record([write_key], nonce, sealed, account_id, next)
+      : await crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce }, write_key, sealed));
 
     if (!equal_bytes(reopened, plaintext)) return "failed";
     reopened.fill(0);
@@ -681,6 +695,7 @@ export async function convert_preferences_to_account_key(
 
     return !saved.error && saved.data?.success === true &&
       account_id === floor_account_id() &&
+      (!bind || saved.data.preferences_version === next) &&
       (await accept_preferences_snapshot(account_id, saved.data.preferences_version, array_to_base64(sealed)))
       ? "converted"
       : "failed";
@@ -1351,6 +1366,8 @@ async function get_preferences_via_http(
       encrypted_preferences,
       preferences_nonce,
       vault,
+      account_id,
+      preferences_version,
     );
   } catch {
     if (!may_initialize_preferences(account_id)) return null;
@@ -1393,8 +1410,9 @@ async function save_preferences_via_http(
   vault: EncryptedVault,
 ): Promise<SavePreferencesOutcome> {
   const account_id = floor_account_id();
-  const expected_version = accepted_preferences_version(account_id);
-  const { encrypted, nonce } = await encrypt_preferences(preferences, vault);
+  const expected_version = accepted_preferences_version(account_id) ??
+    (revision_writes(account_id) && may_initialize_preferences(account_id) ? 0 : undefined);
+  const { encrypted, nonce } = await encrypt_preferences(preferences, vault, account_id, expected_version);
 
   if (account_id !== floor_account_id()) return "session_user_mismatch";
 
@@ -1416,6 +1434,7 @@ async function save_preferences_via_http(
 
   return !response.error && response.data?.success === true &&
     account_id === floor_account_id() &&
+    (!revision_writes(account_id) || response.data.preferences_version === (expected_version ?? 0) + 1) &&
     (await accept_preferences_snapshot(account_id, response.data.preferences_version, encrypted))
     ? "saved"
     : "failed";
@@ -1902,11 +1921,13 @@ export function reconcile_preferences(
 export async function prepare_preferences_payload(
   preferences: UserPreferences,
   vault: EncryptedVault,
-): Promise<{ encrypted: string; nonce: string } | null> {
+): Promise<{ encrypted: string; nonce: string; expected_version?: number } | null> {
   try {
-    const { encrypted, nonce } = await encrypt_preferences(preferences, vault);
+    const account = floor_account_id();
+    const expected_version = accepted_preferences_version(account);
+    const { encrypted, nonce } = await encrypt_preferences(preferences, vault, account, expected_version);
 
-    return { encrypted, nonce };
+    return account === floor_account_id() ? { encrypted, nonce, expected_version } : null;
   } catch {
     return null;
   }

@@ -22,6 +22,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import * as openpgp from "openpgp";
 
 const h = vi.hoisted(() => ({
+  kdf_version: 1,
   vault: {
     identity_key: "identity-secret",
     ratchet_identity_key: "",
@@ -120,6 +121,7 @@ vi.mock("@/services/crypto/attachment_crypto", () => ({
 vi.mock("@/services/crypto/secure_message_crypto", () => ({
   encrypt_secure_message: vi.fn(async () => ({
     kdf_salt: "s",
+    kdf_version: h.kdf_version,
     auth_proof: "p",
     kem_ciphertext: "k",
     encrypted_kem_seed: "e",
@@ -248,6 +250,7 @@ async function open_ephemeral(
 }
 
 beforeEach(() => {
+  h.kdf_version = 1;
   reset_state();
 });
 
@@ -790,6 +793,21 @@ describe("execute_external_send", () => {
     expect(request.in_reply_to).toBeUndefined();
   });
 
+  it("forwards the selected v2 format for secure messages", async () => {
+    h.kdf_version = 2;
+    await execute_external_send({
+      to: ["outsider@example.com"],
+      subject: "External subject",
+      body: "External body",
+      secure_external: true,
+      expiry_password: "Correct-Horse-Battery-9",
+    });
+
+    const request = vi.mocked(send_external_email).mock.calls[0][0];
+
+    expect(request.secure_message).toHaveProperty("kdf_version", 2);
+  });
+
   it("replaces the ephemeral fields with a placeholder for a secure message", async () => {
     await execute_external_send({
       to: ["outsider@example.com"],
@@ -810,6 +828,7 @@ describe("execute_external_send", () => {
       ),
     ).toBe("[secure message]");
     expect(request.secure_message).toBeTruthy();
+    expect(request.secure_message).not.toHaveProperty("kdf_version");
     expect(request.expiry_password).toBeUndefined();
     expect(request.attachments).toBeUndefined();
     expect(request.force_pgp).toBeUndefined();

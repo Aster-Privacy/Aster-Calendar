@@ -18,6 +18,8 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { has_revision } from "./preference_record";
+
 const PREFIX = "aster:calendar-preferences:";
 const HISTORY_LIMIT = 64;
 const accepted_versions = new Map<string, number>();
@@ -29,6 +31,7 @@ export function accepted_preferences_version(account_id: string | null): number 
 interface Checkpoint {
   version: number;
   tokens: string[];
+  bound?: boolean;
 }
 
 function read_checkpoint(key: string): Checkpoint | null {
@@ -49,6 +52,10 @@ function read_checkpoint(key: string): Checkpoint | null {
   }
 
   return value;
+}
+
+export function requires_revision(account_id: string | null): boolean {
+  return !!account_id && read_checkpoint(PREFIX + account_id)?.bound === true;
 }
 
 export function may_initialize_preferences(account_id: string | null): boolean {
@@ -77,12 +84,14 @@ export async function accept_preferences_snapshot(
 
     if (ciphertext.length < 16) return false;
 
+    const bound = has_revision(Uint8Array.from(ciphertext, (c) => c.charCodeAt(0)));
     const token = btoa(ciphertext.slice(-16));
 
     const record = () => {
       const prior = read_checkpoint(key);
 
       if (prior) {
+        if (prior.bound && !bound) return false;
         if (version < prior.version) return false;
         if (version === prior.version) {
           if (prior.tokens[0] !== token) return false;
@@ -95,7 +104,7 @@ export async function accept_preferences_snapshot(
 
       const tokens = [token, ...(prior?.tokens ?? [])].slice(0, HISTORY_LIMIT);
 
-      localStorage.setItem(key, JSON.stringify({ version, tokens }));
+      localStorage.setItem(key, JSON.stringify({ version, tokens, bound }));
       accepted_versions.set(account_id, version);
 
       return true;
