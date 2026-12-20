@@ -1925,6 +1925,10 @@ export const ja = {
       "前回の取得以降に {{recipients}} の暗号化鍵が変更されました。送信する前に、別の手段で受信者と新しいフィンガープリントを確認してください。",
     key_trust_change_detail:
       "{{email}}：以前は {{prior}}、現在は {{current}}。",
+    key_trust_unconfirmed_title: "暗号化鍵が未確認です",
+    key_trust_unconfirmed_message:
+      "このデバイスでは {{recipients}} の暗号化鍵がまだ確認されていません。続ける前に、別の方法で相手とフィンガープリントを照合してください。",
+    key_trust_unconfirmed_confirm: "鍵を信頼する",
     key_trust_change_confirm: "新しい鍵を信頼する",
     post_quantum_downgrade_title:
       "想定される耐量子鍵がない状態で送信しますか。",
@@ -10767,6 +10771,33 @@ export const ja = {
     delete_confirm_message:
       "{{address}} を削除しますか？このアドレスはメールを受信できなくなり、再登録もできません。",
     delete_confirm_title: "共有メールボックスの削除",
+    member_key_unconfirmed:
+      "このデバイスでメンバーの暗号化鍵が確認されていないため、アクセス権は更新されませんでした。続けるには、もう一度試し、別の方法で相手とフィンガープリントを照合してから、「鍵を信頼する」を選択してください。",
+    granter_key_unconfirmed:
+      "このメールボックスを共有したメンバーの暗号化キーが確認前に変更されたため、共有メールボックスを開けませんでした。もう一度試し、承認する前に別の方法でその人と新しいフィンガープリントを照合してください。",
+    granter_prompt_title: "共有メールボックスを承認しますか？",
+    granter_prompt_message:
+      "{{granter}} が {{mailbox}} をあなたと共有しました。この人からこのメールボックスが共有される予定の場合のみ承認してください。",
+    granter_prompt_fingerprint: "{{granter}} の暗号化キーのフィンガープリント",
+    granter_prompt_scope:
+      "承認する前に、直接会う、電話するなど別の方法で、このフィンガープリントをその人と照合してください。承認すると、このデバイスでは、この人があなたと共有するメールボックスをこのキーで開けるようになります。この人に送るメールの暗号化方法は変わりません。",
+    granter_prompt_accept: "承認",
+    granter_prompt_decline: "拒否",
+    granter_declined:
+      "共有メールボックスは閉じたままです。あとで設定から開くことができます。",
+    shared_by: "共有元: {{email}}",
+    awaiting_confirmation: "確認が必要",
+    granter_changed_title: "暗号化キーが変更されました",
+    granter_changed_message:
+      "{{mailbox}} をあなたと共有した {{granter}} の暗号化キーが、承認後に変更されました。アカウントがリセットされた場合に起こりますが、別の人がこのメールボックスを開こうとしている可能性もあります。新しいキーは、別の方法でこの人に確認してから承認してください。",
+    granter_previous_fingerprint: "以前のフィンガープリント",
+    granter_new_fingerprint: "新しいフィンガープリント",
+    granter_changed_accept: "新しいキーを承認",
+    granter_address_warning:
+      "このアドレスには隠し文字または通常と異なる文字が含まれています。ここには表示されないため、承認する前にアドレスをよく確認してください。",
+    granter_access_unverified:
+      "この共有メールボックスはこのデバイスで検証できなかったため、閉じたままです。あとでもう一度試すか、共有したメンバーにもう一度共有するよう依頼してください。",
+    access_unverified_tag: "未検証",
     access_unavailable: "この共有メールボックスは利用できなくなりました",
   },
   review_prompt: {

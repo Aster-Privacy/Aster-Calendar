@@ -77,7 +77,15 @@ import {
   sign_out_hub_accounts,
   uses_account_hub,
 } from "@/services/account_hub_link";
-import { perform_shared_mailbox_login } from "@/services/shared_mailbox_session";
+import {
+  ensure_shared_grant_access,
+  perform_shared_mailbox_login,
+} from "@/services/shared_mailbox_session";
+import {
+  begin_shared_sign_in,
+  end_shared_sign_in,
+  withdrawn_since,
+} from "@/services/shared_session_withdrawal";
 import { get_account_limit, link_account_device } from "@/services/api/switch";
 import { sync_client } from "@/services/sync_client";
 import {
@@ -207,6 +215,8 @@ export function use_auth_provider_state() {
       switch_in_flight.current = true;
       session_expired_muted_until.current = Date.now() + 30000;
 
+      let shared_mark: string | null | undefined;
+
       try {
         const accounts = await get_all_accounts();
         const target = accounts.find((a) => a.id === account_id);
@@ -216,6 +226,29 @@ export function use_auth_provider_state() {
 
         const previous_account_id = state.current_account_id;
         const target_kind = await get_account_kind(target.id);
+        if (target_kind === "shared") {
+          const grant_access = await ensure_shared_grant_access(account_id).catch(
+            () => "unconfirmed" as const,
+          );
+
+          if (grant_access === "declined") {
+            show_toast(t("shared_mailboxes.granter_declined"), "info");
+
+            return;
+          }
+          if (grant_access === "unconfirmed") {
+            show_toast(t("shared_mailboxes.granter_key_unconfirmed"), "error");
+
+            return;
+          }
+          if (grant_access === "unavailable") {
+            show_toast(t("shared_mailboxes.granter_access_unverified"), "error");
+
+            return;
+          }
+
+          shared_mark = begin_shared_sign_in(account_id);
+        }
         const keep_outgoing_session_as_is = () => {
           if (options.following_hub) api_client.begin_account_add(false);
         };
@@ -276,11 +309,18 @@ export function use_auth_provider_state() {
           safe_log_error(e);
         }
 
-        await storage_switch_account(target.id);
+        const switched = await storage_switch_account(target.id);
         api_client.set_expected_user_id(target.user.id);
 
         if (target_kind === "shared") {
           try {
+            if (
+              !switched ||
+              shared_mark === undefined ||
+              withdrawn_since(target.id, shared_mark)
+            ) {
+              throw new Error("shared mailbox access withdrawn");
+            }
             const result = await perform_shared_mailbox_login(
               target.id,
               target.user.email,
@@ -393,6 +433,9 @@ export function use_auth_provider_state() {
         }));
         begin_account_reauth(target, previous_account_id);
       } finally {
+        if (shared_mark !== undefined) {
+          end_shared_sign_in(account_id, shared_mark);
+        }
         switch_in_flight.current = false;
         session_expired_muted_until.current = Date.now() + 5000;
       }

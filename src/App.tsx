@@ -57,6 +57,7 @@ import {
 import { DesktopPairGate } from "@/components/common/desktop_pair_gate";
 import { UpdateBanner } from "@/components/updates/update_banner";
 import { SandboxNotice } from "@/components/desktop/sandbox_notice";
+import { SharedGrantPrompt } from "@/components/settings/billing/shared_grant_prompt";
 import { PostQuantumSendPrompt } from "@/components/calendar/post_quantum_send_prompt";
 import { ActionToast } from "@/components/toast/action_toast";
 import { SimpleToast } from "@/components/toast/simple_toast";
@@ -520,6 +521,7 @@ function App() {
       </ErrorBoundary>
       <ActionToast />
       <SimpleToast />
+      <SharedGrantPrompt />
       <PostQuantumSendPrompt />
       <ErrorBoundary fallback={null}>
         <Suspense fallback={null}>
