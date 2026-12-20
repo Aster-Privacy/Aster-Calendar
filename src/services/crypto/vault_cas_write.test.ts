@@ -278,6 +278,27 @@ describe("write_vault_merged", () => {
     expect(get_vault_from_memory()?.data_kek).toBe(RANDOM_KEK);
   });
 
+  it("checks the active viewer before and after saving a snapshot", LONG_TEST, async () => {
+    const local = random_server_vault();
+    await put_server_vault(local);
+    let active = false;
+    const request = {
+      next: local,
+      base: local,
+      passphrase: PASSWORD,
+      user_id: USER_ID,
+      still_current: () => active,
+    };
+
+    expect((await write_vault_merged(request)).status).toBe("failed");
+    expect(server.bodies).toHaveLength(0);
+    active = true;
+    server.before_put = async () => { active = false; };
+    expect((await write_vault_merged(request)).status).toBe("failed");
+    expect(server.puts).toBe(1);
+    expect(get_vault_from_memory()).toBeNull();
+  });
+
   it("re-reads and retries after a conflict", LONG_TEST, async () => {
     await put_server_vault(stale_local_vault());
 

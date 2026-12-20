@@ -94,6 +94,7 @@ export interface VaultWriteRequest {
   owns_storage_key?: boolean;
   snapshot?: ServerVaultSnapshot;
   max_conflict_retries?: number;
+  still_current?: () => boolean;
 }
 
 export type VaultWriteResult =
@@ -460,6 +461,9 @@ async function write_once(
     sealed: SealedVault,
     field: { vault_kdf_iterations?: VaultKdfIterations },
   ) => {
+    if (request.still_current && !request.still_current()) {
+      return { error: "account_changed" };
+    }
     if (roundtrip_failed) return { roundtrip_failed: true as const };
 
     return api_client.put<{ success: boolean }>(VAULT_PATH, {
@@ -490,6 +494,9 @@ async function write_once(
 
   const { encrypted_vault, vault_nonce } = written.sealed;
 
+  if (request.still_current && !request.still_current()) {
+    return { status: "failed", error: "account_changed" };
+  }
   note_vault_written(written.sealed, written.iterations);
   persist_local_vault(user_id, encrypted_vault, vault_nonce);
   await store_vault_in_memory(merged, passphrase, user_id);

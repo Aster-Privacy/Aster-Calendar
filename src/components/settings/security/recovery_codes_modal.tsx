@@ -62,6 +62,10 @@ import {
   store_vault_in_memory,
 } from "@/services/crypto/memory_key_store";
 import { store_encrypted_vault } from "@/contexts/auth/session_passphrase";
+import {
+  follows_interrupted_save,
+  next_backup_generation,
+} from "@/services/crypto/recovery_backup_generation";
 import { is_rolled_back_vault } from "@/services/crypto/vault_generation";
 import {
   generate_recovery_key,
@@ -261,6 +265,7 @@ export function RecoveryCodesModal({
     if (!owner || get_vault_owner_id() !== owner) return failed;
 
     let previous = 0;
+    let interrupted = 0;
 
     for (let attempt = 0; attempt <= MAX_VAULT_CONFLICT_RETRIES; attempt++) {
       const latest = await read_latest_vault(passphrase);
@@ -273,23 +278,17 @@ export function RecoveryCodesModal({
 
       if (get_vault_owner_id() !== owner) return failed;
 
-      const memory = get_vault_from_memory();
-      const generation = latest.vault.recovery_backup_generation ?? 0;
-      const remembered = memory?.recovery_backup_generation ?? 0;
+      const next = next_backup_generation(
+        latest.vault,
+        get_vault_from_memory(),
+        previous,
+        interrupted,
+      );
 
-      if (
-        !Number.isSafeInteger(generation) ||
-        !Number.isSafeInteger(remembered) ||
-        generation < 0 ||
-        generation >= Number.MAX_SAFE_INTEGER - 1 ||
-        generation < Math.max(previous, remembered) ||
-        (!generation && (latest.vault.recovery_backup_v2 || memory?.recovery_backup_v2))
-      ) {
-        return failed;
-      }
-      previous = generation;
+      if (next === null) return failed;
+      previous = latest.vault.recovery_backup_generation ?? 0;
 
-      const binding = generation ? { user_id: owner, generation: generation + 1 } : null;
+      const binding = next ? { user_id: owner, generation: next } : null;
       const updated_vault = {
         ...latest.vault,
         recovery_codes: new_codes,
@@ -338,6 +337,11 @@ export function RecoveryCodesModal({
       });
 
       if (get_vault_owner_id() !== owner) return failed;
+      if (save_response.server_code === "RECOVERY_BACKUP_OUTDATED") {
+        if (interrupted || !follows_interrupted_save(save_response, next)) return failed;
+        interrupted = next;
+        continue;
+      }
       if (is_vault_conflict(save_response)) continue;
 
       if (save_response.error || !save_response.data?.success) {

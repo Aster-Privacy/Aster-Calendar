@@ -610,7 +610,7 @@ export function use_security() {
         void record_current_account_login_salt(new_salt);
         reset_vault_refresh_state();
         await store_vault_in_memory(vault, new_password);
-        void refresh_recovery_backup(vault, new_password);
+        void refresh_recovery_backup(vault, new_password, user.id);
 
         return true;
       });

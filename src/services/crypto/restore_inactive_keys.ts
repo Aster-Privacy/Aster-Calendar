@@ -474,7 +474,7 @@ export async function commit_recovered_keys(
 
   if (!pushed) return COMMIT_NOT_WRITTEN;
 
-  await refresh_recovery_backup(pushed, passphrase);
+  await refresh_recovery_backup(pushed, passphrase, user_id);
 
   return {
     written: true,
