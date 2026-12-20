@@ -272,6 +272,7 @@ export async function get_reset_vault(
 }
 
 export interface SaveRecoveryBackupOptions {
+  refresh_only?: boolean;
   step_up_token?: string;
   password_hash?: string;
   totp_code?: string;

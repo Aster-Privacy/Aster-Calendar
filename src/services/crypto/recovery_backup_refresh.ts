@@ -24,6 +24,13 @@ import type { EncryptedVault } from "./key_manager";
 import { get_codes_status, save_recovery_backup } from "../api/recovery";
 
 import { build_backup_vault } from "./backup_unlocked_keys";
+import { get_vault_from_memory, get_vault_owner_id } from "./memory_key_store";
+import {
+  follows_interrupted_save,
+  next_backup_generation,
+} from "./recovery_backup_generation";
+import { read_latest_vault, write_vault_merged } from "./vault_cas_write";
+import { is_rolled_back_vault } from "./vault_generation";
 import {
   clear_recovery_key,
   encrypt_vault_backup,
@@ -62,36 +69,110 @@ async function current_set_share_options(): Promise<RecoveryShareOptions> {
 export async function refresh_recovery_backup(
   vault: EncryptedVault,
   passphrase: string,
+  owner = get_vault_owner_id(),
 ): Promise<boolean> {
   const codes = recovery_codes_of(vault);
+  const still_current = () => !!owner && get_vault_owner_id() === owner;
 
-  if (codes.length === 0) return false;
+  if (!owner || !still_current() || codes.length === 0) return false;
 
-  const recovery_key = generate_recovery_key();
+  let previous = vault.recovery_backup_generation ?? 0;
+  let interrupted = 0;
 
   try {
-    const backup = await encrypt_vault_backup(
-      await build_backup_vault(vault, passphrase),
-      recovery_key,
-    );
-    const shares = await generate_all_recovery_shares(
-      codes,
-      recovery_key,
-      await current_set_share_options(),
-    );
-    const response = await save_recovery_backup(
-      backup.encrypted_data,
-      backup.nonce,
-      backup.salt,
-      shares,
-    );
+    if (next_backup_generation(vault, get_vault_from_memory(), 0, 0) === null) {
+      return false;
+    }
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const latest = previous ? await read_latest_vault(passphrase) : null;
 
-    return !response.error && response.data?.success === true;
+      if (!still_current() || (previous && !latest?.vault_sha256)) return false;
+      const base = latest?.vault ?? vault;
+
+      if (latest && is_rolled_back_vault(owner, base)) return false;
+      const active_codes = recovery_codes_of(base);
+
+      if (
+        active_codes.length !== codes.length ||
+        codes.some((code, index) => code !== active_codes[index])
+      ) return false;
+
+      const next = next_backup_generation(
+        base,
+        get_vault_from_memory(),
+        previous,
+        interrupted,
+      );
+
+      if (next === null) return false;
+      previous = base.recovery_backup_generation ?? 0;
+
+      const binding = next ? { user_id: owner, generation: next } : null;
+      const updated = binding
+        ? { ...base, recovery_backup_generation: next, recovery_backup_v2: true }
+        : base;
+      const recovery_key = generate_recovery_key();
+
+      try {
+        const backup = await encrypt_vault_backup(
+          await build_backup_vault(updated, passphrase),
+          recovery_key,
+          binding,
+        );
+        const shares = await generate_all_recovery_shares(
+          codes,
+          recovery_key,
+          await current_set_share_options(),
+        );
+
+        if (
+          !still_current() ||
+          next_backup_generation(base, get_vault_from_memory(), previous, interrupted) !== next
+        ) return false;
+
+        const args = [
+          backup.encrypted_data,
+          backup.nonce,
+          backup.salt,
+          shares,
+        ] as const;
+        const response = latest?.vault_sha256
+          ? await save_recovery_backup(...args, {
+              refresh_only: true,
+              expected_vault_sha256: latest.vault_sha256,
+            })
+          : await save_recovery_backup(...args);
+
+        if (!still_current()) return false;
+        if (!interrupted && follows_interrupted_save(response, next)) {
+          interrupted = next;
+          continue;
+        }
+        if (response.error || response.data?.success !== true) return false;
+        if (!latest?.vault_sha256) return true;
+
+        const result = await write_vault_merged({
+          user_id: owner,
+          base,
+          next: updated,
+          passphrase,
+          snapshot: {
+            encrypted_vault: latest.encrypted_vault,
+            vault_nonce: latest.vault_nonce,
+            vault_sha256: latest.vault_sha256,
+          },
+          max_conflict_retries: 0,
+          still_current,
+        });
+
+        return result.status === "written" && still_current();
+      } finally {
+        clear_recovery_key(recovery_key);
+      }
+    }
   } catch (caught) {
     ignore_error("services/crypto/recovery_backup_refresh", caught);
-
-    return false;
-  } finally {
-    clear_recovery_key(recovery_key);
   }
+
+  return false;
 }

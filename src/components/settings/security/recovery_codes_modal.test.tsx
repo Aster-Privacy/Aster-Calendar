@@ -368,19 +368,26 @@ describe("RecoveryCodesModal", () => {
     });
   });
 
-  it("keeps the current backup format when replacing codes", async () => {
+  it.each([false, true])("keeps the current backup format after an interrupted save (%s)", async (interrupted) => {
     vi.useRealTimers();
     mocked_vault.mockReturnValue({
       ...vault_fixture,
       recovery_backup_generation: 8,
     } as never);
+    if (interrupted) {
+      mocked_save.mockResolvedValueOnce({
+        status: 409,
+        server_code: "RECOVERY_BACKUP_OUTDATED",
+        details: { backup_generation: 9 },
+      });
+    }
     render_modal();
     await submit_password("settings.recovery_codes_regenerate");
     await wait_until(
       () => container.querySelectorAll('[data-testid="recovery-code"]').length === 10,
     );
 
-    const [encrypted_data, nonce, salt, shares] = mocked_save.mock.calls[0];
+    const [encrypted_data, nonce, salt, shares] = mocked_save.mock.calls[interrupted ? 1 : 0];
     const code = container.querySelector('[data-testid="recovery-code"]')!.textContent!.trim();
     const hash = await hash_recovery_code(code);
     const share = shares.find((item) => item.code_hash === hash)!;
@@ -395,7 +402,7 @@ describe("RecoveryCodesModal", () => {
     const opened = await read_vault_backup({ encrypted_data, nonce, salt }, key);
 
     expect(opened.user_id).toBe("user-1");
-    expect(opened.generation).toBe(9);
+    expect(opened.generation).toBe(interrupted ? 10 : 9);
     expect(opened.vault.recovery_codes).toContain(code);
   });
 
