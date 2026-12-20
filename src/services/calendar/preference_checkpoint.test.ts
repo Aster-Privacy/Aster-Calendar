@@ -18,7 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   accept_preferences_snapshot as accept,
@@ -32,6 +32,8 @@ import {
   retain_busy_permissions,
   revoke_busy_permission,
 } from "./busy_feed_consent";
+
+import * as storage from "@/lib/safe_storage";
 
 const first = btoa("a".repeat(32));
 const second = btoa("b".repeat(32));
@@ -63,7 +65,10 @@ describe("preference checkpoints", () => {
   });
 
   it("rejects a late response after a newer read", async () => {
-    const results = await Promise.all([accept("a", 9, second), accept("a", 8, first)]);
+    const results = await Promise.all([
+      accept("a", 9, second),
+      accept("a", 8, first),
+    ]);
 
     expect(results).toEqual([true, false]);
   });
@@ -82,6 +87,34 @@ describe("busy sharing confirmation", () => {
     grant_busy_permission("a", "work");
     forget_busy_permissions("a");
     expect(allowed()).toEqual([]);
+  });
+
+  it("cancels a pending link even when the browser cannot remove its token", () => {
+    const confirm = prepare_busy_permission("a", "work");
+    const remove = vi
+      .spyOn(storage, "safe_local_remove")
+      .mockImplementation(() => undefined);
+    const set = vi.spyOn(storage, "safe_local_set").mockReturnValue(false);
+
+    try {
+      revoke_busy_permission("a", "work");
+      expect(confirm()).toBe(false);
+      expect(permitted_busy_calendars("a", ["work"])).toEqual([]);
+    } finally {
+      remove.mockRestore();
+      set.mockRestore();
+    }
+    expect(grant_busy_permission("a", "work")).toBe(true);
+    expect(permitted_busy_calendars("a", ["work"])).toEqual(["work"]);
+  });
+
+  it("keeps pending links inactive and retires them when sharing is removed", () => {
+    const confirm = prepare_busy_permission("a", "work");
+
+    expect(permitted_busy_calendars("a", ["work"])).toEqual([]);
+    retain_busy_permissions("a", []);
+    expect(confirm()).toBe(false);
+    expect(permitted_busy_calendars("a", ["work"])).toEqual([]);
   });
 
   it("does not resume when a pending link finishes after a stop", () => {
