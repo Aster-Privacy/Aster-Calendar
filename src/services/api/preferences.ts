@@ -1328,6 +1328,16 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   iconic_sounds_enabled: false,
 };
 
+export function registration_preferences(): UserPreferences {
+  return {
+    ...DEFAULT_PREFERENCES,
+    block_remote_images: false,
+    load_remote_images: "always",
+    external_content_blocking_mode: "trackers",
+    migration_tracker_blocking_v2_done: true,
+  };
+}
+
 type GetPreferencesViaHttpResult =
   UserPreferences | "not_found" | "decrypt_failed" | "awaiting_rewrap" | null;
 
@@ -1408,9 +1418,10 @@ type SavePreferencesOutcome = "saved" | "failed" | "session_user_mismatch";
 async function save_preferences_via_http(
   preferences: UserPreferences,
   vault: EncryptedVault,
+  mode: "save" | "register" = "save",
 ): Promise<SavePreferencesOutcome> {
   const account_id = floor_account_id();
-  const expected_version = accepted_preferences_version(account_id) ??
+  const expected_version = mode === "register" ? 0 : accepted_preferences_version(account_id) ??
     (revision_writes(account_id) && may_initialize_preferences(account_id) ? 0 : undefined);
   const { encrypted, nonce } = await encrypt_preferences(preferences, vault, account_id, expected_version);
 
@@ -1855,9 +1866,10 @@ export async function get_preferences(
 export async function save_preferences(
   preferences: UserPreferences,
   vault: EncryptedVault,
+  mode: "save" | "register" = "save",
 ): Promise<{ data: { success: boolean; session_user_mismatch?: boolean } }> {
   try {
-    const outcome = await save_preferences_via_http(preferences, vault);
+    const outcome = await save_preferences_via_http(preferences, vault, mode);
 
     if (outcome === "session_user_mismatch") {
       return { data: { success: false, session_user_mismatch: true } };

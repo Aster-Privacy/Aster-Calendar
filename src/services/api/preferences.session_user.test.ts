@@ -103,6 +103,15 @@ describe("preferences expected user header", () => {
     });
   });
 
+  it("uses create-only saves during registration", async () => {
+    h.put_response = { error: "conflict", status: 409 };
+    const result = await save_preferences(DEFAULT_PREFERENCES, vault, "register");
+
+    expect(result.data.success).toBe(false);
+    expect(h.put_calls).toHaveLength(1);
+    expect(h.put_calls[0].body.expected_version).toBe(0);
+  });
+
   it("carries the acknowledged version into the next save", async () => {
     const id = "calendar-writer";
 
