@@ -20,6 +20,8 @@
 //
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const list_inactive_key_sets = vi.fn();
+const build_verifier_candidates = vi.fn();
 const unlock_inactive_key_sets_with_code = vi.fn();
 const consume_inactive_key_set = vi.fn();
 const encrypt_vault = vi.fn();
@@ -44,11 +46,11 @@ vi.mock("./recovery_backup_refresh", () => ({
 }));
 
 vi.mock("../api/recovery", () => ({
-  list_inactive_key_sets: vi.fn(),
+  list_inactive_key_sets: () => list_inactive_key_sets(),
   fetch_inactive_key_set: vi.fn(),
   consume_inactive_key_set: (id: string) => consume_inactive_key_set(id),
-  unlock_inactive_key_sets_with_code: (code_hash: string) =>
-    unlock_inactive_key_sets_with_code(code_hash),
+  unlock_inactive_key_sets_with_code: (...args: unknown[]) =>
+    unlock_inactive_key_sets_with_code(...args),
 }));
 
 vi.mock("./key_manager", () => ({
@@ -90,6 +92,8 @@ vi.mock("./vault_write_lock", () => ({
 }));
 
 vi.mock("./recovery_key", () => ({
+  build_verifier_candidates: (...args: unknown[]) =>
+    build_verifier_candidates(...args),
   hash_recovery_code: (code: string) => hash_recovery_code(code),
   decrypt_recovery_key_with_code: (...args: unknown[]) =>
     decrypt_recovery_key_with_code(...args),
@@ -154,6 +158,8 @@ describe("restore_inactive_key_sets_with_code", () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
+    list_inactive_key_sets.mockResolvedValue({ data: {} });
+    build_verifier_candidates.mockResolvedValue([]);
     hash_recovery_code.mockResolvedValue("code-hash");
     unlock_inactive_key_sets_with_code.mockResolvedValue({
       data: { key_sets: [code_unlock("archived-1")] },
@@ -190,6 +196,27 @@ describe("restore_inactive_key_sets_with_code", () => {
     expect(hash_recovery_code).toHaveBeenCalledWith(CODE);
     expect(unlock_inactive_key_sets_with_code).toHaveBeenCalledWith(
       "code-hash",
+      [],
+      false,
+    );
+  });
+
+  it("uses the listed verifiers when the archive supports them", async () => {
+    const candidates = [{ verifier_salt: "salt", code_verifier: "verifier" }];
+
+    list_inactive_key_sets.mockResolvedValueOnce({
+      data: { verifier_salts: ["salt"], code_hash_optional: true },
+    });
+    build_verifier_candidates.mockResolvedValueOnce(candidates);
+    await restore_inactive_key_sets_with_code(CODE);
+
+    expect(build_verifier_candidates).toHaveBeenCalledWith("code-hash", [
+      "salt",
+    ]);
+    expect(unlock_inactive_key_sets_with_code).toHaveBeenCalledWith(
+      "code-hash",
+      candidates,
+      true,
     );
   });
 
