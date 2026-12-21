@@ -75,6 +75,23 @@ describe("preference checkpoints", () => {
 });
 
 describe("busy sharing confirmation", () => {
+  it("keeps a stopped link paused after reloading old settings", async () => {
+    const stale = ["work"];
+
+    expect(grant_busy_permission("a", "work")).toBe(true);
+    expect(grant_busy_permission("b", "work")).toBe(true);
+    revoke_busy_permission("a", "work");
+    retain_busy_permissions("a", stale);
+    expect(permitted_busy_calendars("a", stale)).toEqual([]);
+    expect(permitted_busy_calendars("b", stale)).toEqual(stale);
+    vi.resetModules();
+    const reloaded = await import("./busy_feed_consent");
+
+    reloaded.retain_busy_permissions("a", stale);
+    expect(reloaded.permitted_busy_calendars("a", stale)).toEqual([]);
+    expect(reloaded.permitted_busy_calendars("b", stale)).toEqual([]);
+  });
+
   it("checks the same account and current permission before each upload", () => {
     const allowed = () => permitted_busy_calendars("a", ["work"]);
 

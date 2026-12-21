@@ -26,6 +26,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 const mocks = vi.hoisted(() => ({
+  account: "account_1",
   update_preference: vi.fn(),
   list_busy_feeds: vi.fn(),
   create_busy_feed_link: vi.fn(),
@@ -94,7 +95,10 @@ vi.mock("@/components/modals/confirmation_modal", () => ({
 }));
 
 vi.mock("@/contexts/auth/use_auth_hook", () => ({
-  use_auth: () => ({ current_account_id: "account_1", user: { email: "me@aster.test" } }),
+  use_auth: () => ({
+    current_account_id: mocks.account,
+    user: { id: mocks.account, email: "me@aster.test" },
+  }),
 }));
 
 vi.mock("@/contexts/preferences_context", () => ({
@@ -117,8 +121,15 @@ vi.mock("@/services/calendar/busy_feed", () => ({
   create_busy_feed_link: mocks.create_busy_feed_link,
   publish_busy_calendar: mocks.publish_busy_calendar,
   revoke_busy_feed: mocks.revoke_busy_feed,
+  forget_busy_fingerprints: vi.fn(),
+  publish_all_busy_feeds: vi.fn(),
 }));
 
+vi.mock("@/services/api/calendar", () => ({
+  subscribe_calendar_changes: () => () => undefined,
+}));
+
+import { use_busy_feed_publisher } from "@/components/calendar/use_busy_feed_publisher";
 import {
   forget_busy_permissions,
   grant_busy_permission,
@@ -130,7 +141,9 @@ import {
   use_busy_feeds,
 } from "@/components/settings/calendar_busy_feed_section";
 
-function SectionWithFeeds() {
+function SectionWithFeeds({ publishing = false }: { publishing?: boolean }) {
+  use_busy_feed_publisher(publishing);
+
   return (
     <CalendarBusyFeedSection
       busy_feeds={use_busy_feeds()}
@@ -188,8 +201,18 @@ async function click(element: HTMLElement) {
   await flush();
 }
 
+async function select_profile(account: string) {
+  mocks.account = account;
+  await act(async () => {
+    mounted[0].render(<SectionWithFeeds />);
+  });
+  await flush();
+}
+
 describe("CalendarBusyFeedSection", () => {
   beforeEach(() => {
+    mocks.account = "account_1";
+    forget_busy_permissions("account_2");
     mocks.opt_ins = [];
     mocks.order = [];
     mocks.update_preference.mockReset();
@@ -250,6 +273,69 @@ describe("CalendarBusyFeedSection", () => {
     expect(first.description).toBe("calendar.busy_feed_paused");
     expect(first.toggle.dataset.checked).toBe("false");
     expect(mocks.publish_busy_calendar).not.toHaveBeenCalled();
+  });
+
+  it("ignores an earlier profile's list after switching", async () => {
+    let finish!: () => void;
+
+    mocks.list_busy_feeds.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = () => resolve({ data: { feeds: [] } });
+        }),
+    );
+    const container = await render_section();
+
+    await select_profile("account_2");
+    await act(async () => finish());
+    expect(row(container, 0).description).toBe("calendar.busy_feed_paused");
+  });
+
+  it("discards a pending link after switching away and back", async () => {
+    let finish!: () => void;
+
+    mocks.create_busy_feed_link.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = () => resolve({ data: { feed_url: "https://example.test/late" } });
+        }),
+    );
+    const container = await render_section();
+
+    await click(row(container, 1).toggle);
+    await select_profile("account_2");
+    await select_profile("account_1");
+    await act(async () => finish());
+    expect(mocks.update_preference).not.toHaveBeenCalled();
+    expect(mocks.publish_busy_calendar).not.toHaveBeenCalled();
+    expect(permitted_busy_calendars("account_1", ["calendar_2"])).toEqual([]);
+  });
+
+  it("does not carry a stop dialog into another profile", async () => {
+    mocks.opt_ins = ["calendar_1"];
+    grant_busy_permission("account_1", "calendar_1");
+    const container = await render_section();
+
+    await click(row(container, 0).toggle);
+    expect(container.querySelector("[data-confirm]")).not.toBeNull();
+    await select_profile("account_2");
+    expect(container.querySelector("[data-confirm]")).toBeNull();
+  });
+
+  it("keeps a confirmation across navigation but drops it on profile change", async () => {
+    mocks.opt_ins = ["calendar_1"];
+    const container = await render_section();
+
+    await click(row(container, 0).toggle);
+    await act(async () => {
+      mounted[0].render(<SectionWithFeeds publishing />);
+    });
+    await select_profile("account_1");
+    expect(row(container, 0).toggle.dataset.checked).toBe("true");
+    await select_profile("account_2");
+    await select_profile("account_1");
+    expect(row(container, 0).toggle.dataset.checked).toBe("false");
+    expect(mocks.publish_busy_calendar).toHaveBeenCalledTimes(1);
   });
 
   it("keeps a synced preference paused without local confirmation", async () => {

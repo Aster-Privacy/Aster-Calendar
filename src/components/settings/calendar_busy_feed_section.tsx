@@ -21,7 +21,7 @@
 import type { DecryptedCalendar } from "@/types/calendar";
 import type { BusyFeedSummary } from "@/services/calendar/busy_feed";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { IslandRow, IslandSection, show_toast } from "@aster/ui";
 import {
   ClipboardDocumentIcon,
@@ -91,21 +91,23 @@ export function forget_busy_feeds_cache(): void {
 }
 
 export function use_busy_feeds(): BusyFeedsState {
-  const { user } = use_auth();
-  const cache_key = user?.id ?? "";
-  const [snapshot, set_snapshot] = useState<BusyFeedsSnapshot>(
-    () => busy_feeds_cache.get(cache_key) ?? EMPTY_BUSY_FEEDS,
-  );
-
-  const store = useCallback(
-    (next: BusyFeedsSnapshot) => {
-      if (cache_key) busy_feeds_cache.set(cache_key, next);
-      set_snapshot(next);
-    },
-    [cache_key],
-  );
+  const { current_account_id } = use_auth();
+  const cache_key = current_account_id ?? "";
+  const [snapshot, set_snapshot] = useState(() => ({
+    cache_key,
+    value: busy_feeds_cache.get(cache_key) ?? EMPTY_BUSY_FEEDS,
+  }));
+  const request = useRef(0);
 
   const reload = useCallback(async () => {
+    if (!cache_key) return;
+    const sequence = ++request.current;
+    const store = (next: BusyFeedsSnapshot) => {
+      if (request.current !== sequence) return;
+      busy_feeds_cache.set(cache_key, next);
+      set_snapshot({ cache_key, value: next });
+    };
+
     try {
       const result = await list_busy_feeds();
 
@@ -124,13 +126,24 @@ export function use_busy_feeds(): BusyFeedsState {
     } catch {
       store({ feeds: new Map(), is_available: false });
     }
-  }, [store]);
+  }, [cache_key]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     void reload();
+
+    return () => {
+      request.current += 1;
+    };
   }, [reload]);
 
-  return { ...snapshot, reload };
+  if (!cache_key) return { feeds: new Map(), is_available: false, reload };
+
+  const current =
+    snapshot.cache_key === cache_key
+      ? snapshot.value
+      : busy_feeds_cache.get(cache_key) ?? EMPTY_BUSY_FEEDS;
+
+  return { ...current, reload };
 }
 
 interface CalendarBusyFeedSectionProps {
@@ -143,7 +156,13 @@ interface LinkDialogState {
   feed_url: string;
 }
 
-export function CalendarBusyFeedSection({
+export function CalendarBusyFeedSection(props: CalendarBusyFeedSectionProps) {
+  const { current_account_id } = use_auth();
+
+  return <BusyFeedControls key={current_account_id} {...props} />;
+}
+
+function BusyFeedControls({
   calendars,
   busy_feeds,
 }: CalendarBusyFeedSectionProps) {
@@ -153,6 +172,15 @@ export function CalendarBusyFeedSection({
   const opt_ins = preferences.calendar_busy_feed_calendars ?? [];
   const permitted = permitted_busy_calendars(current_account_id, opt_ins);
   const { feeds, is_available, reload } = busy_feeds;
+  const active = useRef(false);
+
+  useLayoutEffect(() => {
+    active.current = true;
+
+    return () => {
+      active.current = false;
+    };
+  }, []);
   const [working_id, set_working_id] = useState<string | null>(null);
   const [link_dialog, set_link_dialog] = useState<LinkDialogState | null>(null);
   const [stop_target, set_stop_target] = useState<DecryptedCalendar | null>(
@@ -209,7 +237,7 @@ export function CalendarBusyFeedSection({
         (await publish_busy_calendar(
           calendar_id,
           user?.email ?? null,
-          () => permitted_busy_calendars(current_account_id, allowed),
+          () => active.current ? permitted_busy_calendars(current_account_id, allowed) : [],
           { force: true },
         )) !== null
       );
@@ -227,6 +255,7 @@ export function CalendarBusyFeedSection({
       const confirm = prepare_busy_permission(current_account_id, calendar.id);
       const created = await create_busy_feed_link(calendar.id);
 
+      if (!active.current) return;
       if (!created.data || !confirm()) {
         show_toast(t("calendar.busy_feed_error"), "error");
 
@@ -235,7 +264,10 @@ export function CalendarBusyFeedSection({
 
       const allowed = opt_in(calendar.id);
 
-      if (!(await publish_now(calendar.id, allowed))) {
+      const published = await publish_now(calendar.id, allowed);
+
+      if (!active.current) return;
+      if (!published) {
         show_toast(t("calendar.busy_feed_publish_later"), "info");
       }
 
@@ -245,7 +277,7 @@ export function CalendarBusyFeedSection({
       });
       await reload();
     } catch {
-      show_toast(t("calendar.busy_feed_error"), "error");
+      if (active.current) show_toast(t("calendar.busy_feed_error"), "error");
     } finally {
       set_working_id(null);
     }
@@ -264,7 +296,10 @@ export function CalendarBusyFeedSection({
     try {
       const allowed = opt_in(calendar.id);
 
-      if (await publish_now(calendar.id, allowed)) {
+      const published = await publish_now(calendar.id, allowed);
+
+      if (!active.current) return;
+      if (published) {
         show_toast(t("calendar.busy_feed_resumed"), "success");
       } else {
         show_toast(t("calendar.busy_feed_resumed_later"), "info");
@@ -288,6 +323,7 @@ export function CalendarBusyFeedSection({
     try {
       const result = await revoke_busy_feed(calendar.id);
 
+      if (!active.current) return;
       if (result.error && result.status !== 404) {
         show_toast(t("calendar.busy_feed_error"), "error");
 
@@ -298,7 +334,7 @@ export function CalendarBusyFeedSection({
       set_stop_target(null);
       await reload();
     } catch {
-      show_toast(t("calendar.busy_feed_error"), "error");
+      if (active.current) show_toast(t("calendar.busy_feed_error"), "error");
     } finally {
       set_working_id(null);
     }
