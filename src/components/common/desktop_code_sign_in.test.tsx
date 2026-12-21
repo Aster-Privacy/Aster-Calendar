@@ -172,6 +172,18 @@ describe("desktop code sign-in", () => {
     expect(poll_device_code_status_mock.mock.calls.length).toBeGreaterThan(60);
   });
 
+  it("stops polling and offers a new code after a denial", async () => {
+    poll_device_code_status_mock.mockResolvedValue({ status: "denied" });
+    await render_sign_in();
+    await advance(60_000);
+
+    expect(container!.textContent).toContain("guard.sign_in_denied");
+    expect(container!.textContent).toContain("auth.device_code_get_new");
+    expect(poll_device_code_status_mock).toHaveBeenCalledTimes(1);
+    expect(complete_device_pairing_mock).not.toHaveBeenCalled();
+    expect(localStorage.getItem("aster_device_link_codes")).toBeNull();
+  });
+
   it("never offers to create an account", async () => {
     await render_sign_in();
 

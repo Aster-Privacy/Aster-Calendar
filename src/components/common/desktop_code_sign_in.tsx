@@ -112,6 +112,7 @@ type FlowState =
   | "showing_code"
   | "completing"
   | "error"
+  | "denied"
   | "expired";
 
 const page_variants = {
@@ -266,12 +267,12 @@ export function DesktopCodeSignIn({
 
             return;
           }
-          if (status.status === "expired") {
+          if (status.status === "expired" || status.status === "denied") {
             forget_link_code(entry.code);
             remaining = remaining.filter((other) => other.code !== entry.code);
             if (entry.code === current.code) {
               stop_polling();
-              set_flow_state("expired");
+              set_flow_state(status.status);
 
               return;
             }
@@ -494,9 +495,9 @@ export function DesktopCodeSignIn({
             </motion.div>
           )}
 
-          {flow_state === "expired" && (
+          {(flow_state === "expired" || flow_state === "denied") && (
             <motion.div
-              key="expired"
+              key={flow_state}
               animate="animate"
               className="flex flex-col items-center w-full max-w-sm px-4"
               exit="exit"
@@ -507,10 +508,14 @@ export function DesktopCodeSignIn({
               {cancel_button}
               <Logo />
               <h1 className="text-xl font-semibold mt-6 text-txt-primary text-center">
-                {t("auth.device_code_expired")}
+                {flow_state === "denied"
+                  ? t("guard.sign_in_denied_title")
+                  : t("auth.device_code_expired")}
               </h1>
               <p className="text-sm mt-2 leading-relaxed text-txt-tertiary text-center">
-                {t("auth.device_code_expired_description")}
+                {flow_state === "denied"
+                  ? t("guard.sign_in_denied")
+                  : t("auth.device_code_expired_description")}
               </p>
               <button
                 className="aster_btn aster_btn_depth aster_btn_xl w-full mt-6"
