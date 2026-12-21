@@ -22,11 +22,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 let owner: string | null = "user-1";
+let account_epoch = 0;
 const latest = vi.fn();
 const record = vi.fn();
 const memory = vi.fn();
 
 vi.mock("./memory_key_store", () => ({
+  get_vault_account_epoch: () => account_epoch,
   get_vault_from_memory: () => memory(),
   get_vault_owner_id: () => owner,
 }));
@@ -87,6 +89,7 @@ function current(generation = 8) {
 describe("refresh_recovery_backup", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    account_epoch = 0;
     owner = "user-1";
     memory.mockReturnValue(null);
     record.mockResolvedValue({ status: "written" });
@@ -273,6 +276,55 @@ describe("refresh_recovery_backup", () => {
     expect(await refresh_recovery_backup(current(), "pass", "user-1")).toBe(false);
     expect(save_recovery_backup).not.toHaveBeenCalled();
     expect(record).not.toHaveBeenCalled();
+  });
+
+  it("stops before checking code status after returning to the same profile", async () => {
+    encrypt_vault_backup.mockImplementationOnce(async () => {
+      account_epoch += 2;
+
+      return { encrypted_data: "evb", nonce: "vbn", salt: "rks" };
+    });
+    expect(await refresh_recovery_backup(current(), "pass")).toBe(false);
+    expect(get_codes_status).not.toHaveBeenCalled();
+    expect(save_recovery_backup).not.toHaveBeenCalled();
+    expect(clear_recovery_key).toHaveBeenCalledWith(recovery_key);
+  });
+
+  it("leaves a legacy backup alone when the same profile reopens during refresh", async () => {
+    generate_all_recovery_shares.mockImplementationOnce(async () => {
+      account_epoch += 2;
+
+      return [{ share_index: 0 }];
+    });
+    expect(await refresh_recovery_backup(vault(), "pass")).toBe(false);
+    expect(save_recovery_backup).not.toHaveBeenCalled();
+    expect(clear_recovery_key).toHaveBeenCalledWith(recovery_key);
+  });
+
+  it("does not retry an interrupted save from a previous session", async () => {
+    save_recovery_backup.mockImplementationOnce(async () => {
+      account_epoch += 2;
+
+      return {
+        status: 409,
+        server_code: "RECOVERY_BACKUP_OUTDATED",
+        details: { backup_generation: 9 },
+      };
+    });
+    expect(await refresh_recovery_backup(current(), "pass")).toBe(false);
+    expect(save_recovery_backup).toHaveBeenCalledTimes(1);
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("expires the pending vault write when the same profile reopens", async () => {
+    record.mockImplementationOnce(async ({ still_current }) => {
+      account_epoch += 2;
+
+      return { status: still_current() ? "written" : "failed" };
+    });
+    expect(await refresh_recovery_backup(current(), "pass")).toBe(false);
+    expect(record).toHaveBeenCalledTimes(1);
+    expect(record.mock.calls[0][0].still_current()).toBe(false);
   });
 
   it("leaves another account alone if the viewer changes during upload", async () => {

@@ -24,7 +24,11 @@ import type { EncryptedVault } from "./key_manager";
 import { get_codes_status, save_recovery_backup } from "../api/recovery";
 
 import { build_backup_vault } from "./backup_unlocked_keys";
-import { get_vault_from_memory, get_vault_owner_id } from "./memory_key_store";
+import {
+  get_vault_account_epoch,
+  get_vault_from_memory,
+  get_vault_owner_id,
+} from "./memory_key_store";
 import {
   follows_interrupted_save,
   next_backup_generation,
@@ -72,7 +76,9 @@ export async function refresh_recovery_backup(
   owner = get_vault_owner_id(),
 ): Promise<boolean> {
   const codes = recovery_codes_of(vault);
-  const still_current = () => !!owner && get_vault_owner_id() === owner;
+  const epoch = get_vault_account_epoch();
+  const still_current = () =>
+    epoch === get_vault_account_epoch() && get_vault_owner_id() === owner;
 
   if (!owner || !still_current() || codes.length === 0) return false;
 
@@ -114,15 +120,23 @@ export async function refresh_recovery_backup(
       const recovery_key = generate_recovery_key();
 
       try {
+        const prepared = await build_backup_vault(updated, passphrase);
+
+        if (!still_current()) return false;
         const backup = await encrypt_vault_backup(
-          await build_backup_vault(updated, passphrase),
+          prepared,
           recovery_key,
           binding,
         );
+
+        if (!still_current()) return false;
+        const options = await current_set_share_options();
+
+        if (!still_current()) return false;
         const shares = await generate_all_recovery_shares(
           codes,
           recovery_key,
-          await current_set_share_options(),
+          options,
         );
 
         if (
