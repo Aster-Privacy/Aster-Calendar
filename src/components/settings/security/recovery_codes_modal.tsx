@@ -19,7 +19,13 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { Checkbox } from "@aster/ui";
-import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  useSyncExternalStore,
+} from "react";
 import {
   ArrowDownTrayIcon,
   ClipboardDocumentIcon,
@@ -56,9 +62,11 @@ import {
   read_latest_vault,
 } from "@/services/crypto/vault_cas_write";
 import {
+  get_vault_account_epoch,
   get_vault_from_memory,
   get_vault_owner_id,
   get_passphrase_from_memory,
+  on_vault_cleared,
   store_vault_in_memory,
 } from "@/services/crypto/memory_key_store";
 import { store_encrypted_vault } from "@/contexts/auth/session_passphrase";
@@ -114,16 +122,40 @@ interface RecoveryCodesModalProps {
   on_saved: () => void;
 }
 
-export function RecoveryCodesModal({
+export function RecoveryCodesModal(props: RecoveryCodesModalProps) {
+  const { user } = use_auth();
+  const account_epoch = useSyncExternalStore(
+    on_vault_cleared,
+    get_vault_account_epoch,
+  );
+
+  return (
+    <RecoveryCodesForm
+      key={`${user?.id}:${account_epoch}:${props.is_open}:${props.mode}`}
+      {...props}
+      account_epoch={account_epoch}
+      user={user}
+    />
+  );
+}
+
+function RecoveryCodesForm({
+  account_epoch,
   has_codes,
   is_open,
   mode,
   on_close,
   on_saved,
-}: RecoveryCodesModalProps) {
+  user,
+}: RecoveryCodesModalProps & {
+  account_epoch: number;
+  user: ReturnType<typeof use_auth>["user"];
+}) {
   const { t } = use_i18n();
-  const { user } = use_auth();
-  const [step, set_step] = useState<"confirm" | "verify" | "codes">("verify");
+  const is_regenerate = mode === "regenerate";
+  const [step, set_step] = useState<"confirm" | "verify" | "codes">(
+    is_regenerate && has_codes ? "confirm" : "verify",
+  );
   const [password, set_password] = useState("");
   const [totp_code, set_totp_code] = useState("");
   const [totp_required, set_totp_required] = useState(false);
@@ -135,24 +167,15 @@ export function RecoveryCodesModal({
   const working_ref = useRef(false);
   const input_ref = useRef<HTMLInputElement>(null);
 
-  const is_regenerate = mode === "regenerate";
-
-  useEffect(() => {
-    if (is_open) {
-      set_step(is_regenerate && has_codes ? "confirm" : "verify");
-      set_password("");
-      set_totp_code("");
-      set_totp_required(false);
-      set_error("");
-      set_is_working(false);
-      set_codes([]);
-      set_codes_unavailable(false);
-      set_saved_checkbox(false);
-    } else {
-      set_codes([]);
-      set_password("");
+  const require_current_profile = () => {
+    if (
+      !user?.id ||
+      get_vault_owner_id() !== user.id ||
+      get_vault_account_epoch() !== account_epoch
+    ) {
+      throw new Error("Account changed while saving recovery codes");
     }
-  }, [is_open, is_regenerate, has_codes]);
+  };
 
   useEffect(() => {
     if (!is_open || step !== "verify") return;
@@ -168,11 +191,13 @@ export function RecoveryCodesModal({
     token: string;
     used_hashes: Set<string>;
   } | null> => {
+    require_current_profile();
     const salt_response = await api_client.get<SaltResponse>(
       "/crypto/v1/encryption/salt",
       { skip_cache: true },
     );
 
+    require_current_profile();
     if (salt_response.error || !salt_response.data?.salt) {
       set_error(t("settings.failed_retrieve_auth"));
 
@@ -192,6 +217,8 @@ export function RecoveryCodesModal({
       salt,
       read_kdf_version(salt_response.data.kdf_version),
     );
+
+    require_current_profile();
     let hardware_key_assertion;
 
     try {
@@ -204,6 +231,7 @@ export function RecoveryCodesModal({
       return null;
     }
 
+    require_current_profile();
     const step_up = await verify_codes_step_up(
       hash,
       totp_required && totp_code.trim() ? totp_code.trim() : undefined,
@@ -248,6 +276,7 @@ export function RecoveryCodesModal({
       });
     }
 
+    require_current_profile();
     set_codes(entries);
     set_codes_unavailable(false);
     set_step("codes");
@@ -270,13 +299,12 @@ export function RecoveryCodesModal({
     for (let attempt = 0; attempt <= MAX_VAULT_CONFLICT_RETRIES; attempt++) {
       const latest = await read_latest_vault(passphrase);
 
+      require_current_profile();
       if (!latest) return { failed: t("settings.failed_verify_password") };
 
       if (user?.id && is_rolled_back_vault(user.id, latest.vault)) {
         return { failed: t("errors.vault_rolled_back") };
       }
-
-      if (get_vault_owner_id() !== owner) return failed;
 
       const next = next_backup_generation(
         latest.vault,
@@ -305,18 +333,20 @@ export function RecoveryCodesModal({
         new_codes,
         recovery_key,
       );
+
+      require_current_profile();
       const vault_write = await prepare_vault_write(
         updated_vault,
         passphrase,
         vault_write_iterations(latest.encrypted_vault),
       );
+
+      require_current_profile();
       const {
         response: save_response,
         sealed: { encrypted_vault, vault_nonce },
       } = await vault_write.write((sealed, kdf_field) => {
-        if (get_vault_owner_id() !== owner) {
-          throw new Error("Account changed while saving recovery codes");
-        }
+        require_current_profile();
 
         return save_recovery_backup(
           new_backup.encrypted_data,
@@ -336,7 +366,7 @@ export function RecoveryCodesModal({
         );
       });
 
-      if (get_vault_owner_id() !== owner) return failed;
+      require_current_profile();
       if (save_response.server_code === "RECOVERY_BACKUP_OUTDATED") {
         if (interrupted || !follows_interrupted_save(save_response, next)) return failed;
         interrupted = next;
@@ -377,6 +407,7 @@ export function RecoveryCodesModal({
         recovery_key,
       );
 
+      require_current_profile();
       if ("failed" in saved) {
         set_error(saved.failed ?? t("settings.recovery_codes_save_failed"));
 
@@ -387,6 +418,7 @@ export function RecoveryCodesModal({
 
       await store_vault_in_memory(updated_vault, passphrase, user?.id);
 
+      require_current_profile();
       if (user?.id) {
         store_encrypted_vault(user.id, encrypted_vault, vault_nonce);
       }
@@ -422,6 +454,7 @@ export function RecoveryCodesModal({
     try {
       const verified = await run_step_up();
 
+      require_current_profile();
       if (!verified) return;
 
       if (is_regenerate) {

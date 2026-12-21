@@ -33,7 +33,10 @@ import {
   verify_codes_step_up,
 } from "@/services/api/recovery";
 import { step_up_key_assertion_if_enrolled } from "@/services/api/webauthn";
-import { get_vault_from_memory } from "@/services/crypto/memory_key_store";
+import {
+  get_vault_from_memory,
+  store_vault_in_memory,
+} from "@/services/crypto/memory_key_store";
 import { read_latest_vault } from "@/services/crypto/vault_cas_write";
 import {
   hash_recovery_code,
@@ -60,6 +63,12 @@ vi.mock("@/services/api/recovery", () => ({
 }));
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
+  get_vault_account_epoch: () => account_epoch,
+  on_vault_cleared: (callback: () => void) => {
+    epoch_listeners.add(callback);
+
+    return () => epoch_listeners.delete(callback);
+  },
   get_vault_from_memory: vi.fn(),
   get_vault_owner_id: () => owner_id,
   get_passphrase_from_memory: vi.fn(() => "correct horse battery staple"),
@@ -171,6 +180,14 @@ const mocked_save = vi.mocked(save_recovery_backup);
 const mocked_step_up = vi.mocked(verify_codes_step_up);
 const mocked_key_assertion = vi.mocked(step_up_key_assertion_if_enrolled);
 let owner_id = "user-1";
+let account_epoch = 0;
+const epoch_listeners = new Set<() => void>();
+
+function reopen_profile() {
+  account_epoch += 2;
+  epoch_listeners.forEach((callback) => callback());
+}
+
 const mocked_vault = vi.mocked(get_vault_from_memory);
 
 const vault_fixture = {
@@ -199,6 +216,19 @@ function render_modal(
       />,
     );
   });
+}
+
+async function expect_reopened_form() {
+  const password = () =>
+    container.querySelector<HTMLInputElement>("#codes-current-password");
+
+  await wait_until(
+    () =>
+      account_epoch === 2 &&
+      (password()?.value === "" ||
+        !!container.querySelector('[data-testid="recovery-code"]')),
+  );
+  expect(password()?.value).toBe("");
 }
 
 async function wait_until(predicate: () => boolean, timeout = 15000) {
@@ -262,6 +292,8 @@ describe("RecoveryCodesModal", () => {
     mocked_step_up.mockReset();
     mocked_key_assertion.mockReset().mockResolvedValue(undefined);
     owner_id = "user-1";
+    account_epoch = 0;
+    vi.mocked(store_vault_in_memory).mockClear();
     mocked_vault.mockReset();
     mocked_vault.mockReturnValue(vault_fixture as never);
     mocked_get.mockResolvedValue({
@@ -366,6 +398,15 @@ describe("RecoveryCodesModal", () => {
       ...vault_fixture,
       recovery_codes: shown_codes,
     });
+
+    render_modal({ has_codes: true });
+    expect(
+      container.querySelectorAll('[data-testid="recovery-code"]'),
+    ).toHaveLength(10);
+    act(reopen_profile);
+    expect(
+      container.querySelectorAll('[data-testid="recovery-code"]'),
+    ).toHaveLength(0);
   });
 
   it.each([false, true])("keeps the current backup format after an interrupted save (%s)", async (interrupted) => {
@@ -456,6 +497,36 @@ describe("RecoveryCodesModal", () => {
       Boolean(container.textContent?.includes("settings.recovery_codes_save_failed")));
 
     expect(mocked_save).not.toHaveBeenCalled();
+  });
+
+  it("stops when the same profile reopens during confirmation", async () => {
+    vi.useRealTimers();
+    mocked_step_up.mockImplementationOnce(async () => {
+      reopen_profile();
+
+      return { data: { step_up_token: "token", codes: [] } } as never;
+    });
+    render_modal();
+    await submit_password("settings.recovery_codes_regenerate");
+    await expect_reopened_form();
+
+    expect(mocked_save).not.toHaveBeenCalled();
+    expect(read_latest_vault).not.toHaveBeenCalled();
+  });
+
+  it("ignores a late save response after signing back in", async () => {
+    vi.useRealTimers();
+    mocked_save.mockImplementationOnce(async () => {
+      reopen_profile();
+
+      return { data: { success: true } } as never;
+    });
+    render_modal();
+    await submit_password("settings.recovery_codes_regenerate");
+    await expect_reopened_form();
+
+    expect(mocked_save).toHaveBeenCalledTimes(1);
+    expect(store_vault_in_memory).not.toHaveBeenCalled();
   });
 
   it("rebuilds the backup and vault from the server after a conflict", async () => {
