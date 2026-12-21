@@ -136,6 +136,8 @@ export function use_busy_feeds(): BusyFeedsState {
     };
   }, [reload]);
 
+  if (!cache_key) return { feeds: new Map(), is_available: false, reload };
+
   const current =
     snapshot.cache_key === cache_key
       ? snapshot.value
