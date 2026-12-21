@@ -94,6 +94,7 @@ import {
 } from "@aster/ui";
 
 import { CalendarSelect } from "@/components/calendar/calendar_select";
+import { EventKindPicker } from "@/components/calendar/event_kind_picker";
 import { EventReminderEditor } from "@/components/calendar/event_reminder_editor";
 import { InviteSenderSelect } from "@/components/calendar/invite_sender_select";
 import { ProfileAvatar } from "@/components/ui/profile_avatar";
@@ -1301,28 +1302,15 @@ export function EventFormModal({
                   }
                 />
               </div>
-              <div
-                aria-label={t("calendar.event_kind")}
-                className="aster_segmented w-full !flex max-sm:!hidden"
-                role="group"
-              >
-                {EVENT_KIND_OPTIONS.map((option) => {
-                  const is_active = event_kind === option.value;
-
-                  return (
-                    <button
-                      key={option.value}
-                      aria-pressed={is_active}
-                      className="aster_segmented_option min-w-0 flex-auto truncate whitespace-nowrap !px-2"
-                      title={t(option.label_key)}
-                      type="button"
-                      onClick={() => choose_event_kind(option.value)}
-                    >
-                      {t(option.label_key)}
-                    </button>
-                  );
-                })}
-              </div>
+              <EventKindPicker
+                aria_label={t("calendar.event_kind")}
+                options={EVENT_KIND_OPTIONS.map((option) => ({
+                  value: option.value,
+                  label: t(option.label_key),
+                }))}
+                value={event_kind}
+                on_change={choose_event_kind}
+              />
             </div>
 
             <div className="mt-4 flex flex-col gap-3">
