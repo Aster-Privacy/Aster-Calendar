@@ -28,6 +28,7 @@ import {
   open_mail_compose,
 } from "@/components/calendar/calendar_app";
 import { CalendarShortcutsModal } from "@/components/calendar/calendar_shortcuts_modal";
+import { use_busy_feed_publisher } from "@/components/calendar/use_busy_feed_publisher";
 import { AppRail } from "@/components/layout/app_rail";
 import { TopBar } from "@/components/layout/top_bar";
 import { resolve_settings_section } from "@/components/settings/settings_content_helpers";
@@ -107,6 +108,9 @@ export default function CalendarPage() {
   const shortcuts_enabled = preferences.calendar_keyboard_shortcuts_enabled;
 
   const is_settings_route = location.pathname.startsWith("/settings");
+
+  use_busy_feed_publisher(!is_settings_route);
+
   const resolved_section = resolve_settings_section(params.section);
   const settings_section: SettingsSection | null = is_settings_route
     ? (resolved_section ?? DEFAULT_CALENDAR_SETTINGS_SECTION)

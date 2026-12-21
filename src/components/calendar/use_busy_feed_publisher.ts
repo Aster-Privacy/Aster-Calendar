@@ -18,7 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { use_auth } from "@/contexts/auth/use_auth_hook";
 import { use_preferences } from "@/contexts/preferences_context";
@@ -40,35 +40,38 @@ const CHANGE_DEBOUNCE_MS = 30_000;
 const REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const VISIBLE_REFRESH_MS = 60 * 60 * 1000;
 
-export function use_busy_feed_publisher(): void {
+export function use_busy_feed_publisher(enabled: boolean): void {
   const { user, current_account_id } = use_auth();
   const { preferences, has_loaded_from_server } = use_preferences();
-  const email_ref = useRef<{ account_id: string | null; email: string | null }>(
-    { account_id: current_account_id, email: user?.email ?? null },
-  );
-
-  email_ref.current = {
-    account_id: current_account_id,
-    email: user?.email ?? null,
-  };
-
   const opt_ins = has_loaded_from_server
     ? preferences.calendar_busy_feed_calendars ?? []
     : [];
-  const opt_ins_ref = useRef<readonly string[]>(opt_ins);
+  const session = {
+    account_id: current_account_id,
+    email: user?.email ?? null,
+    opt_ins,
+    enabled,
+  };
+  const session_ref = useRef(session);
   const schedule_soon_ref = useRef<(() => void) | null>(null);
   const opt_ins_key = JSON.stringify(opt_ins);
 
-  opt_ins_ref.current = opt_ins;
+  session_ref.current = session;
+
+  useLayoutEffect(() => {
+    if (!current_account_id) return;
+
+    return () => forget_busy_permissions(current_account_id);
+  }, [current_account_id]);
 
   useEffect(() => {
     if (!current_account_id) return;
-    retain_busy_permissions(current_account_id, opt_ins_ref.current);
+    retain_busy_permissions(current_account_id, session_ref.current.opt_ins);
     schedule_soon_ref.current?.();
   }, [current_account_id, opt_ins_key]);
 
   useEffect(() => {
-    if (!current_account_id) {
+    if (!enabled || !current_account_id) {
       return;
     }
 
@@ -83,7 +86,9 @@ export function use_busy_feed_publisher(): void {
     forget_busy_fingerprints();
 
     const owns_session = () =>
-      !cancelled && email_ref.current.account_id === current_account_id;
+      !cancelled &&
+      session_ref.current.enabled &&
+      session_ref.current.account_id === current_account_id;
 
     const run = async (force: boolean) => {
       if (!owns_session()) return;
@@ -101,8 +106,8 @@ export function use_busy_feed_publisher(): void {
 
       try {
         await publish_all_busy_feeds(
-          email_ref.current.email,
-          () => permitted_busy_calendars(current_account_id, opt_ins_ref.current),
+          session_ref.current.email,
+          () => permitted_busy_calendars(current_account_id, session_ref.current.opt_ins),
           {
             force,
             should_continue: owns_session,
@@ -169,7 +174,6 @@ export function use_busy_feed_publisher(): void {
 
     return () => {
       cancelled = true;
-      forget_busy_permissions(current_account_id);
       schedule_soon_ref.current = null;
       window.clearTimeout(first_timer);
 
@@ -186,5 +190,5 @@ export function use_busy_feed_publisher(): void {
       unsubscribe();
       document.removeEventListener("visibilitychange", on_visible);
     };
-  }, [current_account_id]);
+  }, [current_account_id, enabled]);
 }
