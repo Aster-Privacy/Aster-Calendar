@@ -2946,6 +2946,11 @@ export const ar = {
     mail_management: "إدارة البريد",
     change_appearance: "تغيير مظهر Aster",
     encryption_banner_title: "أنت وحدك من يمكنه فتح مفاتيحك الخاصة",
+    encryption_pq_heading: "الحماية ما بعد الكمّية",
+    encryption_pq_detail:
+      "عندما يمتلك حسابا Aster مفاتيح متوافقة، يجمع التطبيق بين اتفاق المفاتيح التقليدي وML-KEM-768 ويشتق سرًا مشتركًا باستخدام HKDF-SHA-256. يساعد ذلك على حماية الرسائل من الهجمات الكمّية المستقبلية.",
+    encryption_pq_compatibility:
+      "يظل OpenPGP القياسي متاحًا للمستلمين المتوافقين خارج Aster. تتطلب الحماية ما بعد الكمّية مفاتيح متوافقة لدى المستلم.",
     encryption_banner_subtitle:
       "يخزّن Aster بريدك مشفّرًا، لذا لا يمكننا قراءته. كما يُشفَّر البريد بين مستخدمي Aster على جهازك قبل إرساله.",
     encryption_banner_you: "أنت",
@@ -6102,6 +6107,7 @@ export const ar = {
     verify_identity_export: "تحقق من هويتك لتصدير مفتاحك الخاص",
     export_private_key_warning:
       "احتفظ بالملف في مكان آمن ولا تشاركه أبدًا. أي شخص يملكه يمكنه قراءة بريدك.",
+    export_private_key_confirm: "أفهم المخاطر وسأحافظ على أمان مفتاحي الخاص.",
     export_two_factor_hint:
       "يستخدم حسابك المصادقة الثنائية. أدخل الرمز الحالي من تطبيق المصادقة للمتابعة.",
     two_fa_code_label: "رمز المصادقة الثنائية",
@@ -8068,6 +8074,12 @@ export const ar = {
     ghost_aliases_usage_tip: "تم استخدام {{current}} من {{max}} عناوين وهمية",
     ghost_aliases_description:
       "أسماء مستعارة مؤقتة أُنشئت عبر الوضع الشبحي. يبقى عنوانك الحقيقي مخفيًا.",
+    ghost_aliases_send_explanation:
+      "أنشئ عنوان إرسال مؤقتًا في نافذة الإنشاء للحفاظ على خصوصية عنوانك الأساسي.",
+    ghost_aliases_receive_explanation:
+      "الردود والمحادثات المستمرة مسموح بها. للبريد الوارد فقط، استخدم الأسماء المستعارة العادية بدلًا من ذلك.",
+    ghost_aliases_policy_explanation:
+      "أنت مسؤول عن الأسماء المستعارة التي تنشئها. قد يحقق Aster في إساءة الاستخدام ويقيّد الحسابات وفقًا لشروطه.",
     ghost_aliases_empty:
       "لا توجد أسماء مستعارة شبحية بعد. استخدم الوضع الشبحي عند الكتابة لإنشاء أحدها.",
     ghost_alias_active: "نشط",
@@ -8571,6 +8583,8 @@ export const ar = {
     sending_blocks_update_failed:
       "تعذّر تحديث الإرسال لهذا العنوان. حاول مرة أخرى.",
     sending_blocks_primary_label: "العنوان الأساسي",
+    sending_blocks_primary_always_enabled:
+      "الإرسال مفعّل دائمًا لعنوانك الأساسي.",
     sending_blocks_all_disabled:
       "الإرسال متوقف لكل العناوين، لذا لا يمكنك إرسال البريد. لإرسال البريد، شغّل الإرسال لعنوان واحد على الأقل.",
     alias_tab_preferences: "التفضيلات",

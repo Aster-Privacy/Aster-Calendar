@@ -2810,6 +2810,11 @@ export const de = {
     change_appearance: "Erscheinungsbild von Aster ändern",
     encryption_banner_title:
       "Nur Sie können Ihre privaten Schlüssel entsperren",
+    encryption_pq_heading: "Post-Quanten-Schutz",
+    encryption_pq_detail:
+      "Wenn beide Aster-Konten kompatible Schlüssel haben, kombiniert die App die klassische Schlüsselvereinbarung mit ML-KEM-768 und leitet mit HKDF-SHA-256 ein gemeinsames Geheimnis ab. Das hilft, Nachrichten vor künftigen Quantenangriffen zu schützen.",
+    encryption_pq_compatibility:
+      "Standard-OpenPGP bleibt für kompatible Empfänger außerhalb von Aster verfügbar. Post-Quanten-Schutz erfordert kompatible Empfängerschlüssel.",
     encryption_banner_subtitle:
       "Aster speichert Ihre E-Mails verschlüsselt, daher können wir sie nicht lesen. E-Mails zwischen Aster-Nutzern werden zudem auf Ihrem Gerät verschlüsselt, bevor sie gesendet werden.",
     encryption_banner_you: "Sie",
@@ -6191,6 +6196,8 @@ export const de = {
       "Bestätigen Sie Ihre Identität, um Ihren privaten Schlüssel zu exportieren",
     export_private_key_warning:
       "Bewahre die Datei sicher auf und teile sie nie. Wer sie hat, kann deine E-Mails lesen.",
+    export_private_key_confirm:
+      "Ich verstehe die Risiken und bewahre meinen privaten Schlüssel sicher auf.",
     export_two_factor_hint:
       "Dein Konto verwendet die Zwei-Faktor-Authentifizierung. Gib den aktuellen Code aus deiner Authenticator-App ein, um fortzufahren.",
     two_fa_code_label: "2FA-Code",
@@ -8319,6 +8326,12 @@ export const de = {
     ghost_aliases_usage_tip: "{{current}} von {{max}} Ghost-Aliassen verwendet",
     ghost_aliases_description:
       "Einwegaliase, die über den Ghost-Modus erstellt wurden. Ihre echte Adresse bleibt verborgen.",
+    ghost_aliases_send_explanation:
+      "Erstelle unter Verfassen eine temporäre Absenderadresse, damit deine Hauptadresse privat bleibt.",
+    ghost_aliases_receive_explanation:
+      "Antworten und laufende Unterhaltungen sind erlaubt. Für reine Eingangs-E-Mails verwende stattdessen normale Aliasse.",
+    ghost_aliases_policy_explanation:
+      "Du bist für die Aliasse verantwortlich, die du erstellst. Aster kann Missbrauch untersuchen und Konten gemäß seinen Bedingungen einschränken.",
     ghost_aliases_empty:
       "Noch keine Ghost-Aliase. Verwenden Sie den Ghost-Modus beim Verfassen, um einen zu erstellen.",
     ghost_alias_active: "Aktiv",
@@ -8858,6 +8871,8 @@ export const de = {
     sending_blocks_update_failed:
       "Das Senden für diese Adresse konnte nicht aktualisiert werden. Versuche es erneut.",
     sending_blocks_primary_label: "Primäre Adresse",
+    sending_blocks_primary_always_enabled:
+      "Das Senden ist für deine Hauptadresse immer aktiviert.",
     sending_blocks_all_disabled:
       "Das Senden ist für alle Adressen deaktiviert, daher kannst du keine E-Mails senden. Aktiviere das Senden für mindestens eine Adresse, um E-Mails zu senden.",
     alias_tab_preferences: "Einstellungen",

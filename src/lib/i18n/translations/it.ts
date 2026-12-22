@@ -2804,6 +2804,11 @@ export const it = {
     mail_management: "Gestione posta",
     change_appearance: "Cambia l'aspetto di Aster",
     encryption_banner_title: "Solo tu puoi sbloccare le tue chiavi private",
+    encryption_pq_heading: "Protezione post-quantistica",
+    encryption_pq_detail:
+      "Quando entrambi gli account Aster hanno chiavi compatibili, l'app combina l'accordo di chiavi classico con ML-KEM-768 e ricava un segreto condiviso con HKDF-SHA-256. Questo aiuta a proteggere i messaggi da futuri attacchi quantistici.",
+    encryption_pq_compatibility:
+      "OpenPGP standard resta disponibile per i destinatari compatibili al di fuori di Aster. La protezione post-quantistica richiede chiavi del destinatario compatibili.",
     encryption_banner_subtitle:
       "Aster archivia la tua posta crittografata, quindi non possiamo leggerla. Anche la posta tra utenti Aster viene crittografata sul tuo dispositivo prima dell'invio.",
     encryption_banner_you: "Tu",
@@ -6169,6 +6174,8 @@ export const it = {
       "Verifica la tua identità per esportare la tua chiave privata",
     export_private_key_warning:
       "Conserva il file in un posto sicuro e non condividerlo mai. Chiunque lo possieda può leggere la tua posta.",
+    export_private_key_confirm:
+      "Comprendo i rischi e terrò al sicuro la mia chiave privata.",
     export_two_factor_hint:
       "Il tuo account usa l'autenticazione a due fattori. Inserisci il codice attuale della tua app di autenticazione per continuare.",
     two_fa_code_label: "Codice 2FA",
@@ -8272,6 +8279,12 @@ export const it = {
     ghost_aliases_usage_tip: "{{current}} di {{max}} alias fantasma utilizzati",
     ghost_aliases_description:
       "Alias usa e getta creati tramite la Modalità Ghost. Il tuo indirizzo reale rimane nascosto.",
+    ghost_aliases_send_explanation:
+      "Crea un indirizzo di invio temporaneo in Scrivi per mantenere privato il tuo indirizzo principale.",
+    ghost_aliases_receive_explanation:
+      "Risposte e conversazioni continue sono consentite. Per la posta solo in entrata, usa invece gli alias normali.",
+    ghost_aliases_policy_explanation:
+      "Sei responsabile degli alias che crei. Aster può indagare sugli abusi e limitare gli account secondo i suoi termini.",
     ghost_aliases_empty:
       "Nessun alias ghost ancora. Usa la Modalità Ghost durante la composizione per crearne uno.",
     ghost_alias_active: "Attivo",
@@ -8795,6 +8808,8 @@ export const it = {
     sending_blocks_update_failed:
       "Impossibile aggiornare l'invio per questo indirizzo. Riprova.",
     sending_blocks_primary_label: "Indirizzo principale",
+    sending_blocks_primary_always_enabled:
+      "L'invio è sempre attivo per il tuo indirizzo principale.",
     sending_blocks_all_disabled:
       "L'invio è disattivato per tutti gli indirizzi, quindi non puoi inviare email. Per inviare email, attiva l'invio per almeno un indirizzo.",
     alias_tab_preferences: "Preferenze",

@@ -3045,6 +3045,11 @@ export const pl = {
     mail_management: "Zarządzanie pocztą",
     change_appearance: "Zmień wygląd Aster",
     encryption_banner_title: "Tylko Ty możesz odblokować swoje klucze prywatne",
+    encryption_pq_heading: "Ochrona postkwantowa",
+    encryption_pq_detail:
+      "Gdy oba konta Aster mają zgodne klucze, aplikacja łączy klasyczne uzgadnianie kluczy z ML-KEM-768 i wyprowadza wspólny sekret za pomocą HKDF-SHA-256. Pomaga to chronić wiadomości przed przyszłymi atakami kwantowymi.",
+    encryption_pq_compatibility:
+      "Standardowy OpenPGP pozostaje dostępny dla zgodnych odbiorców spoza Aster. Ochrona postkwantowa wymaga zgodnych kluczy odbiorcy.",
     encryption_banner_subtitle:
       "Aster przechowuje Twoją pocztę w postaci zaszyfrowanej, więc nie możemy jej odczytać. Poczta między użytkownikami Aster jest też szyfrowana na Twoim urządzeniu przed wysłaniem.",
     encryption_banner_you: "Ty",
@@ -6367,6 +6372,8 @@ export const pl = {
       "Zweryfikuj swoją tożsamość, aby wyeksportować klucz prywatny",
     export_private_key_warning:
       "Przechowuj plik w bezpiecznym miejscu i nigdy go nie udostępniaj. Każdy, kto go ma, może czytać twoją pocztę.",
+    export_private_key_confirm:
+      "Rozumiem ryzyko i będę chronić swój klucz prywatny.",
     export_two_factor_hint:
       "Twoje konto używa uwierzytelniania dwuskładnikowego. Wpisz aktualny kod z aplikacji uwierzytelniającej, aby kontynuować.",
     two_fa_code_label: "Kod 2FA",
@@ -8452,6 +8459,12 @@ export const pl = {
     ghost_aliases_usage_tip: "Użyte aliasy widmo: {{current}} z {{max}}",
     ghost_aliases_description:
       "Jednorazowe aliasy tworzone przez Tryb ducha. Twój prawdziwy adres pozostaje ukryty.",
+    ghost_aliases_send_explanation:
+      "Utwórz tymczasowy adres nadawcy w oknie Napisz, aby zachować prywatność adresu głównego.",
+    ghost_aliases_receive_explanation:
+      "Odpowiedzi i dalsze rozmowy są dozwolone. Do poczty wyłącznie przychodzącej używaj zwykłych aliasów.",
+    ghost_aliases_policy_explanation:
+      "Odpowiadasz za utworzone przez siebie aliasy. Aster może badać nadużycia i ograniczać konta zgodnie ze swoimi warunkami.",
     ghost_aliases_empty:
       "Brak aliasów-duchów. Użyj Trybu ducha podczas pisania, aby utworzyć jeden.",
     ghost_alias_active: "Aktywny",
@@ -8980,6 +8993,8 @@ export const pl = {
     sending_blocks_update_failed:
       "Nie udało się zaktualizować wysyłania dla tego adresu. Spróbuj ponownie.",
     sending_blocks_primary_label: "Adres główny",
+    sending_blocks_primary_always_enabled:
+      "Wysyłanie jest zawsze włączone dla Twojego adresu głównego.",
     sending_blocks_all_disabled:
       "Wysyłanie jest wyłączone dla wszystkich adresów, więc nie możesz wysyłać poczty. Aby wysyłać pocztę, włącz wysyłanie dla co najmniej jednego adresu.",
     alias_tab_preferences: "Preferencje",

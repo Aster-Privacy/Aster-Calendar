@@ -106,6 +106,7 @@ const LIMIT_LABEL_KEY: Record<UpgradeLimitKey, string> = {
   max_external_accounts: "settings.usage_external_accounts",
   max_calendars: "settings.usage_calendars",
   max_booking_pages: "settings.usage_booking_pages",
+  max_ghost_aliases_monthly: "settings.ghost_aliases_title",
   generic: "settings.upgrade_generic_resource",
 };
 
@@ -215,6 +216,7 @@ const LIMIT_HIGHLIGHT_KIND: Partial<Record<UpgradeLimitKey, HighlightKind>> = {
   max_custom_domains: "domains",
   max_calendars: "calendars",
   max_booking_pages: "booking",
+  max_ghost_aliases_monthly: "aliases",
 };
 
 function order_highlights(

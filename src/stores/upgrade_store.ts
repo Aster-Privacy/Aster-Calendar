@@ -39,6 +39,7 @@ export type UpgradeLimitKey =
   | "max_external_accounts"
   | "max_calendars"
   | "max_booking_pages"
+  | "max_ghost_aliases_monthly"
   | "generic";
 
 export interface UpgradeState {
@@ -120,6 +121,8 @@ const RESOURCE_TO_LIMIT_KEY: Record<string, UpgradeLimitKey> = {
   calendar: "max_calendars",
   "booking pages": "max_booking_pages",
   "booking page": "max_booking_pages",
+  "ghost aliases": "max_ghost_aliases_monthly",
+  "ghost alias": "max_ghost_aliases_monthly",
 };
 
 function resolve_limit_key(resource: string | null): UpgradeLimitKey {

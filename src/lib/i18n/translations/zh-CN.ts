@@ -2532,6 +2532,11 @@ export const zh_CN = {
     mail_management: "邮件管理",
     change_appearance: "更改 Aster 的外观",
     encryption_banner_title: "只有您可以解锁您的私钥",
+    encryption_pq_heading: "后量子保护",
+    encryption_pq_detail:
+      "当双方的 Aster 账户都有兼容的密钥时，应用会将经典密钥协商与 ML-KEM-768 结合，并使用 HKDF-SHA-256 派生共享密钥。这有助于保护邮件免受未来的量子攻击。",
+    encryption_pq_compatibility:
+      "对于 Aster 之外的兼容收件人，标准 OpenPGP 仍然可用。后量子保护需要收件人拥有兼容的密钥。",
     encryption_banner_subtitle:
       "Aster 以加密形式存储您的邮件，因此我们无法读取。Aster 用户之间的邮件在发送前也会在您的设备上加密。",
     encryption_banner_you: "您",
@@ -5494,6 +5499,7 @@ export const zh_CN = {
     verify_identity_export: "验证身份以导出私钥",
     export_private_key_warning:
       "请把文件保存在安全的地方，切勿分享。任何拥有该文件的人都能读取你的邮件。",
+    export_private_key_confirm: "我了解风险，并会妥善保管我的私钥。",
     export_two_factor_hint:
       "你的账户已启用两步验证。请输入验证器应用中的当前验证码以继续。",
     two_fa_code_label: "2FA 验证码",
@@ -7316,6 +7322,10 @@ export const zh_CN = {
     ghost_aliases_usage_tip: "已使用幽灵别名 {{current}}/{{max}}",
     ghost_aliases_description:
       "用于发送邮件的一次性匿名地址，将在指定天数后过期",
+    ghost_aliases_send_explanation: "在写邮件中创建临时发件地址，以保护你的主地址隐私。",
+    ghost_aliases_receive_explanation: "可以接收回复并持续对话。如果只需要接收邮件，请改用普通别名。",
+    ghost_aliases_policy_explanation:
+      "你需要对自己创建的别名负责。Aster 可能会调查滥用行为，并根据其条款限制账户。",
     ghost_aliases_empty: "暂无幽灵别名。撰写邮件时使用幽灵模式即可创建。",
     ghost_alias_active: "活跃",
     ghost_alias_expires_in: "{{days}}天后过期",
@@ -7787,6 +7797,7 @@ export const zh_CN = {
     sending_blocks_toggle_label: "允许从 {{ email }} 发送",
     sending_blocks_update_failed: "无法更新此地址的发送设置。请重试。",
     sending_blocks_primary_label: "主地址",
+    sending_blocks_primary_always_enabled: "你的主地址始终可以发送邮件。",
     sending_blocks_all_disabled:
       "所有地址的发送均已关闭，因此你无法发送邮件。要发送邮件，请至少为一个地址开启发送。",
     alias_tab_preferences: "偏好设置",

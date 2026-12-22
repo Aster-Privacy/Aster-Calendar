@@ -2812,6 +2812,11 @@ export const fr = {
     mail_management: "Gestion du courrier",
     change_appearance: "Changer l'apparence d'Aster",
     encryption_banner_title: "Vous seul pouvez déverrouiller vos clés privées",
+    encryption_pq_heading: "Protection post-quantique",
+    encryption_pq_detail:
+      "Lorsque les deux comptes Aster ont des clés compatibles, l'app combine l'accord de clés classique avec ML-KEM-768 et dérive un secret partagé avec HKDF-SHA-256. Cela aide à protéger les messages contre de futures attaques quantiques.",
+    encryption_pq_compatibility:
+      "OpenPGP standard reste disponible pour les destinataires compatibles hors d'Aster. La protection post-quantique nécessite des clés de destinataire compatibles.",
     encryption_banner_subtitle:
       "Aster stocke vos e-mails chiffrés, nous ne pouvons donc pas les lire. Les e-mails entre utilisateurs d'Aster sont aussi chiffrés sur votre appareil avant leur envoi.",
     encryption_banner_you: "Vous",
@@ -6218,6 +6223,8 @@ export const fr = {
       "Vérifiez votre identité pour exporter votre clé privée",
     export_private_key_warning:
       "Conservez le fichier en lieu sûr et ne le partagez jamais. Quiconque le possède peut lire vos e-mails.",
+    export_private_key_confirm:
+      "Je comprends les risques et je garderai ma clé privée en sécurité.",
     export_two_factor_hint:
       "Votre compte utilise l'authentification à deux facteurs. Saisissez le code actuel de votre application d'authentification pour continuer.",
     two_fa_code_label: "Code 2FA",
@@ -8339,6 +8346,12 @@ export const fr = {
     ghost_aliases_usage_tip: "{{current}} alias fantômes utilisés sur {{max}}",
     ghost_aliases_description:
       "Des alias temporaires qui expirent automatiquement.",
+    ghost_aliases_send_explanation:
+      "Créez une adresse d'envoi temporaire dans Rédiger pour garder votre adresse principale privée.",
+    ghost_aliases_receive_explanation:
+      "Les réponses et les conversations suivies sont les bienvenues. Pour le courrier uniquement entrant, utilisez plutôt des alias classiques.",
+    ghost_aliases_policy_explanation:
+      "Vous êtes responsable des alias que vous créez. Aster peut enquêter sur les abus et restreindre les comptes selon ses conditions.",
     ghost_aliases_empty:
       "Aucun alias fantôme pour l'instant. Utilisez le mode fantôme lors de la rédaction pour en créer un.",
     ghost_alias_active: "Actif",
@@ -8860,6 +8873,8 @@ export const fr = {
     sending_blocks_update_failed:
       "Impossible de mettre à jour l'envoi pour cette adresse. Réessayez.",
     sending_blocks_primary_label: "Adresse principale",
+    sending_blocks_primary_always_enabled:
+      "L'envoi est toujours activé pour votre adresse principale.",
     sending_blocks_all_disabled:
       "L'envoi est désactivé pour toutes les adresses, vous ne pouvez donc pas envoyer d'e-mails. Pour envoyer des e-mails, activez l'envoi pour au moins une adresse.",
     alias_tab_preferences: "Préférences",

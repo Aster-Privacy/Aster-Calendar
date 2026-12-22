@@ -2760,6 +2760,11 @@ export const tr = {
     change_appearance: "Aster'in görünümünü değiştirin",
     encryption_banner_title:
       "Özel anahtarlarınızın kilidini yalnızca siz açabilirsiniz",
+    encryption_pq_heading: "Kuantum sonrası koruma",
+    encryption_pq_detail:
+      "Her iki Aster hesabında da uyumlu anahtarlar olduğunda uygulama, klasik anahtar anlaşmasını ML-KEM-768 ile birleştirir ve HKDF-SHA-256 kullanarak ortak bir gizli anahtar türetir. Bu, iletileri gelecekteki kuantum saldırılarına karşı korumaya yardımcı olur.",
+    encryption_pq_compatibility:
+      "Standart OpenPGP, Aster dışındaki uyumlu alıcılar için kullanılabilir olmaya devam eder. Kuantum sonrası koruma, uyumlu alıcı anahtarları gerektirir.",
     encryption_banner_subtitle:
       "Aster postalarınızı şifreli olarak saklar, bu yüzden onları okuyamayız. Aster kullanıcıları arasındaki postalar da gönderilmeden önce cihazınızda şifrelenir.",
     encryption_banner_you: "Siz",
@@ -6075,6 +6080,8 @@ export const tr = {
       "Özel anahtarınızı dışa aktarmak için kimliğinizi doğrulayın",
     export_private_key_warning:
       "Dosyayı güvenli bir yerde saklayın ve asla paylaşmayın. Dosyaya sahip olan herkes postanızı okuyabilir.",
+    export_private_key_confirm:
+      "Riskleri anlıyorum ve özel anahtarımı güvende tutacağım.",
     export_two_factor_hint:
       "Hesabınız iki adımlı doğrulama kullanıyor. Devam etmek için kimlik doğrulama uygulamanızdaki güncel kodu girin.",
     two_fa_code_label: "2FA Kodu",
@@ -8153,6 +8160,12 @@ export const tr = {
       "{{max}} hayalet takma addan {{current}} tanesi kullanıldı",
     ghost_aliases_description:
       "Hayalet Mod aracılığıyla oluşturulan tek kullanımlık takma adlar. Gerçek adresiniz gizli kalır.",
+    ghost_aliases_send_explanation:
+      "Birincil adresinizi gizli tutmak için Oluştur ekranında geçici bir gönderme adresi oluşturun.",
+    ghost_aliases_receive_explanation:
+      "Yanıtlara ve devam eden konuşmalara izin verilir. Yalnızca gelen e-postalar için normal takma adları kullanın.",
+    ghost_aliases_policy_explanation:
+      "Oluşturduğunuz takma adlardan siz sorumlusunuz. Aster, kötüye kullanımı inceleyebilir ve hesapları koşullarına göre kısıtlayabilir.",
     ghost_aliases_empty:
       "Henüz hayalet takma ad yok. Bir tane oluşturmak için yazarken Hayalet Mod'u kullanın.",
     ghost_alias_active: "Aktif",
@@ -8667,6 +8680,8 @@ export const tr = {
     sending_blocks_update_failed:
       "Bu adres için gönderme güncellenemedi. Tekrar deneyin.",
     sending_blocks_primary_label: "Birincil adres",
+    sending_blocks_primary_always_enabled:
+      "Birincil adresiniz için gönderme her zaman etkindir.",
     sending_blocks_all_disabled:
       "Gönderme tüm adresler için kapalı, bu yüzden posta gönderemezsiniz. Posta göndermek için en az bir adres için göndermeyi açın.",
     alias_tab_preferences: "Tercihler",

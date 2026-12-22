@@ -2789,6 +2789,11 @@ export const nl = {
     mail_management: "E-mailbeheer",
     change_appearance: "Verander het uiterlijk van Aster",
     encryption_banner_title: "Alleen jij kunt je privésleutels ontgrendelen",
+    encryption_pq_heading: "Post-kwantumbescherming",
+    encryption_pq_detail:
+      "Als beide Aster-accounts compatibele sleutels hebben, combineert de app klassieke sleuteluitwisseling met ML-KEM-768 en leidt een gedeeld geheim af met HKDF-SHA-256. Dit helpt berichten te beschermen tegen toekomstige kwantumaanvallen.",
+    encryption_pq_compatibility:
+      "Standaard OpenPGP blijft beschikbaar voor compatibele ontvangers buiten Aster. Post-kwantumbescherming vereist compatibele sleutels van de ontvanger.",
     encryption_banner_subtitle:
       "Aster slaat je e-mail versleuteld op, dus wij kunnen die niet lezen. E-mail tussen Aster-gebruikers wordt bovendien op je apparaat versleuteld voordat die wordt verzonden.",
     encryption_banner_you: "Jij",
@@ -6120,6 +6125,8 @@ export const nl = {
       "Verifieer je identiteit om je privésleutel te exporteren",
     export_private_key_warning:
       "Bewaar het bestand op een veilige plek en deel het nooit. Iedereen die het heeft, kan je e-mail lezen.",
+    export_private_key_confirm:
+      "Ik begrijp de risico's en houd mijn privésleutel veilig.",
     export_two_factor_hint:
       "Je account gebruikt tweestapsverificatie. Voer de huidige code uit je authenticator-app in om door te gaan.",
     two_fa_code_label: "2FA-code",
@@ -8207,6 +8214,12 @@ export const nl = {
     ghost_aliases_usage_tip: "{{current}} van {{max}} ghost-aliassen gebruikt",
     ghost_aliases_description:
       "Tijdelijke e-mailadressen die automatisch verlopen",
+    ghost_aliases_send_explanation:
+      "Maak een tijdelijk verzendadres aan in Opstellen om je hoofdadres privé te houden.",
+    ghost_aliases_receive_explanation:
+      "Antwoorden en doorlopende gesprekken zijn toegestaan. Gebruik voor alleen inkomende mail gewone aliassen.",
+    ghost_aliases_policy_explanation:
+      "Je bent verantwoordelijk voor de aliassen die je aanmaakt. Aster kan misbruik onderzoeken en accounts beperken volgens de voorwaarden.",
     ghost_aliases_empty:
       "Nog geen ghost-aliassen. Gebruik Ghost-modus tijdens het opstellen om er een te maken.",
     ghost_alias_active: "Actief",
@@ -8735,6 +8748,8 @@ export const nl = {
     sending_blocks_update_failed:
       "Kan versturen voor dit adres niet bijwerken. Probeer het opnieuw.",
     sending_blocks_primary_label: "Primair adres",
+    sending_blocks_primary_always_enabled:
+      "Verzenden is altijd ingeschakeld voor je hoofdadres.",
     sending_blocks_all_disabled:
       "Versturen staat uit voor elk adres, dus je kunt geen e-mail versturen. Schakel versturen in voor minstens één adres om e-mail te versturen.",
     alias_tab_preferences: "Voorkeuren",

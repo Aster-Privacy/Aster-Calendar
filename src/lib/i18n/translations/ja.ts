@@ -2740,6 +2740,11 @@ export const ja = {
     mail_management: "メール管理",
     change_appearance: "Asterの外観を変更",
     encryption_banner_title: "秘密鍵のロックを解除できるのはあなただけです",
+    encryption_pq_heading: "耐量子保護",
+    encryption_pq_detail:
+      "双方の Aster アカウントに互換性のある鍵がある場合、アプリは従来の鍵合意と ML-KEM-768 を組み合わせ、HKDF-SHA-256 で共有シークレットを導出します。これにより、将来の量子攻撃からメッセージを保護できます。",
+    encryption_pq_compatibility:
+      "Aster 以外の互換性のある受信者には、標準の OpenPGP を引き続き利用できます。耐量子保護には、受信者の互換性のある鍵が必要です。",
     encryption_banner_subtitle:
       "Aster はメールを暗号化して保存するため、私たちはメールを読むことができません。Aster ユーザー間のメールも、送信前にお使いのデバイスで暗号化されます。",
     encryption_banner_you: "あなた",
@@ -6025,6 +6030,7 @@ export const ja = {
       "秘密鍵をエクスポートするには本人確認を行ってください",
     export_private_key_warning:
       "ファイルは安全な場所に保管し、絶対に共有しないでください。ファイルを持つ人は誰でもあなたのメールを読めます。",
+    export_private_key_confirm: "リスクを理解し、秘密鍵を安全に保管します。",
     export_two_factor_hint:
       "このアカウントは二要素認証を使用しています。続けるには、認証アプリに表示されている現在のコードを入力してください。",
     two_fa_code_label: "2FAコード",
@@ -8064,6 +8070,11 @@ export const ja = {
       "使用済みのゴーストエイリアス {{current}} / {{max}}",
     ghost_aliases_description:
       "ゴーストモードで作成した使い捨てエイリアスです。本当のアドレスは非表示のままです。",
+    ghost_aliases_send_explanation: "作成画面で一時的な送信用アドレスを作成し、メインアドレスを非公開に保てます。",
+    ghost_aliases_receive_explanation:
+      "返信や継続的なやり取りも可能です。受信専用のメールには、通常のエイリアスを使用してください。",
+    ghost_aliases_policy_explanation:
+      "作成したエイリアスの責任はあなたにあります。Aster は不正利用を調査し、規約に基づいてアカウントを制限する場合があります。",
     ghost_aliases_empty:
       "ゴーストエイリアスはまだありません。作成時にゴーストモードを使用してください。",
     ghost_alias_active: "アクティブ",
@@ -8588,6 +8599,7 @@ export const ja = {
     sending_blocks_update_failed:
       "このアドレスの送信設定を更新できませんでした。もう一度お試しください。",
     sending_blocks_primary_label: "メインアドレス",
+    sending_blocks_primary_always_enabled: "メインアドレスでは常に送信が有効です。",
     sending_blocks_all_disabled:
       "すべてのアドレスで送信がオフになっているため、メールを送信できません。メールを送信するには、少なくとも 1 つのアドレスで送信をオンにしてください。",
     alias_tab_preferences: "設定",

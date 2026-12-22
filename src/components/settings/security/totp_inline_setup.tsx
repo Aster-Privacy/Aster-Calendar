@@ -168,8 +168,13 @@ export function TotpInlineSetup({
 
   const handle_step_up_close = () => {
     set_needs_step_up(false);
-    set_error("");
-    on_cancel?.();
+    if (on_cancel) {
+      set_error("");
+      on_cancel();
+
+      return;
+    }
+    set_error(t("common.step_up_description"));
   };
 
   const handle_code_change = (value: string) => {

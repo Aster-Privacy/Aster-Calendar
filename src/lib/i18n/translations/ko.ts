@@ -2719,6 +2719,11 @@ export const ko = {
     mail_management: "메일 관리",
     change_appearance: "Aster의 외관을 변경합니다",
     encryption_banner_title: "개인 키는 사용자만 잠금 해제할 수 있습니다",
+    encryption_pq_heading: "양자 내성 보호",
+    encryption_pq_detail:
+      "두 Aster 계정 모두 호환되는 키를 가지고 있으면 앱은 기존 키 합의와 ML-KEM-768을 결합하고 HKDF-SHA-256으로 공유 비밀을 도출합니다. 이를 통해 향후 양자 공격으로부터 메시지를 보호할 수 있습니다.",
+    encryption_pq_compatibility:
+      "Aster 외부의 호환되는 수신자에게는 표준 OpenPGP를 계속 사용할 수 있습니다. 양자 내성 보호에는 호환되는 수신자 키가 필요합니다.",
     encryption_banner_subtitle:
       "Aster는 메일을 암호화하여 저장하므로 저희는 메일을 읽을 수 없습니다. Aster 사용자 간의 메일도 전송 전에 기기에서 암호화됩니다.",
     encryption_banner_you: "나",
@@ -5926,6 +5931,7 @@ export const ko = {
     verify_identity_export: "개인 키를 내보내려면 본인 확인이 필요합니다",
     export_private_key_warning:
       "파일을 안전한 곳에 보관하고 절대 공유하지 마세요. 파일을 가진 사람은 누구나 메일을 읽을 수 있습니다.",
+    export_private_key_confirm: "위험을 이해하며 개인 키를 안전하게 보관하겠습니다.",
     export_two_factor_hint:
       "계정에 2단계 인증이 설정되어 있습니다. 계속하려면 인증 앱의 현재 코드를 입력하세요.",
     two_fa_code_label: "2FA 코드",
@@ -7913,6 +7919,11 @@ export const ko = {
     ghost_aliases_this_month: "이번 달 {{ count }}개",
     ghost_aliases_usage_tip: "사용한 고스트 별칭 {{current}}/{{max}}개",
     ghost_aliases_description: "실제 주소를 숨기는 일회용 이메일 별칭입니다.",
+    ghost_aliases_send_explanation: "작성 화면에서 임시 발신 주소를 만들어 기본 주소를 비공개로 유지하세요.",
+    ghost_aliases_receive_explanation:
+      "답장과 계속되는 대화도 가능합니다. 수신 전용 메일에는 일반 별칭을 사용하세요.",
+    ghost_aliases_policy_explanation:
+      "직접 만든 별칭에 대한 책임은 사용자에게 있습니다. Aster는 약관에 따라 악용을 조사하고 계정을 제한할 수 있습니다.",
     ghost_aliases_empty:
       "아직 고스트 별칭이 없습니다. 작성할 때 고스트 모드를 사용하면 만들 수 있습니다.",
     ghost_alias_active: "활성",
@@ -8422,6 +8433,7 @@ export const ko = {
     sending_blocks_update_failed:
       "이 주소의 보내기 설정을 업데이트하지 못했습니다. 다시 시도하세요.",
     sending_blocks_primary_label: "기본 주소",
+    sending_blocks_primary_always_enabled: "기본 주소에서는 항상 보내기가 활성화되어 있습니다.",
     sending_blocks_all_disabled:
       "모든 주소에서 보내기가 꺼져 있어 메일을 보낼 수 없습니다. 메일을 보내려면 하나 이상의 주소에서 보내기를 켜세요.",
     alias_tab_preferences: "환경설정",

@@ -2793,6 +2793,11 @@ export const es = {
     mail_management: "Gestión de correo",
     change_appearance: "Cambiar la apariencia de Aster",
     encryption_banner_title: "Solo usted puede desbloquear sus claves privadas",
+    encryption_pq_heading: "Protección poscuántica",
+    encryption_pq_detail:
+      "Cuando ambas cuentas de Aster tienen claves compatibles, la app combina el acuerdo de claves clásico con ML-KEM-768 y deriva un secreto compartido con HKDF-SHA-256. Esto ayuda a proteger los mensajes frente a futuros ataques cuánticos.",
+    encryption_pq_compatibility:
+      "OpenPGP estándar sigue disponible para destinatarios compatibles fuera de Aster. La protección poscuántica requiere claves compatibles del destinatario.",
     encryption_banner_subtitle:
       "Aster almacena su correo cifrado, así que no podemos leerlo. El correo entre usuarios de Aster también se cifra en su dispositivo antes de enviarse.",
     encryption_banner_you: "Tú",
@@ -6155,6 +6160,8 @@ export const es = {
       "Verifica tu identidad para exportar tu clave privada",
     export_private_key_warning:
       "Guarda el archivo en un lugar seguro y nunca lo compartas. Cualquiera que lo tenga puede leer tu correo.",
+    export_private_key_confirm:
+      "Entiendo los riesgos y mantendré mi clave privada segura.",
     export_two_factor_hint:
       "Tu cuenta usa autenticación en dos pasos. Introduce el código actual de tu app de autenticación para continuar.",
     two_fa_code_label: "Código 2FA",
@@ -8248,6 +8255,12 @@ export const es = {
     ghost_aliases_this_month: "{{ count }} este mes",
     ghost_aliases_usage_tip: "{{current}} de {{max}} alias fantasma usados",
     ghost_aliases_description: "Alias temporales que expiran automáticamente.",
+    ghost_aliases_send_explanation:
+      "Crea una dirección de envío temporal en Redactar para mantener privada tu dirección principal.",
+    ghost_aliases_receive_explanation:
+      "Se aceptan respuestas y conversaciones continuas. Para correo solo de entrada, usa alias normales.",
+    ghost_aliases_policy_explanation:
+      "Eres responsable de los alias que creas. Aster puede investigar abusos y restringir cuentas según sus términos.",
     ghost_aliases_empty: "No hay alias fantasma activos.",
     ghost_alias_active: "Activo",
     ghost_alias_expires_in: "Expira en {{days}} día(s)",
@@ -8765,6 +8778,8 @@ export const es = {
     sending_blocks_update_failed:
       "No se pudo actualizar el envío de esta dirección. Inténtalo de nuevo.",
     sending_blocks_primary_label: "Dirección principal",
+    sending_blocks_primary_always_enabled:
+      "El envío siempre está activado para tu dirección principal.",
     sending_blocks_all_disabled:
       "El envío está desactivado en todas las direcciones, así que no puedes enviar correo. Para enviar correo, activa el envío en al menos una dirección.",
     alias_tab_preferences: "Preferencias",

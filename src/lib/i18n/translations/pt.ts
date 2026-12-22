@@ -2835,6 +2835,11 @@ export const pt = {
     change_appearance: "Alterar a aparência do Aster",
     encryption_banner_title:
       "Apenas você pode desbloquear as suas chaves privadas",
+    encryption_pq_heading: "Proteção pós-quântica",
+    encryption_pq_detail:
+      "Quando ambas as contas Aster têm chaves compatíveis, a app combina o acordo de chaves clássico com ML-KEM-768 e deriva um segredo partilhado com HKDF-SHA-256. Isto ajuda a proteger as mensagens contra futuros ataques quânticos.",
+    encryption_pq_compatibility:
+      "O OpenPGP padrão continua disponível para destinatários compatíveis fora do Aster. A proteção pós-quântica requer chaves de destinatário compatíveis.",
     encryption_banner_subtitle:
       "O Aster armazena os seus e-mails encriptados, por isso não os conseguimos ler. Os e-mails entre utilizadores do Aster também são encriptados no seu dispositivo antes do envio.",
     encryption_banner_you: "Você",
@@ -6205,6 +6210,8 @@ export const pt = {
       "Confirme a sua identidade para exportar a sua chave privada",
     export_private_key_warning:
       "Guarde o ficheiro num local seguro e nunca o partilhe. Qualquer pessoa que o tenha pode ler o seu e-mail.",
+    export_private_key_confirm:
+      "Compreendo os riscos e vou manter a minha chave privada segura.",
     export_two_factor_hint:
       "A sua conta usa autenticação de dois fatores. Introduza o código atual da sua aplicação de autenticação para continuar.",
     two_fa_code_label: "Código 2FA",
@@ -8315,6 +8322,12 @@ export const pt = {
       "{{current}} de {{max}} aliases fantasma utilizados",
     ghost_aliases_description:
       "Aliases descartáveis criados através do Modo Ghost. O seu endereço real permanece oculto.",
+    ghost_aliases_send_explanation:
+      "Crie um endereço de envio temporário em Escrever para manter o seu endereço principal privado.",
+    ghost_aliases_receive_explanation:
+      "Respostas e conversas contínuas são permitidas. Para correio apenas de entrada, utilize antes aliases normais.",
+    ghost_aliases_policy_explanation:
+      "É responsável pelos aliases que cria. O Aster pode investigar abusos e restringir contas de acordo com os seus termos.",
     ghost_aliases_empty:
       "Ainda não há aliases ghost. Use o Modo Ghost ao redigir para criar um.",
     ghost_alias_active: "Ativo",
@@ -8844,6 +8857,8 @@ export const pt = {
     sending_blocks_update_failed:
       "Não foi possível atualizar o envio deste endereço. Tente novamente.",
     sending_blocks_primary_label: "Endereço principal",
+    sending_blocks_primary_always_enabled:
+      "O envio está sempre ativado para o seu endereço principal.",
     sending_blocks_all_disabled:
       "O envio está desativado em todos os endereços, por isso não pode enviar correio. Para enviar correio, ative o envio em pelo menos um endereço.",
     alias_tab_preferences: "Preferências",
