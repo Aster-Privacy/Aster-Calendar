@@ -347,7 +347,7 @@ export function SuspendedAccountGate() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="text-[13px] font-medium leading-tight text-txt-primary">
                   {t("common.suspended_start_appeal")}
                 </span>
@@ -357,7 +357,7 @@ export function SuspendedAccountGate() {
                 >
                   {t("common.suspended_appeal_hint")}
                 </span>
-              </span>
+              </div>
               <RowChevron />
             </a>
             <button
@@ -367,7 +367,7 @@ export function SuspendedAccountGate() {
               type="button"
               onClick={() => void handle_download()}
             >
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="text-[13px] font-medium leading-tight text-txt-primary">
                   {t("common.suspended_download")}
                 </span>
@@ -379,7 +379,7 @@ export function SuspendedAccountGate() {
                     "common.cal_suspended_download_hint",
                   )}
                 </span>
-              </span>
+              </div>
               <RowChevron />
             </button>
           </div>
