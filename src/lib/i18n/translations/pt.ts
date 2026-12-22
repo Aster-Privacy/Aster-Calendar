@@ -448,7 +448,7 @@ export const pt = {
     archive_emails_from_sender: "Arquivar e-mails do remetente",
     delete_emails_from_sender: "Eliminar e-mails do remetente",
     move_emails_from_sender: "Mover e-mails do remetente",
-    compose_new_email: "Escrever novo e-mail",
+    compose_new_email: "Compor novo e-mail",
     refresh_inbox: "Atualizar caixa de entrada",
     inbox_refreshed: "Caixa de entrada atualizada",
     upgrade_plan: "Atualizar plano",
@@ -1643,7 +1643,7 @@ export const pt = {
     recover_data_key_file_already: "Esta chave já está na sua conta.",
     recover_data_key_file_success: "O seu ficheiro de chave foi importado.",
     recover_data_key_file_success_locked:
-      "O seu ficheiro de chave foi importado. Para desbloquear também emails cifrados com PGP, importe-o novamente com a palavra-passe que a sua conta tinha quando exportou a chave.",
+      "O seu ficheiro de chave foi importado. Para desbloquear também emails encriptados com PGP, importe-o novamente com a palavra-passe que a sua conta tinha quando exportou a chave.",
     payment_past_due_message:
       "O seu último pagamento não foi processado. Atualize o seu método de pagamento para manter o seu plano.",
     payment_past_due_message_days:
@@ -1711,7 +1711,7 @@ export const pt = {
     verify_setup: "Verificar configuração",
     share_aster_mail_label: "Partilhar o Aster Mail",
     more_actions: "Mais ações",
-    compose_email_label: "Escrever e-mail",
+    compose_email_label: "Compor e-mail",
     open_menu_label: "Abrir menu",
     edit_contact: "Editar contacto",
     new_contact: "Novo contacto",
@@ -2108,7 +2108,7 @@ export const pt = {
     recovery_reminder_later: "Mais tarde",
     recovery_codes_reminder_title: "Guarda os teus códigos de recuperação",
     recovery_codes_reminder_body:
-      "A Aster cifra o teu correio com a tua palavra-passe, por isso ninguém a pode repor por ti. Os códigos de recuperação são a única forma de voltares ao teu correio cifrado.",
+      "A Aster encripta o teu correio com a tua palavra-passe, por isso ninguém a pode repor por ti. Os códigos de recuperação são a única forma de voltares ao teu correio encriptado.",
     recovery_codes_reminder_action: "Obter códigos de recuperação",
     recovery_codes_low_reminder_title:
       "Restam-te poucos códigos de recuperação",
@@ -2538,7 +2538,7 @@ export const pt = {
     notifications_denied_help:
       "As notificações estão bloqueadas pelo navegador. Ative-as nas definições do site do navegador para as ligar.",
     preferences: "Preferências",
-    compose: "Escrever",
+    compose: "Compor",
     templates: "Modelos",
     feedback: "Comentários",
     feedback_description: "Diga-nos como podemos melhorar",
@@ -2871,7 +2871,7 @@ export const pt = {
       "Guardar anexos no armazenamento IPFS privado do Aster",
     storage_format_title: "Formato de armazenamento",
     storage_format_description:
-      "Escolha onde os seus ficheiros cifrados e conteúdo estático são armazenados.",
+      "Escolha onde os seus ficheiros encriptados e conteúdo estático são armazenados.",
     storage_format_aster_server: "Servidor Aster",
     storage_format_decentralized_ipfs: "IPFS privado",
     storage_format_ipfs_confirm_title: "Mudar para armazenamento IPFS",
@@ -3283,7 +3283,7 @@ export const pt = {
     prefer_plain_text_label: "Preferir texto simples",
     prefer_plain_text_description:
       "Quando o remetente inclui uma versão em texto simples, abre-a em vez da versão HTML. Os e-mails sem essa versão são apresentados normalmente.",
-    plain_text_compose_label: "Escrever em texto simples",
+    plain_text_compose_label: "Compor em texto simples",
     plain_text_compose_description:
       "As novas mensagens, respostas e reencaminhamentos começam em texto simples. Pode mudar cada mensagem na barra de ferramentas.",
     images_section_title: "Imagens",
@@ -7016,7 +7016,7 @@ export const pt = {
     signature_auto_description:
       "A sua assinatura predefinida será adicionada automaticamente aos novos e-mails.",
     signature_manual_description:
-      "Pode inserir manualmente uma assinatura ao redigir e-mails.",
+      "Pode inserir manualmente uma assinatura ao compor e-mails.",
     your_signatures: "As suas assinaturas ({{count}})",
     add_signature: "Adicionar assinatura",
     signature_name: "Nome da assinatura",
@@ -8323,20 +8323,20 @@ export const pt = {
     ghost_aliases_description:
       "Aliases descartáveis criados através do Modo Ghost. O seu endereço real permanece oculto.",
     ghost_aliases_send_explanation:
-      "Crie um endereço de envio temporário em Escrever para manter o seu endereço principal privado.",
+      "Crie um endereço de envio temporário em Compor para manter o seu endereço principal privado.",
     ghost_aliases_receive_explanation:
       "Respostas e conversas contínuas são permitidas. Para correio apenas de entrada, utilize antes aliases normais.",
     ghost_aliases_policy_explanation:
       "É responsável pelos aliases que cria. O Aster pode investigar abusos e restringir contas de acordo com os seus termos.",
     ghost_aliases_empty:
-      "Ainda não há aliases ghost. Use o Modo Ghost ao redigir para criar um.",
+      "Ainda não há aliases ghost. Use o Modo Ghost ao compor uma mensagem para criar um.",
     ghost_alias_active: "Ativo",
     ghost_alias_expires_in: "Expira em {{days}} dia(s)",
     ghost_alias_extend: "Estender",
     ghost_alias_expire_now: "Expirar",
     ghost_alias_expired_grace: "Expirado (período de carência)",
     ghost_alias_grace_until: "Carência até {{date}}",
-    ghost_aliases_compose_cta: "Redigir com o modo ghost",
+    ghost_aliases_compose_cta: "Compor com o modo ghost",
     ghost_alias_max_extension_toast:
       "Este alias ghost já atingiu a sua vida útil máxima de 90 dias e não pode ser estendido.",
     ghost_alias_expire_confirm_title: "Expirar este alias fantasma?",
@@ -9113,7 +9113,7 @@ export const pt = {
     scheduled: "Agendados",
     snoozed: "Adiados",
     all_mail: "Todos os e-mails",
-    compose: "Redigir",
+    compose: "Compor",
     primary: "Principal",
     social: "Redes sociais",
     promotions: "Promoções",
@@ -9210,10 +9210,10 @@ export const pt = {
     cancel_sending: "Cancelar envio de e-mail",
     send_immediately: "Enviar e-mail imediatamente",
     new_message: "Nova mensagem",
-    expand_compose: "Expandir janela de redação",
-    minimize_compose: "Minimizar janela de redação",
-    resize_compose: "Redimensionar janela de redação",
-    close_compose: "Fechar janela de redação",
+    expand_compose: "Expandir janela de composição",
+    minimize_compose: "Minimizar janela de composição",
+    resize_compose: "Redimensionar janela de composição",
+    close_compose: "Fechar janela de composição",
     enter_fullscreen: "Entrar em ecrã inteiro",
     exit_fullscreen: "Sair do ecrã inteiro",
     draft: "Rascunho",
@@ -9348,7 +9348,7 @@ export const pt = {
       "Os itens no Lixo serão eliminados automaticamente após {{ days }} dias (definido pelo administrador da família).",
     spam_auto_delete_notice_family:
       "Os itens no spam serão eliminados automaticamente após {{ days }} dias (definido pelo administrador da família).",
-    compose_email: "Redigir e-mail",
+    compose_email: "Compor e-mail",
     one_hour_option: "1 hora",
     twenty_four_hours_option: "24 horas",
     seven_days_option: "7 dias",
@@ -9807,7 +9807,7 @@ export const pt = {
     shortcut_close_back: "Fechar / voltar à lista",
     shortcut_delete_trash: "Eliminar / Lixo",
     shortcut_star_unstar: "Marcar / desmarcar com estrela",
-    shortcut_compose_new: "Redigir novo e-mail",
+    shortcut_compose_new: "Compor novo e-mail",
     shortcut_search: "Pesquisar",
     shortcut_command_palette: "Paleta de comandos",
     shortcut_show_shortcuts: "Mostrar atalhos",
@@ -12055,7 +12055,7 @@ export const pt = {
       "Não foi possível contar os eventos deste calendário. Tente novamente.",
     tour_welcome_title: "Bem-vindo ao Aster Calendar",
     tour_welcome_description:
-      "Os seus eventos são cifrados neste dispositivo antes de o deixarem. Esta breve visita mostra-lhe onde está tudo.",
+      "Os seus eventos são encriptados neste dispositivo antes de o deixarem. Esta breve visita mostra-lhe onde está tudo.",
     tour_create_title: "Criar um evento",
     tour_create_description:
       "Clique em Criar para adicionar um evento ou uma tarefa. Também pode premir C ou arrastar na grelha horária para escolher uma hora.",
@@ -12088,7 +12088,7 @@ export const pt = {
     invite_added_toast: "Adicionado ao seu calendário",
     invite_declined_toast: "Você recusou este convite",
     invite_save_failed: "Não foi possível salvar no seu calendário",
-    invite_saved_locally: "Salvo no seu calendário criptografado",
+    invite_saved_locally: "Guardado no seu calendário encriptado",
     calendar: "Calendário",
     month: "Mês",
     week: "Semana",
@@ -12109,7 +12109,7 @@ export const pt = {
     search_operator_hint:
       'Use -palavra para excluir, "aspas" para uma frase, after:2026-01-31',
     only_you_can_read_calendar:
-      "Só você pode ler seu calendário. Os eventos são criptografados no seu dispositivo antes de saírem dele.",
+      "Só você pode ler o seu calendário. Os eventos são encriptados no seu dispositivo antes de saírem dele.",
     all_day: "Dia inteiro",
     more_events: "+{{count}} mais",
     a11y_event_moved: "{{title}} movido para {{date}}, {{time}}",
@@ -12658,7 +12658,8 @@ export const pt = {
     create_menu_options: "Mais opções de criação",
     settings_import_export: "Importar e exportar",
     settings_export_title: "Exportar eventos",
-    settings_export_desc: "Baixe todos os eventos visíveis como arquivo .ics",
+    settings_export_desc:
+      "Transfira todos os eventos visíveis como ficheiro .ics",
     settings_export_button: "Exportar .ics",
     settings_export_empty: "Não há eventos para exportar",
     settings_export_done: "{{count}} eventos exportados",
@@ -12838,7 +12839,7 @@ export const pt = {
     ie_help_step_3:
       "If the download is a .zip file, open it first, then choose the .ics file inside.",
     ie_export_desc:
-      "Download your events as a standard .ics file that other calendar apps can open.",
+      "Transfira os seus eventos como um ficheiro .ics padrão que outras aplicações de calendário conseguem abrir.",
     ie_export_scope: "Calendars to export",
     ie_export_note:
       "Aster creates the file on this device. Once you save it, the file isn't encrypted, so store it somewhere you trust.",
@@ -12998,7 +12999,7 @@ export const pt = {
     checkup: "Verificação",
     children: "Crianças",
     code: "Código",
-    composing_and_replies: "Redação e respostas",
+    composing_and_replies: "Composição e respostas",
     configuration: "Configuração",
     confirmations: "Confirmações",
     connect_apple_mail: "Ligar o Apple Mail",
