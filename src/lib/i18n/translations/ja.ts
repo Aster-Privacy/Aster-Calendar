@@ -8070,7 +8070,8 @@ export const ja = {
       "使用済みのゴーストエイリアス {{current}} / {{max}}",
     ghost_aliases_description:
       "ゴーストモードで作成した使い捨てエイリアスです。本当のアドレスは非表示のままです。",
-    ghost_aliases_send_explanation: "作成画面で一時的な送信用アドレスを作成し、メインアドレスを非公開に保てます。",
+    ghost_aliases_send_explanation:
+      "作成画面で一時的な送信用アドレスを作成し、メインアドレスを非公開に保てます。",
     ghost_aliases_receive_explanation:
       "返信や継続的なやり取りも可能です。受信専用のメールには、通常のエイリアスを使用してください。",
     ghost_aliases_policy_explanation:
@@ -8599,7 +8600,8 @@ export const ja = {
     sending_blocks_update_failed:
       "このアドレスの送信設定を更新できませんでした。もう一度お試しください。",
     sending_blocks_primary_label: "メインアドレス",
-    sending_blocks_primary_always_enabled: "メインアドレスでは常に送信が有効です。",
+    sending_blocks_primary_always_enabled:
+      "メインアドレスでは常に送信が有効です。",
     sending_blocks_all_disabled:
       "すべてのアドレスで送信がオフになっているため、メールを送信できません。メールを送信するには、少なくとも 1 つのアドレスで送信をオンにしてください。",
     alias_tab_preferences: "設定",

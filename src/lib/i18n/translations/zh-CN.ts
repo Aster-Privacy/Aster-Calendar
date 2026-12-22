@@ -7322,8 +7322,10 @@ export const zh_CN = {
     ghost_aliases_usage_tip: "已使用幽灵别名 {{current}}/{{max}}",
     ghost_aliases_description:
       "用于发送邮件的一次性匿名地址，将在指定天数后过期",
-    ghost_aliases_send_explanation: "在写邮件中创建临时发件地址，以保护你的主地址隐私。",
-    ghost_aliases_receive_explanation: "可以接收回复并持续对话。如果只需要接收邮件，请改用普通别名。",
+    ghost_aliases_send_explanation:
+      "在写邮件中创建临时发件地址，以保护你的主地址隐私。",
+    ghost_aliases_receive_explanation:
+      "可以接收回复并持续对话。如果只需要接收邮件，请改用普通别名。",
     ghost_aliases_policy_explanation:
       "你需要对自己创建的别名负责。Aster 可能会调查滥用行为，并根据其条款限制账户。",
     ghost_aliases_empty: "暂无幽灵别名。撰写邮件时使用幽灵模式即可创建。",

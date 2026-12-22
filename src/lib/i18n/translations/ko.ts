@@ -5931,7 +5931,8 @@ export const ko = {
     verify_identity_export: "개인 키를 내보내려면 본인 확인이 필요합니다",
     export_private_key_warning:
       "파일을 안전한 곳에 보관하고 절대 공유하지 마세요. 파일을 가진 사람은 누구나 메일을 읽을 수 있습니다.",
-    export_private_key_confirm: "위험을 이해하며 개인 키를 안전하게 보관하겠습니다.",
+    export_private_key_confirm:
+      "위험을 이해하며 개인 키를 안전하게 보관하겠습니다.",
     export_two_factor_hint:
       "계정에 2단계 인증이 설정되어 있습니다. 계속하려면 인증 앱의 현재 코드를 입력하세요.",
     two_fa_code_label: "2FA 코드",
@@ -7919,7 +7920,8 @@ export const ko = {
     ghost_aliases_this_month: "이번 달 {{ count }}개",
     ghost_aliases_usage_tip: "사용한 고스트 별칭 {{current}}/{{max}}개",
     ghost_aliases_description: "실제 주소를 숨기는 일회용 이메일 별칭입니다.",
-    ghost_aliases_send_explanation: "작성 화면에서 임시 발신 주소를 만들어 기본 주소를 비공개로 유지하세요.",
+    ghost_aliases_send_explanation:
+      "작성 화면에서 임시 발신 주소를 만들어 기본 주소를 비공개로 유지하세요.",
     ghost_aliases_receive_explanation:
       "답장과 계속되는 대화도 가능합니다. 수신 전용 메일에는 일반 별칭을 사용하세요.",
     ghost_aliases_policy_explanation:
@@ -8433,7 +8435,8 @@ export const ko = {
     sending_blocks_update_failed:
       "이 주소의 보내기 설정을 업데이트하지 못했습니다. 다시 시도하세요.",
     sending_blocks_primary_label: "기본 주소",
-    sending_blocks_primary_always_enabled: "기본 주소에서는 항상 보내기가 활성화되어 있습니다.",
+    sending_blocks_primary_always_enabled:
+      "기본 주소에서는 항상 보내기가 활성화되어 있습니다.",
     sending_blocks_all_disabled:
       "모든 주소에서 보내기가 꺼져 있어 메일을 보낼 수 없습니다. 메일을 보내려면 하나 이상의 주소에서 보내기를 켜세요.",
     alias_tab_preferences: "환경설정",
