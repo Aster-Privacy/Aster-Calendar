@@ -30,6 +30,7 @@ export interface RatchetRecipientData {
   };
   ciphertext: string;
   nonce: string;
+  kc?: string;
   pq_ciphertext?: string;
   pq_key_id?: number;
   x3dh_v?: number;

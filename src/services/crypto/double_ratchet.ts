@@ -19,6 +19,10 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { array_to_base64, base64_to_array } from "./base64";
+import {
+  assert_key_commitment,
+  derive_key_commitment,
+} from "./ratchet_key_commitment";
 
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
 import { HASH_ALG } from "@/services/crypto/constants";
@@ -95,6 +99,7 @@ interface EncryptedMessage {
   header: MessageHeader;
   ciphertext: string;
   nonce: string;
+  kc?: string;
 }
 
 const RATCHET_HEADER_AD_PREFIX = new TextEncoder().encode(
@@ -337,7 +342,12 @@ async function decrypt_with_key(
   nonce: Uint8Array,
   message_key: Uint8Array,
   associated_data: Uint8Array | null,
+  commitment: unknown,
 ): Promise<Uint8Array> {
+  if (commitment !== undefined && commitment !== null) {
+    await assert_key_commitment(message_key, commitment);
+  }
+
   const key = await crypto.subtle.importKey(
     "raw",
     message_key,
@@ -479,6 +489,8 @@ export class DoubleRatchet {
       ad,
     );
 
+    const kc = await derive_key_commitment(message_key);
+
     this.state.chain_key_send = array_to_base64(new_chain_key);
     this.state.send_message_number++;
     this.state.dirty_since_sync = true;
@@ -491,6 +503,7 @@ export class DoubleRatchet {
         header,
         ciphertext: array_to_base64(ciphertext),
         nonce: array_to_base64(nonce),
+        kc,
       },
       message_key,
     };
@@ -512,6 +525,7 @@ export class DoubleRatchet {
       base64_to_array(message.nonce),
       message_key,
       ad,
+      message.kc,
     );
 
     return new TextDecoder().decode(plaintext_bytes);
@@ -581,6 +595,7 @@ export class DoubleRatchet {
         nonce,
         message_key,
         ad,
+        message.kc,
       );
     } catch (error) {
       zero_uint8_array(chain_key);
@@ -635,6 +650,7 @@ export class DoubleRatchet {
         nonce,
         message_key,
         ad,
+        message.kc,
       );
     } catch {
       zero_uint8_array(message_key);
