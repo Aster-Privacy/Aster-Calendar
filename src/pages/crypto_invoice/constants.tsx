@@ -18,10 +18,11 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { marketing_url } from "@/lib/site_hosts";
 
 export type LoadState = "loading" | "ready" | "not_found" | "unavailable";
 
-export const HELP_CENTER_URL = "https://astermail.org/help";
+export const HELP_CENTER_URL = marketing_url("/help");
 export const POLL_INTERVAL_MS = 6_000;
 export const MAX_POLL_INTERVAL_MS = 60_000;
 export const MAX_CONSECUTIVE_FAILURES = 5;

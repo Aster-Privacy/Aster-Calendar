@@ -29,13 +29,14 @@ import { app_locale } from "@/utils/date_format";
 import { ProfileAvatar } from "@/components/ui/profile_avatar";
 import { WorkspaceSwitcher } from "@/components/layout/workspace_switcher";
 import { use_primary_identity } from "@/lib/primary_identity";
+import { marketing_url } from "@/lib/site_hosts";
 import { WarningIcon } from "@/components/auth/auth_styles";
 import { show_toast } from "@/components/toast/simple_toast";
 import { export_calendar_events } from "@/services/calendar/calendar_export";
 
 export const ACCOUNT_SUSPENDED_EVENT = "aster:account-suspended";
-const TERMS_URL = "https://astermail.org/terms";
-const APPEAL_URL = "https://astermail.org/appeal";
+const TERMS_URL = marketing_url("/terms");
+const APPEAL_URL = marketing_url("/appeal");
 
 interface AccountStatus {
   status: string;

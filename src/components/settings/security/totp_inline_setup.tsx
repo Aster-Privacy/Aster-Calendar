@@ -43,6 +43,7 @@ import {
   type StepUpCredentials,
 } from "@/services/api/step_up";
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url } from "@/lib/site_hosts";
 import { Spinner } from "@/components/ui/spinner";
 import calendar_logo_url from "@/assets/app_icons/calendar.png";
 import { copy_text } from "@/utils/copy_text";
@@ -200,7 +201,9 @@ export function TotpInlineSetup({
           </p>
           <a
             className="flex items-center gap-1 text-xs font-medium text-txt-muted hover:text-txt-primary transition-colors flex-shrink-0"
-            href="https://astermail.org/blog/how-to-set-up-two-factor-authentication"
+            href={marketing_url(
+              "/blog/how-to-set-up-two-factor-authentication",
+            )}
             rel="noopener noreferrer"
             target="_blank"
           >

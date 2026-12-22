@@ -35,6 +35,7 @@ import {
 import { use_auth } from "@/contexts/auth/use_auth_hook";
 import { use_i18n } from "@/lib/i18n/context";
 import { format_bytes } from "@/lib/utils";
+import { marketing_url } from "@/lib/site_hosts";
 import { ButtonSpinner, Spinner } from "@/components/ui/spinner";
 import { Logo } from "@/components/auth/auth_styles";
 
@@ -346,7 +347,7 @@ export default function JoinFamilyPage() {
           {t("settings.family_join_terms_prefix")}{" "}
           <a
             className="underline"
-            href="https://astermail.org/terms"
+            href={marketing_url("/terms")}
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -355,7 +356,7 @@ export default function JoinFamilyPage() {
           {t("settings.family_join_terms_and")}{" "}
           <a
             className="underline"
-            href="https://astermail.org/privacy"
+            href={marketing_url("/privacy")}
             rel="noopener noreferrer"
             target="_blank"
           >

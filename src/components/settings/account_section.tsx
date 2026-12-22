@@ -112,6 +112,7 @@ import { plan_settled } from "@/components/settings/plan_gate";
 import { open_profile_picture_dialog } from "@/stores/profile_picture_dialog_store";
 import { is_onion_host } from "@/lib/onion_host";
 import { SETTINGS_ANCHORS } from "@/lib/settings_links";
+import { marketing_url } from "@/lib/site_hosts";
 import { show_plan_limit_upgrade } from "@/stores/upgrade_store";
 import { app_locale } from "@/utils/date_format";
 import { is_composing } from "@/utils/ime";
@@ -1047,7 +1048,7 @@ export function AccountSection() {
               {t("common.inactivity_window")}
               <InfoPopover
                 description={inactivity_window_info_description}
-                learn_more_url="https://astermail.org/terms#section-9"
+                learn_more_url={marketing_url("/terms#section-9")}
                 title={t("common.inactivity_window_info_title")}
               />
             </span>

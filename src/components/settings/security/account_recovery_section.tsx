@@ -30,6 +30,7 @@ import { Badge, Button, Island, IslandRow, IslandSection } from "@aster/ui";
 import { RecoverDataModal } from "@/components/common/recover_data_modal";
 import { use_auth } from "@/contexts/auth_context";
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url } from "@/lib/site_hosts";
 import { SETTINGS_ANCHORS } from "@/lib/settings_links";
 import {
   get_codes_status,
@@ -136,7 +137,7 @@ export function AccountRecoverySection({
               {t("settings.recovery_status_protected")}
               <InfoPopover
                 description={t("settings.recovery_status_protected_desc")}
-                learn_more_url="https://astermail.org/help"
+                learn_more_url={marketing_url("/help")}
                 title={t("settings.recovery_status_protected")}
               />
             </span>

@@ -39,6 +39,7 @@ const {
 } = await import("@/services/calendar/email_reminder_sync");
 const { email_reminder_key } =
   await import("@/services/calendar/email_reminders");
+const { calendar_web_origin } = await import("@/lib/site_hosts");
 
 const SALT = "0123456789abcdef0123456789abcdef";
 const NOW = Date.parse("2026-03-01T08:00:00.000Z");
@@ -296,5 +297,19 @@ describe("message", () => {
     );
     expect(message.body).toContain("calendar.invite_body_where");
     expect(message.body).not.toContain("<Planning>");
+  });
+
+  it("links to the calendar host the page runs on", () => {
+    const message = compose_email_reminder(
+      make_event({ title: "Planning" }),
+      t as Parameters<typeof compose_email_reminder>[1],
+      "en",
+      calendar_web_origin("calendar.aster.me"),
+    );
+
+    expect(message.body).toContain(
+      'href="https://calendar.aster.me/?event=evt-1&amp;date=2026-03-04"',
+    );
+    expect(message.body).not.toContain("astermail.org");
   });
 });

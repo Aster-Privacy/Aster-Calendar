@@ -23,6 +23,7 @@ import { CircleStackIcon } from "@heroicons/react/24/solid";
 import { Button, Island, IslandSection, SelectionMark } from "@aster/ui";
 
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url } from "@/lib/site_hosts";
 import { InfoPopover } from "@/components/ui/info_popover";
 import {
   Modal,
@@ -89,7 +90,9 @@ export function StorageFormatPicker({
         <InfoPopover
           description={t("settings.info_storage_format_description")}
           learn_more_label={t("common.learn_more")}
-          learn_more_url="https://astermail.org/blog/how-our-decentralized-storage-works/"
+          learn_more_url={marketing_url(
+            "/blog/how-our-decentralized-storage-works/",
+          )}
           title={t("settings.info_storage_format_title")}
         />
       }

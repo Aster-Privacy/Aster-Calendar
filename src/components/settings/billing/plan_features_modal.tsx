@@ -35,9 +35,10 @@ import {
   ModalTitle,
 } from "@/components/ui/modal";
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url } from "@/lib/site_hosts";
 import { open_external } from "@/utils/open_link";
 
-const PRICING_COMPARISON_URL = "https://astermail.org/pricing#comparison";
+const PRICING_COMPARISON_URL = marketing_url("/pricing#comparison");
 
 interface plan_features_modal_props {
   is_open: boolean;
