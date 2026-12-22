@@ -26,13 +26,12 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import {
   CameraIcon,
   CheckCircleIcon,
-  ChevronDownIcon,
   ClipboardIcon,
   ExclamationCircleIcon,
   LockClosedIcon,
   PencilSquareIcon,
-  SparklesIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
+import { ChevronDownIcon } from "@heroicons/react/16/solid";
 import { Island, IslandRow, IslandSection, IslandSections } from "@aster/ui";
 
 import { StepUpModal } from "./step_up_modal";
@@ -113,10 +112,7 @@ import { plan_settled } from "@/components/settings/plan_gate";
 import { open_profile_picture_dialog } from "@/stores/profile_picture_dialog_store";
 import { is_onion_host } from "@/lib/onion_host";
 import { SETTINGS_ANCHORS } from "@/lib/settings_links";
-import {
-  show_plan_limit_upgrade,
-  show_upgrade_plans,
-} from "@/stores/upgrade_store";
+import { show_plan_limit_upgrade } from "@/stores/upgrade_store";
 import { app_locale } from "@/utils/date_format";
 import { is_composing } from "@/utils/ime";
 import { MAX_DISPLAY_NAME_LENGTH } from "@/services/sanitize";
@@ -215,28 +211,25 @@ function FreePlanBanner({ plan_code }: { plan_code: string | null }) {
   if (is_onion_host() || plan_code !== "free") return null;
 
   return (
-    <Island padding="md" tone="accent">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <span className="hidden h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-[var(--accent-fg)] sm:flex">
-          <SparklesIcon className="h-5 w-5" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-semibold leading-5 text-txt-primary">
-            {t("settings.free_plan_banner_title")}
-          </p>
-          <p className="mt-0.5 text-[13px] leading-5 text-txt-secondary">
-            {t("settings.free_plan_description")}
-          </p>
-        </div>
-        <Button
-          className="flex-shrink-0"
-          size="md"
-          variant="depth"
-          onClick={() => show_upgrade_plans()}
-        >
-          {t("settings.upgrade_view_plans")}
-        </Button>
-      </div>
+    <Island className="free_plan_banner" padding="none" tone="accent">
+      <IslandRow
+        description={t("settings.free_plan_description")}
+        label={t("settings.free_plan_banner_title")}
+        layout="stacked"
+        trailing={
+          <Button
+            size="sm"
+            variant="depth"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent("navigate-settings", { detail: "billing" }),
+              )
+            }
+          >
+            {t("settings.upgrade_view_plans")}
+          </Button>
+        }
+      />
     </Island>
   );
 }
@@ -936,10 +929,22 @@ export function AccountSection() {
                   description={t("badges.show_on_profile_description")}
                   label={t("badges.show_on_profile")}
                   toggle={{
+                    size: "lg",
                     checked: badge_prefs.show_badge_profile,
                     aria_label: t("badges.show_on_profile"),
                     on_change: (v) =>
                       persist_badge_prefs({ show_badge_profile: v }),
+                  }}
+                />
+                <IslandRow
+                  description={t("badges.show_in_signature_description")}
+                  label={t("badges.show_in_signature")}
+                  toggle={{
+                    size: "lg",
+                    checked: badge_prefs.show_badge_signature,
+                    aria_label: t("badges.show_in_signature"),
+                    on_change: (v) =>
+                      persist_badge_prefs({ show_badge_signature: v }),
                   }}
                 />
               </>
@@ -1019,6 +1024,20 @@ export function AccountSection() {
             </div>
           }
         />
+
+        {!recovery.exists && (
+          <IslandRow
+            description={t("common.recovery_email_reminder_description")}
+            label={t("common.recovery_email_reminder")}
+            toggle={{
+              size: "lg",
+              checked: !preferences.hide_recovery_email_reminder,
+              aria_label: t("common.recovery_email_reminder"),
+              on_change: (v) =>
+                update_preference("hide_recovery_email_reminder", !v, true),
+            }}
+          />
+        )}
 
         <IslandRow
           className="settings_row_wrap_narrow"

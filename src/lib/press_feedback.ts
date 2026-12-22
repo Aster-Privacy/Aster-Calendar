@@ -35,6 +35,9 @@ const RIPPLE_PROPERTIES = [
   "--aster-ripple-to-x",
   "--aster-ripple-to-y",
   "--aster-ripple-to-r",
+  "--aster-ripple-dx",
+  "--aster-ripple-dy",
+  "--aster-ripple-scale",
 ] as const;
 
 const OVERLAY_CLASS = "aster_press_overlay";
@@ -57,11 +60,24 @@ const INTERACTIVE_SELECTOR = [
   "[data-pressable]",
 ].join(",");
 
+export const RIPPLE_ATTRIBUTE = "data-ripple";
+export const RIPPLE_ROW_ATTRIBUTE = "data-ripple-row";
+export const ROW_PRIMARY_ATTRIBUTE = "data-row-primary";
+
+const RIPPLE_SELECTOR = [
+  `[${RIPPLE_ATTRIBUTE}]`,
+  `[${RIPPLE_ROW_ATTRIBUTE}]`,
+  ".aster_btn_primary",
+  ".aster_btn_destructive",
+  ".aster_btn_depth",
+  ".aster_btn_depth_destructive",
+].join(",");
+
 const EDITABLE_SELECTOR =
   'input, textarea, select, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]';
 
 const DISABLED_SELECTOR =
-  ':disabled, [aria-disabled="true"], [data-disabled], [data-no-press]';
+  ':disabled, [aria-disabled="true"], [data-disabled], [data-no-press], .account_menu_surface, .account_avatar_button';
 
 const SELECTABLE_SELECTOR = "[data-selectable], .select-text";
 
@@ -162,12 +178,12 @@ function find_pointer_cursor_host(start: Element): HTMLElement | null {
   return null;
 }
 
-export function find_press_target(
+export function find_interactive_target(
   start: EventTarget | null,
 ): HTMLElement | null {
   if (!(start instanceof Element)) return null;
   if (start.closest(EDITABLE_SELECTOR)) return null;
-  const matched = start.closest(INTERACTIVE_SELECTOR);
+  const matched = start.closest(`${INTERACTIVE_SELECTOR},${RIPPLE_SELECTOR}`);
   const target =
     matched instanceof HTMLElement ? matched : find_pointer_cursor_host(start);
 
@@ -178,6 +194,25 @@ export function find_press_target(
   if (target.matches('a[href], [role="link"]') && is_inline_text(target)) {
     return null;
   }
+
+  return target;
+}
+
+export function find_press_target(
+  start: EventTarget | null,
+): HTMLElement | null {
+  const target = find_interactive_target(start);
+
+  if (!target) return null;
+  if (target.hasAttribute(ROW_PRIMARY_ATTRIBUTE)) {
+    const row = target.closest(`[${RIPPLE_ROW_ATTRIBUTE}]`);
+
+    return row instanceof HTMLElement ? row : null;
+  }
+  if (!target.matches(RIPPLE_SELECTOR)) return null;
+  const skip = start instanceof Element ? start.closest(SKIP_SELECTOR) : null;
+
+  if (skip && target.contains(skip)) return null;
 
   return target;
 }
@@ -259,18 +294,40 @@ export function ripple_geometry(
   };
 }
 
+export interface RippleMotion {
+  dx: number;
+  dy: number;
+  scale: number;
+}
+
+export function ripple_motion(geometry: RippleGeometry): RippleMotion {
+  return {
+    dx: geometry.from_x - geometry.to_x,
+    dy: geometry.from_y - geometry.to_y,
+    scale: geometry.to_r > 0 ? geometry.from_r / geometry.to_r : 1,
+  };
+}
+
+function round_tenth(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
 function apply_ripple(el: HTMLElement, geometry: RippleGeometry): void {
+  const motion = ripple_motion(geometry);
   const values = [
-    geometry.from_x,
-    geometry.from_y,
-    geometry.from_r,
-    geometry.to_x,
-    geometry.to_y,
-    geometry.to_r,
+    `${round_tenth(geometry.from_x)}px`,
+    `${round_tenth(geometry.from_y)}px`,
+    `${round_tenth(geometry.from_r)}px`,
+    `${round_tenth(geometry.to_x)}px`,
+    `${round_tenth(geometry.to_y)}px`,
+    `${round_tenth(geometry.to_r)}px`,
+    `${round_tenth(motion.dx)}px`,
+    `${round_tenth(motion.dy)}px`,
+    `${Math.round(motion.scale * 1000) / 1000}`,
   ];
 
   RIPPLE_PROPERTIES.forEach((name, index) => {
-    el.style.setProperty(name, `${Math.round(values[index] * 10) / 10}px`);
+    el.style.setProperty(name, values[index]);
   });
 }
 
@@ -298,6 +355,9 @@ export function start_press_feedback(): () => void {
   let overlay_rect: DOMRect | null = null;
   let overlay_opacity = 1;
   let watch_frame: number | null = null;
+  let size_frame: number | null = null;
+  let ripple_size: { width: number; height: number } | null = null;
+  let press_share: { x: number; y: number } | null = null;
 
   const get_overlay = (): HTMLElement => {
     if (overlay && overlay.isConnected) return overlay;
@@ -339,6 +399,14 @@ export function start_press_feedback(): () => void {
     const rect = owner.getBoundingClientRect();
 
     if (rect.width === 0 || rect.height === 0) return true;
+    // A portaled ripple must never paint over a surface that now covers its owner.
+    if (typeof document.elementFromPoint === "function") {
+      const hit = document.elementFromPoint(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+      );
+      if (hit && hit !== owner && !owner.contains(hit)) return true;
+    }
     if (overlay_rect) {
       const center_dx =
         rect.left +
@@ -366,10 +434,14 @@ export function start_press_feedback(): () => void {
     if (!overlay) return;
     const rect = owner.getBoundingClientRect();
 
-    overlay.style.left = `${rect.left}px`;
-    overlay.style.top = `${rect.top}px`;
-    overlay.style.width = `${rect.width}px`;
-    overlay.style.height = `${rect.height}px`;
+    if (overlay.style.left !== `${rect.left}px`)
+      overlay.style.left = `${rect.left}px`;
+    if (overlay.style.top !== `${rect.top}px`)
+      overlay.style.top = `${rect.top}px`;
+    if (overlay.style.width !== `${rect.width}px`)
+      overlay.style.width = `${rect.width}px`;
+    if (overlay.style.height !== `${rect.height}px`)
+      overlay.style.height = `${rect.height}px`;
   };
 
   const guard_overlay = (): boolean => {
@@ -387,7 +459,56 @@ export function start_press_feedback(): () => void {
     watch_frame = requestAnimationFrame(watch_overlay);
   };
 
+  const stop_size_watch = () => {
+    if (size_frame !== null) cancelAnimationFrame(size_frame);
+    size_frame = null;
+  };
+
+  const refit_ripple = (el: HTMLElement) => {
+    if (!ripple_size) return;
+    const rect = el.getBoundingClientRect();
+
+    if (rect.width === 0 || rect.height === 0) return;
+    if (
+      Math.abs(rect.width - ripple_size.width) < 0.5 &&
+      Math.abs(rect.height - ripple_size.height) < 0.5
+    ) {
+      return;
+    }
+    ripple_size = { width: rect.width, height: rect.height };
+    const geometry = ripple_geometry(
+      rect.width,
+      rect.height,
+      press_share ? press_share.x * rect.width : null,
+      press_share ? press_share.y * rect.height : null,
+    );
+
+    apply_ripple(overlay_owner === el && overlay ? overlay : el, geometry);
+  };
+
+  const watch_size = () => {
+    size_frame = null;
+    const el = current;
+
+    if (!el || !el.hasAttribute(PRESS_ATTRIBUTE)) return;
+    if (!el.isConnected || !el.matches(RIPPLE_SELECTOR)) {
+      clear_timers();
+      is_down = false;
+      clear_element(el);
+      current = null;
+
+      return;
+    }
+    refit_ripple(el);
+    size_frame = requestAnimationFrame(watch_size);
+  };
+
   const clear_element = (el: HTMLElement) => {
+    if (el === current) {
+      stop_size_watch();
+      ripple_size = null;
+      press_share = null;
+    }
     el.removeAttribute(PRESS_ATTRIBUTE);
     el.removeAttribute(PRESS_MODE_ATTRIBUTE);
     el.removeAttribute(PRESS_WAVE_ATTRIBUTE);
@@ -406,8 +527,10 @@ export function start_press_feedback(): () => void {
     clear_timers();
     pending_touch = null;
     if (current && current !== el) clear_element(current);
-    clear_element(el);
-    const mode = pick_press_mode(el);
+    if (el.hasAttribute(PRESS_ATTRIBUTE)) clear_element(el);
+    const mode = el.classList.contains("mail_row")
+      ? "tint"
+      : pick_press_mode(el);
     const rect = el.getBoundingClientRect();
     const geometry = ripple_geometry(
       rect.width,
@@ -444,6 +567,17 @@ export function start_press_feedback(): () => void {
     el.setAttribute(PRESS_WAVE_ATTRIBUTE, wave_name);
     set_state(el, "down");
     current = el;
+    ripple_size = { width: rect.width, height: rect.height };
+    press_share =
+      point && rect.width > 0 && rect.height > 0
+        ? {
+            x: (point.x - rect.left) / rect.width,
+            y: (point.y - rect.top) / rect.height,
+          }
+        : null;
+    stop_size_watch();
+    if (!el.classList.contains("mail_row"))
+      size_frame = requestAnimationFrame(watch_size);
     down_at = performance.now();
     is_down = true;
   };
@@ -535,9 +669,13 @@ export function start_press_feedback(): () => void {
   const handle_key_down = (e: KeyboardEvent) => {
     if (e.repeat) return;
     if (e.key !== "Enter" && e.key !== " ") return;
-    const target = find_press_target(document.activeElement);
+    const active = document.activeElement;
+    const target = find_press_target(active);
 
-    if (!target || target !== document.activeElement) return;
+    if (!target || !active) return;
+    if (target !== active && !active.hasAttribute(ROW_PRIMARY_ATTRIBUTE)) {
+      return;
+    }
     press(target, null);
   };
 
@@ -551,7 +689,7 @@ export function start_press_feedback(): () => void {
     if (e.target instanceof Element && e.target.closest(SELECTABLE_SELECTOR)) {
       return;
     }
-    const target = find_press_target(e.target);
+    const target = find_interactive_target(e.target);
 
     if (!target || !target.matches(INTERACTIVE_SELECTOR)) return;
     e.preventDefault();
@@ -573,9 +711,48 @@ export function start_press_feedback(): () => void {
     if (current.contains(e.target)) e.preventDefault();
   };
 
+  const handle_field_origin = (event: PointerEvent) => {
+    const target = event.target as Element | null;
+    if (!target || typeof target.closest !== "function") return;
+    const field = target.closest<HTMLElement>(
+      ".aster_input, .aster_field_shell, .aster_field_row",
+    );
+    if (!field) return;
+    const rect = field.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = ((event.clientX - rect.left) / rect.width) * 100;
+    field.style.setProperty(
+      "--aster-field-ox",
+      `${Math.min(100, Math.max(0, ratio)).toFixed(1)}%`,
+    );
+  };
+
+  const handle_selected_row_click = (event: MouseEvent) => {
+    if (event.detail === 0 || !(event.target instanceof Element)) return;
+    if (event.target.closest(INTERACTIVE_SELECTOR)) return;
+    const row = event.target.closest(".aster_island_row_pressable");
+    if (!row?.querySelector(".aster_island_toggle_stop")) return;
+    const selection = window.getSelection();
+    if (
+      !selection ||
+      selection.isCollapsed ||
+      !selection.anchorNode ||
+      !selection.focusNode
+    )
+      return;
+    if (
+      row.contains(selection.anchorNode) &&
+      row.contains(selection.focusNode)
+    ) {
+      event.stopPropagation();
+      cancel();
+    }
+  };
   const options = { capture: true, passive: true } as const;
 
+  document.addEventListener("click", handle_selected_row_click, true);
   document.addEventListener("pointerdown", handle_pointer_down, options);
+  document.addEventListener("pointerdown", handle_field_origin, options);
   document.addEventListener("pointerup", handle_pointer_up, options);
   document.addEventListener("pointermove", handle_pointer_move, options);
   document.addEventListener("scroll", handle_scroll, options);
@@ -589,7 +766,9 @@ export function start_press_feedback(): () => void {
 
   return () => {
     cancel();
+    document.removeEventListener("click", handle_selected_row_click, true);
     document.removeEventListener("pointerdown", handle_pointer_down, options);
+    document.removeEventListener("pointerdown", handle_field_origin, options);
     document.removeEventListener("pointerup", handle_pointer_up, options);
     document.removeEventListener("pointermove", handle_pointer_move, options);
     document.removeEventListener("scroll", handle_scroll, options);

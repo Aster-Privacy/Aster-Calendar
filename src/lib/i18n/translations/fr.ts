@@ -20,116 +20,176 @@
 //
 export const fr = {
   common: {
+    add_birthdays_hint:
+      "Ajoutez un anniversaire à un contact et Aster vous le rappelle avant la date.",
+    add_birthdays: "Ajouter des anniversaires",
+    birthdays_upcoming_one: "{{count}} anniversaire approche",
+    birthdays_upcoming: "{{count}} anniversaires approchent",
     merge_primary_label: "Principal",
     merge_primary_description:
       "Le contact principal garde ses informations et reçoit toutes les adresses e-mail. Les autres contacts passent à la corbeille.",
     merge_make_primary: "Définir comme principal",
-    add_group: "Ajouter un groupe",
-    add_new_group: "Nouveau groupe",
-    add_to_group: "Ajouter au groupe",
-    added_to_group: "Ajouté au groupe",
-    birthdays_upcoming: "{{count}} anniversaires approchent",
-    birthdays_upcoming_one: "{{count}} anniversaire approche",
-    bulk_create_hint:
-      "Ajoutez un contact par ligne. Pour enregistrer une adresse e-mail avec un nom, placez l’adresse entre chevrons.",
-    bulk_create_placeholder: "Ada Lovelace <ada@example.com>",
-    bulk_create_ready: "{{count}} prêts à créer",
-    change_history: "Historique des modifications",
-    change_photo: "Changer la photo",
-    checking_for_keys: "Recherche de clés…",
-    clear_selection: "Effacer la sélection",
-    contact_change_undone: "Modification annulée",
-    contact_moved_to_trash: "Contact déplacé vers la corbeille",
-    contact_restored: "Contact restauré",
-    contacts_created: "{{count}} contacts créés",
-    contacts_created_one: "{{count}} contact créé",
-    contacts_exported: "Contacts exportés",
-    contacts_merged: "Contacts fusionnés",
-    contacts_moved_to_trash: "Contacts déplacés vers la corbeille",
-    contacts_updated_stat: "Mis à jour",
-    create_contact: "Créer un contact",
-    create_multiple_contacts: "Créer plusieurs contacts",
-    delete_contacts: "Supprimer les contacts",
-    delete_group: "Supprimer le groupe",
-    deselect_contact: "Désélectionner le contact",
-    discard: "Abandonner",
-    duplicates_found: "Doublons trouvés",
-    email_group: "Écrire au groupe",
-    failed_to_add_to_group: "Impossible d’ajouter le contact au groupe.",
-    failed_to_delete_group: "Impossible de supprimer le groupe.",
-    failed_to_load_groups: "Impossible de charger vos groupes.",
-    failed_to_remove_from_group: "Impossible de retirer le contact du groupe.",
-    frequent_contacts: "Fréquents",
-    frequent_contacts_hint:
-      "Les contacts auxquels vous écrivez le plus souvent apparaissent ici.",
-    group_contact_count: "{{count}} contacts",
-    group_contact_count_one: "{{count}} contact",
-    group_created: "Groupe créé",
-    group_deleted: "Groupe supprimé",
-    group_empty_title: "Aucun contact dans ce groupe",
-    group_name: "Nom du groupe",
-    groups: "Groupes",
-    import_add_to_group: "Ajouter les contacts importés à un groupe",
-    import_clear_all: "Tout effacer",
-    import_no_group: "Aucun groupe",
-    import_search_placeholder: "Rechercher des contacts à importer",
-    import_select_all: "Tout sélectionner",
-    import_selected_count: "{{selected}} sur {{total}} sélectionnés",
-    manage_contacts: "Gérer les contacts",
-    merge: "Fusionner",
-    merge_and_fix: "Fusionner et corriger",
-    merge_keeps_this: "Conservé",
-    merged_contact_preview: "Contact fusionné",
-    no_contact_changes: "Aucune modification pour l’instant",
-    no_contacts_in_trash: "La corbeille est vide",
-    no_duplicates_found: "Aucun doublon à corriger",
-    no_email: "Aucune adresse e-mail",
-    no_frequent_contacts: "Aucun contact fréquent pour l’instant",
-    no_groups_match: "Aucun groupe ne correspond à votre recherche",
-    no_groups_yet: "Aucun groupe pour l’instant",
-    no_other_contacts: "Aucun autre contact",
-    no_published_key: "Aucune clé publiée",
+    post_quantum_unavailable_title: "Envoyer sans chiffrement post-quantique ?",
+    post_quantum_unavailable_message:
+      "{{recipients}} n’a pas encore publié de clés post-quantiques : ce message ne peut utiliser que le chiffrement de bout en bout standard. Demandez à cette personne d’ouvrir Aster ou de mettre à jour son app pour réactiver la protection post-quantique.",
+    post_quantum_send_anyway: "Envoyer quand même",
+    key_trust_change_title: "La clé de chiffrement a changé",
+    key_trust_change_message:
+      "La clé de chiffrement de {{recipients}} a changé depuis la dernière recherche. Vérifiez la nouvelle empreinte avec le destinataire par un autre canal avant d’envoyer.",
+    key_trust_change_detail:
+      "{{email}} : avant {{prior}}, maintenant {{current}}.",
+    key_trust_unconfirmed_title: "Clé de chiffrement non confirmée",
+    key_trust_unconfirmed_message:
+      "Cet appareil n'a pas confirmé la clé de chiffrement de {{recipients}}. Avant de continuer, comparez l'empreinte avec cette personne par un autre moyen.",
+    key_trust_unconfirmed_confirm: "Faire confiance à la clé",
+    key_trust_change_confirm: "Faire confiance à la nouvelle clé",
+    post_quantum_downgrade_title:
+      "Envoyer sans les clés post-quantiques attendues ?",
+    post_quantum_downgrade_message:
+      "{{recipients}} publie des clés post-quantiques, mais le jeu de clés fourni pour ce message n’en contient aucune. Cela peut venir d’un problème de serveur ou d’une altération de la recherche de clés. Pour conserver la protection post-quantique, annulez et réessayez plus tard.",
+    upgrade_tooltip:
+      "Plus de stockage et de fonctionnalités pour votre compte Aster",
+    help: "Aide",
+    removing: "Suppression...",
+    qr_code: "Code QR",
+    app_name: "Aster Mail",
+    loading: "Chargement...",
+    loading_stuck: "Cela prend plus de temps que d'habitude",
+    reload_page: "Recharger",
+    press_enter: "Appuyez sur Entrée",
+    press_enter_to_view_all: "Appuyez sur Entrée pour tout afficher",
+    save: "Enregistrer",
+    cancel: "Annuler",
+    delete: "Supprimer",
+    edit: "Modifier",
+    create: "Créer",
+    search: "Rechercher",
+    close: "Fermer",
+    confirm: "Confirmer",
+    contact_support: "Contacter l'assistance",
+    back: "Retour",
+    next: "Suivant",
+    previous: "Précédent",
+    done: "Terminé",
+    yes: "Oui",
+    no: "Non",
+    ok: "OK",
+    stop: "Arrêter",
+    retry: "Réessayer",
+    learn_more: "En savoir plus",
+    refresh: "Actualiser",
+    copy: "Copier",
+    copied: "Copié",
+    download: "Télécharger",
+    upload: "Téléverser",
+    unsupported_image_type:
+      "Ce type de fichier n'est pas pris en charge. Enregistrez l'image en PNG, JPEG, WebP ou GIF, puis réessayez.",
+    csv_too_large:
+      "Ce CSV contient plus de 10 000 lignes. Le diviser en fichiers plus petits et importer chacun les fera tous entrer.",
+    export: "Exporter",
+    import: "Importer",
+    select_all: "Tout sélectionner",
+    deselect_all: "Tout désélectionner",
+    no_results: "Aucun résultat trouvé",
+    show_more: "Afficher plus",
+    show_less: "Afficher moins",
+    contacts: "Contacts",
     security_center: "Centre de sécurité",
     open_contacts: "Ouvrir Contacts",
-    other_contacts: "Autres",
-    other_contacts_hint:
-      "Les adresses enregistrées depuis vos messages qui n’ont pas encore de nom apparaissent ici.",
-    preview_contact: "Aperçu du contact",
-    print_contacts: "Imprimer les contacts",
-    remove_from_group: "Retirer du groupe",
-    removed_from_group: "Retiré du groupe",
-    review_duplicates: "Examiner les doublons",
-    search_groups: "Rechercher des groupes",
-    select_contact: "Sélectionner le contact",
-    share_contact: "Partager le contact",
-    some_contacts_not_created: "Certains contacts n’ont pas pu être créés.",
-    trash_days_left: "{{count}} jours restants",
-    trash_days_left_one: "{{count}} jour restant",
-    undo_change: "Annuler la modification",
-    delete_folder_account_password: "Mot de passe du compte",
-    delete_folder_step_up_hint:
-      "Ce dossier est protégé par un mot de passe. Saisissez le mot de passe de votre compte pour le supprimer.",
-    delete_folder_totp_code: "Code d'authentification à deux facteurs",
-    delete_folder_purge_option:
-      "Détruire définitivement les messages qu'il contient",
-    delete_folder_purge_warning:
-      "Les messages purgés sont détruits sur tous les appareils et ne peuvent pas être récupérés.",
-    delete_folder_purge_acknowledge:
-      "Je comprends que ces messages ne pourront pas être récupérés.",
-    delete_folder_purged_items:
-      "Dossier supprimé et {count} messages détruits définitivement.",
-    delete_folder_purged_items_one:
-      "Dossier supprimé et {count} message détruit définitivement.",
-    delete_folder_deleted_no_purge:
-      "Dossier supprimé. Les messages qu'il contenait restent dans votre compte.",
-    delete_folder_password_required:
-      "Saisissez le mot de passe de votre compte.",
-    delete_folder_totp_required:
-      "Saisissez votre code d'authentification à deux facteurs.",
-    delete_folder_verification_failed:
-      "Vérifiez votre mot de passe et votre code, puis réessayez.",
-    qr_code: "Code QR",
+    send_feedback_to_aster: "Envoyer un commentaire à Aster",
+    folders: "Dossiers",
+    add_to_folders: "Ajouter aux dossiers",
+    more: "Plus",
+    mail: "Courrier",
+    labels: "Libellés",
+    no_folders_yet: "Aucun dossier pour le moment",
+    no_labels_yet: "Aucun libellé pour le moment",
+    label_unable_to_decrypt: "Déchiffrement impossible",
+    aliases: "Alias",
+    no_aliases_yet: "Pas encore d'alias",
+    storage_used: "Stockage utilisé",
+    storage_under_one_percent: "< 1 %",
+    buy_more_storage: "Acheter plus de stockage",
+    upgrade: "Mettre à niveau",
+    of: "de",
+    page: "Page",
+    aster_mail: "Aster Mail",
+    aster_authenticator: "Aster Authenticator",
+    aster_apps: "Applications Aster",
+    app_name_mail: "Mail",
+    app_name_calendar: "Agenda",
+    app_you_are_here: "Vous êtes ici",
+    app_current_tip: "{{app}} (Actuelle)",
+    app_description_mail: "E-mail chiffré de bout en bout",
+    app_description_calendar: "Agenda chiffré de bout en bout",
+    app_name_authenticator: "Authentificateur",
+    app_description_domains: "Buy and manage your domains",
+    aster_account: "Mon compte Aster",
+    workspace_title: "Espace de travail de {{name}} | Aster Mail",
+    create_folder: "Créer un dossier",
+    create_label: "Créer un libellé",
+    more_folders: "{{count}} dossiers de plus",
+    more_folders_one: "{{count}} autre dossier",
+    more_folders_other: "{{count}} autres dossiers",
+    more_labels: "{{count}} libellés de plus",
+    more_labels_one: "{{count}} autre libellé",
+    more_labels_other: "{{count}} autres libellés",
+    more_aliases: "{{count}} alias supplémentaires",
+    more_aliases_one: "{{count}} autre alias",
+    more_aliases_other: "{{count}} autres alias",
+    profile: "Profil",
+    sending_in_seconds: "Envoi dans {{seconds}} secondes...",
+    sending_in_one_second: "Envoi dans 1 seconde...",
+    message_will_be_sent_shortly: "Le message sera envoyé dans un instant",
+    saving: "Enregistrement...",
+    save_failed:
+      "Vos modifications ne se sont pas enregistrées. Vérifier votre connexion et réessayer suffit en général. La version précédente est toujours là.",
+    saved: "Enregistré",
+    settings_not_saved: "Non enregistré",
+    searching: "Recherche en cours...",
+    update: "Mettre à jour",
+    add: "Ajouter",
+    block: "Bloquer",
+    resend: "Renvoyer",
+    verified: "Vérifié",
+    not_verified: "Non vérifié",
+    reset_all_settings: "Réinitialiser tous les paramètres",
+    restore_defaults_description:
+      "Restaurer toutes les préférences à leurs valeurs par défaut",
+    reset_confirm_message:
+      "Êtes-vous sûr de vouloir réinitialiser tous les paramètres ? Cela restaurera toutes vos préférences à leurs valeurs par défaut.",
+    all_settings_reset: "Tous les paramètres ont été réinitialisés",
+    delete_account: "Supprimer le compte",
+    erase_all_data: "Effacer définitivement tout votre contenu et vos données",
+    display_name_visible:
+      "Le nom que les autres membres de votre espace de travail verront",
+    recovery_email: "Adresse e-mail de récupération",
+    recovery_email_description:
+      "C'est l'adresse e-mail utilisée pour récupérer votre compte",
+    recovery_email_modal_description:
+      "Cette adresse e-mail sera utilisée pour récupérer votre compte si vous perdez l'accès.",
+    enter_recovery_email: "Saisir l'e-mail de récupération",
+    enter_valid_email: "Saisir un e-mail valide",
+    failed_to_save:
+      "Vos modifications ne se sont pas enregistrées. Vérifier votre connexion et réessayer suffit en général. La version précédente est toujours là.",
+    verification_sent:
+      "E-mail de vérification envoyé à {{email}}. Vérifiez votre boîte de réception et cliquez sur le lien pour vérifier.",
+    verification_email_sent: "E-mail de vérification envoyé",
+    failed_verification_email:
+      "Nous n'avons pas pu envoyer le courriel de vérification tout de suite. Un autre essai dans un instant suffit en général. Votre compte est inchangé.",
+    remove_recovery_email: "Supprimer l'e-mail de récupération",
+    step_up_description:
+      "Pour votre sécurité, confirmez votre mot de passe pour continuer.",
+    step_up_error:
+      "Mot de passe ou code de vérification incorrect. Veuillez réessayer.",
+    step_up_security_key_hint:
+      "Après avoir saisi votre mot de passe, vous devrez vérifier votre identité avec votre clé de sécurité.",
+    recovery_email_removed: "E-mail de récupération supprimé",
+    recovery_email_hidden: "Enregistré sur ce compte",
+    profile_picture_updated: "Photo de profil mise à jour",
     profile_picture_removed: "Photo de profil supprimée",
+    failed_save_profile_picture:
+      "Votre nouvelle photo de profil n'a pas été enregistrée. Réessayez. L'ancienne photo est toujours affichée.",
     failed_remove_profile_picture:
       "Impossible de supprimer votre photo de profil. Réessayez.",
     remove_photo: "Supprimer la photo",
@@ -154,130 +214,48 @@ export const fr = {
     profile_picture_cat_ocean: "Océan",
     profile_picture_cat_desert: "Désert",
     profile_picture_credit: "Photo : {{credit}}. Recadrée et redimensionnée.",
-    toggle_alias: "Activer ou désactiver cet alias",
-    enter_passphrase: "Saisissez votre phrase secrète",
-    app_name: "Aster Mail",
-    loading_stuck: "Cela prend plus de temps que d'habitude",
-    reload_page: "Recharger",
-    loading: "Chargement...",
-    save: "Enregistrer",
-    cancel: "Annuler",
-    delete: "Supprimer",
-    edit: "Modifier",
-    create: "Créer",
-    search: "Rechercher",
-    close: "Fermer",
-    confirm: "Confirmer",
-    contact_support: "Contacter l'assistance",
-    back: "Retour",
-    next: "Suivant",
-    previous: "Précédent",
-    done: "Terminé",
-    yes: "Oui",
-    no: "Non",
-    ok: "OK",
-    retry: "Réessayer",
-    refresh: "Actualiser",
-    copy: "Copier",
-    copied: "Copié",
-    inactive: "Inactif",
-    download: "Télécharger",
-    upload: "Téléverser",
-    unsupported_image_type:
-      "Ce type de fichier n'est pas pris en charge. Enregistrez l'image en PNG, JPEG, WebP ou GIF, puis réessayez.",
-    csv_too_large:
-      "Ce CSV contient plus de 10 000 lignes. Le diviser en fichiers plus petits et importer chacun les fera tous entrer.",
-    export: "Exporter",
-    import: "Importer",
-    select_all: "Tout sélectionner",
-    deselect_all: "Tout désélectionner",
-    no_results: "Aucun résultat trouvé",
-    show_more: "Afficher plus",
-    show_less: "Afficher moins",
-    contacts: "Contacts",
-    send_feedback_to_aster: "Envoyer un commentaire à Aster",
-    folders: "Dossiers",
-    add_to_folders: "Ajouter aux dossiers",
-    more: "Plus",
-    mail: "Courrier",
-    labels: "Libellés",
-    no_folders_yet: "Aucun dossier pour le moment",
-    no_labels_yet: "Aucun libellé pour le moment",
-    label_unable_to_decrypt: "Déchiffrement impossible",
-    aliases: "Alias",
-    no_aliases_yet: "Pas encore d'alias",
-    storage_used: "Stockage utilisé",
-    storage_under_one_percent: "< 1 %",
-    upgrade: "Mettre à niveau",
-    of: "de",
-    page: "Page",
-    aster_mail: "Aster Mail",
-    aster_authenticator: "Aster Authenticator",
-    aster_apps: "Applications Aster",
-    app_name_mail: "Mail",
-    app_name_calendar: "Agenda",
-    app_you_are_here: "Vous êtes ici",
-    app_current_tip: "{{app}} (Actuelle)",
-    app_description_mail: "E-mail chiffré de bout en bout",
-    app_description_calendar: "Agenda chiffré de bout en bout",
-    app_name_authenticator: "Authentificateur",
-    aster_account: "Mon compte Aster",
-    workspace_title: "Espace de travail de {{name}} | Aster Mail",
-    create_folder: "Créer un dossier",
-    create_label: "Créer un libellé",
-    more_folders: "{{count}} dossiers de plus",
-    more_labels: "{{count}} libellés de plus",
-    saved: "Enregistré",
-    settings_not_saved: "Non enregistré",
-    saving: "Enregistrement...",
-    searching: "Recherche en cours...",
-    update: "Mettre à jour",
-    add: "Ajouter",
-    resend: "Renvoyer",
-    verified: "Vérifié",
-    not_verified: "Non vérifié",
-    reset_all_settings: "Réinitialiser tous les paramètres",
-    restore_defaults_description:
-      "Restaurer toutes les préférences à leurs valeurs par défaut",
-    reset_confirm_message:
-      "Êtes-vous sûr de vouloir réinitialiser tous les paramètres ? Cela restaurera toutes vos préférences à leurs valeurs par défaut.",
-    all_settings_reset: "Tous les paramètres ont été réinitialisés",
-    delete_account: "Supprimer le compte",
-    erase_all_data: "Effacer définitivement tout votre contenu et vos données",
-    display_name_visible:
-      "Le nom que les autres membres de votre espace de travail verront",
-    inactivity_window: "Délai d’inactivité",
-    inactivity_window_description:
-      "Les comptes gratuits inactifs pendant ce nombre de mois seront définitivement supprimés. Les avertissements sont envoyés dans votre boîte Aster et à votre e-mail de récupération.",
-    inactivity_window_info_title: "Fonctionnement de la politique d’inactivité",
-    inactivity_window_info_description:
-      "If your account has no activity for the duration you set, it will be permanently deleted. Activity includes signing in from any client - web, desktop, mobile, or the bridge. You will receive warning emails after {{first}}, {{second}}, and {{final}} of inactivity.",
-    inactivity_window_step_up_description:
-      "Pour votre sécurité, confirmez votre mot de passe pour modifier le délai d’inactivité.",
-    inactivity_window_months: "{{n}} mois",
-    inactivity_window_saved: "Délai d’inactivité mis à jour",
-    recovery_email: "Adresse e-mail de récupération",
-    recovery_email_description:
-      "C'est l'adresse e-mail utilisée pour récupérer votre compte",
-    recovery_email_modal_description:
-      "Cette adresse e-mail sera utilisée pour récupérer votre compte si vous perdez l'accès.",
-    enter_recovery_email: "Saisir l'e-mail de récupération",
-    enter_valid_email: "Saisir un e-mail valide",
-    failed_to_save:
-      "Vos modifications ne se sont pas enregistrées. Vérifier votre connexion et réessayer suffit en général. La version précédente est toujours là.",
-    verification_sent:
-      "E-mail de vérification envoyé à {{email}}. Vérifiez votre boîte de réception et cliquez sur le lien pour vérifier.",
-    verification_email_sent: "E-mail de vérification envoyé",
-    failed_verification_email:
-      "Nous n'avons pas pu envoyer le courriel de vérification tout de suite. Un autre essai dans un instant suffit en général. Votre compte est inchangé.",
-    profile_picture_updated: "Photo de profil mise à jour",
-    failed_save_profile_picture:
-      "Votre nouvelle photo de profil n'a pas été enregistrée. Réessayez. L'ancienne photo est toujours affichée.",
+    failed_save_profile_color:
+      "Votre choix de couleur n'a pas été enregistré. Réessayez.",
     failed_upload_image: "Réessayez.",
+    image_load_failed: "Échec du chargement de l'image",
+    image_processing_failed: "Échec du traitement de l'image",
     valid_image_error:
       "Ce fichier n'est pas une image prise en charge. Un JPEG, PNG ou WebP fonctionnera.",
     image_size_error:
       "Cette image dépasse la limite de 5 Mo. Une plus petite, ou une version compressée, passera.",
+    alias_avatar_updated: "Avatar de l'alias mis à jour",
+    alias_avatar_removed: "Avatar de l'alias supprimé",
+    failed_update_alias_avatar:
+      "L'avatar de votre alias n'a pas été mis à jour. Réessayez.",
+    alias_display_name_updated: "Nom d'affichage de l'alias mis à jour",
+    failed_update_alias_display_name:
+      "Votre nom d'affichage n'a pas été mis à jour. Réessayez.",
+    display_name_too_long: "Le nom d'affichage est trop long",
+    add_display_name_placeholder: "Ajouter un nom d'affichage",
+    edit_display_name: "Modifier le nom d'affichage",
+    alias_note_updated: "Note mise à jour",
+    alias_websites_updated: "Sites web mis à jour",
+    failed_update_alias_websites:
+      "Impossible d'enregistrer les sites web. Veuillez réessayer.",
+    alias_website_invalid:
+      "Cela ne ressemble pas à une adresse de site valide. Essayez par exemple example.com.",
+    alias_websites_limit_reached:
+      "Vous pouvez enregistrer jusqu'à 10 sites web par alias.",
+    add_alias_website: "Ajouter un site web",
+    add_alias_website_placeholder: "Ajouter un site où vous vous êtes inscrit",
+    alias_add_details: "Ajouter des détails",
+    alias_websites_count: "{{count}} sites web",
+    remove_alias_website: "Supprimer le site web",
+    failed_update_alias_note: "Réessayez.",
+    alias_note_too_long:
+      "Cette note dépasse la limite de longueur. Une plus courte fonctionnera.",
+    add_alias_note_placeholder: "Ajouter une note",
+    edit_alias_note: "Modifier la note",
+    toggle_alias: "Activer ou désactiver cet alias",
+    change_alias_avatar: "Modifier l'avatar de l'alias",
+    remove_alias_avatar: "Supprimer l'avatar de l'alias",
+    alias_avatars_locked:
+      "Les avatars personnalisés font partie des forfaits payants. Passez à un forfait supérieur pour les activer.",
     recovery_conflict:
       "Cette adresse protège déjà le maximum de 20 comptes Aster. Utilisez une autre adresse.",
     copied_to_clipboard: "Copié dans le presse-papiers",
@@ -287,6 +265,7 @@ export const fr = {
       "Vous êtes hors ligne pour l'instant. Certaines fonctionnalités ne marcheront pas tant que vous ne serez pas reconnecté.",
     back_online: "De retour en ligne",
     dont_ask_again: "Ne plus demander",
+    not_now: "Pas maintenant",
     enable: "Activer",
     test: "Tester",
     preview: "Aperçu",
@@ -299,36 +278,34 @@ export const fr = {
     apply: "Appliquer",
     manage: "Gérer",
     undo: "Annuler",
+    undo_all: "Tout annuler ({count})",
     send_now: "Envoyer maintenant",
-    now: "Maintenant",
-    saved_on_date: "Enregistré le {{ date }}",
-    saved_at_time: "Enregistré à {{ time }}",
-    label_already_exists:
-      "Vous avez déjà une étiquette portant ce nom. Un autre nom devrait fonctionner.",
-    label_name_too_long:
-      "Les noms d'étiquette sont limités à {{max}} caractères. Un nom plus court s'enregistrera.",
-    folder_already_exists:
-      "Vous avez déjà un dossier portant ce nom. Un autre nom devrait fonctionner.",
-    folder_name_too_long:
-      "Les noms de dossier sont limités à {{max}} caractères. Un nom plus court s'enregistrera.",
-    unsubscribe_link_available: "Lien de désabonnement disponible",
-    email_unsubscribe_available: "Désabonnement par e-mail disponible",
-    one_click_unsubscribe_available: "Désabonnement en un clic disponible",
-    unsubscribe_error_manual:
-      "Nous n'avons pas pu vous désabonner. Ouvrir le lien vous emmènera sur le site de l'expéditeur pour vous désabonner vous-même.",
-    unsubscribed_successfully: "Désabonnement réussi",
-    expand_all: "Tout développer",
-    collapse_all: "Tout réduire",
-    delete_folder_confirm: "Voulez-vous vraiment supprimer le dossier",
-    delete_folder_subfolders:
-      " Les sous-dossiers seront déplacés vers le niveau supérieur.",
-    delete_folder_warning:
-      "Ce dossier sera retiré, et vous ne pouvez pas annuler cette action. Les messages à l'intérieur restent dans votre compte, ils ne seront simplement plus classés dans ce dossier.",
-    select_a_color: "Sélectionner une couleur",
-    change_folder_color: "Modifier la couleur du dossier",
-    folder_name: "Nom du dossier",
-    rename_folder_description: "Saisir un nouveau nom pour ce dossier",
+    create_subfolder: "Créer un sous-dossier",
+    mute_notifications: "Désactiver les notifications",
+    unmute_notifications: "Réactiver les notifications",
+    notifications_muted: "Notifications désactivées",
+    remove_lock: "Retirer le verrou",
+    lock: "Verrouiller",
+    change_color: "Modifier la couleur",
+    change_icon: "Changer l'icône",
+    more_information: "Plus d'informations",
+    delete_folder: "Supprimer le dossier",
+    edit_reschedule: "Modifier et reprogrammer",
+    reschedule: "Reprogrammer",
+    send_time_updated: "Heure d'envoi mise à jour",
+    cancel_scheduled: "Annuler la planification",
+    unlock_folder: "Déverrouiller le dossier",
+    lock_folder: "Verrouiller le dossier",
+    extra_protection_layer: "Couche de protection supplémentaire",
+    lock_folder_description:
+      "Vos données sont déjà chiffrées. Verrouiller ce dossier ajoute une couche de chiffrement supplémentaire et exige une authentification en plus pour accéder à son contenu.",
+    unlock_folder_description:
+      "Le dossier sera déverrouillé et la couche de protection supplémentaire retirée. Vos données restent chiffrées avec le chiffrement standard.",
+    lock_extra_security:
+      "Le verrouillage ajoute une sécurité supplémentaire au chiffrement existant. Vous pouvez le déverrouiller à tout moment.",
     rename_folder: "Renommer le dossier",
+    rename_folder_description: "Saisir un nouveau nom pour ce dossier",
+    folder_name: "Nom du dossier",
     move_folder: "Déplacer le dossier",
     move_folder_description: "Choisir un nouveau dossier parent",
     select_parent_folder: "Sélectionner le dossier parent",
@@ -348,29 +325,54 @@ export const fr = {
     sort_a_to_z: "Trier de A à Z",
     folders_sorted_a_to_z: "Dossiers triés de A à Z",
     move_to: "Déplacer vers",
-    lock_extra_security:
-      "Le verrouillage ajoute une sécurité supplémentaire au chiffrement existant. Vous pouvez le déverrouiller à tout moment.",
-    unlock_folder_description:
-      "Le dossier sera déverrouillé et la couche de protection supplémentaire retirée. Vos données restent chiffrées avec le chiffrement standard.",
-    lock_folder_description:
-      "Vos données sont déjà chiffrées. Verrouiller ce dossier ajoute une couche de chiffrement supplémentaire et exige une authentification en plus pour accéder à son contenu.",
-    extra_protection_layer: "Couche de protection supplémentaire",
-    lock_folder: "Verrouiller le dossier",
-    unlock_folder: "Déverrouiller le dossier",
-    cancel_scheduled: "Annuler la planification",
-    edit_reschedule: "Modifier et reprogrammer",
-    reschedule: "Reprogrammer",
-    send_time_updated: "Heure d'envoi mise à jour",
-    delete_folder: "Supprimer le dossier",
-    change_color: "Modifier la couleur",
-    change_icon: "Changer l'icône",
-    more_information: "Plus d'informations",
-    lock: "Verrouiller",
-    remove_lock: "Retirer le verrou",
-    create_subfolder: "Créer un sous-dossier",
-    mute_notifications: "Désactiver les notifications",
-    unmute_notifications: "Réactiver les notifications",
-    notifications_muted: "Notifications désactivées",
+    change_folder_color: "Modifier la couleur du dossier",
+    select_a_color: "Sélectionner une couleur",
+    delete_folder_warning:
+      "Ce dossier sera retiré, et vous ne pouvez pas annuler cette action. Les messages à l'intérieur restent dans votre compte, ils ne seront simplement plus classés dans ce dossier.",
+    delete_folder_subfolders:
+      " Les sous-dossiers seront déplacés vers le niveau supérieur.",
+    delete_folder_confirm: "Voulez-vous vraiment supprimer le dossier",
+    delete_folder_account_password: "Mot de passe du compte",
+    delete_folder_step_up_hint:
+      "Ce dossier est protégé par un mot de passe. Saisissez le mot de passe de votre compte pour le supprimer.",
+    delete_folder_totp_code: "Code d'authentification à deux facteurs",
+    delete_folder_purge_option:
+      "Détruire définitivement les messages qu'il contient",
+    delete_folder_purge_warning:
+      "Les messages purgés sont détruits sur tous les appareils et ne peuvent pas être récupérés.",
+    delete_folder_purge_acknowledge:
+      "Je comprends que ces messages ne pourront pas être récupérés.",
+    delete_folder_purged_items:
+      "Dossier supprimé et {count} messages détruits définitivement.",
+    delete_folder_purged_items_one:
+      "Dossier supprimé et {count} message détruit définitivement.",
+    delete_folder_deleted_no_purge:
+      "Dossier supprimé. Les messages qu'il contenait restent dans votre compte.",
+    delete_folder_password_required:
+      "Saisissez le mot de passe de votre compte.",
+    delete_folder_totp_required:
+      "Saisissez votre code d'authentification à deux facteurs.",
+    delete_folder_verification_failed:
+      "Vérifiez votre mot de passe et votre code, puis réessayez.",
+    collapse_all: "Tout réduire",
+    expand_all: "Tout développer",
+    unsubscribed_successfully: "Désabonnement réussi",
+    unsubscribe_error_manual:
+      "Nous n'avons pas pu vous désabonner. Ouvrir le lien vous emmènera sur le site de l'expéditeur pour vous désabonner vous-même.",
+    one_click_unsubscribe_available: "Désabonnement en un clic disponible",
+    email_unsubscribe_available: "Désabonnement par e-mail disponible",
+    unsubscribe_link_available: "Lien de désabonnement disponible",
+    folder_name_too_long:
+      "Les noms de dossier sont limités à {{max}} caractères. Un nom plus court s'enregistrera.",
+    folder_already_exists:
+      "Vous avez déjà un dossier portant ce nom. Un autre nom devrait fonctionner.",
+    label_name_too_long:
+      "Les noms d'étiquette sont limités à {{max}} caractères. Un nom plus court s'enregistrera.",
+    label_already_exists:
+      "Vous avez déjà une étiquette portant ce nom. Un autre nom devrait fonctionner.",
+    saved_at_time: "Enregistré à {{ time }}",
+    saved_on_date: "Enregistré le {{ date }}",
+    now: "Maintenant",
     new_message: "Nouveau message",
     expand: "Agrandir",
     collapse: "Réduire",
@@ -428,9 +430,9 @@ export const fr = {
     this_weekend: "Ce week-end",
     next_week: "La semaine prochaine",
     next_month: "Le mois prochain",
-    tomorrow_morning: "Demain matin",
     in_one_hour: "Dans une heure",
     tonight: "Ce soir",
+    tomorrow_morning: "Demain matin",
     tomorrow_afternoon: "Demain après-midi",
     monday_morning: "Lundi matin",
     search_senders: "Rechercher des expéditeurs...",
@@ -466,11 +468,17 @@ export const fr = {
     continue: "Continuer",
     processing: "Traitement...",
     action_cannot_be_undone: "Cette action est irréversible.",
+    discard: "Abandonner",
+    discard_new_contact_message:
+      "Le contact que vous avez commencé n’est pas encore enregistré. Si vous ouvrez un autre contact maintenant, vous le perdez.",
     discard_changes_title: "Abandonner les modifications ?",
     discard_changes_message:
       "Vos modifications n'ont pas été enregistrées. Si vous fermez maintenant, vous les perdez.",
     select_placeholder: "Sélectionner...",
     processing_count: "Traitement de {{completed}} sur {{total}}...",
+    scanning_mailbox: "Analyse de la boîte aux lettres...",
+    marking_as_read_count:
+      "Marquage de {{completed}} sur {{total}} comme lu...",
     add_to_contacts: "Ajouter aux contacts",
     work: "Travail",
     personal: "Personnel",
@@ -488,6 +496,7 @@ export const fr = {
     email: "E-mail",
     job_title: "Titre du poste",
     postal_code: "Code postal",
+    state_province: "État / Province",
     website: "Site web",
     first_name_placeholder: "Jean",
     last_name_placeholder: "Dupont",
@@ -572,6 +581,10 @@ export const fr = {
       "Êtes-vous sûr de vouloir supprimer {{name}} ? Cette action est irréversible.",
     delete_contacts_confirmation:
       "Êtes-vous sûr de vouloir supprimer {{count}} contact(s) ? Cette action est irréversible.",
+    delete_contacts_confirmation_other:
+      "Voulez-vous vraiment supprimer {{count}} contacts ? Cette action est irréversible.",
+    delete_contacts_confirmation_one:
+      "Voulez-vous vraiment supprimer {{count}} contact ? Cette action est irréversible.",
     add_new_field_type: "Ajouter un nouveau type de champ",
     field_name_placeholder: "Nom du champ...",
     skip: "Passer",
@@ -579,6 +592,8 @@ export const fr = {
     password_strength_fair: "Moyen",
     password_strength_strong: "Fort",
     password_strength_very_secure: "Très sécurisé",
+    password_strength_very_secure_tip:
+      "Your password is long and unique enough to resist guessing.",
     selected: "sélectionné(s)",
     are_you_sure: "Êtes-vous sûr ?",
     go_back: "Retour",
@@ -710,32 +725,52 @@ export const fr = {
     something_went_wrong_try_again:
       "Cela n'a pas fonctionné. Un autre essai dans un instant suffit en général.",
     something_went_wrong: "Une erreur est survenue.",
-    enter_field_value: "Saisir {{field}}...",
-    composer_load_error:
-      "Le compositeur ne s'est pas chargé. Fermer cette fenêtre et la rouvrir suffit en général. Votre brouillon est enregistré.",
-    unable_to_load_composer: "Le compositeur ne s'est pas chargé.",
-    email_render_error:
-      "Nous n'avons pas pu afficher ce message sur cet appareil. L'ouvrir à nouveau, ou consulter la source brute, suffit en général. Votre boîte de réception n'est pas affectée.",
-    unable_to_display_email:
-      "Nous ne pouvons pas afficher ce message pour l'instant.",
-    error_details: "Détails de l'erreur",
-    view_status: "Voir l'état",
-    try_again: "Réessayer",
     unexpected_error_refresh:
       "Une erreur s'est produite, veuillez actualiser la page pour continuer.",
     unsupported_browser: "Navigateur non pris en charge.",
     unsupported_browser_detail: "Veuillez essayer un autre navigateur.",
+    try_again: "Réessayer",
+    view_status: "Voir l'état",
+    error_details: "Détails de l'erreur",
+    unable_to_display_email:
+      "Nous ne pouvons pas afficher ce message pour l'instant.",
+    email_render_error:
+      "Nous n'avons pas pu afficher ce message sur cet appareil. L'ouvrir à nouveau, ou consulter la source brute, suffit en général. Votre boîte de réception n'est pas affectée.",
+    unable_to_load_composer: "Le compositeur ne s'est pas chargé.",
+    composer_load_error:
+      "Le compositeur ne s'est pas chargé. Fermer cette fenêtre et la rouvrir suffit en général. Votre brouillon est enregistré.",
+    enter_field_value: "Saisir {{field}}...",
+    no_matching_labels: "Aucune étiquette correspondante",
     and: "et",
     emails_marked_as_read: "{{count}} e-mail(s) marqué(s) comme lu(s)",
+    emails_marked_as_read_other: "{{count}} e-mails marqués comme lus",
+    emails_marked_as_read_one: "{{count}} e-mail marqué comme lu",
     emails_archived: "{{count}} e-mail(s) archivé(s)",
+    emails_archived_other: "{{count}} e-mails archivés",
+    emails_archived_one: "{{count}} e-mail archivé",
     emails_moved_to_trash: "{{count}} e-mail(s) déplacé(s) vers la corbeille",
+    emails_moved_to_trash_other: "{{count}} e-mails déplacés vers la corbeille",
+    emails_moved_to_trash_one: "{{count}} e-mail déplacé vers la corbeille",
     emails_starred: "{{count}} e-mail(s) marqué(s) d'une étoile",
+    emails_starred_other: "{{count}} e-mails marqués d'une étoile",
+    emails_starred_one: "{{count}} e-mail marqué d'une étoile",
     emails_unstarred: "{{count}} e-mail(s) sans étoile",
+    emails_unstarred_other: "{{count}} e-mails sans étoile",
+    emails_unstarred_one: "{{count}} e-mail sans étoile",
     emails_permanently_deleted:
       "{{count}} e-mail(s) supprimé(s) définitivement",
+    emails_permanently_deleted_other:
+      "{{count}} e-mails supprimés définitivement",
+    emails_permanently_deleted_one: "{{count}} e-mail supprimé définitivement",
     drafts_deleted: "{{count}} brouillon(s) supprimé(s) définitivement",
+    drafts_deleted_other: "{{count}} brouillons supprimés définitivement",
+    drafts_deleted_one: "{{count}} brouillon supprimé définitivement",
     spam_emails_moved_to_trash:
       "{{count}} e-mail(s) indésirable(s) déplacé(s) vers la corbeille",
+    spam_emails_moved_to_trash_other:
+      "{{count}} e-mails indésirables déplacés vers la corbeille",
+    spam_emails_moved_to_trash_one:
+      "{{count}} e-mail indésirable déplacé vers la corbeille",
     trash_already_empty: "La corbeille est déjà vide",
     remaining: "restant(s)",
     creating: "Création...",
@@ -744,12 +779,37 @@ export const fr = {
     host_name: "Nom d'hôte",
     dns_required: "Obligatoire",
     dns_recommended: "Recommande",
+    dns_required_tip:
+      "Your domain needs this record for mail to work. Add it at your DNS provider, then verify.",
+    dns_recommended_tip:
+      "Optional. This record improves delivery and security, but mail works without it.",
+    dns_check_txt_tip:
+      "Proves you own the domain. Aster looks for this record to confirm it.",
+    dns_check_mx_tip:
+      "Sends incoming mail for your domain to Aster. Without it, you can't receive mail.",
+    dns_check_spf_tip:
+      "Lists the servers allowed to send mail for your domain, so it's less likely to land in spam.",
+    dns_check_dkim_tip:
+      "Adds a signature to your outgoing mail so recipients can tell it wasn't altered.",
+    dns_check_dmarc_tip:
+      "Tells recipients what to do with mail that fails SPF or DKIM checks.",
+    dns_status_verified: "Verified",
+    dns_status_warning: "Not set up yet",
+    dns_status_failed: "Record missing",
+    dns_status_verified_note: "Aster found this record and it is correct.",
+    dns_status_warning_note:
+      "Aster hasn't found this record yet. Add it at your DNS provider, then verify.",
+    dns_status_failed_note:
+      "This record worked before, but Aster can't find it now. Add it again at your DNS provider.",
     dns_caveat_mx_replaces_existing:
       "Ceci remplace les enregistrements MX existants. Supprimez les MX de votre ancien fournisseur de messagerie, sinon les nouveaux messages n'arriveront pas chez Aster.",
     dns_caveat_spf_single_record_other_senders:
       "Ne publiez qu'un seul enregistrement SPF. Si d'autres services envoient du courrier pour ce domaine, fusionnez leurs termes include: dans cet unique enregistrement.",
     dns_caveat_dmarc_add_after_spf_dkim:
       "Ajoutez cet enregistrement en dernier, une fois SPF et DKIM vérifiés. Le publier trop tôt peut envoyer vos propres messages dans les indésirables.",
+    dns_host_leave_blank: "Laisser vide",
+    dns_host_provider_hint:
+      "{{provider}} utilise ce format pour le champ hôte. Copiez-le exactement tel quel.",
     dns_propagation_note:
       "Les modifications DNS peuvent prendre jusqu'à 48 heures pour se propager",
     post: "Publier",
@@ -789,32 +849,53 @@ export const fr = {
     recipient: "Destinataire",
     sending_soon: "Envoi imminent...",
     in_x_minutes: "Dans {{count}} minute(s)",
+    in_x_minutes_other: "Dans {{count}} minutes",
+    in_x_minutes_one: "Dans {{count}} minute",
     never: "Jamais",
     just_now: "À l'instant",
-    months_ago_long: "il y a {{count}} mois",
-    weeks_ago_long: "il y a {{count}} semaine(s)",
-    days_ago_long: "il y a {{count}} jour(s)",
-    hours_ago_long: "il y a {{count}} heure(s)",
-    minutes_ago_long: "il y a {{count}} minute(s)",
-    x_days_ago: "il y a {{count}} jours",
-    years_ago_short: "il y a {{count}} an",
-    months_ago_short: "il y a {{count}} mois",
-    weeks_ago_short: "il y a {{count}} sem.",
-    days_ago_short: "il y a {{count}} j",
-    hours_ago_short: "il y a {{count}} h",
-    minutes_ago_short: "il y a {{count}} min",
-    weeks_remaining: "{{count}} semaine(s) restante(s)",
-    days_remaining: "{{count}} jour(s) restant(s)",
-    hours_remaining: "{{count}} heure(s) restante(s)",
-    minutes_remaining: "{{count}} minute(s) restante(s)",
-    snooze_expired: "La mise en veille de ce message s'est terminée.",
-    date_at_time: "{{date}} à {{time}}",
-    tomorrow_at_time: "Demain à {{time}}",
-    yesterday_at_time: "Hier à {{time}}",
-    today_at_time: "Aujourd'hui à {{time}}",
-    yesterday: "Hier",
     today: "Aujourd'hui",
+    yesterday: "Hier",
+    today_at_time: "Aujourd'hui à {{time}}",
+    yesterday_at_time: "Hier à {{time}}",
+    tomorrow_at_time: "Demain à {{time}}",
+    date_at_time: "{{date}} à {{time}}",
+    snooze_expired: "La mise en veille de ce message s'est terminée.",
+    minutes_remaining: "{{count}} minute(s) restante(s)",
+    minutes_remaining_other: "Il reste {{count}} minutes",
+    minutes_remaining_one: "Il reste {{count}} minute",
+    hours_remaining: "{{count}} heure(s) restante(s)",
+    hours_remaining_other: "Il reste {{count}} heures",
+    hours_remaining_one: "Il reste {{count}} heure",
+    days_remaining: "{{count}} jour(s) restant(s)",
+    days_remaining_other: "Il reste {{count}} jours",
+    days_remaining_one: "Il reste {{count}} jour",
+    weeks_remaining: "{{count}} semaine(s) restante(s)",
+    weeks_remaining_other: "Il reste {{count}} semaines",
+    weeks_remaining_one: "Il reste {{count}} semaine",
+    minutes_ago_short: "il y a {{count}} min",
+    hours_ago_short: "il y a {{count}} h",
+    days_ago_short: "il y a {{count}} j",
+    weeks_ago_short: "il y a {{count}} sem.",
+    months_ago_short: "il y a {{count}} mois",
+    years_ago_short: "il y a {{count}} an",
+    x_days_ago: "il y a {{count}} jours",
+    minutes_ago_long: "il y a {{count}} minute(s)",
+    minutes_ago_long_other: "il y a {{count}} minutes",
+    minutes_ago_long_one: "il y a {{count}} minute",
+    hours_ago_long: "il y a {{count}} heure(s)",
+    hours_ago_long_other: "il y a {{count}} heures",
+    hours_ago_long_one: "il y a {{count}} heure",
+    days_ago_long: "il y a {{count}} jour(s)",
+    days_ago_long_other: "il y a {{count}} jours",
+    days_ago_long_one: "il y a {{count}} jour",
+    weeks_ago_long: "il y a {{count}} semaine(s)",
+    weeks_ago_long_other: "il y a {{count}} semaines",
+    weeks_ago_long_one: "il y a {{count}} semaine",
+    months_ago_long: "il y a {{count}} mois",
+    months_ago_long_other: "il y a {{count}} mois",
+    months_ago_long_one: "il y a {{count}} mois",
     active: "Actif",
+    inactive: "Inactif",
     paused: "En pause",
     unnamed_contact: "Contact sans nom",
     unnamed: "Sans nom",
@@ -837,6 +918,15 @@ export const fr = {
       "Vos modifications de ce contact n'ont pas été enregistrées. Réessayez. La version précédente est toujours là.",
     failed_to_delete_contacts:
       "Ces contacts n'ont pas été supprimés. Réessayez.",
+    contacts_deleted: "{{ count }} contact(s) supprimé(s)",
+    contacts_deleted_other: "{{count}} contacts supprimés",
+    contacts_deleted_one: "{{count}} contact supprimé",
+    contacts_starred: "{{ count }} contact(s) marqué(s) d'une étoile",
+    contacts_starred_other: "{{count}} contacts marqués d'une étoile",
+    contacts_starred_one: "{{count}} contact marqué d'une étoile",
+    contacts_unstarred: "Étoile retirée de {{ count }} contact(s)",
+    contacts_unstarred_other: "Étoile retirée de {{count}} contacts",
+    contacts_unstarred_one: "Étoile retirée de {{count}} contact",
     failed_to_update_favorites:
       "Vos favoris n'ont pas été mis à jour. Réessayez.",
     failed_to_read_file:
@@ -877,27 +967,104 @@ export const fr = {
     added_label: "Libellé {{label}} ajouté",
     spam_emails_permanently_deleted:
       "{{count}} e-mail(s) indésirable(s) supprimé(s) définitivement",
+    spam_emails_permanently_deleted_other:
+      "{{count}} e-mails indésirables supprimés définitivement",
+    spam_emails_permanently_deleted_one:
+      "{{count}} e-mail indésirable supprimé définitivement",
     trash_emptied: "Corbeille vidée avec succès",
+    trash_empty_failed:
+      "Impossible de vider la corbeille. Réessayez dans un instant. Rien n'a été supprimé.",
     spam_empty_failed:
       "Impossible de vider les spams. Un nouvel essai dans un instant suffit généralement. Rien n’a été supprimé.",
     conversations_marked_as_spam_bulk:
       "{{count}} conversation(s) marquée(s) comme indésirable(s)",
+    conversations_marked_as_spam_bulk_other:
+      "{{count}} conversations marquées comme indésirables",
+    conversations_marked_as_spam_bulk_one:
+      "{{count}} conversation marquée comme indésirable",
     conversations_restored_bulk: "{{count}} conversation(s) restaurée(s)",
+    conversations_restored_bulk_other: "{{count}} conversations restaurées",
+    conversations_restored_bulk_one: "{{count}} conversation restaurée",
     failed_to_restore_conversations:
       "Ces conversations n'ont pas été restaurées. Réessayez.",
     conversations_snoozed_bulk: "{{count}} conversation(s) mise(s) en veille",
+    conversations_snoozed_bulk_other: "{{count}} conversations reportées",
+    conversations_snoozed_bulk_one: "{{count}} conversation reportée",
     conversations_marked_as_read_bulk:
       "{{count}} conversation(s) marquée(s) comme lue(s)",
+    conversations_marked_as_read_bulk_other:
+      "{{count}} conversations marquées comme lues",
+    conversations_marked_as_read_bulk_one:
+      "{{count}} conversation marquée comme lue",
     conversations_marked_as_unread_bulk:
       "{{count}} conversation(s) marquée(s) comme non lue(s)",
+    conversations_marked_as_unread_bulk_other:
+      "{{count}} conversations marquées comme non lues",
+    conversations_marked_as_unread_bulk_one:
+      "{{count}} conversation marquée comme non lue",
+    conversations_starred_bulk:
+      "{{count}} conversation(s) marquée(s) d'une étoile",
+    conversations_starred_bulk_other:
+      "{{count}} conversations marquées d'une étoile",
+    conversations_starred_bulk_one:
+      "{{count}} conversation marquée d'une étoile",
+    conversations_unstarred_bulk: "Étoile retirée de {{count}} conversation(s)",
+    conversations_unstarred_bulk_other: "{{count}} conversations sans étoile",
+    conversations_unstarred_bulk_one: "{{count}} conversation sans étoile",
+    conversations_moved_to_inbox_bulk:
+      "{{count}} conversation(s) déplacée(s) vers la boîte de réception",
+    conversations_moved_to_inbox_bulk_other:
+      "{{count}} conversations déplacées vers la boîte de réception",
+    conversations_moved_to_inbox_bulk_one:
+      "{{count}} conversation déplacée vers la boîte de réception",
+    conversations_marked_as_not_spam_bulk:
+      "{{count}} conversation(s) marquée(s) comme non indésirable(s)",
+    conversations_marked_as_not_spam_bulk_other:
+      "{{count}} conversations marquées comme légitimes",
+    conversations_marked_as_not_spam_bulk_one:
+      "{{count}} conversation marquée comme légitime",
+    bulk_action_partially_applied:
+      "{{count}} conversation(s) sur {{total}} mises à jour. Le reste n'a pas changé.",
+    bulk_action_truncated:
+      "Cette exécution a traité les {{count}} premiers messages. Relancez l'action pour traiter le reste.",
+    bulk_action_continues_in_background:
+      "Les messages restants sont encore en cours de mise à jour en arrière-plan.",
+    select_none: "Aucune sélection",
+    select_read: "Sélectionner les lus",
+    select_unread: "Sélectionner les non lus",
+    select_starred: "Sélectionner les étoilés",
+    select_unstarred: "Sélectionner les non étoilés",
+    select_label: "Sélectionner une étiquette",
+    simple_toolbar: "Simple",
+    advanced_toolbar: "Avancée",
+    switch_to_simple: "Passer en mode simple",
+    switch_to_advanced: "Passer en mode avancé",
+    star_selected: "Marquer la sélection d'une étoile",
+    all_short: "Tout",
     conversations_removed_from_folder:
       "{{count}} conversation(s) retirée(s) de {{folder}}",
+    conversations_removed_from_folder_other:
+      "{{count}} conversations retirées de {{folder}}",
+    conversations_removed_from_folder_one:
+      "{{count}} conversation retirée de {{folder}}",
     conversations_moved_to_folder:
       "{{count}} conversation(s) déplacée(s) vers {{folder}}",
+    conversations_moved_to_folder_other:
+      "{{count}} conversations déplacées vers {{folder}}",
+    conversations_moved_to_folder_one:
+      "{{count}} conversation déplacée vers {{folder}}",
     conversations_removed_label:
       "{{count}} conversation(s) : libellé {{label}} retiré",
+    conversations_removed_label_other:
+      "{{count}} conversations : libellé {{label}} retiré",
+    conversations_removed_label_one:
+      "{{count}} conversation : libellé {{label}} retiré",
     conversations_added_label:
       "{{count}} conversation(s) : libellé {{label}} ajouté",
+    conversations_added_label_other:
+      "{{count}} conversations : libellé {{label}} ajouté",
+    conversations_added_label_one:
+      "{{count}} conversation : libellé {{label}} ajouté",
     already_in_folder: "Déjà dans {{folder}}",
     cannot_move_from_view:
       "Vous ne pouvez pas déplacer de messages depuis cette vue.",
@@ -918,9 +1085,6 @@ export const fr = {
     imported: "Importé",
     skipped: "Ignoré",
     failed: "Échec",
-    disable: "Désactiver",
-    sync: "Synchroniser",
-    unknown_time: "heure inconnue",
     relationship: "Relation",
     no_contact_selected: "Aucun contact sélectionné",
     select_contact_hint:
@@ -932,6 +1096,9 @@ export const fr = {
       "Seules les {{count}} premières adresses ont été ajoutées.",
     add_contacts_hint: "Ajoutez des contacts pour commencer",
     add_contact: "Ajouter un contact",
+    disable: "Désactiver",
+    sync: "Synchroniser",
+    unknown_time: "heure inconnue",
     file_too_large: "Le fichier doit être inférieur à {{size}}",
     delete_failed: "Réessayez.",
     download_failed: "Ce téléchargement n'a pas abouti. Réessayez.",
@@ -963,17 +1130,48 @@ export const fr = {
       "Cette image dépasse la limite de 10 Mo. Une plus petite, ou une version compressée, passera.",
     failed_to_upload_photo: "Réessayez.",
     contact_photo: "Photo du contact",
+    change_history: "Historique des modifications",
+    undo_change: "Annuler la modification",
+    no_contact_changes: "Aucune modification pour l’instant",
+    contact_change_undone: "Modification annulée",
+    contact_moved_to_trash: "Contact déplacé vers la corbeille",
+    contacts_moved_to_trash: "Contacts déplacés vers la corbeille",
+    contact_restored: "Contact restauré",
+    no_contacts_in_trash: "La corbeille est vide",
+    contacts_in_trash_notice:
+      "Les contacts placés dans la corbeille sont supprimés définitivement au bout de 30 jours.",
+    trash_days_left: "{{count}} jours restants",
+    trash_days_left_one: "{{count}} jour restant",
+    print_contacts: "Imprimer les contacts",
+    share_contact: "Partager le contact",
+    share_contact_via_email: "Joindre à un nouvel e-mail",
+    share_contact_device: "Partager avec une autre app",
+    failed_to_move_to_trash:
+      "Impossible de déplacer le contact vers la corbeille.",
+    change_photo: "Changer la photo",
     failed_to_delete_account:
       "Échec de la suppression du compte. Veuillez réessayer.",
     no_emails_older_than_30_days: "Aucun e-mail de plus de 30 jours",
     no_newsletters_found: "Aucune newsletter trouvée à archiver",
     newsletters_archived: "{{count}} newsletter(s) archivée(s)",
+    newsletters_archived_other: "{{count}} newsletters archivées",
+    newsletters_archived_one: "{{count}} newsletter archivée",
     reported_as_phishing: "Signalé comme hameçonnage",
     pinned_to_top: "Épinglé en haut",
     emails_snoozed_until: "{{count}} e-mail(s) mis en veille jusqu'à {{time}}",
+    emails_snoozed_until_other: "{{count}} e-mails reportés jusqu'à {{time}}",
+    emails_snoozed_until_one: "{{count}} e-mail reporté jusqu'à {{time}}",
     emails_from_senders_archived: "{{count}} e-mails archivés de {{senders}}",
+    emails_from_senders_archived_other:
+      "{{count}} e-mails archivés de {{senders}}",
+    emails_from_senders_archived_one: "{{count}} e-mail archivé de {{senders}}",
     emails_from_senders_deleted: "{{count}} e-mails supprimés de {{senders}}",
+    emails_from_senders_deleted_other:
+      "{{count}} e-mails supprimés de {{senders}}",
+    emails_from_senders_deleted_one: "{{count}} e-mail supprimé de {{senders}}",
     emails_added_to_folder: "{{count}} e-mail(s) ajouté(s) à {{folder}}",
+    emails_added_to_folder_other: "{{count}} e-mails ajoutés à {{folder}}",
+    emails_added_to_folder_one: "{{count}} e-mail ajouté à {{folder}}",
     failed_to_snooze_emails:
       "Ces e-mails n'ont pas été mis en veille. Réessayez. Ils se trouvent toujours dans votre boîte de réception.",
     failed_to_copy: "Réessayez.",
@@ -1040,10 +1238,19 @@ export const fr = {
     offline_action_queued:
       "Vous êtes hors ligne pour l'instant. Ceci est en file d'attente et se terminera dès que vous serez reconnecté.",
     failed_to_update: "Réessayez.",
+    search_failed_try_again: "La recherche a échoué. Veuillez réessayer.",
+    search_load_failed_try_again:
+      "Impossible de charger vos e-mails pour la recherche. Réessayez. Vos e-mails sont en sécurité.",
     failed_to_fetch_tags: "Réessayez.",
     failed_to_fetch_folders: "Réessayez.",
     failed_to_unlock_folder:
       "Nous n'avons pas pu déverrouiller ce dossier. Vérifiez votre mot de passe et réessayez. Le contenu du dossier est en sécurité.",
+    failed_to_set_folder_password:
+      "Le mot de passe du dossier n'a pas été enregistré. Réessayez. Le contenu du dossier est inchangé.",
+    failed_to_change_folder_password:
+      "Le mot de passe du dossier n'a pas changé. Réessayez. L'ancien mot de passe fonctionne toujours.",
+    failed_to_remove_folder_password:
+      "Impossible de supprimer le mot de passe du dossier. Réessayez. Le dossier reste verrouillé comme avant.",
     incorrect_password:
       "Mot de passe incorrect. Réessayez. Votre compte n'est pas verrouillé.",
     folder_no_password_protection:
@@ -1101,6 +1308,8 @@ export const fr = {
     welcome_to_aster: "Bienvenue sur Aster Calendar",
     purchase_thank_you:
       "Merci pour votre achat. Votre abonnement est maintenant actif.",
+    purchase_congrats_title: "Félicitations",
+    go_to_inbox: "Aller à la boîte de réception",
     view_billing_settings: "Voir les paramètres de facturation",
     welcome_description:
       "Cette visite dure environ une minute. Elle couvre quatre choses qui facilitent le premier jour.",
@@ -1116,6 +1325,9 @@ export const fr = {
     get_started: "Commencer",
     step: "Étape",
     protected_in_transit: "Protégé en transit",
+    recipient_key_outdated: "La clé du destinataire est obsolète",
+    recipient_key_outdated_desc:
+      "La clé publiée de ce destinataire est expirée ou invalide : le message ne peut pas être chiffré de bout en bout. Il sera protégé uniquement pendant le transport.",
     encryption_available: "Chiffrement disponible",
     encryption_available_desc:
       "Ce destinataire publie une clé de chiffrement utilisable. Cliquez sur le cadenas pour chiffrer ce message de bout en bout.",
@@ -1131,6 +1343,23 @@ export const fr = {
     only_you_and_sender: "Seuls vous et l'expéditeur pouvez lire ceci.",
     only_you_can_read_contacts:
       "Vous seul pouvez lire vos contacts. Aster ne voit pas ces données.",
+    wkd_encrypted_description: "Ce message a été chiffré via WKD.",
+    files_end_to_end_encrypted: "Ces fichiers sont chiffrés de bout en bout.",
+    files_protected_in_transit:
+      "Ces fichiers ont été protégés et chiffrés en transit.",
+    sender_verified: "Expéditeur vérifié",
+    sender_verified_desc:
+      "L'expéditeur a été vérifié via une signature cryptographique.",
+    sender_invalid: "Expéditeur invalide",
+    sender_invalid_desc:
+      "Ce message est signé, mais la signature ne correspond pas à l'identité publiée par l'expéditeur. Il a peut-être été modifié ou envoyé par quelqu'un d'autre. Avant d'agir, il est plus sûr de confirmer toute information importante par un autre moyen.",
+    sender_invalid_short: "Signature non concordante",
+    sender_no_keys: "Pas de clés pour l'expéditeur",
+    sender_no_keys_desc:
+      "Nous n'avons pas pu vérifier l'identité de cet expéditeur, donc nous ne pouvons pas confirmer que le message vient vraiment de lui. Traitez tout contenu sensible avec prudence.",
+    sender_unsigned: "Message non signé",
+    sender_unsigned_desc:
+      "Ce message n'est pas signé, donc nous ne pouvons pas confirmer qu'il vient vraiment de cet expéditeur. Traitez tout contenu sensible avec prudence.",
     failed_to_send_email:
       "Cet e-mail n'a pas été envoyé. Réessayez. Votre brouillon est enregistré.",
     failed_to_send_external_email:
@@ -1149,6 +1378,12 @@ export const fr = {
       "Impossible de mettre cet e-mail en file d'attente pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
     password_needs_outside_recipients_only:
       "La protection par mot de passe ne fonctionne que si tous les destinataires utilisent un autre fournisseur de messagerie. Pour inclure des utilisateurs Aster, désactivez la protection par mot de passe ou envoyez-leur un message séparé.",
+    empty_body_error:
+      "Un objet ou un peu de texte est nécessaire avant l'envoi.",
+    duplicate_send_blocked:
+      "Ce message vient de partir. Vérifiez votre dossier Envoyés avant de le renvoyer.",
+    subject_too_long:
+      "Votre objet dépasse la limite de 998 caractères. Une version plus courte s'enverra.",
     failed_to_schedule_email:
       "La programmation n'a pas été enregistrée. Réessayez. Votre brouillon est enregistré.",
     failed_to_restore_draft:
@@ -1163,6 +1398,7 @@ export const fr = {
     message_moved_to_trash: "Message déplacé vers la corbeille",
     message_marked_as_spam: "Message marqué comme indésirable",
     undo_failed: "Réessayez.",
+    action_undone: "Action annulée",
     expired: "Expiré",
     expires_in: "Expire dans ",
     report_phishing: "Signaler comme indésirable",
@@ -1195,18 +1431,18 @@ export const fr = {
     failed_to_mark_as_unread:
       "Ces e-mails sont toujours marqués comme lus. Réessayez.",
     n_conversations_archived: "{{ count }} conversations archivées",
-    n_conversations_archived_one: "{{count}} conversation archivée",
-    n_conversations_archived_other: "{{count}} conversations archivées",
     n_conversations_moved_to_trash:
       "{{ count }} conversations déplacées vers la corbeille",
-    n_conversations_moved_to_trash_one:
-      "{{count}} conversation déplacée vers la corbeille",
-    n_conversations_moved_to_trash_other:
-      "{{count}} conversations déplacées vers la corbeille",
     n_conversations_marked_as_spam:
       "{{ count }} conversations marquées comme indésirables",
     n_conversations_marked_as_spam_one:
       "{{ count }} conversation marquée comme indésirable",
+    n_conversations_archived_one: "{{count}} conversation archivée",
+    n_conversations_archived_other: "{{count}} conversations archivées",
+    n_conversations_moved_to_trash_one:
+      "{{count}} conversation déplacée vers la corbeille",
+    n_conversations_moved_to_trash_other:
+      "{{count}} conversations déplacées vers la corbeille",
     external_only: "Externe uniquement",
     all_accounts: "Tous les comptes",
     failed_to_rotate_keys:
@@ -1295,20 +1531,25 @@ export const fr = {
     messages_from_sender: "Messages de cet expéditeur",
     app_lock: "Verrouillage de l'application",
     app_locked: "Aster Calendar est verrouillé",
+    enter_passphrase: "Saisissez votre phrase secrète",
     wrong_pin: "Code PIN incorrect",
     app_lock_locked_out: "Trop de tentatives incorrectes",
     app_lock_attempts_remaining: "{{count}} tentatives restantes",
-    app_lock_server_unreachable: "Aster Calendar ne peut pas vérifier votre code PIN pour le moment. Vérifiez votre connexion ou déverrouillez avec votre mot de passe.",
+    app_lock_server_unreachable:
+      "Aster Calendar ne peut pas vérifier votre code PIN pour le moment. Vérifiez votre connexion ou déverrouillez avec votre mot de passe.",
     app_lock_unlock_with_password: "Déverrouiller avec le mot de passe",
     app_lock_use_pin: "Utiliser le code PIN",
     app_lock_enter_password: "Saisissez votre mot de passe",
     app_lock_wrong_password: "Mot de passe incorrect. Réessayez.",
-    app_lock_try_again_later: "Trop de tentatives. Patientez un instant, puis réessayez.",
-    app_lock_pin_reset: "Le verrouillage de l'app a été désactivé sur cet appareil. Si vous devez vous connecter, utilisez votre mot de passe, puis définissez un nouveau code PIN dans les réglages.",
+    app_lock_try_again_later:
+      "Trop de tentatives. Patientez un instant, puis réessayez.",
+    app_lock_pin_reset:
+      "Le verrouillage de l'app a été désactivé sur cet appareil. Si vous devez vous connecter, utilisez votre mot de passe, puis définissez un nouveau code PIN dans les réglages.",
     app_lock_try_again_in: "Réessayez dans {{s}}s",
     duress_confirm_title: "Voulez-vous vraiment continuer ?",
     duress_confirm_subtitle: "Effacer les données locales",
-    duress_confirm_desc: "Cette action efface les événements, les clés et les données de session stockés sur cet appareil, puis vous déconnecte.",
+    duress_confirm_desc:
+      "Cette action efface les événements, les clés et les données de session stockés sur cet appareil, puis vous déconnecte.",
     duress_confirm_detail:
       "Votre compte et vos données chiffrées restent en sécurité sur les serveurs d’Aster. Vous pouvez vous reconnecter à tout moment.",
     duress_confirm_proceed: "Effacer les données locales",
@@ -1348,24 +1589,6 @@ export const fr = {
     notification_banner_message:
       "Activez les notifications sur ordinateur pour rester informé des nouveaux e-mails",
     notification_banner_allow: "Autoriser",
-    subscriptions: "Abonnements",
-    unsubscribed_count: "Désabonnés ({{count}})",
-    one_click_unsubscribe: "Désabonnement en un clic pris en charge",
-    no_unsubscribed_senders: "Aucun expéditeur désabonné",
-    total: "Total",
-    learn_more: "En savoir plus",
-    buy_more_storage: "Acheter plus de stockage",
-    save_failed:
-      "Vos modifications ne se sont pas enregistrées. Vérifier votre connexion et réessayer suffit en général. La version précédente est toujours là.",
-    block: "Bloquer",
-    state_province: "État / Province",
-    files_end_to_end_encrypted: "Ces fichiers sont chiffrés de bout en bout.",
-    duplicate_send_blocked:
-      "Ce message vient de partir. Vérifiez votre dossier Envoyés avant de le renvoyer.",
-    empty_body_error:
-      "Un objet ou un peu de texte est nécessaire avant l'envoi.",
-    subject_too_long:
-      "Votre objet dépasse la limite de 998 caractères. Une version plus courte s'enverra.",
     notification_banner_no_thanks: "Non merci",
     locked_data_banner_message:
       "Certaines de vos anciennes données chiffrées sont verrouillées.",
@@ -1410,6 +1633,11 @@ export const fr = {
     payment_past_due_message_days:
       "Votre dernier paiement n'a pas abouti. Mettez à jour votre moyen de paiement sous {{days}} jours pour conserver votre offre.",
     payment_past_due_action: "Mettre à jour le paiement",
+    subscriptions: "Abonnements",
+    unsubscribed_count: "Désabonnés ({{count}})",
+    one_click_unsubscribe: "Désabonnement en un clic pris en charge",
+    no_unsubscribed_senders: "Aucun expéditeur désabonné",
+    total: "Total",
     ghost_label: "Fantôme",
     ghost_mode_tooltip:
       "Envoyé via le mode Fantôme. Votre adresse réelle a été masquée.",
@@ -1439,6 +1667,8 @@ export const fr = {
     developer_mode_enabled: "Mode développeur activé",
     developer_mode_disabled: "Mode développeur désactivé",
     taps_to_developer_mode: "{{count}} appui(s) avant le mode développeur",
+    taps_to_developer_mode_other: "{{count}} appuis avant le mode développeur",
+    taps_to_developer_mode_one: "{{count}} appui avant le mode développeur",
     service_workers_unregistered: "Service workers désenregistrés",
     disable_developer_mode: "Désactiver le mode développeur",
     storage_keys: "Clés de stockage",
@@ -1470,24 +1700,237 @@ export const fr = {
     at_least_one_name_required: "Au moins un nom est requis",
     at_least_one_email_required: "Au moins un e-mail est requis",
     empty: "Vide",
-    send_email: "Envoyer un e-mail",
-    folder_preview: "Aperçu du dossier",
-    rename_label: "Renommer le libellé",
-    rename_label_description: "Saisir un nouveau nom pour ce libellé",
-    change_label_color: "Modifier la couleur du libellé",
-    change_label_icon: "Modifier l'icône du libellé",
-    select_an_icon: "Sélectionner une icône",
-    delete_label: "Supprimer le libellé",
-    label_permanently_deleted_warning:
-      "Cette étiquette sera retirée de tous les messages qui la portent, et vous ne pouvez pas annuler cette action. Les messages eux-mêmes restent dans votre compte.",
-    confirm_delete_label: "Voulez-vous vraiment supprimer le libellé",
-    add_another_email_count: "Ajouter un autre e-mail ({{current}}/{{max}})",
-    n_messages_count: "{{count}} messages",
-    unable_to_decrypt: "Nous n'avons pas pu ouvrir ce message",
-    decrypt_session_expired_message:
-      "Nous n'avons pas pu ouvrir ce message sur cet appareil, souvent parce que la session s'est terminée. Votre message et vos clés sur le serveur sont inchangés.",
-    decrypt_try_sign_out:
-      "Se déconnecter puis se reconnecter rechargera vos clés. Si le message ne s'ouvre toujours pas, hello@astermail.org peut vous aider.",
+    disabled: "Désactivé",
+    ghost_mode_title: "Mode fantôme",
+    ghost_mode_description:
+      "Répondez depuis un alias jetable. Votre adresse réelle reste masquée.",
+    edit_folder: "Modifier le dossier",
+    edit_label: "Modifier le libellé",
+    communication_history: "Historique des communications",
+    no_email_history: "Pas encore d'historique d'e-mails avec ce contact",
+    load_more: "Charger plus",
+    selected_count: "{{ count }} sélectionné(s)",
+    call: "Appeler",
+    email_section: "E-mail",
+    phone_section: "Téléphone",
+    work_section: "Travail",
+    birthday_section: "Anniversaire",
+    address_section: "Adresse",
+    social_section: "Réseaux sociaux",
+    notes_section: "Notes",
+    name_section: "Nom",
+    delete_confirm_phrase: "supprimer mon compte",
+    legal_agree_prefix: "En créant un compte, vous acceptez nos",
+    and_word: "et",
+    external_link_warning:
+      "Vous êtes sur le point de quitter Aster pour un site externe. Ouvrir ce lien convient si vous faites confiance à la destination.",
+    dont_show_warning_again: "Ne plus afficher cet avertissement",
+    unknown_label: "Inconnu",
+    n_hours: "{{ count }} heures",
+    one_day: "1 jour",
+    vault_locked: "Coffre verrouillé",
+    unlock_vault_to_view: "Déverrouiller votre coffre pour voir les contacts",
+    delete_contact_confirm:
+      "Supprimer ce contact définitivement. Cette action ne peut pas être annulée.",
+    delete_contacts_confirm:
+      "Supprimer ce contact définitivement. Cette action ne peut pas être annulée.",
+    this_contact: "ce contact",
+    all_done: "Terminé",
+    continue_label: "Continuer",
+    send_invite_via_email: "Envoyer l'invitation par e-mail",
+    copy_invite_link: "Copier le lien d'invitation",
+    share_on_social: "Partager sur les réseaux sociaux",
+    check_out_aster_mail:
+      "Découvrez Aster Mail, une meilleure façon de gérer vos e-mails",
+    n_lines: "{{ count }} lignes",
+    n_lines_one: "{{ count }} ligne",
+    hide_details: "Masquer les détails",
+    show_details: "Afficher les détails",
+    not_phishing: "Pas du hameçonnage",
+    auth_fail_banner_title: "Nous n'avons pas pu confirmer l'expéditeur.",
+    auth_fail_banner_body:
+      "Nous n'avons pas pu confirmer que ce message provient vraiment de l'adresse affichée, et il est peut-être usurpé. Vérifier l'expéditeur par un autre canal avant d'ouvrir les liens ou pièces jointes reste la voie la plus sûre. Votre compte n'est pas affecté.",
+    auth_fail_tooltip_intro:
+      "Ce message a échoué à certaines vérifications d'authentification :",
+    auth_fail_tooltip_spf: "Le serveur d'envoi n'est pas autorisé par SPF.",
+    auth_fail_tooltip_dkim:
+      "La signature de l'expéditeur est absente ou ne correspond pas, et nous ne pouvons pas confirmer que le message n'a pas été modifié en transit.",
+    auth_fail_tooltip_dmarc: "Le message a échoué à la vérification DMARC.",
+    shipment_update: "Mise à jour d'expédition",
+    track_package: "Suivre le colis",
+    tracking_number: "Numéro de suivi",
+    estimated_delivery: "Livraison estimée",
+    view_blocked_content_details: "Voir les détails du contenu bloqué",
+    n_images: "{{ count }} images",
+    n_items: "{{ count }} éléments",
+    n_items_one: "{{ count }} élément",
+    ctrl_click_to_open: "Ctrl+Clic pour ouvrir",
+    user_id_label: "ID utilisateur",
+    platform_label: "Plateforme",
+    viewport_label: "Fenêtre",
+    screen_label: "Écran",
+    user_agent_label: "Agent utilisateur",
+    cc_bcc_label: "CC/CCI",
+    secured_by_aster_mail: "Sécurisé par",
+    press_shortcut_to_send: "Appuyer sur ⌘+Entrée pour envoyer",
+    session_expired_sign_in:
+      "Votre session est terminée. Reconnectez-vous pour continuer. Vos données et vos brouillons sont enregistrés sur le serveur.",
+    signed_out_inactivity:
+      "Vous avez été déconnecté après une période d'inactivité pour protéger votre compte. Reconnectez-vous pour continuer.",
+    device_revoked:
+      "Cet appareil a été retiré de votre compte et vous avez été déconnecté. Si ce n'était pas vous, changez immédiatement votre mot de passe sur astermail.org/security.",
+    emails_snoozed: "E-mails reportés",
+    emails_will_reappear: "{{count}} e-mail(s) réapparaîtront {{time}}",
+    emails_will_reappear_other: "{{count}} e-mails réapparaîtront {{time}}",
+    emails_will_reappear_one: "{{count}} e-mail réapparaîtra {{time}}",
+    snoozing_emails: "Report en cours...",
+    no_senders_with_multiple_emails: "Aucun expéditeur avec plusieurs e-mails",
+    count_emails: "{{count}} e-mails",
+    snooze_until: "Reporter jusqu'à",
+    select_destination_folder: "Sélectionner le dossier de destination",
+    no_folders_available: "Aucun dossier disponible",
+    submitting: "Envoi en cours...",
+    suspended_alert:
+      "Ce compte a été utilisé d'une manière contraire aux {terms}.",
+    suspended_alert_terms: "Conditions d'utilisation d'Aster",
+    suspended_since_with_deletion:
+      "Ce compte est indisponible depuis le {date}. À partir du {deletion_date}, il pourra être supprimé.",
+    suspended_since: "Ce compte est indisponible depuis le {date}.",
+    suspended_title: "Ce compte est suspendu",
+    suspended_appeal_hint:
+      "Si vous pensez qu'il s'agit d'une erreur, vous pouvez faire appel. Aster examine chaque appel et répond par e-mail.",
+    suspended_download_hint:
+      "Vous pouvez toujours télécharger une copie de vos données. Vos e-mails sont déchiffrés uniquement sur cet appareil, donc personne d'autre ne peut lire l'export.",
+    suspended_download: "Télécharger vos données",
+    cal_suspended_download_hint:
+      "Vous pouvez toujours télécharger une copie de vos données. Vos calendriers sont déchiffrés uniquement sur cet appareil, donc personne d'autre ne peut lire l'export.",
+    suspended_start_appeal: "Faire appel",
+    settings_disabled_suspended:
+      "Les paramètres sont désactivés pendant que votre compte est suspendu. hello@astermail.org peut aider pour un appel ou plus de détails.",
+    pending_deletion_title: "Suppression du compte en attente",
+    pending_deletion_body:
+      "Votre compte est programmé pour la suppression. Annulez la suppression pour conserver votre compte et retrouver l'accès à votre courrier.",
+    pending_deletion_days:
+      "La suppression de votre compte est prévue dans {{days}} jours. Annulez la suppression pour conserver votre compte et retrouver l'accès à vos e-mails.",
+    pending_deletion_sign_out: "Se déconnecter",
+    pending_deletion_error: "Impossible de restaurer votre compte. Réessayez.",
+    pending_deletion_keep: "Conserver le compte",
+    pending_deletion_cancelling: "Annulation en cours...",
+    family_2fa_title: "Authentification à deux facteurs requise",
+    family_2fa_body:
+      "Votre forfait famille exige l'authentification à deux facteurs. Activez-la pour continuer à utiliser ce compte.",
+    family_2fa_action: "Activer l'authentification à deux facteurs",
+    family_2fa_sign_out: "Se déconnecter",
+    new_email_body: "Vous avez un nouvel e-mail",
+    new_emails_body: "Vous avez {{count}} nouveaux e-mails",
+    new_emails_body_one: "Vous avez {{count}} nouvel e-mail",
+    new_emails_body_other: "Vous avez {{count}} nouveaux e-mails",
+    create_ghost_alias: "Créer un alias fantôme",
+    hide_real_address_expiry:
+      "Masquer votre adresse réelle (expire dans {{days}} j)",
+    sender_group_primary: "Principal",
+    sender_group_aliases: "Alias",
+    sender_group_custom_domains: "Domaines personnalisés",
+    sender_group_external: "Comptes externes",
+    sender_group_ghost: "Fantôme",
+    sender_type_alias: "Alias",
+    sender_type_domain: "Domaine",
+    sender_type_external: "Externe",
+    sender_type_ghost: "Fantôme",
+    pin_preferred_sender: "Épingler l'expéditeur préféré",
+    unpin_preferred_sender: "Désépingler l'expéditeur préféré",
+    recovery_email_label: "E-mail de récupération",
+    check_spam_folder_note:
+      "Vous n’avez pas reçu l’e-mail ? Vérifiez votre dossier indésirables. Le lien expire dans 24 heures.",
+    job_title_at_company: "{{ job_title }} chez {{ company }}",
+    export_all_contacts: "Exporter tous les contacts",
+    export_filtered_count: "Exporter la sélection ({{ count }})",
+    no_contacts_yet: "Pas encore de contacts",
+    add_contacts_quick_email_hint:
+      "Ajoutez des contacts pour écrire rapidement aux personnes que vous contactez souvent",
+    no_contacts_match: 'Aucun contact ne correspond à "{{ query }}"',
+    merge_contacts_hint:
+      "Choisissez les informations à garder. Les autres contacts passent à la corbeille.",
+    merge_keeps_this: "Conservé",
+    merged_contact_preview: "Contact fusionné",
+    preview_contact: "Aperçu du contact",
+    merge: "Fusionner",
+    contacts_merged: "Contacts fusionnés",
+    duplicates_found: "Doublons trouvés",
+    review_duplicates: "Examiner les doublons",
+    no_email: "Aucune adresse e-mail",
+    groups: "Groupes",
+    group_name: "Nom du groupe",
+    add_group: "Ajouter un groupe",
+    create_contact: "Créer un contact",
+    create_multiple_contacts: "Créer plusieurs contacts",
+    bulk_create_hint:
+      "Ajoutez un contact par ligne. Pour enregistrer une adresse e-mail avec un nom, placez l’adresse entre chevrons.",
+    bulk_create_placeholder: "Ada Lovelace <ada@example.com>",
+    bulk_create_ready: "{{count}} prêts à créer",
+    contacts_created: "{{count}} contacts créés",
+    contacts_created_one: "{{count}} contact créé",
+    some_contacts_not_created: "Certains contacts n’ont pas pu être créés.",
+    manage_contacts: "Gérer les contacts",
+    merge_and_fix: "Fusionner et corriger",
+    no_duplicates_found: "Aucun doublon à corriger",
+    frequent_contacts: "Fréquents",
+    other_contacts: "Autres",
+    no_frequent_contacts: "Aucun contact fréquent pour l’instant",
+    frequent_contacts_hint:
+      "Les contacts auxquels vous écrivez le plus souvent apparaissent ici.",
+    no_other_contacts: "Aucun autre contact",
+    other_contacts_hint:
+      "Les adresses enregistrées depuis vos messages qui n’ont pas encore de nom apparaissent ici.",
+    add_new_group: "Nouveau groupe",
+    contact_encryption_info:
+      "Quand un contact publie une clé publique, Aster chiffre automatiquement les messages que vous lui envoyez.",
+    no_published_key: "Aucune clé publiée",
+    checking_for_keys: "Recherche de clés…",
+    search_groups: "Rechercher des groupes",
+    group_modal_description:
+      "Créez des groupes pour écrire à plusieurs contacts à la fois.",
+    no_groups_yet: "Aucun groupe pour l’instant",
+    no_groups_match: "Aucun groupe ne correspond à votre recherche",
+    delete_group: "Supprimer le groupe",
+    group_created: "Groupe créé",
+    group_deleted: "Groupe supprimé",
+    failed_to_delete_group: "Impossible de supprimer le groupe.",
+    failed_to_load_groups: "Impossible de charger vos groupes.",
+    add_to_group: "Ajouter au groupe",
+    added_to_group: "Ajouté au groupe",
+    delete_group_confirmation:
+      "Supprimer « {{name}} » retire le groupe. Les contacts qu’il contient restent dans votre carnet d’adresses.",
+    email_group: "Écrire au groupe",
+    no_contact_details:
+      "Ce contact n’a pas encore d’informations. Choisissez Modifier pour en ajouter.",
+    failed_to_remove_from_group: "Impossible de retirer le contact du groupe.",
+    group_empty_hint:
+      "Pour remplir ce groupe, sélectionnez des contacts dans l’onglet Contacts, puis choisissez Ajouter au groupe.",
+    group_empty_title: "Aucun contact dans ce groupe",
+    remove_from_group: "Retirer du groupe",
+    removed_from_group: "Retiré du groupe",
+    failed_to_add_to_group: "Impossible d’ajouter le contact au groupe.",
+    group_contact_count: "{{count}} contacts",
+    group_contact_count_one: "{{count}} contact",
+    select_contact: "Sélectionner le contact",
+    deselect_contact: "Désélectionner le contact",
+    clear_selection: "Effacer la sélection",
+    delete_contacts: "Supprimer les contacts",
+    export_selection_vcf: "Exporter en vCard",
+    export_selection_csv: "Exporter en CSV",
+    export_selection: "Exporter la sélection",
+    contacts_exported: "Contacts exportés",
+    compose_to_selection: "Écrire à la sélection",
+    import_search_placeholder: "Rechercher des contacts à importer",
+    import_selected_count: "{{selected}} sur {{total}} sélectionnés",
+    import_select_all: "Tout sélectionner",
+    import_clear_all: "Tout effacer",
+    import_add_to_group: "Ajouter les contacts importés à un groupe",
+    import_no_group: "Aucun groupe",
+    contacts_updated_stat: "Mis à jour",
+    contact_count_one: "{{count}} contact",
+    contact_count_other: "{{count}} contacts",
     n_of_n_contacts: "{{ filtered }} sur {{ total }}",
     contact_groups: "Groupes",
     new_group: "Nouveau groupe",
@@ -1515,249 +1958,126 @@ export const fr = {
     contacts_removed_from_group: "{{count}} contacts retirés du groupe",
     contacts_removed_from_group_one: "{{count}} contact retiré du groupe",
     contacts_removed_from_group_other: "{{count}} contacts retirés du groupe",
-    contact_count_other: "{{count}} contacts",
-    contact_count_one: "{{count}} contact",
-    no_contacts_match: 'Aucun contact ne correspond à "{{ query }}"',
-    add_contacts_quick_email_hint:
-      "Ajoutez des contacts pour écrire rapidement aux personnes que vous contactez souvent",
-    no_contacts_yet: "Pas encore de contacts",
-    export_filtered_count: "Exporter la sélection ({{ count }})",
-    export_all_contacts: "Exporter tous les contacts",
-    job_title_at_company: "{{ job_title }} chez {{ company }}",
-    check_spam_folder_note:
-      "Vous n’avez pas reçu l’e-mail ? Vérifiez votre dossier indésirables. Le lien expire dans 24 heures.",
-    recovery_email_label: "E-mail de récupération",
-    sender_type_ghost: "Fantôme",
-    sender_type_external: "Externe",
-    sender_type_domain: "Domaine",
-    sender_type_alias: "Alias",
-    sender_group_ghost: "Fantôme",
-    sender_group_external: "Comptes externes",
-    sender_group_custom_domains: "Domaines personnalisés",
-    sender_group_aliases: "Alias",
-    sender_group_primary: "Principal",
-    hide_real_address_expiry:
-      "Masquer votre adresse réelle (expire dans {{days}} j)",
-    create_ghost_alias: "Créer un alias fantôme",
-    new_email_body: "Vous avez un nouvel e-mail",
-    new_emails_body_one: "Vous avez {{count}} nouvel e-mail",
-    new_emails_body: "Vous avez {{count}} nouveaux e-mails",
-    new_emails_body_other: "Vous avez {{count}} nouveaux e-mails",
-    settings_disabled_suspended:
-      "Les paramètres sont désactivés pendant que votre compte est suspendu. hello@astermail.org peut aider pour un appel ou plus de détails.",
-    suspended_alert:
-      "Ce compte a été utilisé d'une manière contraire aux {terms}.",
-    suspended_alert_terms: "Conditions d'utilisation d'Aster",
-    suspended_since_with_deletion:
-      "Ce compte est indisponible depuis le {date}. À partir du {deletion_date}, il pourra être supprimé.",
-    suspended_since: "Ce compte est indisponible depuis le {date}.",
-    suspended_title: "Ce compte est suspendu",
-    suspended_appeal_hint:
-      "Si vous pensez qu'il s'agit d'une erreur, vous pouvez faire appel. Aster examine chaque appel et répond par e-mail.",
-    suspended_download_hint:
-      "Vous pouvez toujours télécharger une copie de vos données. Vos e-mails sont déchiffrés uniquement sur cet appareil, donc personne d'autre ne peut lire l'export.",
-    suspended_download: "Télécharger vos données",
-    cal_suspended_download_hint:
-      "Vous pouvez toujours télécharger une copie de vos données. Vos calendriers sont déchiffrés uniquement sur cet appareil, donc personne d'autre ne peut lire l'export.",
-    suspended_start_appeal: "Faire appel",
-    submitting: "Envoi en cours...",
-    no_folders_available: "Aucun dossier disponible",
-    select_destination_folder: "Sélectionner le dossier de destination",
-    snooze_until: "Reporter jusqu'à",
-    count_emails: "{{count}} e-mails",
-    no_senders_with_multiple_emails: "Aucun expéditeur avec plusieurs e-mails",
-    snoozing_emails: "Report en cours...",
-    emails_will_reappear: "{{count}} e-mail(s) réapparaîtront {{time}}",
-    emails_snoozed: "E-mails reportés",
-    signed_out_inactivity:
-      "Vous avez été déconnecté après une période d'inactivité pour protéger votre compte. Reconnectez-vous pour continuer.",
-    session_expired_sign_in:
-      "Votre session est terminée. Reconnectez-vous pour continuer. Vos données et vos brouillons sont enregistrés sur le serveur.",
-    press_shortcut_to_send: "Appuyer sur ⌘+Entrée pour envoyer",
-    secured_by_aster_mail: "Sécurisé par",
-    cc_bcc_label: "CC/CCI",
-    user_agent_label: "Agent utilisateur",
-    screen_label: "Écran",
-    viewport_label: "Fenêtre",
-    platform_label: "Plateforme",
-    user_id_label: "ID utilisateur",
-    ctrl_click_to_open: "Ctrl+Clic pour ouvrir",
-    n_items: "{{ count }} éléments",
-    n_items_one: "{{ count }} élément",
-    n_images: "{{ count }} images",
-    view_blocked_content_details: "Voir les détails du contenu bloqué",
-    estimated_delivery: "Livraison estimée",
-    tracking_number: "Numéro de suivi",
-    track_package: "Suivre le colis",
-    shipment_update: "Mise à jour d'expédition",
-    auth_fail_banner_title: "Nous n'avons pas pu confirmer l'expéditeur.",
-    auth_fail_banner_body:
-      "Nous n'avons pas pu confirmer que ce message provient vraiment de l'adresse affichée, et il est peut-être usurpé. Vérifier l'expéditeur par un autre canal avant d'ouvrir les liens ou pièces jointes reste la voie la plus sûre. Votre compte n'est pas affecté.",
-    not_phishing: "Pas du hameçonnage",
-    show_details: "Afficher les détails",
-    hide_details: "Masquer les détails",
-    n_lines: "{{ count }} lignes",
-    n_lines_one: "{{ count }} ligne",
-    check_out_aster_mail:
-      "Découvrez Aster Mail, une meilleure façon de gérer vos e-mails",
-    share_on_social: "Partager sur les réseaux sociaux",
-    copy_invite_link: "Copier le lien d'invitation",
-    send_invite_via_email: "Envoyer l'invitation par e-mail",
-    continue_label: "Continuer",
-    all_done: "Terminé",
-    this_contact: "ce contact",
-    delete_contacts_confirm:
-      "Supprimer ce contact définitivement. Cette action ne peut pas être annulée.",
-    delete_contact_confirm:
-      "Supprimer ce contact définitivement. Cette action ne peut pas être annulée.",
-    unlock_vault_to_view: "Déverrouiller votre coffre pour voir les contacts",
-    vault_locked: "Coffre verrouillé",
-    one_day: "1 jour",
-    n_hours: "{{ count }} heures",
-    unknown_label: "Inconnu",
-    dont_show_warning_again: "Ne plus afficher cet avertissement",
-    external_link_warning:
-      "Vous êtes sur le point de quitter Aster pour un site externe. Ouvrir ce lien convient si vous faites confiance à la destination.",
-    and_word: "et",
-    legal_agree_prefix: "En créant un compte, vous acceptez nos",
-    delete_confirm_phrase: "supprimer mon compte",
-    name_section: "Nom",
-    notes_section: "Notes",
-    social_section: "Réseaux sociaux",
-    address_section: "Adresse",
-    birthday_section: "Anniversaire",
-    work_section: "Travail",
-    phone_section: "Téléphone",
-    email_section: "E-mail",
-    call: "Appeler",
-    selected_count: "{{ count }} sélectionné(s)",
-    load_more: "Charger plus",
-    no_email_history: "Pas encore d'historique d'e-mails avec ce contact",
-    communication_history: "Historique des communications",
-    edit_label: "Modifier le libellé",
-    edit_folder: "Modifier le dossier",
-    ghost_mode_description:
-      "Répondez depuis un alias jetable. Votre adresse réelle reste masquée.",
-    ghost_mode_title: "Mode fantôme",
-    disabled: "Désactivé",
-    files_protected_in_transit:
-      "Ces fichiers ont été protégés et chiffrés en transit.",
-    allow_sender: "Ajouter à la liste autorisée",
-    remove_from_allowlist_action: "Retirer de la liste autorisée",
-    failed_to_allow_sender:
-      "Cet expéditeur n'a pas été ajouté à votre liste d'autorisation. Réessayez.",
-    account_limit_reached:
-      "Vous avez atteint la limite de comptes pour ce réseau. Si cela vous semble anormal, écrivez à hello@astermail.org.",
-    account_suspended: "Compte suspendu",
-    action_undone: "Action annulée",
-    add_display_name_placeholder: "Ajouter un nom d'affichage",
-    adding_file_would_exceed_limit:
-      "L'ajout de « {{name}} » dépasserait la limite de {{size}} pour les pièces jointes. Retirez d'abord un fichier, ou envoyez-le dans un e-mail séparé.",
-    advanced_toolbar: "Avancée",
-    alias_avatar_removed: "Avatar de l'alias supprimé",
-    alias_avatar_updated: "Avatar de l'alias mis à jour",
-    alias_avatars_locked:
-      "Les avatars personnalisés font partie des forfaits payants. Passez à un forfait supérieur pour les activer.",
-    alias_display_name_updated: "Nom d'affichage de l'alias mis à jour",
-    all_short: "Tout",
-    and_n_more: "Et {{count}} de plus...",
-    auth_fail_tooltip_dkim:
-      "La signature de l'expéditeur est absente ou ne correspond pas, et nous ne pouvons pas confirmer que le message n'a pas été modifié en transit.",
-    auth_fail_tooltip_dmarc: "Le message a échoué à la vérification DMARC.",
-    auth_fail_tooltip_intro:
-      "Ce message a échoué à certaines vérifications d'authentification :",
-    auth_fail_tooltip_spf: "Le serveur d'envoi n'est pas autorisé par SPF.",
-    back_to_inbox: "Retour à la boîte de réception",
-    blocked_items_count: "{{count}} élément(s) bloqué(s)",
-    change_alias_avatar: "Modifier l'avatar de l'alias",
-    click_to_add_value: "Cliquer pour ajouter une valeur",
-    contacts_deleted: "{{ count }} contact(s) supprimé(s)",
-    contacts_starred: "{{ count }} contact(s) marqué(s) d'une étoile",
-    contacts_unstarred: "Étoile retirée de {{ count }} contact(s)",
-    conversations_starred_bulk:
-      "{{count}} conversation(s) marquée(s) d'une étoile",
-    conversations_unstarred_bulk: "Étoile retirée de {{count}} conversation(s)",
-    conversations_moved_to_inbox_bulk:
-      "{{count}} conversation(s) déplacée(s) vers la boîte de réception",
-    conversations_marked_as_not_spam_bulk:
-      "{{count}} conversation(s) marquée(s) comme non indésirable(s)",
-    bulk_action_partially_applied:
-      "{{count}} conversation(s) sur {{total}} mises à jour. Le reste n'a pas changé.",
-    bulk_action_truncated:
-      "Cette exécution a traité les {{count}} premiers messages. Relancez l'action pour traiter le reste.",
-    bulk_action_continues_in_background:
-      "Les messages restants sont encore en cours de mise à jour en arrière-plan.",
-    custom_fields: "Champs personnalisés",
-    device_revoked:
-      "Cet appareil a été retiré de votre compte et vous avez été déconnecté. Si ce n'était pas vous, changez immédiatement votre mot de passe sur astermail.org/security.",
-    display_name_too_long: "Le nom d'affichage est trop long",
-    draft_category: "Brouillons",
-    edit_display_name: "Modifier le nom d'affichage",
-    alias_note_updated: "Note mise à jour",
-    alias_websites_updated: "Sites web mis à jour",
-    failed_update_alias_websites:
-      "Impossible d'enregistrer les sites web. Veuillez réessayer.",
-    alias_website_invalid:
-      "Cela ne ressemble pas à une adresse de site valide. Essayez par exemple example.com.",
-    alias_websites_limit_reached:
-      "Vous pouvez enregistrer jusqu'à 10 sites web par alias.",
-    add_alias_website: "Ajouter un site web",
-    add_alias_website_placeholder: "Ajouter un site où vous vous êtes inscrit",
-    alias_add_details: "Ajouter des détails",
-    alias_websites_count: "{{count}} sites web",
-    remove_alias_website: "Supprimer le site web",
-    failed_update_alias_note: "Réessayez.",
-    alias_note_too_long:
-      "Cette note dépasse la limite de longueur. Une plus courte fonctionnera.",
-    add_alias_note_placeholder: "Ajouter une note",
-    edit_alias_note: "Modifier la note",
-    failed_save_profile_color:
-      "Votre choix de couleur n'a pas été enregistré. Réessayez.",
-    failed_to_change_folder_password:
-      "Le mot de passe du dossier n'a pas changé. Réessayez. L'ancien mot de passe fonctionne toujours.",
-    failed_to_read_named_file: "Échec de la lecture du fichier {{name}}",
-    failed_to_remove_folder_password:
-      "Impossible de supprimer le mot de passe du dossier. Réessayez. Le dossier reste verrouillé comme avant.",
-    failed_to_set_folder_password:
-      "Le mot de passe du dossier n'a pas été enregistré. Réessayez. Le contenu du dossier est inchangé.",
-    failed_update_alias_avatar:
-      "L'avatar de votre alias n'a pas été mis à jour. Réessayez.",
-    failed_update_alias_display_name:
-      "Votre nom d'affichage n'a pas été mis à jour. Réessayez.",
-    file_already_attached: "{{name}} est déjà joint à cet e-mail.",
-    metadata_not_removed:
-      "Impossible de supprimer les métadonnées masquées de {{names}}. Le fichier a été joint tel quel.",
+    send_email: "Envoyer un e-mail",
+    folder_preview: "Aperçu du dossier",
+    rename_label: "Renommer le libellé",
+    rename_label_description: "Saisir un nouveau nom pour ce libellé",
+    change_label_color: "Modifier la couleur du libellé",
+    change_label_icon: "Modifier l'icône du libellé",
+    select_an_icon: "Sélectionner une icône",
+    delete_label: "Supprimer le libellé",
+    label_permanently_deleted_warning:
+      "Cette étiquette sera retirée de tous les messages qui la portent, et vous ne pouvez pas annuler cette action. Les messages eux-mêmes restent dans votre compte.",
+    confirm_delete_label: "Voulez-vous vraiment supprimer le libellé",
+    add_another_email_count: "Ajouter un autre e-mail ({{current}}/{{max}})",
+    n_messages_count: "{{count}} messages",
+    unable_to_decrypt: "Nous n'avons pas pu ouvrir ce message",
+    decrypt_session_expired_message:
+      "Nous n'avons pas pu ouvrir ce message sur cet appareil, souvent parce que la session s'est terminée. Votre message et vos clés sur le serveur sont inchangés.",
+    decrypt_try_sign_out:
+      "Se déconnecter puis se reconnecter rechargera vos clés. Si le message ne s'ouvre toujours pas, hello@astermail.org peut vous aider.",
+    n_more_recipients: "+{{count}} de plus",
     file_exceeds_max_size:
       '"{{name}}" dépasse la limite de {{size}} par fichier. Une version plus petite, ou un lien partagé, passera.',
     file_exceeds_max_size_upgradable:
       '"{{name}}" dépasse la limite de {{size}} par fichier de votre offre. Une offre supérieure la porte à {{max_size}}.',
-    folder_fallback: "Dossier",
+    adding_file_would_exceed_limit:
+      "L'ajout de « {{name}} » dépasserait la limite de {{size}} pour les pièces jointes. Retirez d'abord un fichier, ou envoyez-le dans un e-mail séparé.",
+    too_many_attachments:
+      "Un e-mail peut contenir {{count}} pièces jointes. Envoyez le reste dans un autre e-mail.",
+    file_already_attached: "{{name}} est déjà joint à cet e-mail.",
+    metadata_not_removed:
+      "Impossible de supprimer les métadonnées masquées de {{names}}. Le fichier a été joint tel quel.",
+    failed_to_read_named_file: "Échec de la lecture du fichier {{name}}",
+    unknown_error:
+      "Un problème inattendu s'est produit. Réessayez. Nous n'avons pas pu en déterminer la cause.",
+    unsaved_changes_title: "Abandonner vos modifications ?",
+    unsaved_changes_body:
+      "Les informations que vous avez saisies ne sont pas enregistrées. Si vous fermez ce formulaire maintenant, elles sont supprimées.",
+    unknown_sender: "Expéditeur inconnu",
+    unknown_merchant: "Marchand inconnu",
+    uncategorized: "Non catégorisé",
+    draft_category: "Brouillons",
+    scheduled_category: "Programmé",
+    account_suspended: "Compte suspendu",
+    account_limit_reached:
+      "Vous avez atteint la limite de comptes pour ce réseau. Si cela vous semble anormal, écrivez à hello@astermail.org.",
     health_check_failed: "Le diagnostic n'a pas abouti. Réessayez.",
-    image_load_failed: "Échec du chargement de l'image",
-    image_processing_failed: "Échec du traitement de l'image",
+    print_from: "De :",
+    print_to: "À :",
+    print_cc: "Cc :",
+    print_bcc: "Cci :",
+    print_date: "Date :",
+    print_no_subject: "(Sans objet)",
+    print_email_title: "Impression de l'e-mail",
+    save_recovery_codes_title: "Codes de récupération",
+    save_recovery_codes_dialog: "Enregistrer les codes de récupération",
+    recovery_pdf_title: "Codes de récupération",
+    recovery_pdf_keep_safe: "Conservez ce document en lieu sûr.",
+    recovery_pdf_account: "Compte",
+    recovery_pdf_generated: "Généré le",
+    recovery_pdf_important_warning: "Avertissement important",
+    recovery_pdf_code_used_once:
+      "Chaque code ne peut être utilisé qu'une seule fois.",
+    recovery_pdf_store_secure: "Rangez ce document dans un endroit sécurisé.",
+    recovery_pdf_no_digital: "Ne stockez pas ce document numériquement.",
+    recovery_pdf_unrecoverable:
+      "Si vous perdez ces codes et votre mot de passe, votre compte ne pourra pas être récupéré.",
+    recovery_pdf_your_codes: "Vos codes de récupération",
+    recovery_pdf_used: "Utilisé",
+    recovery_pdf_footer: "Aster Mail - Codes de récupération",
+    recovery_text_title: "Codes de récupération",
+    recovery_text_keep_safe: "Conservez ces codes en lieu sûr.",
+    recovery_text_store_secure: "Rangez ces codes dans un endroit sécurisé.",
+    recovery_text_no_share: "Ne partagez jamais ces codes.",
+    recovery_text_unrecoverable:
+      "Sans ces codes, votre compte ne peut pas être récupéré.",
+    recovery_text_your_codes: "Vos codes",
+    recovery_text_mark_used: "Barrez chaque code après utilisation.",
+    recovery_text_code_used_on: "Code {{ number }} utilisé le : ____________",
+    use_biometry_to_unlock: "Utiliser {{name}} pour déverrouiller",
+    unlock_with_biometry: "Déverrouiller avec {{name}}",
     images_count: "{{count}} images",
+    blocked_items_count: "{{count}} élément(s) bloqué(s)",
+    n_more: "+{{count}} de plus",
+    x_of_y: "{{current}} sur {{total}}",
+    custom_fields: "Champs personnalisés",
+    no_custom_fields_yet: "Aucun champ personnalisé pour l'instant",
+    click_to_add_value: "Cliquer pour ajouter une valeur",
+    and_n_more: "Et {{count}} de plus...",
     import_n_contacts: "Importer {{count}} contacts",
     import_one_contact: "Importer 1 contact",
+    one_email: "1 e-mail",
+    back_to_inbox: "Retour à la boîte de réception",
+    to_recipient: "À",
+    on_separator: "le",
+    time_days_short: "j",
+    time_hours_short: "h",
+    time_minutes_short: "min",
+    time_seconds_short: "s",
+    folder_fallback: "Dossier",
     label_fallback: "Étiquette",
-    label_system_archive: "Archives",
-    label_system_drafts: "Brouillons",
-    label_system_inbox: "Boîte de réception",
-    label_system_sent: "Envoyés",
-    label_system_spam: "Indésirables",
-    label_system_trash: "Corbeille",
-    marking_as_read_count:
-      "Marquage de {{completed}} sur {{total}} comme lu...",
-    message_will_be_sent_shortly: "Le message sera envoyé dans un instant",
-    more_aliases: "{{count}} alias supplémentaires",
+    permission_denied:
+      "Vous n'avez pas accès à cette action. Si cela vous semble anormal, votre administrateur peut vous aider.",
     n_contacts_imported: "{{count}} contacts importés",
     n_contacts_imported_one: "{{count}} contact importé",
-    n_more: "+{{count}} de plus",
-    n_more_recipients: "+{{count}} de plus",
-    no_custom_fields_yet: "Aucun champ personnalisé pour l'instant",
-    no_matching_labels: "Aucune étiquette correspondante",
-    not_now: "Pas maintenant",
-    on_separator: "le",
+    yourname_placeholder: "Votre nom",
+    allow_sender: "Ajouter à la liste autorisée",
+    remove_from_allowlist_action: "Retirer de la liste autorisée",
+    failed_to_allow_sender:
+      "Cet expéditeur n'a pas été ajouté à votre liste d'autorisation. Réessayez.",
+    label_system_inbox: "Boîte de réception",
+    label_system_sent: "Envoyés",
+    label_system_drafts: "Brouillons",
+    label_system_trash: "Corbeille",
+    label_system_spam: "Indésirables",
+    label_system_archive: "Archives",
+    onboarding_checklist_title: "Premiers pas",
     onboarding_checklist_dismiss: "Ignorer",
+    onboarding_checklist_install_app: "Installer l'application",
+    onboarding_checklist_import_mail: "Importer votre courrier existant",
+    onboarding_checklist_recovery_method:
+      "Configurer une méthode de récupération",
     onboarding_checklist_first_email: "Envoyer votre premier e-mail",
     recovery_reminder_title: "Ajoutez un moyen de récupérer votre compte",
     recovery_reminder_body:
@@ -1782,286 +2102,23 @@ export const fr = {
       "Les forfaits payants ajoutent plus de stockage, des domaines personnalisés et des alias illimités.",
     plan_prompt_action: "Voir les forfaits",
     plan_prompt_dismiss: "Ignorer",
-    onboarding_checklist_import_mail: "Importer votre courrier existant",
-    onboarding_checklist_install_app: "Installer l'application",
-    onboarding_checklist_recovery_method:
-      "Configurer une méthode de récupération",
-    onboarding_checklist_title: "Premiers pas",
-    one_email: "1 e-mail",
-    pending_deletion_cancelling: "Annulation en cours...",
-    family_2fa_title: "Authentification à deux facteurs requise",
-    family_2fa_body:
-      "Votre forfait famille exige l'authentification à deux facteurs. Activez-la pour continuer à utiliser ce compte.",
-    family_2fa_action: "Activer l'authentification à deux facteurs",
-    family_2fa_sign_out: "Se déconnecter",
-    pending_deletion_days:
-      "La suppression de votre compte est prévue dans {{days}} jours. Annulez la suppression pour conserver votre compte et retrouver l'accès à vos e-mails.",
-    pending_deletion_body:
-      "Votre compte est programmé pour la suppression. Annulez la suppression pour conserver votre compte et retrouver l'accès à votre courrier.",
-    pending_deletion_sign_out: "Se déconnecter",
-    pending_deletion_error: "Impossible de restaurer votre compte. Réessayez.",
-    pending_deletion_keep: "Conserver le compte",
-    pending_deletion_title: "Suppression du compte en attente",
-    permission_denied:
-      "Vous n'avez pas accès à cette action. Si cela vous semble anormal, votre administrateur peut vous aider.",
-    pin_preferred_sender: "Épingler l'expéditeur préféré",
-    press_enter: "Appuyez sur Entrée",
-    press_enter_to_view_all: "Appuyez sur Entrée pour tout afficher",
-    print_bcc: "Cci :",
-    print_cc: "Cc :",
-    print_date: "Date :",
-    print_email_title: "Impression de l'e-mail",
-    print_from: "De :",
-    print_no_subject: "(Sans objet)",
-    print_to: "À :",
-    profile: "Profil",
-    recovery_email_removed: "E-mail de récupération supprimé",
-    recovery_email_hidden: "Enregistré sur ce compte",
-    recovery_pdf_account: "Compte",
-    recovery_pdf_code_used_once:
-      "Chaque code ne peut être utilisé qu'une seule fois.",
-    recovery_pdf_footer: "Aster Mail - Codes de récupération",
-    recovery_pdf_generated: "Généré le",
-    recovery_pdf_important_warning: "Avertissement important",
-    recovery_pdf_keep_safe: "Conservez ce document en lieu sûr.",
-    recovery_pdf_no_digital: "Ne stockez pas ce document numériquement.",
-    recovery_pdf_store_secure: "Rangez ce document dans un endroit sécurisé.",
-    recovery_pdf_title: "Codes de récupération",
-    recovery_pdf_unrecoverable:
-      "Si vous perdez ces codes et votre mot de passe, votre compte ne pourra pas être récupéré.",
-    recovery_pdf_used: "Utilisé",
-    recovery_pdf_your_codes: "Vos codes de récupération",
-    recovery_text_code_used_on: "Code {{ number }} utilisé le : ____________",
-    recovery_text_keep_safe: "Conservez ces codes en lieu sûr.",
-    recovery_text_mark_used: "Barrez chaque code après utilisation.",
-    recovery_text_no_share: "Ne partagez jamais ces codes.",
-    recovery_text_store_secure: "Rangez ces codes dans un endroit sécurisé.",
-    recovery_text_title: "Codes de récupération",
-    recovery_text_unrecoverable:
-      "Sans ces codes, votre compte ne peut pas être récupéré.",
-    recovery_text_your_codes: "Vos codes",
-    remove_alias_avatar: "Supprimer l'avatar de l'alias",
-    remove_recovery_email: "Supprimer l'e-mail de récupération",
-    step_up_description:
-      "Pour votre sécurité, confirmez votre mot de passe pour continuer.",
-    step_up_error:
-      "Mot de passe ou code de vérification incorrect. Veuillez réessayer.",
-    step_up_security_key_hint:
-      "Après avoir saisi votre mot de passe, vous devrez vérifier votre identité avec votre clé de sécurité.",
-    save_recovery_codes_dialog: "Enregistrer les codes de récupération",
-    save_recovery_codes_title: "Codes de récupération",
-    scanning_mailbox: "Analyse de la boîte aux lettres...",
-    scheduled_category: "Programmé",
-    search_failed_try_again: "La recherche a échoué. Veuillez réessayer.",
-    search_load_failed_try_again:
-      "Impossible de charger vos e-mails pour la recherche. Réessayez. Vos e-mails sont en sécurité.",
-    select_label: "Sélectionner une étiquette",
-    select_none: "Aucune sélection",
-    select_read: "Sélectionner les lus",
-    select_starred: "Sélectionner les étoilés",
-    select_unread: "Sélectionner les non lus",
-    select_unstarred: "Sélectionner les non étoilés",
-    sender_invalid: "Expéditeur invalide",
-    sender_invalid_desc:
-      "Ce message est signé, mais la signature ne correspond pas à l'identité publiée par l'expéditeur. Il a peut-être été modifié ou envoyé par quelqu'un d'autre. Avant d'agir, il est plus sûr de confirmer toute information importante par un autre moyen.",
-    sender_invalid_short: "Signature non concordante",
-    sender_no_keys: "Pas de clés pour l'expéditeur",
-    sender_no_keys_desc:
-      "Nous n'avons pas pu vérifier l'identité de cet expéditeur, donc nous ne pouvons pas confirmer que le message vient vraiment de lui. Traitez tout contenu sensible avec prudence.",
-    sender_unsigned: "Message non signé",
-    sender_unsigned_desc:
-      "Ce message n'est pas signé, donc nous ne pouvons pas confirmer qu'il vient vraiment de cet expéditeur. Traitez tout contenu sensible avec prudence.",
-    sender_verified: "Expéditeur vérifié",
-    sender_verified_desc:
-      "L'expéditeur a été vérifié via une signature cryptographique.",
-    sending_in_seconds: "Envoi dans {{seconds}} secondes...",
-    sending_in_one_second: "Envoi dans 1 seconde...",
-    simple_toolbar: "Simple",
-    star_selected: "Marquer la sélection d'une étoile",
-    stop: "Arrêter",
-    switch_to_advanced: "Passer en mode avancé",
-    switch_to_simple: "Passer en mode simple",
-    time_days_short: "j",
-    time_hours_short: "h",
-    time_minutes_short: "min",
-    time_seconds_short: "s",
-    to_recipient: "À",
-    trash_empty_failed:
-      "Impossible de vider la corbeille. Réessayez dans un instant. Rien n'a été supprimé.",
-    uncategorized: "Non catégorisé",
-    unknown_error:
-      "Un problème inattendu s'est produit. Réessayez. Nous n'avons pas pu en déterminer la cause.",
-    unknown_merchant: "Marchand inconnu",
-    unsaved_changes_title: "Abandonner vos modifications ?",
-    unsaved_changes_body:
-      "Les informations que vous avez saisies ne sont pas enregistrées. Si vous fermez ce formulaire maintenant, elles sont supprimées.",
-    unknown_sender: "Expéditeur inconnu",
-    unlock_with_biometry: "Déverrouiller avec {{name}}",
-    unpin_preferred_sender: "Désépingler l'expéditeur préféré",
-    use_biometry_to_unlock: "Utiliser {{name}} pour déverrouiller",
-    wkd_encrypted_description: "Ce message a été chiffré via WKD.",
-    x_of_y: "{{current}} sur {{total}}",
-    yourname_placeholder: "Votre nom",
     or: "ou",
-    help: "Aide",
-    go_to_inbox: "Aller à la boîte de réception",
-    removing: "Suppression...",
-    upgrade_tooltip:
-      "Plus de stockage et de fonctionnalités pour votre compte Aster",
-    dns_host_leave_blank: "Laisser vide",
-    dns_host_provider_hint:
-      "{{provider}} utilise ce format pour le champ hôte. Copiez-le exactement tel quel.",
-    purchase_congrats_title: "Félicitations",
-    recipient_key_outdated: "La clé du destinataire est obsolète",
-    recipient_key_outdated_desc:
-      "La clé publiée de ce destinataire est expirée ou invalide : le message ne peut pas être chiffré de bout en bout. Il sera protégé uniquement pendant le transport.",
-    post_quantum_unavailable_title: "Envoyer sans chiffrement post-quantique ?",
-    post_quantum_send_anyway: "Envoyer quand même",
-    key_trust_change_title: "La clé de chiffrement a changé",
-    key_trust_change_message:
-      "La clé de chiffrement de {{recipients}} a changé depuis la dernière recherche. Vérifiez la nouvelle empreinte avec le destinataire par un autre canal avant d’envoyer.",
-    key_trust_change_detail:
-      "{{email}} : avant {{prior}}, maintenant {{current}}.",
-    key_trust_unconfirmed_title: "Clé de chiffrement non confirmée",
-    key_trust_unconfirmed_message:
-      "Cet appareil n'a pas confirmé la clé de chiffrement de {{recipients}}. Avant de continuer, comparez l'empreinte avec cette personne par un autre moyen.",
-    key_trust_unconfirmed_confirm: "Faire confiance à la clé",
-    key_trust_change_confirm: "Faire confiance à la nouvelle clé",
-    post_quantum_downgrade_title:
-      "Envoyer sans les clés post-quantiques attendues ?",
-    post_quantum_downgrade_message:
-      "{{recipients}} publie des clés post-quantiques, mais le jeu de clés fourni pour ce message n’en contient aucune. Cela peut venir d’un problème de serveur ou d’une altération de la recherche de clés. Pour conserver la protection post-quantique, annulez et réessayez plus tard.",
-    post_quantum_unavailable_message:
-      "{{recipients}} n’a pas encore publié de clés post-quantiques : ce message ne peut utiliser que le chiffrement de bout en bout standard. Demandez à cette personne d’ouvrir Aster ou de mettre à jour son app pour réactiver la protection post-quantique.",
-    too_many_attachments:
-      "Un e-mail peut contenir {{count}} pièces jointes. Envoyez le reste dans un autre e-mail.",
-    more_folders_one: "{{count}} autre dossier",
-    more_folders_other: "{{count}} autres dossiers",
-    more_labels_one: "{{count}} autre libellé",
-    more_labels_other: "{{count}} autres libellés",
-    more_aliases_one: "{{count}} autre alias",
-    more_aliases_other: "{{count}} autres alias",
-    in_x_minutes_one: "Dans {{count}} minute",
-    in_x_minutes_other: "Dans {{count}} minutes",
-    minutes_remaining_one: "Il reste {{count}} minute",
-    minutes_remaining_other: "Il reste {{count}} minutes",
-    hours_remaining_one: "Il reste {{count}} heure",
-    hours_remaining_other: "Il reste {{count}} heures",
-    days_remaining_one: "Il reste {{count}} jour",
-    days_remaining_other: "Il reste {{count}} jours",
-    weeks_remaining_one: "Il reste {{count}} semaine",
-    weeks_remaining_other: "Il reste {{count}} semaines",
-    minutes_ago_long_one: "il y a {{count}} minute",
-    minutes_ago_long_other: "il y a {{count}} minutes",
-    hours_ago_long_one: "il y a {{count}} heure",
-    hours_ago_long_other: "il y a {{count}} heures",
-    days_ago_long_one: "il y a {{count}} jour",
-    days_ago_long_other: "il y a {{count}} jours",
-    weeks_ago_long_one: "il y a {{count}} semaine",
-    weeks_ago_long_other: "il y a {{count}} semaines",
-    months_ago_long_one: "il y a {{count}} mois",
-    months_ago_long_other: "il y a {{count}} mois",
-    emails_marked_as_read_one: "{{count}} e-mail marqué comme lu",
-    emails_marked_as_read_other: "{{count}} e-mails marqués comme lus",
-    emails_archived_one: "{{count}} e-mail archivé",
-    emails_archived_other: "{{count}} e-mails archivés",
-    emails_moved_to_trash_one: "{{count}} e-mail déplacé vers la corbeille",
-    emails_moved_to_trash_other: "{{count}} e-mails déplacés vers la corbeille",
-    emails_starred_one: "{{count}} e-mail marqué d'une étoile",
-    emails_starred_other: "{{count}} e-mails marqués d'une étoile",
-    emails_unstarred_one: "{{count}} e-mail sans étoile",
-    emails_unstarred_other: "{{count}} e-mails sans étoile",
-    emails_permanently_deleted_one: "{{count}} e-mail supprimé définitivement",
-    emails_permanently_deleted_other:
-      "{{count}} e-mails supprimés définitivement",
-    emails_snoozed_until_one: "{{count}} e-mail reporté jusqu'à {{time}}",
-    emails_snoozed_until_other: "{{count}} e-mails reportés jusqu'à {{time}}",
-    emails_added_to_folder_one: "{{count}} e-mail ajouté à {{folder}}",
-    emails_added_to_folder_other: "{{count}} e-mails ajoutés à {{folder}}",
-    emails_will_reappear_one: "{{count}} e-mail réapparaîtra {{time}}",
-    emails_will_reappear_other: "{{count}} e-mails réapparaîtront {{time}}",
-    drafts_deleted_one: "{{count}} brouillon supprimé définitivement",
-    drafts_deleted_other: "{{count}} brouillons supprimés définitivement",
-    spam_emails_moved_to_trash_one:
-      "{{count}} e-mail indésirable déplacé vers la corbeille",
-    spam_emails_moved_to_trash_other:
-      "{{count}} e-mails indésirables déplacés vers la corbeille",
-    spam_emails_permanently_deleted_one:
-      "{{count}} e-mail indésirable supprimé définitivement",
-    spam_emails_permanently_deleted_other:
-      "{{count}} e-mails indésirables supprimés définitivement",
-    newsletters_archived_one: "{{count}} newsletter archivée",
-    newsletters_archived_other: "{{count}} newsletters archivées",
-    conversations_marked_as_spam_bulk_one:
-      "{{count}} conversation marquée comme indésirable",
-    conversations_restored_bulk_one: "{{count}} conversation restaurée",
-    conversations_snoozed_bulk_one: "{{count}} conversation reportée",
-    conversations_marked_as_read_bulk_one:
-      "{{count}} conversation marquée comme lue",
-    conversations_marked_as_unread_bulk_one:
-      "{{count}} conversation marquée comme non lue",
-    conversations_starred_bulk_one:
-      "{{count}} conversation marquée d'une étoile",
-    conversations_unstarred_bulk_one: "{{count}} conversation sans étoile",
-    conversations_moved_to_inbox_bulk_one:
-      "{{count}} conversation déplacée vers la boîte de réception",
-    conversations_marked_as_not_spam_bulk_one:
-      "{{count}} conversation marquée comme légitime",
-    conversations_removed_from_folder_one:
-      "{{count}} conversation retirée de {{folder}}",
-    conversations_moved_to_folder_one:
-      "{{count}} conversation déplacée vers {{folder}}",
-    conversations_removed_label_one:
-      "{{count}} conversation : libellé {{label}} retiré",
-    conversations_added_label_one:
-      "{{count}} conversation : libellé {{label}} ajouté",
-    conversations_marked_as_spam_bulk_other:
-      "{{count}} conversations marquées comme indésirables",
-    conversations_restored_bulk_other: "{{count}} conversations restaurées",
-    conversations_snoozed_bulk_other: "{{count}} conversations reportées",
-    conversations_marked_as_read_bulk_other:
-      "{{count}} conversations marquées comme lues",
-    conversations_marked_as_unread_bulk_other:
-      "{{count}} conversations marquées comme non lues",
-    conversations_starred_bulk_other:
-      "{{count}} conversations marquées d'une étoile",
-    conversations_unstarred_bulk_other: "{{count}} conversations sans étoile",
-    conversations_moved_to_inbox_bulk_other:
-      "{{count}} conversations déplacées vers la boîte de réception",
-    conversations_marked_as_not_spam_bulk_other:
-      "{{count}} conversations marquées comme légitimes",
-    conversations_removed_from_folder_other:
-      "{{count}} conversations retirées de {{folder}}",
-    conversations_moved_to_folder_other:
-      "{{count}} conversations déplacées vers {{folder}}",
-    conversations_removed_label_other:
-      "{{count}} conversations : libellé {{label}} retiré",
-    conversations_added_label_other:
-      "{{count}} conversations : libellé {{label}} ajouté",
-    contacts_deleted_one: "{{count}} contact supprimé",
-    contacts_deleted_other: "{{count}} contacts supprimés",
-    contacts_starred_one: "{{count}} contact marqué d'une étoile",
-    contacts_starred_other: "{{count}} contacts marqués d'une étoile",
-    contacts_unstarred_one: "Étoile retirée de {{count}} contact",
-    contacts_unstarred_other: "Étoile retirée de {{count}} contacts",
-    taps_to_developer_mode_one: "{{count}} appui avant le mode développeur",
-    taps_to_developer_mode_other: "{{count}} appuis avant le mode développeur",
-    delete_contacts_confirmation_one:
-      "Voulez-vous vraiment supprimer {{count}} contact ? Cette action est irréversible.",
-    delete_contacts_confirmation_other:
-      "Voulez-vous vraiment supprimer {{count}} contacts ? Cette action est irréversible.",
+    inactivity_window: "Délai d’inactivité",
+    inactivity_window_description:
+      "Les comptes gratuits inactifs pendant ce nombre de mois seront définitivement supprimés. Les avertissements sont envoyés dans votre boîte Aster et à votre e-mail de récupération.",
+    inactivity_window_info_title: "Fonctionnement de la politique d’inactivité",
+    inactivity_window_info_description:
+      "If your account has no activity for the duration you set, it will be permanently deleted. Activity includes signing in from any client - web, desktop, mobile, or the bridge. You will receive warning emails after {{first}}, {{second}}, and {{final}} of inactivity.",
+    inactivity_window_step_up_description:
+      "Pour votre sécurité, confirmez votre mot de passe pour modifier le délai d’inactivité.",
+    inactivity_window_months: "{{n}} mois",
+    inactivity_window_saved: "Délai d’inactivité mis à jour",
     sender_count_one: "{{count}} expéditeur",
     sender_count_other: "{{count}} expéditeurs",
     email_count_one: "{{count}} e-mail",
     email_count_other: "{{count}} e-mails",
     file_count_one: "{{count}} fichier",
     file_count_other: "{{count}} fichiers",
-    emails_from_senders_archived_one: "{{count}} e-mail archivé de {{senders}}",
-    emails_from_senders_archived_other:
-      "{{count}} e-mails archivés de {{senders}}",
-    emails_from_senders_deleted_one: "{{count}} e-mail supprimé de {{senders}}",
-    emails_from_senders_deleted_other:
-      "{{count}} e-mails supprimés de {{senders}}",
     app_lock_attempts_remaining_one: "{{count}} tentative restante",
     app_lock_attempts_remaining_other: "{{count}} tentatives restantes",
     sender_count: "{{count}} expéditeurs",
@@ -2083,39 +2140,22 @@ export const fr = {
       "Un message atteint au maximum {{max}} adresses entre À, Cc et Cci. Répartir la liste en messages plus petits permettra l'envoi.",
     credit_balance_changed:
       "Votre solde de crédits a changé pendant que le paiement était ouvert. Fermez le paiement et recommencez pour appliquer les crédits dont vous disposez maintenant.",
-    add_birthdays: "Ajouter des anniversaires",
-    add_birthdays_hint:
-      "Ajoutez un anniversaire à un contact et Aster vous le rappelle avant la date.",
-    compose_to_selection: "Écrire à la sélection",
-    contact_encryption_info:
-      "Quand un contact publie une clé publique, Aster chiffre automatiquement les messages que vous lui envoyez.",
-    contacts_in_trash_notice:
-      "Les contacts placés dans la corbeille sont supprimés définitivement au bout de 30 jours.",
-    delete_group_confirmation:
-      "Supprimer « {{name}} » retire le groupe. Les contacts qu’il contient restent dans votre carnet d’adresses.",
-    discard_new_contact_message:
-      "Le contact que vous avez commencé n’est pas encore enregistré. Si vous ouvrez un autre contact maintenant, vous le perdez.",
-    export_selection_vcf: "Exporter en vCard",
-    export_selection_csv: "Exporter en CSV",
-    export_selection: "Exporter la sélection",
-    failed_to_move_to_trash:
-      "Impossible de déplacer le contact vers la corbeille.",
-    group_empty_hint:
-      "Pour remplir ce groupe, sélectionnez des contacts dans l’onglet Contacts, puis choisissez Ajouter au groupe.",
-    group_modal_description:
-      "Créez des groupes pour écrire à plusieurs contacts à la fois.",
-    merge_contacts_hint:
-      "Choisissez les informations à garder. Les autres contacts passent à la corbeille.",
-    no_contact_details:
-      "Ce contact n’a pas encore d’informations. Choisissez Modifier pour en ajouter.",
-    share_contact_via_email: "Joindre à un nouvel e-mail",
-    share_contact_device: "Partager avec une autre app",
     biometry_fingerprint: "l'empreinte digitale",
     biometry_face_recognition: "la reconnaissance faciale",
     biometry_iris: "l'iris",
     biometry_generic: "la biométrie",
     share_via: "Partager via",
     zip_archive: "Archive ZIP",
+    remove_from_favorites: "Retirer des favoris",
+    add_to_favorites: "Ajouter aux favoris",
+    sender_note_load_failed: "Votre note ne s'est pas chargée.",
+    sender_note_save_failed: "Votre note n'a pas été enregistrée.",
+    recovery_email_reminder_description:
+      "Affiche un rappel sur vos appareils jusqu’à ce que vous ajoutiez un e-mail de récupération.",
+    recovery_email_reminder: "Rappel d’e-mail de récupération",
+    boot_failed_title: "Impossible de charger Aster Calendar",
+    boot_failed_text: "Vérifiez votre connexion, puis réessayez.",
+    boot_clear_cache: "Vider le cache et recharger",
   },
   settings: {
     sandbox_off_by_setting_notice:
@@ -2139,25 +2179,6 @@ export const fr = {
       "Partagez une idée, signalez un bug ou dites à l'équipe Aster ce que vous en pensez. Les commentaires n'ouvrent pas de demande d'assistance. Pour obtenir de l'aide ou une réponse, contactez l'assistance.",
     security_center_account: "Votre compte",
     security_center_met_of_total: "{{met}} protections sur {{total}} activées",
-    bill_thanks_title: "Merci de soutenir Aster",
-    bill_thanks_body:
-      "Votre soutien compte énormément pour nous. Il permet à une petite équipe de continuer à construire Aster avec soin, jour après jour.",
-    bill_thanks_free_title: "Merci d'utiliser Aster",
-    bill_thanks_free_body:
-      "Une petite équipe construit Aster avec soin, et chaque personne qui lui confie son courrier nous fait avancer. Passez à un forfait supérieur dès que vous avez besoin de plus de stockage, d'alias ou de domaines personnalisés.",
-    bill_attachments: "Pièces jointes",
-    bill_dedicated_support: "Assistance dédiée",
-    bill_early_access: "Accès anticipé aux nouvelles fonctionnalités",
-    bill_encrypted_export: "Export chiffré",
-    bill_external_accounts: "Comptes externes",
-    bill_key_rotation: "Rotation des clés",
-    bill_members: "Membres",
-    bill_priority_support: "Assistance prioritaire",
-    bill_protected_folders: "Dossiers protégés",
-    bill_receipt_tracking: "Suivi des reçus",
-    bill_shared_aliases: "Alias partagés",
-    bill_shared_storage: "Stockage partagé",
-    bill_tracker_protection: "Protection contre les traqueurs",
     bill_action_required: "Action requise",
     bill_add_funds: "Ajouter des fonds",
     bill_add_funds_body:
@@ -2167,6 +2188,7 @@ export const fr = {
     bill_all_good: "Tout va bien",
     bill_almost_at_limit: "Limite presque atteinte",
     bill_almost_full: "Presque plein",
+    bill_attachments: "Pièces jointes",
     bill_billed_monthly: "Facturé chaque mois. Annulable à tout moment.",
     bill_billed_yearly: "{{total}} facturés une fois par an",
     bill_bonus: "+{{amount}} de bonus",
@@ -2176,11 +2198,17 @@ export const fr = {
     bill_credits: "Crédit",
     bill_current_plan: "Formule actuelle",
     bill_custom_domains: "Domaines personnalisés",
+    bill_dedicated_support: "Assistance dédiée",
+    bill_early_access: "Accès anticipé aux nouvelles fonctionnalités",
+    bill_encrypted_export: "Export chiffré",
+    bill_external_accounts: "Comptes externes",
     bill_family: "Famille",
     bill_history: "Historique de facturation",
     bill_individual: "Individuel",
+    bill_key_rotation: "Rotation des clés",
     bill_limit_reached: "Limite atteinte",
     bill_manage_plan: "Gérer la formule",
+    bill_members: "Membres",
     bill_of: "{{used}} sur {{limit}}",
     bill_paid_until_crypto: "Payé jusqu'au {{date}}",
     bill_pay_monthly: "Payer chaque mois",
@@ -2190,18 +2218,30 @@ export const fr = {
     bill_payment: "Moyen de paiement",
     bill_payment_subtitle: "Cartes et informations de facturation",
     bill_plans: "Formules",
+    bill_priority_support: "Assistance prioritaire",
+    bill_protected_folders: "Dossiers protégés",
+    bill_receipt_tracking: "Suivi des reçus",
     bill_recent_transactions: "Transactions récentes",
     bill_recommended: "Recommandé",
     bill_renew_with_crypto: "Renouveler en crypto",
     bill_renews_on: "Renouvellement le {{date}}",
     bill_save_percent: "Économisez {{percent}} %",
+    bill_shared_aliases: "Alias partagés",
+    bill_shared_storage: "Stockage partagé",
     bill_status_active: "Actif",
     bill_status_canceled: "Annulé",
     bill_status_ends: "Fin le {{date}}",
     bill_status_payment_needed: "Paiement requis",
+    bill_thanks_body:
+      "Votre soutien compte énormément pour nous. Il permet à une petite équipe de continuer à construire Aster avec soin, jour après jour.",
+    bill_thanks_free_body:
+      "Une petite équipe construit Aster avec soin, et chaque personne qui lui confie son courrier nous fait avancer. Passez à un forfait supérieur dès que vous avez besoin de plus de stockage, d'alias ou de domaines personnalisés.",
+    bill_thanks_free_title: "Merci d'utiliser Aster",
+    bill_thanks_title: "Merci de soutenir Aster",
     bill_top_up: "Recharger",
     bill_top_ups_unavailable:
       "Les recharges ne sont pas disponibles pour le moment.",
+    bill_tracker_protection: "Protection contre les traqueurs",
     bill_up_to: "Jusqu'à {{count}}",
     bill_update_payment: "Mettre à jour",
     bill_upgrade: "Passer à une formule supérieure",
@@ -2211,45 +2251,20 @@ export const fr = {
     alias_sent_mail_label: "Messages envoyés",
     alias_sent_mail_desc:
       "Consultez les messages que vous avez envoyés depuis cette adresse.",
-    account_enabled_tooltip: "Ce compte est en cours de synchronisation.",
-    account_pause_tooltip: "Suspendre la synchronisation",
-    account_resume_tooltip: "Reprendre la synchronisation",
-    app_password_create_link: "Créer un mot de passe d’application",
-    app_password_required: "Mot de passe d’application requis",
-    edit_account_tooltip: "Modifier le compte",
-    gmail_sync_continue: "Continuer",
-    gmail_sync_open_google: "Ouvrir les réglages du compte",
-    gmail_sync_setup_button: "Voir le guide",
-    gmail_sync_step_4:
-      "Saisissez votre adresse e-mail et collez le mot de passe d’application dans Aster.",
-    gmail_sync_title: "Créer un mot de passe d’application",
-    gmail_wizard_password_label: "Mot de passe d’application",
-    gmail_wizard_progress: "Étape {{current}} sur {{total}}",
-    gmail_wizard_reveal_password: "Afficher le mot de passe d’application",
-    gmail_wizard_step_1_action: "Ouvrir la validation en deux étapes",
-    gmail_wizard_step_2_title: "Créez un mot de passe d’application",
-    gmail_wizard_step_3_title: "Rendez tous vos messages disponibles",
-    gmail_wizard_step_4_title: "Saisissez votre adresse e-mail",
-    last_sync_tooltip: "Date de la dernière synchronisation de ce compte",
-    not_synced_tooltip: "Ce compte n’a pas encore été synchronisé.",
-    show_side_panel: "Afficher le panneau latéral",
-    sync_now_tooltip: "Synchroniser maintenant",
-    purge_locked_folder_on_delete: "Purger le contenu des dossiers protégés",
-    purge_locked_folder_on_delete_description:
-      "Présélectionne la destruction définitive des messages lorsque vous supprimez un dossier protégé par mot de passe",
+    quick_settings: "Paramètres",
     settings_view_mode: "Affichage des paramètres",
     settings_view_mode_description:
       "Ouvrir les paramètres en pleine page ou en fenêtre contextuelle",
-    quick_settings: "Paramètres",
     see_all_settings: "Voir tous les paramètres",
-    quick_inbox_list: "Liste de la boîte de réception",
-    quick_layout: "Disposition",
-    quick_more_appearance: "Plus de thèmes",
-    quick_preview_text: "Texte d'aperçu",
     quick_sender_pictures: "Photos des expéditeurs",
     sender_pictures: "Photos des expéditeurs",
     sender_pictures_description:
       "Affiche la photo ou les initiales de l'expéditeur à côté de chaque message de votre boîte de réception.",
+    quick_preview_text: "Texte d'aperçu",
+    quick_pane_hidden: "Masqué",
+    quick_more_appearance: "Plus de thèmes",
+    quick_layout: "Disposition",
+    quick_inbox_list: "Liste de la boîte de réception",
     fam_welcome_step1_title: "Bienvenue dans votre forfait famille",
     fam_welcome_step1_desc:
       "Chaque personne de votre famille dispose de sa propre boîte privée et chiffrée, complètement séparée de la vôtre.",
@@ -2280,6 +2295,8 @@ export const fr = {
     fam_welcome_summary: "{{count}} membres · {{storage}}",
     fam_welcome_setup: "Configurer la famille",
     fam_welcome_step_aria: "Étape {{number}} : {{title}}",
+    title: "Paramètres",
+    search_placeholder: "Rechercher dans les réglages...",
     account_recovery_title: "Récupération du compte",
     account_recovery_desc:
       "Les méthodes qui vous permettent de retrouver l'accès à votre compte et de déverrouiller vos données chiffrées si vous oubliez votre mot de passe.",
@@ -2325,6 +2342,112 @@ export const fr = {
       "Les paramètres de l'e-mail de récupération ont été déplacés vers Sécurité > Récupération du compte",
     phrase_wrap_save_failed:
       "Votre phrase de récupération n'a pas pu être enregistrée sur le serveur. Réessayez.",
+    general: "Général",
+    account: "Compte",
+    appearance: "Apparence",
+    security: "Sécurité",
+    security_description: "Préférences de confidentialité et de sécurité",
+    trusted_devices: "Appareils de confiance",
+    trusted_devices_description:
+      "Gérez les appareils autorisés à accéder à votre compte sans vérification en deux étapes.",
+    trusted_devices_empty: "Aucun appareil de confiance enregistré.",
+    trusted_devices_revoke: "Révoquer",
+    trusted_devices_never: "Jamais",
+    trusted_devices_created: "Jumelé",
+    trusted_devices_last_seen: "Derniere activite",
+    trusted_devices_revoke_confirm: "Révoquer {{ name }} ?",
+    trusted_devices_revoke_all: "Tout révoquer",
+    trusted_devices_revoke_all_confirm:
+      "Révoquer tous les appareils de confiance ?",
+    trusted_devices_revoked_all_toast: "Tous les appareils ont été révoqués",
+    bridge: "Bridge",
+    bridge_app_name: "Aster Bridge",
+    bridge_description:
+      "Connectez Aster à n’importe quel client de messagerie IMAP ou SMTP",
+    bridge_download_windows: "Télécharger pour Windows",
+    bridge_download_msi: "MSI",
+    bridge_windows_name: "Windows",
+    bridge_windows_desc:
+      "Téléchargez le programme d’installation et lancez Aster Bridge sur votre ordinateur Windows.",
+    bridge_linux_name: "Linux",
+    bridge_linux_desc:
+      "Paquets AppImage, .deb et .rpm disponibles pour les principales distributions.",
+    bridge_linux_cta: "Télécharger l’AppImage",
+    bridge_linux_deb_link: ".deb",
+    bridge_linux_rpm_link: ".rpm",
+    bridge_linux_pacman_link: "Arch Linux",
+    bridge_linux_appimage_arm64_link: "AppImage (ARM64)",
+    bridge_linux_deb_arm64_link: ".deb (ARM64)",
+    bridge_linux_rpm_arm64_link: ".rpm (ARM64)",
+    bridge_other_formats: "Autres formats",
+    bridge_arch_x64: "x86-64",
+    bridge_arch_arm64: "ARM64",
+    bridge_format_msi_desc:
+      "Pour les installations gérées par stratégie de groupe",
+    bridge_format_appimage_desc: "Fonctionne sur la plupart des distributions",
+    bridge_format_deb_desc: "Debian, Ubuntu et dérivées",
+    bridge_format_rpm_desc: "Fedora, RHEL et openSUSE",
+    bridge_format_pacman_desc: "Arch Linux et dérivées",
+    bridge_all_platforms: "Toutes les plateformes",
+    bridge_upgrade_headline:
+      "Utilisez votre client de messagerie préféré avec {{ plan }}",
+    bridge_upgrade_benefit_clients:
+      "Et presque toutes les autres applications de messagerie. Si elle prend en charge IMAP et SMTP, elle fonctionne avec Aster Bridge.",
+    bridge_upgrade_benefit_local:
+      "Fonctionne en local, vos messages restent chiffrés",
+    bridge_upgrade_benefit_platforms: "Disponible sur Windows, macOS et Linux",
+    bridge_upgrade_benefit_cli:
+      "Inclut une version en ligne de commande pour les serveurs",
+    bridge_cli_install_hint_windows:
+      "Téléchargez l'archive, extrayez-la, puis ajoutez le dossier à votre PATH.",
+    bridge_download_started: "Téléchargement démarré",
+    bridge_download_failed: "Le téléchargement n'a pas démarré. Réessaie.",
+    bridge_support_help_desc:
+      "Guides de configuration et réponses aux questions fréquentes",
+    bridge_support_discord_desc:
+      "Pose tes questions à l'équipe et aux autres personnes qui utilisent Aster",
+    bridge_support_reddit_desc:
+      "Suis les annonces et participe aux discussions",
+    bridge_support_github_desc:
+      "Consulte le code source et signale un problème",
+    bridge_cli_name: "Ligne de commande",
+    bridge_cli_desc:
+      "Exécute les mêmes serveurs sans fenêtre, sur un serveur ou via SSH.",
+    bridge_cli_download: "Télécharger",
+    bridge_cli_install_hint:
+      "Téléchargez l'archive correspondant à votre plateforme, extrayez-la, puis déplacez le binaire dans votre PATH.",
+    bridge_cli_copy_command: "Copier les commandes d'installation",
+    bridge_cli_docs_link: "Lire le guide de la ligne de commande",
+    bridge_cli_windows_link: "Windows",
+    bridge_cli_macos_link: "macOS",
+    bridge_cli_linux_link: "Linux (x86-64)",
+    bridge_cli_linux_arm64_link: "Linux (ARM64)",
+    bridge_macos_name: "macOS",
+    bridge_macos_desc:
+      "Téléchargez le DMG universel pour les Mac Apple Silicon et Intel.",
+    bridge_macos_cta: "Télécharger pour macOS",
+    bridge_coming_soon: "Bientôt disponible",
+    bridge_info_link: "En savoir plus",
+    bridge_popover_description:
+      "Un proxy local léger qui s'exécute sur votre bureau. Il déchiffre votre boîte aux lettres et la sert via IMAP et SMTP standard afin que n'importe quel client de messagerie puisse s'y connecter.",
+    bridge_installations: "Installations connectées",
+    bridge_installations_description:
+      "Chaque entrée est une application Bridge associée à votre compte. La révoquer déconnecte tous les clients de messagerie utilisant cette installation.",
+    bridge_installations_empty: "Aucune installation Bridge connectée.",
+    bridge_revoke_title: "Révoquer l'installation ?",
+    bridge_revoke_message:
+      "Cela déconnectera {{ name }} et tous les clients de messagerie qui l'utilisent. Vous pouvez vous reconnecter en associant Bridge à nouveau.",
+    bridge_revoke_all_message:
+      "Cela déconnectera toutes les installations Bridge et tous les clients de messagerie qui les utilisent.",
+    bridge_active_now: "Actuellement actif",
+    bridge_support_title: "Besoin d'aide ?",
+    bridge_support_description:
+      "Obtenez de l'aide pour configurer Aster Bridge avec votre client de messagerie.",
+    bridge_support_help: "Centre d'aide",
+    bridge_support_discord: "Communauté Discord",
+    bridge_support_x: "Suivre sur X",
+    bridge_support_github: "GitHub",
+    bridge_support_reddit: "Reddit",
     smtp_tokens: "SMTP, IMAP, POP3 et JMAP",
     smtp_tokens_description:
       "Connectez n'importe quel client ou application de messagerie. Utilisez l'application Aster Bridge ci-dessus pour un accès complet en IMAP, POP3, SMTP et JMAP (vos e-mails sont déchiffrés sur votre appareil), ou générez ci-dessous un identifiant SMTP d'envoi seul pour les applications et scripts qui doivent uniquement envoyer depuis vos adresses de domaine personnalisé vérifiées.",
@@ -2376,89 +2499,160 @@ export const fr = {
       "Les messages envoyés avec des jetons SMTP ne sont pas chiffrés de bout en bout",
     smtp_token_not_e2e_body:
       "Les e-mails envoyés via un jeton SMTP sont protégés par TLS en transit et stockés avec un chiffrement à accès zéro sur nos serveurs, mais ils ne sont pas chiffrés de bout en bout. Aster ne peut pas appliquer le chiffrement de bout en bout aux messages provenant de l'extérieur des applications Aster. N'utilisez les jetons SMTP que pour des messages automatisés ou transactionnels où le chiffrement de bout en bout n'est pas requis.",
-    fam_org_sec_member_notice:
-      "Ces règles de sécurité sont définies par le propriétaire du plan et s'appliquent à votre compte.",
-    fam_org_sec_saved: "Paramètres de sécurité mis à jour",
-    fam_org_sec_unsaved: "Vous avez des modifications non enregistrées",
-    fam_org_sec_discard: "Ignorer",
-    fam_org_sec_apply: "Appliquer les modifications",
-    fam_org_sec_confirm_title: "Appliquer les paramètres de sécurité ?",
-    fam_org_sec_confirm_desc:
-      "Ces modifications s'appliqueront immédiatement à tous les membres.",
-    fam_org_sec_confirm_on: "Activé",
-    fam_org_sec_confirm_off: "Désactivé",
-    fam_org_sec_confirm_cancel: "Annuler",
-    fam_org_sec_confirm_apply: "Appliquer",
-    fam_org_event_group_member_added: "Membre ajouté au groupe",
-    fam_org_event_group_member_removed: "Membre retiré du groupe",
-    fam_org_captcha_required:
-      "Veuillez compléter le captcha pour envoyer une invitation.",
-    fam_org_left_title: "Vous avez quitté le plan familial",
-    fam_org_left_desc:
-      "Votre compte reste actif. Vous pouvez rejoindre à tout moment avec une nouvelle invitation.",
-    fam_org_invite_summary:
-      "Ce membre reçoit {{member}}. Il restera {{free}} sur votre pool familial de {{pool}} pour les autres.",
-    fam_org_invite_summary_over:
-      "{{member}} dépasse la capacité de votre pool familial. Seulement {{avail}} disponible ; choisissez une valeur plus petite.",
-    fam_org_action_failed: "Une erreur est survenue. Veuillez réessayer.",
-    fam_org_invite_exists:
-      "Une invitation est déjà en attente pour cette adresse e-mail.",
-    plan_desc_ghost_aliases:
-      "Envoyez depuis une adresse aléatoire qui masque votre identité",
-    plan_desc_advanced_aliases:
-      "Avatars, épinglage d'expéditeurs et règles par alias",
-    plan_desc_catch_all:
-      "Recevez les messages envoyés à n'importe quelle adresse de votre domaine",
-    plan_desc_apps:
-      "Connectez n'importe quelle app de messagerie via Aster Bridge",
-    plan_desc_vanguard:
-      "Protection renforcée contre l'hameçonnage et les traqueurs",
-    plan_desc_smart_folders: "Des dossiers qui se remplissent selon vos règles",
-    plan_desc_folder_lock:
-      "Verrouillez vos dossiers privés avec un second mot de passe",
-    plan_desc_external_accounts: "Consultez vos autres boîtes mail dans Aster",
-    plan_desc_alias_directory:
-      "De nouveaux alias se créent à l'arrivée des messages",
-    plan_desc_multi_accounts:
-      "Restez connecté à plusieurs comptes en même temps",
-    plan_desc_instant_alias_delete:
-      "Supprimez des alias sans attendre 30 jours",
-    plan_desc_encrypted_exports:
-      "Téléchargez votre courrier dans une archive chiffrée",
-    plan_desc_support_dedicated:
-      "Chat en direct avec un contact qui connaît votre compte",
-    plan_desc_early_access: "Essayez les nouveautés avant tout le monde",
-    plan_feat_storage_50: "50 Go de stockage chiffré",
-    plan_feat_storage_500: "500 Go de stockage chiffré",
-    plan_feat_storage_5tb: "5 To de stockage chiffré",
-    plan_feat_aliases_15: "15 alias e-mail",
-    plan_feat_aliases_unlimited: "Illimité alias e-mail",
-    plan_feat_domains_5: "5 domaines personnalisés",
-    plan_feat_domains_30: "30 domaines personnalisés",
-    plan_feat_domains_unlimited: "Illimité domaines personnalisés",
-    plan_feat_attachments_50: "50 Mo de pièces jointes",
-    plan_feat_attachments_100: "100 Mo de pièces jointes",
-    plan_feat_attachments_250: "250 Mo de pièces jointes",
-    plan_feat_mail_rules_unlimited: "Illimité règles de courrier",
-    plan_feat_e2ee: "Chiffrement de bout en bout",
-    plan_feat_zero_knowledge: "Architecture zéro accès",
-    plan_feat_tracker: "Blocage des traqueurs et des images distantes",
-    plan_feat_advanced_aliases: "Alias avancés",
-    plan_feat_catch_all: "Adresse e-mail attrape-tout",
-    plan_feat_auto_forward: "Transfert automatique et réponse d'absence",
-    plan_feat_priority_support: "Support prioritaire",
-    plan_feat_imap_smtp:
-      "Utilisez votre app de messagerie préférée (via Aster Bridge)",
-    plan_feat_folder_lock: "Verrouillage de dossier",
-    plan_feat_smart_folders: "Dossiers intelligents",
-    plan_feat_vanguard: "Aster Vanguard",
-    plan_feat_read_receipts: "Accusés de lecture",
-    fam_org_invite_pool_title: "Espace de stockage familial",
-    fam_org_invite_alloc: "Alloué",
-    fam_org_invite_this_member: "Ce membre",
-    fam_org_invite_available: "Disponible",
-    fam_org_invite_over: "Dépasse la limite du pool",
+    desktop_bridge_title: "Bridge de bureau",
+    desktop_bridge_description:
+      "Utilisez Aster avec Thunderbird, Apple Mail, Outlook ou tout client IMAP/JMAP. Aster Bridge s'exécute en local et met votre boîte aux lettres déchiffrée à disposition de votre client préféré.",
+    desktop_bridge_set_up: "Configurer {{ client }}",
+    desktop_bridge_install_hint:
+      "Aster Bridge doit être installé et en cours d'exécution. Téléchargez-le depuis Paramètres > Bridge.",
+    desktop_bridge_not_opened:
+      "Aster Bridge ne s'est pas ouvert. Vérifiez qu'il est installé et en cours d'exécution, ou téléchargez-le depuis Paramètres > Bridge.",
+    desktop_bridge_opening: "Ouverture d'Aster Bridge...",
+    desktop_bridge_upgrade_title: "Bridge de bureau - Mise à niveau requise",
+    desktop_bridge_upgrade_description:
+      "Le bridge de bureau est disponible avec les forfaits supérieurs.",
+    desktop_bridge_upgrade_cta: "Mettre à niveau",
+    notifications: "Notifications",
+    notifications_denied_help:
+      "Les notifications sont bloquées par votre navigateur. Activez-les dans les paramètres du site de votre navigateur pour les autoriser.",
+    preferences: "Préférences",
+    compose: "Rédaction",
+    templates: "Modèles",
+    feedback: "Commentaires",
+    feedback_description: "Dites-nous comment nous pouvons nous améliorer",
+    language: "Langue",
+    language_description: "Choisissez votre langue préférée",
+    theme: "Thème",
+    theme_description: "Sélectionnez votre palette de couleurs préférée",
+    theme_light: "Clair",
+    theme_dark: "Sombre",
+    theme_system: "Système",
+    theme_sync_across_devices: "Synchroniser le thème entre les appareils",
+    theme_sync_across_devices_description:
+      "Désactivez cette option pour conserver un thème différent sur cet appareil.",
+    color_theme: "Thème de couleur",
+    color_theme_description:
+      "Choisissez une palette de couleurs prédéfinie pour l'app",
+    color_theme_default: "Par défaut",
+    color_theme_purple: "Violet",
+    color_theme_green: "Vert",
+    color_theme_rose: "Rose",
+    color_theme_orange: "Orange",
+    color_theme_teal: "Sarcelle",
+    color_theme_indigo: "Indigo",
+    color_theme_amber: "Ambre",
+    color_theme_cyan: "Cyan",
+    color_theme_slate: "Ardoise",
+    color_theme_aster_blue: "Aster Blue",
+    color_theme_lime: "Citron vert",
+    color_theme_fuchsia: "Fuchsia",
+    color_theme_emerald: "Émeraude",
+    color_theme_pink: "Rose vif",
+    color_theme_black: "Noir",
+    custom_theme_title: "Thème personnalisé",
+    custom_theme_description:
+      "Créez votre propre palette de couleurs à partir d'une seule couleur, générée en toute sécurité sur votre appareil",
+    custom_theme_colors_title: "Couleurs du thème",
+    custom_theme_color_label: "Couleur de base",
+    language_format_title: "Langue et format",
+    custom_theme_active: "Actuellement appliqué",
+    custom_theme_inactive:
+      "Choisissez une couleur pour appliquer votre thème personnalisé",
+    custom_theme_role_accent: "Couleur d’accent",
+    custom_theme_role_accent_hover: "Accent (survol)",
+    custom_theme_role_background: "Arrière-plan",
+    custom_theme_role_background_secondary: "Arrière-plan (secondaire)",
+    custom_theme_role_text: "Texte",
+    custom_theme_role_text_secondary: "Texte (secondaire)",
+    custom_theme_role_border: "Bordure",
+    custom_theme_reset_role: "Réinitialiser en automatique",
+    custom_theme_reset_all: "Tout réinitialiser en automatique",
+    font_choice_title: "Police",
+    font_choice_description: "Choisissez la police utilisée dans toute l'app",
+    font_option_default: "Police par défaut d'Aster",
+    font_option_system: "Police système",
+    email_font_choice_title: "Police des e-mails",
+    email_font_choice_description: "Police utilisée pour lire les e-mails",
+    email_font_option_match_app: "Identique à l'application",
+    email_address: "Adresse e-mail",
+    email_address_description: "Votre adresse e-mail principale",
+    badges_title: "Badges",
+    badges_description: "Affichez les badges que vous avez obtenus.",
+    badges_description_full:
+      "Les badges obtenus sur votre compte sont affichés sur votre profil et éventuellement dans vos e-mails.",
+    display_name: "Nom d'affichage",
+    display_name_description: "Nom affiché aux destinataires",
+    signature: "Signature",
+    signature_description: "Paramètres de la signature e-mail",
+    signature_disabled: "Désactivée",
+    signature_enabled: "Activée",
+    signature_custom: "Personnalisée",
+    custom_signature: "Signature personnalisée",
+    time_zone: "Fuseau horaire",
+    time_zone_description:
+      "Fuseau horaire utilisé pour afficher l'heure des e-mails sur tous vos appareils",
+    time_zone_description_calendar:
+      "Fuseau horaire utilisé pour afficher l'heure des événements sur tous vos appareils",
+    time_zone_auto: "Automatique (fuseau de l'appareil)",
+    time_zone_search_placeholder: "Rechercher une ville ou une région",
+    time_zone_no_results: "Aucun fuseau horaire correspondant",
+    time_zone_show_all: "Afficher tous les fuseaux horaires",
+    date_format: "Format de date",
+    date_format_description: "Comment les dates sont affichées",
+    density: "Densité",
+    density_description: "Ajuster l'espacement des éléments",
+    density_comfortable: "Confortable",
+    density_compact: "Compacte",
+    auto_save_drafts: "Enregistrement automatique des brouillons",
+    auto_save_drafts_description:
+      "Enregistrer automatiquement les brouillons pendant la rédaction",
+    desktop_notifications: "Notifications de bureau",
+    desktop_notifications_description:
+      "Recevoir des notifications pour les nouveaux e-mails",
+    email_notifications: "Notifications par e-mail",
+    email_notifications_description: "Recevoir des résumés par e-mail",
+    sound: "Son",
+    sound_description: "Jouer un son pour les nouveaux e-mails",
+    two_factor_auth: "Authentification à deux facteurs",
+    two_factor_auth_description:
+      "Ajouter une couche de sécurité supplémentaire",
+    security_keys: "Clés de sécurité",
+    security_keys_description:
+      "Utilisez une clé physique pour sécuriser votre compte.",
+    add_security_key: "Ajouter une clé de sécurité",
+    no_security_keys: "Aucune clé de sécurité enregistrée.",
+    security_keys_desktop_note:
+      "Les clés de sécurité peuvent être ajoutées dans l'application web Aster sur app.astermail.org. Vous pouvez toujours consulter et supprimer les clés existantes ici.",
+    passkeys_desktop_note:
+      "Les clés d'accès peuvent être ajoutées dans l'application web Aster sur app.astermail.org. Vous pouvez toujours consulter et supprimer les clés d'accès existantes ici.",
+    security_key_registered: "Clé de sécurité enregistrée",
+    security_key_removed: "Clé de sécurité supprimée",
+    name_your_key: "Nommez votre clé",
+    key_name_placeholder: "Nom de la clé",
+    registered: "Enregistre",
+    last_used: "Derniere utilisation",
+    never_used: "Jamais utilisé",
+    remove_key: "Supprimer la clé",
+    confirm_remove_key: "Supprimer cette clé de sécurité ?",
+    app_lock_pin: "Verrouillage par code PIN",
+    app_lock_pin_description:
+      "Demande un code PIN avant d'afficher Aster Calendar dans ce navigateur. Vos événements restent masqués pour les autres personnes qui utilisent cet appareil, mais les données stockées ici ne sont pas chiffrées.",
+    app_lock_choose_digits: "Choisir la longueur du PIN",
+    app_lock_digits_4: "4 chiffres",
+    app_lock_digits_6: "6 chiffres",
+    app_lock_digits_8: "8 chiffres",
+    app_lock_set_pin: "Définir le PIN",
+    app_lock_confirm_pin: "Confirmer le PIN",
+    app_lock_pin_mismatch: "Les codes PIN ne correspondent pas. Réessayez.",
+    app_lock_enabled_toast: "Verrouillage activé",
+    app_lock_disabled_toast: "Verrouillage désactivé",
+    app_lock_change_pin: "Modifier le PIN",
+    app_lock_enter_to_disable:
+      "Entrez votre PIN pour désactiver le verrouillage",
+    app_lock_enter_to_change: "Entrez votre PIN actuel pour continuer",
+    app_lock_wrong_pin: "Code PIN incorrect",
     app_lock_attempts_remaining: "{{count}} tentatives restantes",
+    app_lock_locked_out_for: "Trop de tentatives - réessayez dans {{s}}s",
     app_lock_choose_mode: "Choisir le type de verrouillage",
     app_lock_mode_numeric: "Code PIN numérique",
     app_lock_mode_numeric_desc: "Utiliser un code chiffré",
@@ -2498,8 +2692,423 @@ export const fr = {
     duress_pin_invalid_credentials:
       "Mot de passe ou code d’authentification incorrect",
     duress_pin_how_it_works: "Fonctionnement du code de contrainte",
-    duress_pin_how_it_works_body: "Si vous saisissez ce code PIN sur l'écran de verrouillage, Aster Calendar efface immédiatement toutes les données stockées sur cet appareil et vous déconnecte. Votre compte n'est pas supprimé. Vos événements chiffrés restent sur les serveurs d'Aster et vous les retrouvez en vous reconnectant.",
+    duress_pin_how_it_works_body:
+      "Si vous saisissez ce code PIN sur l'écran de verrouillage, Aster Calendar efface immédiatement toutes les données stockées sur cet appareil et vous déconnecte. Votre compte n'est pas supprimé. Vos événements chiffrés restent sur les serveurs d'Aster et vous les retrouvez en vous reconnectant.",
     duress_pin_confirm_setup: "Configurer le code de contrainte",
+    vanguard_title: "Aster Vanguard",
+    vanguard_description:
+      "Protection avancée pour les journalistes, les militants et les comptes à haut risque. Nova+ uniquement.",
+    vanguard_info:
+      "Aster Vanguard active des fonctionnalités de sécurité avancées pour les journalistes, avocats et personnes à risque élevé. Comprend le verrouillage par code PIN, des contrôles de session renforcés et plus encore.",
+    vanguard_active: "Vanguard Actif",
+    vanguard_learn_more: "En savoir plus",
+    vanguard_enable: "Activer Vanguard",
+    vanguard_disable: "Désactiver Vanguard",
+    vanguard_requires_nova: "Nécessite le plan Nova ou supérieur",
+    vanguard_upgrade_cta: "Passer à Nova",
+    vanguard_what_you_get: "Ce que vous obtenez :",
+    vanguard_feature_app_lock: "Verrouillage par PIN",
+    vanguard_feature_app_lock_desc:
+      "Verrouillez l'app avec un PIN quand vous vous éloignez",
+    vanguard_feature_enhanced_monitoring: "Surveillance de sécurité renforcée",
+    vanguard_feature_enhanced_monitoring_desc:
+      "Protections supplémentaires pour votre compte",
+    vanguard_confirm_disable_title: "Désactiver Aster Vanguard ?",
+    vanguard_confirm_disable_desc:
+      "Cela désactivera toutes les fonctionnalités Vanguard, y compris votre verrouillage par PIN. Vous pouvez le réactiver à tout moment.",
+    vanguard_enabled_toast: "Aster Vanguard activé",
+    vanguard_disabled_toast: "Aster Vanguard désactivé",
+    lockdown_title: "Mode isolement",
+    lockdown_description:
+      "Masque les détails des événements dans les rappels, désactive la synchronisation en temps réel et bloque les liens externes. Impossible de le contourner tant qu'il est actif.",
+    lockdown_active: "Mode isolement actif",
+    lockdown_enable: "Activer le mode isolement",
+    lockdown_disable: "Désactiver le mode isolement",
+    lockdown_enabled_toast: "Mode isolement activé",
+    lockdown_disabled_toast: "Mode isolement désactivé",
+    lockdown_confirm_disable_title: "Désactiver le mode isolement ?",
+    lockdown_confirm_disable_desc:
+      "Cette action réactive la synchronisation en temps réel et les détails des événements dans les rappels. Vous pouvez réactiver le confinement à tout moment.",
+    lockdown_notification_generic: "Nouveau message",
+    lockdown_content_blocked_note: "Mode isolement actif",
+    lockdown_link_warning_title: "Ouverture d’un lien externe",
+    lockdown_link_warning_body: "Cela révélera votre adresse IP à :",
+    lockdown_info:
+      "Le mode Confinement limite ce que votre session révèle. Les rappels n'affichent aucun détail d'événement, la synchronisation en temps réel est désactivée et les liens externes ne s'ouvrent pas. Vous pouvez toujours voir et copier l'adresse complète de chaque lien.",
+    lockdown_badge: "Isolement",
+    lockdown_must_disable_first:
+      "Désactivez le mode isolement avant de désactiver Vanguard.",
+    encryption_keys: "Clés de chiffrement",
+    encryption_keys_description:
+      "Vos clés de chiffrement sont stockées de manière sécurisée en mémoire",
+    no_encryption_key: "Aucune clé de chiffrement",
+    no_encryption_key_description:
+      "Votre clé de chiffrement sera générée automatiquement",
+    encryption_key_load_failed:
+      "Impossible de charger votre clé de chiffrement. Vérifiez votre connexion et réessayez.",
+    end_to_end_encryption: "Chiffrement de bout en bout",
+    always_on: "Toujours activé",
+    your_encryption_key: "Votre clé OpenPGP",
+    key_fingerprint: "Code de vérification",
+    info_fingerprint_title: "Qu'est-ce que ce code ?",
+    info_fingerprint_description:
+      "Un court code créé à partir de votre clé de chiffrement. Si la personne avec qui vous correspondez compare ce code avec le sien et qu'ils correspondent, vous pouvez tous les deux être sûrs que vos messages sont privés et n'ont pas été modifiés.",
+    info_active_key_title: "Clé active",
+    info_active_key_description:
+      "Aster utilise cette clé pour chiffrer et signer vos e-mails. Les clés précédentes restent enregistrées pour que vous puissiez lire vos anciens messages.",
+    copy_fingerprint: "Copier le code de vérification",
+    copy_public_key: "Copier la clé publique",
+    view_public_key: "Afficher la clé publique",
+    failed_download_codes:
+      "Impossible de télécharger les codes de récupération. Veuillez réessayer.",
+    export_keys: "Exporter les clés et codes de récupération",
+    recovery_codes: "Codes de récupération",
+    changes_saved_automatically:
+      "Les modifications sont enregistrées automatiquement",
+    reset: "Réinitialiser",
+    behavior: "Comportement",
+    behavior_description: "Personnaliser le comportement de l'application",
+    developer: "Développeur",
+    developer_description:
+      "Outils de développement et informations de débogage",
+    updates: "Mises à jour",
+    updates_description:
+      "Verifier les mises a jour et configurer la mise a jour automatique",
+    updates_check_now: "Verifier les mises a jour",
+    updates_checking: "Verification des mises a jour...",
+    updates_up_to_date: "Vous utilisez la derniere version",
+    updates_check_failed:
+      "La recherche de mises à jour a échoué. Réessayez dans un instant.",
+    updates_install_failed:
+      "La mise à jour ne s'est pas installée. Réessayez ou téléchargez la dernière version sur astermail.org/download.",
+    updates_available: "Mise a jour disponible: {{version}}",
+    updates_current_version: "Version actuelle: {{version}}",
+    updates_install_and_restart: "Installer et redemarrer",
+    updates_installing: "Telechargement de la mise a jour... {{percent}}%",
+    updates_downloading: "Telechargement de la mise a jour...",
+    updates_last_checked: "Verifiee la derniere fois {{when}}",
+    updates_never_checked: "Jamais verifiee",
+    updates_auto_label: "Rechercher les mises a jour automatiquement",
+    updates_auto_description:
+      "Aster Calendar recherche les nouvelles versions et vous previent quand l'une est prete a installer.",
+    updates_release_notes: "Notes de version",
+    updates_banner_title: "Aster Calendar {{version}} est disponible",
+    updates_banner_action: "Installer maintenant",
+    updates_unsupported:
+      "Les mises a jour sont gerees par votre systeme d'exploitation ou navigateur",
+    updates_dismiss: "Plus tard",
+    billing: "Facturation",
+    billing_description: "Gérer votre abonnement et vos moyens de paiement",
+    undo_send: "Annuler l'envoi",
+    undo_send_description:
+      "Configurer le délai d'envoi des e-mails pour pouvoir annuler",
+    blocked: "Bloqué",
+    blocked_description: "Gérer les expéditeurs bloqués",
+    accessibility: "Accessibilité",
+    encryption: "Chiffrement",
+    aliases_and_domains: "Alias et domaines",
+    ghost_aliases: "Alias fantômes",
+    snooze: "Mise en veille",
+    mail_management: "Gestion du courrier",
+    change_appearance: "Changer l'apparence d'Aster",
+    encryption_banner_title: "Vous seul pouvez déverrouiller vos clés privées",
+    encryption_banner_subtitle:
+      "Aster stocke vos e-mails chiffrés, nous ne pouvons donc pas les lire. Les e-mails entre utilisateurs d'Aster sont aussi chiffrés sur votre appareil avant leur envoi.",
+    encryption_banner_you: "Vous",
+    encryption_banner_recipient: "Destinataire",
+    security_settings: "Paramètres de sécurité",
+    login_alerts_sessions_title: "Alertes de connexion et sessions",
+    basics_section_title: "Bases",
+    manage_security_description:
+      "Gérer la sécurité de votre compte et les préférences d'authentification",
+    session_timeout: "Expiration de la session",
+    session_timeout_disabled: "L'expiration de la session est désactivée",
+    timeout_duration: "Durée d'expiration",
+    timeout_logout_description:
+      "Vous serez déconnecté après cette période d'inactivité. Vous devrez vous reconnecter.",
+    login_alerts: "Alertes de connexion",
+    login_alerts_description:
+      "Être notifié des nouvelles connexions à votre compte",
+    recent_sign_ins: "Connexions recentes",
+    no_sign_in_history: "Aucun historique de connexion",
+    external_link_warnings: "Avertissements de liens externes",
+    external_link_warning_enabled:
+      "Afficher un avertissement avant d'ouvrir des liens externes dans les e-mails",
+    external_link_warning_disabled:
+      "Les liens s'ouvrent directement sans confirmation",
+    ipfs_attachment_storage: "Stockage des pièces jointes IPFS",
+    ipfs_enabled_description:
+      "Les pièces jointes sont stockées dans le stockage IPFS privé d'Aster",
+    ipfs_disabled_description:
+      "Stocker les pièces jointes dans le stockage IPFS privé d'Aster",
+    storage_format_title: "Format de stockage",
+    storage_format_description:
+      "Choisissez où vos fichiers chiffrés et votre contenu statique sont stockés.",
+    storage_format_aster_server: "Serveur Aster",
+    storage_format_decentralized_ipfs: "IPFS privé",
+    storage_format_ipfs_confirm_title: "Passer au stockage IPFS",
+    storage_format_ipfs_confirm_description:
+      "Êtes-vous sûr de vouloir passer au stockage IPFS chiffré de bout en bout ?",
+    storage_format_ipfs_hint:
+      "L'IPFS privé stocke vos fichiers chiffrés selon le hachage de leur contenu, sur les propres serveurs d'Aster. Il n'est pas connecté au réseau IPFS public, et seules vos clés peuvent déchiffrer vos fichiers.",
+    forward_secrecy: "Confidentialité persistante",
+    forward_secrecy_disable_title:
+      "Désactiver la confidentialité persistante ?",
+    forward_secrecy_disable_message:
+      "Les nouveaux messages n'utilisent plus de clés rotatives, donc une clé divulguée plus tard peut déchiffrer une plus grande partie de votre courrier. Vous pouvez la réactiver à tout moment.",
+    login_alerts_disable_title: "Désactiver les alertes de connexion ?",
+    login_alerts_disable_message:
+      "Vous ne recevez plus d'e-mail lorsqu'un nouvel appareil se connecte à votre compte.",
+    turn_off_action: "Désactiver",
+    forward_secrecy_enabled_description:
+      "Les clés sont renouvelées {{frequency}}",
+    forward_secrecy_disabled_description:
+      "Renouveler automatiquement les clés de chiffrement pour une sécurité renforcée",
+    forward_secrecy_setup_failed:
+      "Impossible d’activer la confidentialité persistante. Vérifiez votre connexion et réessayez.",
+    current_key_status: "État actuel de la clé",
+    age: "Ancienneté",
+    fingerprint: "Empreinte",
+    pgp_key_checking: "Recherche d'une clé PGP...",
+    pgp_key_found: "Clé PGP trouvée",
+    pgp_key_not_found: "Aucune clé PGP enregistrée",
+    pgp_key_discovered_via: "Découverte via {source}",
+    key_rotation_interval: "Intervalle de renouvellement des clés",
+    key_history_limit: "Limite de l'historique des clés",
+    key_history_description:
+      "Les anciennes clés sont conservées pour déchiffrer les anciens e-mails. Définir sur illimité pour un historique complet.",
+    rotate_keys_now: "Renouveler les clés maintenant",
+    rotate_keys_description:
+      "Renouveler manuellement vos clés de chiffrement. Les anciens e-mails resteront lisibles.",
+    rotate_keys_button: "Renouveler",
+    password: "Mot de passe",
+    change_password: "Changer le mot de passe",
+    change_password_description: "Changer le mot de passe de votre compte",
+    password_last_updated: "Dernière mise à jour le {{date}}.",
+    current_password: "Mot de passe actuel",
+    new_password: "Nouveau mot de passe",
+    confirm_new_password: "Confirmer le nouveau mot de passe",
+    enter_current_password: "Saisir le mot de passe actuel",
+    enter_new_password: "Saisir le nouveau mot de passe",
+    confirm_new_password_placeholder: "Confirmer le nouveau mot de passe",
+    passwords_do_not_match: "Les mots de passe ne correspondent pas",
+    password_min_length: "Le mot de passe doit contenir au moins 8 caractères",
+    password_max_length:
+      "Le mot de passe doit contenir moins de 128 caractères",
+    user_not_found: "Utilisateur non trouvé",
+    session_expired_sign_in: "Session expirée. Veuillez vous reconnecter.",
+    current_password_incorrect: "Le mot de passe actuel est incorrect",
+    failed_change_password: "Échec du REDACTEDnt de mot de passe",
+    plan_badge_star: "Star",
+    plan_badge_nova: "Nova",
+    plan_badge_supernova: "Supernova",
+    plan_badge_aria: "Abonné {{plan}}",
+    plan_badge_thanks: "Merci d'être abonné {{plan}}.",
+    alias_reencrypt_failed:
+      "Impossible de rechiffrer en toute sécurité l'un de vos alias. Votre mot de passe n'a pas été modifié. Veuillez contacter le support ou supprimer l'alias concerné, puis réessayer.",
+    contact_reencrypt_failed:
+      "Impossible de rechiffrer en toute sécurité l'un de vos contacts. Votre mot de passe n'a pas été modifié. Veuillez contacter le support ou supprimer le contact concerné, puis réessayer.",
+    password_change_client_upgrade_required:
+      "Cette version d'Aster Calendar ne peut pas modifier votre mot de passe. Installez la dernière version, puis réessayez.",
+    password_change_reencryption_incomplete:
+      "Certains de vos alias n'ont pas fini d'être rechiffrés, votre mot de passe n'a donc pas été modifié. Réessayez et contactez l'assistance si le problème persiste.",
+    password_change_fingerprint_mismatch:
+      "Cette session a démarré sur un autre réseau ou un autre navigateur, donc Aster Calendar n'a pas modifié votre mot de passe. Pour le modifier, déconnectez-vous, reconnectez-vous, puis réessayez.",
+    password_change_identity_continuity_required:
+      "Aster Calendar n'a pas modifié votre mot de passe, car la modification supprimerait des clés de chiffrement dont vos anciens messages ont besoin. Pour réessayer, déconnectez-vous, reconnectez-vous, puis modifiez votre mot de passe.",
+    password_change_vault_out_of_date:
+      "Votre mot de passe a été modifié sur un autre appareil, donc cette session n'est plus à jour. Pour modifier votre mot de passe, déconnectez-vous et reconnectez-vous avec votre mot de passe actuel.",
+    update_password: "Mettre à jour le mot de passe",
+    updating: "Mise à jour...",
+    password_change_encrypted_data_warning:
+      "Vos libellés, signatures et modèles sont rechiffrés lors d'un changement de mot de passe. Si votre connexion s'interrompt pendant ce processus, ces données ne pourront pas être récupérées.",
+    password_changed_items_unreadable:
+      "Votre mot de passe a changé. {{count}} éléments chiffrés ont conservé leur chiffrement précédent, car leur clé n'était pas disponible. La distribution du courrier n'est pas affectée. Pour les restaurer, contactez l'assistance.",
+    password_change_background_reencrypt_failed:
+      "Votre mot de passe a été modifié, mais une partie de vos messages envoyés et de vos réglages n’a pas fini d’être rechiffrée. Contactez l’assistance si des messages ou des réglages semblent illisibles.",
+    previous_password: "Ancien mot de passe",
+    password_change_sent_mail_locked:
+      "Votre mot de passe a changé. {{count}} e-mails envoyés étaient chiffrés avec un ancien mot de passe et n'ont pas été mis à jour. Pour les déverrouiller, sélectionnez Récupérer les données dans la bannière en haut de votre boîte de réception.",
+    password_changed_signing_out:
+      "Mot de passe changé avec succès. Déconnexion en cours...",
+    password_changed_success: "Mot de passe modifié",
+    session_security: "Sécurité de la session",
+    browsers_and_devices: "Navigateurs et appareils",
+    session_privacy_description:
+      "Pour votre confidentialité, nous ne suivons pas les détails de session ni les informations sur l'appareil",
+    sign_out_everywhere: "Se déconnecter partout ailleurs",
+    signing_out: "Déconnexion...",
+    sign_out_description:
+      "Cela vous déconnectera de tous les autres appareils et navigateurs",
+    sign_out_everywhere_confirm:
+      "Êtes-vous sûr de vouloir vous déconnecter partout ? Cela mettra fin à toutes les autres sessions actives.",
+    sign_out_everywhere_success: "Déconnecté de {{count}} autre(s) session(s)",
+    sign_out_everywhere_success_other:
+      "Déconnecté de {{count}} autres sessions",
+    sign_out_everywhere_success_one: "Déconnecté de {{count}} autre session",
+    failed_sign_out: "Échec de la déconnexion des autres sessions",
+    active_now: "Actif maintenant",
+    minutes_ago: "Il y a {{count}} minutes",
+    minutes_ago_one: "Il y a {{count}} minute",
+    hours_ago: "Il y a {{count}} heures",
+    hours_ago_one: "Il y a {{count}} heure",
+    days_ago: "Il y a {{count}} jours",
+    days_ago_one: "Il y a {{count}} jour",
+    this_device: "Cet appareil",
+    signed_in_date: "Connecté le {{date}}",
+    sign_out: "Se déconnecter",
+    sign_out_all_other: "Déconnecter toutes les autres sessions",
+    sign_out_session_confirm:
+      "Êtes-vous sûr de vouloir déconnecter cette session ?",
+    no_active_sessions: "Aucune session active trouvée",
+    trusted_2fa_title: "Sessions vérifiées en deux étapes",
+    trusted_2fa_description:
+      "Ces sessions ont contourné la vérification en deux étapes.",
+    trusted_2fa_empty: "Aucune session vérifiée en deux étapes.",
+    trusted_2fa_revoke: "Révoquer",
+    trusted_2fa_revoke_all: "Tout révoquer",
+    trusted_2fa_revoke_confirm:
+      "Cet appareil devra fournir un code de verification lors de la prochaine connexion.",
+    trusted_2fa_revoke_all_confirm:
+      "Tous les appareils approuves devront fournir un code de verification lors de la prochaine connexion.",
+    trusted_2fa_revoked_toast: "Session révoquée",
+    trusted_2fa_revoked_all_toast: "Toutes les sessions vérifiées révoquées",
+    trusted_2fa_last_used: "Derniere utilisation : {{when}}",
+    trusted_2fa_expires: "Expire {{when}}",
+    failed_load_sessions: "Échec du chargement des sessions",
+    failed_load_security_status:
+      "Vos paramètres de sécurité ne se sont pas chargés. Réessayez.",
+    load_more_sessions: "Charger {{count}} sessions supplémentaires",
+    load_more_sessions_one: "Charger {{count}} session supplémentaire",
+    two_fa_enabled: "Activée ({{count}} codes de secours restants)",
+    two_fa_enabled_one: "Activée ({{count}} code de secours restant)",
+    two_fa_add_security:
+      "Ajoutez une couche de sécurité supplémentaire avec la 2FA",
+    two_step_verification: "Vérification en deux étapes",
+    two_step_verification_description:
+      "Nous recommandons d'exiger un code de vérification en plus de votre mot de passe.",
+    authenticator_app: "Application d'authentification",
+    enable_2fa: "Activer la 2FA",
+    setup_2fa: "Configurer",
+    notifications_configure:
+      "Configurez comment et quand vous recevez des notifications",
+    notifications_enabled: "Notifications activées",
+    notifications_blocked: "Notifications bloquées",
+    notifications_not_supported: "Non pris en charge",
+    permission_required: "Autorisation requise",
+    notifications_enabled_description:
+      "Vous recevrez des notifications de bureau pour les nouveaux e-mails",
+    notifications_blocked_description:
+      "Activez les notifications dans les paramètres de votre navigateur",
+    notifications_unsupported_description:
+      "Votre navigateur ne prend pas en charge les notifications",
+    permission_required_description:
+      "Accordez l'autorisation pour recevoir des notifications",
+    channels: "Canaux",
+    desktop: "Bureau",
+    show_desktop_notifications: "Afficher les notifications de bureau",
+    blocked_by_browser: "Bloqué par le navigateur",
+    blocked_by_os: "Activez-les dans les réglages de notifications du système",
+    open_system_notification_settings: "Ouvrir les Réglages",
+    sound_new_notifications: "Jouer un son pour les nouvelles notifications",
+    badge_count_setting: "Pastille des non lus",
+    badge_count_setting_description:
+      "Afficher le nombre de messages non lus sur l’icône de l’app",
+    push: "Push",
+    push_notifications_description:
+      "Recevoir des notifications push sur mobile",
+    push_subscribe_failed:
+      "Les notifications sont activées, mais la remise en arrière-plan n'a pas pu être configurée. Vous recevez des notifications uniquement lorsque Aster Mail est ouvert.",
+    events: "Événements",
+    new_emails: "Nouveaux e-mails",
+    new_email_description: "Quand vous recevez un nouvel e-mail",
+    replies: "Réponses",
+    replies_description: "Quand quelqu'un répond à votre e-mail",
+    product_updates: "Nouveautés du produit",
+    product_updates_description:
+      "Recevez un message quand Aster publie une mise à jour notable",
+    product_updates_info:
+      "Les annonces de sécurité et de politique arrivent toujours, même lorsque cette option est désactivée. Aster n’enregistre pas si vous ouvrez ces messages ni si vous cliquez dedans.",
+    product_updates_turned_off:
+      "Les nouveautés du produit sont désactivées. Vous pouvez les réactiver ici.",
+    product_updates_save_failed:
+      "Votre préférence de nouveautés n’a pas été enregistrée. Réessayez.",
+    special_offers: "Offres spéciales",
+    special_offers_description:
+      "Affichez de temps en temps des offres de forfaits à prix réduit dans l’application. Lorsque cette option est désactivée, vous ne voyez aucune offre et vous n’êtes pas pris en compte dans les résultats des offres.",
+    special_offers_save_failed:
+      "Votre préférence d’offres spéciales n’a pas été enregistrée. Réessayez.",
+    toast_position: "Position des notifications",
+    toast_position_description: "Où les notifications apparaissent à l'écran",
+    toast_position_top: "Haut",
+    toast_position_top_right: "En haut à droite",
+    toast_position_middle: "Au milieu",
+    toast_position_bottom_right: "En bas à droite",
+    toast_position_top_left: "En haut à gauche",
+    toast_position_bottom_left: "En bas à gauche",
+    toast_duration: "Durée des notifications",
+    toast_duration_description:
+      "Combien de temps les notifications restent affichées",
+    toast_duration_default: "Par défaut (2 s)",
+    toast_duration_long: "Longue (5 s)",
+    toast_duration_longer: "Plus longue (10 s)",
+    toast_duration_longest: "Maximale (20 s)",
+    send_test_notification: "Envoyer une notification test",
+    test_notification_blocked:
+      "Activez les notifications de bureau pour les tester.",
+    choose_notification_events:
+      "Choisissez les événements qui déclenchent des notifications",
+    quiet_hours: "Heures calmes",
+    enable_quiet_hours: "Activer les heures calmes",
+    mute_notifications_description:
+      "Couper les notifications pendant les heures définies",
+    quiet_hours_schedule: "Horaires",
+    quiet_hours_schedule_description:
+      "Définir les heures de début et de fin des heures calmes",
+    from: "De",
+    to: "À",
+    behavior_shortcuts: "Comportement et raccourcis",
+    reading_and_conversations: "Lecture et conversations",
+    composing_and_replies: "Rédaction et réponses",
+    conversation_order: "Ordre des conversations",
+    conversation_order_description:
+      "Choisissez comment les messages sont triés dans les conversations.",
+    oldest_first: "Plus anciens en premier",
+    newest_first: "Plus récents en premier",
+    mark_as_read: "Marquer comme lu",
+    mark_as_read_description: "Quand marquer les e-mails comme lus",
+    emails_per_page: "E-mails par page",
+    emails_per_page_description:
+      "Nombre d'e-mails affichés par page dans la boîte de réception, les archives et les autres dossiers",
+    immediately: "Immédiatement",
+    after_1_second: "Après 1 seconde",
+    after_3_seconds: "Après 3 secondes",
+    never_manual: "Jamais (manuel uniquement)",
+    auto_advance: "Après archivage ou suppression",
+    auto_advance_description:
+      "Quel e-mail ouvrir après avoir archivé ou supprimé celui en cours de lecture",
+    reactions_enabled: "Réactions",
+    reactions_enabled_description:
+      "Permet de réagir aux messages avec des émojis et de voir les réactions des autres",
+    purge_locked_folder_on_delete: "Purger le contenu des dossiers protégés",
+    purge_locked_folder_on_delete_description:
+      "Présélectionne la destruction définitive des messages lorsque vous supprimez un dossier protégé par mot de passe",
+    auto_advance_next: "Aller à l'e-mail suivant",
+    auto_advance_previous: "Aller à l'e-mail précédent",
+    auto_advance_back: "Revenir à la liste des e-mails",
+    reading_pane_position: "Position du volet de lecture",
+    reading_pane_description: "Où afficher l'aperçu de l'e-mail",
+    right_side: "Côté droit",
+    bottom: "En bas",
+    hidden_click_to_open: "Masqué (cliquer pour ouvrir)",
+    default_reply: "Réponse par défaut",
+    default_reply_description:
+      "Action par défaut lors de la réponse aux e-mails",
+    reply_to_sender: "Répondre à l'expéditeur",
+    reply_to_all: "Répondre à tous",
+    conversation_grouping: "Regroupement des conversations",
+    conversation_grouping_description:
+      "Regrouper les e-mails d'une même conversation ensemble",
     inbox_categories: "Catégories de la boîte de réception",
     inbox_categories_short: "Triez votre boîte de réception en onglets",
     inbox_categories_description:
@@ -2507,6 +3116,8 @@ export const fr = {
     categories_title: "Catégories",
     categories_description:
       "Choisissez les onglets de catégorie qui apparaissent dans votre boîte de réception et créez les vôtres. Tout le tri se fait localement sur votre appareil.",
+    category_newsletters: "Newsletters",
+    category_transactions: "Achats",
     category_forums: "Discussions",
     category_finance: "Finances",
     category_travel: "Voyages",
@@ -2516,6 +3127,10 @@ export const fr = {
     category_info_promotions: "E-mails marketing, offres et promotions.",
     category_info_social: "Notifications des réseaux sociaux et communautés.",
     category_info_updates: "Reçus, confirmations et notifications de service.",
+    category_info_newsletters:
+      "Résumés et listes de diffusion auxquels vous êtes abonné.",
+    category_info_transactions:
+      "Commandes, paiements et reçus des boutiques et services.",
     category_info_forums:
       "Messages des listes de diffusion, forums et groupes de discussion.",
     category_info_finance:
@@ -2581,6 +3196,63 @@ export const fr = {
       "Mots séparés par des virgules. Si l'un d'eux apparaît dans l'objet, l'e-mail ira dans cette catégorie.",
     category_tutorial_text:
       "Astuce : une catégorie personnalisée correspond si le domaine de l'expéditeur OU l'objet contient l'un de vos mots-clés. Les catégories personnalisées sont vérifiées avant les catégories intégrées, elles sont donc toujours prioritaires.",
+    conversation_grouping_confirm_title: "Êtes-vous sûr ?",
+    conversation_grouping_confirm_description:
+      "Désactiver le regroupement des conversations affichera chaque e-mail séparément dans votre boîte de réception au lieu de regrouper les réponses. Cela peut rendre le suivi des fils de discussion plus difficile.",
+    show_message_size: "Afficher la taille des messages",
+    show_message_size_description:
+      "Afficher la taille de chaque e-mail dans la liste de la boîte de réception",
+    relative_dates: "Dates relatives",
+    relative_dates_description:
+      "Afficher Aujourd’hui et Hier sur les messages récents au lieu de la date",
+    info_relative_dates_title: "Dates relatives",
+    info_relative_dates_description:
+      "Lorsque cette option est activée, les messages d’aujourd’hui et d’hier s’affichent avec la mention Aujourd’hui et Hier. Désactivez-la pour toujours afficher la date et l’heure d’envoi ou de réception d’un message, dans la liste des messages, dans le message et à l’impression.",
+    show_alias_indicators: "Afficher les indicateurs d'alias",
+    show_alias_indicators_description:
+      "Marquer les messages reçus via l'un de vos alias",
+    force_dark_mode_emails: "Forcer le mode sombre pour les e-mails",
+    force_dark_mode_emails_description:
+      "Afficher le contenu des e-mails en mode sombre lorsque Aster utilise le thème sombre, en ignorant le style d'origine",
+    translation: "Traduction",
+    translate_incoming: "Traduire le courrier entrant",
+    translate_incoming_description:
+      "Traduisez les messages rédigés dans d'autres langues sur votre appareil.",
+    translate_incoming_info:
+      "La traduction s'effectue entièrement sur votre appareil avec des modèles auto-hébergés. Rien de ce que vous lisez n'est jamais envoyé à un service de traduction.",
+    translate_off: "Désactivé",
+    translate_ask: "Demander à chaque fois",
+    translate_always: "Toujours traduire",
+    translate_my_languages: "Langues que vous lisez",
+    translate_my_languages_description:
+      "Langues que vous lisez déjà. En mode « Demander à chaque fois », Aster ne proposera pas de les traduire. Pour qu'une langue reste aussi intacte en mode « Toujours traduire », ajoutez-la à « Ne jamais traduire ».",
+    translate_never_languages: "Ne jamais traduire",
+    translate_never_languages_description:
+      "Ne jamais traduire le courrier dans ces langues, quel que soit le mode.",
+    translate_add_language: "Ajouter une langue",
+    translate_auto_detected: "Détecté automatiquement depuis votre appareil",
+    translate_confirm_title: "Activer la traduction ?",
+    translate_confirm_description:
+      "Aster traduit le courrier sur votre appareil, donc rien de ce que vous lisez n'est envoyé à un service de traduction. La première fois que vous traduisez depuis une langue, Aster télécharge un pack linguistique de 20 à 55 Mo et le conserve sur cet appareil. Vous pouvez supprimer les packs à tout moment.",
+    translate_confirm_enable: "Activer",
+    translation_packs: "Packs linguistiques téléchargés",
+    translation_packs_description:
+      "Les packs linguistiques sont stockés sur cet appareil. Supprimez un pack pour libérer de l'espace. Aster le télécharge à nouveau la prochaine fois que vous traduisez cette langue.",
+    translation_packs_empty:
+      "Vous n'avez encore téléchargé aucun pack linguistique.",
+    translation_packs_total: "{{size}} utilisés sur cet appareil",
+    translation_packs_remove: "Supprimer",
+    translation_packs_remove_all: "Tout supprimer",
+    translation_packs_unavailable:
+      "Ce navigateur ne peut pas stocker les packs linguistiques, donc Aster les télécharge à chaque traduction.",
+    block_external_content: "Bloquer le contenu externe",
+    block_external_content_description:
+      "Bloquer le contenu externe jusqu'à ce que vous choisissiez de le charger",
+    blocking_mode: "Mode de blocage",
+    blocking_mode_description: "Choisir quel contenu externe bloquer",
+    trackers_only: "Traqueurs uniquement",
+    images_only: "Images uniquement",
+    images_and_trackers: "Images et traqueurs",
     html_content_section_title: "Contenu HTML",
     html_rendering_mode_label: "Bloquer le rendu HTML",
     html_rendering_mode_description:
@@ -2591,6 +3263,690 @@ export const fr = {
     plain_text_compose_label: "Rédiger en texte brut",
     plain_text_compose_description:
       "Les nouveaux messages, les réponses et les transferts commencent en texte brut. Vous pouvez toujours changer chaque message depuis la barre d’outils.",
+    images_section_title: "Images",
+    block_remote_images_label: "Bloquer les images distantes",
+    block_remote_images_description:
+      "Empêcher le chargement d'images externes.",
+    remote_image_loading: "Chargement des images distantes",
+    remote_image_loading_description:
+      "Contrôlez quand les images distantes sont chargées.",
+    remote_images_always: "Toujours charger",
+    remote_images_ask: "Demander",
+    remote_images_never: "Ne jamais charger",
+    tracking_protection_title: "Protection contre le suivi",
+    tracking_protection_enabled: "Protection contre le suivi activée",
+    tracking_protection_enabled_description:
+      "Les liens de suivi et les pixels espions seront bloqués.",
+    block_spy_pixels: "Bloquer les pixels espions",
+    block_spy_pixels_description:
+      "Empêcher le suivi par pixel caché dans les e-mails.",
+    block_tracking_links: "Bloquer les liens de suivi",
+    block_tracking_links_description:
+      "Nettoyer les paramètres de suivi des liens.",
+    block_remote_fonts_label: "Bloquer les polices distantes",
+    block_remote_fonts_description:
+      "Empêcher le chargement de polices externes.",
+    block_remote_css_label: "Bloquer les CSS distants",
+    block_remote_css_description:
+      "Empêcher le chargement de feuilles de style externes.",
+    strip_exif_on_compose_label: "Supprimer les métadonnées des images",
+    strip_exif_on_compose_description:
+      "Supprimer les métadonnées EXIF et autres des images avant l'envoi pour protéger votre emplacement et les informations de votre appareil",
+    error_reports_title: "Rapports d'erreur",
+    send_error_reports_label: "Envoyer les rapports d'erreur",
+    send_error_reports_description:
+      "Lorsqu'un problème survient, Aster Mail envoie un court rapport avec un code d'erreur, le nom de la fonctionnalité, la section de l'application où vous étiez, la version de l'application et votre plateforme. Les rapports n'incluent jamais vos messages, contacts, adresses e-mail ou mots de passe.",
+    account_protection_title: "Protection du compte",
+    account_protection_weak: "Faible",
+    account_protection_fair: "Passable",
+    account_protection_partial: "Partielle",
+    account_protection_strong: "Forte",
+    account_protection_hint_weak:
+      "Votre compte est à risque. Activez plus d'options de protection maintenant.",
+    account_protection_hint_fair:
+      "Votre compte a besoin de plus de protection.",
+    account_protection_hint_partial:
+      "Activez plus d'options pour une protection renforcée.",
+    account_protection_hint_strong: "Votre compte est bien protégé.",
+    account_security_percent_title:
+      "La sécurité de votre compte est de {{percent}} %",
+    account_security_review_subtitle:
+      "Veuillez vérifier régulièrement vos paramètres de sécurité et mettre à jour votre mot de passe.",
+    account_security_dismiss: "Ignorer",
+    account_security_review_cta: "Vérifier la sécurité",
+    account_security_dont_show_again: "Ne plus afficher",
+    security_score_hide_title: "Masquer le score de sécurité ?",
+    security_score_hide_message:
+      "Le score de sécurité sera masqué dans vos paramètres de sécurité.",
+    protection_breakdown_title: "Détail de la protection",
+    security_center_recommended: "Actions recommandées",
+    security_center_protected: "Protégé",
+    security_center_all_clear: "Toutes les protections sont activées.",
+    security_center_protection_score: "Score de protection",
+    security_center_encryption_title: "Chiffrement de bout en bout",
+    security_center_encryption_detail:
+      "Vos e-mails, contacts et fichiers sont chiffrés sur votre appareil avant d'atteindre Aster.",
+    security_center_identity_key: "Clé d'identité",
+    criterion_two_factor: "Authentification à deux facteurs",
+    criterion_passkey: "Clé d’accès enregistrée",
+    criterion_recovery_codes: "Codes de récupération enregistrés",
+    criterion_recovery_email: "E-mail de récupération vérifié",
+    criterion_auto_lock: "Verrouillage automatique",
+    criterion_login_alerts: "Alertes de connexion",
+    criterion_read_receipts_off: "Accusés de lecture désactivés",
+    send_read_receipts_label: "Envoyer des accusés de lecture",
+    send_read_receipts_description:
+      "Indiquez aux expéditeurs quand vous ouvrez leurs messages.",
+    criterion_forward_secrecy: "Confidentialité persistante",
+    action_recommended: "Action recommandée",
+    two_step_verification_enabled_description:
+      "Votre compte nécessite un code de vérification en plus de votre mot de passe.",
+    two_step_verification_recommendation:
+      "Activez la vérification en deux étapes pour protéger votre compte même si votre mot de passe est volé.",
+    no_passkeys_recommendation:
+      "Ajoutez une clé d'accès pour une connexion plus rapide et plus sécurisée grâce à la biométrie ou au code PIN de votre appareil.",
+    password_weak_recommendation:
+      "Votre mot de passe pourrait être plus fort. Envisagez de le remplacer par un mot de passe plus long et plus unique.",
+    login_alerts_off_recommendation:
+      "Activez les alertes de connexion pour être averti chaque fois qu'un nouvel appareil se connecte à votre compte.",
+    enable_undo_send: "Activer l'annulation d'envoi",
+    undo_send_delay_description:
+      "Retarder l'envoi des e-mails pour pouvoir annuler si nécessaire",
+    cancellation_period: "Période d'annulation",
+    cancellation_period_description:
+      "Fenêtre de temps pour annuler un e-mail envoyé ({{min}}-{{max}} secondes)",
+    navigation_panel: "Panneau de navigation",
+    sidebar_width: "Largeur de la barre latérale",
+    sidebar_width_description: "Ajustez la largeur de la barre latérale.",
+    protected_folders: "Dossiers protégés",
+    protected_folders_description:
+      "Configurer le comportement des dossiers protégés par mot de passe",
+    folder_lock_mode: "Mode de verrouillage du dossier",
+    folder_lock_mode_description:
+      "Choisir quand les dossiers protégés doivent se verrouiller",
+    lock_mode_session: "Déverrouillé pour la session",
+    lock_mode_on_leave: "Verrouiller en quittant",
+    auto_save_recipients:
+      "Enregistrer automatiquement les destinataires récents",
+    auto_save_recipients_description:
+      "Mémoriser automatiquement les adresses e-mail de vos destinataires pour une rédaction plus rapide",
+    auto_save_recipients_to_contacts:
+      "Enregistrer automatiquement les destinataires récents dans les contacts",
+    auto_save_recipients_to_contacts_description:
+      "Ajoute automatiquement à vos contacts les adresses auxquelles vous écrivez",
+    disable_recent_recipients_title: "Désactiver les destinataires récents ?",
+    disable_recent_recipients_description:
+      "Cela supprimera définitivement toutes les données de destinataires récents enregistrées. Cette action est irréversible.",
+    disable_and_clear: "Désactiver et effacer les données",
+    confirmations: "Confirmations",
+    confirm_actions_description: "Demander une confirmation avant ces actions",
+    confirm_delete: "Confirmer la suppression",
+    confirm_delete_description:
+      "Confirmer avant de supprimer définitivement des e-mails",
+    confirm_archive: "Confirmer l'archivage",
+    confirm_archive_description: "Confirmer avant d'archiver des e-mails",
+    confirm_spam: "Confirmer le spam",
+    confirm_spam_description:
+      "Confirmer avant de marquer des e-mails comme indésirables",
+    advanced: "Avancé",
+    advanced_description: "Paramètres pour les utilisateurs avancés",
+    developer_mode: "Mode développeur",
+    developer_mode_description:
+      "Afficher l'onglet Développeur avec les informations de build, l'état du chiffrement et les outils de débogage",
+    close_to_tray: "Continuer a fonctionner a la fermeture de la fenetre",
+    close_to_tray_description:
+      "Aster Mail reste dans la zone de notification pour continuer a recevoir le nouveau courrier. Desactivez cette option pour quitter a la fermeture de la fenetre.",
+    default_email_app: "Application e-mail par défaut",
+    default_email_app_description:
+      "Ouvrir les liens mailto: dans Aster Mail au lieu de votre application e-mail par défaut",
+    default_email_app_desktop_description:
+      "Ouvrez dans Aster Mail les liens e-mail de votre navigateur et des autres applications",
+    default_email_app_confirm_in_settings:
+      "Pour terminer, choisissez Aster Mail comme application e-mail dans la fenêtre des réglages système qui s’est ouverte.",
+    default_email_app_change_in_settings:
+      "Pour ne plus ouvrir les liens e-mail dans Aster Mail, choisissez une autre application e-mail dans la fenêtre des réglages système qui s’est ouverte.",
+    time_format: "Format de l'heure",
+    time_format_description: "Choisir le format d'affichage de l'heure",
+    twelve_hours: "12 heures",
+    twenty_four_hours: "24 heures",
+    email_view_mode: "Mode d'affichage des e-mails",
+    email_view_description:
+      "Choisir comment les e-mails s'ouvrent lorsque vous cliquez dessus",
+    popup: "Fenêtre contextuelle",
+    popup_description:
+      "S'ouvre dans une fenêtre déplaçable et redimensionnable",
+    split_view: "Vue partagée",
+    split_view_description:
+      "Affiche la liste des e-mails et l'aperçu côte à côte",
+    full_page: "Pleine page",
+    full_page_description:
+      "Ouvre l'e-mail en vue pleine largeur sans la liste de la boîte de réception",
+    thread_count_position: "Position du badge de comptage de fils",
+    thread_count_position_description:
+      "Choisissez où le badge de comptage de fils apparaît par rapport au nom de l'expéditeur",
+    thread_count_left: "À gauche de l'expéditeur",
+    thread_count_right: "À droite de l'expéditeur",
+    compose_window_mode: "Mode de la fenêtre de composition",
+    compose_window_mode_description:
+      "Choisissez comment la fenêtre de composition s'ouvre par défaut",
+    compose_mode_default: "Par défaut - popup flottante",
+    compose_mode_fullscreen: "Toujours en plein écran",
+    compose_mode_minimized: "Démarrer réduit",
+    default_sender_group: "Envoi",
+    default_sender_group_description:
+      "Choisissez l'adresse depuis laquelle partent vos nouveaux messages.",
+    default_sender_title: "Expéditeur par défaut",
+    default_sender_description:
+      "Les nouveaux messages partent de cette adresse. Les réponses utilisent l'adresse à laquelle le message a été envoyé.",
+    default_sender_summary: "Used when you start a new message.",
+    default_sender_info_title: "How your sender address is chosen",
+    default_sender_info_description:
+      "New messages start from the address you pick here. You can still change it in the From field while you write. When you reply, Aster uses the address the message was sent to, so your reply comes from the address the sender wrote to.",
+    default_sender_no_addresses: "Aucune autre adresse",
+    compose_defaults_title: "Mise en forme par défaut",
+    compose_defaults_description:
+      "Choisissez l'apparence des nouveaux messages, des réponses et des transferts au moment où vous commencez à écrire.",
+    compose_default_font_size: "Taille de police par défaut",
+    compose_default_font_size_description:
+      "Les nouveaux messages commencent avec cette taille. Vous pouvez toujours modifier la taille pendant que vous écrivez.",
+    compose_default_font_color: "Couleur du texte par défaut",
+    compose_default_font_color_description:
+      "Les nouveaux messages commencent avec cette couleur. Choisissez la couleur par défaut du thème pour suivre le thème de l'application.",
+    compose_default_font_color_picker_label:
+      "Choisissez une couleur de texte par défaut",
+    compose_default_font_color_theme: "Valeur par défaut du thème",
+    compose_default_font_color_reset: "Utiliser la valeur par défaut du thème",
+    reply_defaults_title: "Réponses",
+    reply_defaults_description:
+      "Choisissez ce qui figure dans une nouvelle réponse.",
+    reply_include_quoted: "Inclure le texte cité",
+    reply_include_quoted_description:
+      "Chaque réponse commence par le message d'origine cité sous votre texte.",
+    reply_prefix_subject: "Ajouter Rép. : à l'objet",
+    reply_prefix_subject_description:
+      "Place Rép. : devant l'objet d'origine lorsque vous répondez.",
+    build_info: "Informations de build",
+    release: "Version",
+    build: "Version",
+    environment: "Environnement",
+    platform: "Plateforme",
+    crypto_status: "État cryptographique",
+    vault: "Coffre-fort",
+    loaded: "Chargé",
+    not_loaded: "Non chargé",
+    passphrase: "Phrase secrète",
+    cached: "En cache",
+    not_cached: "Pas en cache",
+    key_age: "Ancienneté de la clé",
+    wkd: "WKD",
+    published: "Publié",
+    not_published: "Non publié",
+    keyserver: "Serveur de clés",
+    session_account: "Session et compte",
+    user_id: "ID utilisateur",
+    session_duration: "Durée de la session",
+    user_agent: "Agent utilisateur",
+    email_statistics: "Statistiques des e-mails",
+    total_emails: "Total des e-mails",
+    archived: "Archivé",
+    custom_folders: "Dossiers personnalisés",
+    storage: "Stockage",
+    performance: "Performances",
+    page_load: "Chargement de la page",
+    dom_ready: "DOM prêt",
+    js_heap: "Tas JS",
+    screen: "Écran",
+    viewport: "Zone d'affichage",
+    network: "Réseau",
+    status: "État",
+    online: "En ligne",
+    connection:
+      "Tor est encore en train de se connecter, et nous avons bloqué cette requête pour empêcher votre trafic de fuir. Un instant pour que Tor finisse, puis un autre essai, fonctionnera.",
+    speed: "Vitesse",
+    latency: "Latence",
+    service_worker: "Service Worker",
+    local_storage: "LocalStorage",
+    session_storage: "SessionStorage",
+    indexed_db: "IndexedDB",
+    actions: "Actions",
+    export_debug_report: "Exporter le rapport de débogage",
+    refresh_crypto_status: "Actualiser l'état cryptographique",
+    force_reload: "Forcer le rechargement",
+    unregister_service_workers: "Désenregistrer les Service Workers",
+    clear_cache_reload: "Vider tout le cache et recharger",
+    clear_cache_confirm_message:
+      "Cette action efface les données en cache sur cet appareil et recharge Aster Mail. Vous devrez peut-être vous reconnecter.",
+    iconic_sounds: "Iconic Sounds",
+    iconic_sounds_description:
+      "Joue les sons d'Aster lorsque vous envoyez, annulez un envoi, rédigez, joignez des fichiers et recevez des e-mails.",
+    iconic_sounds_info:
+      "Iconic Sounds ajoute des sons mémorables à Aster. Ces sons peuvent changer.",
+    iconic_sounds_beta: "Bêta",
+    iconic_sounds_confirm_title: "Activer Iconic Sounds ?",
+    iconic_sounds_confirm_message:
+      "Voulez-vous vraiment activer cette option ? Aster Mail joue des sons pour des actions comme l'envoi d'un e-mail et l'annulation d'un envoi. Ce réglage est synchronisé avec les apps web et de bureau.",
+    iconic_sounds_turn_on: "Activer",
+    current_plan: "Forfait actuel",
+    free: "Gratuit",
+    or_pay_with_card: "Ou payer par carte",
+    cardholder_name_placeholder: "Prénom Nom",
+    billing_postal_placeholder: "Code postal",
+    available_plans: "Forfaits disponibles",
+    current: "Actuel",
+    manage_payment: "Gérer le paiement",
+    reactivate: "Réactiver",
+    manage_plan: "Gérer le forfait",
+    manage_plan_description: "Modifier votre abonnement",
+    change_plan: "Changer d'offre",
+    change_plan_description:
+      "Passer à une offre supérieure ou inférieure via le portail de facturation",
+    cancel_plan: "Annuler le forfait",
+    cancel_plan_warning:
+      "Vous conserverez les fonctionnalités premium jusqu'à la fin de cette période de facturation, puis votre forfait passera au forfait gratuit. Votre courrier, vos contacts et vos paramètres restent avec vous.",
+    billing_history: "Historique de facturation",
+    billing_addons_subtitle: "Plus d'espace, même forfait",
+    billing_support_subtitle: "Envoyer un message à l'équipe",
+    billing_upsell_title: "Profitez de plus avec {{name}}",
+    billing_upsell_price:
+      "À partir de {{price}} par mois, facturé annuellement",
+    billing_advantages_title_paid: "Ce que comprend votre forfait",
+    billing_advantages_title_free: "Ce que vous obtenez avec {{name}}",
+    billing_see_all_features: "Voir toutes les fonctionnalités de {{name}}",
+    billing_compare_all_plans_subtitle:
+      "Forfaits individuels et familiaux, mensuels ou annuels",
+    billing_usage_upgrade_hint:
+      "Passez à un forfait supérieur pour plus de place",
+    usage_in_use: "{{current}} utilisés",
+    billing_credits_subtitle: "Solde et recharges",
+    billing_academic_subtitle: "Économisez avec une adresse universitaire",
+    billing_history_empty:
+      "Aucune facture pour le moment. Vos paiements apparaîtront ici après le premier prélèvement.",
+    billing_invoice_count: "{{count}} factures",
+    billing_invoice_count_one: "{{count}} facture",
+    billing_invoice_count_other: "{{count}} factures",
+    billing_addons_active_count: "{{count}} actifs",
+    billing_addons_active_count_one: "{{count}} actif",
+    billing_addons_active_count_other: "{{count}} actifs",
+    academic_status_none: "Non demandé",
+    academic_status_pending: "En attente de vérification",
+    academic_status_verified: "Vérifié",
+    billing_plan_heading: "Forfait",
+    billing_status_active: "Actif",
+    billing_status_renews: "Renouvellement le {{date}}",
+    billing_status_ending: "Se termine le {{date}}",
+    billing_status_attention: "Le paiement nécessite votre attention",
+    billing_member_since: "Membre depuis le {{date}}",
+    billing_keep_title: "Conserver votre forfait",
+    billing_payment_method: "Moyen de paiement",
+    billing_switch_yearly_subtitle:
+      "{{monthly}}/mois, facturé {{yearly}} par an",
+    billing_save_amount: "Économisez {{amount}}",
+    billing_term_heading: "Période de facturation",
+    billing_pay_yearly: "Payer annuellement",
+    billing_pay_monthly: "Payer mensuellement",
+    billing_billed_yearly_total: "Facturé {{amount}} par an",
+    plan_most_popular: "Le plus populaire",
+    plan_billed_monthly: "Facturé chaque mois",
+    billing_billed_monthly: "Facturé chaque mois",
+    billing_save_percent: "Économisez {{percent}} %",
+    billing_select_plan_hint: "Sélectionnez un forfait pour continuer",
+    billing_addon_active: "Actif",
+    billing_addon_ending: "Se termine",
+    billing_addon_ends: "Se termine le {{date}}",
+    billing_add_storage_summary: "Ajouter {{size}} de stockage",
+    billing_storage_status_ok: "Tout va bien",
+    billing_storage_status_near: "Presque plein",
+    billing_storage_status_full: "Action requise",
+    billing_storage_status_full_tip:
+      "You have reached the limit for your plan. Upgrade to add more.",
+    billing_storage_status_near_tip:
+      "You are close to the limit for your plan.",
+    billing_upgrade_note: "Résiliez à tout moment. Vos e-mails restent à vous.",
+    billing_thanks_title: "Merci de soutenir Aster",
+    billing_thanks_body:
+      "Votre soutien compte énormément pour nous. Il permet à une petite équipe de continuer à développer Aster avec soin, jour après jour.",
+    billing_thanks_free_title: "Merci d'utiliser Aster",
+    billing_thanks_free_body:
+      "Une petite équipe développe Aster avec soin, et chaque personne qui lui confie ses e-mails nous fait avancer. Passez à un forfait supérieur dès que vous avez besoin de plus de stockage, d'alias ou de domaines personnalisés.",
+    billing_hide_plans: "Masquer les forfaits",
+    billing_cancel_notice_title: "Votre forfait va être résilié",
+    billing_cancel_notice_body:
+      "Votre forfait prend fin le {{date}}. Votre compte passera ensuite au forfait gratuit.",
+    billing_renewals_heading: "Renouvellements",
+    billing_amount: "Montant",
+    billing_desc_payment_failed: "Échec du paiement",
+    billing_desc_refund_processed: "Remboursement traité",
+    billing_desc_payment_disputed: "Paiement contesté : {{reason}}",
+    billing_desc_crypto_payment:
+      "{{plan}}, durée de {{months}} mois, payé avec {{currency}} sur {{chain}}",
+    billing_desc_crypto_credit:
+      "{{plan}}, durée de {{months}} mois, crédité en {{currency}} sur {{chain}}",
+    billing_desc_crypto_prepaid:
+      "{{plan}}, durée de {{months}} mois, prépayé en cryptomonnaie",
+    credit_desc_applied_invoice: "Appliqué à une facture",
+    credit_desc_applied_storage: "Appliqué à une option de stockage",
+    credit_desc_applied_subscription_checkout:
+      "Appliqué à un paiement d'abonnement",
+    credit_desc_applied_subscription_payment:
+      "Appliqué au règlement d'un abonnement",
+    credit_desc_returned_checkout_not_started:
+      "Remboursé car le paiement n'a pas pu démarrer",
+    credit_desc_returned_checkout_incomplete:
+      "Remboursé car le paiement n'a pas été finalisé",
+    credit_desc_returned_payment_failed:
+      "Remboursé car le paiement différé a échoué",
+    credit_desc_reversed_invoice_voided: "Annulé car la facture a été annulée",
+    credit_desc_reversed_refunded:
+      "Annulé car l'achat a été remboursé ou contesté",
+    credit_desc_referral_commission:
+      "Commission de parrainage pour l'abonnement d'un ami",
+    credit_desc_reversal_crypto_overpayment:
+      "Annulation d'un crédit de trop-perçu en crypto",
+    credit_desc_reversal_prepaid_residual:
+      "Annulation d'un crédit de changement de forfait prépayé",
+    credit_desc_unused_prepaid:
+      "Temps prépayé inutilisé de votre forfait précédent",
+    credit_desc_purchased: "Achat de {{amount}} de crédits",
+    credit_desc_referral_reversed:
+      "Commission de parrainage annulée : {{reason}}",
+    credit_desc_install_bonus: "Bonus d'installation pour l'app de bureau",
+    credit_desc_crypto_overpayment:
+      "Crédit de trop-perçu en {{currency}} sur {{chain}}",
+    storage_limit_exceeded: "Votre stockage est plein.",
+    storage_limit_description:
+      "Le nouveau courrier est en pause jusqu'à ce que vous libériez de l'espace. Supprimez quelques messages ou passez à un forfait supérieur pour le rétablir. Le courrier existant est en sécurité.",
+    cancel_subscription: "Annuler l'abonnement",
+    cancel_subscription_description:
+      "Votre abonnement restera actif jusqu'à la fin de la période de facturation en cours. Après cela, vous serez basculé vers le forfait gratuit.",
+    keep_plan: "Garder le forfait",
+    cancelling: "Annulation...",
+    continue_to_checkout: "Continuer vers le paiement",
+    redirect_payment_description:
+      "Vous serez redirigé vers notre fournisseur de paiement sécurisé pour finaliser votre achat.",
+    plan_not_available:
+      "Ce plan n'est pas disponible à l'achat pour l'instant. Un autre plan, ou un nouvel essai plus tard, fonctionnera.",
+    billing_unavailable:
+      "Les paiements sont momentanément indisponibles. Réessayez dans quelques minutes.",
+    checkout_rate_limited:
+      "Trop de tentatives. Patientez une minute, puis réessayez.",
+    checkout_already_active:
+      "Vous avez déjà un abonnement actif. Actualisez la page pour le voir.",
+    checkout_session_mismatch:
+      "Votre session a démarré sur un autre réseau ou navigateur. Déconnectez-vous, reconnectez-vous, puis réessayez.",
+    checkout_family_group_member:
+      "Vous appartenez déjà à un groupe familial. Quittez-le avant d'en créer un nouveau.",
+    checkout_family_plan_active:
+      "Votre forfait famille est déjà actif. Actualisez la page pour le voir.",
+    checkout_crypto_open_invoice_limit:
+      "Vous avez trop de factures crypto ouvertes. Terminez-en une ou annulez-la, puis réessayez.",
+    checkout_crypto_active_card:
+      "Annulez votre abonnement par carte avant de payer en crypto.",
+    checkout_unpaid_subscription:
+      "Votre dernière facture est impayée. Réglez-la dans Réglages, Facturation, puis réessayez.",
+    checkout_pending_cancellation:
+      "Votre abonnement doit être résilié. Réactivez le renouvellement avant de changer de forfait.",
+    checkout_duplicate_subscription:
+      "Vous avez déjà cet abonnement. Actualisez la page pour le voir.",
+    checkout_provider_unreachable:
+      "Notre prestataire de paiement ne répond pas. Patientez une minute, puis réessayez. Rien n'a été débité.",
+    checkout_sca_required:
+      "Votre banque doit confirmer ce paiement. Suivez les instructions de votre banque, puis réessayez.",
+    checkout_card_declined:
+      "Votre banque a refusé la carte. Utilisez une autre carte ou contactez votre banque.",
+    checkout_collection_failed:
+      "Nous n'avons pas pu encaisser le paiement. Mettez à jour votre moyen de paiement dans Réglages, Facturation, puis réessayez.",
+    failed_checkout:
+      "Impossible d'ouvrir le paiement pour le moment. Réessayez. Votre facturation est inchangée.",
+    checkout_welcome: "Bienvenue chez Aster ! Votre abonnement est actif.",
+    crypto_pay_button: "Payer avec de la crypto",
+    crypto_summary_plan: "Offre",
+    crypto_summary_addon: "Option",
+    crypto_summary_length: "Durée",
+    crypto_modal_title: "Paiement en cryptomonnaie",
+    crypto_term_1mo: "1 mois",
+    crypto_term_3mo: "3 mois",
+    crypto_term_6mo: "6 mois",
+    crypto_term_12mo: "12 mois",
+    crypto_term_24mo: "24 mois",
+    crypto_modal_price: "Montant : {{amount}}",
+    crypto_modal_confirm: "Confirmer le paiement",
+    crypto_price_unavailable:
+      "Le tarif en crypto n'est pas disponible pour cette offre. Contactez le support.",
+    crypto_charged_in_usd: "Facturé en USD.",
+    crypto_rate_notice:
+      "Lorsque vous choisissez une cryptomonnaie, nous bloquons un taux de change et vous indiquons le montant exact à envoyer. Le taux tient 60 minutes sur tous les réseaux. Rien ne vous est prélevé tant que vous n’envoyez pas le paiement vous-même.",
+    crypto_exchange_warning:
+      "Payez depuis un portefeuille que vous contrôlez. Si vous envoyez des fonds depuis une plateforme d'échange ou un service de conversion, le paiement provient d'une adresse qui n'est pas la vôtre et le prestataire ne peut pas le rattacher à votre commande. Effectuez le paiement dans le délai indiqué sur la page de paiement.",
+    crypto_energy_toggle: "Consommation d’énergie de ces réseaux",
+    crypto_energy_btc:
+      "Bitcoin : entre 700 et 1 400 kWh estimés par transaction. Source : Cambridge Bitcoin Electricity Consumption Index, 2026.",
+    crypto_energy_eth:
+      "Ethereum : entre 0,01 et 0,05 kWh estimés par transaction, et les réseaux qui y règlent leurs transactions, comme Base, consomment encore moins. Source : Ethereum Foundation, citant CCRI, 2026.",
+    crypto_energy_l2:
+      "Les réseaux qui regroupent les transactions et les règlent ensemble sur Ethereum, comme Base, consomment nettement moins qu’une transaction sur le réseau principal Ethereum. Nous n’avons pas de source primaire que nous soutiendrions pour un chiffre unique, nous n’en publions donc aucun.",
+    crypto_energy_xmr:
+      "Monero : preuve de travail, minée sur des processeurs génériques. Nous n’avons pas trouvé de chiffre actuel que nous soutiendrions, nous n’en publions donc aucun.",
+    crypto_energy_caveat:
+      "Ce sont des estimations de tiers et non nos propres mesures, et les chiffres par transaction sont contestés. Nous ne formulons aucune allégation environnementale sur les moyens de paiement.",
+    crypto_native_continue: "Continuer",
+    crypto_native_choose_method: "Choisissez votre mode de paiement",
+    crypto_native_loading_coins: "Chargement des options de paiement...",
+    crypto_native_on_chain: "sur {{chain}}",
+    crypto_native_recommended: "Recommandé",
+    crypto_native_resume_selected: "Sélectionné",
+    crypto_native_status_underpaid: "Partiellement payé",
+    crypto_native_what_happens: "Progression du paiement",
+    crypto_native_stripe_option: "Payer en stablecoin",
+    crypto_native_stripe_desc:
+      "USDC et autres stablecoins via notre prestataire de paiement",
+    crypto_native_too_many_open:
+      "Vous avez trop de factures crypto en cours. Terminez-en une ou annulez-la d'abord.",
+    crypto_native_daily_limit:
+      "Vous avez créé trop de factures crypto aujourd'hui. Veuillez réessayer plus tard.",
+    crypto_native_invoice_title: "Payer en {{coin}}",
+    crypto_native_awaiting_body:
+      "Envoyez le montant exact à l'adresse ci-dessous. Cette page se mettra à jour automatiquement.",
+    crypto_native_received_title: "Paiement reçu",
+    crypto_native_received_body:
+      "Le montant total a été reçu et est en cours de traitement. Aucun paiement supplémentaire n'est nécessaire.",
+    crypto_native_send_exactly: "Envoyez exactement",
+    crypto_native_send_remaining: "Envoyez le montant restant",
+    crypto_native_to_address: "À cette adresse",
+    crypto_native_open_wallet: "Ouvrir dans le portefeuille",
+    crypto_native_status_processing: "Traitement en cours",
+    crypto_native_hint_processing:
+      "Ce paiement est en cours de traitement. Cette page se met à jour toute seule, vous n'avez rien à faire.",
+    crypto_native_copy_invoice_ref: "Copier la référence de la facture",
+    crypto_native_no_wallet_handler:
+      "Aucune application de portefeuille ne s'est ouverte. Copiez l'adresse et collez-la dans votre portefeuille.",
+    crypto_native_copied: "Copié dans le presse-papiers",
+    crypto_native_network_warning:
+      "N'envoyez que des {{coin}} sur le réseau {{chain}}. Envoyer un autre actif ou utiliser un autre réseau entraînera la perte des fonds.",
+    crypto_native_usd_value_label: "Montant dû",
+    crypto_native_usd_total_label: "Total de la facture",
+    crypto_native_rate_locked:
+      "Votre taux est bloqué jusqu'à l'expiration de cette facture.",
+    crypto_native_rate_label: "Taux de change",
+    crypto_native_last_checked_label: "Dernière vérification",
+    crypto_native_rate_value: "Taux appliqué : 1 {{coin}} = {{rate}}",
+    crypto_native_commit_notice:
+      "Choisissez une cryptomonnaie pour bloquer votre taux de change. Vous envoyez ensuite le paiement vous-même depuis votre propre portefeuille.",
+    crypto_native_expires_in: "Expire dans {{time}}",
+    crypto_native_status_awaiting: "En attente du paiement",
+    crypto_native_status_detected: "Paiement détecté",
+    crypto_native_status_confirming: "Confirmation ({{current}}/{{required}})",
+    crypto_native_status_confirming_short: "Confirmation",
+    crypto_native_status_credited: "Paiement reçu",
+    crypto_native_underpaid_body:
+      "Nous avons reçu {{received}} sur {{expected}} {{coin}}. Envoyez les {{remaining}} {{coin}} restants à la même adresse pour finaliser cette facture.",
+    crypto_native_manual_review: "En cours d'examen",
+    crypto_native_manual_review_body:
+      "Votre paiement nécessite une vérification manuelle rapide. Nous créditerons votre compte sous peu.",
+    crypto_native_transaction: "Transaction",
+    crypto_native_refund_notice:
+      "Si vous envoyez plus que le montant dû, le surplus est versé sur le solde de votre compte Aster en dollars américains.",
+    crypto_native_cancel_invoice: "Annuler cette facture",
+    crypto_native_cancel_failed: "Impossible d'annuler cette facture.",
+    crypto_native_cancel_has_payment:
+      "Un paiement a déjà été reçu pour cette facture, elle ne peut donc plus être annulée.",
+    crypto_native_paid_title: "Tout est prêt",
+    crypto_native_paid_body: "Votre offre est maintenant active. Merci !",
+    crypto_native_paid_body_addon:
+      "Votre option de stockage est maintenant active. Merci !",
+    crypto_native_go_to_inbox: "Aller à la boîte de réception",
+    crypto_native_view_billing: "Retour à la facturation",
+    crypto_native_invoice_cancelled: "Facture annulée",
+    crypto_native_expired_title: "Cette facture a expiré",
+    crypto_native_expired_body:
+      "Les taux évoluent, cette fenêtre de paiement est donc close. Lancez un nouveau paiement pour continuer.",
+    crypto_native_cancelled_body:
+      "Ce paiement a été annulé. Rien n'a été débité. Vous pouvez lancer un nouveau paiement quand vous le souhaitez.",
+    crypto_native_start_new_payment: "Lancer un nouveau paiement",
+    crypto_native_check_now: "Vérifier maintenant",
+    crypto_native_checking: "Vérification",
+    crypto_native_check_no_change:
+      "Nous n'avons pas encore vu votre paiement, mais nous continuons à surveiller.",
+    crypto_native_check_updated: "Statut du paiement mis à jour : {{status}}",
+    crypto_native_check_failed:
+      "Le réseau est injoignable. Votre paiement n'est pas affecté. Réessayez dans un instant.",
+    crypto_native_last_checked: "Dernière vérification à {{time}}",
+    crypto_native_copy_amount: "Copier le montant",
+    crypto_native_copy_address: "Copier l'adresse",
+    crypto_native_verify_address:
+      "Avant d'envoyer, comparez l'adresse affichée dans votre portefeuille avec celle indiquée ici. Seule cette adresse est surveillée pour votre commande.",
+    crypto_native_fee_headroom:
+      "Si votre portefeuille prélève les frais de réseau sur le montant saisi, ajoutez un peu plus pour que le montant complet arrive.",
+    crypto_native_network_only:
+      "Envoyez uniquement des {{coin}} sur le réseau {{chain}}",
+    crypto_native_tip_unrecoverable:
+      "Les fonds envoyés sur un autre réseau sont irrécupérables.",
+    crypto_native_tip_check_address:
+      "Vérifiez l'adresse dans votre portefeuille avant l'envoi.",
+    crypto_native_tip_fee:
+      "Si votre portefeuille déduit les frais du montant, envoyez un peu plus.",
+    crypto_native_expired_do_not_send:
+      "N'envoyez rien à l'adresse de cette facture. Les fonds envoyés maintenant devront faire l'objet d'une vérification manuelle avant d'être crédités.",
+    crypto_native_not_found: "Nous n'avons pas trouvé cette facture",
+    crypto_native_unavailable: "Impossible de charger le paiement",
+    crypto_native_unavailable_body:
+      "Nous n'avons pas pu joindre le serveur. Vérifiez votre connexion et réessayez. Votre paiement n'est pas affecté.",
+    crypto_native_pending_banner:
+      "Vous avez un paiement en cryptomonnaie en cours",
+    crypto_native_pending_banner_action: "Reprendre le paiement",
+    crypto_native_pending_banner_multi:
+      "Vous avez {{count}} paiements en cryptomonnaie en cours",
+    crypto_native_back_hint:
+      "Cette facture est toujours ouverte. Vous pouvez la reprendre depuis Facturation à tout moment.",
+    crypto_native_scan_hint: "Scannez avec votre application de portefeuille",
+    crypto_native_scan_hint_address_only:
+      "Scannez avec votre application de portefeuille, puis saisissez {{amount}} manuellement",
+    crypto_native_network_label: "Réseau",
+    crypto_native_confirmations_label: "Confirmations",
+    crypto_native_confirmations_value: "{{current}} sur {{required}}",
+    crypto_native_received_label: "Reçu jusqu'ici",
+    crypto_native_invoice_ref_label: "Facture",
+    crypto_native_paying_with_label: "Paiement en",
+    crypto_native_cancel_confirm_title: "Annuler cette facture ?",
+    crypto_native_cancel_confirm_body:
+      "L'adresse de paiement ne sera plus surveillée. N'y envoyez pas de fonds après l'annulation. Vous pouvez démarrer un nouveau paiement à tout moment.",
+    crypto_native_hint_awaiting:
+      "Nous surveillons le réseau automatiquement pour votre transaction.",
+    crypto_native_hint_detected:
+      "Votre transaction a atteint le réseau et attend d'être incluse dans un bloc.",
+    crypto_native_hint_confirming:
+      "En attente des confirmations du réseau. Votre offre s'active dès qu'elles sont terminées.",
+    crypto_native_hint_confirming_addon:
+      "En attente des confirmations du réseau. Votre option de stockage s’active dès qu’elles sont terminées.",
+    crypto_native_hint_credited: "Confirmé. Votre offre est active.",
+    crypto_native_hint_credited_addon:
+      "Confirmé. Votre option de stockage est active.",
+    crypto_native_time_remaining: "Temps restant",
+    crypto_native_expiring_soon:
+      "Moins de 5 minutes restantes. Si ce délai expire avant l'arrivée de votre paiement, vous pouvez en démarrer un nouveau au taux actuel.",
+    crypto_native_hint_underpaid:
+      "Envoyez le montant restant indiqué ci-dessus à la même adresse pour finaliser ce paiement.",
+    crypto_native_hint_manual_review:
+      "Notre équipe examine ce paiement. Aucune action de votre part n'est nécessaire.",
+    crypto_native_connection_lost:
+      "Connexion perdue. Nouvelle tentative automatique.",
+    crypto_native_coins_unavailable:
+      "Les options de paiement en cryptomonnaie n'ont pas pu être chargées.",
+    crypto_native_copy_tx_hash: "Copier le hash de la transaction",
+    crypto_native_expiry_progress:
+      "Temps restant avant l'expiration de cette facture",
+    crypto_native_confirmations_progress: "Confirmations réseau",
+    crypto_paid_until: "Payé jusqu'au {{date}} (crypto)",
+    crypto_no_renew_notice: "Ce forfait ne se renouvelle pas automatiquement.",
+    special_offer_crypto_one_payment:
+      "La réduction de {{percent}} % s'applique uniquement à ce paiement. Les paiements en cryptomonnaie suivants sont au prix normal. Pour en profiter pendant un an, choisissez 12 mois.",
+    crypto_renew_link: "Renouveler",
+    crypto_success_toast: "Paiement en crypto confirmé",
+    crypto_cancelled_toast: "Paiement en crypto annulé",
+    failed_billing_portal:
+      "Impossible d'ouvrir le portail de facturation. Réessayez. Votre forfait est inchangé.",
+    subscription_cancelled:
+      "L'abonnement sera annulé à la fin de la période de facturation",
+    failed_cancel_subscription:
+      "Votre annulation n'a pas abouti. Réessayez. Votre forfait est toujours actif.",
+    subscription_reactivated: "Abonnement réactivé",
+    failed_reactivate: "Impossible de réactiver votre forfait. Réessayez.",
+    payment_failed_warning:
+      "Le dernier débit sur votre moyen de paiement n'est pas passé. Le mettre à jour dans Paramètres, Facturation gardera votre plan actif. Votre courrier n'est pas affecté.",
+    grace_period_remaining:
+      "{{days}} jours restants pour mettre à jour votre paiement avant que votre plan ne passe au plan gratuit.",
+    update_payment_method: "Mettre à jour le moyen de paiement",
+    switch_to_yearly: "Passer à l'annuel",
+    switch_to_monthly: "Passer au mensuel",
+    switch_billing_confirm: "Changer le cycle de facturation",
+    switch_billing_description:
+      "Votre cycle de facturation sera modifié immédiatement. Un crédit ou un montant au prorata sera appliqué à votre prochaine facture.",
+    switch_billing_savings:
+      "Passer à la facturation annuelle vous fait économiser {{amount}} par an.",
+    switch_billing_loss:
+      "Passer à la facturation mensuelle vous coûtera {{amount}} de plus par an.",
+    billing_switched: "Cycle de facturation modifié avec succès",
+    failed_switch_billing:
+      "Votre cycle de facturation n'a pas changé. Réessayez. Votre cycle actuel est toujours actif.",
+    plan_change_confirm_title: "Confirmer le changement de plan",
+    plan_change_confirm_description:
+      "Passage a {{plan}}. Le temps restant de votre plan actuel est credite vers le nouveau plan.",
+    plan_change_credit: "Credit du plan actuel",
+    plan_change_due_today: "A payer aujourd'hui",
+    plan_change_preview_failed:
+      "Impossible de charger le detail du prix. Veuillez reessayer.",
+    plan_change_confirm_button: "Confirmer et payer",
+    plan_change_confirming: "Traitement en cours...",
+    promo_error_invalid:
+      "Ce code promo n'est pas valide. Vérifiez le code et réessayez.",
+    promo_error_expired: "Ce code promo a expiré ou n'est plus disponible.",
+    promo_error_not_for_plan: "Ce code promo ne s'applique pas à ce plan.",
+    promo_error_not_for_plan_change:
+      "Ce code promo ne peut pas être utilisé lors d'un changement de plan.",
+    promo_error_discount_active:
+      "Votre abonnement bénéficie déjà d'une remise. Vous ne pouvez pas ajouter un autre code promo.",
+    promo_error_same_plan:
+      "Vous avez déjà ce plan. Les codes promo s'appliquent lorsque vous passez à un autre plan.",
+    promo_error_not_upgrade:
+      "Les codes promo s'appliquent lorsque vous passez à un plan supérieur.",
+    promo_error_card_only:
+      "Ce code promo fonctionne uniquement avec un paiement par carte.",
+    promo_error_with_credits:
+      "Vous ne pouvez pas utiliser un code promo et du crédit de compte pour le même paiement.",
+    promo_error_not_for_addon:
+      "Les codes promo ne peuvent pas être utilisés pour les modules complémentaires.",
+    promo_error_generic:
+      "Impossible de vérifier votre code promo. Réessayez dans un instant.",
+    plan_change_discount_amount: "{{amount}} de réduction",
+    plan_change_discount_once: "{{discount}} sur ce paiement",
+    plan_change_discount_forever: "{{discount}} sur chaque paiement",
+    plan_change_discount_months: "{{discount}} pendant {{count}} mois",
+    plan_change_discount_months_one: "{{discount}} pendant {{count}} mois",
+    plan_change_discount_months_other: "{{discount}} pendant {{count}} mois",
+    plan_change_discount_label: "Code promo {{code}}",
+    plan_change_price_before_discount: "Prix avant remise",
+    plan_change_promo_applied:
+      "{{code}} est appliqué. Vous économisez {{amount}} aujourd'hui.",
+    plan_change_promo_remove: "Retirer",
     family_plan_title: "Forfait Famille",
     family_plan_subtitle:
       "Gérez les membres de votre groupe familial et le stockage",
@@ -2611,6 +3967,33 @@ export const fr = {
     family_invite_revoke: "Révoquer",
     family_invite_wrong_recipient:
       "Cette invitation a été envoyée à une autre adresse. Demandez à l’expéditeur de partager le lien directement.",
+    family_join_inviter: "{{ name }} vous a invité",
+    family_join_shared_storage: "stockage partagé",
+    family_join_storage_suffix: "{{ size }} de stockage",
+    family_join_benefits_heading: "Ce que vous obtenez",
+    family_join_benefit_private_inbox:
+      "Votre propre boîte de réception privée et chiffrée",
+    family_join_benefit_separate: "Séparée des autres membres de la famille",
+    family_join_benefit_e2e: "E-mail chiffré de bout en bout",
+    family_join_benefit_no_tracking: "Pas de publicité, pas de suivi",
+    family_join_2fa_title: "Exigence de sécurité",
+    family_join_2fa_body:
+      "Cette famille requiert l'authentification à deux facteurs. Vous devrez activer la 2FA après votre adhésion.",
+    family_join_accept: "Accepter et rejoindre",
+    family_join_joining: "Adhésion...",
+    family_join_success_title: "Vous y êtes !",
+    family_join_success_body:
+      "Vous avez rejoint le forfait Famille avec {{ size }} de stockage.",
+    family_join_redirecting: "Redirection vers votre boîte de réception...",
+    family_join_invalid_title: "Invitation non valide",
+    family_join_invalid_link: "Lien d'invitation non valide.",
+    family_join_failed:
+      "Nous n'avons pas pu vous ajouter à cette famille. L'invitation a peut-être expiré ou a déjà été utilisée.",
+    family_join_sign_in_cta: "Se connecter à Aster",
+    family_join_terms_prefix: "En rejoignant, vous acceptez nos",
+    family_join_terms_link: "Conditions d'utilisation",
+    family_join_terms_and: "et",
+    family_join_privacy_link: "Politique de confidentialité",
     family_member_owner: "Propriétaire",
     family_member_member: "Membre",
     family_member_grace: "Période de grâce",
@@ -2665,33 +4048,6 @@ export const fr = {
       "Il a peut-être expiré, ou le lien est incorrect. Vous pouvez tout de même créer un compte Aster Mail gratuit.",
     invite_not_found_cta_register: "Créer votre compte",
     invite_not_found_cta_sign_in: "Se connecter",
-    family_join_inviter: "{{ name }} vous a invité",
-    family_join_shared_storage: "stockage partagé",
-    family_join_storage_suffix: "{{ size }} de stockage",
-    family_join_benefits_heading: "Ce que vous obtenez",
-    family_join_benefit_private_inbox:
-      "Votre propre boîte de réception privée et chiffrée",
-    family_join_benefit_separate: "Séparée des autres membres de la famille",
-    family_join_benefit_e2e: "E-mail chiffré de bout en bout",
-    family_join_benefit_no_tracking: "Pas de publicité, pas de suivi",
-    family_join_2fa_title: "Exigence de sécurité",
-    family_join_2fa_body:
-      "Cette famille requiert l'authentification à deux facteurs. Vous devrez activer la 2FA après votre adhésion.",
-    family_join_accept: "Accepter et rejoindre",
-    family_join_joining: "Adhésion...",
-    family_join_success_title: "Vous y êtes !",
-    family_join_success_body:
-      "Vous avez rejoint le forfait Famille avec {{ size }} de stockage.",
-    family_join_redirecting: "Redirection vers votre boîte de réception...",
-    family_join_invalid_title: "Invitation non valide",
-    family_join_invalid_link: "Lien d'invitation non valide.",
-    family_join_failed:
-      "Nous n'avons pas pu vous ajouter à cette famille. L'invitation a peut-être expiré ou a déjà été utilisée.",
-    family_join_sign_in_cta: "Se connecter à Aster",
-    family_join_terms_prefix: "En rejoignant, vous acceptez nos",
-    family_join_terms_link: "Conditions d'utilisation",
-    family_join_terms_and: "et",
-    family_join_privacy_link: "Politique de confidentialité",
     family_plan_grace:
       "Ce forfait est en période de grâce et prendra fin le {{date}}.",
     family_storage_edit: "Modifier le stockage",
@@ -2824,527 +4180,69 @@ export const fr = {
       "Échec de l'enregistrement de la politique de conservation",
     family_retention_load_failed:
       "Échec du chargement des paramètres de conservation",
-    family_per_member: "Par membre",
-    family_seat_upgrade_msg:
-      "Les {{count}} places sont toutes utilisées. Passez au forfait Famille pour accueillir jusqu'à 6 membres.",
-    family_billing_section: "Facturation",
-    family_billing_empty: "Aucun historique de facturation pour le moment.",
-    family_billing_view_all: "Voir toute la facturation",
-    family_setting_up: "Configuration de votre forfait Famille...",
-    family_storage_updated: "Stockage mis à jour",
-    family_plan_billing_notice:
-      "Vous êtes sur le forfait {{plan_name}}. Gérez les membres, le stockage et les paramètres dans l'onglet Famille.",
-    go_to_family_settings: "Accéder aux paramètres Famille",
-    category_advanced_aliases: "Alias avancés",
-    feature_extra_alias_domains: "Domaines d'alias supplémentaires",
-    feature_alias_sender_pinning: "Épinglage d'expéditeur",
-    feature_per_alias_rules: "Règles par alias (blocage et filtrage)",
-    feature_alias_stats_restore: "Statistiques et restauration d'alias",
-    feature_soft_delete_restore: "Suppression réversible et restauration",
-    feature_alias_directory: "Création automatique par répertoire",
-    feature_instant_alias_delete: "Suppression instantanée des alias",
-    feature_reverse_alias: "Répondre depuis l'alias",
-    first_addon_discount_applied:
-      "Vos {{months}} premiers mois bénéficient de {{percent}} % de réduction",
-    first_addon_discount_applied_singular:
-      "Votre premier mois bénéficie de {{percent}} % de réduction",
-    credits_will_be_applied:
-      "{{amount}} de crédits seront appliqués au paiement",
-    minimize_sidebar: "Réduire la barre latérale",
-    minimize_sidebar_description:
-      "Réduisez la barre latérale en icônes pour gagner de la place",
-    create_alias_display_name_label: "Nom d'affichage (facultatif)",
-    create_alias_display_name_placeholder: "Affiché comme nom de l'expéditeur",
-    create_alias_note_label: "Note (facultative)",
-    create_alias_note_placeholder: "Vous seul pouvez voir ceci",
-    alias_availability_on_save:
-      "La disponibilité est vérifiée lors de l'enregistrement.",
-    alias_decrypt_failed_title: "Cet alias n'a pas pu être déchiffré",
-    alias_decrypt_failed_hint:
-      "Ses détails sont indisponibles sur cet appareil. Une reconnexion ou la restauration de vos clés résout généralement le problème.",
-    alias_orphaned_title: "Cet alias reçoit toujours du courrier",
-    alias_orphaned_hint:
-      "Son libellé a été chiffré avec votre mot de passe précédent, cet appareil ne peut donc pas le lire. Si vous vous souvenez de l’adresse, vous pouvez restaurer le libellé. Le courrier envoyé à cette adresse arrive toujours, et l’adresse complète figure dans l’en-tête de chaque message qu’il distribue.",
-    alias_restore_action: "Restaurer cet alias",
-    alias_restore_prompt:
-      "Saisissez l’adresse. Aster la compare à cet alias avant de restaurer le libellé.",
-    alias_restore_placeholder: "Adresse",
-    alias_restore_confirm: "Restaurer",
-    alias_restore_mismatch:
-      "Cette adresse ne correspond pas à cet alias. Consultez l’en-tête d’un message qu’il a distribué.",
-    alias_restore_failed: "Réessayez.",
-    recently_deleted_load_failed:
-      "Impossible de charger vos alias récemment supprimés. Réessayez.",
-    ghost_aliases_info:
-      "Les alias éphémères sont temporaires et expirent automatiquement. Utilisez-les pour des inscriptions ponctuelles ou partout où vous ne voulez pas d'adresse permanente. Ils disparaissent d'eux-mêmes - aucun nettoyage nécessaire.",
-    recently_deleted_aliases_title: "Récemment supprimés",
-    recently_deleted_aliases_description:
-      "Restaurez un alias que vous avez supprimé. Les alias supprimés sont conservés pendant une durée limitée.",
-    recently_deleted_aliases_empty: "Aucun alias récemment supprimé",
-    alias_deleted_at: "Supprimé le {{ date }}",
-    restore_alias_action: "Restaurer",
-    alias_restored: "Alias restauré",
-    failed_restore_alias: "Réessayez.",
-    recently_deleted_empty_trash: "Vider la corbeille",
-    delete_alias_permanently_action: "Supprimer définitivement",
-    purge_alias_confirm_title: "Supprimer définitivement l'alias ?",
-    purge_alias_confirm_message:
-      "Supprimer définitivement {{ address }} ? Cette action est irréversible. L'adresse reste réservée à votre compte, de sorte que personne d'autre ne pourra jamais la revendiquer.",
-    alias_purged: "Alias supprimé définitivement",
-    failed_purge_alias: "Cet alias n'a pas été supprimé. Veuillez réessayer.",
-    empty_trash_confirm_title: "Vider les éléments récemment supprimés ?",
-    empty_trash_confirm_message:
-      "Supprimer définitivement les {{ count }} alias dans Récemment supprimés ? Cette action est irréversible. Les adresses restent réservées à votre compte, de sorte que personne d'autre ne pourra les revendiquer.",
-    empty_trash_confirm_message_one:
-      "Supprimer définitivement {{ count }} alias dans Récemment supprimés ? Cette action est irréversible. L'adresse reste réservée à votre compte, de sorte que personne d'autre ne pourra la revendiquer.",
-    trash_emptied: "Éléments récemment supprimés vidés",
-    failed_empty_trash:
-      "Impossible de vider Récemment supprimés. Veuillez réessayer.",
-    recently_deleted_directories_title: "Récemment supprimés",
-    recently_deleted_directories_description:
-      "Restaurez un répertoire supprimé. Les répertoires supprimés ne reçoivent plus de nouveaux e-mails tant qu'ils ne sont pas restaurés.",
-    directory_restored: "Répertoire restauré",
-    failed_restore_directory: "Ce répertoire n'a pas été restauré. Réessayez.",
-    purge_directory_confirm_title: "Supprimer définitivement le répertoire ?",
-    purge_directory_confirm_message:
-      "Supprimer définitivement {{ key }}@{{ domain }} ? Cette action est irréversible. Le répertoire reste réservé à votre compte, personne d'autre ne pourra jamais le réclamer.",
-    directory_purged: "Répertoire supprimé définitivement",
-    failed_purge_directory:
-      "Ce répertoire n'a pas été supprimé. Veuillez réessayer.",
-    empty_directory_trash_confirm_message:
-      "Supprimer définitivement les {{ count }} répertoires de Récemment supprimés ? Cette action est irréversible. Les répertoires restent réservés à votre compte, personne d'autre ne pourra les réclamer.",
-    empty_directory_trash_confirm_message_one:
-      "Supprimer définitivement {{ count }} répertoire de Récemment supprimés ? Cette action est irréversible. Le répertoire reste réservé à votre compte, personne d'autre ne pourra le réclamer.",
-    alias_stats_title: "Statistiques",
-    alias_stats_received: "{{ count }} reçu(s)",
-    alias_stats_forwarded: "{{ count }} transféré(s)",
-    alias_stats_blocked: "{{ count }} bloqué(s)",
-    alias_stats_replied: "{{ count }} répondu(s)",
-    alias_stats_created: "Créé le {{ date }}",
-    alias_generate_random: "Générer un alias aléatoire",
-    alias_pin: "Épingler l'alias",
-    alias_unpin: "Désépingler l'alias",
-    alias_pinned_toast: "Alias épinglé",
-    alias_unpinned_toast: "Alias désépinglé",
-    alias_advanced: "Avancé",
-    alias_advanced_hide: "Masquer les options avancées",
-    alias_advanced_show: "Paramètres avancés",
-    alias_details_title: "Détails",
-    alias_display_name_label: "Nom affiché",
-    alias_note_label: "Note",
-    alias_details_description: "Nommez cet alias et notez où vous l'utilisez.",
-    alias_display_name_desc:
-      "Affiché comme nom d'expéditeur lorsque vous écrivez depuis cet alias.",
-    alias_note_desc: "Un rappel privé de l'usage de cet alias.",
-    alias_websites_desc:
-      "Sites sur lesquels vous vous êtes inscrit avec cet alias.",
-    alias_stats_description: "Le volume de courrier traité par cet alias.",
-    alias_usage_used_of: "{{ used }} alias sur {{ max }} utilisés",
-    alias_usage_unlock: "Passer en illimité",
-    alias_usage_nudge:
-      "Les offres payantes incluent des alias illimités, des domaines personnalisés, des règles d'alias et l'épinglage d'expéditeurs.",
-    alias_sender_pin_mode_label: "Mode",
-    alias_feature_locked_stats:
-      "Passez à une offre supérieure pour voir l'activité de cet alias.",
-    alias_feature_locked_delivery_log:
-      "Passez à une offre supérieure pour voir ce qui a été bloqué.",
-    alias_paid_badge: "Payant",
-    alias_field_display_name_label: "Nom d'affichage",
-    alias_field_note_label: "Note",
-    alias_field_websites_label: "Sites web",
-    alias_sender_pinning_title: "Épinglage d'expéditeur",
-    alias_sender_pinning_info:
-      "Décidez qui peut envoyer des e-mails à cet alias. Désactivé signifie que tout le monde peut passer. Verrouiller au premier expéditeur le restreint à la première personne qui vous écrit - utile pour les inscriptions ponctuelles. Liste d'autorisation signifie que seules les personnes que vous avez ajoutées peuvent vous joindre.",
-    alias_sender_pinning_description:
-      "Contrôlez quels expéditeurs peuvent joindre cet alias.",
-    alias_sender_pin_mode_off: "Désactivé",
-    alias_sender_pin_mode_off_hint: "Accepter les e-mails de tout le monde.",
-    alias_sender_pin_mode_lock_first: "Verrouiller au premier expéditeur",
-    alias_sender_pin_mode_lock_first_hint:
-      "Seul le premier expéditeur qui écrit à cet alias est accepté par la suite.",
-    alias_sender_pin_mode_allowlist: "Liste d'autorisation",
-    alias_sender_pin_mode_allowlist_hint:
-      "Seuls les expéditeurs que vous ajoutez ci-dessous sont acceptés.",
-    alias_sender_add: "Ajouter un expéditeur",
-    alias_sender_email_placeholder: "expediteur@exemple.com",
-    alias_sender_list_empty: "Aucun expéditeur épinglé pour le moment.",
-    alias_sender_unknown: "Expéditeur épinglé",
-    alias_sender_added: "Expéditeur ajouté",
-    alias_sender_removed: "Expéditeur retiré",
-    alias_sender_add_failed: "Cet expéditeur n'a pas été ajouté. Réessayez.",
-    alias_sender_invalid: "Saisissez une adresse e-mail valide.",
-    alias_pin_mode_updated: "Épinglage d'expéditeur mis à jour",
-    alias_toggle_failed:
-      "Impossible de mettre à jour l'alias. Veuillez réessayer.",
-    alias_enabled_toast: "Alias activé",
-    alias_disabled_toast: "Alias désactivé",
-    alias_delete_failed: "Impossible de supprimer l'alias. Veuillez réessayer.",
-    domain_address_delete_failed:
-      "Impossible de supprimer l'adresse. Veuillez réessayer.",
-    domain_delete_failed:
-      "Impossible de supprimer le domaine. Veuillez réessayer.",
-    aliases_load_failed: "Impossible de charger vos alias. Veuillez réessayer.",
-    alias_rules_title: "Règles",
-    alias_rules_info:
-      "Traitez automatiquement les e-mails avant qu'ils n'atteignent votre boîte de réception. Bloquez les e-mails d'un expéditeur, mettez-les à la corbeille ou étiquetez-les - le tout selon qui les a envoyés ou ce que dit l'objet.",
-    alias_rules_description:
-      "Exécutez des actions sur les e-mails entrants qui correspondent à vos conditions.",
-    alias_rules_empty: "Aucune règle pour le moment.",
-    alias_rule_add: "Ajouter une règle",
-    alias_rule_save: "Enregistrer la règle",
-    alias_rule_added: "Règle ajoutée",
-    alias_rule_removed: "Règle supprimée",
-    alias_rule_updated: "Règle mise à jour",
-    alias_rule_save_failed: "Cette règle n'a pas été enregistrée. Réessayez.",
-    alias_rule_when: "Quand",
-    alias_rule_then: "Alors",
-    alias_rule_add_condition: "Ajouter une condition",
-    alias_rule_field_all: "N'importe quel champ",
-    alias_rule_field_from: "De",
-    alias_rule_field_to: "À",
-    alias_rule_field_subject: "Objet",
-    alias_rule_op_contains: "contient",
-    alias_rule_op_equals: "est égal à",
-    alias_rule_op_starts_with: "commence par",
-    alias_rule_op_ends_with: "se termine par",
-    alias_rule_op_matches_regex: "correspond à la regex",
-    alias_rule_value_placeholder: "valeur",
-    alias_rule_action_block: "Bloquer",
-    alias_rule_action_to_trash: "Mettre à la corbeille",
-    alias_rule_action_label: "Appliquer une étiquette",
-    alias_rule_action_banner: "Afficher une bannière",
-    alias_rule_action_subject_mask: "Masquer l'objet",
-    alias_rule_action_auto_reply: "Réponse automatique",
-    alias_rule_action_label_placeholder: "étiquette",
-    alias_rule_action_banner_placeholder: "texte de la bannière",
-    alias_rule_action_subject_mask_placeholder: "objet de remplacement",
-    alias_rule_action_auto_reply_placeholder: "message de réponse automatique",
-    alias_rule_needs_action: "Choisissez au moins une action.",
-    alias_contacts_title: "Contacts inversés",
-    alias_contacts_info:
-      "Ajoutez quelqu'un ici si vous souhaitez lui écrire depuis cet alias. Il verra votre alias comme expéditeur, gardant votre véritable adresse privée. Vous pouvez bloquer des contacts individuels sans toucher aux autres.",
-    alias_contacts_description:
-      "Suivez les expéditeurs derrière un alias inversé par contact et bloquez-les individuellement.",
-    alias_contacts_empty: "Aucun contact pour le moment.",
-    alias_contact_add: "Ajouter un contact",
-    alias_contact_email_placeholder: "contact@exemple.com",
-    alias_contact_unknown: "Contact",
-    alias_contact_added: "Contact ajouté",
-    alias_contact_removed: "Contact supprimé",
-    alias_contact_add_failed: "Ce contact n'a pas été ajouté. Réessayez.",
-    alias_contact_block: "Bloquer",
-    alias_contact_unblock: "Débloquer",
-    alias_contact_blocked: "Bloqué",
-    alias_delivery_log_title: "Journal des e-mails bloqués",
-    alias_delivery_log_info:
-      "E-mails bloqués avant d'atteindre votre boîte de réception. Journal conservé 30 jours.",
-    alias_delivery_log_empty:
-      "Aucun e-mail bloqué au cours des 30 derniers jours.",
-    alias_delivery_log_reason_sender_pin: "Bloqué par le filtre d'expéditeur",
-    alias_delivery_log_reason_alias_rule: "Rejeté par une règle",
-    alias_delivery_log_reason_alias_disabled: "L'alias était désactivé",
-    alias_delivery_log_reason_unknown: "Bloqué",
-    alias_delivery_title: "Distribution",
-    alias_delivery_folder: "Remettre dans",
-    alias_delivery_folder_desc:
-      "Les e-mails envoyés à cet alias arrivent dans le dossier de votre choix. La boîte de réception est la valeur par défaut.",
-    alias_delivery_folder_info:
-      "Le courrier de cet alias va directement dans le dossier choisi, sans règle. Une règle correspondante reste prioritaire.",
-    alias_delivery_folder_error: "Réessayez.",
-    alias_delivery_folder_missing: "Dossier supprimé",
-    alias_delivery_label: "Étiquette",
-    alias_delivery_label_desc:
-      "Appliquer une étiquette à chaque message reçu sur cet alias.",
-    alias_delivery_label_info:
-      "Les messages envoyés à cet alias sont étiquetés automatiquement, sans règle. L'étiquette s'ajoute au dossier de destination.",
-    alias_delivery_label_none: "Aucune étiquette",
-    alias_delivery_label_missing: "Étiquette supprimée",
-    alias_apply_existing: "Appliquer aux e-mails existants",
-    alias_apply_existing_desc:
-      "Classez les e-mails déjà reçus par cet alias dans le dossier et l'étiquette que vous avez choisis.",
-    alias_apply_existing_info:
-      "Cette action applique le dossier de distribution et l'étiquette ci-dessus aux e-mails déjà présents dans votre compte. Elle s'exécute en arrière-plan, et vos règles de messagerie ne sont pas réexécutées.",
-    alias_apply_existing_action: "Appliquer",
-    alias_apply_existing_cancel: "Arrêter",
-    alias_apply_existing_started:
-      "Application de vos paramètres de distribution aux e-mails existants. L'opération s'exécute en arrière-plan.",
-    alias_apply_existing_failed:
-      "Impossible de lancer l'application de ces paramètres.",
-    alias_apply_existing_cancel_failed: "Impossible d'arrêter cette opération.",
-    alias_apply_existing_queued: "En file d'attente...",
-    alias_apply_existing_progress:
-      "Application en cours. Analysés : {{scanned}}, mis à jour : {{applied}}",
-    alias_apply_existing_progress_total:
-      "Application en cours. Analysés : {{scanned}} sur {{total}}, mis à jour : {{applied}}",
-    alias_apply_existing_done:
-      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}",
-    alias_apply_existing_canceled: "Arrêté : {{applied}} mis à jour",
-    alias_apply_existing_error:
-      "L'application aux e-mails existants a échoué. Réessayez.",
-    alias_apply_existing_unavailable:
-      "Les e-mails déjà présents dans votre compte ne peuvent pas être déplacés vers Spam.",
-    alias_delivery_label_error: "Réessayez.",
-    alias_delivery_rule_note:
-      'La règle "{{ rule }}" déplace déjà les messages de cet alias vers {{ target }}.',
-    alias_delivery_rule_conflict:
-      'La règle "{{ rule }}" déplace les messages de cet alias vers {{ rule_target }}, ils n\'arriveront donc pas dans {{ target }}.',
-    alias_delivery_label_rule_note:
-      'La règle "{{ rule }}" étiquette déjà les messages de cet alias avec {{ target }}.',
-    alias_delivery_label_rule_conflict:
-      'La règle "{{ rule }}" étiquette les messages de cet alias avec {{ rule_target }}, pas {{ target }}.',
-    alias_relay_title: "Distribution",
-    alias_relay_description:
-      "Choisissez comment les e-mails adressés à cet alias sont distribués.",
-    alias_relay_mode_native: "Natif",
-    alias_relay_mode_native_hint:
-      "Les e-mails restent dans votre boîte aux lettres Aster chiffrée.",
-    alias_relay_mode_relay: "Relais",
-    alias_relay_mode_relay_hint:
-      "Rediriger les e-mails vers une adresse externe que vous contrôlez.",
-    alias_relay_not_private_warning:
-      "Le relais vers une adresse externe N'EST PAS privé de bout en bout. Le fournisseur de destination peut lire les e-mails redirigés.",
-    alias_relay_destinations_title: "Rediriger vers",
-    alias_relay_destination_empty: "Aucune destination pour le moment.",
-    alias_relay_destination_unknown: "Destination",
-    alias_relay_destination_placeholder: "vous@externe.com",
-    alias_relay_destination_add: "Ajouter une destination",
-    alias_relay_destination_added: "Destination ajoutée",
-    alias_relay_destination_removed: "Destination supprimée",
-    alias_relay_destination_add_failed:
-      "Cette destination n'a pas été ajoutée. Réessayez.",
-    alias_relay_pgp_key: "Clé publique PGP (facultative)",
-    alias_relay_pgp_key_placeholder: "-----BEGIN PGP PUBLIC KEY BLOCK-----",
-    alias_relay_strip_trackers: "Supprimer les traceurs",
-    alias_relay_keep_copy: "Conserver une copie dans cette boîte aux lettres",
-    alias_relay_mode_updated: "Mode de distribution mis à jour",
-    alias_directories_title: "Répertoires",
-    alias_directories_info:
-      "Choisissez un mot-clé et les e-mails adressés à n'importe quoi.motclé@astermail.org créeront automatiquement un nouvel alias sur-le-champ - aucune application nécessaire. Idéal pour s'inscrire à des services sans avoir à inventer une nouvelle adresse à chaque fois.",
-    alias_directories_description:
-      "Les e-mails adressés à n'importe quoi.<clé>@astermail.org créent automatiquement un alias pour vous.",
-    alias_directories_empty: "Aucun répertoire pour le moment.",
-    alias_directory_key_label: "Clé de répertoire",
-    alias_directory_key_placeholder: "achats",
-    alias_directory_create: "Créer un répertoire",
-    alias_directory_created: "Répertoire créé",
-    alias_directory_available: "Ce répertoire est disponible.",
-    alias_directory_not_available: "Ce répertoire est déjà pris.",
-    alias_directory_removed: "Répertoire supprimé",
-    alias_directory_separator_hint:
-      "Un point, une barre oblique, un signe plus ou un dièse fonctionnent avant le nom du répertoire.",
-    alias_bulk_enabled: "Les alias sélectionnés sont activés.",
-    alias_bulk_disabled: "Les alias sélectionnés sont désactivés.",
-    alias_bulk_update_partial_failed:
-      "{{count}} alias sur {{total}} n'ont pas été mis à jour.",
-    alias_bulk_update_partial_failed_one:
-      "{{count}} alias sur {{total}} n'a pas été mis à jour.",
-    alias_bulk_delete_partial_failed:
-      "{{count}} alias sur {{total}} n'ont pas été supprimés. Vous pouvez supprimer un alias 30 jours après sa création.",
-    alias_bulk_delete_partial_failed_one:
-      "{{count}} alias sur {{total}} n'a pas été supprimé. Vous pouvez supprimer un alias 30 jours après sa création.",
-    alias_directory_create_failed: "Ce répertoire n'a pas été créé. Réessayez.",
-    alias_directory_auto_create: "Créer automatiquement des alias",
-    alias_directory_pattern_hint:
-      "Envoyez à n'importe quoi.{{ key }}@{{ domain }} pour générer un nouvel alias.",
-    alias_directory_color: "Couleur",
-    alias_directory_updated: "Répertoire mis à jour",
-    alias_feature_locked_directories:
-      "Améliorez votre forfait pour utiliser les répertoires d'alias.",
-    alias_feature_locked_rules:
-      "Améliorez votre forfait pour utiliser les règles d'alias.",
-    alias_feature_locked_relay:
-      "Améliorez votre forfait pour utiliser le relais externe.",
-    alias_feature_locked_contacts:
-      "Améliorez votre forfait pour utiliser les contacts à alias inversé.",
-    alias_feature_locked_sender_pinning:
-      "Améliorez votre forfait pour utiliser l'épinglage d'expéditeur.",
-    requires_plan: "Nécessite {{plan}}",
-    alias_domain_group_extra: "Domaines supplémentaires",
-    alias_domain_requires_plan:
-      "Ce domaine est disponible à partir du forfait {{plan}}.",
-    alias_feature_locked_view_plans: "Voir les forfaits",
-    alias_feature_locked_upgrade_plan: "Améliorer le forfait",
-    alias_feature_locked_upgrade_cta: "Améliorer",
-    feature_requires_upgrade:
-      "Cette fonctionnalité nécessite un abonnement supérieur.",
-    alias_rule_cancel: "Annuler",
-    alias_rule_close: "Fermer le générateur de règles",
-    alias_rule_field_label: "Champ",
-    alias_rule_operator_label: "Condition",
-    alias_rule_value_label: "Valeur",
-    alias_rule_new_title: "Nouvelle règle",
-    alias_rule_edit_title: "Modifier la règle",
-    alias_rule_save_changes: "Enregistrer les modifications",
-    alias_rule_needs_condition: "Ajoutez au moins une condition.",
-    alias_rule_match_all_emails: "Correspondre à tous les e-mails",
-    alias_tab_aliases: "Alias",
-    alias_tab_domains: "Domaines",
-    alias_tab_directories: "Répertoires",
-    alias_tab_ghost: "Alias éphémères",
-    alias_tab_preferences: "Préférences",
-    alias_search_placeholder: "Rechercher des alias...",
-    alias_filter_all: "Tous",
-    alias_filter_enabled: "Activés",
-    alias_filter_disabled: "Désactivés",
-    alias_bulk_edit: "Modification groupée",
-    alias_bulk_selected: "{{count}} sélectionné(s)",
-    alias_bulk_enable: "Activer",
-    alias_bulk_disable: "Désactiver",
-    alias_bulk_delete: "Supprimer",
-    alias_bulk_select_all: "Tout sélectionner",
-    alias_format_words: "Mots",
-    alias_format_uuid: "UUID",
-    alias_directory_separator: "Séparateur",
-    alias_export_csv: "Exporter en CSV",
-    alias_export_title: "Exporter les alias",
-    alias_export_description:
-      "Choisissez ce qu'il faut inclure. Le fichier est généré dans votre navigateur et n'est jamais envoyé à nos serveurs.",
-    alias_export_format_csv: "CSV (tableur)",
-    alias_export_format_json: "JSON",
-    alias_export_confirm_description: "Vérifiez ce que vous allez télécharger.",
-    alias_export_source_aliases: "Alias",
-    alias_export_source_domain_addresses: "Adresses de domaine personnalisé",
-    alias_export_source_directories: "Répertoires",
-    alias_export_source_ghost: "Alias fantômes",
-    alias_export_source_count: "{{count}} entrées",
-    alias_export_source_count_one: "{{count}} entrée",
-    alias_export_choose_columns:
-      "Choisir les colonnes ({{count}} sélectionnées)",
-    alias_export_hide_columns: "Masquer les colonnes",
-    alias_export_format_label: "Format de fichier",
-    alias_export_column_address: "Adresse",
-    alias_export_column_display_name: "Nom affiché",
-    alias_export_column_note: "Note",
-    alias_export_column_websites: "Sites web",
-    alias_export_column_enabled: "Activé",
-    alias_export_column_created_at: "Créé le",
-    alias_export_column_directory: "Répertoire",
-    alias_export_column_domain: "Domaine",
-    alias_export_column_auto_create: "Création automatique",
-    alias_export_column_color: "Couleur",
-    alias_export_column_expires_at: "Expire le",
-    alias_export_warning_title: "Ce fichier n'est pas chiffré",
-    alias_export_warning_body:
-      "Toute personne qui l'ouvre peut lire chaque alias, note et site web qu'il contient. Conservez-le dans votre gestionnaire de mots de passe ou sur un disque chiffré.",
-    alias_export_summary: "{{count}} entrées réparties sur {{files}}.",
-    alias_export_download: "Télécharger",
-    alias_export_incomplete:
-      "Seuls {{loaded}} alias sur {{total}} ont été chargés. Rechargez vos alias et réessayez pour que la sauvegarde soit complète.",
-    alias_export_undecryptable:
-      "{{count}} alias n'ont pas pu être déchiffrés et ne sont pas inclus.",
-    alias_export_undecryptable_one:
-      "{{count}} alias n'a pas pu être déchiffré et n'est pas inclus.",
-    alias_export_undecryptable_ghost:
-      "{{count}} alias fantômes n'ont pas pu être déchiffrés et ne sont pas inclus.",
-    alias_export_undecryptable_ghost_one:
-      "{{count}} alias fantôme n'a pas pu être déchiffré et n'est pas inclus.",
-    alias_export_load_failed:
-      "Impossible de charger les répertoires ou les alias fantômes.",
-    alias_export_failed: "Échec de l'exportation. Rien n'a été téléchargé.",
-    alias_import_csv: "Importer des alias",
-    alias_import_progress: "Importation de {{current}} sur {{total}}...",
-    alias_import_done: "{{count}} alias importés.",
-    alias_import_done_one: "{{count}} alias importé.",
-    alias_import_skipped: "{{skipped}} ignoré(s) (domaine non pris en charge).",
-    alias_import_title: "Importer des alias",
-    alias_import_drop_hint:
-      "Déposez ici un CSV, une liste texte ou un export JSON, ou choisissez un fichier",
-    alias_import_choose_file: "Choisir un fichier",
-    alias_import_preview_title: "Aperçu",
-    alias_import_will_import: "Sera importé",
-    alias_import_already_exists: "Existe déjà",
-    alias_import_unsupported_domain: "Domaine non pris en charge",
-    alias_import_skip_existing: "Ignorer les existants",
-    alias_import_update_existing: "Réactiver si désactivé",
-    alias_import_confirm: "Importer {{count}} alias",
-    alias_import_confirm_one: "Importer {{count}} alias",
-    alias_import_summary_created: "{{count}} importés",
-    alias_import_summary_created_one: "{{count}} importé",
-    alias_import_summary_re_enabled: "{{count}} réactivés",
-    alias_import_summary_re_enabled_one: "{{count}} réactivé",
-    alias_import_summary_skipped: "{{count}} existaient déjà",
-    alias_import_summary_skipped_one: "{{count}} existait déjà",
-    alias_import_summary_invalid: "{{count}} non valides",
-    alias_import_summary_invalid_one: "{{count}} non valide",
-    alias_import_summary_unselected: "{{count}} non sélectionnés",
-    alias_import_summary_unselected_one: "{{count}} non sélectionné",
-    alias_import_summary_failed: "{{count}} en échec",
-    alias_import_failed_hint:
-      "Une adresse ne peut pas être importée si elle est déjà utilisée, y compris sur un autre compte Aster Mail, si elle a déjà été utilisée ou si vous avez atteint la limite d'alias de votre forfait.",
-    alias_import_error_no_aliases:
-      "Aucun alias importable trouvé dans ce fichier.",
-    alias_import_protonpass_encrypted_error:
-      "Cet export Proton Pass est chiffré. Utilisez « Exporter sans chiffrement » dans Proton Pass, puis réimportez.",
-    alias_import_target_domain: "Importer vers",
-    alias_import_invalid: "Non valide",
-    alias_import_col_address: "Adresse",
-    alias_import_col_status: "Statut",
-    alias_pref_section: "Préférences",
-    alias_pref_default_domain: "Domaine par défaut",
-    alias_pref_default_domain_desc:
-      "Domaine utilisé lors de la création de nouveaux alias.",
-    alias_pref_sender_format: "Format d'affichage de l'expéditeur",
-    alias_pref_sender_format_desc:
-      "Comment les noms d'expéditeur apparaissent lorsque les e-mails sont redirigés vers votre alias.",
-    alias_pref_sender_via: "Nom via e-mail",
-    alias_pref_sender_at: "Nom - e-mail at domaine",
-    alias_pref_readable_reverse: "Inclure l'expéditeur dans les alias inversés",
-    alias_pref_readable_reverse_desc:
-      "Les nouveaux alias inversés utiliseront l'adresse de l'expéditeur afin que vous puissiez voir d'un coup d'œil qui vous écrit.",
-    alias_pref_always_expand: "Toujours afficher les détails de l'alias",
-    alias_pref_always_expand_desc:
-      "Affiche le panneau complet des paramètres de l'alias par défaut au lieu de le masquer derrière l'icône d'engrenage.",
-    alias_pref_unsubscribe_action: "Action du bouton de désabonnement",
-    alias_pref_unsubscribe_action_desc:
-      "Ce qui se passe lorsque vous cliquez sur le bouton de désabonnement d'un e-mail redirigé.",
-    alias_pref_unsubscribe_preserve: "Utiliser la politique d'origine",
-    alias_pref_unsubscribe_disable_alias: "Désactiver l'alias",
-    alias_pref_unsubscribe_block_contact: "Bloquer l'expéditeur",
-    alias_pref_disabled_response: "Réponse aux e-mails bloqués",
-    alias_pref_disabled_response_desc:
-      "Ce que voit l'expéditeur lorsque son e-mail est rejeté silencieusement.",
-    alias_pref_disabled_ignore: "Ignorer silencieusement",
-    alias_pref_disabled_reject: "Rejeter (renvoyer)",
-    alias_pref_delete_action: "Lors de la suppression d'un alias",
-    alias_pref_delete_action_desc:
-      "Choisissez si les alias supprimés vont à la corbeille (récupérables pendant 30 jours) ou sont supprimés immédiatement.",
-    alias_pref_sender_format_info:
-      "Comment le nom de l'expéditeur apparaît dans les e-mails redirigés.",
-    alias_pref_readable_reverse_info:
-      "Lorsque cette option est activée, les adresses d'alias inversé incluent l'e-mail de l'expéditeur pour identifier l'auteur d'un coup d'œil.",
-    alias_pref_always_expand_info:
-      "Affiche automatiquement le panneau de réglages complet de chaque alias au lieu de le masquer derrière l'icône d'engrenage.",
-    alias_pref_unsubscribe_action_info:
-      "Ce qui se passe lorsque vous cliquez sur le bouton de désabonnement dans un e-mail redirigé.",
-    alias_pref_disabled_response_info:
-      "Ce que voit l'expéditeur lorsqu'il écrit à un alias désactivé ou à un contact bloqué.",
-    alias_pref_delete_action_info:
-      "Mettre à la corbeille garde les alias supprimés récupérables pendant 30 jours. Supprimer immédiatement les retire définitivement.",
-    alias_pref_delete_trash: "Mettre à la corbeille",
-    alias_pref_delete_immediate: "Supprimer immédiatement",
-    alias_activity_title: "Activité (14 derniers jours)",
-    alias_activity_received: "{{count}} reçu(s)",
-    alias_activity_forwarded: "{{count}} transféré(s)",
-    alias_activity_blocked: "{{count}} bloqué(s)",
-    alias_activity_empty: "Aucune activité pour l'instant",
-    alias_transfer: "Transférer l'alias",
-    alias_transfer_title: "Transférer l'alias",
-    alias_transfer_warning:
-      "Une fois transféré, vous n'aurez plus accès à cet alias.",
-    alias_transfer_recipient_label: "E-mail du destinataire",
-    alias_transfer_recipient_placeholder: "utilisateur@astermail.org",
-    alias_transfer_confirm: "Transférer",
-    alias_transfer_success: "Alias transféré avec succès.",
-    low_network_mode_section_title: "Performances",
-    low_network_mode_label: "Mode réseau réduit",
-    low_network_mode_description:
-      "Ignore les photos de profil, les favicons, les images externes et le préchargement des e-mails. Tous les e-mails sont affichés en texte brut. Utile sur les connexions lentes ou limitées.",
-    low_network_mode_active_banner: "Mode réseau réduit actif",
-    info_low_network_mode_title: "Que fait le mode réseau réduit ?",
-    info_low_network_mode_description:
-      "Bloque toutes les requêtes réseau non essentielles pour garder Aster utilisable sur les connexions lentes ou limitées. Désactive les photos de profil, les logos d'expéditeur, les favicons de domaine, les images externes dans les e-mails, le préchargement des e-mails, les polices personnalisées, les aperçus de pièces jointes et les sons de notification. Tous les e-mails sont affichés en texte brut. Les fils de discussion sont limités à 4 messages. S'active automatiquement sur les connexions 2G ou Économiseur de données. Vous pouvez aussi l'activer via ?low_bandwidth=1 dans l'URL.",
     fam_org_tab_overview: "Aperçu",
     fam_org_tab_members: "Membres",
+    fam_kids_tab: "Enfants",
+    fam_kids_title: "Adresses réservées pour les enfants",
+    fam_kids_subtitle:
+      "Réservez dès maintenant une adresse pour votre enfant et laissez-le terminer la configuration plus tard avec son propre mot de passe.",
+    fam_kids_seats_used:
+      "{{used}} place(s) familiale(s) utilisée(s) sur {{max}}",
+    fam_kids_reserve_btn: "Réserver une adresse",
+    fam_kids_seats_full:
+      "Votre groupe familial est complet. Libérez une place pour réserver une autre adresse.",
+    fam_kids_empty: "Aucune adresse réservée pour l’instant.",
+    fam_kids_username_label: "Adresse",
+    fam_kids_username_ph: "son nom d’utilisateur",
+    fam_kids_info_title: "Adresses réservées aux enfants",
+    fam_kids_info_desc:
+      "L’adresse est réservée à votre enfant et bloquée pour tout le monde. Votre enfant (ou vous) termine la configuration plus tard avec un mot de passe privé, ce qui crée un vrai compte à accès zéro rattaché automatiquement à votre famille.",
+    fam_kids_nickname_label: "Surnom (facultatif)",
+    fam_kids_nickname_ph: "par exemple, Louis",
+    fam_kids_storage_label: "Stockage pour cette adresse",
+    fam_kids_checking: "Vérification de la disponibilité...",
+    fam_kids_available: "Disponible",
+    fam_kids_taken: "Déjà pris",
+    fam_kids_reserved_taken: "Déjà réservé",
+    fam_kids_invalid: "Nom d’utilisateur non valide",
+    fam_kids_consent_label:
+      "Je confirme être le parent ou le tuteur légal de cet enfant et je consens à la création d’un compte pour lui.",
+    fam_kids_consent_required:
+      "Confirmez le consentement parental pour continuer.",
+    fam_kids_link_hint:
+      "Toute personne disposant du lien peut configurer cette adresse. Ne le partagez qu’avec votre enfant et régénérez-le en cas de fuite.",
+    fam_kids_create: "Réserver",
+    fam_kids_creating: "Réservation...",
+    fam_kids_cancel: "Annuler",
+    fam_kids_created: "Adresse réservée · lien copié",
+    fam_kids_address_reserved: "Adresse réservée",
+    fam_kids_create_failed: "Impossible de réserver cette adresse",
+    fam_kids_copy_link: "Copier le lien de configuration",
+    fam_kids_link_copied: "Lien de configuration copié",
+    fam_kids_regenerate: "Régénérer le lien",
+    fam_kids_regenerated: "Nouveau lien généré",
+    fam_kids_setup_now: "Configurer maintenant",
+    fam_kids_release: "Libérer",
+    fam_kids_released: "Réservation libérée",
+    fam_kids_release_confirm:
+      "Libérer cette adresse réservée ? Elle redeviendra disponible pour tout le monde.",
+    fam_kids_status_reserved: "Réservée",
+    fam_kids_status_claimed: "Active",
+    fam_kids_claimed_active: "Compte configuré et rattaché à votre famille",
+    fam_kids_load_failed: "Impossible de charger les réservations",
+    fam_kids_claim_setup_for: "Configuration de {{address}}",
+    fam_kids_claim_intro:
+      "Choisissez un mot de passe pour terminer la configuration de cette adresse familiale.",
+    fam_kids_claim_invalid_title: "Ce lien n’est plus valide",
+    fam_kids_claim_invalid_body:
+      "Ce lien a expiré, a déjà été utilisé ou a été retiré. Demandez-en un nouveau au propriétaire de la famille.",
+    fam_kids_claim_signed_in_title: "Vous êtes connecté à un autre compte",
+    fam_kids_claim_signed_in_body:
+      "Ce lien configure un nouveau compte enfant. Ouvrez-le dans une fenêtre de navigation privée ou copiez-le pour l’utiliser sur l’appareil de votre enfant.",
+    fam_kids_release_modal_title: "Libérer cette adresse ?",
+    fam_kids_release_modal_body:
+      "{{address}} redeviendra disponible à l’inscription pour tout le monde. Cette action est irréversible.",
+    fam_kids_release_btn: "Libérer",
     fam_org_tab_groups: "Groupes",
     fam_org_tab_activity: "Activité",
     fam_org_tab_filters: "Filtres",
@@ -3353,7 +4251,6 @@ export const fr = {
     fam_org_tab_retention: "Conservation des données",
     fam_org_groups_name_placeholder: "Nom du groupe",
     fam_org_groups_prefix_placeholder: "Préfixe",
-    fam_org_groups_domain_placeholder: "Sélectionner un domaine",
     fam_org_groups_create: "Créer",
     fam_org_groups_info_title: "Groupes de l'organisation",
     fam_org_groups_info_desc:
@@ -3376,6 +4273,7 @@ export const fr = {
     fam_org_groups_add_someone: "Ajouter quelqu'un",
     fam_org_groups_remove: "Retirer",
     fam_org_groups_remove_from_group: "Retirer du groupe",
+    fam_org_groups_domain_placeholder: "Sélectionner un domaine",
     fam_org_groups_select_member: "Sélectionner un membre...",
     fam_org_groups_add: "Ajouter",
     fam_org_groups_cancel: "Annuler",
@@ -3402,6 +4300,8 @@ export const fr = {
     fam_org_event_admin_transferred: "Administration transférée",
     fam_org_event_group_created: "Groupe créé",
     fam_org_event_group_deleted: "Groupe supprimé",
+    fam_org_event_group_member_added: "Membre ajouté au groupe",
+    fam_org_event_group_member_removed: "Membre retiré du groupe",
     fam_org_event_filter_created: "Filtre créé",
     fam_org_event_domain_shared: "Domaine partagé",
     fam_org_event_retention_updated: "Conservation mise à jour",
@@ -3410,6 +4310,47 @@ export const fr = {
     fam_org_event_invite_revoked: "Invitation révoquée",
     fam_org_event_storage_updated: "Stockage mis à jour",
     fam_org_event_security_notify_sent: "Rappel 2FA envoyé",
+    fam_org_event_address_reserved: "Adresse réservée",
+    fam_org_event_reservation_released: "Réservation libérée",
+    fam_org_event_shared_mailbox_created: "Boîte partagée créée",
+    fam_org_event_shared_mailbox_deleted: "Boîte partagée supprimée",
+    fam_org_event_shared_mailbox_grant_added:
+      "Accès à la boîte partagée accordé",
+    fam_org_event_shared_mailbox_grant_revoked:
+      "Accès à la boîte partagée retiré",
+    fam_org_event_shared_mailbox_rotated:
+      "Clés de la boîte partagée renouvelées",
+    fam_org_event_consent_request_created: "Consentement demandé",
+    fam_org_event_consent_declined: "Consentement refusé",
+    fam_org_event_consent_all_accepted: "Consentement terminé",
+    fam_org_activity_address_reserved:
+      "{{actor}} a réservé une adresse pour un enfant",
+    fam_org_activity_reservation_released:
+      "{{actor}} a libéré une adresse réservée",
+    fam_org_activity_shared_mailbox_created:
+      "{{actor}} a créé une boîte partagée",
+    fam_org_activity_shared_mailbox_deleted:
+      "{{actor}} a supprimé une boîte partagée",
+    fam_org_activity_shared_mailbox_grant_added:
+      "{{actor}} a donné accès à une boîte partagée",
+    fam_org_activity_shared_mailbox_grant_revoked:
+      "{{actor}} a retiré l’accès à une boîte partagée",
+    fam_org_activity_shared_mailbox_rotated:
+      "{{actor}} a renouvelé les clés d’une boîte partagée",
+    fam_org_activity_group_member_added:
+      "{{actor}} a ajouté {{target}} à un groupe",
+    fam_org_activity_group_member_added_generic:
+      "{{actor}} a ajouté une personne à un groupe",
+    fam_org_activity_group_member_removed:
+      "{{actor}} a retiré {{target}} d’un groupe",
+    fam_org_activity_group_member_removed_generic:
+      "{{actor}} a retiré une personne d’un groupe",
+    fam_org_activity_consent_request_created:
+      "{{actor}} a demandé un consentement",
+    fam_org_activity_consent_declined:
+      "{{actor}} a refusé une demande de consentement",
+    fam_org_activity_consent_all_accepted:
+      "Tout le monde a accepté la demande de consentement",
     fam_org_activity_someone: "Quelqu'un",
     fam_org_activity_member_joined: "{{target}} a rejoint la famille",
     fam_org_activity_member_joined_generic: "Un membre a rejoint",
@@ -3445,8 +4386,8 @@ export const fr = {
       "{{actor}} a mis à jour le stockage",
     fam_org_activity_events: "{{count}} événements",
     fam_org_activity_events_plural: "{{count}} événements",
-    fam_org_activity_search_placeholder: "Rechercher une activité...",
     fam_org_activity_all_events: "Tous les événements",
+    fam_org_activity_search_placeholder: "Rechercher une activité...",
     fam_org_activity_empty_title: "Aucune activité pour l'instant",
     fam_org_activity_empty_desc:
       "Les arrivées de membres, les changements de sécurité et les actions administratives apparaîtront ici.",
@@ -3585,7 +4526,20 @@ export const fr = {
       "Déconnecte automatiquement les membres après ce nombre d'heures sans activité, les obligeant à se reconnecter. Laissez vide pour ne jamais expirer.",
     fam_org_sec_never: "Jamais",
     fam_org_sec_hours: "heures",
+    fam_org_sec_member_notice:
+      "Ces règles de sécurité sont définies par le propriétaire du plan et s'appliquent à votre compte.",
     fam_org_sec_saving: "Enregistrement...",
+    fam_org_sec_saved: "Paramètres de sécurité mis à jour",
+    fam_org_sec_unsaved: "Vous avez des modifications non enregistrées",
+    fam_org_sec_discard: "Ignorer",
+    fam_org_sec_apply: "Appliquer les modifications",
+    fam_org_sec_confirm_title: "Appliquer les paramètres de sécurité ?",
+    fam_org_sec_confirm_desc:
+      "Ces modifications s'appliqueront immédiatement à tous les membres.",
+    fam_org_sec_confirm_on: "Activé",
+    fam_org_sec_confirm_off: "Désactivé",
+    fam_org_sec_confirm_cancel: "Annuler",
+    fam_org_sec_confirm_apply: "Appliquer",
     fam_org_sec_loading: "Chargement...",
     fam_org_sec_compliance: "Conformité des membres",
     fam_org_sec_2fa_badge: "2FA",
@@ -3642,6 +4596,10 @@ export const fr = {
     fam_consent_title: "Consentement des membres requis",
     fam_consent_body:
       "Cette modification affecte les données de tous les membres de la famille. Une demande de consentement sera envoyée à {{count}} membre(s). La modification ne prendra effet qu'une fois que tous les membres auront accepté.",
+    fam_consent_body_other:
+      "Cette modification concerne les données de tous les membres de la famille. Une demande de consentement sera envoyée à {{count}} membres. La modification ne prendra effet qu'une fois que tous les membres l'auront acceptée.",
+    fam_consent_body_one:
+      "Cette modification concerne les données de tous les membres de la famille. Une demande de consentement sera envoyée à {{count}} membre. La modification ne prendra effet qu'une fois que tous les membres l'auront acceptée.",
     fam_consent_cancel: "Annuler",
     fam_consent_send: "Envoyer la demande de consentement",
     fam_consent_sent_toast:
@@ -3670,6 +4628,20 @@ export const fr = {
     fam_org_member_no_2fa: "Pas de 2FA",
     fam_org_member_last_seen: "Vu pour la dernière fois {{time}}",
     fam_org_member_pool_remaining: "{{count}} Go restants dans le pool",
+    fam_org_invite_pool_title: "Espace de stockage familial",
+    fam_org_invite_alloc: "Alloué",
+    fam_org_invite_this_member: "Ce membre",
+    fam_org_invite_available: "Disponible",
+    fam_org_invite_over: "Dépasse la limite du pool",
+    fam_org_action_failed: "Une erreur est survenue. Veuillez réessayer.",
+    fam_org_invite_exists:
+      "Une invitation est déjà en attente pour cette adresse e-mail.",
+    fam_org_captcha_required:
+      "Veuillez compléter le captcha pour envoyer une invitation.",
+    fam_org_invite_summary:
+      "Ce membre reçoit {{member}}. Il restera {{free}} sur votre pool familial de {{pool}} pour les autres.",
+    fam_org_invite_summary_over:
+      "{{member}} dépasse la capacité de votre pool familial. Seulement {{avail}} disponible ; choisissez une valeur plus petite.",
     fam_org_time_never_seen: "Jamais vu",
     fam_org_time_just_now: "à l'instant",
     fam_org_time_minutes: "il y a {{count}} minutes",
@@ -3705,6 +4677,9 @@ export const fr = {
       "{{members}} membres, {{invites}} invitations, {{reserved}} adresses réservées",
     fam_org_setting_up: "Configuration de votre forfait Famille...",
     fam_org_refresh: "Actualiser",
+    fam_org_left_title: "Vous avez quitté le plan familial",
+    fam_org_left_desc:
+      "Votre compte reste actif. Vous pouvez rejoindre à tout moment avec une nouvelle invitation.",
     fam_org_checklist_title: "Démarrez avec votre forfait Famille",
     fam_org_checklist_subscribe: "Souscrire à un forfait Famille",
     fam_org_checklist_invite: "Invitez votre premier membre",
@@ -3840,769 +4815,19 @@ export const fr = {
     fam_org_invite_revoked_toast: "Invitation révoquée",
     fam_org_member_removed_toast: "Membre retiré",
     fam_org_admin_transferred_toast: "Administration transférée",
-    title: "Paramètres",
-    general: "Général",
-    account: "Compte",
-    appearance: "Apparence",
-    security: "Sécurité",
-    security_description: "Préférences de confidentialité et de sécurité",
-    notifications: "Notifications",
-    notifications_denied_help:
-      "Les notifications sont bloquées par votre navigateur. Activez-les dans les paramètres du site de votre navigateur pour les autoriser.",
-    preferences: "Préférences",
-    compose: "Rédaction",
-    templates: "Modèles",
-    feedback: "Commentaires",
-    feedback_description: "Dites-nous comment nous pouvons nous améliorer",
-    language: "Langue",
-    language_description: "Choisissez votre langue préférée",
-    theme: "Thème",
-    theme_description: "Sélectionnez votre palette de couleurs préférée",
-    theme_light: "Clair",
-    theme_dark: "Sombre",
-    theme_system: "Système",
-    color_theme: "Thème de couleur",
-    color_theme_description:
-      "Choisissez une palette de couleurs prédéfinie pour l'app",
-    color_theme_default: "Par défaut",
-    color_theme_purple: "Violet",
-    color_theme_green: "Vert",
-    color_theme_rose: "Rose",
-    color_theme_orange: "Orange",
-    color_theme_teal: "Sarcelle",
-    color_theme_indigo: "Indigo",
-    color_theme_amber: "Ambre",
-    color_theme_cyan: "Cyan",
-    color_theme_slate: "Ardoise",
-    color_theme_aster_blue: "Aster Blue",
-    color_theme_lime: "Citron vert",
-    color_theme_fuchsia: "Fuchsia",
-    custom_theme_title: "Thème personnalisé",
-    custom_theme_description:
-      "Créez votre propre palette de couleurs à partir d'une seule couleur, générée en toute sécurité sur votre appareil",
-    custom_theme_colors_title: "Couleurs du thème",
-    custom_theme_color_label: "Couleur de base",
-    language_format_title: "Langue et format",
-    custom_theme_active: "Actuellement appliqué",
-    custom_theme_inactive:
-      "Choisissez une couleur pour appliquer votre thème personnalisé",
-    custom_theme_role_accent: "Couleur d’accent",
-    custom_theme_role_accent_hover: "Accent (survol)",
-    custom_theme_role_background: "Arrière-plan",
-    custom_theme_role_background_secondary: "Arrière-plan (secondaire)",
-    custom_theme_role_text: "Texte",
-    custom_theme_role_text_secondary: "Texte (secondaire)",
-    custom_theme_role_border: "Bordure",
-    custom_theme_reset_role: "Réinitialiser en automatique",
-    custom_theme_reset_all: "Tout réinitialiser en automatique",
-    font_choice_title: "Police",
-    font_choice_description: "Choisissez la police utilisée dans toute l'app",
-    font_option_default: "Police par défaut d'Aster",
-    font_option_system: "Police système",
-    email_font_choice_title: "Police des e-mails",
-    email_font_choice_description: "Police utilisée pour lire les e-mails",
-    email_font_option_match_app: "Identique à l'application",
-    email_address: "Adresse e-mail",
-    email_address_description: "Votre adresse e-mail principale",
-    display_name: "Nom d'affichage",
-    display_name_description: "Nom affiché aux destinataires",
-    signature: "Signature",
-    signature_description: "Paramètres de la signature e-mail",
-    signature_disabled: "Désactivée",
-    signature_enabled: "Activée",
-    signature_custom: "Personnalisée",
-    custom_signature: "Signature personnalisée",
-    time_zone: "Fuseau horaire",
-    time_zone_description:
-      "Fuseau horaire utilisé pour afficher l'heure des e-mails sur tous vos appareils",
-    time_zone_description_calendar:
-      "Fuseau horaire utilisé pour afficher l'heure des événements sur tous vos appareils",
-    time_zone_auto: "Automatique (fuseau de l'appareil)",
-    time_zone_search_placeholder: "Rechercher une ville ou une région",
-    time_zone_no_results: "Aucun fuseau horaire correspondant",
-    time_zone_show_all: "Afficher tous les fuseaux horaires",
-    date_format: "Format de date",
-    date_format_description: "Comment les dates sont affichées",
-    density: "Densité",
-    density_description: "Ajuster l'espacement des éléments",
-    density_comfortable: "Confortable",
-    density_compact: "Compacte",
-    auto_save_drafts: "Enregistrement automatique des brouillons",
-    auto_save_drafts_description:
-      "Enregistrer automatiquement les brouillons pendant la rédaction",
-    desktop_notifications: "Notifications de bureau",
-    desktop_notifications_description:
-      "Recevoir des notifications pour les nouveaux e-mails",
-    email_notifications: "Notifications par e-mail",
-    email_notifications_description: "Recevoir des résumés par e-mail",
-    sound: "Son",
-    sound_description: "Jouer un son pour les nouveaux e-mails",
-    two_factor_auth: "Authentification à deux facteurs",
-    two_factor_auth_description:
-      "Ajouter une couche de sécurité supplémentaire",
-    encryption_keys: "Clés de chiffrement",
-    encryption_keys_description:
-      "Vos clés de chiffrement sont stockées de manière sécurisée en mémoire",
-    end_to_end_encryption: "Chiffrement de bout en bout",
-    always_on: "Toujours activé",
-    your_encryption_key: "Votre clé OpenPGP",
-    key_fingerprint: "Code de vérification",
-    info_fingerprint_title: "Qu'est-ce que ce code ?",
-    info_fingerprint_description:
-      "Un court code créé à partir de votre clé de chiffrement. Si la personne avec qui vous correspondez compare ce code avec le sien et qu'ils correspondent, vous pouvez tous les deux être sûrs que vos messages sont privés et n'ont pas été modifiés.",
-    copy_fingerprint: "Copier le code de vérification",
-    copy_public_key: "Copier la clé publique",
-    view_public_key: "Afficher la clé publique",
-    failed_download_codes:
-      "Impossible de télécharger les codes de récupération. Veuillez réessayer.",
-    export_keys: "Exporter les clés et codes de récupération",
-    recovery_codes: "Codes de récupération",
-    changes_saved_automatically:
-      "Les modifications sont enregistrées automatiquement",
-    reset: "Réinitialiser",
-    behavior: "Comportement",
-    behavior_description: "Personnaliser le comportement de l'application",
-    developer: "Développeur",
-    developer_description:
-      "Outils de développement et informations de débogage",
-    updates: "Mises à jour",
-    updates_description:
-      "Verifier les mises a jour et configurer la mise a jour automatique",
-    updates_check_now: "Verifier les mises a jour",
-    updates_checking: "Verification des mises a jour...",
-    updates_up_to_date: "Vous utilisez la derniere version",
-    updates_check_failed:
-      "La recherche de mises à jour a échoué. Réessayez dans un instant.",
-    updates_install_failed:
-      "La mise à jour ne s'est pas installée. Réessayez ou téléchargez la dernière version sur astermail.org/download.",
-    updates_available: "Mise a jour disponible: {{version}}",
-    updates_current_version: "Version actuelle: {{version}}",
-    updates_install_and_restart: "Installer et redemarrer",
-    updates_installing: "Telechargement de la mise a jour... {{percent}}%",
-    updates_downloading: "Telechargement de la mise a jour...",
-    updates_last_checked: "Verifiee la derniere fois {{when}}",
-    updates_never_checked: "Jamais verifiee",
-    updates_auto_label: "Rechercher les mises a jour automatiquement",
-    updates_auto_description:
-      "Aster Calendar recherche les nouvelles versions et vous previent quand l'une est prete a installer.",
-    updates_release_notes: "Notes de version",
-    updates_banner_title: "Aster Calendar {{version}} est disponible",
-    updates_banner_action: "Installer maintenant",
-    updates_unsupported:
-      "Les mises a jour sont gerees par votre systeme d'exploitation ou navigateur",
-    updates_dismiss: "Plus tard",
-    billing: "Facturation",
-    billing_description: "Gérer votre abonnement et vos moyens de paiement",
-    undo_send: "Annuler l'envoi",
-    undo_send_description:
-      "Configurer le délai d'envoi des e-mails pour pouvoir annuler",
-    blocked: "Bloqué",
-    blocked_description: "Gérer les expéditeurs bloqués",
-    accessibility: "Accessibilité",
-    encryption: "Chiffrement",
-    aliases_and_domains: "Alias et domaines",
-    ghost_aliases: "Alias fantômes",
-    snooze: "Mise en veille",
-    mail_management: "Gestion du courrier",
-    change_appearance: "Changer l'apparence d'Aster",
-    security_settings: "Paramètres de sécurité",
-    login_alerts_sessions_title: "Alertes de connexion et sessions",
-    manage_security_description:
-      "Gérer la sécurité de votre compte et les préférences d'authentification",
-    session_timeout: "Expiration de la session",
-    session_timeout_disabled: "L'expiration de la session est désactivée",
-    timeout_duration: "Durée d'expiration",
-    timeout_logout_description:
-      "Vous serez déconnecté après cette période d'inactivité. Vous devrez vous reconnecter.",
-    login_alerts: "Alertes de connexion",
-    login_alerts_description:
-      "Être notifié des nouvelles connexions à votre compte",
-    recent_sign_ins: "Connexions recentes",
-    no_sign_in_history: "Aucun historique de connexion",
-    external_link_warnings: "Avertissements de liens externes",
-    external_link_warning_enabled:
-      "Afficher un avertissement avant d'ouvrir des liens externes dans les e-mails",
-    external_link_warning_disabled:
-      "Les liens s'ouvrent directement sans confirmation",
-    ipfs_attachment_storage: "Stockage des pièces jointes IPFS",
-    ipfs_enabled_description:
-      "Les pièces jointes sont stockées dans le stockage IPFS privé d'Aster",
-    ipfs_disabled_description:
-      "Stocker les pièces jointes dans le stockage IPFS privé d'Aster",
-    forward_secrecy: "Confidentialité persistante",
-    forward_secrecy_disable_title:
-      "Désactiver la confidentialité persistante ?",
-    forward_secrecy_disable_message:
-      "Les nouveaux messages n'utilisent plus de clés rotatives, donc une clé divulguée plus tard peut déchiffrer une plus grande partie de votre courrier. Vous pouvez la réactiver à tout moment.",
-    login_alerts_disable_title: "Désactiver les alertes de connexion ?",
-    login_alerts_disable_message:
-      "Vous ne recevez plus d'e-mail lorsqu'un nouvel appareil se connecte à votre compte.",
-    turn_off_action: "Désactiver",
-    forward_secrecy_enabled_description:
-      "Les clés sont renouvelées {{frequency}}",
-    forward_secrecy_disabled_description:
-      "Renouveler automatiquement les clés de chiffrement pour une sécurité renforcée",
-    forward_secrecy_setup_failed:
-      "Impossible d’activer la confidentialité persistante. Vérifiez votre connexion et réessayez.",
-    current_key_status: "État actuel de la clé",
-    age: "Ancienneté",
-    fingerprint: "Empreinte",
-    pgp_key_checking: "Recherche d'une clé PGP...",
-    pgp_key_found: "Clé PGP trouvée",
-    pgp_key_not_found: "Aucune clé PGP enregistrée",
-    pgp_key_discovered_via: "Découverte via {source}",
-    key_rotation_interval: "Intervalle de renouvellement des clés",
-    key_history_limit: "Limite de l'historique des clés",
-    key_history_description:
-      "Les anciennes clés sont conservées pour déchiffrer les anciens e-mails. Définir sur illimité pour un historique complet.",
-    rotate_keys_now: "Renouveler les clés maintenant",
-    rotate_keys_description:
-      "Renouveler manuellement vos clés de chiffrement. Les anciens e-mails resteront lisibles.",
-    password: "Mot de passe",
-    change_password: "Changer le mot de passe",
-    change_password_description: "Changer le mot de passe de votre compte",
-    password_last_updated: "Dernière mise à jour le {{date}}.",
-    current_password: "Mot de passe actuel",
-    new_password: "Nouveau mot de passe",
-    confirm_new_password: "Confirmer le nouveau mot de passe",
-    enter_current_password: "Saisir le mot de passe actuel",
-    enter_new_password: "Saisir le nouveau mot de passe",
-    confirm_new_password_placeholder: "Confirmer le nouveau mot de passe",
-    passwords_do_not_match: "Les mots de passe ne correspondent pas",
-    password_min_length: "Le mot de passe doit contenir au moins 8 caractères",
-    password_max_length:
-      "Le mot de passe doit contenir moins de 128 caractères",
-    user_not_found: "Utilisateur non trouvé",
-    session_expired_sign_in: "Session expirée. Veuillez vous reconnecter.",
-    current_password_incorrect: "Le mot de passe actuel est incorrect",
-    failed_change_password: "Échec du REDACTEDnt de mot de passe",
-    plan_badge_star: "Star",
-    plan_badge_nova: "Nova",
-    plan_badge_supernova: "Supernova",
-    plan_badge_aria: "Abonné {{plan}}",
-    plan_badge_thanks: "Merci d'être abonné {{plan}}.",
-    alias_reencrypt_failed:
-      "Impossible de rechiffrer en toute sécurité l'un de vos alias. Votre mot de passe n'a pas été modifié. Veuillez contacter le support ou supprimer l'alias concerné, puis réessayer.",
-    contact_reencrypt_failed:
-      "Impossible de rechiffrer en toute sécurité l'un de vos contacts. Votre mot de passe n'a pas été modifié. Veuillez contacter le support ou supprimer le contact concerné, puis réessayer.",
-    password_change_client_upgrade_required:
-      "Cette version d'Aster Calendar ne peut pas modifier votre mot de passe. Installez la dernière version, puis réessayez.",
-    password_change_reencryption_incomplete:
-      "Certains de vos alias n'ont pas fini d'être rechiffrés, votre mot de passe n'a donc pas été modifié. Réessayez et contactez l'assistance si le problème persiste.",
-    password_change_fingerprint_mismatch:
-      "Cette session a démarré sur un autre réseau ou un autre navigateur, donc Aster Calendar n'a pas modifié votre mot de passe. Pour le modifier, déconnectez-vous, reconnectez-vous, puis réessayez.",
-    password_change_identity_continuity_required:
-      "Aster Calendar n'a pas modifié votre mot de passe, car la modification supprimerait des clés de chiffrement dont vos anciens messages ont besoin. Pour réessayer, déconnectez-vous, reconnectez-vous, puis modifiez votre mot de passe.",
-    password_change_vault_out_of_date:
-      "Votre mot de passe a été modifié sur un autre appareil, donc cette session n'est plus à jour. Pour modifier votre mot de passe, déconnectez-vous et reconnectez-vous avec votre mot de passe actuel.",
-    update_password: "Mettre à jour le mot de passe",
-    updating: "Mise à jour...",
-    password_change_encrypted_data_warning:
-      "Vos libellés, signatures et modèles sont rechiffrés lors d'un changement de mot de passe. Si votre connexion s'interrompt pendant ce processus, ces données ne pourront pas être récupérées.",
-    password_changed_items_unreadable:
-      "Votre mot de passe a changé. {{count}} éléments chiffrés ont conservé leur chiffrement précédent, car leur clé n'était pas disponible. La distribution du courrier n'est pas affectée. Pour les restaurer, contactez l'assistance.",
-    password_change_background_reencrypt_failed:
-      "Votre mot de passe a été modifié, mais une partie de vos messages envoyés et de vos réglages n’a pas fini d’être rechiffrée. Contactez l’assistance si des messages ou des réglages semblent illisibles.",
-    previous_password: "Ancien mot de passe",
-    password_change_sent_mail_locked:
-      "Votre mot de passe a changé. {{count}} e-mails envoyés étaient chiffrés avec un ancien mot de passe et n'ont pas été mis à jour. Pour les déverrouiller, sélectionnez Récupérer les données dans la bannière en haut de votre boîte de réception.",
-    password_changed_signing_out:
-      "Mot de passe changé avec succès. Déconnexion en cours...",
-    password_changed_success: "Mot de passe modifié",
-    session_security: "Sécurité de la session",
-    browsers_and_devices: "Navigateurs et appareils",
-    session_privacy_description:
-      "Pour votre confidentialité, nous ne suivons pas les détails de session ni les informations sur l'appareil",
-    sign_out_everywhere: "Se déconnecter partout ailleurs",
-    signing_out: "Déconnexion...",
-    sign_out_description:
-      "Cela vous déconnectera de tous les autres appareils et navigateurs",
-    sign_out_everywhere_confirm:
-      "Êtes-vous sûr de vouloir vous déconnecter partout ? Cela mettra fin à toutes les autres sessions actives.",
-    sign_out_everywhere_success: "Déconnecté de {{count}} autre(s) session(s)",
-    failed_sign_out: "Échec de la déconnexion des autres sessions",
-    active_now: "Actif maintenant",
-    minutes_ago: "Il y a {{count}} minutes",
-    minutes_ago_one: "Il y a {{count}} minute",
-    hours_ago: "Il y a {{count}} heures",
-    hours_ago_one: "Il y a {{count}} heure",
-    days_ago: "Il y a {{count}} jours",
-    days_ago_one: "Il y a {{count}} jour",
-    this_device: "Cet appareil",
-    signed_in_date: "Connecté le {{date}}",
-    sign_out: "Se déconnecter",
-    sign_out_all_other: "Déconnecter toutes les autres sessions",
-    sign_out_session_confirm:
-      "Êtes-vous sûr de vouloir déconnecter cette session ?",
-    no_active_sessions: "Aucune session active trouvée",
-    failed_load_sessions: "Échec du chargement des sessions",
-    failed_load_security_status:
-      "Vos paramètres de sécurité ne se sont pas chargés. Réessayez.",
-    load_more_sessions: "Charger {{count}} sessions supplémentaires",
-    load_more_sessions_one: "Charger {{count}} session supplémentaire",
-    two_fa_enabled: "Activée ({{count}} codes de secours restants)",
-    two_fa_enabled_one: "Activée ({{count}} code de secours restant)",
-    two_fa_add_security:
-      "Ajoutez une couche de sécurité supplémentaire avec la 2FA",
-    basics_section_title: "Bases",
-    two_step_verification: "Vérification en deux étapes",
-    two_step_verification_description:
-      "Nous recommandons d'exiger un code de vérification en plus de votre mot de passe.",
-    authenticator_app: "Application d'authentification",
-    enable_2fa: "Activer la 2FA",
-    setup_2fa: "Configurer",
-    notifications_configure:
-      "Configurez comment et quand vous recevez des notifications",
-    notifications_enabled: "Notifications activées",
-    notifications_blocked: "Notifications bloquées",
-    notifications_not_supported: "Non pris en charge",
-    permission_required: "Autorisation requise",
-    notifications_enabled_description:
-      "Vous recevrez des notifications de bureau pour les nouveaux e-mails",
-    notifications_blocked_description:
-      "Activez les notifications dans les paramètres de votre navigateur",
-    notifications_unsupported_description:
-      "Votre navigateur ne prend pas en charge les notifications",
-    permission_required_description:
-      "Accordez l'autorisation pour recevoir des notifications",
-    channels: "Canaux",
-    desktop: "Bureau",
-    show_desktop_notifications: "Afficher les notifications de bureau",
-    blocked_by_browser: "Bloqué par le navigateur",
-    blocked_by_os: "Activez-les dans les réglages de notifications du système",
-    open_system_notification_settings: "Ouvrir les Réglages",
-    sound_new_notifications: "Jouer un son pour les nouvelles notifications",
-    badge_count_setting: "Pastille des non lus",
-    badge_count_setting_description:
-      "Afficher le nombre de messages non lus sur l’icône de l’app",
-    push: "Push",
-    push_subscribe_failed:
-      "Les notifications sont activées, mais la remise en arrière-plan n'a pas pu être configurée. Vous recevez des notifications uniquement lorsque Aster Mail est ouvert.",
-    push_notifications_description:
-      "Recevoir des notifications push sur mobile",
-    events: "Événements",
-    new_emails: "Nouveaux e-mails",
-    new_email_description: "Quand vous recevez un nouvel e-mail",
-    replies: "Réponses",
-    replies_description: "Quand quelqu'un répond à votre e-mail",
-    toast_position: "Position des notifications",
-    toast_position_description: "Où les notifications apparaissent à l'écran",
-    toast_position_top: "Haut",
-    toast_position_top_right: "En haut à droite",
-    toast_position_middle: "Au milieu",
-    toast_position_bottom_right: "En bas à droite",
-    toast_position_top_left: "En haut à gauche",
-    toast_position_bottom_left: "En bas à gauche",
-    toast_duration: "Durée des notifications",
-    toast_duration_description:
-      "Combien de temps les notifications restent affichées",
-    toast_duration_default: "Par défaut (2 s)",
-    toast_duration_long: "Longue (5 s)",
-    toast_duration_longer: "Plus longue (10 s)",
-    toast_duration_longest: "Maximale (20 s)",
-    send_test_notification: "Envoyer une notification test",
-    test_notification_blocked:
-      "Activez les notifications de bureau pour les tester.",
-    quiet_hours: "Heures calmes",
-    enable_quiet_hours: "Activer les heures calmes",
-    mute_notifications_description:
-      "Couper les notifications pendant les heures définies",
-    from: "De",
-    to: "À",
-    behavior_shortcuts: "Comportement et raccourcis",
-    mark_as_read: "Marquer comme lu",
-    mark_as_read_description: "Quand marquer les e-mails comme lus",
-    emails_per_page: "E-mails par page",
-    emails_per_page_description:
-      "Nombre d'e-mails affichés par page dans la boîte de réception, les archives et les autres dossiers",
-    immediately: "Immédiatement",
-    after_1_second: "Après 1 seconde",
-    after_3_seconds: "Après 3 secondes",
-    never_manual: "Jamais (manuel uniquement)",
-    auto_advance: "Après archivage ou suppression",
-    reactions_enabled: "Réactions",
-    reactions_enabled_description:
-      "Permet de réagir aux messages avec des émojis et de voir les réactions des autres",
-    auto_advance_description:
-      "Quel e-mail ouvrir après avoir archivé ou supprimé celui en cours de lecture",
-    auto_advance_next: "Aller à l'e-mail suivant",
-    auto_advance_previous: "Aller à l'e-mail précédent",
-    auto_advance_back: "Revenir à la liste des e-mails",
-    reading_pane_position: "Position du volet de lecture",
-    reading_pane_description: "Où afficher l'aperçu de l'e-mail",
-    right_side: "Côté droit",
-    bottom: "En bas",
-    hidden_click_to_open: "Masqué (cliquer pour ouvrir)",
-    default_reply: "Réponse par défaut",
-    default_reply_description:
-      "Action par défaut lors de la réponse aux e-mails",
-    reply_to_sender: "Répondre à l'expéditeur",
-    reply_to_all: "Répondre à tous",
-    force_dark_mode_emails: "Forcer le mode sombre pour les e-mails",
-    force_dark_mode_emails_description:
-      "Afficher le contenu des e-mails en mode sombre lorsque Aster utilise le thème sombre, en ignorant le style d'origine",
-    translation: "Traduction",
-    translate_incoming: "Traduire le courrier entrant",
-    translate_incoming_description:
-      "Traduisez les messages rédigés dans d'autres langues sur votre appareil.",
-    translate_incoming_info:
-      "La traduction s'effectue entièrement sur votre appareil avec des modèles auto-hébergés. Rien de ce que vous lisez n'est jamais envoyé à un service de traduction.",
-    translate_off: "Désactivé",
-    translate_ask: "Demander à chaque fois",
-    translate_always: "Toujours traduire",
-    translate_my_languages: "Langues que vous lisez",
-    translate_my_languages_description:
-      "Langues que vous lisez déjà. En mode « Demander à chaque fois », Aster ne proposera pas de les traduire. Pour qu'une langue reste aussi intacte en mode « Toujours traduire », ajoutez-la à « Ne jamais traduire ».",
-    translate_never_languages: "Ne jamais traduire",
-    translate_never_languages_description:
-      "Ne jamais traduire le courrier dans ces langues, quel que soit le mode.",
-    translate_add_language: "Ajouter une langue",
-    translate_auto_detected: "Détecté automatiquement depuis votre appareil",
-    translate_confirm_title: "Activer la traduction ?",
-    translate_confirm_description:
-      "Aster traduit le courrier sur votre appareil, donc rien de ce que vous lisez n'est envoyé à un service de traduction. La première fois que vous traduisez depuis une langue, Aster télécharge un pack linguistique de 20 à 55 Mo et le conserve sur cet appareil. Vous pouvez supprimer les packs à tout moment.",
-    translate_confirm_enable: "Activer",
-    translation_packs: "Packs linguistiques téléchargés",
-    translation_packs_description:
-      "Les packs linguistiques sont stockés sur cet appareil. Supprimez un pack pour libérer de l'espace. Aster le télécharge à nouveau la prochaine fois que vous traduisez cette langue.",
-    translation_packs_empty:
-      "Vous n'avez encore téléchargé aucun pack linguistique.",
-    translation_packs_total: "{{size}} utilisés sur cet appareil",
-    translation_packs_remove: "Supprimer",
-    translation_packs_remove_all: "Tout supprimer",
-    translation_packs_unavailable:
-      "Ce navigateur ne peut pas stocker les packs linguistiques, donc Aster les télécharge à chaque traduction.",
-
-    block_external_content: "Bloquer le contenu externe",
-    block_external_content_description:
-      "Bloquer le contenu externe jusqu'à ce que vous choisissiez de le charger",
-    blocking_mode: "Mode de blocage",
-    blocking_mode_description: "Choisir quel contenu externe bloquer",
-    trackers_only: "Traqueurs uniquement",
-    images_only: "Images uniquement",
-    images_and_trackers: "Images et traqueurs",
-    enable_undo_send: "Activer l'annulation d'envoi",
-    undo_send_delay_description:
-      "Retarder l'envoi des e-mails pour pouvoir annuler si nécessaire",
-    cancellation_period: "Période d'annulation",
-    cancellation_period_description:
-      "Fenêtre de temps pour annuler un e-mail envoyé ({{min}}-{{max}} secondes)",
-    protected_folders: "Dossiers protégés",
-    protected_folders_description:
-      "Configurer le comportement des dossiers protégés par mot de passe",
-    folder_lock_mode: "Mode de verrouillage du dossier",
-    folder_lock_mode_description:
-      "Choisir quand les dossiers protégés doivent se verrouiller",
-    lock_mode_session: "Déverrouillé pour la session",
-    lock_mode_on_leave: "Verrouiller en quittant",
-    auto_save_recipients_to_contacts:
-      "Enregistrer automatiquement les destinataires récents dans les contacts",
-    auto_save_recipients_to_contacts_description:
-      "Ajoute automatiquement à vos contacts les adresses auxquelles vous écrivez",
-    confirmations: "Confirmations",
-    confirm_actions_description: "Demander une confirmation avant ces actions",
-    confirm_delete: "Confirmer la suppression",
-    confirm_delete_description:
-      "Confirmer avant de supprimer définitivement des e-mails",
-    confirm_archive: "Confirmer l'archivage",
-    confirm_archive_description: "Confirmer avant d'archiver des e-mails",
-    confirm_spam: "Confirmer le spam",
-    confirm_spam_description:
-      "Confirmer avant de marquer des e-mails comme indésirables",
-    advanced: "Avancé",
-    advanced_description: "Paramètres pour les utilisateurs avancés",
-    developer_mode: "Mode développeur",
-    developer_mode_description:
-      "Afficher l'onglet Développeur avec les informations de build, l'état du chiffrement et les outils de débogage",
-    close_to_tray: "Continuer a fonctionner a la fermeture de la fenetre",
-    close_to_tray_description:
-      "Aster Mail reste dans la zone de notification pour continuer a recevoir le nouveau courrier. Desactivez cette option pour quitter a la fermeture de la fenetre.",
-    time_format: "Format de l'heure",
-    time_format_description: "Choisir le format d'affichage de l'heure",
-    twelve_hours: "12 heures",
-    twenty_four_hours: "24 heures",
-    email_view_mode: "Mode d'affichage des e-mails",
-    email_view_description:
-      "Choisir comment les e-mails s'ouvrent lorsque vous cliquez dessus",
-    popup: "Fenêtre contextuelle",
-    popup_description:
-      "S'ouvre dans une fenêtre déplaçable et redimensionnable",
-    split_view: "Vue partagée",
-    split_view_description:
-      "Affiche la liste des e-mails et l'aperçu côte à côte",
-    full_page: "Pleine page",
-    full_page_description:
-      "Ouvre l'e-mail en vue pleine largeur sans la liste de la boîte de réception",
-    thread_count_position: "Position du badge de comptage de fils",
-    thread_count_position_description:
-      "Choisissez où le badge de comptage de fils apparaît par rapport au nom de l'expéditeur",
-    thread_count_left: "À gauche de l'expéditeur",
-    thread_count_right: "À droite de l'expéditeur",
-    compose_window_mode: "Mode de la fenêtre de composition",
-    compose_window_mode_description:
-      "Choisissez comment la fenêtre de composition s'ouvre par défaut",
-    compose_mode_default: "Par défaut - popup flottante",
-    compose_mode_fullscreen: "Toujours en plein écran",
-    compose_mode_minimized: "Démarrer réduit",
-    default_sender_group: "Envoi",
-    default_sender_group_description:
-      "Choisissez l'adresse depuis laquelle partent vos nouveaux messages.",
-    default_sender_title: "Expéditeur par défaut",
-    default_sender_description:
-      "Les nouveaux messages partent de cette adresse. Les réponses utilisent l'adresse à laquelle le message a été envoyé.",
-    default_sender_no_addresses: "Aucune autre adresse",
-    compose_defaults_title: "Mise en forme par défaut",
-    compose_defaults_description:
-      "Choisissez l'apparence des nouveaux messages, des réponses et des transferts au moment où vous commencez à écrire.",
-    compose_default_font_size: "Taille de police par défaut",
-    compose_default_font_size_description:
-      "Les nouveaux messages commencent avec cette taille. Vous pouvez toujours modifier la taille pendant que vous écrivez.",
-    compose_default_font_color: "Couleur du texte par défaut",
-    compose_default_font_color_description:
-      "Les nouveaux messages commencent avec cette couleur. Choisissez la couleur par défaut du thème pour suivre le thème de l'application.",
-    compose_default_font_color_picker_label:
-      "Choisissez une couleur de texte par défaut",
-    compose_default_font_color_theme: "Valeur par défaut du thème",
-    compose_default_font_color_reset: "Utiliser la valeur par défaut du thème",
-    reply_defaults_title: "Réponses",
-    reply_defaults_description:
-      "Choisissez ce qui figure dans une nouvelle réponse.",
-    reply_include_quoted: "Inclure le texte cité",
-    reply_include_quoted_description:
-      "Chaque réponse commence par le message d'origine cité sous votre texte.",
-    reply_prefix_subject: "Ajouter Rép. : à l'objet",
-    reply_prefix_subject_description:
-      "Place Rép. : devant l'objet d'origine lorsque vous répondez.",
-    build_info: "Informations de build",
-    release: "Version",
-    build: "Version",
-    environment: "Environnement",
-    platform: "Plateforme",
-    crypto_status: "État cryptographique",
-    vault: "Coffre-fort",
-    loaded: "Chargé",
-    not_loaded: "Non chargé",
-    passphrase: "Phrase secrète",
-    cached: "En cache",
-    not_cached: "Pas en cache",
-    key_age: "Ancienneté de la clé",
-    wkd: "WKD",
-    published: "Publié",
-    not_published: "Non publié",
-    keyserver: "Serveur de clés",
-    session_account: "Session et compte",
-    user_id: "ID utilisateur",
-    session_duration: "Durée de la session",
-    user_agent: "Agent utilisateur",
-    email_statistics: "Statistiques des e-mails",
-    total_emails: "Total des e-mails",
-    archived: "Archivé",
-    custom_folders: "Dossiers personnalisés",
-    storage: "Stockage",
-    performance: "Performances",
-    page_load: "Chargement de la page",
-    dom_ready: "DOM prêt",
-    js_heap: "Tas JS",
-    screen: "Écran",
-    viewport: "Zone d'affichage",
-    network: "Réseau",
-    status: "État",
-    online: "En ligne",
-    connection:
-      "Tor est encore en train de se connecter, et nous avons bloqué cette requête pour empêcher votre trafic de fuir. Un instant pour que Tor finisse, puis un autre essai, fonctionnera.",
-    speed: "Vitesse",
-    latency: "Latence",
-    service_worker: "Service Worker",
-    local_storage: "LocalStorage",
-    session_storage: "SessionStorage",
-    indexed_db: "IndexedDB",
-    actions: "Actions",
-    export_debug_report: "Exporter le rapport de débogage",
-    refresh_crypto_status: "Actualiser l'état cryptographique",
-    force_reload: "Forcer le rechargement",
-    unregister_service_workers: "Désenregistrer les Service Workers",
-    clear_cache_reload: "Vider tout le cache et recharger",
-    clear_cache_confirm_message:
-      "Cette action efface les données en cache sur cet appareil et recharge Aster Mail. Vous devrez peut-être vous reconnecter.",
-    iconic_sounds: "Iconic Sounds",
-    iconic_sounds_description:
-      "Joue les sons d'Aster lorsque vous envoyez, annulez un envoi, rédigez, joignez des fichiers et recevez des e-mails.",
-    iconic_sounds_info:
-      "Iconic Sounds ajoute des sons mémorables à Aster. Ces sons peuvent changer.",
-    iconic_sounds_beta: "Bêta",
-    iconic_sounds_confirm_title: "Activer Iconic Sounds ?",
-    iconic_sounds_confirm_message:
-      "Voulez-vous vraiment activer cette option ? Aster Mail joue des sons pour des actions comme l'envoi d'un e-mail et l'annulation d'un envoi. Ce réglage est synchronisé avec les apps web et de bureau.",
-    iconic_sounds_turn_on: "Activer",
-    current_plan: "Forfait actuel",
-    free: "Gratuit",
-    available_plans: "Forfaits disponibles",
-    current: "Actuel",
-    manage_payment: "Gérer le paiement",
-    reactivate: "Réactiver",
-    manage_plan: "Gérer le forfait",
-    manage_plan_description: "Modifier votre abonnement",
-    cancel_plan_warning:
-      "Vous conserverez les fonctionnalités premium jusqu'à la fin de cette période de facturation, puis votre forfait passera au forfait gratuit. Votre courrier, vos contacts et vos paramètres restent avec vous.",
-    cancel_plan: "Annuler le forfait",
-    billing_history: "Historique de facturation",
-    billing_status_active: "Actif",
-    billing_status_renews: "Renouvellement le {{date}}",
-    billing_status_ending: "Se termine le {{date}}",
-    billing_status_attention: "Le paiement nécessite votre attention",
-    billing_member_since: "Membre depuis le {{date}}",
-    billing_keep_title: "Conserver votre forfait",
-    billing_payment_method: "Moyen de paiement",
-    billing_switch_yearly_subtitle:
-      "{{monthly}}/mois, facturé {{yearly}} par an",
-    billing_save_amount: "Économisez {{amount}}",
-    billing_term_heading: "Période de facturation",
-    billing_pay_yearly: "Payer annuellement",
-    billing_pay_monthly: "Payer mensuellement",
-    billing_billed_yearly_total: "Facturé {{amount}} par an",
-    plan_most_popular: "Le plus populaire",
-    plan_billed_monthly: "Facturé chaque mois",
-    billing_billed_monthly: "Facturé chaque mois",
-    billing_save_percent: "Économisez {{percent}} %",
-    billing_select_plan_hint: "Sélectionnez un forfait pour continuer",
-    billing_addon_active: "Actif",
-    billing_addon_ending: "Se termine",
-    billing_addon_ends: "Se termine le {{date}}",
-    billing_add_storage_summary: "Ajouter {{size}} de stockage",
-    billing_storage_status_ok: "Tout va bien",
-    billing_storage_status_near: "Presque plein",
-    billing_storage_status_full: "Action requise",
-    billing_upgrade_note: "Résiliez à tout moment. Vos e-mails restent à vous.",
-    billing_thanks_title: "Merci de soutenir Aster",
-    billing_thanks_body:
-      "Votre soutien compte énormément pour nous. Il permet à une petite équipe de continuer à développer Aster avec soin, jour après jour.",
-    billing_thanks_free_title: "Merci d'utiliser Aster",
-    billing_thanks_free_body:
-      "Une petite équipe développe Aster avec soin, et chaque personne qui lui confie ses e-mails nous fait avancer. Passez à un forfait supérieur dès que vous avez besoin de plus de stockage, d'alias ou de domaines personnalisés.",
-    billing_addons_subtitle: "Plus d'espace, même forfait",
-    billing_support_subtitle: "Envoyer un message à l'équipe",
-    billing_upsell_title: "Profitez de plus avec {{name}}",
-    billing_upsell_price:
-      "À partir de {{price}} par mois, facturé annuellement",
-    billing_advantages_title_paid: "Ce que comprend votre forfait",
-    billing_advantages_title_free: "Ce que vous obtenez avec {{name}}",
-    billing_see_all_features: "Voir toutes les fonctionnalités de {{name}}",
-    billing_compare_all_plans_subtitle:
-      "Forfaits individuels et familiaux, mensuels ou annuels",
-    billing_usage_upgrade_hint:
-      "Passez à un forfait supérieur pour plus de place",
-    usage_in_use: "{{current}} utilisés",
-    billing_credits_subtitle: "Solde et recharges",
-    billing_academic_subtitle: "Économisez avec une adresse universitaire",
-    billing_history_empty:
-      "Aucune facture pour le moment. Vos paiements apparaîtront ici après le premier prélèvement.",
-    billing_invoice_count: "{{count}} factures",
-    billing_invoice_count_one: "{{count}} facture",
-    billing_invoice_count_other: "{{count}} factures",
-    billing_addons_active_count: "{{count}} actifs",
-    billing_addons_active_count_one: "{{count}} actif",
-    billing_addons_active_count_other: "{{count}} actifs",
-    academic_status_none: "Non demandé",
-    academic_status_pending: "En attente de vérification",
-    academic_status_verified: "Vérifié",
-    billing_plan_heading: "Forfait",
-    billing_hide_plans: "Masquer les forfaits",
-    billing_cancel_notice_title: "Votre forfait va être résilié",
-    billing_cancel_notice_body:
-      "Votre forfait prend fin le {{date}}. Votre compte passera ensuite au forfait gratuit.",
-    billing_renewals_heading: "Renouvellements",
-    billing_amount: "Montant",
-    billing_desc_payment_failed: "Échec du paiement",
-    billing_desc_refund_processed: "Remboursement traité",
-    billing_desc_payment_disputed: "Paiement contesté : {{reason}}",
-    billing_desc_crypto_payment:
-      "{{plan}}, durée de {{months}} mois, payé avec {{currency}} sur {{chain}}",
-    billing_desc_crypto_credit:
-      "{{plan}}, durée de {{months}} mois, crédité en {{currency}} sur {{chain}}",
-    billing_desc_crypto_prepaid:
-      "{{plan}}, durée de {{months}} mois, prépayé en cryptomonnaie",
-    credit_desc_applied_invoice: "Appliqué à une facture",
-    credit_desc_applied_storage: "Appliqué à une option de stockage",
-    credit_desc_applied_subscription_checkout:
-      "Appliqué à un paiement d'abonnement",
-    credit_desc_applied_subscription_payment:
-      "Appliqué au règlement d'un abonnement",
-    credit_desc_returned_checkout_not_started:
-      "Remboursé car le paiement n'a pas pu démarrer",
-    credit_desc_returned_checkout_incomplete:
-      "Remboursé car le paiement n'a pas été finalisé",
-    credit_desc_returned_payment_failed:
-      "Remboursé car le paiement différé a échoué",
-    credit_desc_reversed_invoice_voided: "Annulé car la facture a été annulée",
-    credit_desc_reversed_refunded:
-      "Annulé car l'achat a été remboursé ou contesté",
-    credit_desc_referral_commission:
-      "Commission de parrainage pour l'abonnement d'un ami",
-    credit_desc_reversal_crypto_overpayment:
-      "Annulation d'un crédit de trop-perçu en crypto",
-    credit_desc_reversal_prepaid_residual:
-      "Annulation d'un crédit de changement de forfait prépayé",
-    credit_desc_unused_prepaid:
-      "Temps prépayé inutilisé de votre forfait précédent",
-    credit_desc_purchased: "Achat de {{amount}} de crédits",
-    credit_desc_referral_reversed:
-      "Commission de parrainage annulée : {{reason}}",
-    credit_desc_install_bonus: "Bonus d'installation pour l'app de bureau",
-    credit_desc_crypto_overpayment:
-      "Crédit de trop-perçu en {{currency}} sur {{chain}}",
-    storage_limit_exceeded: "Votre stockage est plein.",
-    storage_limit_description:
-      "Le nouveau courrier est en pause jusqu'à ce que vous libériez de l'espace. Supprimez quelques messages ou passez à un forfait supérieur pour le rétablir. Le courrier existant est en sécurité.",
-    cancel_subscription: "Annuler l'abonnement",
-    cancel_subscription_description:
-      "Votre abonnement restera actif jusqu'à la fin de la période de facturation en cours. Après cela, vous serez basculé vers le forfait gratuit.",
-    keep_plan: "Garder le forfait",
-    cancelling: "Annulation...",
-    continue_to_checkout: "Continuer vers le paiement",
-    redirect_payment_description:
-      "Vous serez redirigé vers notre fournisseur de paiement sécurisé pour finaliser votre achat.",
-    billing_unavailable:
-      "Les paiements sont momentanément indisponibles. Réessayez dans quelques minutes.",
-    checkout_rate_limited:
-      "Trop de tentatives. Patientez une minute, puis réessayez.",
-    checkout_already_active:
-      "Vous avez déjà un abonnement actif. Actualisez la page pour le voir.",
-    checkout_session_mismatch:
-      "Votre session a démarré sur un autre réseau ou navigateur. Déconnectez-vous, reconnectez-vous, puis réessayez.",
-    checkout_family_group_member:
-      "Vous appartenez déjà à un groupe familial. Quittez-le avant d'en créer un nouveau.",
-    checkout_family_plan_active:
-      "Votre forfait famille est déjà actif. Actualisez la page pour le voir.",
-    checkout_crypto_open_invoice_limit:
-      "Vous avez trop de factures crypto ouvertes. Terminez-en une ou annulez-la, puis réessayez.",
-    checkout_crypto_active_card:
-      "Annulez votre abonnement par carte avant de payer en crypto.",
-    checkout_unpaid_subscription:
-      "Votre dernière facture est impayée. Réglez-la dans Réglages, Facturation, puis réessayez.",
-    checkout_pending_cancellation:
-      "Votre abonnement doit être résilié. Réactivez le renouvellement avant de changer de forfait.",
-    checkout_duplicate_subscription:
-      "Vous avez déjà cet abonnement. Actualisez la page pour le voir.",
-    checkout_provider_unreachable:
-      "Notre prestataire de paiement ne répond pas. Patientez une minute, puis réessayez. Rien n'a été débité.",
-    checkout_sca_required:
-      "Votre banque doit confirmer ce paiement. Suivez les instructions de votre banque, puis réessayez.",
-    checkout_card_declined:
-      "Votre banque a refusé la carte. Utilisez une autre carte ou contactez votre banque.",
-    checkout_collection_failed:
-      "Nous n'avons pas pu encaisser le paiement. Mettez à jour votre moyen de paiement dans Réglages, Facturation, puis réessayez.",
-    plan_not_available:
-      "Ce plan n'est pas disponible à l'achat pour l'instant. Un autre plan, ou un nouvel essai plus tard, fonctionnera.",
-    failed_checkout:
-      "Impossible d'ouvrir le paiement pour le moment. Réessayez. Votre facturation est inchangée.",
-    failed_billing_portal:
-      "Impossible d'ouvrir le portail de facturation. Réessayez. Votre forfait est inchangé.",
-    subscription_cancelled:
-      "L'abonnement sera annulé à la fin de la période de facturation",
-    failed_cancel_subscription:
-      "Votre annulation n'a pas abouti. Réessayez. Votre forfait est toujours actif.",
-    subscription_reactivated: "Abonnement réactivé",
-    failed_reactivate: "Impossible de réactiver votre forfait. Réessayez.",
+    family_per_member: "Par membre",
+    family_seat_upgrade_msg:
+      "Les {{count}} places sont toutes utilisées. Passez au forfait Famille pour accueillir jusqu'à 6 membres.",
+    family_billing_section: "Facturation",
+    family_billing_empty: "Aucun historique de facturation pour le moment.",
+    family_billing_view_all: "Voir toute la facturation",
+    family_setting_up: "Configuration de votre forfait Famille...",
+    family_storage_updated: "Stockage mis à jour",
+    family_plan_billing_notice:
+      "Vous êtes sur le forfait {{plan_name}}. Gérez les membres, le stockage et les paramètres dans l'onglet Famille.",
+    go_to_family_settings: "Accéder aux paramètres Famille",
+    current_billing_interval: "Facturé {{interval}}",
+    switching_billing: "Changement en cours...",
     daily: "Quotidien",
     weekly: "Hebdomadaire",
     biweekly: "Bihebdomadaire",
@@ -4628,10 +4853,353 @@ export const fr = {
     failed_get_auth_data:
       "Impossible de charger vos informations de connexion. Réessayez.",
     downgrade: "Rétrograder",
+    upgrade: "Mettre à niveau",
+    downgrade_scheduled: "Rétrogradation planifiée",
     upgrade_to: "Passer à {{name}}",
     get_plan: "Choisir {{name}}",
     save_percent: "ÉCONOMISEZ {{percent}} %",
     downgrade_to: "Rétrograder vers {{name}}",
+    billing_banner_title: "Débloquez plus avec Aster",
+    billing_banner_subtitle:
+      "Passez à une offre supérieure ou achetez du stockage supplémentaire pour protéger votre vie privée.",
+    billing_banner_cta: "Explorer les options",
+    storage_addons: "Stockage supplémentaire",
+    storage_addons_monthly_note:
+      "Les options se renouvellent chaque mois et sont facturées séparément de votre forfait. Si vous payez en crypto, vous choisissez la durée de prépaiement.",
+    storage_addons_yearly_note:
+      "Les options se renouvellent chaque année et sont facturées séparément de votre forfait. Si vous payez en crypto, vous choisissez la durée de prépaiement.",
+    storage_addon_supernova_nudge:
+      "Si vous avez besoin de plus de 1 To, envisagez Supernova, qui inclut 5 To de stockage.",
+    storage_addon_add_size: "Ajouter {{size}}",
+    storage_addon_usage_near:
+      "Votre stockage est presque plein. Ajoutez de l'espace pour continuer à recevoir des e-mails.",
+    storage_addon_usage_full:
+      "Votre stockage est plein. Ajoutez de l'espace pour continuer à recevoir des e-mails.",
+    bill_addon_summary: "{size} de stockage supplémentaire",
+    bill_addon_pick_size: "Choisissez la quantité à ajouter",
+    storage_addons_description:
+      "Besoin de plus d'espace ? Achetez du stockage chiffré supplémentaire pour votre compte.",
+    per_month_short: "/mois",
+    add_storage: "Ajouter du stockage",
+    popular: "Populaire",
+    best_value: "Meilleur rapport qualité-prix",
+    storage_purchase_coming_soon:
+      "Les extensions de stockage arrivent bientôt. Restez à l'écoute !",
+    purchase_addon: "Acheter l'extension",
+    addon_purchased: "Extension de stockage achetée avec succès.",
+    subscription_activated: "Abonnement activé",
+    cancel_addon: "Annuler",
+    addon_cancelled: "Extension de stockage annulée avec succès.",
+    active_addons: "Vos extensions actives",
+    no_active_addons: "Aucune extension de stockage active.",
+    addon_limit_one_active:
+      "Un seul module complémentaire peut être actif à la fois.",
+    confirm_cancel_addon: "Annuler l'extension de stockage",
+    confirm_cancel_addon_description:
+      "Êtes-vous sûr de vouloir annuler cette extension de stockage ? Votre stockage supplémentaire restera disponible jusqu'à la fin de la période de facturation en cours.",
+    addon_purchase_failed:
+      "Impossible de lancer l'achat de l'option. Réessayez. Votre facturation est inchangée.",
+    addon_cancel_failed:
+      "Impossible d'annuler votre option de stockage. Réessayez. L'option est toujours active.",
+    addon_purchase_success: "Redirection vers le paiement...",
+    addon_checkout_opened: "Finalisez votre achat dans le nouvel onglet.",
+    plan_recommended: "Recommandé",
+    plan_top_tier_title: "Vous avez le forfait le plus élevé",
+    plan_top_tier_note:
+      "{{plan}} inclut le plus grand stockage de tous les forfaits. Si vous avez besoin de plus d'espace, vous pouvez ajouter du stockage supplémentaire.",
+    plan_add_storage_link: "Ajouter du stockage",
+    plan_current_title: "Vous utilisez {{plan}}",
+    plan_current_note:
+      "Vous avez utilisé {{percent}} % de votre stockage, il vous reste donc de la place.",
+    plan_storage_tight_note:
+      "Vous avez utilisé {{percent}} % de votre stockage. {{plan}} vous offre plus d'espace.",
+    money_back_guarantee: "Garantie satisfait ou remboursé de 30 jours",
+    plan_every_plan_includes:
+      "Tous les forfaits incluent Aster Calendar, le chiffrement de bout en bout et un stockage à accès zéro.",
+    cancel_anytime: "Annulez à tout moment",
+    billed_annually: "facturé chaque année",
+    save_annually_hint: "Économisez 20 % avec l’offre annuelle",
+    per_year_short: "/an",
+    save_yearly: "Économisez {{amount}}",
+    billing_monthly: "Mensuel",
+    billing_yearly: "Annuel",
+    subscribe: "S'abonner",
+    free_plan_includes: "3 alias · 1 domaine personnalisé",
+    upgrade_for_more:
+      "Passez à un forfait supérieur pour plus de stockage et de fonctionnalités",
+    free_upgrade_title: "Allez plus loin avec {{plan}}",
+    free_upgrade_price_note: "Les offres commencent à {{price}} par mois.",
+    upgrade_for_more_short: "Débloquer pour plus",
+    plans_coming_soon: "Les abonnements arrivent bientôt. Restez à l'écoute !",
+    free_plan_description:
+      "Vous êtes sur l'offre gratuite. Découvrez les offres payantes ci-dessous pour plus de stockage, d'alias et de fonctionnalités.",
+    free_plan_banner_title: "Vous êtes sur l'offre gratuite",
+    plan_f_storage: "{{value}} de stockage chiffré",
+    plan_f_attachments: "Pièces jointes jusqu'à {{value}}",
+    plan_f_aliases: "{{value}} alias e-mail",
+    plan_f_domains: "{{value}} domaines personnalisés",
+    plan_f_send_limit: "{{value}} e-mails quotidiens",
+    plan_f_templates: "{{value}} modèles d'e-mail",
+    plan_f_read_receipts: "Accusés de réception",
+    plan_tip_attachments:
+      "La taille totale des pièces jointes d'un message. Un même fichier peut atteindre 50 Mo.",
+    plan_tip_signed_in_accounts:
+      "Le nombre de comptes Aster que tu peux garder connectés sur le même appareil en même temps. Chaque compte conserve son propre abonnement ; basculer entre eux demande le mot de passe de chaque compte.",
+    plan_tip_send_limit:
+      "Compte les adresses hors d'Aster et se réinitialise chaque jour à 00:00 UTC. Les nouveaux comptes démarrent plus bas et atteignent la limite complète au cours de la première semaine.",
+    plan_tip_ghost_aliases:
+      "Envoie des e-mails depuis une adresse aléatoire pour que les destinataires ne puissent jamais remonter à ta véritable identité.",
+    plan_tip_smart_folders:
+      "Organise automatiquement les e-mails dans des dossiers selon les règles que tu définis.",
+    plan_tip_folder_lock:
+      "Verrouille les dossiers sensibles derrière un mot de passe séparé pour une couche de sécurité supplémentaire.",
+    plan_tip_sender_pinning:
+      "Réservez un alias à des expéditeurs précis : eux seuls peuvent vous écrire par son intermédiaire.",
+    plan_tip_alias_rules:
+      "Bloquez les e-mails ou placez-les dans la corbeille pour chaque alias, selon l'expéditeur ou l'objet.",
+    plan_tip_reverse_alias:
+      "Répondez à n'importe quel e-mail sans révéler votre véritable adresse.",
+    plan_tip_alias_directory:
+      "Un e-mail adressé à nimportequoi.clé@astermail.org crée automatiquement un nouvel alias.",
+    plan_tip_instant_alias_delete:
+      "Supprimez des alias et faites expirer des alias fantômes tout de suite - Supernova ignore le délai de suppression de 30 jours.",
+    plan_tip_zero_knowledge:
+      "Nous ne pouvons pas lire vos e-mails stockés, même sous la contrainte. Vos clés sont chiffrées avec votre mot de passe avant d'être stockées, nous ne les voyons donc jamais en clair.",
+    plan_tip_tracker_protection:
+      "Les pixels de pistage invisibles sont supprimés avant que les e-mails n'atteignent ta boîte de réception.",
+    plan_tip_key_rotation:
+      "Fais tourner automatiquement tes clés de chiffrement à intervalles réguliers pour une sécurité accrue.",
+    plan_tip_imap_smtp:
+      "Connectez Apple Mail, Thunderbird, Outlook ou tout client IMAP. Fonctionne avec l'application compagnon Aster Bridge sur votre appareil.",
+    plan_tip_external_accounts:
+      "Lie et synchronise les e-mails de fournisseurs externes comme Gmail ou Outlook directement dans Aster via IMAP ou POP3.",
+    plan_tip_carddav:
+      "Synchronisez vos contacts avec Contacts sur macOS et iOS, DAVx5 sur Android ou tout client CardDAV. Fonctionne avec l'application compagnon Aster Bridge sur votre appareil.",
+    plan_tip_alias_avatars:
+      "Définis des photos de profil uniques pour chaque alias et adresse de domaine personnalisé",
+    plan_f_custom_themes: "Thèmes personnalisés",
+    plan_f_smart_folders: "Dossiers intelligents",
+    plan_f_imap_smtp: "Accès IMAP et SMTP",
+    plan_f_imap_smtp_bridge:
+      "Accès depuis votre app de messagerie (IMAP et SMTP) via Aster Bridge",
+    plan_f_bridge_hint:
+      "Fonctionne via l’app compagnon Aster Bridge sur votre appareil.",
+    plan_f_external_accounts: "Comptes externes (IMAP & POP3)",
+    plan_f_signed_in_accounts: "Comptes connectés",
+    plan_f_caldav: "Synchronisation du calendrier entre vos appareils",
+    plan_f_encrypted_exports: "Exports chiffrés",
+    plan_f_hardware_keys: "Clés de sécurité matérielles",
+    plan_f_api_access: "Accès API",
+    plan_f_support_email: "Support par e-mail",
+    plan_f_support_priority: "Support prioritaire",
+    plan_f_tracker_protection: "Protection contre le suivi",
+    plan_f_support_dedicated: "Support dédié en direct",
+    plan_f_ghost_aliases: "{{value}} alias fantômes/mois",
+    plan_f_signatures: "{{value}} signatures HTML",
+    plan_f_mail_rules: "{{value}} filtres et regles de messagerie",
+    plan_f_unlimited_folders: "Dossiers et libellés illimités",
+    plan_f_unlimited_filters: "Filtres personnalisés illimités",
+    plan_f_vacation_reply: "Réponse automatique d'absence",
+    plan_f_catch_all: "Adresse e-mail fourre-tout",
+    plan_f_auto_forwarding: "Transfert automatique",
+    plan_f_subscription_manager: "Gestionnaire d'abonnements",
+    plan_f_carddav_import: "Import de contacts CardDAV",
+    plan_f_contact_merge: "Assistant de fusion de contacts",
+    plan_f_encrypted_export: "Export chiffré",
+    plan_f_password_folders: "Dossiers protégés par mot de passe",
+    plan_f_custom_key_rotation:
+      "Intervalles de rotation des clés personnalisés",
+    plan_f_multi_accounts: "{{value}} multi-comptes",
+    feature_linked_accounts: "Comptes liés",
+    plan_f_receipt_tracking: "Suivi des reçus et des livraisons",
+    plan_f_early_access: "Accès anticipé aux nouvelles fonctionnalités",
+    plan_desc_ghost_aliases:
+      "Envoyez depuis une adresse aléatoire qui masque votre identité",
+    plan_desc_advanced_aliases:
+      "Avatars, épinglage d'expéditeurs et règles par alias",
+    plan_desc_catch_all:
+      "Recevez les messages envoyés à n'importe quelle adresse de votre domaine",
+    plan_desc_apps:
+      "Connectez n'importe quelle app de messagerie via Aster Bridge",
+    plan_desc_vanguard:
+      "Protection renforcée contre l'hameçonnage et les traqueurs",
+    plan_desc_smart_folders: "Des dossiers qui se remplissent selon vos règles",
+    plan_desc_folder_lock:
+      "Verrouillez vos dossiers privés avec un second mot de passe",
+    plan_desc_external_accounts: "Consultez vos autres boîtes mail dans Aster",
+    plan_desc_alias_directory:
+      "De nouveaux alias se créent à l'arrivée des messages",
+    plan_desc_multi_accounts:
+      "Restez connecté à plusieurs comptes en même temps",
+    plan_desc_instant_alias_delete:
+      "Supprimez des alias sans attendre 30 jours",
+    plan_desc_encrypted_exports:
+      "Téléchargez votre courrier dans une archive chiffrée",
+    plan_desc_support_dedicated:
+      "Chat en direct avec un contact qui connaît votre compte",
+    plan_desc_early_access: "Essayez les nouveautés avant tout le monde",
+    plan_feat_storage_50: "50 Go de stockage chiffré",
+    plan_feat_storage_500: "500 Go de stockage chiffré",
+    plan_feat_storage_5tb: "5 To de stockage chiffré",
+    plan_feat_aliases_15: "15 alias e-mail",
+    plan_feat_aliases_unlimited: "Illimité alias e-mail",
+    plan_feat_domains_5: "5 domaines personnalisés",
+    plan_feat_domains_30: "30 domaines personnalisés",
+    plan_feat_domains_unlimited: "Illimité domaines personnalisés",
+    plan_feat_attachments_50: "50 Mo de pièces jointes",
+    plan_feat_attachments_100: "100 Mo de pièces jointes",
+    plan_feat_attachments_250: "250 Mo de pièces jointes",
+    plan_feat_mail_rules_unlimited: "Illimité règles de courrier",
+    plan_feat_e2ee: "Chiffrement de bout en bout",
+    plan_feat_zero_knowledge: "Architecture zéro accès",
+    plan_feat_tracker: "Blocage des traqueurs et des images distantes",
+    plan_feat_advanced_aliases: "Alias avancés",
+    plan_feat_catch_all: "Adresse e-mail attrape-tout",
+    plan_feat_auto_forward: "Transfert automatique et réponse d'absence",
+    plan_feat_priority_support: "Support prioritaire",
+    plan_feat_imap_smtp:
+      "Utilisez votre app de messagerie préférée (via Aster Bridge)",
+    plan_feat_folder_lock: "Verrouillage de dossier",
+    plan_feat_smart_folders: "Dossiers intelligents",
+    plan_feat_vanguard: "Aster Vanguard",
+    plan_feat_read_receipts: "Accusés de lecture",
+    storage_approaching_title: "Le stockage se remplit.",
+    storage_approaching_description:
+      "Vous avez utilisé plus de 75 % de votre stockage. Effacer quelques anciens messages, ou mettre à niveau votre plan, vous gardera couvert avant que vous ne manquiez d'espace.",
+    storage_warning_title: "Vous arrivez à court de stockage.",
+    storage_warning_description:
+      "Vous avez utilisé plus de 90 % de votre stockage. Effacer quelques messages, ou mettre à niveau votre plan, gardera le nouveau courrier en circulation.",
+    storage_overview_description:
+      "Voyez ce qui occupe votre espace et supprimez ce dont vous n'avez pas besoin.",
+    storage_promo_title: "Économisez sur le stockage supplémentaire",
+    storage_promo_body:
+      "Bénéficiez de {{percent}} % de réduction sur vos {{months}} premiers mois de stockage supplémentaire.",
+    storage_promo_body_singular:
+      "Bénéficiez de {{percent}} % de réduction sur votre premier mois de stockage supplémentaire.",
+    storage_promo_note:
+      "La réduction s'applique uniquement à votre premier module de stockage.",
+    storage_promo_cta: "Voir les modules",
+    storage_select_option_first:
+      "Pour acheter plus de stockage, sélectionnez d’abord une option.",
+    storage_used_of_total: "{{used}} sur {{total}} utilisés",
+    storage_hero_title: "Aster storage",
+    inbox_footer_legal: "Mentions légales",
+    inbox_footer_terms: "Conditions",
+    inbox_footer_privacy: "Confidentialité",
+    inbox_footer_other_device_activity:
+      "Dernière activité sur un autre appareil : {{time}}",
+    inbox_footer_only_this_device: "Seul cet appareil est connecté",
+    storage_nudge_almost_title: "Stockage presque plein",
+    storage_nudge_critical_title: "Vous n'avez presque plus de stockage",
+    storage_nudge_full_title: "Votre stockage est plein",
+    storage_nudge_offer: "Obtenez {{size}} de plus pour {{price}} par mois",
+    storage_nudge_offer_generic:
+      "Passez à une offre supérieure pour obtenir plus de stockage",
+    storage_nudge_body:
+      "Lorsque votre stockage est plein, vous ne pouvez plus envoyer ni importer d'e-mails.",
+    storage_nudge_full_body:
+      "Vous ne pouvez plus envoyer ni importer d'e-mails tant que vous n'avez pas libéré d'espace. Vos e-mails existants sont en sécurité.",
+    storage_nudge_free_up: "Libérer de l'espace",
+    storage_nudge_get_storage: "Obtenir du stockage",
+    storage_free_space:
+      "{{size}} libres, {{percent}} de votre stockage utilisé",
+    storage_breakdown_title: "Ce qui occupe votre stockage",
+    storage_breakdown_empty: "Rien n'occupe encore votre stockage.",
+    storage_col_category: "Catégorie",
+    storage_col_items: "Éléments",
+    storage_items_count: "{{count}} éléments",
+    storage_items_count_one: "{{count}} élément",
+    storage_col_size: "Taille",
+    storage_col_share: "Part",
+    storage_capacity_title: "Capacité",
+    storage_included_with_plan: "Inclus dans votre offre",
+    storage_from_addons: "Depuis les modules",
+    storage_family_allocation: "Allocation familiale",
+    storage_total_capacity: "Capacité totale",
+    storage_available: "Disponible",
+    storage_folders_title: "Largest folders",
+    storage_folders_desc:
+      "Each block is sized by the space its folder uses. Select a block to see the details.",
+    storage_folders_empty: "No folder is using storage yet.",
+    storage_folder_share: "{{percent}} of used storage",
+    storage_folder_emails: "{{count}} emails",
+    storage_folder_emails_one: "{{count}} email",
+    storage_folder_attachments: "{{count}} attachments",
+    storage_folder_attachments_one: "{{count}} attachment",
+    storage_folder_average: "{{size}} average per email",
+    storage_other_folders: "Other folders",
+    storage_insights_title: "At a glance",
+    storage_insight_reclaimable: "Can be cleared",
+    storage_insight_reclaimable_hint: "Trash and spam",
+    storage_insight_largest: "Largest category",
+    storage_insight_average: "Average item size",
+    storage_insight_items: "Total items",
+    storage_status_healthy: "Plenty of space",
+    storage_status_filling: "Getting full",
+    storage_status_critical: "Almost full",
+    storage_status_full: "Storage full",
+    storage_meter_free: "Free",
+    storage_capacity_cell_note: "Each square is 1% of your storage.",
+    storage_cleanup_done: "Espace libéré",
+    storage_cleanup_failed: "Impossible de libérer de l'espace. Réessayez.",
+    storage_cleanup_confirm:
+      "Cette action supprime définitivement {{count}} éléments et libère {{size}}. Elle est irréversible.",
+    storage_locked_title: "Votre stockage est plein.",
+    storage_locked_description:
+      "Les nouveaux e-mails sont suspendus jusqu'à ce que vous libériez de l'espace. Vos e-mails et événements existants sont en sécurité. Pour recevoir de nouveau des e-mails, supprimez-en quelques-uns ou passez à un forfait supérieur.",
+    storage_locked_bounce_warning:
+      "Le courrier entrant sera refusé dans {{days}} jours à moins que de l'espace ne se libère. Effacer quelques messages ou mettre à niveau bientôt continuera de les laisser passer.",
+    storage_full:
+      "Votre stockage est plein. Pour faire de la place, passez à une offre supérieure ou retirez quelques messages.",
+    plan_limit_reached:
+      "Vous avez atteint la limite de votre plan actuel. Passez à un plan supérieur ou supprimez quelques éléments pour libérer de la place.",
+    upgrade_to_unlock: "Passez à une offre supérieure pour débloquer plus",
+    usage_overview: "Aperçu de l'utilisation",
+    usage_overview_description:
+      "Suivez votre utilisation actuelle des fonctionnalités de votre offre.",
+    usage_aliases: "Alias e-mail",
+    usage_domains: "Domaines personnalisés",
+    usage_templates: "Modèles d'e-mail",
+    usage_signatures: "Signatures",
+    usage_ghost_aliases: "Alias fantômes ce mois-ci",
+    usage_storage: "Stockage",
+    usage_of: "{{current}} sur {{limit}}",
+    usage_unlimited: "Illimité",
+    usage_at_limit: "Limite atteinte",
+    usage_loading: "Chargement des données d'utilisation...",
+    usage_contacts: "contacts",
+    usage_filters: "filtres",
+    usage_custom_categories: "catégories personnalisées",
+    upgrade_headroom_title: "Obtenez plus de {{resource}}",
+    upgrade_headroom_subtitle:
+      "Vous utilisez {{current}} sur {{max}} {{resource}} avec {{plan}}. Passez à un forfait supérieur pour augmenter la limite.",
+    upgrade_modal_title: "Mettre à niveau votre forfait",
+    upgrade_modal_description_specific:
+      "Vous avez atteint la limite de {{resource}} du forfait {{plan}}. Passez à un forfait supérieur pour en débloquer davantage et garder vos calendriers synchronisés.",
+    upgrade_modal_description_generic:
+      "Vous avez atteint une limite de votre forfait actuel. Passez à un forfait supérieur pour en débloquer davantage et garder vos calendriers synchronisés.",
+    usage_linked_accounts: "Comptes connectés",
+    upgrade_linked_accounts_note:
+      "Tous vos comptes sont en sécurité. Il s'agit du nombre de comptes que cet appareil garde connectés en même temps.",
+    upgrade_linked_accounts_link:
+      "Découvrez le fonctionnement des comptes multiples",
+    usage_external_accounts: "Comptes externes",
+    upgrade_external_accounts_note:
+      "Changez d'offre pour connecter plus de comptes externes.",
+    upgrade_generic_resource:
+      "Mettre à niveau pour accéder à cette fonctionnalité",
+    upgrade_perk_storage:
+      "Plus de stockage pour vos événements, pièces jointes et e-mails",
+    upgrade_perk_aliases: "Plus d'alias",
+    upgrade_perk_domains: "Domaines personnalisés",
+    upgrade_perk_features: "Aster Calendar reste inclus dans tous les forfaits",
+    upgrade_view_plans: "Voir les forfaits",
+    upgrade_buy_storage: "Acheter du stockage",
+    upgrade_inline_card_title: "Mettre à niveau",
+    upgrade_inline_card_description:
+      "Débloquez des fonctionnalités supplémentaires avec une mise à niveau.",
+    all_star_features: "Tout ce qui est dans Star, plus :",
+    all_nova_features: "Tout ce qui est dans Nova, plus :",
     payment: "Paiement",
     cancels: "Annulation le",
     renews: "Renouvellement le",
@@ -4730,10 +5298,18 @@ export const fr = {
     gmail_import_description: "MBOX depuis Google Takeout",
     outlook_import: "Outlook",
     outlook_import_description: "Fichiers PST, MBOX ou EML",
+    yahoo_import: "Yahoo Mail",
+    yahoo_import_description: "Export MBOX ou EML",
+    icloud_import: "iCloud Mail",
+    icloud_import_description: "Export MBOX ou EML",
     protonmail_import: "ProtonMail",
     protonmail_import_description: "Export MBOX ou EML",
     any_email_import: "Tout e-mail",
     any_email_import_description: "Fichiers MBOX, EML, CSV, PST",
+    manual_import: "Import manuel",
+    manual_import_description: "Téléverser des fichiers MBOX, EML ou PST",
+    mbox_import: "MBOX",
+    eml_import: "EML",
     search_history: "Historique de recherche",
     folders_limit: "Dossiers",
     onboarding_compose_title: "Rédigez votre premier message",
@@ -4775,6 +5351,7 @@ export const fr = {
     verify_2fa_setup:
       "Saisissez le code à 6 chiffres de votre application d'authentification pour vérifier la configuration",
     two_factor_auth_enabled: "Authentification à deux facteurs activée",
+    two_factor_auth_disabled: "Authentification à deux facteurs désactivée",
     backup_code_security_note:
       "Chaque code de secours ne peut être utilisé qu'une seule fois. Conservez-les en lieu sûr.",
     delete_alias_confirmation:
@@ -4787,6 +5364,12 @@ export const fr = {
       "Les nouveaux alias fantômes restent actifs 30 jours avant de pouvoir expirer. Celui-ci peut expirer à partir du {{date}}. Passez à Supernova pour faire expirer les alias fantômes instantanément.",
     delete_signature_confirmation:
       "Voulez-vous vraiment supprimer cette signature ? Cette action est irréversible.",
+    delete_signature_title: "Supprimer la signature",
+    delete_signature_message:
+      "Êtes-vous sûr de vouloir supprimer cette signature ? Cette action est irréversible.",
+    delete_template_title: "Supprimer le modèle",
+    delete_template_message:
+      "Êtes-vous sûr de vouloir supprimer ce modèle ? Cette action est irréversible.",
     delete_domain_confirmation:
       "Êtes-vous sûr de vouloir supprimer ce domaine ? Cette action est irréversible.",
     delete_address_confirmation:
@@ -4803,6 +5386,9 @@ export const fr = {
     require_encryption_title: "Exiger le chiffrement",
     require_encryption_description:
       "Empêcher l'envoi non chiffré aux destinataires dont les clés sont connues",
+    obscure_subject_title: "Masquer l’objet des e-mails chiffrés",
+    obscure_subject_description:
+      "Remplace l’objet visible par trois points lorsqu’un message est chiffré et transporte l’objet réel dans la partie chiffrée",
     show_encryption_indicators_title: "Afficher les indicateurs de chiffrement",
     show_encryption_indicators_description:
       "Afficher des icônes de cadenas sur les messages chiffrés",
@@ -4843,6 +5429,14 @@ export const fr = {
     keyserver_status_not_published: "Non publié",
     keyserver_status_awaiting: "Confirmation en attente",
     keyserver_status_failed: "Échec",
+    keyserver_tip_published:
+      "Your public key is listed on keyservers. People who look up your address can find it and encrypt mail to you.",
+    keyserver_tip_not_published:
+      "Your public key is not listed on any keyserver yet. Nobody can find it by searching, so publish it only if you want people to encrypt mail to you with a key lookup.",
+    keyserver_tip_awaiting:
+      "A keyserver sent a confirmation email. Open it and confirm to finish publishing your key.",
+    keyserver_tip_failed:
+      "Publishing your key did not work. Try again in a few minutes.",
     keyserver_awaiting_hint:
       "Votre clé a été envoyée. Consultez votre boîte de réception pour l'e-mail de confirmation de keys.openpgp.org et cliquez sur le lien pour terminer la publication.",
     keyserver_failed_hint:
@@ -4860,6 +5454,9 @@ export const fr = {
     info_require_encryption_title: "Exiger le chiffrement",
     info_require_encryption_description:
       "Envoie uniquement les e-mails qui peuvent être chiffrés de bout en bout. Si un destinataire n'a pas de clé PGP, le message ne sera pas envoyé.",
+    info_obscure_subject_title: "Masquer l’objet des e-mails chiffrés",
+    info_obscure_subject_description:
+      "Les objets circulent normalement en clair : toute personne qui achemine le message peut les lire. Lorsque cette option est activée, un message chiffré part avec trois points à la place de l’objet, et l’objet réel est protégé dans la partie chiffrée. Les destinataires dont l’app de messagerie prend en charge les en-têtes protégés voient l’objet réel. Les autres voient trois points dans leur liste et retrouvent l’objet en haut du message : activez cette option seulement si ce compromis vous convient.",
     info_storage_format_title: "Format de stockage",
     info_storage_format_description:
       "Aster Server conserve vos e-mails chiffrés dans le stockage standard d'Aster. L'IPFS privé les conserve dans un stockage adressé par contenu qui fonctionne aussi sur les serveurs d'Aster. Dans les deux cas, seules vos clés peuvent les déchiffrer.",
@@ -4950,6 +5547,12 @@ export const fr = {
     compact_mode: "Mode compact",
     compact_mode_description:
       "Afficher plus de contenu avec moins d'espacement",
+    minimize_sidebar: "Réduire la barre latérale",
+    minimize_sidebar_description:
+      "Réduisez la barre latérale en icônes pour gagner de la place",
+    show_side_panel: "Afficher le panneau latéral",
+    show_side_panel_description:
+      "Gardez vos contacts et d’autres outils rapides dans un panneau à côté de vos messages.",
     enable_shortcuts_description:
       "Activer les raccourcis clavier dans toute l'application",
     font_size_small: "Petit",
@@ -4963,6 +5566,184 @@ export const fr = {
     create_email_alias: "Créer un alias e-mail",
     email_aliases: "Alias e-mail",
     custom_domains_label: "Domaines personnalisés",
+    domain_promo_title: "Utilisez votre propre domaine personnalisé",
+    domain_promo_subtitle:
+      "Associez votre domaine pour envoyer et recevoir des e-mails avec votre propre adresse personnalisée",
+    domain_promo_cta: "Associer votre domaine",
+    domain_purchase_banner_title: "Obtenez votre propre domaine e-mail",
+    domain_purchase_banner_subtitle:
+      "Recherchez, achetez et recevez des e-mails en quelques secondes. Le DNS est configuré pour vous.",
+    domain_purchase_banner_cta: "Acheter un domaine",
+    domain_purchase_title: "Acheter un domaine",
+    domain_purchase_search_placeholder: "Rechercher un nom de domaine",
+    domain_purchase_per_year: "{{price}}/an",
+    domain_purchase_taken: "Indisponible",
+    domain_purchase_unchecked: "Non vérifié",
+    domain_purchase_unchecked_hint:
+      "Impossible de vérifier ce domaine pour le moment. Réessayez plus tard.",
+    domain_purchase_no_results: "Aucun domaine disponible trouvé",
+    domain_purchase_renews_at: "Renouvellement à {{price}}/an",
+    domain_purchase_years: "Période d'enregistrement",
+    domain_purchase_one_year: "1 an",
+    domain_purchase_n_years: "{{count}} ans",
+    domain_purchase_pay_with: "Payer avec",
+    domain_purchase_pay_card: "Carte",
+    domain_purchase_pay_crypto: "Cryptomonnaie",
+    domain_purchase_buy: "Acheter pour {{price}}",
+    domain_purchase_error: "L'achat a échoué. Veuillez réessayer.",
+    domain_purchase_error_taken:
+      "Ce domaine vient d'être pris. Veuillez en choisir un autre.",
+    domain_purchase_error_limit:
+      "Vous avez atteint la limite de domaines de votre offre. Passez à une offre supérieure pour en ajouter.",
+    domain_purchase_error_slow_down:
+      "Trop de commandes de domaines en cours. Terminez celles en cours ou patientez un instant.",
+    domain_purchase_progress_title: "Configuration de {{domain}}",
+    domain_purchase_step_payment: "Paiement reçu",
+    domain_purchase_step_registering: "Enregistrement auprès de NameSilo",
+    domain_purchase_step_dns: "Configuration du DNS",
+    domain_purchase_step_activating: "Activation des boîtes mail",
+    domain_purchase_step_done: "Domaine actif",
+    domain_purchase_done_note:
+      "Votre domaine est prêt. Vous pouvez maintenant y créer des adresses et des alias.",
+    domain_purchase_slow_note:
+      "Cela prend plus de temps que d'habitude. Nous terminerons en arrière-plan et vous préviendrons par e-mail.",
+    domain_purchase_refunded:
+      "Ce domaine est devenu indisponible avant que nous puissions l'enregistrer. Votre paiement a été remboursé.",
+    domain_purchase_try_instead: "Essayez plutôt l'une de ces alternatives",
+    domain_purchase_empty_subtitle:
+      "Entrez un mot, un nom ou un domaine complet. Nous vérifions chaque extension que nous vendons et vous montrons ce qui est libre.",
+    domain_purchase_empty_included:
+      "Chaque domaine inclut la confidentialité WHOIS, le DNS configuré pour vous et des adresses illimitées.",
+    domain_purchase_terms_inline:
+      "Les domaines sont enregistrés via NameSilo. En achetant, vous acceptez les {{aster}}, {{registrar}} et {{icann}}. Les enregistrements sont définitifs une fois le domaine créé.",
+    domain_purchase_empty_title: "Saisissez quelque chose pour commencer",
+    domain_purchase_search_failed: "La recherche a échoué. Veuillez réessayer.",
+    domain_purchase_search_rate_limited:
+      "Trop de recherches. Réessayez dans une minute.",
+    domain_purchase_not_released:
+      "L’achat de domaines n’est pas encore disponible. Il arrive dans une prochaine mise à jour.",
+    domain_purchase_retry: "Réessayer",
+    domain_purchase_step_choose: "Choisir un nom",
+    domain_purchase_step_checkout: "Paiement",
+    domain_purchase_step_activate: "Mise en ligne",
+    domain_purchase_intro_title: "Trouvons votre domaine e-mail",
+    domain_purchase_intro_sub:
+      "Répondez à deux questions rapides et nous vous montrerons ce qui est disponible.",
+    domain_purchase_intro_name_q:
+      "Quel nom voulez-vous ? Votre entreprise, votre projet ou votre propre nom.",
+    domain_purchase_intro_name_ph:
+      "Saisissez un nom, comme cafeduport ou alexcarter",
+    domain_purchase_intro_tld_q: "Une extension préférée ?",
+    domain_purchase_intro_cta: "Voir ce qui est disponible",
+    domain_purchase_intro_skip: "Passer, je chercherai moi-même",
+    domain_purchase_intro_replay: "Revoir le démarrage guidé",
+    domain_purchase_intro_examples: "Ou partez d'un exemple",
+    domain_purchase_intro_tld_title: "Choisissez maintenant une extension",
+    domain_purchase_intro_tld_sub:
+      "L'extension change le prix et la personnalité de votre adresse. Si vous hésitez, laissez Toutes sélectionné et nous vous montrerons tout ce qui convient.",
+    domain_purchase_results_for: "Voici ce que nous avons trouvé pour {{name}}",
+    domain_purchase_results_for_sub:
+      "Choisissez celui qui vous plaît. Le paiement ne prend qu'une minute et votre nouvelle adresse peut recevoir des e-mails dès que vous avez terminé.",
+    domain_purchase_change_name: "Changer de nom",
+    domain_purchase_purchased_desc:
+      "Les domaines achetés via Aster apparaissent ici et fonctionnent automatiquement comme des domaines personnalisés. Choisissez un nom, payez et utilisez-le immédiatement.",
+    domain_purchase_filter_price: "Prix maximum",
+    domain_purchase_filter_price_any: "Tous les prix",
+    domain_purchase_more_suggestions: "Générer plus d'idées",
+    domain_purchase_sort_by: "Trier par",
+    domain_purchase_order_summary: "Récapitulatif de commande",
+    domain_purchase_summary_whois: "Confidentialité WHOIS",
+    domain_purchase_summary_dns: "Configuration DNS automatique",
+    domain_purchase_summary_included: "Inclus",
+    domain_purchase_total_today: "Total aujourd'hui",
+    domain_purchase_years_line: "Enregistrement de {{count}} an(s)",
+    domain_purchase_secure_checkout: "Paiement sécurisé par Stripe",
+    domain_purchase_crypto_warning_title:
+      "Rechargez d'abord votre solde crypto",
+    domain_purchase_crypto_warning_body:
+      "Les commandes en crypto sont réglées avec votre solde crypto Aster. Ajoutez des fonds avant d'acheter, sinon le domaine restera en attente jusqu'à ce que le solde couvre la totalité du montant.",
+    domain_purchase_crypto_warning_hint:
+      "Vous pouvez recharger depuis la Facturation, c'est le même solde que le crédit du compte.",
+    domain_purchase_included_heading:
+      "Tout ce qui est inclus avec votre domaine",
+    domain_purchase_renew: "Renouveler",
+    domain_purchase_manage: "Gérer",
+    domain_purchase_manage_description:
+      "Vérifiez cet enregistrement et renouvelez-le avant son expiration.",
+    domain_purchase_manage_status: "Statut",
+    domain_purchase_manage_status_active: "Actif",
+    domain_purchase_manage_status_expiring: "Expire bientôt",
+    domain_purchase_manage_registered: "Enregistré",
+    domain_purchase_manage_expires: "Expire",
+    domain_purchase_manage_term: "Durée",
+    domain_purchase_manage_paid: "Payé",
+    domain_purchase_manage_auto_renew_note:
+      "Ce domaine ne se renouvelle pas automatiquement. Pour le conserver, renouvelez-le avant la date d'expiration.",
+    domain_purchase_manage_dns: "Ouvrir la configuration du domaine",
+    domain_purchase_manage_support_note:
+      "Pour transférer ce domaine vers un autre bureau d'enregistrement ou demander un remboursement, contactez l'assistance.",
+    domain_purchase_manage_support_subject: "Aide concernant {{domain}}",
+    domain_purchase_filter_all: "Tous",
+    domain_purchase_filter_available: "Disponibles",
+    domain_purchase_filter_taken: "Pris",
+    domain_purchase_sort_label: "Trier",
+    domain_purchase_sort_relevance: "Pertinence",
+    domain_purchase_sort_price_low: "Prix : croissant",
+    domain_purchase_sort_price_high: "Prix : décroissant",
+    domain_purchase_sort_az: "Nom : de A à Z",
+    domain_purchase_sort_discount: "Meilleure remise",
+    domain_purchase_show_more: "Afficher plus de résultats",
+    domain_purchase_results_count: "{{count}} résultats",
+    domain_purchase_discount_tooltip:
+      "Prix promotionnel de première année de notre registrar. Ensuite, renouvellement à {{price}} par an.",
+    domain_purchase_purchased_info:
+      "Voici les domaines que vous avez achetés via Aster. Nous les enregistrons pour vous avec la confidentialité WHOIS, configurons automatiquement tout le DNS du courrier, et vous pouvez y créer des adresses immédiatement. Chaque domaine n'est renouvelé qu'avec votre accord. Si vous souhaitez plus tard déplacer un domaine vers un autre registrar, notre support s'occupe du transfert. L'ICANN verrouille les nouvelles inscriptions pendant leurs 60 premiers jours.",
+    domain_purchase_dont_have:
+      "Pas de domaine ? Cliquez ici pour en acheter un.",
+    domain_purchase_sort_price: "Prix le plus bas",
+    domain_purchase_leave_title: "Quitter Aster Mail ?",
+    domain_purchase_leave_message:
+      "Ce lien ouvre {{host}} dans un nouvel onglet.",
+    domain_purchase_purchased_label: "Domaines achetés",
+    domain_purchase_purchased_empty: "Aucun domaine acheté pour l'instant",
+    domain_purchase_renewal_empty_desc:
+      "After you buy a domain, you can turn on automatic renewal here so it never lapses.",
+    domain_purchase_purchased_expires: "Expire le {{date}}",
+    domain_purchase_purchased_in_progress: "Configuration en cours...",
+    domain_purchase_purchased_awaiting: "En attente de paiement",
+    domain_purchase_awaiting_note:
+      "Nous n'avons pas encore reçu votre paiement. Terminez le paiement pour finaliser votre commande, ou fermez cette fenêtre et payez plus tard depuis Domaines achetés.",
+    domain_purchase_done_warmup:
+      "À savoir : le DNS de votre domaine peut mettre jusqu'à une heure à se propager sur internet, et des fournisseurs comme Gmail traitent avec prudence les domaines tout neufs. La délivrabilité s'améliore à mesure que votre domaine se construit un historique.",
+    domain_purchase_create_first_address: "Créez votre première adresse",
+    domain_purchase_progress_note:
+      "Veuillez patienter pendant que nous enregistrons votre domaine et configurons vos boîtes mail. Cela prend généralement environ une minute.",
+    domain_purchase_complete_cta: "Finaliser l'achat",
+    domain_purchase_open_checkout: "Rouvrir le paiement",
+    domain_purchase_cancel_payment_title: "Annuler ce paiement ?",
+    domain_purchase_cancel_payment_message:
+      "Voulez-vous vraiment annuler ce paiement pour le domaine personnalisé ?",
+    domain_purchase_cancel_payment_confirm: "Annuler le paiement",
+    domain_purchase_cancel_payment_keep: "Conserver le paiement",
+    domain_purchase_purchased_lapsed: "Expiré - racheter",
+    domain_purchase_error_paused:
+      "Les achats de domaines sont en pause quelques minutes. Réessayez dans un instant.",
+    domain_purchase_error_not_allowed:
+      "Ce domaine n'est pas disponible sur votre compte pour le moment. Essayez un autre nom ou contactez le support.",
+    domain_purchase_order_expired:
+      "Cette commande a expiré avant d'être payée. Lancez un nouvel achat pour obtenir le domaine.",
+    domain_purchase_order_lapsed:
+      "Ce domaine a atteint sa date d'expiration et n'est plus actif. Rachetez-le pour le récupérer.",
+    domain_purchase_terms_notice:
+      "Aster enregistre le domaine en votre nom via notre registrar partenaire, et le prix de renouvellement est toujours affiché avant le paiement. Si vous laissez un jour un domaine expirer, le registrar peut facturer des frais de récupération pour le restaurer.",
+    domain_purchase_terms_aster: "Conditions d'utilisation d'Aster",
+    domain_purchase_terms_registrar: "Conditions générales de NameSilo",
+    domain_purchase_terms_icann:
+      "Droits et responsabilités des titulaires ICANN",
+    domain_purchase_detail_privacy_title: "Privé par défaut",
+    domain_purchase_detail_setup_title: "Zéro configuration",
+    domain_purchase_detail_instant_title: "Prêt en quelques secondes",
+    domain_purchase_detail_ownership_title: "Il vous appartient",
     standard_aliases: "Standard",
     create_alias: "Créer un alias",
     alias_address: "Adresse de l'alias",
@@ -5035,13 +5816,13 @@ export const fr = {
     address_change_updating_key: "Mise à jour de votre clé de chiffrement",
     address_change_failed:
       "Le changement d'adresse ne s'est pas terminé. Réessayez.",
+    address_change_code_invalid: "Ce code n'est pas correct.",
     address_change_code_too_many:
       "Trop de codes incorrects. Pour recevoir un nouveau code, recommencez le changement.",
     address_change_code_expired:
       "Ce code a expiré. Pour en recevoir un nouveau, recommencez le changement.",
     address_change_taken_now:
       "Cette adresse vient d'etre prise. Choisissez-en une autre.",
-    address_change_code_invalid: "Ce code n'est pas correct.",
     address_change_locked_plan:
       "Changer d'adresse est une fonctionnalité Supernova.",
     address_change_locked_cooldown:
@@ -5074,6 +5855,9 @@ export const fr = {
     primary_address_reset: "Rétablir votre adresse par défaut",
     also_receives_at: "Reçoit aussi à {{email}}",
     alias_grace_days: "{{days}}j restants",
+    alias_reserved: "Réservé",
+    alias_grace_upgrade_hint:
+      "Passez à un plan supérieur pour garder cet alias actif",
     domain_grace_days: "{{days}}j restants",
     domain_grace_upgrade_hint:
       "Effectuez une mise à niveau pour conserver ce domaine actif",
@@ -5081,16 +5865,36 @@ export const fr = {
     domain_shared_hint:
       "Ce domaine appartient à un autre membre de votre forfait Famille. Seul le propriétaire peut modifier ses réglages.",
     domain_shared_label: "Partagé",
-    alias_reserved: "Réservé",
-    alias_grace_upgrade_hint:
-      "Passez à un plan supérieur pour garder cet alias actif",
     alias_reserved_upgrade_hint:
       "Passez à un plan supérieur pour réactiver cet alias",
+    create_alias_display_name_label: "Nom d'affichage (facultatif)",
+    create_alias_display_name_placeholder: "Affiché comme nom de l'expéditeur",
+    create_alias_note_label: "Note (facultative)",
+    create_alias_note_placeholder: "Vous seul pouvez voir ceci",
+    alias_availability_on_save:
+      "La disponibilité est vérifiée lors de l'enregistrement.",
+    alias_decrypt_failed_title: "Cet alias n'a pas pu être déchiffré",
+    alias_decrypt_failed_hint:
+      "Ses détails sont indisponibles sur cet appareil. Une reconnexion ou la restauration de vos clés résout généralement le problème.",
+    alias_orphaned_title: "Cet alias reçoit toujours du courrier",
+    alias_orphaned_hint:
+      "Son libellé a été chiffré avec votre mot de passe précédent, cet appareil ne peut donc pas le lire. Si vous vous souvenez de l’adresse, vous pouvez restaurer le libellé. Le courrier envoyé à cette adresse arrive toujours, et l’adresse complète figure dans l’en-tête de chaque message qu’il distribue.",
+    alias_restore_action: "Restaurer cet alias",
+    alias_restore_prompt:
+      "Saisissez l’adresse. Aster la compare à cet alias avant de restaurer le libellé.",
+    alias_restore_placeholder: "Adresse",
+    alias_restore_confirm: "Restaurer",
+    alias_restore_mismatch:
+      "Cette adresse ne correspond pas à cet alias. Consultez l’en-tête d’un message qu’il a distribué.",
+    alias_restore_failed: "Réessayez.",
+    recently_deleted_load_failed:
+      "Impossible de charger vos alias récemment supprimés. Réessayez.",
     invalid_address: "Saisissez une adresse e-mail valide.",
     alias_already_taken:
       "Cet alias est déjà utilisé. Un autre devrait fonctionner.",
     alias_create_failed:
       "Cet alias n'a pas été enregistré. Réessayez. Vos autres alias sont inchangés.",
+    alias_captcha_required: "Complétez le captcha pour créer un alias.",
     alias_generate_failed:
       "Impossible de générer un alias pour le moment. Réessayez.",
     alias_invalid:
@@ -5265,6 +6069,7 @@ export const fr = {
     feature_tor_support: "Support Tor",
     feature_link_tracking: "Protection contre le suivi des liens",
     feature_remote_image_blocking: "Blocage des images distantes",
+    feature_tracker_protection: "Protection contre le suivi",
     feature_import_gmail: "Importer depuis Gmail",
     feature_import_outlook: "Importer depuis Outlook",
     feature_export_emails: "Exporter les e-mails",
@@ -5290,6 +6095,7 @@ export const fr = {
     feature_api_access: "Accès API",
     feature_100_emails: "100 e-mails",
     feature_200_emails: "200 e-mails",
+    feature_1000_emails: "1 000 e-mails",
     feature_500_emails: "500 e-mails",
     feature_10_seconds: "10 secondes",
     feature_30_seconds: "30 secondes",
@@ -5367,11 +6173,29 @@ export const fr = {
     delete_confirmation_word: "DELETE",
     type_delete_placeholder: "Tapez {word} ici",
     enter_your_password_placeholder: "Saisir votre mot de passe",
+    all_info_permanently_deleted:
+      "Toutes vos informations seront définitivement supprimées.",
+    password_label: "Mot de passe",
+    two_factor_code_label: "Code d'authentification à deux facteurs",
+    type_delete_to_confirm: "Tapez {word} pour confirmer",
+    deleting_label: "Suppression en cours...",
+    delete_account_button: "Supprimer le compte",
     macos: "macOS",
     windows_linux: "Windows/Linux",
     font_size_description:
       "Ajuster la taille de base du texte dans l'interface",
     font_size_reset: "Réinitialiser",
+    font_size_decrease: "Texte plus petit",
+    font_size_increase: "Texte plus grand",
+    font_size_description_desktop:
+      "Modifie la taille du texte des e-mails et d'une partie du texte de l'app. Pour tout agrandir, modifiez Taille de l'interface dans Apparence.",
+    interface_zoom: "Taille de l'interface",
+    interface_zoom_description:
+      "Agrandit ou réduit le texte, les icônes et les espacements dans toute l'app.",
+    interface_zoom_shortcut:
+      "Pour modifier la taille au clavier, appuyez sur Ctrl+Plus ou Ctrl+Moins. Pour la réinitialiser, appuyez sur Ctrl+0.",
+    interface_zoom_shortcut_mac:
+      "Pour modifier la taille au clavier, appuyez sur Commande+Plus ou Commande+Moins. Pour la réinitialiser, appuyez sur Commande+0.",
     vision_description:
       "Paramètres pour une meilleure visibilité et un meilleur contraste",
     color_vision_description:
@@ -5390,12 +6214,12 @@ export const fr = {
     created_date: "Créée le {{date}}",
     export_public_key_label: "Exporter la clé publique",
     export_private_key_label: "Exporter la clé privée",
+    verify_identity_export:
+      "Vérifiez votre identité pour exporter votre clé privée",
     export_private_key_warning:
       "Conservez le fichier en lieu sûr et ne le partagez jamais. Quiconque le possède peut lire vos e-mails.",
     export_two_factor_hint:
       "Votre compte utilise l'authentification à deux facteurs. Saisissez le code actuel de votre application d'authentification pour continuer.",
-    verify_identity_export:
-      "Vérifiez votre identité pour exporter votre clé privée",
     two_fa_code_label: "Code 2FA",
     codes_remaining_count: "{{remaining}} sur {{total}} restants",
     codes_used_count: "{{used}} utilisés",
@@ -5440,6 +6264,9 @@ export const fr = {
       "Vous pouvez également créer des adresses sur vos domaines personnalisés vérifiés.",
     alias_taken_try_different:
       "Cet alias est déjà pris. Essayez un nom différent.",
+    alias_is_available: "Cet alias est disponible.",
+    alias_not_available: "Cet alias n'est pas disponible.",
+    checking_availability: "Vérification de la disponibilité...",
     upgrade_plan_more_aliases:
       "Mettez à niveau votre forfait pour créer plus d'alias et débloquer des fonctionnalités supplémentaires.",
     upgrade_plan_more_domains:
@@ -5451,8 +6278,91 @@ export const fr = {
     add_first_domain:
       "Ajoutez votre premier domaine personnalisé pour commencer",
     continue_setup: "Continuer la configuration",
+    domain_pending_hint: "La vérification DNS peut prendre jusqu'à 48 heures.",
     verified_count: "{{count}}/5 vérifiés",
     used_count: "{{current}} / {{max}} utilisés",
+    domains_usage_tip:
+      "You have used {{current}} of {{max}} domains on your plan.",
+    domains_app_title: "Aster Domains",
+    domains_app_process_heading: "How it works",
+    domains_app_step_choose_title: "Choose a domain",
+    domains_app_step_choose_desc:
+      "Search for a name, transfer one in, or connect your own.",
+    domains_app_step_register_title: "Pay and register",
+    domains_app_step_register_desc:
+      "Aster registers it for you, with no separate registrar account.",
+    domains_app_step_dns_title: "Set up DNS",
+    domains_app_step_dns_desc: "Aster adds and checks your mail records.",
+    domains_app_step_address_title: "Add addresses",
+    domains_app_step_address_desc:
+      "Create addresses on the domain and use them in Aster Mail.",
+    domains_app_step_renew_title: "Renew",
+    domains_app_step_renew_desc:
+      "See the price first, then turn on automatic renewal.",
+    domain_action_hide_records: "Hide DNS records",
+    domain_action_manage_dns: "Edit DNS records",
+    domain_action_registration: "Renewal and registration",
+    domains_app_moved_note:
+      "Your current domains have moved over to Aster Domains automatically. Nothing has changed, and this is a new interface for the same domains.",
+    domains_app_know_heading: "Good to know",
+    domains_app_know_middleman_title: "Aster handles the registrar for you",
+    domains_app_know_middleman_desc:
+      "Aster registers and manages your domain through NameSilo, an ICANN-accredited registrar. You work only with Aster, and you never need a separate registrar account.",
+    domains_app_know_privacy_title: "Your details stay private",
+    domains_app_know_privacy_desc:
+      "Aster keeps your contact details out of public WHOIS where the registry allows. A few extensions require public data, and Aster cannot hide it there.",
+    domains_app_know_accurate_title: "Registration details must be accurate",
+    domains_app_know_accurate_desc:
+      "ICANN rules require accurate contact details for every domain. A domain with false details can be suspended.",
+    domains_app_know_transfer_title: "New domains are locked for 60 days",
+    domains_app_know_transfer_desc:
+      "ICANN rules lock every new registration and transfer for 60 days. You can move the domain to another registrar after that.",
+    domains_app_know_renew_title: "Renewals keep your addresses working",
+    domains_app_know_renew_desc:
+      "You see the renewal price before you pay. If a domain expires, its website and email addresses stop working, so turn on automatic renewal or renew it yourself.",
+    domains_app_know_refund_title: "Registrations are final",
+    domains_app_know_refund_desc:
+      "Check the name before you pay. If the domain becomes unavailable before Aster registers it, you are refunded automatically.",
+    domains_app_info_dns:
+      "DNS records are public settings that tell the internet where to deliver your mail and how to check it came from you. MX records receive mail. SPF, DKIM, and DMARC help other servers trust mail from your domain.",
+    domains_app_info_whois:
+      "WHOIS is a public directory that lists who registered a domain. Aster keeps your details out of it where the registry allows.",
+    domains_app_info_icann:
+      "ICANN is the nonprofit that sets the rules for domain names. Every registrar must follow them.",
+    domains_app_info_lock:
+      "A registrar lock stops a domain from moving to another registrar. ICANN requires it for the first 60 days after a new registration or transfer.",
+    domains_app_terms: "Terms of service",
+    domains_app_what_you_can_do: "What you can do",
+    domains_app_intro:
+      "Register domains, manage your DNS, and run everything through Aster as your DNS provider.",
+    domains_app_register_title: "Register new domains",
+    domains_app_register_desc:
+      "Search for a domain and buy it. Aster sets up your mail DNS records for you.",
+    domains_app_transfer_title: "Transfer domains in",
+    domains_app_transfer_desc:
+      "Move a domain you already own to Aster and manage it in one place.",
+    domains_app_dns_title: "Manage your DNS",
+    domains_app_dns_desc:
+      "Edit records, check your email setup, and control renewals without leaving Aster.",
+    domains_app_connect_title: "Connect a domain you own",
+    domains_app_connect_desc:
+      "Keep your registrar and use the domain with Aster Mail addresses.",
+    domains_app_more_note:
+      "We may add more services to Aster Domains, and some may be free with your Aster account.",
+    domains_app_open: "Open Aster Domains",
+    domains_app_path_heading: "Which one are you?",
+    domains_app_path_own_title: "I already have a domain",
+    domains_app_path_own_desc:
+      "Keep it at your current registrar. Aster shows you the DNS records to add there, then checks them for you.",
+    domains_app_path_own_cta: "Add my domain",
+    domains_app_manage_cta: "Manage my domains",
+    domains_app_path_buy_title: "I need a domain",
+    domains_app_path_buy_desc:
+      "Search for a name and buy it from Aster. We set up all DNS records for you, so there is nothing to copy.",
+    domains_app_path_buy_cta: "Buy a domain",
+    domains_app_learn_more: "Learn more",
+    app_version_tip:
+      "This is your current version number. It tells you which release of {{product}} you are using. Include it when you contact support so we can match your report to the right release, and check Settings to see if an update is available.",
     alias_usage_remaining: "Il vous reste {{count}} alias sur votre offre",
     alias_usage_remaining_one: "Il vous reste {{count}} alias sur votre offre",
     alias_usage_remaining_other:
@@ -5463,6 +6373,7 @@ export const fr = {
       "{{plan}} vous offre des alias illimités pour {{price}} par mois.",
     alias_cap_upsell_alternative:
       "{{plan}} supprime la limite d'alias si vous en avez besoin de plus.",
+    alias_cap_upsell_title: "Obtenez plus d’alias",
     alias_cap_upsell_cta: "Passer à {{plan}}",
     special_offer_button: "Offre spéciale",
     special_offer_title: "E-mails et calendrier privés à moitié prix",
@@ -5479,18 +6390,18 @@ export const fr = {
     special_offer_feature_aliases: "Alias illimités",
     special_offer_feature_vanguard: "Sécurité renforcée avec Vanguard",
     special_offer_feature_storage: "500 Go de stockage chiffré",
-    special_offer_why_body:
-      "Aster est une entreprise indépendante dotée d'une petite équipe, et votre soutien compte beaucoup pour nous. Les abonnements font fonctionner le service et nous permettent de continuer à développer Aster avec soin chaque jour. Cette offre vous aide à vous lancer.",
-    special_offer_why_label: "Pourquoi cette offre ?",
-    special_offer_feature_vanguard_body:
-      "Verrouillage de l'app et protection avancée de la confidentialité.",
-    special_offer_feature_domains_body:
-      "Envoyez depuis des adresses sur vos propres domaines.",
-    special_offer_feature_domains: "Jusqu'à 30 domaines personnalisés",
-    special_offer_feature_storage_body:
-      "De la place pour des années d'e-mails et de fichiers.",
     special_offer_feature_aliases_body:
       "Donnez à chaque site sa propre adresse.",
+    special_offer_feature_storage_body:
+      "De la place pour des années d'e-mails et de fichiers.",
+    special_offer_feature_domains: "Jusqu'à 30 domaines personnalisés",
+    special_offer_feature_domains_body:
+      "Envoyez depuis des adresses sur vos propres domaines.",
+    special_offer_feature_vanguard_body:
+      "Verrouillage de l'app et protection avancée de la confidentialité.",
+    special_offer_why_label: "Pourquoi cette offre ?",
+    special_offer_why_body:
+      "Aster est une entreprise indépendante dotée d'une petite équipe, et votre soutien compte beaucoup pour nous. Les abonnements font fonctionner le service et nous permettent de continuer à développer Aster avec soin chaque jour. Cette offre vous aide à vous lancer.",
     special_offer_fine_print:
       "Vous payez {{offer_price}} par mois pendant les {{months}} premiers mois. Votre forfait est ensuite renouvelé à {{price}} par mois jusqu'à ce que vous l'annuliez dans Réglages.",
     special_offer_dismiss: "Ne plus afficher cette offre",
@@ -5504,12 +6415,15 @@ export const fr = {
     special_offer_fine_print_year:
       "Vous payez {{offer_price}} pour la première année. Votre forfait est ensuite renouvelé à {{price}} par an jusqu'à ce que vous l'annuliez dans Réglages.",
     special_offer_billing_period: "Période de facturation",
-    special_offer_black_friday_title: "Black Friday : {{percent}} % de réduction pendant {{months}} mois",
-    special_offer_black_friday_body: "Profitez de {{percent}} % de réduction sur n'importe quel forfait annuel, ou sur n'importe quel forfait mensuel sauf Star, pendant vos {{months}} premiers mois.",
+    special_offer_black_friday_title:
+      "Black Friday : {{percent}} % de réduction pendant {{months}} mois",
+    special_offer_black_friday_body:
+      "Profitez de {{percent}} % de réduction sur n'importe quel forfait annuel, ou sur n'importe quel forfait mensuel sauf Star, pendant vos {{months}} premiers mois.",
     special_offer_ends_in: "Se termine dans {{time}}",
     special_offer_not_on_star_monthly: "Non disponible pour Star mensuel",
     special_offer_renews_at: "Renouvelé à {{price}} après {{months}} mois",
-    special_offer_success_title_plan: "Merci. Vous profitez maintenant de {{plan}}.",
+    special_offer_success_title_plan:
+      "Merci. Vous profitez maintenant de {{plan}}.",
     special_offer_choose_plan: "Choisir un forfait",
     plan_billing_terms:
       "Les abonnements sont renouvelés automatiquement au tarif standard jusqu'à leur annulation. Vous pouvez annuler à tout moment dans Réglages.",
@@ -5534,6 +6448,104 @@ export const fr = {
       "Les modifications DNS peuvent prendre jusqu'à 48 heures pour se propager. Vous pouvez fermer cet assistant et vérifier plus tard.",
     configure_dns_description:
       "Suivez chaque étape pour configurer votre domaine. Aster vérifie les enregistrements directement via DNS.",
+    domain_step_ownership_title: "Prouvez que ce domaine vous appartient",
+    domain_step_mx_title: "Recevez des e-mails sur votre domaine",
+    domain_step_spf_title: "Autorisez Aster à envoyer des e-mails en votre nom",
+    domain_step_dkim_title: "Signez les e-mails que vous envoyez",
+    domain_step_dmarc_title: "Empêchez les autres de se faire passer pour vous",
+    domain_step_tlsrpt_title: "Recevez des rapports d’échec de chiffrement",
+    domain_health_ok_title: "{{domain}} fonctionne",
+    domain_connect_field_type: "Type",
+    domain_connect_host_blank: "Laissez vide ou saisissez @",
+    domain_connect_at_hint:
+      "@ désigne {{domain}} lui-même. Si votre hébergeur DNS n’accepte pas @, laissez ce champ vide.",
+    domain_connect_status_found: "Trouvé",
+    domain_connect_record_found: "Enregistrement trouvé",
+    domain_connect_moving_next: "Passage à l'étape suivante",
+    domain_connect_not_found_title: "Pas encore trouvé",
+    domain_connect_not_found_body:
+      "Les modifications DNS peuvent prendre quelques minutes. Vérifiez à nouveau dans un instant.",
+    domain_connect_progress: "{{verified}} of {{total}} records verified.",
+    domain_connect_using_domain: "Aster utilisera {{domain}}",
+    domain_connect_howto_signin:
+      "Connectez-vous là où vous gérez le DNS de votre domaine. C'est généralement l'entreprise auprès de laquelle vous avez acheté le domaine.",
+    domain_connect_howto_open:
+      "Ouvrez les paramètres DNS et ajoutez un nouvel enregistrement.",
+    domain_connect_howto_fill:
+      "Choisissez {{type}} comme type d'enregistrement, puis copiez le nom d'hôte et la valeur ci-dessus dans les champs correspondants.",
+    domain_connect_howto_fill_mx:
+      "Choisissez MX comme type d'enregistrement, puis copiez le nom d'hôte, la priorité et le serveur de messagerie ci-dessus dans les champs correspondants.",
+    domain_connect_howto_save:
+      "Enregistrez, puis cliquez sur Vérifier maintenant.",
+    domain_connect_ownership_description:
+      "Ajoutez cet enregistrement TXT pour qu'Aster confirme que le domaine vous appartient. Les autres enregistrements sont vérifiés une fois celui-ci trouvé.",
+    domain_connect_status_missing: "Pas encore trouvé",
+    domain_connect_status_checking: "Vérification",
+    domain_connect_status_waiting: "Pas encore vérifié",
+    domain_connect_how_to: "Comment l'ajouter",
+    domain_connect_intro:
+      "Utilisez un domaine qui vous appartient pour vos adresses e-mail. Ensuite, vous ajoutez quelques enregistrements DNS, et Aster les vérifie pour vous.",
+    domain_connect_no_domain: "Vous n'avez pas de domaine ?",
+    domain_connect_buy_link: "Achetez-en un chez Aster",
+    domain_connect_title: "Connecter {{domain}}",
+    domain_connect_done_title: "{{domain}} est connecté",
+    domain_connect_done_body:
+      "Votre domaine est prêt. Vous pouvez maintenant créer des adresses qui l'utilisent.",
+    domain_connect_saved_note:
+      "Tous les enregistrements obligatoires sont en place.",
+    domain_connect_finish_later: "Terminer plus tard",
+    domain_connect_check_now: "Vérifier maintenant",
+    domain_health_ok_body:
+      "Vous pouvez envoyer et recevoir des e-mails sur ce domaine, et vos messages sont signés pour arriver en boîte de réception.",
+    domain_health_warning_title:
+      "Les e-mails fonctionnent, mais risquent d’arriver en indésirables",
+    domain_health_warning_body:
+      "Vous recevez des e-mails sur ce domaine. Terminez les points ci-dessous pour que vos messages envoyés soient approuvés.",
+    domain_health_critical_title: "Vous ne recevez pas d’e-mails",
+    domain_health_critical_body:
+      "Les e-mails envoyés à ce domaine n’arrivent pas jusqu’à Aster. Corrigez le point ci-dessous et la distribution reprend en quelques minutes.",
+    domain_health_unknown_title: "Nous n’avons pas pu lire votre DNS",
+    domain_health_unknown_body:
+      "Cela signifie généralement que les enregistrements viennent d’être modifiés et ne se sont pas encore propagés. Nous continuons à vérifier.",
+    domain_health_recheck: "Vérifier maintenant",
+    domain_health_checking: "Vérification",
+    domain_health_last_checked: "Dernière vérification à {{when}}",
+    domain_health_auto_checking:
+      "Nouvelle vérification automatique toutes les quelques secondes",
+    domain_check_mx_label: "Réception des e-mails",
+    domain_check_spf_label: "Autorisation d’envoi",
+    domain_check_dkim_label: "Signature des messages",
+    domain_check_dmarc_label: "Protection contre l’usurpation",
+    domain_check_mx_pass:
+      "Les e-mails envoyés à ce domaine arrivent dans votre boîte de réception Aster.",
+    domain_check_spf_pass:
+      "Les autres fournisseurs acceptent les e-mails qu’Aster envoie pour vous.",
+    domain_check_dkim_pass:
+      "Vos e-mails sortants sont signés, ils ne sont donc pas considérés comme falsifiés.",
+    domain_check_dmarc_pass:
+      "Personne d’autre ne peut envoyer d’e-mails en se faisant passer pour votre domaine.",
+    domain_check_unknown:
+      "Nous n’avons pas encore pu lire cet enregistrement. Vérification en cours.",
+    domain_check_generic_failure:
+      "Cet enregistrement n’est pas encore correctement configuré. Ajoutez l’enregistrement ci-dessous pour résoudre le problème.",
+    domain_reason_mx_missing:
+      "Personne ne peut encore vous écrire. Votre domaine n’a aucune route de messagerie, les messages reviennent donc à l’expéditeur.",
+    domain_reason_mx_points_elsewhere:
+      "Les e-mails partent vers votre ancien fournisseur, pas vers Aster. Supprimez les anciens enregistrements MX pour que les messages arrivent dans cette boîte.",
+    domain_reason_spf_missing:
+      "Vos e-mails risquent d’être rejetés ou marqués comme indésirables, car rien n’indique aux autres fournisseurs qu’Aster peut envoyer pour vous.",
+    domain_reason_spf_missing_include:
+      "Votre domaine a déjà un enregistrement SPF, mais il ne mentionne pas Aster. Ajoutez-y Aster, sinon vos e-mails risquent d’être rejetés.",
+    domain_reason_spf_duplicate_records:
+      "Vous avez plusieurs enregistrements SPF. Les fournisseurs les ignorent tous : fusionnez-les en un seul enregistrement.",
+    domain_reason_dkim_missing_or_stale:
+      "Vos e-mails sortants ne sont pas signés et semblent donc falsifiés. Ajoutez l’enregistrement de signature pour qu’ils soient approuvés.",
+    domain_reason_dmarc_missing:
+      "N’importe qui peut envoyer des e-mails en se faisant passer pour votre domaine. Ajoutez cet enregistrement une fois les deux précédents en place.",
+    domain_fix_show_record: "Afficher l’enregistrement à ajouter",
+    domain_fix_hide_record: "Masquer l’enregistrement",
+    domain_provider_detected: "Votre DNS est géré par {{provider}}",
+    domain_provider_open: "Ouvrir {{provider}}",
     domain_input_description:
       "Saisissez votre nom de domaine. Vous serez guidé dans la configuration DNS après l'ajout.",
     domain_limit_all_used:
@@ -5735,6 +6747,8 @@ export const fr = {
     smtp_test_failed:
       "Le test du serveur sortant n'est pas passé. Le serveur, le port et le mot de passe ci-dessous sont les éléments à vérifier.",
     deleted_emails_count: "{{count}} e-mail(s) supprimé(s)",
+    deleted_emails_count_other: "{{count}} e-mails supprimés",
+    deleted_emails_count_one: "{{count}} e-mail supprimé",
     edit_external_account_description:
       "Mettez à jour les paramètres de votre compte externe. Ressaisissez les identifiants pour les mettre à jour.",
     add_external_account_description:
@@ -5778,6 +6792,25 @@ export const fr = {
     sync_failed:
       "La synchronisation ne s'est pas terminée, et nous réessaierons automatiquement. Votre courrier de chaque côté est en sécurité.",
     not_synced: "Non synchronisé",
+    protocol_tooltip_imap:
+      "IMAP conserve vos messages sur le serveur et synchronise chaque changement sur tous vos appareils.",
+    protocol_desc_imap:
+      "Synchronise les dossiers et reste à jour sur tous vos appareils.",
+    protocol_desc_pop3:
+      "Télécharge les messages une fois, puis ne synchronise plus rien.",
+    protocol_tooltip_pop3:
+      "POP3 télécharge les messages sur un seul appareil et ne renvoie pas les changements.",
+    protocol_tooltip_jmap:
+      "JMAP est un protocole de synchronisation moderne que peu de fournisseurs prennent en charge.",
+    account_enabled_tooltip: "Ce compte est en cours de synchronisation.",
+    account_paused_tooltip: "La synchronisation de ce compte est suspendue.",
+    account_pause_tooltip: "Suspendre la synchronisation",
+    account_resume_tooltip: "Reprendre la synchronisation",
+    last_sync_tooltip: "Date de la dernière synchronisation de ce compte",
+    not_synced_tooltip: "Ce compte n’a pas encore été synchronisé.",
+    sync_now_tooltip: "Synchroniser maintenant",
+    edit_account_tooltip: "Modifier le compte",
+    remove_account_tooltip: "Retirer le compte",
     sync_failed_detail:
       "La dernière synchronisation à {{time}} ne s'est pas terminée. Un autre essai, ou une vérification de votre mot de passe de compte, suffit en général.",
     external_accounts: "Comptes externes",
@@ -5789,12 +6822,22 @@ export const fr = {
     no_external_accounts_description:
       "Connectez un compte e-mail externe pour importer et envoyer des e-mails depuis d'autres fournisseurs",
     external_account_count: "{{count}} compte(s) externe(s)",
+    external_account_count_other: "{{count}} comptes externes",
+    external_account_count_one: "{{count}} compte externe",
     email_count: "{{count}} e-mail(s)",
+    email_count_other: "{{count}} e-mails",
+    email_count_one: "{{count}} e-mail",
     purge_confirm_message:
       "Cela supprimera définitivement tous les {{count}} e-mail(s) importés depuis {{email}}. Cette action est irréversible.",
+    purge_confirm_message_other:
+      "Les {{count}} e-mails importés depuis {{email}} seront supprimés définitivement. Cette action est irréversible.",
+    purge_confirm_message_one:
+      "{{count}} e-mail importé depuis {{email}} sera supprimé définitivement. Cette action est irréversible.",
     this_account: "ce compte",
     storage_limit_reached: "Limite de stockage atteinte",
     auto_forward_title: "Transfert automatique",
+    auto_forward_description:
+      "Transférer automatiquement les e-mails entrants vers d'autres adresses selon des conditions. Les règles de transfert évaluent les en-têtes des e-mails (expéditeur, destinataire, objet) sans accéder au contenu des e-mails.",
     forwarding_failed_badge: "Non distribué",
     forwarding_failed_encryption:
       "Exiger le chiffrement est activé, mais {{ address }} n'a pas de clé PGP. Les messages ne sont donc pas transférés. Désactivez Exiger le chiffrement dans les réglages de chiffrement, ou ajoutez la clé publique du destinataire.",
@@ -5813,8 +6856,6 @@ export const fr = {
       "Destination vérifiée. Le transfert est maintenant actif.",
     forwarding_confirmed_failed:
       "Ce lien de vérification est invalide ou expiré. Envoyez-en un nouveau depuis la règle.",
-    auto_forward_description:
-      "Transférer automatiquement les e-mails entrants vers d'autres adresses selon des conditions. Les règles de transfert évaluent les en-têtes des e-mails (expéditeur, destinataire, objet) sans accéder au contenu des e-mails.",
     add_rule: "Ajouter une règle",
     edit_forwarding_rule: "Modifier la règle de transfert",
     create_forwarding_rule: "Créer une règle de transfert",
@@ -5826,6 +6867,8 @@ export const fr = {
     allowlist_description:
       "Les e-mails des expéditeurs autorisés ne sont jamais marqués comme indésirables.",
     add_to_allowlist: "Ajouter à la liste autorisée",
+    allowlist_popup_description:
+      "Les e-mails de cet expéditeur ou domaine ne seront jamais marqués comme indésirables et arriveront toujours dans votre boîte de réception.",
     entire_domain: "Domaine entier",
     unreadable_entry_title: "Entrée illisible",
     unreadable_entry_hint:
@@ -5835,9 +6878,15 @@ export const fr = {
     external_accounts_limit_reached:
       "Vous pouvez connecter jusqu'à 5 comptes. Pour en ajouter un autre, supprimez-en un d'abord.",
     no_allowed_senders: "Aucun expéditeur autorisé",
+    failed_to_load_allowlist: "Réessayez.",
+    failed_to_load_blocklist: "Réessayez.",
     add_senders_allowlist_hint:
       "Ajoutez des expéditeurs ou des domaines pour que leurs e-mails arrivent toujours dans votre boîte de réception",
+    allow_sender: "Autoriser l'expéditeur",
+    sender_added_to_allowlist: "Expéditeur ajouté à la liste autorisée",
     allowed_senders_count: "{{count}} expéditeur(s) autorisé(s)",
+    allowed_senders_count_other: "{{count}} expéditeurs autorisés",
+    allowed_senders_count_one: "{{count}} expéditeur autorisé",
     added_on_date: "Ajouté le {{date}}",
     enter_domain_placeholder: "Saisir un domaine (ex. : entreprise.com)",
     enter_email_placeholder: "Saisir une adresse e-mail...",
@@ -5849,7 +6898,10 @@ export const fr = {
     supported_import_formats:
       "Prend en charge les fichiers MBOX, EML, CSV et PST",
     browse_files: "Parcourir les fichiers",
+    browse_folder: "Choisir un dossier",
     importing_emails_progress: "Importation des e-mails en cours...",
+    import_folder_prep_status:
+      "Préparation des dossiers... ({{ done }}/{{ total }})",
     emails_of_total: "{{current}} sur {{total}} e-mails",
     cancel_import: "Annuler l'importation",
     emails_imported_count: "{{count}} e-mails importés",
@@ -5890,7 +6942,11 @@ export const fr = {
     plan_storage_value: "{{value}} de stockage",
     plan_aliases_count: "{{count}} alias",
     plan_domains_count: "{{count}} domaine(s)",
+    plan_domains_count_other: "{{count}} domaines",
+    plan_domains_count_one: "{{count}} domaine",
     forwarding_rules_count: "{{count}} règle(s) de transfert",
+    forwarding_rules_count_other: "{{count}} règles de transfert",
+    forwarding_rules_count_one: "{{count}} règle de transfert",
     keeps_copy: "Conserve une copie",
     vacation_reply_title: "Réponse automatique",
     vacation_reply_description:
@@ -5914,15 +6970,21 @@ export const fr = {
     vacation_reply_empty: "Aucune réponse automatique configurée",
     vacation_reply_saved: "Réponse automatique enregistrée",
     vacation_reply_deleted: "Réponse automatique supprimée",
+    vacation_reply_edit: "Modifier la réponse d'absence",
+    vacation_reply_setup: "Configurer la réponse d'absence",
     vacation_reply_toggled_on: "Réponse automatique activée",
     vacation_reply_toggled_off: "Réponse automatique désactivée",
     blocked_senders_title: "Expéditeurs bloqués",
     blocked_senders_description:
       "Les e-mails des expéditeurs bloqués sont automatiquement filtrés de votre boîte de réception.",
+    block_sender_popup_description:
+      "Les e-mails de cet expéditeur seront automatiquement filtrés de votre boîte de réception.",
     no_blocked_senders: "Aucun expéditeur bloqué",
     block_senders_hint:
       "Bloquez des expéditeurs depuis le menu de profil pour filtrer leurs e-mails de votre boîte de réception",
     blocked_senders_count: "{{count}} expéditeur(s) bloqué(s)",
+    blocked_senders_count_other: "{{count}} expéditeurs bloqués",
+    blocked_senders_count_one: "{{count}} expéditeur bloqué",
     blocked_date: "Bloqué le {{date}}",
     snooze_description:
       "Mettez en veille les abonnements indésirables. Les expéditeurs mis en veille sont filtrés automatiquement de votre boîte de réception.",
@@ -5945,6 +7007,17 @@ export const fr = {
     email_signature_title: "Signature d'e-mail",
     email_signature_description:
       "Créez et gérez vos signatures d'e-mail. Toutes les signatures sont chiffrées de bout en bout.",
+    show_badges_in_signature: "Afficher les badges dans les e-mails",
+    show_badges_in_signature_description:
+      "Afficher vos badges dans la zone de signature des e-mails sortants.",
+    show_signature_separator: "Separateur de signature",
+    show_signature_separator_description:
+      "Ajouter une ligne de separation '--' au-dessus de votre signature dans les emails sortants.",
+    show_aster_branding: "Afficher la marque Aster",
+    show_aster_branding_description:
+      "Afficher le logo Aster dans votre signature.",
+    show_aster_branding_free_note:
+      "La marque Aster est requise avec le forfait gratuit.",
     signature_mode: "Mode de signature",
     signature_off: "Désactivé",
     signature_auto: "Automatique",
@@ -5988,6 +7061,13 @@ export const fr = {
     below_quoted_description: "La signature apparaît après le message cité",
     above_quoted_text: "Au-dessus du texte cité",
     above_quoted_description: "La signature apparaît avant le message cité",
+    signature_alias: "Alias de signature",
+    signature_alias_default: "Alias par défaut",
+    signature_alias_in_use:
+      "Une autre signature utilise déjà cet alias. Choisissez-en un autre.",
+    signature_placement_inherit: "Hériter",
+    signature_alias_conflict_error:
+      "Une autre signature utilise déjà cet alias. Choisissez un autre alias ici.",
     email_templates_title: "Modèles d'e-mail",
     email_templates_description:
       "Créez et gérez des modèles d'e-mail réutilisables. Tous les modèles sont chiffrés de bout en bout.",
@@ -6010,11 +7090,23 @@ export const fr = {
     spam_filtering_title: "Filtrage anti-spam",
     spam_filtering_description:
       "Configurer la détection et la gestion du spam.",
+    spam_filter_enabled: "Filtre anti-spam activé",
+    spam_filter_enabled_description:
+      "Détecter automatiquement les spams et les placer dans votre dossier Spam. Désactivez cette option si vous préférez gérer les spams manuellement.",
+    spam_settings_load_failed:
+      "Vos paramètres de spam ne se sont pas chargés, donc ces valeurs peuvent ne pas correspondre à votre compte.",
+    dev_mode_needs_unlock:
+      "Déverrouillez votre coffre pour modifier le mode développeur.",
+    translate_languages_keep_one:
+      "Conservez au moins une langue pour la traduction.",
     spam_sensitivity: "Sensibilité anti-spam",
+    spam_sensitivity_description: "Ajustez la sensibilité du filtre anti-spam.",
     auto_delete_spam_after: "Supprimer automatiquement le spam après",
     auto_delete_trash_after: "Supprimer automatiquement la corbeille après",
     auto_delete_trash_description:
       "Les e-mails de la Corbeille plus anciens que cette durée sont définitivement supprimés.",
+    auto_delete_spam_description:
+      "Supprimer automatiquement les spams après 30 jours.",
     spam_delete_hint:
       "Les e-mails indésirables plus anciens que cette période seront définitivement supprimés",
     save_changes: "Enregistrer les modifications",
@@ -6040,11 +7132,195 @@ export const fr = {
     import_emails_description:
       "Importez vos e-mails depuis Gmail, Outlook ou d'autres services de messagerie. Les fichiers que vous envoyez sont chiffrés sur votre appareil, et les e-mails d'un compte connecté sont chiffrés par les serveurs d'Aster avant d'être enregistrés.",
     import_emails_button: "Importer des e-mails",
+    import_how_it_works: "Comment ça marche",
+    import_oauth_title: "Connecter un compte",
+    import_oauth_description:
+      "Connectez un compte pour importer tous ses messages, y compris les messages archivés, les messages envoyés et les libellés. Gmail se connecte avec un mot de passe d’application, et Outlook avec la connexion à votre compte. L’import d’une grande boîte aux lettres peut prendre quelques jours.",
+    import_labels_title: "Messages avec plusieurs libellés",
+    import_labels_description:
+      "Si votre autre compte utilise des libellés, un message peut en avoir plusieurs. Aster place chaque message dans un seul dossier et ajoute un libellé Aster pour chacun de ses libellés, pour que vous le retrouviez sous chacun d'eux.",
+    import_manual_title: "Import manuel",
+    import_manual_step_1:
+      "Exportez vos e-mails depuis votre fournisseur actuel au format MBOX, EML ou PST",
+    import_manual_step_2:
+      "Pour Gmail, utilisez Google Takeout. Pour Outlook, exportez en PST ou MBOX",
+    import_manual_step_3:
+      "Sélectionnez votre fournisseur ci-dessus et cliquez sur « Manuel » pour téléverser vos fichiers",
+    import_manual_step_4:
+      "Vos e-mails sont chiffrés sur votre appareil avant d'être stockés",
+    import_oauth_button: "OAuth",
+    import_manual_button: "Manuel",
+    gmail_app_password_notice:
+      "Ce fournisseur exige un mot de passe d’application. Le mot de passe habituel de votre compte ne fonctionne pas.",
+    gmail_sync_setup_button: "Voir le guide",
+    gmail_sync_title: "Créer un mot de passe d’application",
+    gmail_sync_intro:
+      "Aster importe tous vos messages, y compris les messages archivés, les messages envoyés et les libellés. Pour vous connecter, créez un mot de passe d’application, puis collez-le dans Aster.",
+    gmail_sync_step_1:
+      "Activez la validation en deux étapes pour votre compte si ce n’est pas déjà fait.",
+    gmail_sync_step_2: "Créez un mot de passe d’application et copiez-le.",
+    gmail_sync_step_3:
+      "Dans les paramètres de votre messagerie, cochez « Afficher dans IMAP » pour « Tous les messages », « Messages envoyés » et vos libellés, puis réglez les limites de taille des dossiers sur « Ne pas limiter ».",
+    gmail_sync_step_4:
+      "Saisissez votre adresse e-mail et collez le mot de passe d’application dans Aster.",
+    gmail_sync_open_google: "Ouvrir les réglages du compte",
+    gmail_sync_continue: "Continuer",
+    gmail_sync_note_unavailable:
+      "Si vous ne voyez pas les mots de passe d’application, activez la validation en deux étapes, puis vérifiez à nouveau. Ils ne sont pas disponibles pour les comptes qui utilisent uniquement des clés de sécurité, les comptes inscrits au Programme Protection Avancée et certains comptes professionnels ou scolaires.",
+    gmail_wizard_title: "Connectez votre boîte aux lettres",
+    gmail_wizard_progress: "Étape {{current}} sur {{total}}",
+    gmail_wizard_step_1_title: "Activez la validation en deux étapes",
+    gmail_wizard_step_1_body:
+      "Votre compte doit utiliser la validation en deux étapes pour créer des mots de passe d’application. Si elle est déjà activée, passez à l’étape suivante.",
+    gmail_wizard_step_1_action: "Ouvrir la validation en deux étapes",
+    gmail_wizard_step_2_title: "Créez un mot de passe d’application",
+    gmail_wizard_step_2_body:
+      "Sur la page « Mots de passe des applications », saisissez un nom comme Aster, puis cliquez sur « Créer ». Copiez le mot de passe de 16 caractères qui s’affiche, car il n’apparaît qu’une seule fois.",
+    gmail_wizard_step_3_title: "Rendez tous vos messages disponibles",
+    gmail_wizard_step_3_body:
+      "Les paramètres de votre messagerie déterminent les messages qu’Aster peut importer. Dans l’onglet « Libellés », cochez « Afficher dans IMAP » pour « Tous les messages », « Messages envoyés » et chacun de vos libellés. Dans l’onglet « Transfert et POP/IMAP », réglez les limites de taille des dossiers sur « Ne pas limiter », puis cliquez sur « Enregistrer les modifications ».",
+    gmail_wizard_step_4_title: "Saisissez votre adresse e-mail",
+    gmail_wizard_step_4_body:
+      "Utilisez l’adresse du compte pour lequel vous avez créé le mot de passe d’application.",
+    gmail_wizard_step_3_labels_action: "Ouvrir les paramètres des libellés",
+    gmail_wizard_step_3_imap_action: "Ouvrir les paramètres IMAP",
+    gmail_wizard_step_5_title: "Collez le mot de passe d’application",
+    gmail_wizard_step_5_body:
+      "Collez le mot de passe d’application ci-dessous, avec ou sans espaces. Aster le stocke chiffré et l’utilise uniquement pour synchroniser cette boîte aux lettres.",
+    gmail_wizard_import_note:
+      "Aster importe tous vos messages, y compris les messages archivés, les messages envoyés et les libellés. L’import d’une grande boîte aux lettres peut prendre quelques jours, et vous pouvez continuer à utiliser Aster pendant ce temps.",
+    gmail_wizard_password_label: "Mot de passe d’application",
+    gmail_wizard_reveal_password: "Afficher le mot de passe d’application",
+    gmail_wizard_app_password_error_body:
+      "Le mot de passe habituel de votre compte ne fonctionne pas ici. Activez la validation en deux étapes, créez un mot de passe d’application, puis collez-le ci-dessus.",
+    gmail_wizard_app_password_error_title: "Ce mot de passe a été refusé",
+    gmail_wizard_connect: "Connecter la boîte aux lettres",
+    app_password_required: "Mot de passe d’application requis",
+    app_password_create_link: "Créer un mot de passe d’application",
+    import_oauth_coming_soon: "Bientôt disponible",
+    connected_accounts_title: "Comptes connectés",
+    connected_accounts_fallback_name: "Compte connecté",
+    connected_accounts_none: "Aucun compte connecté",
+    connected_accounts_last_sync: "Dernière synchronisation : {{ time }}",
+    connected_accounts_never_synced: "Jamais synchronisé",
+    connected_accounts_emails: "{{ count }} e-mails",
+    connected_accounts_emails_one: "{{ count }} e-mail",
+    connected_accounts_syncing: "Synchronisation...",
+    connected_accounts_no_new_emails: "Aucun nouvel e-mail",
+    sync_progress_count: "{{processed}} sur {{total}} e-mails importes",
+    sync_progress_preparing: "Préparation...",
+    sync_checking_new: "Recherche de nouveaux messages…",
+    sync_result_imported: "{{ count }} nouveaux e-mails importés",
+    sync_result_imported_one: "{{ count }} nouvel e-mail importé",
+    sync_result_up_to_date: "Déjà à jour - aucun nouvel e-mail",
+    sync_stopped: "Synchronisation arrêtée",
+    purging_progress:
+      "Suppression des e-mails importés… {{ current }} sur {{ total }}",
+    purging_simple: "Suppression des e-mails importés…",
+    connected_accounts_sync_now: "Synchroniser maintenant",
+    connected_accounts_disconnect: "Déconnecter",
+    disconnect_title: "Déconnecter le compte",
+    disconnect_confirm:
+      "Voulez-vous vraiment déconnecter ce compte ? Tous les e-mails synchronisés depuis ce compte resteront dans votre boîte de réception, sauf si vous choisissez de les supprimer.",
+    disconnect_button: "Déconnecter",
+    disconnect_delete_messages_label: "Supprimer les messages importés",
+    disconnect_delete_messages_label_count:
+      "Supprimer aussi ses {{ count }} e-mails importés",
+    disconnect_delete_messages_label_count_one:
+      "Supprimer aussi son {{ count }} e-mail importé",
+    disconnect_success: "Compte déconnecté",
+    disconnect_deleted_success:
+      "Compte déconnecté, {{ count }} e-mails supprimés",
+    disconnect_deleted_success_one:
+      "Compte déconnecté, {{ count }} e-mail supprimé",
+    stop_sync_title: "Arrêter la synchronisation",
+    stop_sync_description: "Arrêter la synchronisation de ce compte externe.",
+    connected_accounts_error:
+      "Ce compte lié a du mal à se synchroniser, et nous réessaierons automatiquement.",
+    connected_accounts_app_password_needed:
+      "Échec de la connexion. Ce compte exige un mot de passe d’application, pas votre mot de passe habituel.",
+    connected_accounts_password_reauth_needed:
+      "Échec de la connexion. Modifiez le compte pour mettre à jour le mot de passe.",
+    connected_accounts_reauth_needed:
+      "Une nouvelle autorisation est nécessaire. Cliquez sur Reconnecter pour résoudre le problème.",
+    connected_accounts_reconnect: "Reconnecter",
+    connected_accounts_enabled: "Activé",
+    connected_accounts_disabled: "Désactivé",
+    oauth_import_success: "Compte {{ provider }} connecté avec succès",
+    oauth_import_error:
+      "La connexion de votre compte n'a pas fonctionné : {{reason}}. Un autre essai, ou un autre fournisseur, fonctionnera.",
+    connect_modal_title: "Connecter {{ provider }} à Aster",
+    connect_modal_description:
+      "Connectez-vous à {{ provider }} pour importer vos e-mails dans Aster. Les serveurs d'Aster téléchargent vos messages depuis {{ provider }} et les chiffrent avant de les enregistrer.",
+    connect_modal_privacy_note:
+      "Aster demande uniquement l'accès nécessaire pour importer votre boîte de réception, et n'analyse ni ne vend jamais vos messages.",
+    connect_provider_name_google: "Gmail",
+    connect_provider_name_microsoft: "Outlook",
+    connect_provider_name_yahoo: "Yahoo",
+    connect_sign_in_google: "Se connecter avec Google",
+    connect_sign_in_microsoft: "Se connecter avec Microsoft",
+    connect_sign_in_yahoo: "Se connecter avec Yahoo",
+    oauth_reason_provider_denied:
+      "L'autre fournisseur n'a pas accepté la connexion. Réessayez de vous connecter, ou vérifiez le compte auprès de ce fournisseur.",
+    oauth_reason_missing_code:
+      "La connexion n'a pas abouti du côté du fournisseur. Réessayez.",
+    oauth_reason_missing_state:
+      "La demande de connexion ne correspondait pas à ce qui était attendu. Recommencez depuis le début.",
+    oauth_reason_internal_error:
+      "Le serveur a rencontré un problème. Réessayez dans un instant.",
+    oauth_reason_invalid_state:
+      "La session de connexion n'est plus valide. Recommencez pour vous reconnecter.",
+    oauth_reason_expired_state:
+      "Le lien de connexion a expiré. Recommencez pour vous reconnecter.",
+    oauth_reason_invalid_provider:
+      "Nous ne reconnaissons pas ce fournisseur. Choisissez un fournisseur compatible dans la liste.",
+    oauth_reason_provider_not_configured:
+      "Ce fournisseur n'est pas encore configuré sur Aster. Si vous en avez besoin, écrivez à hello@astermail.org.",
+    oauth_reason_token_exchange_failed:
+      "La connexion n'a pas abouti. Réessayez. Vos autres comptes sont inchangés.",
+    oauth_reason_encryption_error:
+      "Nous n'avons pas pu sécuriser la connexion. Réessayez. Si le problème persiste, contactez hello@astermail.org.",
+    oauth_reason_account_creation_failed:
+      "Impossible de terminer la configuration de votre compte associé. Réessayez.",
+    oauth_reason_email_not_found:
+      "Nous n’avons pas pu récupérer votre adresse e-mail auprès du fournisseur. Réessayez ; si le problème persiste, utilisez l’option IMAP manuelle.",
+    oauth_reason_session_expired:
+      "La session de connexion a expiré. Réessayez.",
+    oauth_reason_wrong_account:
+      "La connexion a été lancée depuis un autre compte Aster Mail. Connectez-vous avec ce compte et réessayez.",
+    oauth_reason_unknown:
+      "Un problème inattendu s'est produit. Réessayez. Nous n'avons pas pu en déterminer la cause.",
+    oauth_import_loading: "Connexion à {{ provider }}...",
+    oauth_setting_up_folders: "Configuration des dossiers...",
+    oauth_folders_ready: "Dossiers prêts",
+    oauth_folders_error:
+      "La configuration de vos dossiers n'a pas abouti. Réessayez.",
+    oauth_folders_partial:
+      "{{count}} dossiers n'ont pas terminé leur configuration, les autres sont prêts à utiliser.",
+    oauth_folders_partial_one:
+      "{{count}} dossier n'a pas terminé sa configuration, les autres sont prêts à utiliser.",
+    import_stage_setting_up_folders: "Configuration des dossiers...",
+    import_stage_importing_emails: "Importation des e-mails...",
+    import_stage_cancel: "Annuler",
     recent_imports: "Importations récentes",
     status_pending: "En attente",
     status_in_progress: "En cours",
     status_completed: "Terminé",
     status_failed: "Échec",
+    status_active_tip:
+      "Your domain is set up and ready to send and receive mail.",
+    status_active_attention_tip:
+      "Aster can't find some of this domain's DNS records. Check that they're still in place, then verify them again.",
+    status_pending_tip:
+      "Pending because Aster hasn't found your DNS records yet. Add them at your DNS provider, then verify.",
+    status_verifying_tip:
+      "Aster is checking your DNS records. This can take a few minutes after you add them.",
+    status_dns_pending_tip:
+      "Pending because some DNS records are missing or haven't spread yet. DNS changes can take up to 48 hours.",
+    status_suspended_tip:
+      "This domain is suspended. Contact support to restore it.",
+    status_failed_tip:
+      "Aster couldn't verify this domain. Check that your DNS records match, then verify again.",
     status_cancelled: "Annulé",
     just_now: "À l'instant",
     source_import: "Import {{source}}",
@@ -6111,261 +7387,78 @@ export const fr = {
     swipe_none: "Aucun",
     swipe_actions_description:
       "Choisissez ce qui se passe quand vous balayez un e-mail vers la gauche ou la droite.",
-    badges_title: "Badges",
-    badges_description: "Affichez les badges que vous avez obtenus.",
-    badges_description_full:
-      "Les badges obtenus sur votre compte sont affichés sur votre profil et éventuellement dans vos e-mails.",
-    no_encryption_key: "Aucune clé de chiffrement",
-    encryption_key_load_failed:
-      "Impossible de charger votre clé de chiffrement. Vérifiez votre connexion et réessayez.",
-    encryption_banner_title: "Vous seul pouvez déverrouiller vos clés privées",
-    encryption_banner_you: "Vous",
-    encryption_banner_recipient: "Destinataire",
-    storage_format_title: "Format de stockage",
-    storage_format_aster_server: "Serveur Aster",
-    storage_format_decentralized_ipfs: "IPFS privé",
-    storage_format_ipfs_confirm_title: "Passer au stockage IPFS",
-    choose_notification_events:
-      "Choisissez les événements qui déclenchent des notifications",
-    quiet_hours_schedule: "Horaires",
-    conversation_grouping: "Regroupement des conversations",
-    conversation_grouping_confirm_title: "Êtes-vous sûr ?",
-    show_message_size: "Afficher la taille des messages",
-    relative_dates: "Dates relatives",
-    relative_dates_description:
-      "Afficher Aujourd’hui et Hier sur les messages récents au lieu de la date",
-    info_relative_dates_title: "Dates relatives",
-    info_relative_dates_description:
-      "Lorsque cette option est activée, les messages d’aujourd’hui et d’hier s’affichent avec la mention Aujourd’hui et Hier. Désactivez-la pour toujours afficher la date et l’heure d’envoi ou de réception d’un message, dans la liste des messages, dans le message et à l’impression.",
-    show_alias_indicators: "Afficher les indicateurs d'alias",
-    show_alias_indicators_description:
-      "Marquer les messages reçus via l'un de vos alias",
-    auto_save_recipients:
-      "Enregistrer automatiquement les destinataires récents",
-    disable_recent_recipients_title: "Désactiver les destinataires récents ?",
-    disable_and_clear: "Désactiver et effacer les données",
-    default_email_app: "Application e-mail par défaut",
-    change_plan: "Changer d'offre",
-    change_plan_description:
-      "Passer à une offre supérieure ou inférieure via le portail de facturation",
-    checkout_welcome: "Bienvenue chez Aster ! Votre abonnement est actif.",
-    grace_period_remaining:
-      "{{days}} jours restants pour mettre à jour votre paiement avant que votre plan ne passe au plan gratuit.",
-    update_payment_method: "Mettre à jour le moyen de paiement",
-    currency: "Devise",
-    select_currency: "Sélectionner la devise",
-    switch_to_yearly: "Passer à l'annuel",
-    switch_to_monthly: "Passer au mensuel",
-    switch_billing_confirm: "Changer le cycle de facturation",
-    billing_switched: "Cycle de facturation modifié avec succès",
-    failed_switch_billing:
-      "Votre cycle de facturation n'a pas changé. Réessayez. Votre cycle actuel est toujours actif.",
-    current_billing_interval: "Facturé {{interval}}",
-    switching_billing: "Changement en cours...",
-    billing_banner_title: "Débloquez plus avec Aster",
-    billing_banner_cta: "Explorer les options",
-    storage_addons: "Stockage supplémentaire",
-    per_month_short: "/mois",
-    add_storage: "Ajouter du stockage",
-    popular: "Populaire",
-    best_value: "Meilleur rapport qualité-prix",
-    purchase_addon: "Acheter l'extension",
-    addon_purchased: "Extension de stockage achetée avec succès.",
-    cancel_addon: "Annuler",
-    addon_cancelled: "Extension de stockage annulée avec succès.",
-    active_addons: "Vos extensions actives",
-    no_active_addons: "Aucune extension de stockage active.",
-    confirm_cancel_addon: "Annuler l'extension de stockage",
-    addon_purchase_failed:
-      "Impossible de lancer l'achat de l'option. Réessayez. Votre facturation est inchangée.",
-    addon_cancel_failed:
-      "Impossible d'annuler votre option de stockage. Réessayez. L'option est toujours active.",
-    addon_purchase_success: "Redirection vers le paiement...",
-    addon_checkout_opened: "Finalisez votre achat dans le nouvel onglet.",
-    plan_recommended: "Recommandé",
-    plan_top_tier_title: "Vous avez le forfait le plus élevé",
-    plan_top_tier_note:
-      "{{plan}} inclut le plus grand stockage de tous les forfaits. Si vous avez besoin de plus d'espace, vous pouvez ajouter du stockage supplémentaire.",
-    plan_add_storage_link: "Ajouter du stockage",
-    plan_current_title: "Vous utilisez {{plan}}",
-    plan_current_note:
-      "Vous avez utilisé {{percent}} % de votre stockage, il vous reste donc de la place.",
-    plan_storage_tight_note:
-      "Vous avez utilisé {{percent}} % de votre stockage. {{plan}} vous offre plus d'espace.",
-    per_year_short: "/an",
-    save_yearly: "Économisez {{amount}}",
-    billing_monthly: "Mensuel",
-    billing_yearly: "Annuel",
-    subscribe: "S'abonner",
-    free_plan_includes: "3 alias · 1 domaine personnalisé",
-    upgrade_for_more:
-      "Passez à un forfait supérieur pour plus de stockage et de fonctionnalités",
-    free_upgrade_title: "Allez plus loin avec {{plan}}",
-    free_upgrade_price_note: "Les offres commencent à {{price}} par mois.",
-    upgrade_for_more_short: "Débloquer pour plus",
-    plans_coming_soon: "Les abonnements arrivent bientôt. Restez à l'écoute !",
-    plan_f_storage: "{{value}} de stockage chiffré",
-    plan_f_attachments: "Pièces jointes jusqu'à {{value}}",
-    plan_f_aliases: "{{value}} alias e-mail",
-    plan_f_domains: "{{value}} domaines personnalisés",
-    plan_f_send_limit: "{{value}} e-mails quotidiens",
-    plan_f_templates: "{{value}} modèles d'e-mail",
-    plan_f_read_receipts: "Accusés de réception",
-    plan_tip_attachments:
-      "La taille totale des pièces jointes d'un message. Un même fichier peut atteindre 50 Mo.",
-    plan_tip_signed_in_accounts:
-      "Le nombre de comptes Aster que tu peux garder connectés sur le même appareil en même temps. Chaque compte conserve son propre abonnement ; basculer entre eux demande le mot de passe de chaque compte.",
-    plan_tip_send_limit:
-      "Compte les adresses hors d'Aster et se réinitialise chaque jour à 00:00 UTC. Les nouveaux comptes démarrent plus bas et atteignent la limite complète au cours de la première semaine.",
-    plan_tip_ghost_aliases:
-      "Envoie des e-mails depuis une adresse aléatoire pour que les destinataires ne puissent jamais remonter à ta véritable identité.",
-    plan_tip_smart_folders:
-      "Organise automatiquement les e-mails dans des dossiers selon les règles que tu définis.",
-    plan_tip_folder_lock:
-      "Verrouille les dossiers sensibles derrière un mot de passe séparé pour une couche de sécurité supplémentaire.",
-    plan_tip_sender_pinning:
-      "Réservez un alias à des expéditeurs précis : eux seuls peuvent vous écrire par son intermédiaire.",
-    plan_tip_alias_rules:
-      "Bloquez les e-mails ou placez-les dans la corbeille pour chaque alias, selon l'expéditeur ou l'objet.",
-    plan_tip_reverse_alias:
-      "Répondez à n'importe quel e-mail sans révéler votre véritable adresse.",
-    plan_tip_alias_directory:
-      "Un e-mail adressé à nimportequoi.clé@astermail.org crée automatiquement un nouvel alias.",
-    plan_tip_instant_alias_delete:
-      "Supprimez des alias et faites expirer des alias fantômes tout de suite - Supernova ignore le délai de suppression de 30 jours.",
-    plan_tip_zero_knowledge:
-      "Nous ne pouvons pas lire vos e-mails stockés, même sous la contrainte. Vos clés sont chiffrées avec votre mot de passe avant d'être stockées, nous ne les voyons donc jamais en clair.",
-    plan_tip_tracker_protection:
-      "Les pixels de pistage invisibles sont supprimés avant que les e-mails n'atteignent ta boîte de réception.",
-    plan_tip_key_rotation:
-      "Fais tourner automatiquement tes clés de chiffrement à intervalles réguliers pour une sécurité accrue.",
-    plan_tip_imap_smtp:
-      "Connectez Apple Mail, Thunderbird, Outlook ou tout client IMAP. Fonctionne avec l'application compagnon Aster Bridge sur votre appareil.",
-    plan_tip_external_accounts:
-      "Lie et synchronise les e-mails de fournisseurs externes comme Gmail ou Outlook directement dans Aster via IMAP ou POP3.",
-    plan_tip_carddav:
-      "Synchronisez vos contacts avec Contacts sur macOS et iOS, DAVx5 sur Android ou tout client CardDAV. Fonctionne avec l'application compagnon Aster Bridge sur votre appareil.",
-    plan_tip_alias_avatars:
-      "Définis des photos de profil uniques pour chaque alias et adresse de domaine personnalisé",
-    plan_f_custom_themes: "Thèmes personnalisés",
-    plan_f_smart_folders: "Dossiers intelligents",
-    plan_f_imap_smtp: "Accès IMAP et SMTP",
-    plan_f_imap_smtp_bridge:
-      "Accès depuis votre app de messagerie (IMAP et SMTP) via Aster Bridge",
-    plan_f_bridge_hint:
-      "Fonctionne via l’app compagnon Aster Bridge sur votre appareil.",
-    plan_f_external_accounts: "Comptes externes (IMAP & POP3)",
-    plan_f_signed_in_accounts: "Comptes connectés",
-    plan_f_caldav: "Synchronisation du calendrier entre vos appareils",
-    plan_f_encrypted_exports: "Exports chiffrés",
-    plan_f_hardware_keys: "Clés de sécurité matérielles",
-    plan_f_api_access: "Accès API",
-    plan_f_support_email: "Support par e-mail",
-    plan_f_support_priority: "Support prioritaire",
-    plan_f_support_dedicated: "Support dédié en direct",
-    plan_f_ghost_aliases: "{{value}} alias fantômes/mois",
-    plan_f_signatures: "{{value}} signatures HTML",
-    plan_f_unlimited_folders: "Dossiers et libellés illimités",
-    plan_f_unlimited_filters: "Filtres personnalisés illimités",
-    plan_f_vacation_reply: "Réponse automatique d'absence",
-    plan_f_catch_all: "Adresse e-mail fourre-tout",
-    plan_f_auto_forwarding: "Transfert automatique",
-    plan_f_subscription_manager: "Gestionnaire d'abonnements",
-    plan_f_carddav_import: "Import de contacts CardDAV",
-    plan_f_contact_merge: "Assistant de fusion de contacts",
-    plan_f_encrypted_export: "Export chiffré",
-    plan_f_password_folders: "Dossiers protégés par mot de passe",
-    plan_f_custom_key_rotation:
-      "Intervalles de rotation des clés personnalisés",
-    plan_f_multi_accounts: "{{value}} multi-comptes",
-    feature_linked_accounts: "Comptes liés",
-    plan_f_receipt_tracking: "Suivi des reçus et des livraisons",
-    plan_f_early_access: "Accès anticipé aux nouvelles fonctionnalités",
+    feature_locked:
+      "Ceci fait partie du plan {{plan}}. Une mise à niveau l'activera.",
+    available_on_plan: "Disponible à partir de l'offre {{plan}}",
+    vacation_reply_locked:
+      "Les réponses d'absence vous permettent d'envoyer des réponses automatiques lorsque vous êtes absent",
+    catch_all_locked:
+      "Le fourre-tout reçoit les e-mails envoyés à n'importe quelle adresse de votre domaine",
+    auto_forward_locked:
+      "Transférer automatiquement les e-mails entrants vers une autre adresse",
+    subscription_manager_locked:
+      "Gérez vos abonnements aux newsletters et désabonnez-vous en masse",
+    quiet_hours_locked:
+      "Désactivez les notifications pendant des heures précises pour rester concentré",
+    carddav_locked:
+      "Importer des contacts depuis des services compatibles CardDAV",
+    contact_merge_locked: "Fusionner intelligemment les contacts en double",
+    encrypted_export_locked:
+      "Exporter vos données avec un chiffrement de bout en bout",
+    folder_lock_locked:
+      "Protégez les dossiers sensibles avec un mot de passe supplémentaire",
+    key_rotation_locked:
+      "Définissez des intervalles personnalisés pour la rotation automatique des clés de chiffrement",
+    receipt_tracking_locked:
+      "Extraire automatiquement les détails d'achat des e-mails de reçus",
     plan_f_unlimited_contacts: "Contacts illimités",
     plan_f_unlimited_snoozed: "E-mails en veille illimités",
     plan_f_unlimited_scheduled: "Envois programmés illimités",
     plan_f_auto_delete_spam:
       "Suppression automatique des indésirables et de la corbeille",
     plan_f_quiet_hours: "Heures calmes",
-    storage_approaching_title: "Le stockage se remplit.",
-    storage_approaching_description:
-      "Vous avez utilisé plus de 75 % de votre stockage. Effacer quelques anciens messages, ou mettre à niveau votre plan, vous gardera couvert avant que vous ne manquiez d'espace.",
-    storage_warning_title: "Vous arrivez à court de stockage.",
-    storage_warning_description:
-      "Vous avez utilisé plus de 90 % de votre stockage. Effacer quelques messages, ou mettre à niveau votre plan, gardera le nouveau courrier en circulation.",
-    storage_overview_description:
-      "Voyez ce qui occupe votre espace et supprimez ce dont vous n'avez pas besoin.",
-    storage_promo_title: "Économisez sur le stockage supplémentaire",
-    storage_promo_body:
-      "Bénéficiez de {{percent}} % de réduction sur vos {{months}} premiers mois de stockage supplémentaire.",
-    storage_promo_body_singular:
-      "Bénéficiez de {{percent}} % de réduction sur votre premier mois de stockage supplémentaire.",
-    storage_promo_note:
-      "La réduction s'applique uniquement à votre premier module de stockage.",
-    storage_select_option_first:
-      "Pour acheter plus de stockage, sélectionnez d’abord une option.",
-    storage_promo_cta: "Voir les modules",
-    storage_used_of_total: "{{used}} sur {{total}} utilisés",
-    storage_free_space:
-      "{{size}} libres, {{percent}} de votre stockage utilisé",
-    storage_breakdown_title: "Ce qui occupe votre stockage",
-    storage_breakdown_empty: "Rien n'occupe encore votre stockage.",
-    storage_col_category: "Catégorie",
-    storage_col_items: "Éléments",
-    storage_items_count: "{{count}} éléments",
-    storage_items_count_one: "{{count}} élément",
-    storage_col_size: "Taille",
-    storage_col_share: "Part",
-    storage_capacity_title: "Capacité",
-    storage_included_with_plan: "Inclus dans votre offre",
-    storage_from_addons: "Depuis les modules",
-    storage_family_allocation: "Allocation familiale",
-    storage_total_capacity: "Capacité totale",
-    storage_available: "Disponible",
-    storage_cleanup_done: "Espace libéré",
-    storage_cleanup_failed: "Impossible de libérer de l'espace. Réessayez.",
-    storage_cleanup_confirm:
-      "Cette action supprime définitivement {{count}} éléments et libère {{size}}. Elle est irréversible.",
-    storage_locked_title: "Votre stockage est plein.",
-    storage_locked_description:
-      "Les nouveaux e-mails sont suspendus jusqu'à ce que vous libériez de l'espace. Vos e-mails et événements existants sont en sécurité. Pour recevoir de nouveau des e-mails, supprimez-en quelques-uns ou passez à un forfait supérieur.",
-    storage_locked_bounce_warning:
-      "Le courrier entrant sera refusé dans {{days}} jours à moins que de l'espace ne se libère. Effacer quelques messages ou mettre à niveau bientôt continuera de les laisser passer.",
-    storage_full:
-      "Votre stockage est plein. Pour faire de la place, passez à une offre supérieure ou retirez quelques messages.",
-    plan_limit_reached:
-      "Vous avez atteint la limite de votre plan actuel. Passez à un plan supérieur ou supprimez quelques éléments pour libérer de la place.",
-    upgrade_to_unlock: "Passez à une offre supérieure pour débloquer plus",
-    usage_overview: "Aperçu de l'utilisation",
-    usage_aliases: "Alias e-mail",
-    usage_domains: "Domaines personnalisés",
-    usage_templates: "Modèles d'e-mail",
-    usage_signatures: "Signatures",
-    usage_ghost_aliases: "Alias fantômes ce mois-ci",
-    usage_storage: "Stockage",
-    usage_linked_accounts: "Comptes connectés",
-    upgrade_linked_accounts_note:
-      "Tous vos comptes sont en sécurité. Il s'agit du nombre de comptes que cet appareil garde connectés en même temps.",
-    upgrade_linked_accounts_link:
-      "Découvrez le fonctionnement des comptes multiples",
-    usage_of: "{{current}} sur {{limit}}",
-    usage_unlimited: "Illimité",
-    usage_at_limit: "Limite atteinte",
-    usage_loading: "Chargement des données d'utilisation...",
+    plan_f_alias_avatars: "Avatars d'alias",
+    category_advanced_aliases: "Alias avancés",
+    feature_extra_alias_domains: "Domaines d'alias supplémentaires",
+    feature_alias_sender_pinning: "Épinglage d'expéditeur",
+    feature_per_alias_rules: "Règles par alias (blocage et filtrage)",
+    feature_alias_stats_restore: "Statistiques et restauration d'alias",
+    feature_soft_delete_restore: "Suppression réversible et restauration",
+    feature_alias_directory: "Création automatique par répertoire",
+    feature_instant_alias_delete: "Suppression instantanée des alias",
+    feature_reverse_alias: "Répondre depuis l'alias",
+    encrypted_storage_suffix: "de stockage chiffré",
+    email_aliases_suffix: "alias e-mail",
+    custom_domains_suffix: "domaine(s) personnalisé(s)",
+    attachments_suffix: "pièce(s) jointe(s)",
+    mail_rules_suffix: "règle(s) de messagerie",
+    f_e2ee: "Chiffrement de bout en bout",
+    f_zero_knowledge: "Connaissance nulle",
+    f_tracker_protection_long: "Protection contre le suivi",
+    f_auto_forward: "Transfert automatique",
+    f_folder_lock: "Verrouillage de dossier",
+    currency: "Devise",
+    select_currency: "Sélectionner la devise",
+    prices_in_usd_note:
+      "Prix affichés en USD. Le montant final est déterminé lors du paiement.",
+    prices_converted_note:
+      "Les prix sont convertis depuis le dollar américain et sont approximatifs. Vous voyez le montant exact, frais de conversion inclus, au moment du paiement.",
     promo_code: "Code promo",
     promo_code_placeholder: "Saisir le code promo",
     apply_promo: "Appliquer",
     promo_applied: "Code promo appliqué avec succès !",
     promo_invalid:
       "Ce code promo n'est pas valide. Vérifiez le code et réessayez.",
-    promo_expired: "Ce code promo n'est plus actif.",
-    promo_already_used:
-      "Vous avez déjà utilisé ce code promo sur votre compte.",
-    promo_discount_percent: "{{value}} % de réduction",
-    promo_discount_fixed: "{{value}} $ de réduction",
     promo_validating: "Validation en cours...",
     promo_applying: "Application en cours...",
     promo_apply: "Appliquer",
+    promo_then_reverts:
+      "Puis revient a {{price}}{{interval}} apres {{months}} mois",
+    promo_once_reverts:
+      "S'applique uniquement à votre {{period}}, puis revient à {{price}}{{interval}}",
+    promo_forever: "Appliqué pendant toute la durée de l'abonnement",
+    discount_first_year: "Première année à prix réduit",
+    discount_first_month: "Premier mois à prix réduit",
     checkout_title: "Finalisez votre achat",
     checkout_term_title: "Durée de l'abonnement",
     checkout_term_save: "Économisez {{amount}}",
@@ -6376,12 +7469,12 @@ export const fr = {
     checkout_card_term_unavailable:
       "La durée de 2 ans est disponible en payant en crypto.",
     checkout_term_total: "{{amount}} au total",
+    checkout_method_title: "Moyen de paiement",
     checkout_method_description: "Choisissez votre moyen de paiement.",
     checkout_method_card_note:
       "Se renouvelle automatiquement jusqu'à votre annulation.",
     checkout_method_crypto_note:
       "Payez une fois pour la durée choisie. Rien ne se renouvelle automatiquement.",
-    checkout_method_title: "Moyen de paiement",
     checkout_description:
       "Saisissez vos informations de paiement pour vous abonner.",
     autorenew_notice:
@@ -6390,18 +7483,280 @@ export const fr = {
       "Votre forfait se renouvelle automatiquement lorsque vous payez par carte. Pour éviter le prochain prélèvement, annulez-le dans Réglages avant la date de renouvellement.",
     payment_complete: "Paiement terminé",
     payment_success: "Paiement réussi !",
+    billing_checkout_cancelled:
+      "Paiement annulé. Votre compte est intact et rien n’a été débité : vous pouvez réessayer quand vous voulez depuis les Réglages.",
+    upgrade_resume_title: "Finalisez votre abonnement",
+    upgrade_resume_description:
+      "Vous avez quitté le paiement avant de payer. Reprenez là où vous vous êtes arrêté.",
     payment_failed:
       "Nous n'avons pas pu débiter votre moyen de paiement. Réessayez ou mettez à jour votre moyen de paiement dans Paramètres > Facturation.",
+    finish_plan_setup_title:
+      "Terminez la configuration de votre offre {{plan}}",
+    finish_plan_setup_message:
+      "Vous avez fermé le paiement avant de régler. Votre compte reste sur l'offre gratuite jusqu'à ce que vous terminiez.",
+    finish_plan_setup_action: "Terminer la configuration",
+    offer_modal_badge: "{{percent}} % de remise",
+    offer_modal_title: "Économisez {{percent}} % sur votre offre",
+    offer_modal_subtitle: "Passez à {{plan}} à un tarif réduit.",
+    offer_modal_price_note: "La remise s'applique au paiement.",
+    offer_modal_action: "Profiter de cette offre",
+    offer_modal_fine_print:
+      "Le code {{code}} s'applique au paiement. Une utilisation par compte.",
+    new_domain_title: "Bienvenue sur aster.me",
+    new_domain_intro:
+      "aster.me est le nouveau domaine principal d’Aster Mail. Vous pouvez vous connecter sur mail.aster.me ou app.astermail.org et retrouver la même boîte mail.",
+    new_domain_keep_title: "Votre adresse continue de fonctionner",
+    new_domain_keep_body:
+      "Rien ne change pour {{address}}. Vous pouvez continuer à l’utiliser pour envoyer et recevoir des e-mails, sans prévenir vos contacts ni mettre à jour vos comptes.",
+    new_domain_move_title: "Passez gratuitement à aster.me",
+    new_domain_move_body:
+      "Votre nom vous est réservé. Vous pouvez remplacer votre adresse principale par {{address}} une fois, avec n’importe quel forfait, et garder l’ancienne.",
+    new_domain_move_body_any:
+      "Vous pouvez remplacer votre adresse principale par un nom disponible sur aster.me une fois, avec n’importe quel forfait, et garder l’ancienne.",
+    new_domain_move_action: "Changer votre adresse",
+    new_domain_cx_title: "Vous gardez aster.cx",
+    new_domain_cx_body:
+      "Votre compte conserve l’accès complet à aster.cx. Pour les nouveaux comptes, les alias aster.cx nécessitent un forfait payant.",
+    new_domain_terms_title: "Conditions d’utilisation mises à jour",
+    new_domain_terms_body:
+      "Nous mettons à jour nos conditions d’utilisation en même temps que notre nouveau site web. Les conditions mises à jour couvrent tous les produits et domaines d’Aster, y compris aster.me.",
+    new_domain_terms_action: "Lire les conditions",
+    new_domain_support_title: "Soutenir ce changement",
+    new_domain_support_body:
+      "Aster a investi {{amount}} dans ce domaine. Si vous souhaitez soutenir Aster, choisissez un forfait payant.",
+    new_domain_support_paid:
+      "Aster a investi {{amount}} dans ce domaine. Votre forfait payant soutient ce travail. Merci.",
+    offer_modal_dismiss: "Pas maintenant",
+    offer_upgrade_title: "Votre offre vous attend",
+    offer_upgrade_description:
+      "Choisissez une offre pour utiliser votre remise.",
+    card_declined_title: "Votre dernier paiement par carte n'a pas abouti",
+    card_declined_insufficient_funds:
+      "Votre banque a refusé le paiement, car le compte n'avait pas assez de fonds. Essayez une autre carte ou payez en crypto ci-dessous.",
+    card_declined_expired_card:
+      "Votre carte a expiré. Utilisez une carte dont la date d'expiration est valide ou payez en crypto ci-dessous.",
+    card_declined_card_details:
+      "Une des informations de la carte ne correspond pas. Vérifiez le numéro, la date d'expiration et le code de sécurité, ou payez en crypto ci-dessous.",
+    card_declined_card_not_supported:
+      "Votre banque ne prend pas en charge ce paiement. Beaucoup de cartes prépayées ne peuvent pas servir à un abonnement. Essayez une carte de débit ou de crédit, ou payez en crypto ci-dessous.",
+    card_declined_contact_bank:
+      "Votre banque a refusé le paiement sans nous en donner la raison. Contactez votre banque ou payez en crypto ci-dessous.",
+    yearly_switch_title:
+      "Passez au paiement annuel et économisez {{amount}} par an",
+    yearly_switch_body:
+      "Vous payez {{monthly}} par mois. Avec la formule annuelle, cela revient à {{yearly_monthly}} par mois, et votre prochaine facture tient compte de la période déjà payée.",
+    yearly_switch_action: "Passer au paiement annuel",
+    win_back_offer_title: "Votre {{discount}} vous attend",
+    win_back_offer_expires_today: "C’est le dernier jour pour en profiter.",
+    win_back_offer_expires_tomorrow: "Elle se termine demain.",
+    win_back_offer_expires_in: "Elle se termine dans {{days}} jours.",
+    win_back_offer_auto_applied:
+      "La remise est déjà sur votre compte, le paiement l’applique pour vous. Code {{code}}.",
+    win_back_offer_action: "Choisir une offre",
     payment_activation_pending:
       "Votre paiement a abouti, mais votre offre n’est pas encore active. Actualisez la page dans un instant. Si elle reste inactive, contactez l’assistance.",
+    payment_processing_delayed:
+      "Le traitement du paiement peut prendre quelques minutes.",
     payment_details: "Détails du paiement",
+    card_number: "Numéro de carte",
+    card_expiry: "Date d'expiration",
+    card_cvc: "CVC",
+    cardholder_name: "Nom du titulaire",
+    billing_postal: "Code postal de facturation",
     processing_payment: "Traitement du paiement...",
     subscribe_now: "S'abonner maintenant",
     stripe_secure_notice:
       "Sécurisé par Stripe. Vos informations de paiement sont chiffrées.",
+    stripe_secure_short: "Sécurisé par Stripe",
+    plan_cat_general: "Général",
+    plan_cat_mail: "Courrier",
+    plan_cat_advanced_aliases: "Alias avancés",
+    plan_cat_calendar: "Calendrier",
+    plan_f_calendars: "Calendriers",
+    plan_f_calendar_events: "Événements chiffrés de bout en bout",
+    plan_f_calendar_invites: "Invitations aux événements",
+    plan_f_calendar_reminders: "Rappels d'événements",
+    plan_f_calendar_subscriptions: "Abonnements à des calendriers",
+    plan_f_calendar_import_export: "Importer et exporter des fichiers .ics",
+    cal_plan_feat_calendars: "Jusqu'à {{value}} calendriers chiffrés",
+    cal_plan_desc_calendars:
+      "Gardez le travail, la maison et les projets partagés dans des calendriers distincts, chacun chiffré de bout en bout.",
+    cal_plan_desc_invites:
+      "Invitez des participants à n'importe quel événement et consultez leurs réponses sur l'événement.",
+    cal_plan_desc_reminders:
+      "Recevez une notification avant le début d'un événement lorsque Aster Calendar est ouvert.",
+    cal_plan_feat_booking: "Jusqu'à {{value}} pages de prise de rendez-vous",
+    cal_plan_f_booking_pages: "Pages de prise de rendez-vous",
+    cal_plan_desc_booking:
+      "Partagez un lien pour que d'autres personnes réservent un créneau avec vous sans voir le reste de votre calendrier.",
+    cal_plan_desc_subscriptions:
+      "Suivez des calendriers publics par URL. Ils sont actualisés chaque fois que vous ouvrez votre calendrier.",
+    cal_plan_desc_import_export:
+      "Importez des événements depuis un autre calendrier ou emportez-les avec vous à tout moment.",
+    cal_storage_locked_description:
+      "Les nouveaux événements et les modifications ne peuvent pas être enregistrés tant que vous n'avez pas libéré de l'espace. Vos événements existants sont en sécurité. Pour continuer, supprimez des éléments dont vous n'avez plus besoin ou passez à un forfait supérieur.",
+    cal_storage_shared_note:
+      "Le stockage est partagé sur l'ensemble de votre compte Aster.",
+    cal_storage_addon_usage_near:
+      "Votre stockage est presque plein. Ajoutez de l'espace pour continuer à enregistrer des événements.",
+    cal_storage_addon_usage_full:
+      "Votre stockage est plein. Ajoutez de l'espace pour continuer à enregistrer des événements.",
+    cal_cancel_plan_warning:
+      "Vous conservez les fonctionnalités premium jusqu'à la fin de cette période de facturation, puis votre forfait passe à Free. Vos calendriers, événements et réglages restent à vous.",
+    cal_plan_every_plan_includes:
+      "Chaque forfait inclut le chiffrement de bout en bout et un stockage à connaissance nulle.",
+    cal_upgrade_perk_storage:
+      "Plus de stockage pour vos calendriers et vos événements",
+    cal_upgrade_perk_calendars:
+      "Jusqu'à 50 calendriers chiffrés avec invitations et rappels",
+    cal_upgrade_perk_booking:
+      "Plus de pages de réservation, sans le badge Aster",
+    cal_upgrade_perk_support: "Assistance prioritaire",
+    usage_calendars: "Calendriers",
+    usage_booking_pages: "Pages de réservation",
+    cal_upgrade_limit_calendars:
+      "Vous utilisez les {{limit}} calendriers inclus dans le forfait {{plan}}. Vos événements sont en sécurité. Pour ajouter un autre calendrier, passez à un forfait supérieur.",
+    cal_upgrade_limit_booking:
+      "Vous utilisez toutes les pages de réservation incluses dans le forfait {{plan}}. Vos pages actuelles continuent d'accepter des réservations. Pour ajouter une autre page de réservation, passez à un forfait supérieur.",
+    cal_plan_feat_no_branding: "Pages de réservation sans le badge Aster",
+    cal_plan_desc_no_branding:
+      "Vos pages de réservation n'affichent que vos disponibilités, sans badge Aster.",
+    plan_feat_calendar_included: "Aster Calendar inclus",
+    plan_desc_calendar_included:
+      "Les calendriers chiffrés, les invitations et les rappels sont inclus dans tous les forfaits.",
+    plan_cat_contacts: "Contacts",
+    plan_cat_security: "Sécurité",
+    plan_cat_vanguard: "Vanguard",
+    plan_cat_subscriptions: "Abonnements",
+    plan_cat_support: "Assistance",
+    plan_f_cross_platform: "Apps web, ordinateur, Android et iOS",
+    plan_f_folders: "Dossiers et libellés",
+    plan_f_sort_folders: "Trier les dossiers de A à Z",
+    plan_f_custom_categories: "Catégories de boîte de réception personnalisées",
+    plan_f_scheduled_send: "Envoi programmé",
+    plan_f_snooze: "Report des messages",
+    plan_f_password_emails: "Messages protégés par mot de passe",
+    plan_f_expiration: "Messages à expiration",
+    plan_f_email_import: "Import des messages",
+    plan_f_email_export: "Export des messages",
+    plan_f_quick_alias_reply: "Réponse rapide depuis un alias",
+    plan_f_folder_auto_clean: "Nettoyage automatique des dossiers",
+    plan_f_alias_no_cooldown: "Aucun délai entre les alias",
+    plan_f_alias_pin: "Alias épinglés",
+    plan_f_alias_import: "Import d'alias",
+    plan_f_alias_csv: "Export CSV des alias",
+    plan_f_alias_bulk: "Actions groupées sur les alias",
+    plan_f_alias_transfer: "Transfert d'alias",
+    plan_f_contacts: "Contacts chiffrés",
+    plan_f_contact_import: "Import de contacts",
+    plan_f_contact_sync: "Synchronisation des contacts (CardDAV)",
+    plan_f_pgp: "Chiffrement PGP",
+    plan_f_key_management: "Gestion des clés",
+    plan_f_wkd: "Annuaire de clés web",
+    plan_f_phishing: "Protection contre l'hameçonnage",
+    plan_f_link_warnings: "Alertes sur les liens suspects",
+    plan_f_biometric: "Déverrouillage biométrique",
+    plan_f_blocked_senders: "Expéditeurs bloqués",
+    plan_f_allowlist: "Liste d'expéditeurs autorisés",
+    plan_f_vanguard_app_lock: "Verrouillage de l'app",
+    plan_f_vanguard_lockdown_mode: "Mode confinement",
+    plan_f_sub_scanner: "Analyse des abonnements",
+    plan_f_one_click_unsub: "Désabonnement en un clic",
+    plan_f_sub_categories: "Catégories d'abonnements",
+    plan_tip_custom_categories:
+      "Créez vos propres onglets de boîte de réception et choisissez ce qui arrive dans chacun.",
+    plan_tip_expiration:
+      "Définissez une date après laquelle un message disparaît de la vue du destinataire.",
+    plan_tip_email_import:
+      "Récupérez votre courrier d'un autre fournisseur en IMAP, avec les dossiers intacts.",
+    plan_tip_email_export:
+      "Téléchargez votre courrier dans une archive standard que vous pouvez ouvrir partout.",
+    plan_tip_folder_auto_clean:
+      "Supprimez tout ce qui dépasse l'ancienneté que vous définissez, dossier par dossier.",
+    plan_tip_extra_alias_domains:
+      "Créez des alias sur d'autres domaines Aster, pas seulement astermail.org.",
+    plan_tip_alias_no_cooldown:
+      "Créez des alias les uns après les autres sans attendre entre chacun.",
+    plan_tip_alias_pin:
+      "Gardez les alias que vous utilisez le plus en haut de la liste.",
+    plan_tip_alias_import:
+      "Reprenez vos alias d'un autre fournisseur en une seule étape.",
+    plan_tip_alias_csv:
+      "Exportez tous vos alias, avec leurs règles et leur état, dans un fichier CSV.",
+    plan_tip_alias_bulk:
+      "Activez, désactivez ou supprimez plusieurs alias à la fois.",
+    plan_tip_alias_transfer:
+      "Déplacez un alias vers un autre compte Aster qui vous appartient.",
+    plan_tip_contact_sync:
+      "Synchronisez vos contacts avec Contacts sur macOS et iOS, DAVx5 sur Android ou n'importe quel client CardDAV. Fonctionne avec l'app compagnon Aster Bridge installée sur votre appareil.",
+    plan_tip_wkd:
+      "Publiez votre clé publique sur votre propre domaine pour que chacun la trouve et vous écrive de façon chiffrée.",
+    plan_tip_allowlist:
+      "Laissez passer des expéditeurs précis, même quand un filtre les arrêterait.",
+    plan_tip_vanguard_app_lock:
+      "Exigez le code de votre appareil ou la biométrie chaque fois que vous ouvrez Aster.",
+    plan_tip_vanguard_lockdown_mode:
+      "Bloquez le contenu distant, les liens externes et les nouveaux expéditeurs jusqu'à ce que vous le désactiviez.",
+    plan_tip_sub_scanner:
+      "Retrouvez chaque newsletter et service auquel vous vous êtes abonné, puis désabonnez-vous depuis un seul endroit.",
+    credits_method_card_note:
+      "Les crédits sont ajoutés dès que le paiement est validé.",
+    credits_method_crypto_note:
+      "Payez une fois en cryptomonnaie. Les crédits sont ajoutés après la confirmation du paiement sur la chaîne.",
+    checkout_abandon_title: "Annuler ce paiement ?",
+    checkout_abandon_message:
+      "Votre facture est annulée et rien n'est débité. Vous pouvez recommencer quand vous voulez.",
+    checkout_abandon_confirm: "Annuler le paiement",
+    checkout_abandon_keep: "Continuer le paiement",
+    checkout_leave_warning:
+      "Un paiement est en cours. Si vous quittez maintenant, il n'aboutit pas.",
+    checkout_full_features_title: "Fonctionnalités de {{plan}}",
     preparing_checkout: "Préparation du paiement...",
+    first_addon_discount_applied:
+      "Vos {{months}} premiers mois bénéficient de {{percent}} % de réduction",
+    first_addon_discount_applied_singular:
+      "Votre premier mois bénéficie de {{percent}} % de réduction",
+    credits_will_be_applied:
+      "{{amount}} de crédits seront appliqués au paiement",
+    checkout_review_title: "Vérifier et payer",
+    checkout_amount_due: "Montant à payer",
+    checkout_offer_switch_term:
+      "Passez à {{term}} pour obtenir {{percent}} % de réduction",
+    checkout_offer_switch_crypto:
+      "Payez en crypto pour obtenir {{percent}} % de réduction",
+    checkout_offer_switch_card:
+      "Payez par carte pour obtenir {{percent}} % de réduction",
+    checkout_offer_renewal:
+      "{{offer_price}} par mois pendant {{months}} mois, puis {{price}} par mois",
+    checkout_pay_amount: "Payer {{amount}}",
+    checkout_what_you_get: "Ce que vous obtenez",
+    checkout_add_promo: "Ajouter un code promo",
+    checkout_card_details: "Informations de carte",
+    checkout_method_card: "Carte bancaire",
+    checkout_method_wallet: "Portefeuille numérique",
+    checkout_method_sepa: "Virement SEPA",
+    checkout_method_cashapp: "Cash App",
+    checkout_method_crypto: "Cryptomonnaie",
+    crypto_pay_now: "Payer maintenant en crypto",
+    crypto_select_term:
+      "Sélectionnez une durée. Vous êtes débité une seule fois en USDC et votre forfait reste actif jusqu'à la fin de la durée. Aucun renouvellement automatique.",
+    cashapp_redirect_notice:
+      "Vous allez être redirigé vers Cash App pour approuver ce paiement. Revenez ici une fois le paiement approuvé pour terminer.",
+    checkout_card_number: "Numéro de carte",
+    checkout_card_expiry: "Date d'expiration",
+    checkout_card_cvc: "CVC",
+    checkout_cardholder_name: "Nom du titulaire",
+    checkout_iban: "IBAN",
+    checkout_billing_email: "E-mail de facturation",
+    checkout_billing_postal: "Code postal de facturation",
+    checkout_pay_now: "Payer maintenant",
     stripe_not_configured: "Le système de paiement n'est pas configuré.",
     try_again: "Réessayer",
+    promo_expired: "Ce code promo n'est plus actif.",
+    promo_already_used:
+      "Vous avez déjà utilisé ce code promo sur votre compte.",
+    promo_discount_percent: "{{value}} % de réduction",
+    promo_discount_fixed: "{{value}} $ de réduction",
     view_all_features: "Voir toutes les fonctionnalités",
     plan_everything_in: "Tout {{plan}}, et en plus",
     compare_features_show: "Comparer les fonctionnalités par offre",
@@ -6447,10 +7802,13 @@ export const fr = {
     cancel_reason_payment_issue: "Problèmes de paiement ou de facturation",
     cancel_reason_no_auto_renew: "Je ne veux pas de renouvellement automatique",
     cancel_reason_duplicate_account: "J'ai un autre compte Aster",
-    cancel_reason_placeholder_delivery_problems: "Quels messages n'ont pas été envoyés ou reçus ?",
-    cancel_reason_placeholder_payment_issue: "Quel problème avez-vous rencontré avec le paiement ?",
+    cancel_reason_placeholder_delivery_problems:
+      "Quels messages n'ont pas été envoyés ou reçus ?",
+    cancel_reason_placeholder_payment_issue:
+      "Quel problème avez-vous rencontré avec le paiement ?",
     cancel_reason_placeholder_no_auto_renew: "Comment préféreriez-vous payer ?",
-    cancel_reason_placeholder_duplicate_account: "Pourquoi gardez-vous l'autre compte ?",
+    cancel_reason_placeholder_duplicate_account:
+      "Pourquoi gardez-vous l'autre compte ?",
     cancel_reason_text_placeholder: "Quelque chose à ajouter ? (facultatif)",
     cancel_reason_placeholder_too_expensive:
       "Quel prix vous aurait semblé juste ?",
@@ -6532,15 +7890,23 @@ export const fr = {
       "Votre offre {{plan}} sera annulée à la fin de la période de facturation en cours. Vous gardez un accès complet jusque-là.",
     cancel_final_confirm: "Annuler mon offre",
     cancel_confirm_title: "Annuler l'abonnement",
+    cancel_confirm_description:
+      "Êtes-vous sûr de vouloir annuler votre abonnement ? Votre offre restera active jusqu'à la fin de la période de facturation en cours.",
     cancel_enter_password:
       "Saisissez votre mot de passe pour confirmer l'annulation :",
     cancel_password_placeholder: "Saisir votre mot de passe",
     cancel_confirm_button: "Annuler l'abonnement",
     cancel_password_required:
       "Votre mot de passe confirme que vous voulez annuler.",
+    cancel_password_error:
+      "Nous n'avons pas pu annuler votre plan. Vérifiez votre mot de passe et réessayez. Votre plan et votre facturation sont inchangés.",
     credits: "Crédits",
+    credits_description:
+      "Gagnez des crédits grâce aux parrainages, codes promo et cartes cadeaux. Les crédits peuvent être utilisés pour vos renouvellements.",
     credit_balance: "Solde de crédits",
     use_credits_for_renewals: "Utiliser les crédits pour les renouvellements",
+    use_credits_for_renewals_description:
+      "Appliquer automatiquement votre solde de crédits aux renouvellements d'offre et d'extensions. Si votre solde ne couvre pas le montant total, le reste sera débité sur votre moyen de paiement.",
     credits_toggle_updated: "Paramètres de crédits mis à jour",
     credits_toggle_failed:
       "Ce paramètre n'a pas été enregistré. Réessayez. La valeur précédente est toujours active.",
@@ -6557,181 +7923,67 @@ export const fr = {
     credit_type_renewal_deduction: "Renouvellement",
     credit_type_reversal: "Annulation",
     credit_type_purchase: "Achat",
+    credit_type_install_android: "Installation Android",
+    credit_type_install_desktop: "Installation sur ordinateur",
+    credit_type_install_ios: "Installation iOS",
+    credit_type_refunded: "Remboursé",
+    credit_type_spent: "Dépensé",
+    credit_type_clawback: "Reprise",
+    credit_type_admin_removal: "Suppression",
+    credit_type_crypto_overpayment: "Trop-perçu",
+    credit_type_crypto_overpayment_reversal: "Annulation du trop-perçu",
+    credit_type_prepaid_switch_residual: "Changement de forfait",
+    credit_type_prepaid_switch_residual_reversal: "Annulation du changement",
+    credits_title: "Crédits",
+    credits_subtitle: "Gagnez des crédits en parrainant des amis.",
+    credits_balance_label: "Solde de crédits",
+    credits_balance_note:
+      "Les crédits sont appliqués lors de votre prochain renouvellement.",
+    credits_shop_plans: "Voir les forfaits",
+    credit_task_refer_title: "Parrainer un ami",
+    credit_task_refer_hint:
+      "Gagnez un pourcentage de chaque paiement de votre ami une fois qu'il s'abonne.",
+    credit_task_refer_cta: "Parrainer",
+    credit_task_ios_title: "Installer sur iOS",
+    credit_task_ios_hint_coming: "Bientôt disponible",
+    credit_task_earned: "Gagné",
     top_up_credits: "Recharger",
-    checkout_abandon_confirm: "Annuler le paiement",
-    checkout_abandon_keep: "Continuer le paiement",
-    checkout_abandon_message:
-      "Votre facture est annulée et rien n'est débité. Vous pouvez recommencer quand vous voulez.",
-    checkout_abandon_title: "Annuler ce paiement ?",
-    checkout_add_promo: "Ajouter un code promo",
-    checkout_amount_due: "Montant à payer",
-    checkout_offer_switch_term:
-      "Passez à {{term}} pour obtenir {{percent}} % de réduction",
-    checkout_offer_switch_crypto:
-      "Payez en crypto pour obtenir {{percent}} % de réduction",
-    checkout_offer_switch_card:
-      "Payez par carte pour obtenir {{percent}} % de réduction",
-    checkout_offer_renewal:
-      "{{offer_price}} par mois pendant {{months}} mois, puis {{price}} par mois",
-    checkout_card_details: "Informations de carte",
-    checkout_full_features_title: "Fonctionnalités de {{plan}}",
-    checkout_leave_warning:
-      "Un paiement est en cours. Si vous quittez maintenant, il n'aboutit pas.",
-    checkout_pay_amount: "Payer {{amount}}",
-    checkout_review_title: "Vérifier et payer",
-    checkout_what_you_get: "Ce que vous obtenez",
-    credits_method_card_note:
-      "Les crédits sont ajoutés dès que le paiement est validé.",
-    credits_method_crypto_note:
-      "Payez une fois en cryptomonnaie. Les crédits sont ajoutés après la confirmation du paiement sur la chaîne.",
-    offer_modal_action: "Profiter de cette offre",
-    offer_modal_badge: "{{percent}} % de remise",
-    offer_modal_dismiss: "Pas maintenant",
-    offer_modal_fine_print:
-      "Le code {{code}} s'applique au paiement. Une utilisation par compte.",
-    offer_modal_price_note: "La remise s'applique au paiement.",
-    offer_modal_subtitle: "Passez à {{plan}} à un tarif réduit.",
-    offer_modal_title: "Économisez {{percent}} % sur votre offre",
-    offer_upgrade_description:
-      "Choisissez une offre pour utiliser votre remise.",
-    offer_upgrade_title: "Votre offre vous attend",
-    plan_cat_advanced_aliases: "Alias avancés",
-    plan_cat_calendar: "Calendrier",
-    plan_f_calendars: "Calendriers",
-    plan_f_calendar_events: "Événements chiffrés de bout en bout",
-    plan_f_calendar_invites: "Invitations aux événements",
-    plan_f_calendar_reminders: "Rappels d'événements",
-    plan_f_calendar_subscriptions: "Abonnements à des calendriers",
-    plan_f_calendar_import_export: "Importer et exporter des fichiers .ics",
-    cal_plan_feat_calendars: "Jusqu'à {{value}} calendriers chiffrés",
-    cal_plan_desc_calendars:
-      "Gardez le travail, la maison et les projets partagés dans des calendriers distincts, chacun chiffré de bout en bout.",
-    cal_plan_desc_invites:
-      "Invitez des participants à n'importe quel événement et consultez leurs réponses sur l'événement.",
-    cal_plan_desc_reminders:
-      "Recevez une notification avant le début d'un événement lorsque Aster Calendar est ouvert.",
-    cal_plan_feat_booking: "Jusqu'à {{value}} pages de prise de rendez-vous",
-    cal_plan_f_booking_pages: "Pages de prise de rendez-vous",
-    cal_plan_desc_booking:
-      "Partagez un lien pour que d'autres personnes réservent un créneau avec vous sans voir le reste de votre calendrier.",
-    cal_plan_desc_subscriptions:
-      "Suivez des calendriers publics par URL. Ils sont actualisés chaque fois que vous ouvrez votre calendrier.",
-    cal_plan_desc_import_export:
-      "Importez des événements depuis un autre calendrier ou emportez-les avec vous à tout moment.",
-    cal_storage_locked_description:
-      "Les nouveaux événements et les modifications ne peuvent pas être enregistrés tant que vous n'avez pas libéré de l'espace. Vos événements existants sont en sécurité. Pour continuer, supprimez des éléments dont vous n'avez plus besoin ou passez à un forfait supérieur.",
-    cal_storage_shared_note:
-      "Le stockage est partagé sur l'ensemble de votre compte Aster.",
-    cal_storage_addon_usage_near:
-      "Votre stockage est presque plein. Ajoutez de l'espace pour continuer à enregistrer des événements.",
-    cal_storage_addon_usage_full:
-      "Votre stockage est plein. Ajoutez de l'espace pour continuer à enregistrer des événements.",
-    cal_cancel_plan_warning:
-      "Vous conservez les fonctionnalités premium jusqu'à la fin de cette période de facturation, puis votre forfait passe à Free. Vos calendriers, événements et réglages restent à vous.",
-    cal_plan_every_plan_includes:
-      "Chaque forfait inclut le chiffrement de bout en bout et un stockage à connaissance nulle.",
-    cal_upgrade_perk_storage:
-      "Plus de stockage pour vos calendriers et vos événements",
-    cal_upgrade_perk_calendars:
-      "Jusqu'à 50 calendriers chiffrés avec invitations et rappels",
-    cal_upgrade_perk_booking:
-      "Plus de pages de réservation, sans le badge Aster",
-    cal_upgrade_perk_support: "Assistance prioritaire",
-    usage_calendars: "Calendriers",
-    usage_booking_pages: "Pages de réservation",
-    cal_upgrade_limit_calendars:
-      "Vous utilisez les {{limit}} calendriers inclus dans le forfait {{plan}}. Vos événements sont en sécurité. Pour ajouter un autre calendrier, passez à un forfait supérieur.",
-    cal_upgrade_limit_booking:
-      "Vous utilisez toutes les pages de réservation incluses dans le forfait {{plan}}. Vos pages actuelles continuent d'accepter des réservations. Pour ajouter une autre page de réservation, passez à un forfait supérieur.",
-    cal_plan_feat_no_branding: "Pages de réservation sans le badge Aster",
-    cal_plan_desc_no_branding:
-      "Vos pages de réservation n'affichent que vos disponibilités, sans badge Aster.",
-    plan_feat_calendar_included: "Aster Calendar inclus",
-    plan_desc_calendar_included:
-      "Les calendriers chiffrés, les invitations et les rappels sont inclus dans tous les forfaits.",
-    plan_cat_contacts: "Contacts",
-    plan_cat_general: "Général",
-    plan_cat_mail: "Courrier",
-    plan_cat_security: "Sécurité",
-    plan_cat_subscriptions: "Abonnements",
-    plan_cat_support: "Assistance",
-    plan_cat_vanguard: "Vanguard",
-    plan_f_alias_bulk: "Actions groupées sur les alias",
-    plan_f_alias_csv: "Export CSV des alias",
-    plan_f_alias_import: "Import d'alias",
-    plan_f_alias_no_cooldown: "Aucun délai entre les alias",
-    plan_f_alias_pin: "Alias épinglés",
-    plan_f_alias_transfer: "Transfert d'alias",
-    plan_f_allowlist: "Liste d'expéditeurs autorisés",
-    plan_f_biometric: "Déverrouillage biométrique",
-    plan_f_blocked_senders: "Expéditeurs bloqués",
-    plan_f_contact_import: "Import de contacts",
-    plan_f_contact_sync: "Synchronisation des contacts (CardDAV)",
-    plan_f_contacts: "Contacts chiffrés",
-    plan_f_cross_platform: "Apps web, ordinateur, Android et iOS",
-    plan_f_custom_categories: "Catégories de boîte de réception personnalisées",
-    plan_f_email_export: "Export des messages",
-    plan_f_email_import: "Import des messages",
-    plan_f_expiration: "Messages à expiration",
-    plan_f_folder_auto_clean: "Nettoyage automatique des dossiers",
-    plan_f_folders: "Dossiers et libellés",
-    plan_f_sort_folders: "Trier les dossiers de A à Z",
-    plan_f_key_management: "Gestion des clés",
-    plan_f_link_warnings: "Alertes sur les liens suspects",
-    plan_f_one_click_unsub: "Désabonnement en un clic",
-    plan_f_password_emails: "Messages protégés par mot de passe",
-    plan_f_pgp: "Chiffrement PGP",
-    plan_f_phishing: "Protection contre l'hameçonnage",
-    plan_f_quick_alias_reply: "Réponse rapide depuis un alias",
-    plan_f_scheduled_send: "Envoi programmé",
-    plan_f_snooze: "Report des messages",
-    plan_f_sub_categories: "Catégories d'abonnements",
-    plan_f_sub_scanner: "Analyse des abonnements",
-    plan_f_vanguard_app_lock: "Verrouillage de l'app",
-    plan_f_vanguard_lockdown_mode: "Mode confinement",
-    plan_f_wkd: "Annuaire de clés web",
-    plan_tip_alias_bulk:
-      "Activez, désactivez ou supprimez plusieurs alias à la fois.",
-    plan_tip_alias_csv:
-      "Exportez tous vos alias, avec leurs règles et leur état, dans un fichier CSV.",
-    plan_tip_alias_import:
-      "Reprenez vos alias d'un autre fournisseur en une seule étape.",
-    plan_tip_alias_no_cooldown:
-      "Créez des alias les uns après les autres sans attendre entre chacun.",
-    plan_tip_alias_pin:
-      "Gardez les alias que vous utilisez le plus en haut de la liste.",
-    plan_tip_alias_transfer:
-      "Déplacez un alias vers un autre compte Aster qui vous appartient.",
-    plan_tip_allowlist:
-      "Laissez passer des expéditeurs précis, même quand un filtre les arrêterait.",
-    plan_tip_contact_sync:
-      "Synchronisez vos contacts avec Contacts sur macOS et iOS, DAVx5 sur Android ou n'importe quel client CardDAV. Fonctionne avec l'app compagnon Aster Bridge installée sur votre appareil.",
-    plan_tip_custom_categories:
-      "Créez vos propres onglets de boîte de réception et choisissez ce qui arrive dans chacun.",
-    plan_tip_email_export:
-      "Téléchargez votre courrier dans une archive standard que vous pouvez ouvrir partout.",
-    plan_tip_email_import:
-      "Récupérez votre courrier d'un autre fournisseur en IMAP, avec les dossiers intacts.",
-    plan_tip_expiration:
-      "Définissez une date après laquelle un message disparaît de la vue du destinataire.",
-    plan_tip_extra_alias_domains:
-      "Créez des alias sur d'autres domaines Aster, pas seulement astermail.org.",
-    plan_tip_folder_auto_clean:
-      "Supprimez tout ce qui dépasse l'ancienneté que vous définissez, dossier par dossier.",
-    plan_tip_sub_scanner:
-      "Retrouvez chaque newsletter et service auquel vous vous êtes abonné, puis désabonnez-vous depuis un seul endroit.",
-    plan_tip_vanguard_app_lock:
-      "Exigez le code de votre appareil ou la biométrie chaque fois que vous ouvrez Aster.",
-    plan_tip_vanguard_lockdown_mode:
-      "Bloquez le contenu distant, les liens externes et les nouveaux expéditeurs jusqu'à ce que vous le désactiviez.",
-    plan_tip_wkd:
-      "Publiez votre clé publique sur votre propre domaine pour que chacun la trouve et vous écrive de façon chiffrée.",
-    stripe_secure_short: "Sécurisé par Stripe",
-    upgrade_external_accounts_note:
-      "Changez d'offre pour connecter plus de comptes externes.",
-    usage_external_accounts: "Comptes externes",
     top_up_credits_description:
       "Ajoutez du crédit à votre compte. Le crédit s’applique automatiquement aux renouvellements de votre offre.",
+    academic_discount_title: "Réduction étudiants et journalistes",
+    academic_discount_description:
+      "30 % de réduction sur les forfaits individuels pour les étudiants et journalistes vérifiés.",
+    academic_intro:
+      "Vérifiez votre adresse e-mail universitaire pour recevoir un code de réduction personnel de 30 % sur les forfaits Star, Nova et Supernova.",
+    academic_email_placeholder: "vous@universite.edu",
+    academic_send_verification: "Envoyer la vérification",
+    academic_sending: "Envoi...",
+    academic_verification_sent:
+      "E-mail de vérification envoyé. Consultez votre boîte universitaire.",
+    academic_pending_title: "Vérification en attente",
+    academic_pending_description:
+      "Nous avons envoyé un lien de vérification à votre adresse universitaire. Le lien expire dans 24 heures.",
+    academic_resend: "Renvoyer l'e-mail",
+    academic_resend_cooldown: "Renvoyer dans {{ seconds }} s",
+    academic_code_ready_title: "Votre code de réduction",
+    academic_use_at_checkout:
+      "Le code est appliqué automatiquement au paiement, ou saisissez-le manuellement.",
+    academic_terms:
+      "30 % de réduction pendant 12 mois sur les forfaits individuels. À utiliser sous 90 jours.",
+    academic_verified_toast:
+      "Adresse universitaire vérifiée. Votre code de réduction est prêt.",
+    academic_failed_toast:
+      "Échec de la vérification. Le lien a peut-être expiré - demandez-en un nouveau.",
+    academic_invalid_email:
+      "Utilisez une adresse universitaire (ex. .edu ou .ac.uk). Si votre université utilise un autre domaine, contactez le support.",
+    academic_email_in_use:
+      "Cette adresse universitaire est déjà utilisée pour une réduction.",
+    academic_request_failed:
+      "Impossible d'envoyer l'e-mail de vérification. Veuillez réessayer.",
+    academic_copy_failed: "Impossible de copier le code.",
+    academic_captcha_required: "Veuillez compléter le captcha.",
+    academic_journalist_hint:
+      "Journaliste ? Contactez le support avec votre carte de presse pour recevoir votre code.",
     credit_packages_loading: "Chargement des offres...",
     credit_packages_failed: "Les offres de crédits ne se sont pas chargées.",
     credit_package_bonus: "+{{ bonus }} offerts",
@@ -6745,7 +7997,10 @@ export const fr = {
     credits_added_to_account: "Le crédit a été ajouté à votre compte.",
     in_credits: "de crédit",
     credit_transactions: "Transactions de crédits",
+    refer_a_friend: "Parrainer un ami",
     referral_program: "Programme de parrainage",
+    referral_program_description:
+      "Invitez un ami sur Aster Mail. Vous recevez chacun {{ amount }} de stockage supplémentaire dès qu'il commence à utiliser son compte.",
     your_referral_link: "Votre lien de parrainage",
     copy_link: "Copier le lien",
     link_copied: "Lien copié dans le presse-papiers",
@@ -6753,8 +8008,17 @@ export const fr = {
     pending_referrals: "En attente",
     completed_referrals: "Terminés",
     credits_earned: "Crédits gagnés",
+    referral_how_it_works: "Comment ça marche",
+    referral_step_share:
+      "Partagez votre lien d'invitation avec vos amis, votre famille ou vos collègues.",
+    referral_step_signup:
+      "Ils créent un compte avec votre lien et commencent à l'utiliser.",
+    referral_step_earn:
+      "Vous recevez chacun {{ amount }} de stockage supplémentaire, jusqu'à {{ max }}.",
+    referral_rewards: "Vos récompenses",
     referral_not_eligible:
       "Les parrainages ne sont pas disponibles pour le moment.",
+    referral_not_eligible_description: "Veuillez réessayer plus tard.",
     referral_loading: "Chargement des informations de parrainage...",
     referral_history: "Historique des parrainages",
     no_referrals_yet:
@@ -6768,6 +8032,73 @@ export const fr = {
     referral_max_credits: "Gains maximums : {{ value }} par an",
     referral_gauge_earned_label: "Gagné",
     total_earned: "Total gagné",
+    send_referral_to_contacts: "Envoyer un e-mail à tous les contacts",
+    referral_email_subject: "Vous devriez essayer Aster",
+    referral_email_body:
+      "Bonjour,\n\nJ'utilise Aster Mail depuis un moment et j'aime beaucoup. Vos e-mails sont stockés chiffrés avec des clés que vous seul détenez, donc ceux qui gèrent le service ne peuvent pas lire votre boîte.\n\nSi vous voulez essayer, voici mon lien d'invitation :\n\n{{ referral_link }}\n\nNous recevons chacun {{ amount }} de stockage supplémentaire dès que vous commencez à l'utiliser, donc vous y gagnez aussi.\n\nÀ bientôt",
+    referral_no_contacts: "Aucun contact trouvé",
+    referral_loading_contacts: "Chargement des contacts...",
+    referral_your_discount: "Votre remise",
+    referral_discount_active: "Actif",
+    referral_discount_redeemed: "Utilisée",
+    referral_discount_expired: "Expirée",
+    referral_discount_auto_apply:
+      "Appliquée automatiquement au paiement, sans code à saisir.",
+    referral_discount_expires: "Expire le {{ date }}",
+    invite_friends: "Inviter des amis",
+    invite_sidebar_earned: "{{ amount }} obtenus",
+    referral_storage_headline:
+      "Obtenez {{ amount }} de stockage pour chaque ami qui vous rejoint",
+    referral_storage_subhead:
+      "Votre ami reçoit aussi {{ amount }}. Le stockage arrive dès qu'il commence à utiliser son compte, jusqu'à {{ max }}.",
+    referral_storage_earned_badge: "{{ amount }} obtenus",
+    referral_active_referrals: "Actives",
+    referral_share_button: "Partager l'invitation",
+    referral_show_qr: "Afficher le code QR",
+    referral_hide_qr: "Masquer le code QR",
+    referral_qr_hint:
+      "Pointez l'appareil photo d'un téléphone vers ce code pour ouvrir l'invitation.",
+    referral_qr_alt: "Code QR de votre lien d'invitation Aster",
+    referral_share_title: "Rejoignez-moi sur Aster",
+    referral_share_message:
+      "J'utilise Aster pour mes e-mails et mon calendrier chiffrés de bout en bout. Inscrivez-vous avec mon lien et nous recevons tous les deux {{ amount }} de stockage supplémentaire.",
+    referral_shared: "Invitation partagée",
+    referral_message_copied: "Message d'invitation copié",
+    referral_bonus_gauge_label: "Stockage obtenu",
+    referral_bonus_max: "Maximum : {{ value }}",
+    referral_status_active: "Active",
+    referral_email_all_contacts_hint:
+      "Envoie un message à chaque contact de votre carnet d'adresses.",
+    referral_claim_title: "Vous avez été invité ?",
+    referral_claim_description:
+      "Saisissez le code de votre invitation et vous recevrez chacun {{ amount }} de stockage supplémentaire. Vous avez jusqu'au {{ date }} pour l'ajouter.",
+    referral_claim_placeholder: "Code d'invitation",
+    referral_claim_button: "Ajouter le code",
+    referral_claim_success:
+      "Invitation ajoutée. Votre stockage arrive après quelques jours d'utilisation d'Aster.",
+    referral_claim_invalid: "Ce code d'invitation n'est pas valide.",
+    referral_commission_headline:
+      "Gagnez {{ percent }}% de chaque paiement de vos amis",
+    referral_commission_subhead:
+      "Partagez votre lien. Dès qu'un ami s'abonne, vous gagnez une part de chaque paiement qu'il effectue, tant qu'il reste abonné.",
+    referral_step_earn_commission:
+      "Dès qu'ils s'abonnent, vous gagnez {{ percent }}% de chacun de leurs paiements.",
+    referral_share_message_plain:
+      "J'utilise Aster pour mes e-mails et mon calendrier chiffrés de bout en bout. Inscrivez-vous avec mon lien.",
+    referral_email_body_plain:
+      "Bonjour,\n\nJ'utilise Aster Mail depuis un moment et j'aime beaucoup. Vos e-mails sont stockés chiffrés avec des clés que vous seul détenez, donc ceux qui gèrent le service ne peuvent pas lire votre boîte.\n\nSi vous voulez essayer, voici mon lien d'invitation :\n\n{{ referral_link }}\n\nÀ bientôt",
+    referral_claim_window_closed:
+      "Le délai pour ajouter un code d'invitation à ce compte est écoulé.",
+    referral_claim_already: "Ce compte est déjà associé à une invitation.",
+    referral_claim_self:
+      "Vous ne pouvez pas utiliser votre propre code d'invitation.",
+    invite_storage_line:
+      "Vous recevez chacun {{ amount }} de stockage supplémentaire",
+    invite_storage_note:
+      "Créez votre compte gratuit avec ce lien. Le stockage arrive sur les deux comptes dès que vous commencez à utiliser le vôtre.",
+    invite_discount_note:
+      "Et {{ percent }}% de réduction si vous passez un jour à une offre payante.",
+    invite_cta_create_account_storage: "Créer mon compte gratuit",
     affiliate_program: "Programme d'Affiliation",
     affiliate_status_title: "Statut de partenaire affilié",
     affiliate_status_description:
@@ -6838,6 +8169,8 @@ export const fr = {
     affiliate_payout_status_rejected: "Rejeté",
     affiliate_payout_requested_on: "Demandé le {{ date }}",
     billing_address: "Adresse de facturation",
+    billing_address_description:
+      "Ajoutez vos coordonnées de facturation pour qu'elles apparaissent sur vos factures.",
     company_name: "Nom de l'entreprise",
     vat_number: "Numéro de TVA",
     address_line1: "Adresse ligne 1",
@@ -6854,6 +8187,8 @@ export const fr = {
     redeem: "Utiliser",
     redeeming: "Utilisation en cours...",
     data_export: "Exporter vos données",
+    data_export_description:
+      "Téléchargez une copie de toutes vos données, y compris les e-mails, contacts et paramètres.",
     request_export: "Demander l'export",
     requesting_export: "Demande en cours...",
     export_requested:
@@ -6864,75 +8199,6 @@ export const fr = {
     export_failed:
       "Impossible de lancer votre exportation. Réessayez. Vos e-mails sont inchangés.",
     biennial: "2 ans",
-    all_star_features: "Tout ce qui est dans Star, plus :",
-    all_nova_features: "Tout ce qui est dans Nova, plus :",
-    yahoo_import: "Yahoo Mail",
-    yahoo_import_description: "Export MBOX ou EML",
-    icloud_import: "iCloud Mail",
-    icloud_import_description: "Export MBOX ou EML",
-    manual_import: "Import manuel",
-    manual_import_description: "Téléverser des fichiers MBOX, EML ou PST",
-    mbox_import: "MBOX",
-    eml_import: "EML",
-    delete_signature_title: "Supprimer la signature",
-    delete_template_title: "Supprimer le modèle",
-    password_label: "Mot de passe",
-    two_factor_code_label: "Code d'authentification à deux facteurs",
-    type_delete_to_confirm: "Tapez {word} pour confirmer",
-    deleting_label: "Suppression en cours...",
-    delete_account_button: "Supprimer le compte",
-    alias_is_available: "Cet alias est disponible.",
-    alias_not_available: "Cet alias n'est pas disponible.",
-    checking_availability: "Vérification de la disponibilité...",
-    domain_promo_title: "Utilisez votre propre domaine personnalisé",
-    domain_promo_cta: "Associer votre domaine",
-    allow_sender: "Autoriser l'expéditeur",
-    sender_added_to_allowlist: "Expéditeur ajouté à la liste autorisée",
-    vacation_reply_edit: "Modifier la réponse d'absence",
-    vacation_reply_setup: "Configurer la réponse d'absence",
-    show_badges_in_signature: "Afficher les badges dans les e-mails",
-    import_how_it_works: "Comment ça marche",
-    import_oauth_title: "Connecter un compte",
-    import_labels_title: "Messages avec plusieurs libellés",
-    import_labels_description:
-      "Si votre autre compte utilise des libellés, un message peut en avoir plusieurs. Aster place chaque message dans un seul dossier et ajoute un libellé Aster pour chacun de ses libellés, pour que vous le retrouviez sous chacun d'eux.",
-    import_manual_title: "Import manuel",
-    import_oauth_button: "OAuth",
-    import_manual_button: "Manuel",
-    import_oauth_coming_soon: "Bientôt disponible",
-    connected_accounts_title: "Comptes connectés",
-    connected_accounts_fallback_name: "Compte connecté",
-    connected_accounts_none: "Aucun compte connecté",
-    connected_accounts_last_sync: "Dernière synchronisation : {{ time }}",
-    connected_accounts_never_synced: "Jamais synchronisé",
-    connected_accounts_emails: "{{ count }} e-mails",
-    connected_accounts_emails_one: "{{ count }} e-mail",
-    connected_accounts_syncing: "Synchronisation...",
-    connected_accounts_sync_now: "Synchroniser maintenant",
-    connected_accounts_disconnect: "Déconnecter",
-    connected_accounts_error:
-      "Ce compte lié a du mal à se synchroniser, et nous réessaierons automatiquement.",
-    connected_accounts_app_password_needed:
-      "Échec de la connexion. Ce compte exige un mot de passe d’application, pas votre mot de passe habituel.",
-    connected_accounts_password_reauth_needed:
-      "Échec de la connexion. Modifiez le compte pour mettre à jour le mot de passe.",
-    connected_accounts_reauth_needed:
-      "Une nouvelle autorisation est nécessaire. Cliquez sur Reconnecter pour résoudre le problème.",
-    connected_accounts_reconnect: "Reconnecter",
-    connected_accounts_enabled: "Activé",
-    connected_accounts_disabled: "Désactivé",
-    oauth_import_success: "Compte {{ provider }} connecté avec succès",
-    oauth_import_error:
-      "La connexion de votre compte n'a pas fonctionné : {{reason}}. Un autre essai, ou un autre fournisseur, fonctionnera.",
-    oauth_import_loading: "Connexion à {{ provider }}...",
-    feature_locked:
-      "Ceci fait partie du plan {{plan}}. Une mise à niveau l'activera.",
-    available_on_plan: "Disponible à partir de l'offre {{plan}}",
-    carddav_locked:
-      "Importer des contacts depuis des services compatibles CardDAV",
-    contact_merge_locked: "Fusionner intelligemment les contacts en double",
-    encrypted_export_locked:
-      "Exporter vos données avec un chiffrement de bout en bout",
     mail_section: "Courrier",
     about: "À propos",
     scan_qr_code_description:
@@ -6952,954 +8218,136 @@ export const fr = {
     authenticator_or_backup_code: "Code d'authentification ou de secours",
     disable_2fa_code_hint:
       "Saisissez un code à 6 chiffres de votre application d'authentification, ou l'un de vos codes de secours si vous n'y avez plus accès.",
-    no_subscriptions_found: "Aucun abonnement trouvé",
-    all_clear: "Tout est bon",
-    scanning: "Analyse en cours...",
-    unsubscribing: "Désabonnement en cours...",
-    could_not_unsubscribe: "{{ count }} n'ont pas pu être désabonnés",
-    some_messages_not_archived: "Certains messages n'ont pas été archivés",
-    opened_in_browser:
-      "{{ count }} archivé(s) - confirmation manuelle peut être nécessaire",
-    senders_unsubscribed: "{{ count }} expéditeurs désabonnés",
-    senders_unsubscribed_one: "{{ count }} expéditeur désabonné",
-    bulk_unsubscribe: "Désabonnement en masse",
+    rotate_encryption_keys: "Renouveler les clés de chiffrement",
+    key_rotation_required: "Renouvellement de clé requis",
+    forward_secrecy_protection: "Protection par confidentialité persistante",
+    keys_rotated_successfully: "Clés renouvelées avec succès",
+    encryption_keys_updated: "Vos clés de chiffrement ont été mises à jour",
+    current_key_age: "Âge de la clé actuelle",
+    rotate_keys_description_manual:
+      "Saisissez votre mot de passe pour renouveler vos clés de chiffrement. Vos anciens e-mails restent lisibles.",
+    rotate_keys_description_required:
+      "Vos clés de chiffrement doivent être renouvelées. Saisissez votre mot de passe pour générer de nouvelles clés.",
+    rotating: "Renouvellement...",
     rotate_keys: "Renouveler les clés",
     key_rotation_data_loss_warning:
       "Une fois la rotation effectuée, votre ancienne clé est retirée. Les e-mails chiffrés exclusivement avec votre ancienne clé ne pourront plus être déchiffrés. Cette action est irréversible.",
-    rotating: "Renouvellement...",
-    rotate_keys_description_required:
-      "Vos clés de chiffrement doivent être renouvelées. Saisissez votre mot de passe pour générer de nouvelles clés.",
-    rotate_keys_description_manual:
-      "Saisissez votre mot de passe pour renouveler vos clés de chiffrement. Vos anciens e-mails restent lisibles.",
-    current_key_age: "Âge de la clé actuelle",
-    encryption_keys_updated: "Vos clés de chiffrement ont été mises à jour",
-    keys_rotated_successfully: "Clés renouvelées avec succès",
-    forward_secrecy_protection: "Protection par confidentialité persistante",
-    key_rotation_required: "Renouvellement de clé requis",
-    rotate_encryption_keys: "Renouveler les clés de chiffrement",
-    no_encryption_key_description:
-      "Votre clé de chiffrement sera générée automatiquement",
-    encryption_banner_subtitle:
-      "Aster stocke vos e-mails chiffrés, nous ne pouvons donc pas les lire. Les e-mails entre utilisateurs d'Aster sont aussi chiffrés sur votre appareil avant leur envoi.",
-    storage_format_description:
-      "Choisissez où vos fichiers chiffrés et votre contenu statique sont stockés.",
-    storage_format_ipfs_confirm_description:
-      "Êtes-vous sûr de vouloir passer au stockage IPFS chiffré de bout en bout ?",
-    quiet_hours_schedule_description:
-      "Définir les heures de début et de fin des heures calmes",
-    conversation_grouping_description:
-      "Regrouper les e-mails d'une même conversation ensemble",
-    conversation_grouping_confirm_description:
-      "Désactiver le regroupement des conversations affichera chaque e-mail séparément dans votre boîte de réception au lieu de regrouper les réponses. Cela peut rendre le suivi des fils de discussion plus difficile.",
-    show_message_size_description:
-      "Afficher la taille de chaque e-mail dans la liste de la boîte de réception",
-    auto_save_recipients_description:
-      "Mémoriser automatiquement les adresses e-mail de vos destinataires pour une rédaction plus rapide",
-    disable_recent_recipients_description:
-      "Cela supprimera définitivement toutes les données de destinataires récents enregistrées. Cette action est irréversible.",
-    default_email_app_description:
-      "Ouvrir les liens mailto: dans Aster Mail au lieu de votre application e-mail par défaut",
-    default_email_app_desktop_description:
-      "Ouvrez dans Aster Mail les liens e-mail de votre navigateur et des autres applications",
-    default_email_app_confirm_in_settings:
-      "Pour terminer, choisissez Aster Mail comme application e-mail dans la fenêtre des réglages système qui s’est ouverte.",
-    default_email_app_change_in_settings:
-      "Pour ne plus ouvrir les liens e-mail dans Aster Mail, choisissez une autre application e-mail dans la fenêtre des réglages système qui s’est ouverte.",
-    payment_failed_warning:
-      "Le dernier débit sur votre moyen de paiement n'est pas passé. Le mettre à jour dans Paramètres, Facturation gardera votre plan actif. Votre courrier n'est pas affecté.",
-    prices_in_usd_note:
-      "Prix affichés en USD. Le montant final est déterminé lors du paiement.",
-    prices_converted_note:
-      "Les prix sont convertis depuis le dollar américain et sont approximatifs. Vous voyez le montant exact, frais de conversion inclus, au moment du paiement.",
-    switch_billing_description:
-      "Votre cycle de facturation sera modifié immédiatement. Un crédit ou un montant au prorata sera appliqué à votre prochaine facture.",
-    switch_billing_savings:
-      "Passer à la facturation annuelle vous fait économiser {{amount}} par an.",
-    plan_change_confirm_title: "Confirmer le changement de plan",
-    plan_change_confirm_description:
-      "Passage a {{plan}}. Le temps restant de votre plan actuel est credite vers le nouveau plan.",
-    plan_change_credit: "Credit du plan actuel",
-    plan_change_due_today: "A payer aujourd'hui",
-    plan_change_preview_failed:
-      "Impossible de charger le detail du prix. Veuillez reessayer.",
-    plan_change_confirm_button: "Confirmer et payer",
-    plan_change_confirming: "Traitement en cours...",
-    promo_error_invalid:
-      "Ce code promo n'est pas valide. Vérifiez le code et réessayez.",
-    promo_error_expired: "Ce code promo a expiré ou n'est plus disponible.",
-    promo_error_not_for_plan: "Ce code promo ne s'applique pas à ce plan.",
-    promo_error_not_for_plan_change:
-      "Ce code promo ne peut pas être utilisé lors d'un changement de plan.",
-    promo_error_discount_active:
-      "Votre abonnement bénéficie déjà d'une remise. Vous ne pouvez pas ajouter un autre code promo.",
-    promo_error_same_plan:
-      "Vous avez déjà ce plan. Les codes promo s'appliquent lorsque vous passez à un autre plan.",
-    promo_error_not_upgrade:
-      "Les codes promo s'appliquent lorsque vous passez à un plan supérieur.",
-    promo_error_card_only:
-      "Ce code promo fonctionne uniquement avec un paiement par carte.",
-    promo_error_with_credits:
-      "Vous ne pouvez pas utiliser un code promo et du crédit de compte pour le même paiement.",
-    promo_error_not_for_addon:
-      "Les codes promo ne peuvent pas être utilisés pour les modules complémentaires.",
-    promo_error_generic:
-      "Impossible de vérifier votre code promo. Réessayez dans un instant.",
-    plan_change_discount_amount: "{{amount}} de réduction",
-    plan_change_discount_once: "{{discount}} sur ce paiement",
-    plan_change_discount_forever: "{{discount}} sur chaque paiement",
-    plan_change_discount_months: "{{discount}} pendant {{count}} mois",
-    plan_change_discount_months_one: "{{discount}} pendant {{count}} mois",
-    plan_change_discount_months_other: "{{discount}} pendant {{count}} mois",
-    plan_change_discount_label: "Code promo {{code}}",
-    plan_change_price_before_discount: "Prix avant remise",
-    plan_change_promo_applied:
-      "{{code}} est appliqué. Vous économisez {{amount}} aujourd'hui.",
-    plan_change_promo_remove: "Retirer",
-    billing_banner_subtitle:
-      "Passez à une offre supérieure ou achetez du stockage supplémentaire pour protéger votre vie privée.",
-    storage_addons_monthly_note:
-      "Les options se renouvellent chaque mois et sont facturées séparément de votre forfait. Si vous payez en crypto, vous choisissez la durée de prépaiement.",
-    storage_addons_yearly_note:
-      "Les options se renouvellent chaque année et sont facturées séparément de votre forfait. Si vous payez en crypto, vous choisissez la durée de prépaiement.",
-    storage_addon_supernova_nudge:
-      "Si vous avez besoin de plus de 1 To, envisagez Supernova, qui inclut 5 To de stockage.",
-    storage_addon_add_size: "Ajouter {{size}}",
-    storage_addon_usage_near:
-      "Votre stockage est presque plein. Ajoutez de l'espace pour continuer à recevoir des e-mails.",
-    storage_addon_usage_full:
-      "Votre stockage est plein. Ajoutez de l'espace pour continuer à recevoir des e-mails.",
-    bill_addon_summary: "{size} de stockage supplémentaire",
-    bill_addon_pick_size: "Choisissez la quantité à ajouter",
-    storage_addons_description:
-      "Besoin de plus d'espace ? Achetez du stockage chiffré supplémentaire pour votre compte.",
-    storage_purchase_coming_soon:
-      "Les extensions de stockage arrivent bientôt. Restez à l'écoute !",
-    confirm_cancel_addon_description:
-      "Êtes-vous sûr de vouloir annuler cette extension de stockage ? Votre stockage supplémentaire restera disponible jusqu'à la fin de la période de facturation en cours.",
-    free_plan_description:
-      "Vous êtes sur l'offre gratuite. Découvrez les offres payantes ci-dessous pour plus de stockage, d'alias et de fonctionnalités.",
-    free_plan_banner_title: "Vous êtes sur l'offre gratuite",
-    usage_overview_description:
-      "Suivez votre utilisation actuelle des fonctionnalités de votre offre.",
-    cancel_confirm_description:
-      "Êtes-vous sûr de vouloir annuler votre abonnement ? Votre offre restera active jusqu'à la fin de la période de facturation en cours.",
-    cancel_password_error:
-      "Nous n'avons pas pu annuler votre plan. Vérifiez votre mot de passe et réessayez. Votre plan et votre facturation sont inchangés.",
-    credits_description:
-      "Gagnez des crédits grâce aux parrainages, codes promo et cartes cadeaux. Les crédits peuvent être utilisés pour vos renouvellements.",
-    use_credits_for_renewals_description:
-      "Appliquer automatiquement votre solde de crédits aux renouvellements d'offre et d'extensions. Si votre solde ne couvre pas le montant total, le reste sera débité sur votre moyen de paiement.",
-    referral_program_description:
-      "Invitez un ami sur Aster Mail. Vous recevez chacun {{ amount }} de stockage supplémentaire dès qu'il commence à utiliser son compte.",
-    referral_not_eligible_description: "Veuillez réessayer plus tard.",
-    billing_address_description:
-      "Ajoutez vos coordonnées de facturation pour qu'elles apparaissent sur vos factures.",
-    data_export_description:
-      "Téléchargez une copie de toutes vos données, y compris les e-mails, contacts et paramètres.",
-    delete_signature_message:
-      "Êtes-vous sûr de vouloir supprimer cette signature ? Cette action est irréversible.",
-    delete_template_message:
-      "Êtes-vous sûr de vouloir supprimer ce modèle ? Cette action est irréversible.",
-    all_info_permanently_deleted:
-      "Toutes vos informations seront définitivement supprimées.",
-    domain_promo_subtitle:
-      "Associez votre domaine pour envoyer et recevoir des e-mails avec votre propre adresse personnalisée",
-    domain_purchase_banner_title: "Obtenez votre propre domaine e-mail",
-    domain_purchase_banner_subtitle:
-      "Recherchez, achetez et recevez des e-mails en quelques secondes. Le DNS est configuré pour vous.",
-    domain_purchase_banner_cta: "Acheter un domaine",
-    domain_purchase_title: "Acheter un domaine",
-    domain_purchase_search_placeholder: "Rechercher un nom de domaine",
-    domain_purchase_per_year: "{{price}}/an",
-    domain_purchase_taken: "Indisponible",
-    domain_purchase_unchecked: "Non vérifié",
-    domain_purchase_unchecked_hint:
-      "Impossible de vérifier ce domaine pour le moment. Réessayez plus tard.",
-    domain_purchase_no_results: "Aucun domaine disponible trouvé",
-    domain_purchase_renews_at: "Renouvellement à {{price}}/an",
-    domain_purchase_years: "Période d'enregistrement",
-    domain_purchase_one_year: "1 an",
-    domain_purchase_n_years: "{{count}} ans",
-    domain_purchase_pay_with: "Payer avec",
-    domain_purchase_pay_card: "Carte",
-    domain_purchase_pay_crypto: "Cryptomonnaie",
-    domain_purchase_buy: "Acheter pour {{price}}",
-    domain_purchase_error: "L'achat a échoué. Veuillez réessayer.",
-    domain_purchase_error_taken:
-      "Ce domaine vient d'être pris. Veuillez en choisir un autre.",
-    domain_purchase_error_limit:
-      "Vous avez atteint la limite de domaines de votre offre. Passez à une offre supérieure pour en ajouter.",
-    domain_purchase_error_slow_down:
-      "Trop de commandes de domaines en cours. Terminez celles en cours ou patientez un instant.",
-    domain_purchase_progress_title: "Configuration de {{domain}}",
-    domain_purchase_step_payment: "Paiement reçu",
-    domain_purchase_step_registering: "Enregistrement auprès de NameSilo",
-    domain_purchase_step_dns: "Configuration du DNS",
-    domain_purchase_step_activating: "Activation des boîtes mail",
-    domain_purchase_step_done: "Domaine actif",
-    domain_purchase_done_note:
-      "Votre domaine est prêt. Vous pouvez maintenant y créer des adresses et des alias.",
-    domain_purchase_slow_note:
-      "Cela prend plus de temps que d'habitude. Nous terminerons en arrière-plan et vous préviendrons par e-mail.",
-    domain_purchase_refunded:
-      "Ce domaine est devenu indisponible avant que nous puissions l'enregistrer. Votre paiement a été remboursé.",
-    domain_purchase_try_instead: "Essayez plutôt l'une de ces alternatives",
-    domain_purchase_empty_subtitle:
-      "Entrez un mot, un nom ou un domaine complet. Nous vérifions chaque extension que nous vendons et vous montrons ce qui est libre.",
-    domain_purchase_empty_included:
-      "Chaque domaine inclut la confidentialité WHOIS, le DNS configuré pour vous et des adresses illimitées.",
-    domain_purchase_terms_inline:
-      "Les domaines sont enregistrés via NameSilo. En achetant, vous acceptez les {{aster}}, {{registrar}} et {{icann}}. Les enregistrements sont définitifs une fois le domaine créé.",
-    domain_purchase_empty_title: "Saisissez quelque chose pour commencer",
-    domain_purchase_search_failed: "La recherche a échoué. Veuillez réessayer.",
-    domain_purchase_search_rate_limited:
-      "Trop de recherches. Réessayez dans une minute.",
-    domain_purchase_retry: "Réessayer",
-    domain_purchase_step_choose: "Choisir un nom",
-    domain_purchase_step_checkout: "Paiement",
-    domain_purchase_step_activate: "Mise en ligne",
-    domain_purchase_intro_title: "Trouvons votre domaine e-mail",
-    domain_purchase_intro_sub:
-      "Répondez à deux questions rapides et nous vous montrerons ce qui est disponible.",
-    domain_purchase_intro_name_q:
-      "Quel nom voulez-vous ? Votre entreprise, votre projet ou votre propre nom.",
-    domain_purchase_intro_name_ph:
-      "Saisissez un nom, comme cafeduport ou alexcarter",
-    domain_purchase_intro_tld_q: "Une extension préférée ?",
-    domain_purchase_intro_cta: "Voir ce qui est disponible",
-    domain_purchase_intro_skip: "Passer, je chercherai moi-même",
-    domain_purchase_intro_replay: "Revoir le démarrage guidé",
-    domain_purchase_intro_examples: "Ou partez d'un exemple",
-    domain_purchase_intro_tld_title: "Choisissez maintenant une extension",
-    domain_purchase_intro_tld_sub:
-      "L'extension change le prix et la personnalité de votre adresse. Si vous hésitez, laissez Toutes sélectionné et nous vous montrerons tout ce qui convient.",
-    domain_purchase_results_for: "Voici ce que nous avons trouvé pour {{name}}",
-    domain_purchase_results_for_sub:
-      "Choisissez celui qui vous plaît. Le paiement ne prend qu'une minute et votre nouvelle adresse peut recevoir des e-mails dès que vous avez terminé.",
-    domain_purchase_change_name: "Changer de nom",
-    domain_purchase_purchased_desc:
-      "Les domaines achetés via Aster apparaissent ici et fonctionnent automatiquement comme des domaines personnalisés. Choisissez un nom, payez et utilisez-le immédiatement.",
-    domain_purchase_filter_price: "Prix maximum",
-    domain_purchase_filter_price_any: "Tous les prix",
-    domain_purchase_more_suggestions: "Générer plus d'idées",
-    domain_purchase_sort_by: "Trier par",
-    domain_purchase_order_summary: "Récapitulatif de commande",
-    domain_purchase_summary_whois: "Confidentialité WHOIS",
-    domain_purchase_summary_dns: "Configuration DNS automatique",
-    domain_purchase_summary_included: "Inclus",
-    domain_purchase_total_today: "Total aujourd'hui",
-    domain_purchase_years_line: "Enregistrement de {{count}} an(s)",
-    domain_purchase_secure_checkout: "Paiement sécurisé par Stripe",
-    domain_purchase_crypto_warning_title:
-      "Rechargez d'abord votre solde crypto",
-    domain_purchase_crypto_warning_body:
-      "Les commandes en crypto sont réglées avec votre solde crypto Aster. Ajoutez des fonds avant d'acheter, sinon le domaine restera en attente jusqu'à ce que le solde couvre la totalité du montant.",
-    domain_purchase_crypto_warning_hint:
-      "Vous pouvez recharger depuis la Facturation, c'est le même solde que le crédit du compte.",
-    domain_purchase_included_heading:
-      "Tout ce qui est inclus avec votre domaine",
-    domain_purchase_renew: "Renouveler",
-    domain_purchase_manage: "Gérer",
-    domain_purchase_manage_description:
-      "Vérifiez cet enregistrement et renouvelez-le avant son expiration.",
-    domain_purchase_manage_status: "Statut",
-    domain_purchase_manage_status_active: "Actif",
-    domain_purchase_manage_status_expiring: "Expire bientôt",
-    domain_purchase_manage_registered: "Enregistré",
-    domain_purchase_manage_expires: "Expire",
-    domain_purchase_manage_term: "Durée",
-    domain_purchase_manage_paid: "Payé",
-    domain_purchase_manage_auto_renew_note:
-      "Ce domaine ne se renouvelle pas automatiquement. Pour le conserver, renouvelez-le avant la date d'expiration.",
-    domain_purchase_manage_dns: "Ouvrir la configuration du domaine",
-    domain_purchase_manage_support_note:
-      "Pour transférer ce domaine vers un autre bureau d'enregistrement ou demander un remboursement, contactez l'assistance.",
-    domain_purchase_manage_support_subject: "Aide concernant {{domain}}",
-    domain_purchase_filter_all: "Tous",
-    domain_purchase_filter_available: "Disponibles",
-    domain_purchase_filter_taken: "Pris",
-    domain_purchase_sort_label: "Trier",
-    domain_purchase_sort_relevance: "Pertinence",
-    domain_purchase_sort_price_low: "Prix : croissant",
-    domain_purchase_sort_price_high: "Prix : décroissant",
-    domain_purchase_sort_az: "Nom : de A à Z",
-    domain_purchase_sort_discount: "Meilleure remise",
-    domain_purchase_show_more: "Afficher plus de résultats",
-    domain_purchase_results_count: "{{count}} résultats",
-    domain_purchase_discount_tooltip:
-      "Prix promotionnel de première année de notre registrar. Ensuite, renouvellement à {{price}} par an.",
-    domain_purchase_purchased_info:
-      "Voici les domaines que vous avez achetés via Aster. Nous les enregistrons pour vous avec la confidentialité WHOIS, configurons automatiquement tout le DNS du courrier, et vous pouvez y créer des adresses immédiatement. Chaque domaine n'est renouvelé qu'avec votre accord. Si vous souhaitez plus tard déplacer un domaine vers un autre registrar, notre support s'occupe du transfert. L'ICANN verrouille les nouvelles inscriptions pendant leurs 60 premiers jours.",
-    domain_purchase_dont_have:
-      "Pas de domaine ? Cliquez ici pour en acheter un.",
-    domain_purchase_sort_price: "Prix le plus bas",
-    domain_purchase_leave_title: "Quitter Aster Mail ?",
-    domain_purchase_leave_message:
-      "Ce lien ouvre {{host}} dans un nouvel onglet.",
-    domain_purchase_purchased_label: "Domaines achetés",
-    domain_purchase_purchased_empty: "Aucun domaine acheté pour l'instant",
-    domain_purchase_purchased_expires: "Expire le {{date}}",
-    domain_purchase_purchased_in_progress: "Configuration en cours...",
-    domain_purchase_purchased_awaiting: "En attente de paiement",
-    domain_purchase_awaiting_note:
-      "Nous n'avons pas encore reçu votre paiement. Terminez le paiement pour finaliser votre commande, ou fermez cette fenêtre et payez plus tard depuis Domaines achetés.",
-    domain_purchase_done_warmup:
-      "À savoir : le DNS de votre domaine peut mettre jusqu'à une heure à se propager sur internet, et des fournisseurs comme Gmail traitent avec prudence les domaines tout neufs. La délivrabilité s'améliore à mesure que votre domaine se construit un historique.",
-    domain_purchase_create_first_address: "Créez votre première adresse",
-    domain_purchase_progress_note:
-      "Veuillez patienter pendant que nous enregistrons votre domaine et configurons vos boîtes mail. Cela prend généralement environ une minute.",
-    domain_purchase_complete_cta: "Finaliser l'achat",
-    domain_purchase_open_checkout: "Rouvrir le paiement",
-    domain_purchase_cancel_payment_title: "Annuler ce paiement ?",
-    domain_purchase_cancel_payment_message:
-      "Voulez-vous vraiment annuler ce paiement pour le domaine personnalisé ?",
-    domain_purchase_cancel_payment_confirm: "Annuler le paiement",
-    domain_purchase_cancel_payment_keep: "Conserver le paiement",
-    domain_purchase_purchased_lapsed: "Expiré - racheter",
-    domain_purchase_error_paused:
-      "Les achats de domaines sont en pause quelques minutes. Réessayez dans un instant.",
-    domain_purchase_error_not_allowed:
-      "Ce domaine n'est pas disponible sur votre compte pour le moment. Essayez un autre nom ou contactez le support.",
-    domain_purchase_order_expired:
-      "Cette commande a expiré avant d'être payée. Lancez un nouvel achat pour obtenir le domaine.",
-    domain_purchase_order_lapsed:
-      "Ce domaine a atteint sa date d'expiration et n'est plus actif. Rachetez-le pour le récupérer.",
-    domain_purchase_terms_notice:
-      "Aster enregistre le domaine en votre nom via notre registrar partenaire, et le prix de renouvellement est toujours affiché avant le paiement. Si vous laissez un jour un domaine expirer, le registrar peut facturer des frais de récupération pour le restaurer.",
-    domain_purchase_terms_aster: "Conditions d'utilisation d'Aster",
-    domain_purchase_terms_registrar: "Conditions générales de NameSilo",
-    domain_purchase_terms_icann:
-      "Droits et responsabilités des titulaires ICANN",
-    domain_purchase_detail_privacy_title: "Privé par défaut",
-    domain_purchase_detail_setup_title: "Zéro configuration",
-    domain_purchase_detail_instant_title: "Prêt en quelques secondes",
-    domain_purchase_detail_ownership_title: "Il vous appartient",
-    allowlist_popup_description:
-      "Les e-mails de cet expéditeur ou domaine ne seront jamais marqués comme indésirables et arriveront toujours dans votre boîte de réception.",
-    block_sender_popup_description:
-      "Les e-mails de cet expéditeur seront automatiquement filtrés de votre boîte de réception.",
-    show_badges_in_signature_description:
-      "Afficher vos badges dans la zone de signature des e-mails sortants.",
-    import_oauth_description:
-      "Connectez un compte pour importer tous ses messages, y compris les messages archivés, les messages envoyés et les libellés. Gmail se connecte avec un mot de passe d’application, et Outlook avec la connexion à votre compte. L’import d’une grande boîte aux lettres peut prendre quelques jours.",
-    import_manual_step_1:
-      "Exportez vos e-mails depuis votre fournisseur actuel au format MBOX, EML ou PST",
-    import_manual_step_2:
-      "Pour Gmail, utilisez Google Takeout. Pour Outlook, exportez en PST ou MBOX",
-    import_manual_step_3:
-      "Sélectionnez votre fournisseur ci-dessus et cliquez sur « Manuel » pour téléverser vos fichiers",
-    import_manual_step_4:
-      "Vos e-mails sont chiffrés sur votre appareil avant d'être stockés",
-    vacation_reply_locked:
-      "Les réponses d'absence vous permettent d'envoyer des réponses automatiques lorsque vous êtes absent",
-    catch_all_locked:
-      "Le fourre-tout reçoit les e-mails envoyés à n'importe quelle adresse de votre domaine",
-    auto_forward_locked:
-      "Transférer automatiquement les e-mails entrants vers une autre adresse",
-    subscription_manager_locked:
-      "Gérez vos abonnements aux newsletters et désabonnez-vous en masse",
-    quiet_hours_locked:
-      "Désactivez les notifications pendant des heures précises pour rester concentré",
-    folder_lock_locked:
-      "Protégez les dossiers sensibles avec un mot de passe supplémentaire",
-    key_rotation_locked:
-      "Définissez des intervalles personnalisés pour la rotation automatique des clés de chiffrement",
-    receipt_tracking_locked:
-      "Extraire automatiquement les détails d'achat des e-mails de reçus",
-    add_security_key: "Ajouter une clé de sécurité",
-    addon_limit_one_active:
-      "Un seul module complémentaire peut être actif à la fois.",
-    alias_local_part_placeholder: "alias",
-    allowlist_tab: "Autorisés",
-    attachments_suffix: "pièce(s) jointe(s)",
-    auto_delete_spam_description:
-      "Supprimer automatiquement les spams après 30 jours.",
-    auto_forward_tab_label: "Transfert automatique",
-    billing_postal: "Code postal de facturation",
-    billing_postal_placeholder: "Code postal",
-    block_remote_css_description:
-      "Empêcher le chargement de feuilles de style externes.",
-    block_remote_css_label: "Bloquer les CSS distants",
-    strip_exif_on_compose_label: "Supprimer les métadonnées des images",
-    strip_exif_on_compose_description:
-      "Supprimer les métadonnées EXIF et autres des images avant l'envoi pour protéger votre emplacement et les informations de votre appareil",
-    error_reports_title: "Rapports d'erreur",
-    send_error_reports_label: "Envoyer les rapports d'erreur",
-    send_error_reports_description:
-      "Lorsqu'un problème survient, Aster Mail envoie un court rapport avec un code d'erreur, le nom de la fonctionnalité, la section de l'application où vous étiez, la version de l'application et votre plateforme. Les rapports n'incluent jamais vos messages, contacts, adresses e-mail ou mots de passe.",
-    account_protection_title: "Protection du compte",
-    account_protection_weak: "Faible",
-    account_protection_fair: "Passable",
-    account_protection_partial: "Partielle",
-    account_protection_strong: "Forte",
-    account_protection_hint_weak:
-      "Votre compte est à risque. Activez plus d'options de protection maintenant.",
-    account_protection_hint_fair:
-      "Votre compte a besoin de plus de protection.",
-    account_protection_hint_partial:
-      "Activez plus d'options pour une protection renforcée.",
-    account_protection_hint_strong: "Votre compte est bien protégé.",
-    account_security_percent_title:
-      "La sécurité de votre compte est de {{percent}} %",
-    account_security_review_subtitle:
-      "Veuillez vérifier régulièrement vos paramètres de sécurité et mettre à jour votre mot de passe.",
-    account_security_dismiss: "Ignorer",
-    account_security_review_cta: "Vérifier la sécurité",
-    account_security_dont_show_again: "Ne plus afficher",
-    protection_breakdown_title: "Détail de la protection",
-    security_center_recommended: "Actions recommandées",
-    security_center_protected: "Protégé",
-    security_center_all_clear: "Toutes les protections sont activées.",
-    security_center_protection_score: "Score de protection",
-    security_center_encryption_title: "Chiffrement de bout en bout",
-    security_center_encryption_detail:
-      "Vos e-mails, contacts et fichiers sont chiffrés sur votre appareil avant d'atteindre Aster.",
-    security_center_identity_key: "Clé d'identité",
-    criterion_two_factor: "Authentification à deux facteurs",
-    criterion_recovery_email: "E-mail de récupération vérifié",
-    criterion_auto_lock: "Verrouillage automatique",
-    criterion_login_alerts: "Alertes de connexion",
-    criterion_forward_secrecy: "Confidentialité persistante",
-    action_recommended: "Action recommandée",
-    two_step_verification_enabled_description:
-      "Votre compte nécessite un code de vérification en plus de votre mot de passe.",
-    two_step_verification_recommendation:
-      "Activez la vérification en deux étapes pour protéger votre compte même si votre mot de passe est volé.",
-    no_passkeys_recommendation:
-      "Ajoutez une clé d'accès pour une connexion plus rapide et plus sécurisée grâce à la biométrie ou au code PIN de votre appareil.",
-    password_weak_recommendation:
-      "Votre mot de passe pourrait être plus fort. Envisagez de le remplacer par un mot de passe plus long et plus unique.",
-    login_alerts_off_recommendation:
-      "Activez les alertes de connexion pour être averti chaque fois qu'un nouvel appareil se connecte à votre compte.",
-    block_remote_fonts_description:
-      "Empêcher le chargement de polices externes.",
-    block_remote_fonts_label: "Bloquer les polices distantes",
-    block_remote_images_description:
-      "Empêcher le chargement d'images externes.",
-    block_remote_images_label: "Bloquer les images distantes",
-    block_spy_pixels: "Bloquer les pixels espions",
-    block_spy_pixels_description:
-      "Empêcher le suivi par pixel caché dans les e-mails.",
-    block_tracking_links: "Bloquer les liens de suivi",
-    block_tracking_links_description:
-      "Nettoyer les paramètres de suivi des liens.",
-    blocked_tab: "Bloqués",
-    browser_on_os: "{{browser}} sur {{os}}",
-    card_cvc: "CVC",
-    card_expiry: "Date d'expiration",
-    card_number: "Numéro de carte",
-    cardholder_name: "Nom du titulaire",
-    cardholder_name_placeholder: "Prénom Nom",
-    cashapp_redirect_notice:
-      "Vous allez être redirigé vers Cash App pour approuver ce paiement. Revenez ici une fois le paiement approuvé pour terminer.",
-    catch_all_disabled: "Attrape-tout désactivé",
-    catch_all_enabled_toast: "Attrape-tout activé",
-    checkout_billing_email: "E-mail de facturation",
-    checkout_billing_postal: "Code postal de facturation",
-    checkout_card_cvc: "CVC",
-    checkout_card_expiry: "Date d'expiration",
-    checkout_card_number: "Numéro de carte",
-    checkout_cardholder_name: "Nom du titulaire",
-    checkout_iban: "IBAN",
-    checkout_method_card: "Carte bancaire",
-    checkout_method_cashapp: "Cash App",
-    checkout_method_crypto: "Cryptomonnaie",
-    checkout_method_sepa: "Virement SEPA",
-    checkout_method_wallet: "Portefeuille numérique",
-    checkout_pay_now: "Payer maintenant",
-    composing_and_replies: "Rédaction et réponses",
-    confirm_remove_key: "Supprimer cette clé de sécurité ?",
-    connect_modal_description:
-      "Connectez-vous à {{ provider }} pour importer vos e-mails dans Aster. Les serveurs d'Aster téléchargent vos messages depuis {{ provider }} et les chiffrent avant de les enregistrer.",
-    connect_modal_privacy_note:
-      "Aster demande uniquement l'accès nécessaire pour importer votre boîte de réception, et n'analyse ni ne vend jamais vos messages.",
-    connect_modal_title: "Connecter {{ provider }} à Aster",
-    connect_provider_name_google: "Gmail",
-    connect_provider_name_microsoft: "Outlook",
-    connect_provider_name_yahoo: "Yahoo",
-    connect_sign_in_google: "Se connecter avec Google",
-    connect_sign_in_microsoft: "Se connecter avec Microsoft",
-    connect_sign_in_yahoo: "Se connecter avec Yahoo",
-    connected_accounts_no_new_emails: "Aucun nouvel e-mail",
-    conversation_order: "Ordre des conversations",
-    conversation_order_description:
-      "Choisissez comment les messages sont triés dans les conversations.",
-    credit_task_earned: "Gagné",
-    credit_task_ios_hint_coming: "Bientôt disponible",
-    credit_task_ios_title: "Installer sur iOS",
-    credit_task_refer_cta: "Parrainer",
-    credit_task_refer_hint:
-      "Gagnez un pourcentage de chaque paiement de votre ami une fois qu'il s'abonne.",
-    credit_task_refer_title: "Parrainer un ami",
-    credit_type_install_android: "Installation Android",
-    credit_type_install_desktop: "Installation sur ordinateur",
-    credit_type_install_ios: "Installation iOS",
-    credit_type_refunded: "Remboursé",
-    credit_type_spent: "Dépensé",
-    credit_type_clawback: "Reprise",
-    credit_type_admin_removal: "Suppression",
-    credit_type_crypto_overpayment: "Trop-perçu",
-    credit_type_crypto_overpayment_reversal: "Annulation du trop-perçu",
-    credit_type_prepaid_switch_residual: "Changement de forfait",
-    credit_type_prepaid_switch_residual_reversal: "Annulation du changement",
-    credits_balance_label: "Solde de crédits",
-    credits_balance_note:
-      "Les crédits sont appliqués lors de votre prochain renouvellement.",
-    credits_shop_plans: "Voir les forfaits",
-    credits_subtitle: "Gagnez des crédits en parrainant des amis.",
-    credits_title: "Crédits",
-    crypto_cancelled_toast: "Paiement en crypto annulé",
-    crypto_modal_confirm: "Confirmer le paiement",
-    crypto_price_unavailable:
-      "Le tarif en crypto n'est pas disponible pour cette offre. Contactez le support.",
-    crypto_charged_in_usd: "Facturé en USD.",
-    crypto_native_continue: "Continuer",
-    crypto_native_choose_method: "Choisissez votre mode de paiement",
-    crypto_native_loading_coins: "Chargement des options de paiement...",
-    crypto_native_on_chain: "sur {{chain}}",
-    crypto_native_recommended: "Recommandé",
-    crypto_native_resume_selected: "Sélectionné",
-    crypto_native_status_underpaid: "Partiellement payé",
-    crypto_native_what_happens: "Progression du paiement",
-    crypto_native_stripe_option: "Payer en stablecoin",
-    crypto_native_stripe_desc:
-      "USDC et autres stablecoins via notre prestataire de paiement",
-    crypto_native_too_many_open:
-      "Vous avez trop de factures crypto en cours. Terminez-en une ou annulez-la d'abord.",
-    crypto_native_daily_limit:
-      "Vous avez créé trop de factures crypto aujourd'hui. Veuillez réessayer plus tard.",
-    crypto_native_invoice_title: "Payer en {{coin}}",
-    crypto_native_awaiting_body:
-      "Envoyez le montant exact à l'adresse ci-dessous. Cette page se mettra à jour automatiquement.",
-    crypto_native_received_title: "Paiement reçu",
-    crypto_native_received_body:
-      "Le montant total a été reçu et est en cours de traitement. Aucun paiement supplémentaire n'est nécessaire.",
-    crypto_native_send_exactly: "Envoyez exactement",
-    crypto_native_send_remaining: "Envoyez le montant restant",
-    crypto_native_to_address: "À cette adresse",
-    crypto_native_open_wallet: "Ouvrir dans le portefeuille",
-    crypto_native_status_processing: "Traitement en cours",
-    crypto_native_hint_processing:
-      "Ce paiement est en cours de traitement. Cette page se met à jour toute seule, vous n'avez rien à faire.",
-    crypto_native_copy_invoice_ref: "Copier la référence de la facture",
-    crypto_native_no_wallet_handler:
-      "Aucune application de portefeuille ne s'est ouverte. Copiez l'adresse et collez-la dans votre portefeuille.",
-    crypto_native_copied: "Copié dans le presse-papiers",
-    crypto_native_network_warning:
-      "N'envoyez que des {{coin}} sur le réseau {{chain}}. Envoyer un autre actif ou utiliser un autre réseau entraînera la perte des fonds.",
-    crypto_native_usd_value_label: "Montant dû",
-    crypto_native_usd_total_label: "Total de la facture",
-    crypto_native_rate_locked:
-      "Votre taux est bloqué jusqu'à l'expiration de cette facture.",
-    crypto_native_expires_in: "Expire dans {{time}}",
-    crypto_native_status_awaiting: "En attente du paiement",
-    crypto_native_status_detected: "Paiement détecté",
-    crypto_native_status_confirming: "Confirmation ({{current}}/{{required}})",
-    crypto_native_status_confirming_short: "Confirmation",
-    crypto_native_status_credited: "Paiement reçu",
-    crypto_native_underpaid_body:
-      "Nous avons reçu {{received}} sur {{expected}} {{coin}}. Envoyez les {{remaining}} {{coin}} restants à la même adresse pour finaliser cette facture.",
-    crypto_native_manual_review: "En cours d'examen",
-    crypto_native_manual_review_body:
-      "Votre paiement nécessite une vérification manuelle rapide. Nous créditerons votre compte sous peu.",
-    crypto_native_transaction: "Transaction",
-    crypto_native_refund_notice:
-      "Si vous envoyez plus que le montant dû, le surplus est versé sur le solde de votre compte Aster en dollars américains.",
-    crypto_native_cancel_invoice: "Annuler cette facture",
-    crypto_native_cancel_failed: "Impossible d'annuler cette facture.",
-    crypto_native_cancel_has_payment:
-      "Un paiement a déjà été reçu pour cette facture, elle ne peut donc plus être annulée.",
-    crypto_native_paid_title: "Tout est prêt",
-    crypto_native_paid_body: "Votre offre est maintenant active. Merci !",
-    crypto_native_paid_body_addon:
-      "Votre option de stockage est maintenant active. Merci !",
-    crypto_native_go_to_inbox: "Aller à la boîte de réception",
-    crypto_native_view_billing: "Retour à la facturation",
-    crypto_native_invoice_cancelled: "Facture annulée",
-    crypto_native_expired_title: "Cette facture a expiré",
-    crypto_native_expired_body:
-      "Les taux évoluent, cette fenêtre de paiement est donc close. Lancez un nouveau paiement pour continuer.",
-    crypto_native_cancelled_body:
-      "Ce paiement a été annulé. Rien n'a été débité. Vous pouvez lancer un nouveau paiement quand vous le souhaitez.",
-    crypto_native_start_new_payment: "Lancer un nouveau paiement",
-    crypto_native_check_now: "Vérifier maintenant",
-    crypto_native_checking: "Vérification",
-    crypto_native_check_no_change:
-      "Nous n'avons pas encore vu votre paiement, mais nous continuons à surveiller.",
-    crypto_native_check_updated: "Statut du paiement mis à jour : {{status}}",
-    crypto_native_check_failed:
-      "Le réseau est injoignable. Votre paiement n'est pas affecté. Réessayez dans un instant.",
-    crypto_native_last_checked: "Dernière vérification à {{time}}",
-    crypto_native_copy_amount: "Copier le montant",
-    crypto_native_copy_address: "Copier l'adresse",
-    crypto_native_verify_address:
-      "Avant d'envoyer, comparez l'adresse affichée dans votre portefeuille avec celle indiquée ici. Seule cette adresse est surveillée pour votre commande.",
-    crypto_native_fee_headroom:
-      "Si votre portefeuille prélève les frais de réseau sur le montant saisi, ajoutez un peu plus pour que le montant complet arrive.",
-    crypto_native_network_only:
-      "Envoyez uniquement des {{coin}} sur le réseau {{chain}}",
-    crypto_native_tip_unrecoverable:
-      "Les fonds envoyés sur un autre réseau sont irrécupérables.",
-    crypto_native_tip_check_address:
-      "Vérifiez l'adresse dans votre portefeuille avant l'envoi.",
-    crypto_native_tip_fee:
-      "Si votre portefeuille déduit les frais du montant, envoyez un peu plus.",
-    crypto_native_expired_do_not_send:
-      "N'envoyez rien à l'adresse de cette facture. Les fonds envoyés maintenant devront faire l'objet d'une vérification manuelle avant d'être crédités.",
-    crypto_native_not_found: "Nous n'avons pas trouvé cette facture",
-    crypto_native_unavailable: "Impossible de charger le paiement",
-    crypto_native_unavailable_body:
-      "Nous n'avons pas pu joindre le serveur. Vérifiez votre connexion et réessayez. Votre paiement n'est pas affecté.",
-    crypto_native_pending_banner:
-      "Vous avez un paiement en cryptomonnaie en cours",
-    crypto_native_pending_banner_action: "Reprendre le paiement",
-    crypto_native_pending_banner_multi:
-      "Vous avez {{count}} paiements en cryptomonnaie en cours",
-    crypto_native_back_hint:
-      "Cette facture est toujours ouverte. Vous pouvez la reprendre depuis Facturation à tout moment.",
-    crypto_native_scan_hint: "Scannez avec votre application de portefeuille",
-    crypto_native_scan_hint_address_only:
-      "Scannez avec votre application de portefeuille, puis saisissez {{amount}} manuellement",
-    crypto_native_network_label: "Réseau",
-    crypto_native_confirmations_label: "Confirmations",
-    crypto_native_confirmations_value: "{{current}} sur {{required}}",
-    crypto_native_received_label: "Reçu jusqu'ici",
-    crypto_native_invoice_ref_label: "Facture",
-    crypto_native_paying_with_label: "Paiement en",
-    crypto_native_cancel_confirm_title: "Annuler cette facture ?",
-    crypto_native_cancel_confirm_body:
-      "L'adresse de paiement ne sera plus surveillée. N'y envoyez pas de fonds après l'annulation. Vous pouvez démarrer un nouveau paiement à tout moment.",
-    crypto_native_hint_awaiting:
-      "Nous surveillons le réseau automatiquement pour votre transaction.",
-    crypto_native_hint_detected:
-      "Votre transaction a atteint le réseau et attend d'être incluse dans un bloc.",
-    crypto_native_hint_confirming:
-      "En attente des confirmations du réseau. Votre offre s'active dès qu'elles sont terminées.",
-    crypto_native_hint_confirming_addon:
-      "En attente des confirmations du réseau. Votre option de stockage s’active dès qu’elles sont terminées.",
-    crypto_native_hint_credited: "Confirmé. Votre offre est active.",
-    crypto_native_hint_credited_addon:
-      "Confirmé. Votre option de stockage est active.",
-    crypto_native_time_remaining: "Temps restant",
-    crypto_native_expiring_soon:
-      "Moins de 5 minutes restantes. Si ce délai expire avant l'arrivée de votre paiement, vous pouvez en démarrer un nouveau au taux actuel.",
-    crypto_native_hint_underpaid:
-      "Envoyez le montant restant indiqué ci-dessus à la même adresse pour finaliser ce paiement.",
-    crypto_native_hint_manual_review:
-      "Notre équipe examine ce paiement. Aucune action de votre part n'est nécessaire.",
-    crypto_native_connection_lost:
-      "Connexion perdue. Nouvelle tentative automatique.",
-    crypto_native_coins_unavailable:
-      "Les options de paiement en cryptomonnaie n'ont pas pu être chargées.",
-    crypto_native_copy_tx_hash: "Copier le hash de la transaction",
-    crypto_native_expiry_progress:
-      "Temps restant avant l'expiration de cette facture",
-    crypto_native_confirmations_progress: "Confirmations réseau",
-    crypto_modal_price: "Montant : {{amount}}",
-    crypto_summary_plan: "Offre",
-    crypto_summary_addon: "Option",
-    crypto_summary_length: "Durée",
-    crypto_modal_title: "Paiement en cryptomonnaie",
-    crypto_no_renew_notice: "Ce forfait ne se renouvelle pas automatiquement.",
-    special_offer_crypto_one_payment:
-      "La réduction de {{percent}} % s'applique uniquement à ce paiement. Les paiements en cryptomonnaie suivants sont au prix normal. Pour en profiter pendant un an, choisissez 12 mois.",
-    crypto_paid_until: "Payé jusqu'au {{date}} (crypto)",
-    card_declined_title: "Votre dernier paiement par carte n'a pas abouti",
-    card_declined_insufficient_funds:
-      "Votre banque a refusé le paiement, car le compte n'avait pas assez de fonds. Essayez une autre carte ou payez en crypto ci-dessous.",
-    card_declined_expired_card:
-      "Votre carte a expiré. Utilisez une carte dont la date d'expiration est valide ou payez en crypto ci-dessous.",
-    card_declined_card_details:
-      "Une des informations de la carte ne correspond pas. Vérifiez le numéro, la date d'expiration et le code de sécurité, ou payez en crypto ci-dessous.",
-    card_declined_card_not_supported:
-      "Votre banque ne prend pas en charge ce paiement. Beaucoup de cartes prépayées ne peuvent pas servir à un abonnement. Essayez une carte de débit ou de crédit, ou payez en crypto ci-dessous.",
-    card_declined_contact_bank:
-      "Votre banque a refusé le paiement sans nous en donner la raison. Contactez votre banque ou payez en crypto ci-dessous.",
-    crypto_pay_button: "Payer avec de la crypto",
-    crypto_pay_now: "Payer maintenant en crypto",
-    crypto_renew_link: "Renouveler",
-    crypto_select_term:
-      "Sélectionnez une durée. Vous êtes débité une seule fois en USDC et votre forfait reste actif jusqu'à la fin de la durée. Aucun renouvellement automatique.",
-    crypto_success_toast: "Paiement en crypto confirmé",
-    crypto_term_12mo: "12 mois",
-    crypto_term_1mo: "1 mois",
-    crypto_term_24mo: "24 mois",
-    crypto_term_3mo: "3 mois",
-    crypto_term_6mo: "6 mois",
-    custom_domains_suffix: "domaine(s) personnalisé(s)",
-    delete_domain_cooldown:
-      "Vous devez attendre avant de supprimer ce domaine.",
-    delete_domain_warning:
-      "Toutes les adresses de ce domaine cesseront de recevoir des e-mails dès que vous le supprimerez, et cette action est irréversible.",
-    desktop_bridge_description:
-      "Utilisez Aster avec Thunderbird, Apple Mail, Outlook ou tout client IMAP/JMAP. Aster Bridge s'exécute en local et met votre boîte aux lettres déchiffrée à disposition de votre client préféré.",
-    desktop_bridge_install_hint:
-      "Aster Bridge doit être installé et en cours d'exécution. Téléchargez-le depuis Paramètres > Bridge.",
-    desktop_bridge_not_opened:
-      "Aster Bridge ne s'est pas ouvert. Vérifiez qu'il est installé et en cours d'exécution, ou téléchargez-le depuis Paramètres > Bridge.",
-    desktop_bridge_opening: "Ouverture d'Aster Bridge...",
-    desktop_bridge_set_up: "Configurer {{ client }}",
-    bridge: "Bridge",
-    bridge_description:
-      "Connectez Aster à n’importe quel client de messagerie IMAP ou SMTP",
-    bridge_download_windows: "Télécharger pour Windows",
-    bridge_download_msi: "MSI",
-    bridge_app_name: "Aster Bridge",
-    bridge_windows_name: "Windows",
-    bridge_windows_desc:
-      "Téléchargez le programme d’installation et lancez Aster Bridge sur votre ordinateur Windows.",
-    bridge_linux_name: "Linux",
-    bridge_linux_desc:
-      "Paquets AppImage, .deb et .rpm disponibles pour les principales distributions.",
-    bridge_linux_cta: "Télécharger l’AppImage",
-    bridge_linux_deb_link: ".deb",
-    bridge_linux_rpm_link: ".rpm",
-    bridge_linux_pacman_link: "Arch Linux",
-    bridge_linux_appimage_arm64_link: "AppImage (ARM64)",
-    bridge_linux_deb_arm64_link: ".deb (ARM64)",
-    bridge_linux_rpm_arm64_link: ".rpm (ARM64)",
-    bridge_other_formats: "Autres formats",
-    bridge_arch_x64: "x86-64",
-    bridge_arch_arm64: "ARM64",
-    bridge_format_msi_desc:
-      "Pour les installations gérées par stratégie de groupe",
-    bridge_format_appimage_desc: "Fonctionne sur la plupart des distributions",
-    bridge_format_deb_desc: "Debian, Ubuntu et dérivées",
-    bridge_format_rpm_desc: "Fedora, RHEL et openSUSE",
-    bridge_format_pacman_desc: "Arch Linux et dérivées",
-    bridge_download_started: "Téléchargement démarré",
-    bridge_download_failed: "Le téléchargement n'a pas démarré. Réessaie.",
-    bridge_support_help_desc:
-      "Guides de configuration et réponses aux questions fréquentes",
-    bridge_support_discord_desc:
-      "Pose tes questions à l'équipe et aux autres personnes qui utilisent Aster",
-    bridge_support_reddit_desc:
-      "Suis les annonces et participe aux discussions",
-    bridge_support_github_desc:
-      "Consulte le code source et signale un problème",
-    bridge_all_platforms: "Toutes les plateformes",
-    bridge_upgrade_benefit_clients:
-      "Compatible avec Apple Mail, Thunderbird et Outlook",
-    bridge_upgrade_benefit_local:
-      "Fonctionne en local, vos messages restent chiffrés",
-    bridge_upgrade_benefit_platforms: "Disponible sur Windows, macOS et Linux",
-    bridge_upgrade_benefit_cli:
-      "Inclut une version en ligne de commande pour les serveurs",
-    bridge_cli_download: "Télécharger",
-    bridge_cli_install_hint:
-      "Téléchargez l'archive correspondant à votre plateforme, extrayez-la, puis déplacez le binaire dans votre PATH.",
-    bridge_cli_install_hint_windows:
-      "Téléchargez l'archive, extrayez-la, puis ajoutez le dossier à votre PATH.",
-    bridge_cli_copy_command: "Copier les commandes d'installation",
-    bridge_cli_docs_link: "Lire le guide de la ligne de commande",
-    bridge_cli_name: "Ligne de commande",
-    bridge_cli_desc:
-      "Exécute les mêmes serveurs sans fenêtre, sur un serveur ou via SSH.",
-    bridge_cli_windows_link: "Windows",
-    bridge_cli_macos_link: "macOS",
-    bridge_cli_linux_link: "Linux (x86-64)",
-    bridge_cli_linux_arm64_link: "Linux (ARM64)",
-    bridge_macos_name: "macOS",
-    bridge_macos_desc:
-      "Téléchargez le DMG universel pour les Mac Apple Silicon et Intel.",
-    bridge_macos_cta: "Télécharger pour macOS",
-    bridge_coming_soon: "Bientôt disponible",
-    bridge_info_link: "En savoir plus",
-    bridge_popover_description:
-      "Un proxy local léger qui s'exécute sur votre bureau. Il déchiffre votre boîte aux lettres et la sert via IMAP et SMTP standard afin que n'importe quel client de messagerie puisse s'y connecter.",
-    bridge_installations: "Installations connectées",
-    bridge_installations_description:
-      "Chaque entrée est une application Bridge associée à votre compte. La révoquer déconnecte tous les clients de messagerie utilisant cette installation.",
-    bridge_installations_empty: "Aucune installation Bridge connectée.",
-    bridge_revoke_title: "Révoquer l'installation ?",
-    bridge_revoke_message:
-      "Cela déconnectera {{ name }} et tous les clients de messagerie qui l'utilisent. Vous pouvez vous reconnecter en associant Bridge à nouveau.",
-    bridge_revoke_all_message:
-      "Cela déconnectera toutes les installations Bridge et tous les clients de messagerie qui les utilisent.",
-    bridge_active_now: "Actuellement actif",
-    bridge_support_title: "Besoin d'aide ?",
-    bridge_support_description:
-      "Obtenez de l'aide pour configurer Aster Bridge avec votre client de messagerie.",
-    bridge_support_help: "Centre d'aide",
-    bridge_support_discord: "Communauté Discord",
-    bridge_support_x: "Suivre sur X",
-    bridge_support_github: "GitHub",
-    bridge_support_reddit: "Reddit",
-    desktop_bridge_title: "Bridge de bureau",
-    desktop_bridge_upgrade_cta: "Mettre à niveau",
-    desktop_bridge_upgrade_description:
-      "Le bridge de bureau est disponible avec les forfaits supérieurs.",
-    desktop_bridge_upgrade_title: "Bridge de bureau - Mise à niveau requise",
-    dev_active_count: "Actif : {{count}}",
-    dev_checking: "Vérification...",
-    dev_databases_count_one: "{{count}} base de données",
-    dev_databases_count_other: "{{count}} bases de données",
-    dev_days_ago: "Il y a {{count}} jour(s)",
-    dev_encryption_label: "Chiffrement",
-    dev_hours_ago: "Il y a {{count}} heure(s)",
-    dev_key_exchange_label: "Échange de clés",
-    dev_keys_count: "{{count}} clé(s)",
-    dev_keys_count_one: "{{count}} clé",
-    dev_less_than_one_hour: "Moins d'une heure",
-    dev_loaded_ago: "Chargé il y a {{time}}",
-    dev_minutes_ago: "Il y a {{count}} minute(s)",
-    dev_none: "Aucun",
-    dev_none_registered: "Aucun enregistré",
-    dev_password_kdf_label: "KDF du mot de passe",
-    dev_seconds_ago: "Il y a {{count}} seconde(s)",
-    dev_signatures_label: "Signatures",
-    dev_unavailable: "Indisponible",
-    dev_unknown: "Inconnu",
-    dev_unregistered: "Non enregistré",
-    dev_unsupported: "Non pris en charge",
-    disconnect_button: "Déconnecter",
-    disconnect_confirm:
-      "Voulez-vous vraiment déconnecter ce compte ? Tous les e-mails synchronisés depuis ce compte resteront dans votre boîte de réception, sauf si vous choisissez de les supprimer.",
-    disconnect_delete_messages_label: "Supprimer les messages importés",
-    disconnect_delete_messages_label_count:
-      "Supprimer aussi ses {{ count }} e-mails importés",
-    disconnect_delete_messages_label_count_one:
-      "Supprimer aussi son {{ count }} e-mail importé",
-    disconnect_success: "Compte déconnecté",
-    disconnect_deleted_success:
-      "Compte déconnecté, {{ count }} e-mails supprimés",
-    disconnect_deleted_success_one:
-      "Compte déconnecté, {{ count }} e-mail supprimé",
-    disconnect_title: "Déconnecter le compte",
-    discount_first_month: "Premier mois à prix réduit",
-    discount_first_year: "Première année à prix réduit",
-    dkim_rotated:
-      "Clé DKIM renouvelée. Ajoutez le nouvel enregistrement DNS ci-dessous auprès de votre registraire.",
-    dkim_rotated_warning_body:
-      "Le renouvellement change le sélecteur, donc le nom d'hôte ci-dessous est différent de celui de votre ancien enregistrement DKIM. Créez un nouvel enregistrement TXT sur cet hôte. Ne modifiez pas l'ancien enregistrement. Conservez-le jusqu'à la réussite de la vérification, puis vous pourrez le supprimer.",
-    dkim_rotated_warning_title: "Renouvellement DKIM requis",
-    domain_pending_hint: "La vérification DNS peut prendre jusqu'à 48 heures.",
-    domain_placeholder: "exemple.com",
-    downgrade_scheduled: "Rétrogradation planifiée",
-    email_aliases_suffix: "alias e-mail",
-    email_label: "E-mail",
-    encrypted_storage_suffix: "de stockage chiffré",
-    error_tip_dkim:
-      "Vérifiez votre enregistrement DKIM dans les paramètres DNS.",
-    error_tip_dmarc:
-      "Certains fournisseurs DNS ajoutent votre domaine automatiquement. Saisissez uniquement _dmarc comme hôte, et non _dmarc.votredomaine.com.",
+    bulk_unsubscribe: "Désabonnement en masse",
+    senders_unsubscribed: "{{ count }} expéditeurs désabonnés",
+    senders_unsubscribed_one: "{{ count }} expéditeur désabonné",
+    opened_in_browser:
+      "{{ count }} archivé(s) - confirmation manuelle peut être nécessaire",
+    could_not_unsubscribe: "{{ count }} n'ont pas pu être désabonnés",
+    some_messages_not_archived: "Certains messages n'ont pas été archivés",
+    unsubscribing: "Désabonnement en cours...",
+    scanning: "Analyse en cours...",
+    all_clear: "Tout est bon",
+    no_subscriptions_found: "Aucun abonnement trouvé",
+    instructions_for_provider: "Instructions pour {{provider}}",
+    record_not_detected:
+      "Nous n'avons pas encore trouvé cet enregistrement DNS. Les modifications peuvent prendre quelques minutes à se propager, revenez vérifier d'ici peu.",
+    error_tip_txt: "Vérifiez votre enregistrement TXT de vérification.",
     error_tip_mx:
       "L'enregistrement MX doit avoir la priorité 10 et pointer vers le serveur de messagerie indiqué ci-dessus.",
     error_tip_spf:
       "Si un enregistrement SPF existe déjà, fusionnez-le avec celui ci-dessus. Deux enregistrements SPF s'annulent mutuellement.",
-    error_tip_txt: "Vérifiez votre enregistrement TXT de vérification.",
-    export: "Exporter",
-    export_cancel: "Annuler l'exportation",
-    export_complete_bytes: "{{bytes}} exportés",
-    export_complete_errors: "{{count}} message(s) n'ont pas pu être exportés.",
-    export_complete_skipped_undecryptable:
-      "{{ count }} message(s) n'ont pas pu être déchiffrés et ne figurent pas dans cette archive.",
-    export_complete_skipped_attachments:
-      "{{ count }} pièce(s) jointe(s) n'ont pas pu être déchiffrées et ne figurent pas dans cette archive.",
-    export_complete_errors_in_mbox_hint: "Certains messages ont été ignorés.",
-    export_complete_location: "Enregistre dans : {{location}}",
-    export_cancelled_partial_saved:
-      "Exportation annulée. Fichier partiel conservé à {{ location }}.",
-    export_complete_summary:
-      "{{ count }} message(s) exporté(s) sur {{ total }}.",
-    export_description: "Exportez vos e-mails, contacts et paramètres.",
-    export_destination_chosen: "Enregistrement vers : {{ location }}",
-    export_destination_fallback_notice:
-      "L'exportation sera enregistrée dans votre dossier Téléchargements.",
-    export_destination_pick_file: "Choisir un fichier",
-    export_destination_pick_folder: "Choisir un dossier",
-    export_error_no_messages_match: "Aucun message ne correspond aux critères.",
-    export_error_no_vault: "Coffre-fort non disponible",
-    export_error_write_partial:
-      "L'exportation s'est arrêtée avant la fin. Votre fichier contient les messages exportés jusqu'ici.",
-    export_error_write_fatal:
-      "Impossible d'écrire dans la destination choisie. L'exportation a été arrêtée.",
-    export_format_eml_hint:
-      "Un fichier .eml par message dans le dossier de votre choix. Chaque fichier est un message conforme à la norme RFC 5322, avec les pièces jointes intégrées.",
-    export_format_eml_name: "Fichiers EML",
-    export_format_mbox_hint:
-      "Compatible avec la plupart des clients de messagerie",
-    export_format_mbox_name: "Format MBOX",
-    export_progress_bytes_written: "{{bytes}} écrits",
-    export_progress_working: "Préparation de votre exportation.",
-    export_progress_current_folder: "Dossier actuel : {{folder}}",
-    export_progress_eta: "Environ {{duration}} restant",
-    export_progress_messages: "{{processed}} sur {{total}} messages",
-    export_rate_limited_paused: "Exportation suspendue - limite atteinte",
-    export_reauth_failed: "Vérification échouée",
-    export_step_verify_title: "Vérifiez votre identité",
-    export_verify_description:
-      "Confirmez le mot de passe de votre compte avant de préparer cet export.",
-    export_verify_submit: "Vérifier",
-    export_security_section_title: "Vérification requise",
-    export_security_password_row_title: "Mot de passe du compte et 2FA",
-    export_security_password_row_body:
-      "Vous confirmerez votre mot de passe, et votre code d'authentification si la 2FA est activée, avant chaque export.",
-    export_security_vault_row_title: "Phrase secrète du coffre de chiffrement",
-    export_security_vault_row_body:
-      "Votre phrase secrète locale du coffre confirme cet appareil avant que le courrier ne soit déchiffré pour l'export.",
-    export_security_vault_row_help:
-      "Il s'agit de la phrase secrète du coffre local de cet appareil, pas de votre mot de passe de compte. Elle déverrouille vos clés de chiffrement uniquement sur cet appareil.",
-    export_security_required_badge: "Requis",
-    export_reauth_prompt: "Entrez votre mot de passe pour continuer",
-    export_reauth_submit: "Vérifier",
-    export_scope_contacts_body:
-      "Carnet d'adresses exporté au format vCard 4.0 (importable dans Apple, Google, Thunderbird, etc.) et en JSON complet.",
-    export_scope_mail_help:
-      "MBOX regroupe tous les messages dans un seul fichier ; .EML enregistre chaque message séparément. Les deux formats fonctionnent avec la plupart des clients de messagerie de bureau.",
-    export_scope_contacts_title: "Contacts",
-    export_scope_date_range: "Plage de dates",
-    export_scope_date_from: "Du",
-    export_scope_date_to: "Au",
-    export_scope_empty_warning: "Aucun élément sélectionné pour l'exportation.",
-    export_scope_folders_label: "Dossiers",
-    export_scope_labels_label: "Étiquettes",
-    export_scope_mail_body:
-      "Tous vos messages et pièces jointes au format standard mbox ou .eml.",
-    export_scope_mail_title: "E-mails",
-    export_scope_preset_all: "Tout",
-    export_scope_preset_custom: "Personnalisé",
-    export_scope_settings_body:
-      "Alias, signatures, modèles, règles de messagerie, expéditeurs bloqués et autorisés, dossiers et autres données du compte.",
-    export_scope_contacts_help:
-      "vCard 4.0 est le format de contact universel importé directement par la plupart des applications. Le fichier JSON supplémentaire conserve les champs que vCard ne peut pas stocker.",
-    export_scope_settings_title: "Paramètres",
-    export_start_button: "Démarrer l'exportation",
-    export_step_complete_title: "Exportation terminée",
-    export_step_incomplete_title: "L'exportation ne s'est pas terminée",
-    export_incomplete_summary:
-      "{{ count }} messages sur {{ total }} ont été exportés avant l'arrêt de l'exportation.",
-    export_progress_messages_unknown_total: "{{processed}} messages exportés",
-    export_complete_summary_unknown_total:
-      "{{ count }} messages ont été exportés.",
-    export_incomplete_summary_unknown_total:
-      "{{ count }} messages ont été exportés avant l'arrêt de l'exportation.",
-    export_incomplete_partial_saved:
-      "Votre fichier contient les messages exportés jusqu'ici.",
-    export_complete_data_only: "Votre exportation est prête.",
-    export_step_destination_title: "Destination",
-    export_step_format_title: "Format d'exportation",
-    export_step_progress_title: "Exportation en cours",
-    export_step_reauth_title: "Vérification requise",
-    export_step_scope_title: "Que souhaitez-vous exporter ?",
-    export_title: "Exporter vos données",
-    export_warning_body:
-      "Le fichier exporté contiendra vos messages sous forme non chiffrée. Tout ce qui lit les fichiers de cet ordinateur, y compris la synchronisation cloud (OneDrive, iCloud, Dropbox), pourra le lire. Enregistrez-le dans un emplacement non synchronisé.",
-    export_warning_confirm: "Continuer",
-    export_warning_title: "Avant d'exporter",
-    external_accounts_tab: "Comptes externes",
-    f_auto_forward: "Transfert automatique",
-    f_e2ee: "Chiffrement de bout en bout",
-    f_folder_lock: "Verrouillage de dossier",
-    f_tracker_protection_long: "Protection contre le suivi",
-    f_zero_knowledge: "Connaissance nulle",
+    error_tip_dkim:
+      "Vérifiez votre enregistrement DKIM dans les paramètres DNS.",
+    error_tip_dmarc:
+      "Certains fournisseurs DNS ajoutent votre domaine automatiquement. Saisissez uniquement _dmarc comme hôte, et non _dmarc.votredomaine.com.",
+    verify_all_records: "Vérifier tous les enregistrements",
+    need_help_link: "Besoin d'aide ?",
+    catch_all_enabled_toast: "Attrape-tout activé",
+    catch_all_disabled: "Attrape-tout désactivé",
+    rotate_dkim_key: "Renouveler la clé DKIM",
+    rotate_dkim_description:
+      "Générez une nouvelle clé de signature DKIM. Cela crée un nouvel enregistrement DNS sur un nouveau nom d'hôte, que vous devez publier auprès de votre registraire.",
+    rotate_label: "Renouveler",
+    rotate_dkim_description_managed:
+      "Générez une nouvelle clé de signature DKIM. Aster Mail met à jour l'enregistrement DNS pour vous.",
+    rotate_dkim_confirm_title: "Renouveler la clé DKIM ?",
+    rotate_dkim_confirm_managed:
+      "Aster Mail crée une nouvelle clé DKIM pour {{domain}} et met à jour son enregistrement DNS pour vous. Vous n'avez rien à modifier.",
+    rotate_dkim_confirm_manual:
+      "Aster Mail crée une nouvelle clé DKIM pour {{domain}} et signe immédiatement vos e-mails avec elle. Ajoutez le nouvel enregistrement TXT chez votre fournisseur DNS. Tant qu'il n'est pas publié, les vérifications DKIM des e-mails que vous envoyez peuvent échouer.",
+    dkim_rotated_auto_published:
+      "Clé DKIM renouvelée. Aster Mail a mis à jour l'enregistrement DNS pour vous.",
+    dkim_rotated:
+      "Clé DKIM renouvelée. Ajoutez le nouvel enregistrement DNS ci-dessous auprès de votre registraire.",
+    dkim_rotated_warning_title: "Renouvellement DKIM requis",
+    dkim_rotated_warning_body:
+      "Le renouvellement change le sélecteur, donc le nom d'hôte ci-dessous est différent de celui de votre ancien enregistrement DKIM. Créez un nouvel enregistrement TXT sur cet hôte. Ne modifiez pas l'ancien enregistrement. Conservez-le jusqu'à la réussite de la vérification, puis vous pourrez le supprimer.",
+    view_dns_records: "Voir les enregistrements DNS",
+    delete_domain_warning:
+      "Toutes les adresses de ce domaine cesseront de recevoir des e-mails dès que vous le supprimerez, et cette action est irréversible.",
+    delete_domain_cooldown:
+      "Vous devez attendre avant de supprimer ce domaine.",
+    provider_cf_login: "Connectez-vous à Cloudflare",
+    provider_cf_select_domain: "Sélectionnez votre domaine",
+    provider_cf_add_record: "Ajoutez l'enregistrement DNS",
+    provider_cf_save: "Enregistrez les modifications",
+    provider_cf_add_mx:
+      "Cliquez sur Add Record, sélectionnez MX, définissez la priorité et collez les valeurs ci-dessous",
+    provider_cf_add_txt_record: "Ajoutez l'enregistrement TXT",
+    provider_gd_login: "Connectez-vous à GoDaddy",
+    provider_gd_manage_dns:
+      "Accédez à My Products > votre domaine > DNS > Manage",
+    provider_gd_add_record: "Ajoutez l'enregistrement DNS",
+    provider_gd_save: "Enregistrez les modifications",
+    provider_gd_add_mx:
+      "Cliquez sur Add, sélectionnez MX, définissez la priorité et saisissez les valeurs ci-dessous",
+    provider_gd_add_txt: "Ajoutez l'enregistrement TXT",
+    provider_nc_login: "Connectez-vous à Namecheap",
+    provider_nc_advanced_dns: "Accédez au DNS avancé",
+    provider_nc_add_record: "Ajoutez l'enregistrement DNS",
+    provider_nc_save: "Enregistrez les modifications",
+    provider_nc_add_mx:
+      "Cliquez sur Add New Record, sélectionnez MX, définissez la priorité et saisissez les valeurs ci-dessous",
+    provider_nc_add_txt: "Ajoutez l'enregistrement TXT",
+    vacation_reply_count_one: "{{count}} réponse envoyée",
+    vacation_reply_count_other: "{{count}} réponses envoyées",
+    vacation_reply_last: "Dernière réponse : {{date}}",
+    dev_unknown: "Inconnu",
+    dev_unavailable: "Indisponible",
+    dev_unsupported: "Non pris en charge",
+    dev_none_registered: "Aucun enregistré",
+    dev_unregistered: "Non enregistré",
+    dev_checking: "Vérification...",
+    dev_none: "Aucun",
+    dev_less_than_one_hour: "Moins d'une heure",
+    dev_loaded_ago: "Chargé il y a {{time}}",
+    dev_active_count: "Actif : {{count}}",
+    dev_databases_count_one: "{{count}} base de données",
+    dev_databases_count_other: "{{count}} bases de données",
+    dev_keys_count: "{{count}} clé(s)",
+    dev_keys_count_one: "{{count}} clé",
+    dev_seconds_ago: "Il y a {{count}} seconde(s)",
+    dev_minutes_ago: "Il y a {{count}} minute(s)",
+    dev_hours_ago: "Il y a {{count}} heure(s)",
+    dev_days_ago: "Il y a {{count}} jour(s)",
+    dev_encryption_label: "Chiffrement",
+    dev_key_exchange_label: "Échange de clés",
+    dev_signatures_label: "Signatures",
+    dev_password_kdf_label: "KDF du mot de passe",
+    select_color: "Selectionner la couleur {{name}}",
     failed_create_import_job:
       "Impossible de lancer votre importation. Réessayez. Vos e-mails existants sont en sécurité.",
-    failed_to_load_allowlist: "Réessayez.",
-    failed_to_load_blocklist: "Réessayez.",
-    feature_tracker_protection: "Protection contre le suivi",
+    ghost_aliases_title: "Alias fantômes",
+    ghost_aliases_info:
+      "Les alias éphémères sont temporaires et expirent automatiquement. Utilisez-les pour des inscriptions ponctuelles ou partout où vous ne voulez pas d'adresse permanente. Ils disparaissent d'eux-mêmes - aucun nettoyage nécessaire.",
+    ghost_aliases_this_month: "{{ count }} ce mois-ci",
+    ghost_aliases_usage_tip: "{{current}} alias fantômes utilisés sur {{max}}",
+    ghost_aliases_description:
+      "Des alias temporaires qui expirent automatiquement.",
+    ghost_aliases_empty:
+      "Aucun alias fantôme pour l'instant. Utilisez le mode fantôme lors de la rédaction pour en créer un.",
     ghost_alias_active: "Actif",
+    ghost_alias_expires_in: "Expire dans {{days}} jour(s)",
+    ghost_alias_extend: "Prolonger",
     ghost_alias_expire_now: "Faire expirer maintenant",
+    ghost_alias_expired_grace: "Expiré - période de grâce",
+    ghost_alias_grace_until: "Période de grâce jusqu'au {{date}}",
+    ghost_aliases_compose_cta: "Composer en Mode Fantôme",
     ghost_alias_max_extension_toast:
       "Cet alias fantôme a atteint sa durée de vie maximale de 90 jours et ne peut plus être prolongé.",
     ghost_alias_expire_confirm_title: "Faire expirer cet alias fantôme ?",
@@ -7916,747 +8364,668 @@ export const fr = {
       "Voulez-vous vraiment supprimer le répertoire {{address}} ? Les messages envoyés aux nouvelles adresses de ce modèle n'arriveront plus. Les alias déjà créés continuent de fonctionner.",
     ghost_alias_expire_confirm_message:
       "Voulez-vous vraiment faire expirer cet alias ? Vous ne pourrez pas le récupérer. Son délai de grâce durera jusqu'au {{date}}.",
-    ghost_alias_expired_grace: "Expiré - période de grâce",
-    ghost_alias_expires_in: "Expire dans {{days}} jour(s)",
-    ghost_alias_extend: "Prolonger",
-    ghost_alias_grace_until: "Période de grâce jusqu'au {{date}}",
-    ghost_aliases_description:
-      "Des alias temporaires qui expirent automatiquement.",
-    ghost_aliases_empty:
-      "Aucun alias fantôme pour l'instant. Utilisez le mode fantôme lors de la rédaction pour en créer un.",
-    ghost_aliases_compose_cta: "Composer en Mode Fantôme",
-    ghost_aliases_this_month: "{{ count }} ce mois-ci",
-    ghost_aliases_title: "Alias fantômes",
-    images_section_title: "Images",
-    import_delete_confirm_description:
-      "Tous les e-mails importés par cette tâche seront supprimés. Vous pourrez les réimporter plus tard sans en ignorer aucun. Cette action est irréversible.",
-    import_delete_confirm_title: "Supprimer cette importation ?",
-    import_folder_prep_status:
-      "Préparation des dossiers... ({{ done }}/{{ total }})",
-    import_source_csv: "Fichier CSV",
-    import_source_eml: "Fichiers EML",
-    import_source_gmail: "Gmail",
-    import_source_mbox: "Fichier MBOX",
-    import_source_outlook: "Outlook",
-    import_source_pst: "Fichier PST",
-    import_stage_cancel: "Annuler",
-    import_stage_importing_emails: "Importation des e-mails...",
-    import_stage_setting_up_folders: "Configuration des dossiers...",
-    import_status_cancelled: "Annulé",
-    import_status_completed: "Terminé",
-    import_status_failed: "Échoué",
-    import_status_pending: "En attente",
-    import_status_processing: "En cours",
-    instructions_for_provider: "Instructions pour {{provider}}",
-    invoice_status_disputed: "Contesté",
-    invoice_status_draft: "Brouillon",
-    invoice_status_failed: "Échoué",
-    invoice_status_open: "Ouvert",
-    invoice_status_paid: "Payé",
-    invoice_status_pending: "En attente",
-    invoice_status_refunded: "Remboursé",
-    invoice_status_reversed: "Annulé",
-    invoice_status_uncollectible: "Irrécouvrable",
-    invoice_status_void: "Annulé",
-    invoice_status_voided: "Invalidé",
-    key_name_placeholder: "Nom de la clé",
-    key_source_autocrypt: "Autocrypt",
-    key_source_cached: "En cache",
-    key_source_dane: "DANE",
-    key_source_keyserver: "Serveur de clés",
-    key_source_unknown: "Inconnu",
-    key_source_aster: "Aster Mail",
-    key_source_wkd: "WKD",
-    last_used: "Derniere utilisation",
-    mail_rules_suffix: "règle(s) de messagerie",
-    n_minutes: "{{count}} minute(s)",
-    n_skipped: "{{count}} ignoré(s)",
-    name_your_key: "Nommez votre clé",
-    navigation_panel: "Panneau de navigation",
-    need_help_link: "Besoin d'aide ?",
-    never_used: "Jamais utilisé",
-    newest_first: "Plus récents en premier",
-    no_security_keys: "Aucune clé de sécurité enregistrée.",
-    security_keys_desktop_note:
-      "Les clés de sécurité peuvent être ajoutées dans l'application web Aster sur app.astermail.org. Vous pouvez toujours consulter et supprimer les clés existantes ici.",
-    passkeys_desktop_note:
-      "Les clés d'accès peuvent être ajoutées dans l'application web Aster sur app.astermail.org. Vous pouvez toujours consulter et supprimer les clés d'accès existantes ici.",
-    app_lock_pin: "Verrouillage par code PIN",
-    app_lock_pin_description: "Demande un code PIN avant d'afficher Aster Calendar dans ce navigateur. Vos événements restent masqués pour les autres personnes qui utilisent cet appareil, mais les données stockées ici ne sont pas chiffrées.",
-    app_lock_choose_digits: "Choisir la longueur du PIN",
-    app_lock_digits_4: "4 chiffres",
-    app_lock_digits_6: "6 chiffres",
-    app_lock_digits_8: "8 chiffres",
-    app_lock_set_pin: "Définir le PIN",
-    app_lock_confirm_pin: "Confirmer le PIN",
-    app_lock_pin_mismatch: "Les codes PIN ne correspondent pas. Réessayez.",
-    app_lock_enabled_toast: "Verrouillage activé",
-    app_lock_disabled_toast: "Verrouillage désactivé",
-    app_lock_change_pin: "Modifier le PIN",
-    app_lock_enter_to_disable:
-      "Entrez votre PIN pour désactiver le verrouillage",
-    app_lock_enter_to_change: "Entrez votre PIN actuel pour continuer",
-    app_lock_wrong_pin: "Code PIN incorrect",
-    app_lock_locked_out_for: "Trop de tentatives - réessayez dans {{s}}s",
-    vanguard_title: "Aster Vanguard",
-    vanguard_description:
-      "Protection avancée pour les journalistes, les militants et les comptes à haut risque. Nova+ uniquement.",
-    vanguard_info:
-      "Aster Vanguard active des fonctionnalités de sécurité avancées pour les journalistes, avocats et personnes à risque élevé. Comprend le verrouillage par code PIN, des contrôles de session renforcés et plus encore.",
-    vanguard_active: "Vanguard Actif",
-    vanguard_learn_more: "En savoir plus",
-    vanguard_enable: "Activer Vanguard",
-    vanguard_disable: "Désactiver Vanguard",
-    vanguard_requires_nova: "Nécessite le plan Nova ou supérieur",
-    vanguard_upgrade_cta: "Passer à Nova",
-    vanguard_what_you_get: "Ce que vous obtenez :",
-    vanguard_feature_app_lock: "Verrouillage par PIN",
-    vanguard_feature_app_lock_desc:
-      "Verrouillez l'app avec un PIN quand vous vous éloignez",
-    vanguard_feature_enhanced_monitoring: "Surveillance de sécurité renforcée",
-    vanguard_feature_enhanced_monitoring_desc:
-      "Protections supplémentaires pour votre compte",
-    vanguard_confirm_disable_title: "Désactiver Aster Vanguard ?",
-    vanguard_confirm_disable_desc:
-      "Cela désactivera toutes les fonctionnalités Vanguard, y compris votre verrouillage par PIN. Vous pouvez le réactiver à tout moment.",
-    vanguard_enabled_toast: "Aster Vanguard activé",
-    vanguard_disabled_toast: "Aster Vanguard désactivé",
-    lockdown_title: "Mode isolement",
-    lockdown_description: "Masque les détails des événements dans les rappels, désactive la synchronisation en temps réel et bloque les liens externes. Impossible de le contourner tant qu'il est actif.",
-    lockdown_active: "Mode isolement actif",
-    lockdown_enable: "Activer le mode isolement",
-    lockdown_disable: "Désactiver le mode isolement",
-    lockdown_enabled_toast: "Mode isolement activé",
-    lockdown_disabled_toast: "Mode isolement désactivé",
-    lockdown_confirm_disable_title: "Désactiver le mode isolement ?",
-    lockdown_confirm_disable_desc: "Cette action réactive la synchronisation en temps réel et les détails des événements dans les rappels. Vous pouvez réactiver le confinement à tout moment.",
-    lockdown_notification_generic: "Nouveau message",
-    lockdown_content_blocked_note: "Mode isolement actif",
-    lockdown_link_warning_title: "Ouverture d’un lien externe",
-    lockdown_link_warning_body: "Cela révélera votre adresse IP à :",
-    lockdown_info: "Le mode Confinement limite ce que votre session révèle. Les rappels n'affichent aucun détail d'événement, la synchronisation en temps réel est désactivée et les liens externes ne s'ouvrent pas. Vous pouvez toujours voir et copier l'adresse complète de chaque lien.",
-    lockdown_badge: "Isolement",
-    lockdown_must_disable_first:
-      "Désactivez le mode isolement avant de désactiver Vanguard.",
-    oauth_folders_error:
-      "La configuration de vos dossiers n'a pas abouti. Réessayez.",
-    oauth_folders_partial:
-      "{{count}} dossiers n'ont pas terminé leur configuration, les autres sont prêts à utiliser.",
-    oauth_folders_partial_one:
-      "{{count}} dossier n'a pas terminé sa configuration, les autres sont prêts à utiliser.",
-    oauth_folders_ready: "Dossiers prêts",
-    oauth_reason_account_creation_failed:
-      "Impossible de terminer la configuration de votre compte associé. Réessayez.",
-    oauth_reason_email_not_found:
-      "Nous n’avons pas pu récupérer votre adresse e-mail auprès du fournisseur. Réessayez ; si le problème persiste, utilisez l’option IMAP manuelle.",
-    oauth_reason_session_expired:
-      "La session de connexion a expiré. Réessayez.",
-    oauth_reason_encryption_error:
-      "Nous n'avons pas pu sécuriser la connexion. Réessayez. Si le problème persiste, contactez hello@astermail.org.",
-    oauth_reason_expired_state:
-      "Le lien de connexion a expiré. Recommencez pour vous reconnecter.",
-    oauth_reason_internal_error:
-      "Le serveur a rencontré un problème. Réessayez dans un instant.",
-    oauth_reason_invalid_provider:
-      "Nous ne reconnaissons pas ce fournisseur. Choisissez un fournisseur compatible dans la liste.",
-    oauth_reason_invalid_state:
-      "La session de connexion n'est plus valide. Recommencez pour vous reconnecter.",
-    oauth_reason_missing_code:
-      "La connexion n'a pas abouti du côté du fournisseur. Réessayez.",
-    oauth_reason_missing_state:
-      "La demande de connexion ne correspondait pas à ce qui était attendu. Recommencez depuis le début.",
-    oauth_reason_provider_denied:
-      "L'autre fournisseur n'a pas accepté la connexion. Réessayez de vous connecter, ou vérifiez le compte auprès de ce fournisseur.",
-    oauth_reason_provider_not_configured:
-      "Ce fournisseur n'est pas encore configuré sur Aster. Si vous en avez besoin, écrivez à hello@astermail.org.",
-    oauth_reason_token_exchange_failed:
-      "La connexion n'a pas abouti. Réessayez. Vos autres comptes sont inchangés.",
-    oauth_reason_unknown:
-      "Un problème inattendu s'est produit. Réessayez. Nous n'avons pas pu en déterminer la cause.",
-    oauth_reason_wrong_account:
-      "La connexion a été lancée depuis un autre compte Aster Mail. Connectez-vous avec ce compte et réessayez.",
-    oauth_setting_up_folders: "Configuration des dossiers...",
-    oldest_first: "Plus anciens en premier",
-    or_pay_with_card: "Ou payer par carte",
+    recently_deleted_aliases_title: "Récemment supprimés",
+    recently_deleted_aliases_description:
+      "Restaurez un alias que vous avez supprimé. Les alias supprimés sont conservés pendant une durée limitée.",
+    recently_deleted_aliases_empty: "Aucun alias récemment supprimé",
+    alias_deleted_at: "Supprimé le {{ date }}",
+    restore_alias_action: "Restaurer",
+    alias_restored: "Alias restauré",
+    failed_restore_alias: "Réessayez.",
+    recently_deleted_empty_trash: "Vider la corbeille",
+    delete_alias_permanently_action: "Supprimer définitivement",
+    purge_alias_confirm_title: "Supprimer définitivement l'alias ?",
+    purge_alias_confirm_message:
+      "Supprimer définitivement {{ address }} ? Cette action est irréversible. L'adresse reste réservée à votre compte, de sorte que personne d'autre ne pourra jamais la revendiquer.",
+    alias_purged: "Alias supprimé définitivement",
+    failed_purge_alias: "Cet alias n'a pas été supprimé. Veuillez réessayer.",
+    empty_trash_confirm_title: "Vider les éléments récemment supprimés ?",
+    empty_trash_confirm_message:
+      "Supprimer définitivement les {{ count }} alias dans Récemment supprimés ? Cette action est irréversible. Les adresses restent réservées à votre compte, de sorte que personne d'autre ne pourra les revendiquer.",
+    empty_trash_confirm_message_one:
+      "Supprimer définitivement {{ count }} alias dans Récemment supprimés ? Cette action est irréversible. L'adresse reste réservée à votre compte, de sorte que personne d'autre ne pourra la revendiquer.",
+    trash_emptied: "Éléments récemment supprimés vidés",
+    failed_empty_trash:
+      "Impossible de vider Récemment supprimés. Veuillez réessayer.",
+    recently_deleted_directories_title: "Récemment supprimés",
+    recently_deleted_directories_description:
+      "Restaurez un répertoire supprimé. Les répertoires supprimés ne reçoivent plus de nouveaux e-mails tant qu'ils ne sont pas restaurés.",
+    directory_restored: "Répertoire restauré",
+    failed_restore_directory: "Ce répertoire n'a pas été restauré. Réessayez.",
+    purge_directory_confirm_title: "Supprimer définitivement le répertoire ?",
+    purge_directory_confirm_message:
+      "Supprimer définitivement {{ key }}@{{ domain }} ? Cette action est irréversible. Le répertoire reste réservé à votre compte, personne d'autre ne pourra jamais le réclamer.",
+    directory_purged: "Répertoire supprimé définitivement",
+    failed_purge_directory:
+      "Ce répertoire n'a pas été supprimé. Veuillez réessayer.",
+    empty_directory_trash_confirm_message:
+      "Supprimer définitivement les {{ count }} répertoires de Récemment supprimés ? Cette action est irréversible. Les répertoires restent réservés à votre compte, personne d'autre ne pourra les réclamer.",
+    empty_directory_trash_confirm_message_one:
+      "Supprimer définitivement {{ count }} répertoire de Récemment supprimés ? Cette action est irréversible. Le répertoire reste réservé à votre compte, personne d'autre ne pourra le réclamer.",
+    alias_stats_title: "Statistiques",
+    alias_stats_received: "{{ count }} reçu(s)",
+    alias_stats_forwarded: "{{ count }} transféré(s)",
+    alias_stats_blocked: "{{ count }} bloqué(s)",
+    alias_stats_replied: "{{ count }} répondu(s)",
+    alias_stats_created: "Créé le {{ date }}",
+    alias_generate_random: "Générer un alias aléatoire",
+    alias_pin: "Épingler l'alias",
+    alias_unpin: "Désépingler l'alias",
+    alias_pinned_toast: "Alias épinglé",
+    alias_unpinned_toast: "Alias désépinglé",
+    alias_advanced: "Avancé",
+    alias_advanced_hide: "Masquer les options avancées",
+    alias_advanced_show: "Paramètres avancés",
+    alias_details_title: "Détails",
+    alias_display_name_label: "Nom affiché",
+    alias_note_label: "Note",
+    alias_details_description: "Nommez cet alias et notez où vous l'utilisez.",
+    alias_display_name_desc:
+      "Affiché comme nom d'expéditeur lorsque vous écrivez depuis cet alias.",
+    alias_note_desc: "Un rappel privé de l'usage de cet alias.",
+    alias_websites_desc:
+      "Sites sur lesquels vous vous êtes inscrit avec cet alias.",
+    alias_stats_description: "Le volume de courrier traité par cet alias.",
+    alias_usage_used_of: "{{ used }} alias sur {{ max }} utilisés",
+    alias_usage_unlock: "Passer en illimité",
+    alias_usage_nudge:
+      "Les offres payantes incluent des alias illimités, des domaines personnalisés, des règles d'alias et l'épinglage d'expéditeurs.",
+    alias_sender_pin_mode_label: "Mode",
+    alias_feature_locked_stats:
+      "Passez à une offre supérieure pour voir l'activité de cet alias.",
+    alias_feature_locked_delivery_log:
+      "Passez à une offre supérieure pour voir ce qui a été bloqué.",
+    alias_paid_badge: "Payant",
+    alias_field_display_name_label: "Nom d'affichage",
+    alias_field_note_label: "Note",
+    alias_field_websites_label: "Sites web",
+    alias_sender_pinning_title: "Épinglage d'expéditeur",
+    alias_sender_pinning_info:
+      "Décidez qui peut envoyer des e-mails à cet alias. Désactivé signifie que tout le monde peut passer. Verrouiller au premier expéditeur le restreint à la première personne qui vous écrit - utile pour les inscriptions ponctuelles. Liste d'autorisation signifie que seules les personnes que vous avez ajoutées peuvent vous joindre.",
+    alias_sender_pinning_description:
+      "Contrôlez quels expéditeurs peuvent joindre cet alias.",
+    alias_sender_pin_mode_off: "Désactivé",
+    alias_sender_pin_mode_off_hint: "Accepter les e-mails de tout le monde.",
+    alias_sender_pin_mode_lock_first: "Verrouiller au premier expéditeur",
+    alias_sender_pin_mode_lock_first_hint:
+      "Seul le premier expéditeur qui écrit à cet alias est accepté par la suite.",
+    alias_sender_pin_mode_allowlist: "Liste d'autorisation",
+    alias_sender_pin_mode_allowlist_hint:
+      "Seuls les expéditeurs que vous ajoutez ci-dessous sont acceptés.",
+    alias_sender_add: "Ajouter un expéditeur",
+    alias_sender_email_placeholder: "expediteur@exemple.com",
+    alias_sender_list_empty: "Aucun expéditeur épinglé pour le moment.",
+    alias_sender_unknown: "Expéditeur épinglé",
+    alias_sender_added: "Expéditeur ajouté",
+    alias_sender_removed: "Expéditeur retiré",
+    alias_sender_add_failed: "Cet expéditeur n'a pas été ajouté. Réessayez.",
+    alias_sender_invalid: "Saisissez une adresse e-mail valide.",
+    alias_pin_mode_updated: "Épinglage d'expéditeur mis à jour",
+    alias_toggle_failed:
+      "Impossible de mettre à jour l'alias. Veuillez réessayer.",
+    alias_enabled_toast: "Alias activé",
+    alias_disabled_toast: "Alias désactivé",
+    alias_delete_failed: "Impossible de supprimer l'alias. Veuillez réessayer.",
+    domain_address_delete_failed:
+      "Impossible de supprimer l'adresse. Veuillez réessayer.",
+    domain_delete_failed:
+      "Impossible de supprimer le domaine. Veuillez réessayer.",
+    aliases_load_failed: "Impossible de charger vos alias. Veuillez réessayer.",
+    alias_rules_title: "Règles",
+    alias_rules_info:
+      "Traitez automatiquement les e-mails avant qu'ils n'atteignent votre boîte de réception. Bloquez les e-mails d'un expéditeur, mettez-les à la corbeille ou étiquetez-les - le tout selon qui les a envoyés ou ce que dit l'objet.",
+    alias_rules_description:
+      "Exécutez des actions sur les e-mails entrants qui correspondent à vos conditions.",
+    alias_rules_empty: "Aucune règle pour le moment.",
+    alias_rule_add: "Ajouter une règle",
+    alias_rule_save: "Enregistrer la règle",
+    alias_rule_added: "Règle ajoutée",
+    alias_rule_removed: "Règle supprimée",
+    alias_rule_updated: "Règle mise à jour",
+    alias_rule_save_failed: "Cette règle n'a pas été enregistrée. Réessayez.",
+    alias_rule_when: "Quand",
+    alias_rule_then: "Alors",
+    alias_rule_add_condition: "Ajouter une condition",
+    alias_rule_field_all: "N'importe quel champ",
+    alias_rule_field_from: "De",
+    alias_rule_field_to: "À",
+    alias_rule_field_subject: "Objet",
+    alias_rule_op_contains: "contient",
+    alias_rule_op_equals: "est égal à",
+    alias_rule_op_starts_with: "commence par",
+    alias_rule_op_ends_with: "se termine par",
+    alias_rule_op_matches_regex: "correspond à la regex",
+    alias_rule_value_placeholder: "valeur",
+    alias_rule_action_block: "Bloquer",
+    alias_rule_action_to_trash: "Mettre à la corbeille",
+    alias_rule_action_label: "Appliquer une étiquette",
+    alias_rule_action_banner: "Afficher une bannière",
+    alias_rule_action_subject_mask: "Masquer l'objet",
+    alias_rule_action_auto_reply: "Réponse automatique",
+    alias_rule_action_label_placeholder: "étiquette",
+    alias_rule_action_banner_placeholder: "texte de la bannière",
+    alias_rule_action_subject_mask_placeholder: "objet de remplacement",
+    alias_rule_action_auto_reply_placeholder: "message de réponse automatique",
+    alias_rule_needs_action: "Choisissez au moins une action.",
+    alias_contacts_title: "Contacts inversés",
+    alias_contacts_info:
+      "Ajoutez quelqu'un ici si vous souhaitez lui écrire depuis cet alias. Il verra votre alias comme expéditeur, gardant votre véritable adresse privée. Vous pouvez bloquer des contacts individuels sans toucher aux autres.",
+    alias_contacts_description:
+      "Suivez les expéditeurs derrière un alias inversé par contact et bloquez-les individuellement.",
+    alias_contacts_empty: "Aucun contact pour le moment.",
+    alias_contact_add: "Ajouter un contact",
+    alias_contact_email_placeholder: "contact@exemple.com",
+    alias_contact_unknown: "Contact",
+    alias_contact_added: "Contact ajouté",
+    alias_contact_removed: "Contact supprimé",
+    alias_contact_add_failed: "Ce contact n'a pas été ajouté. Réessayez.",
+    alias_contact_block: "Bloquer",
+    alias_contact_unblock: "Débloquer",
+    alias_contact_blocked: "Bloqué",
+    alias_delivery_log_title: "Journal des e-mails bloqués",
+    alias_delivery_log_info:
+      "E-mails bloqués avant d'atteindre votre boîte de réception. Journal conservé 30 jours.",
+    alias_delivery_log_empty:
+      "Aucun e-mail bloqué au cours des 30 derniers jours.",
+    alias_delivery_log_reason_sender_pin: "Bloqué par le filtre d'expéditeur",
+    alias_delivery_log_reason_alias_rule: "Rejeté par une règle",
+    alias_delivery_log_reason_alias_disabled: "L'alias était désactivé",
+    alias_delivery_log_reason_unknown: "Bloqué",
+    alias_delivery_title: "Distribution",
+    alias_delivery_folder: "Remettre dans",
+    alias_delivery_folder_desc:
+      "Les e-mails envoyés à cet alias arrivent dans le dossier de votre choix. La boîte de réception est la valeur par défaut.",
+    alias_delivery_folder_info:
+      "Le courrier de cet alias va directement dans le dossier choisi, sans règle. Une règle correspondante reste prioritaire.",
+    alias_delivery_folder_error: "Réessayez.",
+    alias_delivery_folder_missing: "Dossier supprimé",
+    alias_delivery_label: "Étiquette",
+    alias_delivery_label_desc:
+      "Appliquer une étiquette à chaque message reçu sur cet alias.",
+    alias_delivery_label_info:
+      "Les messages envoyés à cet alias sont étiquetés automatiquement, sans règle. L'étiquette s'ajoute au dossier de destination.",
+    alias_delivery_label_none: "Aucune étiquette",
+    alias_delivery_label_missing: "Étiquette supprimée",
+    alias_delivery_label_error: "Réessayez.",
+    alias_apply_existing: "Appliquer aux e-mails existants",
+    alias_apply_existing_desc:
+      "Classez les e-mails déjà reçus par cet alias dans le dossier et l'étiquette que vous avez choisis.",
+    alias_apply_existing_info:
+      "Cette action applique le dossier de distribution et l'étiquette ci-dessus aux e-mails déjà présents dans votre compte. Elle s'exécute en arrière-plan, et vos règles de messagerie ne sont pas réexécutées.",
+    alias_apply_existing_action: "Appliquer",
+    alias_apply_existing_cancel: "Arrêter",
+    alias_apply_existing_started:
+      "Application de vos paramètres de distribution aux e-mails existants. L'opération s'exécute en arrière-plan.",
+    alias_apply_existing_failed:
+      "Impossible de lancer l'application de ces paramètres.",
+    alias_apply_existing_cancel_failed: "Impossible d'arrêter cette opération.",
+    alias_apply_existing_queued: "En file d'attente...",
+    alias_apply_existing_progress:
+      "Application en cours. Analysés : {{scanned}}, mis à jour : {{applied}}",
+    alias_apply_existing_progress_total:
+      "Application en cours. Analysés : {{scanned}} sur {{total}}, mis à jour : {{applied}}",
+    alias_apply_existing_done:
+      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}",
+    alias_apply_existing_canceled: "Arrêté : {{applied}} mis à jour",
+    alias_apply_existing_error:
+      "L'application aux e-mails existants a échoué. Réessayez.",
+    alias_apply_existing_unavailable:
+      "Les e-mails déjà présents dans votre compte ne peuvent pas être déplacés vers Spam.",
+    alias_delivery_rule_note:
+      'La règle "{{ rule }}" déplace déjà les messages de cet alias vers {{ target }}.',
+    alias_delivery_rule_conflict:
+      'La règle "{{ rule }}" déplace les messages de cet alias vers {{ rule_target }}, ils n\'arriveront donc pas dans {{ target }}.',
+    alias_delivery_label_rule_note:
+      'La règle "{{ rule }}" étiquette déjà les messages de cet alias avec {{ target }}.',
+    alias_delivery_label_rule_conflict:
+      'La règle "{{ rule }}" étiquette les messages de cet alias avec {{ rule_target }}, pas {{ target }}.',
+    alias_relay_title: "Distribution",
+    alias_relay_description:
+      "Choisissez comment les e-mails adressés à cet alias sont distribués.",
+    alias_relay_mode_native: "Natif",
+    alias_relay_mode_native_hint:
+      "Les e-mails restent dans votre boîte aux lettres Aster chiffrée.",
+    alias_relay_mode_relay: "Relais",
+    alias_relay_mode_relay_hint:
+      "Rediriger les e-mails vers une adresse externe que vous contrôlez.",
+    alias_relay_not_private_warning:
+      "Le relais vers une adresse externe N'EST PAS privé de bout en bout. Le fournisseur de destination peut lire les e-mails redirigés.",
+    alias_relay_destinations_title: "Rediriger vers",
+    alias_relay_destination_empty: "Aucune destination pour le moment.",
+    alias_relay_destination_unknown: "Destination",
+    alias_relay_destination_placeholder: "vous@externe.com",
+    alias_relay_destination_add: "Ajouter une destination",
+    alias_relay_destination_added: "Destination ajoutée",
+    alias_relay_destination_removed: "Destination supprimée",
+    alias_relay_destination_add_failed:
+      "Cette destination n'a pas été ajoutée. Réessayez.",
+    alias_relay_pgp_key: "Clé publique PGP (facultative)",
+    alias_relay_pgp_key_placeholder: "-----BEGIN PGP PUBLIC KEY BLOCK-----",
+    alias_relay_strip_trackers: "Supprimer les traceurs",
+    alias_relay_keep_copy: "Conserver une copie dans cette boîte aux lettres",
+    alias_relay_mode_updated: "Mode de distribution mis à jour",
+    alias_directories_title: "Répertoires",
+    alias_directories_info:
+      "Choisissez un mot-clé et les e-mails adressés à n'importe quoi.motclé@astermail.org créeront automatiquement un nouvel alias sur-le-champ - aucune application nécessaire. Idéal pour s'inscrire à des services sans avoir à inventer une nouvelle adresse à chaque fois.",
+    alias_directories_description:
+      "Les e-mails adressés à n'importe quoi.<clé>@astermail.org créent automatiquement un alias pour vous.",
+    alias_directories_empty: "Aucun répertoire pour le moment.",
+    alias_directory_key_label: "Clé de répertoire",
+    alias_directory_key_placeholder: "achats",
+    alias_directory_create: "Créer un répertoire",
+    alias_directory_created: "Répertoire créé",
+    alias_directory_available: "Ce répertoire est disponible.",
+    alias_directory_not_available: "Ce répertoire est déjà pris.",
+    alias_directory_removed: "Répertoire supprimé",
+    alias_directory_create_failed: "Ce répertoire n'a pas été créé. Réessayez.",
+    alias_directory_separator_hint:
+      "Un point, une barre oblique, un signe plus ou un dièse fonctionnent avant le nom du répertoire.",
+    alias_bulk_enabled: "Les alias sélectionnés sont activés.",
+    alias_bulk_disabled: "Les alias sélectionnés sont désactivés.",
+    alias_bulk_update_partial_failed:
+      "{{count}} alias sur {{total}} n'ont pas été mis à jour.",
+    alias_bulk_update_partial_failed_one:
+      "{{count}} alias sur {{total}} n'a pas été mis à jour.",
+    alias_bulk_delete_partial_failed:
+      "{{count}} alias sur {{total}} n'ont pas été supprimés. Vous pouvez supprimer un alias 30 jours après sa création.",
+    alias_bulk_delete_partial_failed_one:
+      "{{count}} alias sur {{total}} n'a pas été supprimé. Vous pouvez supprimer un alias 30 jours après sa création.",
+    alias_directory_auto_create: "Créer automatiquement des alias",
+    alias_directory_pattern_hint:
+      "Envoyez à n'importe quoi.{{ key }}@{{ domain }} pour générer un nouvel alias.",
+    alias_directory_color: "Couleur",
+    alias_directory_updated: "Répertoire mis à jour",
+    alias_feature_locked_directories:
+      "Améliorez votre forfait pour utiliser les répertoires d'alias.",
+    alias_feature_locked_rules:
+      "Améliorez votre forfait pour utiliser les règles d'alias.",
+    alias_feature_locked_relay:
+      "Améliorez votre forfait pour utiliser le relais externe.",
+    alias_feature_locked_contacts:
+      "Améliorez votre forfait pour utiliser les contacts à alias inversé.",
+    alias_feature_locked_sender_pinning:
+      "Améliorez votre forfait pour utiliser l'épinglage d'expéditeur.",
+    alias_feature_locked_upgrade_plan: "Améliorer le forfait",
+    alias_feature_locked_upgrade_cta: "Améliorer",
+    feature_requires_upgrade:
+      "Cette fonctionnalité nécessite un abonnement supérieur.",
+    requires_plan: "Nécessite {{plan}}",
+    alias_domain_group_extra: "Domaines supplémentaires",
+    alias_domain_requires_plan:
+      "Ce domaine est disponible à partir du forfait {{plan}}.",
+    alias_feature_locked_view_plans: "Voir les forfaits",
+    alias_rule_cancel: "Annuler",
+    alias_rule_close: "Fermer le générateur de règles",
+    alias_rule_field_label: "Champ",
+    alias_rule_operator_label: "Condition",
+    alias_rule_value_label: "Valeur",
+    alias_rule_new_title: "Nouvelle règle",
+    alias_rule_edit_title: "Modifier la règle",
+    alias_rule_save_changes: "Enregistrer les modifications",
+    alias_rule_needs_condition: "Ajoutez au moins une condition.",
+    alias_rule_match_all_emails: "Correspondre à tous les e-mails",
+    external_accounts_tab: "Comptes externes",
+    blocked_tab: "Bloqués",
+    allowlist_tab: "Autorisés",
+    auto_forward_tab_label: "Transfert automatique",
+    vacation_reply_tab_label: "Réponse automatique",
+    per_two_years: "tous les deux ans",
     password_breach_warning:
       "Ce mot de passe a été détecté dans une fuite de données.",
-    finish_plan_setup_title:
-      "Terminez la configuration de votre offre {{plan}}",
-    finish_plan_setup_message:
-      "Vous avez fermé le paiement avant de régler. Votre compte reste sur l'offre gratuite jusqu'à ce que vous terminiez.",
-    finish_plan_setup_action: "Terminer la configuration",
-    yearly_switch_title:
-      "Passez au paiement annuel et économisez {{amount}} par an",
-    yearly_switch_body:
-      "Vous payez {{monthly}} par mois. Avec la formule annuelle, cela revient à {{yearly_monthly}} par mois, et votre prochaine facture tient compte de la période déjà payée.",
-    yearly_switch_action: "Passer au paiement annuel",
-    win_back_offer_title: "Votre {{discount}} vous attend",
-    win_back_offer_expires_today: "C’est le dernier jour pour en profiter.",
-    win_back_offer_expires_tomorrow: "Elle se termine demain.",
-    win_back_offer_expires_in: "Elle se termine dans {{days}} jours.",
-    win_back_offer_auto_applied:
-      "La remise est déjà sur votre compte, le paiement l’applique pour vous. Code {{code}}.",
-    win_back_offer_action: "Choisir une offre",
-    payment_processing_delayed:
-      "Le traitement du paiement peut prendre quelques minutes.",
-    pdf: "PDF",
-    per_two_years: "tous les deux ans",
-    plan_f_alias_avatars: "Avatars d'alias",
-    plan_f_mail_rules: "{{value}} filtres et regles de messagerie",
-    plan_f_tracker_protection: "Protection contre le suivi",
-    promo_forever: "Appliqué pendant toute la durée de l'abonnement",
-    promo_once_reverts:
-      "S'applique uniquement à votre {{period}}, puis revient à {{price}}{{interval}}",
-    promo_then_reverts:
-      "Puis revient a {{price}}{{interval}} apres {{months}} mois",
-    provider_cf_add_mx:
-      "Cliquez sur Add Record, sélectionnez MX, définissez la priorité et collez les valeurs ci-dessous",
-    provider_cf_add_record: "Ajoutez l'enregistrement DNS",
-    provider_cf_add_txt_record: "Ajoutez l'enregistrement TXT",
-    provider_cf_login: "Connectez-vous à Cloudflare",
-    provider_cf_save: "Enregistrez les modifications",
-    provider_cf_select_domain: "Sélectionnez votre domaine",
-    provider_gd_add_mx:
-      "Cliquez sur Add, sélectionnez MX, définissez la priorité et saisissez les valeurs ci-dessous",
-    provider_gd_add_record: "Ajoutez l'enregistrement DNS",
-    provider_gd_add_txt: "Ajoutez l'enregistrement TXT",
-    provider_gd_login: "Connectez-vous à GoDaddy",
-    provider_gd_manage_dns:
-      "Accédez à My Products > votre domaine > DNS > Manage",
-    provider_gd_save: "Enregistrez les modifications",
-    provider_nc_add_mx:
-      "Cliquez sur Add New Record, sélectionnez MX, définissez la priorité et saisissez les valeurs ci-dessous",
-    provider_nc_add_record: "Ajoutez l'enregistrement DNS",
-    provider_nc_add_txt: "Ajoutez l'enregistrement TXT",
-    provider_nc_advanced_dns: "Accédez au DNS avancé",
-    provider_nc_login: "Connectez-vous à Namecheap",
-    provider_nc_save: "Enregistrez les modifications",
-    reading_and_conversations: "Lecture et conversations",
-    record_not_detected:
-      "Nous n'avons pas encore trouvé cet enregistrement DNS. Les modifications peuvent prendre quelques minutes à se propager, revenez vérifier d'ici peu.",
-    academic_discount_title: "Réduction étudiants et journalistes",
-    academic_discount_description:
-      "30 % de réduction sur les forfaits individuels pour les étudiants et journalistes vérifiés.",
-    academic_intro:
-      "Vérifiez votre adresse e-mail universitaire pour recevoir un code de réduction personnel de 30 % sur les forfaits Star, Nova et Supernova.",
-    academic_email_placeholder: "vous@universite.edu",
-    academic_send_verification: "Envoyer la vérification",
-    academic_sending: "Envoi...",
-    academic_verification_sent:
-      "E-mail de vérification envoyé. Consultez votre boîte universitaire.",
-    academic_pending_title: "Vérification en attente",
-    academic_pending_description:
-      "Nous avons envoyé un lien de vérification à votre adresse universitaire. Le lien expire dans 24 heures.",
-    academic_resend: "Renvoyer l'e-mail",
-    academic_resend_cooldown: "Renvoyer dans {{ seconds }} s",
-    academic_code_ready_title: "Votre code de réduction",
-    academic_use_at_checkout:
-      "Le code est appliqué automatiquement au paiement, ou saisissez-le manuellement.",
-    academic_terms:
-      "30 % de réduction pendant 12 mois sur les forfaits individuels. À utiliser sous 90 jours.",
-    academic_verified_toast:
-      "Adresse universitaire vérifiée. Votre code de réduction est prêt.",
-    academic_failed_toast:
-      "Échec de la vérification. Le lien a peut-être expiré - demandez-en un nouveau.",
-    academic_invalid_email:
-      "Utilisez une adresse universitaire (ex. .edu ou .ac.uk). Si votre université utilise un autre domaine, contactez le support.",
-    academic_email_in_use:
-      "Cette adresse universitaire est déjà utilisée pour une réduction.",
-    academic_request_failed:
-      "Impossible d'envoyer l'e-mail de vérification. Veuillez réessayer.",
-    academic_copy_failed: "Impossible de copier le code.",
-    academic_captcha_required: "Veuillez compléter le captcha.",
-    academic_journalist_hint:
-      "Journaliste ? Contactez le support avec votre carte de presse pour recevoir votre code.",
-    refer_a_friend: "Parrainer un ami",
-    referral_email_body:
-      "Bonjour,\n\nJ'utilise Aster Mail depuis un moment et j'aime beaucoup. Vos e-mails sont stockés chiffrés avec des clés que vous seul détenez, donc ceux qui gèrent le service ne peuvent pas lire votre boîte.\n\nSi vous voulez essayer, voici mon lien d'invitation :\n\n{{ referral_link }}\n\nNous recevons chacun {{ amount }} de stockage supplémentaire dès que vous commencez à l'utiliser, donc vous y gagnez aussi.\n\nÀ bientôt",
-    referral_email_subject: "Vous devriez essayer Aster",
-    referral_how_it_works: "Comment ça marche",
-    referral_loading_contacts: "Chargement des contacts...",
-    referral_no_contacts: "Aucun contact trouvé",
-    referral_rewards: "Vos récompenses",
-    referral_step_earn:
-      "Vous recevez chacun {{ amount }} de stockage supplémentaire, jusqu'à {{ max }}.",
-    referral_step_share:
-      "Partagez votre lien d'invitation avec vos amis, votre famille ou vos collègues.",
-    referral_step_signup:
-      "Ils créent un compte avec votre lien et commencent à l'utiliser.",
-    registered: "Enregistre",
-    remote_image_loading: "Chargement des images distantes",
-    remote_image_loading_description:
-      "Contrôlez quand les images distantes sont chargées.",
-    remote_images_always: "Toujours charger",
-    remote_images_ask: "Demander",
-    remote_images_never: "Ne jamais charger",
-    remove_key: "Supprimer la clé",
-    rotate_dkim_description:
-      "Générez une nouvelle clé de signature DKIM. Cela crée un nouvel enregistrement DNS sur un nouveau nom d'hôte, que vous devez publier auprès de votre registraire.",
-    rotate_dkim_key: "Renouveler la clé DKIM",
-    rotate_label: "Renouveler",
-    rotate_dkim_description_managed:
-      "Générez une nouvelle clé de signature DKIM. Aster Mail met à jour l'enregistrement DNS pour vous.",
-    rotate_dkim_confirm_title: "Renouveler la clé DKIM ?",
-    rotate_dkim_confirm_managed:
-      "Aster Mail crée une nouvelle clé DKIM pour {{domain}} et met à jour son enregistrement DNS pour vous. Vous n'avez rien à modifier.",
-    rotate_dkim_confirm_manual:
-      "Aster Mail crée une nouvelle clé DKIM pour {{domain}} et signe immédiatement vos e-mails avec elle. Ajoutez le nouvel enregistrement TXT chez votre fournisseur DNS. Tant qu'il n'est pas publié, les vérifications DKIM des e-mails que vous envoyez peuvent échouer.",
-    dkim_rotated_auto_published:
-      "Clé DKIM renouvelée. Aster Mail a mis à jour l'enregistrement DNS pour vous.",
-    security_key_registered: "Clé de sécurité enregistrée",
-    security_key_removed: "Clé de sécurité supprimée",
-    security_keys: "Clés de sécurité",
-    security_keys_description:
-      "Utilisez une clé physique pour sécuriser votre compte.",
-    select_color: "Selectionner la couleur {{name}}",
-    send_referral_to_contacts: "Envoyer un e-mail à tous les contacts",
-    show_signature_separator: "Separateur de signature",
-    show_signature_separator_description:
-      "Ajouter une ligne de separation '--' au-dessus de votre signature dans les emails sortants.",
-    show_aster_branding: "Afficher la marque Aster",
-    show_aster_branding_description:
-      "Afficher le logo Aster dans votre signature.",
-    show_aster_branding_free_note:
-      "La marque Aster est requise avec le forfait gratuit.",
-    sidebar_width: "Largeur de la barre latérale",
-    sidebar_width_description: "Ajustez la largeur de la barre latérale.",
-    signature_alias: "Alias de signature",
-    signature_alias_conflict_error:
-      "Une autre signature utilise déjà cet alias. Choisissez un autre alias ici.",
-    signature_alias_default: "Alias par défaut",
-    signature_alias_in_use:
-      "Une autre signature utilise déjà cet alias. Choisissez-en un autre.",
-    signature_placement_inherit: "Hériter",
-    smtp_host_placeholder: "smtp.exemple.com",
-    spam_filter_enabled: "Filtre anti-spam activé",
-    spam_filter_enabled_description:
-      "Détecter automatiquement les spams et les placer dans votre dossier Spam. Désactivez cette option si vous préférez gérer les spams manuellement.",
-    spam_settings_load_failed:
-      "Vos paramètres de spam ne se sont pas chargés, donc ces valeurs peuvent ne pas correspondre à votre compte.",
-    dev_mode_needs_unlock:
-      "Déverrouillez votre coffre pour modifier le mode développeur.",
-    translate_languages_keep_one:
-      "Conservez au moins une langue pour la traduction.",
-    spam_sensitivity_description: "Ajustez la sensibilité du filtre anti-spam.",
-    status_active: "Actif",
-    status_dns_pending: "DNS en attente",
-    status_suspended: "Suspendu",
-    status_verifying: "Vérification en cours",
-    stop_sync_description: "Arrêter la synchronisation de ce compte externe.",
-    stop_sync_title: "Arrêter la synchronisation",
-    storage_format_ipfs_hint:
-      "L'IPFS privé stocke vos fichiers chiffrés selon le hachage de leur contenu, sur les propres serveurs d'Aster. Il n'est pas connecté au réseau IPFS public, et seules vos clés peuvent déchiffrer vos fichiers.",
-    subscription_activated: "Abonnement activé",
-    switch_billing_loss:
-      "Passer à la facturation mensuelle vous coûtera {{amount}} de plus par an.",
+    browser_on_os: "{{browser}} sur {{os}}",
+    n_skipped: "{{count}} ignoré(s)",
+    sync_5_min: "5 minutes",
     sync_15_min: "15 minutes",
+    sync_30_min: "30 minutes",
     sync_1_hour: "1 heure",
     sync_2_hours: "2 heures",
-    sync_30_min: "30 minutes",
-    sync_5_min: "5 minutes",
     sync_6_hours: "6 heures",
-    sync_progress_count: "{{processed}} sur {{total}} e-mails importes",
-    sync_progress_preparing: "Préparation...",
-    sync_checking_new: "Recherche de nouveaux messages…",
-    sync_result_imported: "{{ count }} nouveaux e-mails importés",
-    sync_result_imported_one: "{{ count }} nouvel e-mail importé",
-    sync_result_up_to_date: "Déjà à jour - aucun nouvel e-mail",
-    sync_stopped: "Synchronisation arrêtée",
-    purging_progress:
-      "Suppression des e-mails importés… {{ current }} sur {{ total }}",
-    purging_simple: "Suppression des e-mails importés…",
+    n_minutes: "{{count}} minute(s)",
+    alias_local_part_placeholder: "alias",
+    domain_placeholder: "exemple.com",
+    username_placeholder: "nom d'utilisateur",
+    smtp_host_placeholder: "smtp.exemple.com",
+    email_label: "E-mail",
     time_format_12h: "12 heures (AM/PM)",
     time_format_24h: "24 heures",
-    tracking_protection_enabled: "Protection contre le suivi activée",
-    tracking_protection_enabled_description:
-      "Les liens de suivi et les pixels espions seront bloqués.",
-    tracking_protection_title: "Protection contre le suivi",
-    trusted_2fa_description:
-      "Ces sessions ont contourné la vérification en deux étapes.",
-    trusted_2fa_empty: "Aucune session vérifiée en deux étapes.",
-    trusted_2fa_expires: "Expire {{when}}",
-    trusted_2fa_last_used: "Derniere utilisation : {{when}}",
-    trusted_2fa_revoke: "Révoquer",
-    trusted_2fa_revoke_all: "Tout révoquer",
-    trusted_2fa_revoke_confirm:
-      "Cet appareil devra fournir un code de verification lors de la prochaine connexion.",
-    trusted_2fa_revoke_all_confirm:
-      "Tous les appareils approuves devront fournir un code de verification lors de la prochaine connexion.",
-    trusted_2fa_revoked_all_toast: "Toutes les sessions vérifiées révoquées",
-    trusted_2fa_revoked_toast: "Session révoquée",
-    trusted_2fa_title: "Sessions vérifiées en deux étapes",
-    trusted_devices: "Appareils de confiance",
-    trusted_devices_created: "Jumelé",
-    trusted_devices_description:
-      "Gérez les appareils autorisés à accéder à votre compte sans vérification en deux étapes.",
-    trusted_devices_empty: "Aucun appareil de confiance enregistré.",
-    trusted_devices_last_seen: "Derniere activite",
-    trusted_devices_never: "Jamais",
-    trusted_devices_revoke: "Révoquer",
-    trusted_devices_revoke_all: "Tout révoquer",
-    trusted_devices_revoke_all_confirm:
-      "Révoquer tous les appareils de confiance ?",
-    trusted_devices_revoked_all_toast: "Tous les appareils ont été révoqués",
-    trusted_devices_revoke_confirm: "Révoquer {{ name }} ?",
-    two_factor_auth_disabled: "Authentification à deux facteurs désactivée",
-    upgrade: "Mettre à niveau",
-    upgrade_buy_storage: "Acheter du stockage",
-    upgrade_generic_resource:
-      "Mettre à niveau pour accéder à cette fonctionnalité",
-    upgrade_inline_card_description:
-      "Débloquez des fonctionnalités supplémentaires avec une mise à niveau.",
-    upgrade_inline_card_title: "Mettre à niveau",
-    upgrade_modal_description_generic:
-      "Vous avez atteint une limite de votre forfait actuel. Passez à un forfait supérieur pour en débloquer davantage et garder vos calendriers synchronisés.",
-    upgrade_modal_description_specific:
-      "Vous avez atteint la limite de {{resource}} du forfait {{plan}}. Passez à un forfait supérieur pour en débloquer davantage et garder vos calendriers synchronisés.",
-    upgrade_modal_title: "Mettre à niveau votre forfait",
-    upgrade_perk_aliases: "Plus d'alias",
-    upgrade_perk_domains: "Domaines personnalisés",
-    upgrade_perk_features: "Aster Calendar reste inclus dans tous les forfaits",
-    upgrade_perk_storage:
-      "Plus de stockage pour vos événements, pièces jointes et e-mails",
-    upgrade_view_plans: "Voir les forfaits",
-    usage_contacts: "contacts",
-    usage_filters: "filtres",
-    usage_custom_categories: "catégories personnalisées",
-    username_placeholder: "nom d'utilisateur",
     vacation_n_replies_sent: "{{count}} réponses envoyées",
     vacation_one_reply_sent: "1 réponse automatique envoyée",
-    vacation_reply_count_one: "{{count}} réponse envoyée",
-    vacation_reply_count_other: "{{count}} réponses envoyées",
-    vacation_reply_last: "Dernière réponse : {{date}}",
-    vacation_reply_tab_label: "Réponse automatique",
-    verify_all_records: "Vérifier tous les enregistrements",
-    view_dns_records: "Voir les enregistrements DNS",
-    search_placeholder: "Rechercher dans les réglages...",
-    theme_sync_across_devices: "Synchroniser le thème entre les appareils",
-    theme_sync_across_devices_description:
-      "Désactivez cette option pour conserver un thème différent sur cet appareil.",
-    product_updates: "Nouveautés du produit",
-    product_updates_description:
-      "Recevez un message quand Aster publie une mise à jour notable",
-    product_updates_info:
-      "Les annonces de sécurité et de politique arrivent toujours, même lorsque cette option est désactivée. Aster n’enregistre pas si vous ouvrez ces messages ni si vous cliquez dedans.",
-    product_updates_turned_off:
-      "Les nouveautés du produit sont désactivées. Vous pouvez les réactiver ici.",
-    product_updates_save_failed:
-      "Votre préférence de nouveautés n’a pas été enregistrée. Réessayez.",
-    special_offers: "Offres spéciales",
-    special_offers_description:
-      "Affichez de temps en temps des offres de forfaits à prix réduit dans l’application. Lorsque cette option est désactivée, vous ne voyez aucune offre et vous n’êtes pas pris en compte dans les résultats des offres.",
-    special_offers_save_failed:
-      "Votre préférence d’offres spéciales n’a pas été enregistrée. Réessayez.",
-    criterion_passkey: "Clé d’accès enregistrée",
-    criterion_recovery_codes: "Codes de récupération enregistrés",
-    criterion_read_receipts_off: "Accusés de lecture désactivés",
-    send_read_receipts_label: "Envoyer des accusés de lecture",
-    send_read_receipts_description:
-      "Indiquez aux expéditeurs quand vous ouvrez leurs messages.",
-    alias_captcha_required: "Complétez le captcha pour créer un alias.",
-    obscure_subject_title: "Masquer l’objet des e-mails chiffrés",
-    obscure_subject_description:
-      "Remplace l’objet visible par trois points lorsqu’un message est chiffré et transporte l’objet réel dans la partie chiffrée",
-    info_obscure_subject_title: "Masquer l’objet des e-mails chiffrés",
-    info_obscure_subject_description:
-      "Les objets circulent normalement en clair : toute personne qui achemine le message peut les lire. Lorsque cette option est activée, un message chiffré part avec trois points à la place de l’objet, et l’objet réel est protégé dans la partie chiffrée. Les destinataires dont l’app de messagerie prend en charge les en-têtes protégés voient l’objet réel. Les autres voient trois points dans leur liste et retrouvent l’objet en haut du message : activez cette option seulement si ce compromis vous convient.",
-    browse_folder: "Choisir un dossier",
-    money_back_guarantee: "Garantie satisfait ou remboursé de 30 jours",
-    plan_every_plan_includes:
-      "Tous les forfaits incluent Aster Calendar, le chiffrement de bout en bout et un stockage à accès zéro.",
-    cancel_anytime: "Annulez à tout moment",
-    billed_annually: "facturé chaque année",
-    save_annually_hint: "Économisez 20 % avec l’offre annuelle",
-    billing_checkout_cancelled:
-      "Paiement annulé. Votre compte est intact et rien n’a été débité : vous pouvez réessayer quand vous voulez depuis les Réglages.",
-    upgrade_resume_title: "Finalisez votre abonnement",
-    upgrade_resume_description:
-      "Vous avez quitté le paiement avant de payer. Reprenez là où vous vous êtes arrêté.",
-    referral_your_discount: "Votre remise",
-    referral_discount_active: "Actif",
-    referral_discount_redeemed: "Utilisée",
-    referral_discount_expired: "Expirée",
-    referral_discount_auto_apply:
-      "Appliquée automatiquement au paiement, sans code à saisir.",
-    referral_discount_expires: "Expire le {{ date }}",
-    invite_storage_line:
-      "Vous recevez chacun {{ amount }} de stockage supplémentaire",
-    invite_storage_note:
-      "Créez votre compte gratuit avec ce lien. Le stockage arrive sur les deux comptes dès que vous commencez à utiliser le vôtre.",
-    invite_discount_note:
-      "Et {{ percent }}% de réduction si vous passez un jour à une offre payante.",
-    invite_cta_create_account_storage: "Créer mon compte gratuit",
-    invite_friends: "Inviter des amis",
-    invite_sidebar_earned: "{{ amount }} obtenus",
-    referral_storage_headline:
-      "Obtenez {{ amount }} de stockage pour chaque ami qui vous rejoint",
-    referral_storage_subhead:
-      "Votre ami reçoit aussi {{ amount }}. Le stockage arrive dès qu'il commence à utiliser son compte, jusqu'à {{ max }}.",
-    referral_storage_earned_badge: "{{ amount }} obtenus",
-    referral_active_referrals: "Actives",
-    referral_share_button: "Partager l'invitation",
-    referral_show_qr: "Afficher le code QR",
-    referral_hide_qr: "Masquer le code QR",
-    referral_qr_hint:
-      "Pointez l'appareil photo d'un téléphone vers ce code pour ouvrir l'invitation.",
-    referral_qr_alt: "Code QR de votre lien d'invitation Aster",
-    referral_share_title: "Rejoignez-moi sur Aster",
-    referral_share_message:
-      "J'utilise Aster pour mes e-mails et mon calendrier chiffrés de bout en bout. Inscrivez-vous avec mon lien et nous recevons tous les deux {{ amount }} de stockage supplémentaire.",
-    referral_shared: "Invitation partagée",
-    referral_message_copied: "Message d'invitation copié",
-    referral_bonus_gauge_label: "Stockage obtenu",
-    referral_bonus_max: "Maximum : {{ value }}",
-    referral_status_active: "Active",
-    referral_email_all_contacts_hint:
-      "Envoie un message à chaque contact de votre carnet d'adresses.",
-    referral_claim_title: "Vous avez été invité ?",
-    referral_claim_description:
-      "Saisissez le code de votre invitation et vous recevrez chacun {{ amount }} de stockage supplémentaire. Vous avez jusqu'au {{ date }} pour l'ajouter.",
-    referral_claim_placeholder: "Code d'invitation",
-    referral_claim_button: "Ajouter le code",
-    referral_claim_success:
-      "Invitation ajoutée. Votre stockage arrive après quelques jours d'utilisation d'Aster.",
-    referral_claim_invalid: "Ce code d'invitation n'est pas valide.",
-    referral_commission_headline:
-      "Gagnez {{ percent }}% de chaque paiement de vos amis",
-    referral_commission_subhead:
-      "Partagez votre lien. Dès qu'un ami s'abonne, vous gagnez une part de chaque paiement qu'il effectue, tant qu'il reste abonné.",
-    referral_step_earn_commission:
-      "Dès qu'ils s'abonnent, vous gagnez {{ percent }}% de chacun de leurs paiements.",
-    referral_share_message_plain:
-      "J'utilise Aster pour mes e-mails et mon calendrier chiffrés de bout en bout. Inscrivez-vous avec mon lien.",
-    referral_email_body_plain:
-      "Bonjour,\n\nJ'utilise Aster Mail depuis un moment et j'aime beaucoup. Vos e-mails sont stockés chiffrés avec des clés que vous seul détenez, donc ceux qui gèrent le service ne peuvent pas lire votre boîte.\n\nSi vous voulez essayer, voici mon lien d'invitation :\n\n{{ referral_link }}\n\nÀ bientôt",
-    referral_claim_window_closed:
-      "Le délai pour ajouter un code d'invitation à ce compte est écoulé.",
-    referral_claim_already: "Ce compte est déjà associé à une invitation.",
-    referral_claim_self:
-      "Vous ne pouvez pas utiliser votre propre code d'invitation.",
-    domain_purchase_not_released:
-      "L’achat de domaines n’est pas encore disponible. Il arrive dans une prochaine mise à jour.",
-    domain_step_ownership_title: "Prouvez que ce domaine vous appartient",
-    domain_step_mx_title: "Recevez des e-mails sur votre domaine",
-    domain_step_spf_title: "Autorisez Aster à envoyer des e-mails en votre nom",
-    domain_step_dkim_title: "Signez les e-mails que vous envoyez",
-    domain_step_dmarc_title: "Empêchez les autres de se faire passer pour vous",
-    domain_step_tlsrpt_title: "Recevez des rapports d’échec de chiffrement",
-    domain_health_ok_title: "{{domain}} fonctionne",
-    domain_health_ok_body:
-      "Vous pouvez envoyer et recevoir des e-mails sur ce domaine, et vos messages sont signés pour arriver en boîte de réception.",
-    domain_health_warning_title:
-      "Les e-mails fonctionnent, mais risquent d’arriver en indésirables",
-    domain_health_warning_body:
-      "Vous recevez des e-mails sur ce domaine. Terminez les points ci-dessous pour que vos messages envoyés soient approuvés.",
-    domain_health_critical_title: "Vous ne recevez pas d’e-mails",
-    domain_health_critical_body:
-      "Les e-mails envoyés à ce domaine n’arrivent pas jusqu’à Aster. Corrigez le point ci-dessous et la distribution reprend en quelques minutes.",
-    domain_health_unknown_title: "Nous n’avons pas pu lire votre DNS",
-    domain_health_unknown_body:
-      "Cela signifie généralement que les enregistrements viennent d’être modifiés et ne se sont pas encore propagés. Nous continuons à vérifier.",
-    domain_health_recheck: "Vérifier maintenant",
-    domain_health_checking: "Vérification",
-    domain_health_last_checked: "Dernière vérification à {{when}}",
-    domain_health_auto_checking:
-      "Nouvelle vérification automatique toutes les quelques secondes",
-    domain_check_mx_label: "Réception des e-mails",
-    domain_check_spf_label: "Autorisation d’envoi",
-    domain_check_dkim_label: "Signature des messages",
-    domain_check_dmarc_label: "Protection contre l’usurpation",
-    domain_check_mx_pass:
-      "Les e-mails envoyés à ce domaine arrivent dans votre boîte de réception Aster.",
-    domain_check_spf_pass:
-      "Les autres fournisseurs acceptent les e-mails qu’Aster envoie pour vous.",
-    domain_check_dkim_pass:
-      "Vos e-mails sortants sont signés, ils ne sont donc pas considérés comme falsifiés.",
-    domain_check_dmarc_pass:
-      "Personne d’autre ne peut envoyer d’e-mails en se faisant passer pour votre domaine.",
-    domain_check_unknown:
-      "Nous n’avons pas encore pu lire cet enregistrement. Vérification en cours.",
-    domain_check_generic_failure:
-      "Cet enregistrement n’est pas encore correctement configuré. Ajoutez l’enregistrement ci-dessous pour résoudre le problème.",
-    domain_reason_mx_missing:
-      "Personne ne peut encore vous écrire. Votre domaine n’a aucune route de messagerie, les messages reviennent donc à l’expéditeur.",
-    domain_reason_mx_points_elsewhere:
-      "Les e-mails partent vers votre ancien fournisseur, pas vers Aster. Supprimez les anciens enregistrements MX pour que les messages arrivent dans cette boîte.",
-    domain_reason_spf_missing:
-      "Vos e-mails risquent d’être rejetés ou marqués comme indésirables, car rien n’indique aux autres fournisseurs qu’Aster peut envoyer pour vous.",
-    domain_reason_spf_missing_include:
-      "Votre domaine a déjà un enregistrement SPF, mais il ne mentionne pas Aster. Ajoutez-y Aster, sinon vos e-mails risquent d’être rejetés.",
-    domain_reason_spf_duplicate_records:
-      "Vous avez plusieurs enregistrements SPF. Les fournisseurs les ignorent tous : fusionnez-les en un seul enregistrement.",
-    domain_reason_dkim_missing_or_stale:
-      "Vos e-mails sortants ne sont pas signés et semblent donc falsifiés. Ajoutez l’enregistrement de signature pour qu’ils soient approuvés.",
-    domain_reason_dmarc_missing:
-      "N’importe qui peut envoyer des e-mails en se faisant passer pour votre domaine. Ajoutez cet enregistrement une fois les deux précédents en place.",
-    domain_fix_show_record: "Afficher l’enregistrement à ajouter",
-    domain_fix_hide_record: "Masquer l’enregistrement",
-    domain_provider_detected: "Votre DNS est géré par {{provider}}",
-    domain_provider_open: "Ouvrir {{provider}}",
-    crypto_rate_notice:
-      "Lorsque vous choisissez une cryptomonnaie, nous bloquons un taux de change et vous indiquons le montant exact à envoyer. Le taux tient 60 minutes sur tous les réseaux. Rien ne vous est prélevé tant que vous n’envoyez pas le paiement vous-même.",
-    crypto_exchange_warning:
-      "Payez depuis un portefeuille que vous contrôlez. Si vous envoyez des fonds depuis une plateforme d'échange ou un service de conversion, le paiement provient d'une adresse qui n'est pas la vôtre et le prestataire ne peut pas le rattacher à votre commande. Effectuez le paiement dans le délai indiqué sur la page de paiement.",
-    crypto_energy_toggle: "Consommation d’énergie de ces réseaux",
-    crypto_energy_btc:
-      "Bitcoin : entre 700 et 1 400 kWh estimés par transaction. Source : Cambridge Bitcoin Electricity Consumption Index, 2026.",
-    crypto_energy_eth:
-      "Ethereum : entre 0,01 et 0,05 kWh estimés par transaction, et les réseaux qui y règlent leurs transactions, comme Base, consomment encore moins. Source : Ethereum Foundation, citant CCRI, 2026.",
-    crypto_energy_l2:
-      "Les réseaux qui regroupent les transactions et les règlent ensemble sur Ethereum, comme Base, consomment nettement moins qu’une transaction sur le réseau principal Ethereum. Nous n’avons pas de source primaire que nous soutiendrions pour un chiffre unique, nous n’en publions donc aucun.",
-    crypto_energy_xmr:
-      "Monero : preuve de travail, minée sur des processeurs génériques. Nous n’avons pas trouvé de chiffre actuel que nous soutiendrions, nous n’en publions donc aucun.",
-    crypto_energy_caveat:
-      "Ce sont des estimations de tiers et non nos propres mesures, et les chiffres par transaction sont contestés. Nous ne formulons aucune allégation environnementale sur les moyens de paiement.",
-    crypto_native_rate_label: "Taux de change",
-    crypto_native_last_checked_label: "Dernière vérification",
-    crypto_native_rate_value: "Taux appliqué : 1 {{coin}} = {{rate}}",
-    crypto_native_commit_notice:
-      "Choisissez une cryptomonnaie pour bloquer votre taux de change. Vous envoyez ensuite le paiement vous-même depuis votre propre portefeuille.",
-    feature_1000_emails: "1 000 e-mails",
-    fam_kids_tab: "Enfants",
-    fam_kids_title: "Adresses réservées pour les enfants",
-    fam_kids_subtitle:
-      "Réservez dès maintenant une adresse pour votre enfant et laissez-le terminer la configuration plus tard avec son propre mot de passe.",
-    fam_kids_seats_used:
-      "{{used}} place(s) familiale(s) utilisée(s) sur {{max}}",
-    fam_kids_reserve_btn: "Réserver une adresse",
-    fam_kids_seats_full:
-      "Votre groupe familial est complet. Libérez une place pour réserver une autre adresse.",
-    fam_kids_empty: "Aucune adresse réservée pour l’instant.",
-    fam_kids_username_label: "Adresse",
-    fam_kids_username_ph: "son nom d’utilisateur",
-    fam_kids_info_title: "Adresses réservées aux enfants",
-    fam_kids_info_desc:
-      "L’adresse est réservée à votre enfant et bloquée pour tout le monde. Votre enfant (ou vous) termine la configuration plus tard avec un mot de passe privé, ce qui crée un vrai compte à accès zéro rattaché automatiquement à votre famille.",
-    fam_kids_nickname_label: "Surnom (facultatif)",
-    fam_kids_nickname_ph: "par exemple, Louis",
-    fam_kids_storage_label: "Stockage pour cette adresse",
-    fam_kids_checking: "Vérification de la disponibilité...",
-    fam_kids_available: "Disponible",
-    fam_kids_taken: "Déjà pris",
-    fam_kids_reserved_taken: "Déjà réservé",
-    fam_kids_invalid: "Nom d’utilisateur non valide",
-    fam_kids_consent_label:
-      "Je confirme être le parent ou le tuteur légal de cet enfant et je consens à la création d’un compte pour lui.",
-    fam_kids_consent_required:
-      "Confirmez le consentement parental pour continuer.",
-    fam_kids_link_hint:
-      "Toute personne disposant du lien peut configurer cette adresse. Ne le partagez qu’avec votre enfant et régénérez-le en cas de fuite.",
-    fam_kids_create: "Réserver",
-    fam_kids_creating: "Réservation...",
-    fam_kids_cancel: "Annuler",
-    fam_kids_created: "Adresse réservée · lien copié",
-    fam_kids_address_reserved: "Adresse réservée",
-    fam_kids_create_failed: "Impossible de réserver cette adresse",
-    fam_kids_copy_link: "Copier le lien de configuration",
-    fam_kids_link_copied: "Lien de configuration copié",
-    fam_kids_regenerate: "Régénérer le lien",
-    fam_kids_regenerated: "Nouveau lien généré",
-    fam_kids_setup_now: "Configurer maintenant",
-    fam_kids_release: "Libérer",
-    fam_kids_released: "Réservation libérée",
-    fam_kids_release_confirm:
-      "Libérer cette adresse réservée ? Elle redeviendra disponible pour tout le monde.",
-    fam_kids_status_reserved: "Réservée",
-    fam_kids_status_claimed: "Active",
-    fam_kids_claimed_active: "Compte configuré et rattaché à votre famille",
-    fam_kids_load_failed: "Impossible de charger les réservations",
-    fam_kids_claim_setup_for: "Configuration de {{address}}",
-    fam_kids_claim_intro:
-      "Choisissez un mot de passe pour terminer la configuration de cette adresse familiale.",
-    fam_kids_claim_invalid_title: "Ce lien n’est plus valide",
-    fam_kids_claim_invalid_body:
-      "Ce lien a expiré, a déjà été utilisé ou a été retiré. Demandez-en un nouveau au propriétaire de la famille.",
-    fam_kids_claim_signed_in_title: "Vous êtes connecté à un autre compte",
-    fam_kids_claim_signed_in_body:
-      "Ce lien configure un nouveau compte enfant. Ouvrez-le dans une fenêtre de navigation privée ou copiez-le pour l’utiliser sur l’appareil de votre enfant.",
-    fam_kids_release_modal_title: "Libérer cette adresse ?",
-    fam_kids_release_modal_body:
-      "{{address}} redeviendra disponible à l’inscription pour tout le monde. Cette action est irréversible.",
-    fam_kids_release_btn: "Libérer",
-    fam_org_event_address_reserved: "Adresse réservée",
-    fam_org_event_reservation_released: "Réservation libérée",
-    fam_org_event_shared_mailbox_created: "Boîte partagée créée",
-    fam_org_event_shared_mailbox_deleted: "Boîte partagée supprimée",
-    fam_org_event_shared_mailbox_grant_added:
-      "Accès à la boîte partagée accordé",
-    fam_org_event_shared_mailbox_grant_revoked:
-      "Accès à la boîte partagée retiré",
-    fam_org_event_shared_mailbox_rotated:
-      "Clés de la boîte partagée renouvelées",
-    fam_org_event_consent_request_created: "Consentement demandé",
-    fam_org_event_consent_declined: "Consentement refusé",
-    fam_org_event_consent_all_accepted: "Consentement terminé",
-    fam_org_activity_address_reserved:
-      "{{actor}} a réservé une adresse pour un enfant",
-    fam_org_activity_reservation_released:
-      "{{actor}} a libéré une adresse réservée",
-    fam_org_activity_shared_mailbox_created:
-      "{{actor}} a créé une boîte partagée",
-    fam_org_activity_shared_mailbox_deleted:
-      "{{actor}} a supprimé une boîte partagée",
-    fam_org_activity_shared_mailbox_grant_added:
-      "{{actor}} a donné accès à une boîte partagée",
-    fam_org_activity_shared_mailbox_grant_revoked:
-      "{{actor}} a retiré l’accès à une boîte partagée",
-    fam_org_activity_shared_mailbox_rotated:
-      "{{actor}} a renouvelé les clés d’une boîte partagée",
-    fam_org_activity_group_member_added:
-      "{{actor}} a ajouté {{target}} à un groupe",
-    fam_org_activity_group_member_added_generic:
-      "{{actor}} a ajouté une personne à un groupe",
-    fam_org_activity_group_member_removed:
-      "{{actor}} a retiré {{target}} d’un groupe",
-    fam_org_activity_group_member_removed_generic:
-      "{{actor}} a retiré une personne d’un groupe",
-    fam_org_activity_consent_request_created:
-      "{{actor}} a demandé un consentement",
-    fam_org_activity_consent_declined:
-      "{{actor}} a refusé une demande de consentement",
-    fam_org_activity_consent_all_accepted:
-      "Tout le monde a accepté la demande de consentement",
-    color_theme_pink: "Rose vif",
-    color_theme_emerald: "Émeraude",
-    color_theme_black: "Noir",
-    sign_out_everywhere_success_one: "Déconnecté de {{count}} autre session",
-    sign_out_everywhere_success_other:
-      "Déconnecté de {{count}} autres sessions",
-    deleted_emails_count_one: "{{count}} e-mail supprimé",
-    deleted_emails_count_other: "{{count}} e-mails supprimés",
-    external_account_count_one: "{{count}} compte externe",
-    external_account_count_other: "{{count}} comptes externes",
-    email_count_one: "{{count}} e-mail",
-    email_count_other: "{{count}} e-mails",
-    allowed_senders_count_one: "{{count}} expéditeur autorisé",
-    allowed_senders_count_other: "{{count}} expéditeurs autorisés",
-    blocked_senders_count_one: "{{count}} expéditeur bloqué",
-    blocked_senders_count_other: "{{count}} expéditeurs bloqués",
-    plan_domains_count_one: "{{count}} domaine",
-    plan_domains_count_other: "{{count}} domaines",
-    forwarding_rules_count_one: "{{count}} règle de transfert",
-    forwarding_rules_count_other: "{{count}} règles de transfert",
-    export_complete_errors_one: "{{count}} message n'a pas pu être exporté.",
+    status_active: "Actif",
+    status_verifying: "Vérification en cours",
+    status_dns_pending: "DNS en attente",
+    status_suspended: "Suspendu",
+    key_source_wkd: "WKD",
+    key_source_keyserver: "Serveur de clés",
+    key_source_autocrypt: "Autocrypt",
+    key_source_dane: "DANE",
+    key_source_cached: "En cache",
+    key_source_unknown: "Inconnu",
+    key_source_aster: "Aster Mail",
+    invoice_status_paid: "Payé",
+    invoice_status_failed: "Échoué",
+    invoice_status_open: "Ouvert",
+    invoice_status_pending: "En attente",
+    invoice_status_draft: "Brouillon",
+    invoice_status_void: "Annulé",
+    invoice_status_uncollectible: "Irrécouvrable",
+    invoice_status_refunded: "Remboursé",
+    invoice_status_reversed: "Annulé",
+    invoice_status_disputed: "Contesté",
+    invoice_status_voided: "Invalidé",
+    pdf: "PDF",
+    import_status_completed: "Terminé",
+    import_status_failed: "Échoué",
+    import_status_processing: "En cours",
+    import_status_pending: "En attente",
+    import_status_cancelled: "Annulé",
+    import_delete_confirm_title: "Supprimer cette importation ?",
+    import_delete_confirm_description:
+      "Tous les e-mails importés par cette tâche seront supprimés. Vous pourrez les réimporter plus tard sans en ignorer aucun. Cette action est irréversible.",
+    import_source_gmail: "Gmail",
+    import_source_outlook: "Outlook",
+    import_source_mbox: "Fichier MBOX",
+    import_source_pst: "Fichier PST",
+    import_source_csv: "Fichier CSV",
+    import_source_eml: "Fichiers EML",
+    export: "Exporter",
+    export_title: "Exporter vos données",
+    export_description: "Exportez vos e-mails, contacts et paramètres.",
+    export_start_button: "Démarrer l'exportation",
+    export_step_reauth_title: "Vérification requise",
+    export_reauth_prompt: "Entrez votre mot de passe pour continuer",
+    export_reauth_submit: "Vérifier",
+    export_reauth_failed: "Vérification échouée",
+    export_step_verify_title: "Vérifiez votre identité",
+    export_verify_description:
+      "Confirmez le mot de passe de votre compte avant de préparer cet export.",
+    export_verify_submit: "Vérifier",
+    export_security_section_title: "Vérification requise",
+    export_security_password_row_title: "Mot de passe du compte et 2FA",
+    export_security_password_row_body:
+      "Vous confirmerez votre mot de passe, et votre code d'authentification si la 2FA est activée, avant chaque export.",
+    export_security_vault_row_title: "Phrase secrète du coffre de chiffrement",
+    export_security_vault_row_body:
+      "Votre phrase secrète locale du coffre confirme cet appareil avant que le courrier ne soit déchiffré pour l'export.",
+    export_security_vault_row_help:
+      "Il s'agit de la phrase secrète du coffre local de cet appareil, pas de votre mot de passe de compte. Elle déverrouille vos clés de chiffrement uniquement sur cet appareil.",
+    export_security_required_badge: "Requis",
+    export_security_password_required_tip:
+      "Vous ne pouvez pas ignorer cette étape. Chaque export demande votre mot de passe, ainsi que votre code d’authentification si la 2FA est activée.",
+    export_security_vault_required_tip:
+      "Vous ne pouvez pas ignorer cette vérification. L’export reste verrouillé tant que votre mot de passe ne correspond pas sur cet appareil.",
+    domain_empty_address_prefix: "vous",
+    plan_features_see_other_plans:
+      "Voir les fonctionnalités des autres forfaits",
+    export_warning_title: "Avant d'exporter",
+    export_warning_body:
+      "Le fichier exporté contiendra vos messages sous forme non chiffrée. Tout ce qui lit les fichiers de cet ordinateur, y compris la synchronisation cloud (OneDrive, iCloud, Dropbox), pourra le lire. Enregistrez-le dans un emplacement non synchronisé.",
+    export_warning_confirm: "Continuer",
+    export_step_scope_title: "Que souhaitez-vous exporter ?",
+    export_scope_mail_title: "E-mails",
+    export_scope_mail_body:
+      "Tous vos messages et pièces jointes au format standard mbox ou .eml.",
+    export_scope_mail_help:
+      "MBOX regroupe tous les messages dans un seul fichier ; .EML enregistre chaque message séparément. Les deux formats fonctionnent avec la plupart des clients de messagerie de bureau.",
+    export_scope_contacts_title: "Contacts",
+    export_scope_contacts_body:
+      "Carnet d'adresses exporté au format vCard 4.0 (importable dans Apple, Google, Thunderbird, etc.) et en JSON complet.",
+    export_scope_contacts_help:
+      "vCard 4.0 est le format de contact universel importé directement par la plupart des applications. Le fichier JSON supplémentaire conserve les champs que vCard ne peut pas stocker.",
+    export_scope_settings_title: "Paramètres",
+    export_scope_settings_body:
+      "Alias, signatures, modèles, règles de messagerie, expéditeurs bloqués et autorisés, dossiers et autres données du compte.",
+    export_scope_preset_all: "Tout",
+    export_scope_preset_custom: "Personnalisé",
+    export_scope_folders_label: "Dossiers",
+    export_scope_labels_label: "Étiquettes",
+    export_scope_date_range: "Plage de dates",
+    export_scope_date_from: "Du",
+    export_scope_date_to: "Au",
+    export_scope_empty_warning: "Aucun élément sélectionné pour l'exportation.",
+    export_step_format_title: "Format d'exportation",
+    export_format_mbox_name: "Format MBOX",
+    export_format_mbox_hint:
+      "Compatible avec la plupart des clients de messagerie",
+    export_format_eml_name: "Fichiers EML",
+    export_format_eml_hint:
+      "Un fichier .eml par message dans le dossier de votre choix. Chaque fichier est un message conforme à la norme RFC 5322, avec les pièces jointes intégrées.",
+    export_step_destination_title: "Destination",
+    export_destination_pick_file: "Choisir un fichier",
+    export_destination_pick_folder: "Choisir un dossier",
+    export_destination_fallback_notice:
+      "L'exportation sera enregistrée dans votre dossier Téléchargements.",
+    export_destination_chosen: "Enregistrement vers : {{ location }}",
+    export_step_progress_title: "Exportation en cours",
+    export_progress_messages: "{{processed}} sur {{total}} messages",
+    export_progress_current_folder: "Dossier actuel : {{folder}}",
+    export_progress_bytes_written: "{{bytes}} écrits",
+    export_progress_working: "Préparation de votre exportation.",
+    export_progress_eta: "Environ {{duration}} restant",
+    export_cancel: "Annuler l'exportation",
+    export_cancelled_partial_saved:
+      "Exportation annulée. Fichier partiel conservé à {{ location }}.",
+    export_step_complete_title: "Exportation terminée",
+    export_step_incomplete_title: "L'exportation ne s'est pas terminée",
+    export_complete_summary:
+      "{{ count }} message(s) exporté(s) sur {{ total }}.",
+    export_incomplete_summary:
+      "{{ count }} messages sur {{ total }} ont été exportés avant l'arrêt de l'exportation.",
+    export_progress_messages_unknown_total: "{{processed}} messages exportés",
+    export_complete_summary_unknown_total:
+      "{{ count }} messages ont été exportés.",
+    export_incomplete_summary_unknown_total:
+      "{{ count }} messages ont été exportés avant l'arrêt de l'exportation.",
+    export_incomplete_partial_saved:
+      "Votre fichier contient les messages exportés jusqu'ici.",
+    export_complete_data_only: "Votre exportation est prête.",
+    export_complete_errors: "{{count}} message(s) n'ont pas pu être exportés.",
     export_complete_errors_other:
       "{{count}} messages n'ont pas pu être exportés.",
-    export_complete_skipped_undecryptable_one:
-      "{{count}} message n'a pas pu être déchiffré et a été exclu de cette archive.",
+    export_complete_errors_one: "{{count}} message n'a pas pu être exporté.",
+    export_complete_bytes: "{{bytes}} exportés",
+    export_complete_location: "Enregistre dans : {{location}}",
+    export_complete_skipped_undecryptable:
+      "{{ count }} message(s) n'ont pas pu être déchiffrés et ne figurent pas dans cette archive.",
     export_complete_skipped_undecryptable_other:
       "{{count}} messages n'ont pas pu être déchiffrés et ont été exclus de cette archive.",
-    export_complete_skipped_attachments_one:
-      "{{count}} pièce jointe n'a pas pu être déchiffrée et a été exclue de cette archive.",
+    export_complete_skipped_undecryptable_one:
+      "{{count}} message n'a pas pu être déchiffré et a été exclu de cette archive.",
+    export_complete_skipped_attachments:
+      "{{ count }} pièce(s) jointe(s) n'ont pas pu être déchiffrées et ne figurent pas dans cette archive.",
     export_complete_skipped_attachments_other:
       "{{count}} pièces jointes n'ont pas pu être déchiffrées et ont été exclues de cette archive.",
-    fam_consent_body_one:
-      "Cette modification concerne les données de tous les membres de la famille. Une demande de consentement sera envoyée à {{count}} membre. La modification ne prendra effet qu'une fois que tous les membres l'auront acceptée.",
-    fam_consent_body_other:
-      "Cette modification concerne les données de tous les membres de la famille. Une demande de consentement sera envoyée à {{count}} membres. La modification ne prendra effet qu'une fois que tous les membres l'auront acceptée.",
-    purge_confirm_message_one:
-      "{{count}} e-mail importé depuis {{email}} sera supprimé définitivement. Cette action est irréversible.",
-    purge_confirm_message_other:
-      "Les {{count}} e-mails importés depuis {{email}} seront supprimés définitivement. Cette action est irréversible.",
-    alias_export_summary_one: "{{count}} entrée répartie sur {{files}}.",
+    export_complete_skipped_attachments_one:
+      "{{count}} pièce jointe n'a pas pu être déchiffrée et a été exclue de cette archive.",
+    export_complete_errors_in_mbox_hint: "Certains messages ont été ignorés.",
+    export_error_write_partial:
+      "L'exportation s'est arrêtée avant la fin. Votre fichier contient les messages exportés jusqu'ici.",
+    export_error_write_fatal:
+      "Impossible d'écrire dans la destination choisie. L'exportation a été arrêtée.",
+    export_error_no_vault: "Coffre-fort non disponible",
+    export_error_no_messages_match: "Aucun message ne correspond aux critères.",
+    export_rate_limited_paused: "Exportation suspendue - limite atteinte",
+    alias_tab_aliases: "Alias",
+    alias_tab_domains: "Domaines",
+    alias_tab_directories: "Répertoires",
+    alias_tab_ghost: "Alias éphémères",
+    alias_tab_sending: "Envoi",
+    sending_blocks_title: "Envoi",
+    sending_blocks_description:
+      "Choisissez les adresses qui peuvent envoyer des e-mails. Lorsque vous désactivez l'envoi pour une adresse, elle continue de recevoir des e-mails.",
+    sending_blocks_search_placeholder: "Rechercher des adresses",
+    sending_blocks_empty:
+      "Vous n'avez encore aucun alias ni adresse de domaine.",
+    sending_blocks_sending_allowed: "Envoi autorisé",
+    sending_blocks_toggle_label: "Autoriser l'envoi depuis {{ email }}",
+    sending_blocks_update_failed:
+      "Impossible de mettre à jour l'envoi pour cette adresse. Réessayez.",
+    sending_blocks_primary_label: "Adresse principale",
+    sending_blocks_all_disabled:
+      "L'envoi est désactivé pour toutes les adresses, vous ne pouvez donc pas envoyer d'e-mails. Pour envoyer des e-mails, activez l'envoi pour au moins une adresse.",
+    alias_tab_preferences: "Préférences",
+    alias_search_placeholder: "Rechercher des alias...",
+    alias_filter_all: "Tous",
+    alias_filter_enabled: "Activés",
+    alias_filter_disabled: "Désactivés",
+    alias_bulk_edit: "Modification groupée",
+    alias_bulk_selected: "{{count}} sélectionné(s)",
+    alias_bulk_enable: "Activer",
+    alias_bulk_disable: "Désactiver",
+    alias_bulk_delete: "Supprimer",
+    alias_bulk_select_all: "Tout sélectionner",
+    alias_format_words: "Mots",
+    alias_format_uuid: "UUID",
+    alias_directory_separator: "Séparateur",
+    alias_export_csv: "Exporter en CSV",
+    alias_export_title: "Exporter les alias",
+    alias_export_description:
+      "Choisissez ce qu'il faut inclure. Le fichier est généré dans votre navigateur et n'est jamais envoyé à nos serveurs.",
+    alias_export_format_csv: "CSV (tableur)",
+    alias_export_format_json: "JSON",
+    alias_export_confirm_description: "Vérifiez ce que vous allez télécharger.",
+    alias_export_source_aliases: "Alias",
+    alias_export_source_domain_addresses: "Adresses de domaine personnalisé",
+    alias_export_source_directories: "Répertoires",
+    alias_export_source_ghost: "Alias fantômes",
+    alias_export_source_count: "{{count}} entrées",
+    alias_export_source_count_one: "{{count}} entrée",
+    alias_export_choose_columns:
+      "Choisir les colonnes ({{count}} sélectionnées)",
+    alias_export_hide_columns: "Masquer les colonnes",
+    alias_export_format_label: "Format de fichier",
+    alias_export_column_address: "Adresse",
+    alias_export_column_display_name: "Nom affiché",
+    alias_export_column_note: "Note",
+    alias_export_column_websites: "Sites web",
+    alias_export_column_enabled: "Activé",
+    alias_export_column_created_at: "Créé le",
+    alias_export_column_directory: "Répertoire",
+    alias_export_column_domain: "Domaine",
+    alias_export_column_auto_create: "Création automatique",
+    alias_export_column_color: "Couleur",
+    alias_export_column_expires_at: "Expire le",
+    alias_export_warning_title: "Ce fichier n'est pas chiffré",
+    alias_export_warning_body:
+      "Toute personne qui l'ouvre peut lire chaque alias, note et site web qu'il contient. Conservez-le dans votre gestionnaire de mots de passe ou sur un disque chiffré.",
+    alias_export_summary: "{{count}} entrées réparties sur {{files}}.",
     alias_export_summary_other: "{{count}} entrées réparties sur {{files}}.",
+    alias_export_summary_one: "{{count}} entrée répartie sur {{files}}.",
+    alias_export_download: "Télécharger",
+    alias_export_incomplete:
+      "Seuls {{loaded}} alias sur {{total}} ont été chargés. Rechargez vos alias et réessayez pour que la sauvegarde soit complète.",
+    alias_export_undecryptable:
+      "{{count}} alias n'ont pas pu être déchiffrés et ne sont pas inclus.",
+    alias_export_undecryptable_one:
+      "{{count}} alias n'a pas pu être déchiffré et n'est pas inclus.",
+    alias_export_undecryptable_ghost:
+      "{{count}} alias fantômes n'ont pas pu être déchiffrés et ne sont pas inclus.",
+    alias_export_undecryptable_ghost_one:
+      "{{count}} alias fantôme n'a pas pu être déchiffré et n'est pas inclus.",
+    alias_export_load_failed:
+      "Impossible de charger les répertoires ou les alias fantômes.",
+    alias_export_failed: "Échec de l'exportation. Rien n'a été téléchargé.",
+    alias_import_csv: "Importer des alias",
+    alias_import_progress: "Importation de {{current}} sur {{total}}...",
+    alias_import_done: "{{count}} alias importés.",
+    alias_import_done_one: "{{count}} alias importé.",
+    alias_import_skipped: "{{skipped}} ignoré(s) (domaine non pris en charge).",
+    alias_import_title: "Importer des alias",
+    alias_import_drop_hint:
+      "Déposez ici un CSV, une liste texte ou un export JSON, ou choisissez un fichier",
+    alias_import_choose_file: "Choisir un fichier",
+    alias_import_preview_title: "Aperçu",
+    alias_import_will_import: "Sera importé",
+    alias_import_already_exists: "Existe déjà",
+    alias_import_unsupported_domain: "Domaine non pris en charge",
+    alias_import_skip_existing: "Ignorer les existants",
+    alias_import_update_existing: "Réactiver si désactivé",
+    alias_import_confirm: "Importer {{count}} alias",
+    alias_import_confirm_one: "Importer {{count}} alias",
+    alias_import_summary_created: "{{count}} importés",
+    alias_import_summary_created_one: "{{count}} importé",
+    alias_import_summary_re_enabled: "{{count}} réactivés",
+    alias_import_summary_re_enabled_one: "{{count}} réactivé",
+    alias_import_summary_skipped: "{{count}} existaient déjà",
+    alias_import_summary_skipped_one: "{{count}} existait déjà",
+    alias_import_summary_invalid: "{{count}} non valides",
+    alias_import_summary_invalid_one: "{{count}} non valide",
+    alias_import_summary_unselected: "{{count}} non sélectionnés",
+    alias_import_summary_unselected_one: "{{count}} non sélectionné",
+    alias_import_summary_failed: "{{count}} en échec",
+    alias_import_failed_hint:
+      "Une adresse ne peut pas être importée si elle est déjà utilisée, y compris sur un autre compte Aster Mail, si elle a déjà été utilisée ou si vous avez atteint la limite d'alias de votre forfait.",
+    alias_import_error_no_aliases:
+      "Aucun alias importable trouvé dans ce fichier.",
+    alias_import_protonpass_encrypted_error:
+      "Cet export Proton Pass est chiffré. Utilisez « Exporter sans chiffrement » dans Proton Pass, puis réimportez.",
+    alias_import_target_domain: "Importer vers",
+    alias_import_invalid: "Non valide",
+    alias_import_col_address: "Adresse",
+    alias_import_col_status: "Statut",
+    alias_pref_section: "Préférences",
+    alias_pref_default_domain: "Domaine par défaut",
+    alias_pref_default_domain_desc:
+      "Domaine utilisé lors de la création de nouveaux alias.",
+    alias_pref_sender_format: "Format d'affichage de l'expéditeur",
+    alias_pref_sender_format_desc:
+      "Comment les noms d'expéditeur apparaissent lorsque les e-mails sont redirigés vers votre alias.",
+    alias_pref_sender_format_info:
+      "Comment le nom de l'expéditeur apparaît dans les e-mails redirigés.",
+    alias_pref_sender_via: "Nom via e-mail",
+    alias_pref_sender_at: "Nom - e-mail at domaine",
+    alias_pref_readable_reverse: "Inclure l'expéditeur dans les alias inversés",
+    alias_pref_readable_reverse_desc:
+      "Les nouveaux alias inversés utiliseront l'adresse de l'expéditeur afin que vous puissiez voir d'un coup d'œil qui vous écrit.",
+    alias_pref_readable_reverse_info:
+      "Lorsque cette option est activée, les adresses d'alias inversé incluent l'e-mail de l'expéditeur pour identifier l'auteur d'un coup d'œil.",
+    alias_pref_always_expand: "Toujours afficher les détails de l'alias",
+    alias_pref_always_expand_desc:
+      "Affiche le panneau complet des paramètres de l'alias par défaut au lieu de le masquer derrière l'icône d'engrenage.",
+    alias_pref_always_expand_info:
+      "Affiche automatiquement le panneau de réglages complet de chaque alias au lieu de le masquer derrière l'icône d'engrenage.",
+    alias_pref_unsubscribe_action: "Action du bouton de désabonnement",
+    alias_pref_unsubscribe_action_desc:
+      "Ce qui se passe lorsque vous cliquez sur le bouton de désabonnement d'un e-mail redirigé.",
+    alias_pref_unsubscribe_action_info:
+      "Ce qui se passe lorsque vous cliquez sur le bouton de désabonnement dans un e-mail redirigé.",
+    alias_pref_unsubscribe_preserve: "Utiliser la politique d'origine",
+    alias_pref_unsubscribe_disable_alias: "Désactiver l'alias",
+    alias_pref_unsubscribe_block_contact: "Bloquer l'expéditeur",
+    alias_pref_disabled_response: "Réponse aux e-mails bloqués",
+    alias_pref_disabled_response_desc:
+      "Ce que voit l'expéditeur lorsque son e-mail est rejeté silencieusement.",
+    alias_pref_disabled_response_info:
+      "Ce que voit l'expéditeur lorsqu'il écrit à un alias désactivé ou à un contact bloqué.",
+    alias_pref_disabled_ignore: "Ignorer silencieusement",
+    alias_pref_disabled_reject: "Rejeter (renvoyer)",
+    alias_pref_delete_action: "Lors de la suppression d'un alias",
+    alias_pref_delete_action_desc:
+      "Choisissez si les alias supprimés vont à la corbeille (récupérables pendant 30 jours) ou sont supprimés immédiatement.",
+    alias_pref_delete_action_info:
+      "Mettre à la corbeille garde les alias supprimés récupérables pendant 30 jours. Supprimer immédiatement les retire définitivement.",
+    alias_pref_delete_trash: "Mettre à la corbeille",
+    alias_pref_delete_immediate: "Supprimer immédiatement",
+    alias_activity_title: "Activité (14 derniers jours)",
+    alias_activity_received: "{{count}} reçu(s)",
+    alias_activity_forwarded: "{{count}} transféré(s)",
+    alias_activity_blocked: "{{count}} bloqué(s)",
+    alias_activity_empty: "Aucune activité pour l'instant",
+    alias_transfer: "Transférer l'alias",
+    alias_transfer_title: "Transférer l'alias",
+    alias_transfer_warning:
+      "Une fois transféré, vous n'aurez plus accès à cet alias.",
+    alias_transfer_recipient_label: "E-mail du destinataire",
+    alias_transfer_recipient_placeholder: "utilisateur@astermail.org",
+    alias_transfer_confirm: "Transférer",
+    alias_transfer_success: "Alias transféré avec succès.",
+    low_network_mode_section_title: "Performances",
+    low_network_mode_label: "Mode réseau réduit",
+    low_network_mode_description:
+      "Ignore les photos de profil, les favicons, les images externes et le préchargement des e-mails. Tous les e-mails sont affichés en texte brut. Utile sur les connexions lentes ou limitées.",
+    low_network_mode_active_banner: "Mode réseau réduit actif",
+    info_low_network_mode_title: "Que fait le mode réseau réduit ?",
+    info_low_network_mode_description:
+      "Bloque toutes les requêtes réseau non essentielles pour garder Aster utilisable sur les connexions lentes ou limitées. Désactive les photos de profil, les logos d'expéditeur, les favicons de domaine, les images externes dans les e-mails, le préchargement des e-mails, les polices personnalisées, les aperçus de pièces jointes et les sons de notification. Tous les e-mails sont affichés en texte brut. Les fils de discussion sont limités à 4 messages. S'active automatiquement sur les connexions 2G ou Économiseur de données. Vous pouvez aussi l'activer via ?low_bandwidth=1 dans l'URL.",
     app_lock_attempts_remaining_one: "{{count}} tentative restante",
     app_lock_attempts_remaining_other: "{{count}} tentatives restantes",
     vacation_reply_count: "{{count}} réponses envoyées",
@@ -8683,58 +9052,8 @@ export const fr = {
       "{{used}} places sur {{max}} utilisées · {{count}} place disponible",
     fam_org_members_count_other:
       "{{used}} places sur {{max}} utilisées · {{count}} places disponibles",
-    account_paused_tooltip: "La synchronisation de ce compte est suspendue.",
-    category_info_newsletters:
-      "Résumés et listes de diffusion auxquels vous êtes abonné.",
-    category_info_transactions:
-      "Commandes, paiements et reçus des boutiques et services.",
-    category_newsletters: "Newsletters",
-    category_transactions: "Achats",
-    gmail_app_password_notice:
-      "Ce fournisseur exige un mot de passe d’application. Le mot de passe habituel de votre compte ne fonctionne pas.",
-    gmail_sync_intro:
-      "Aster importe tous vos messages, y compris les messages archivés, les messages envoyés et les libellés. Pour vous connecter, créez un mot de passe d’application, puis collez-le dans Aster.",
-    gmail_sync_note_unavailable:
-      "Si vous ne voyez pas les mots de passe d’application, activez la validation en deux étapes, puis vérifiez à nouveau. Ils ne sont pas disponibles pour les comptes qui utilisent uniquement des clés de sécurité, les comptes inscrits au Programme Protection Avancée et certains comptes professionnels ou scolaires.",
-    gmail_sync_step_1:
-      "Activez la validation en deux étapes pour votre compte si ce n’est pas déjà fait.",
-    gmail_sync_step_2: "Créez un mot de passe d’application et copiez-le.",
-    gmail_sync_step_3:
-      "Dans les paramètres de votre messagerie, cochez « Afficher dans IMAP » pour « Tous les messages », « Messages envoyés » et vos libellés, puis réglez les limites de taille des dossiers sur « Ne pas limiter ».",
-    gmail_wizard_app_password_error_body:
-      "Le mot de passe habituel de votre compte ne fonctionne pas ici. Activez la validation en deux étapes, créez un mot de passe d’application, puis collez-le ci-dessus.",
-    gmail_wizard_app_password_error_title: "Ce mot de passe a été refusé",
-    gmail_wizard_connect: "Connecter la boîte aux lettres",
-    gmail_wizard_step_1_body:
-      "Votre compte doit utiliser la validation en deux étapes pour créer des mots de passe d’application. Si elle est déjà activée, passez à l’étape suivante.",
-    gmail_wizard_step_1_title: "Activez la validation en deux étapes",
-    gmail_wizard_step_2_body:
-      "Sur la page « Mots de passe des applications », saisissez un nom comme Aster, puis cliquez sur « Créer ». Copiez le mot de passe de 16 caractères qui s’affiche, car il n’apparaît qu’une seule fois.",
-    gmail_wizard_step_3_body:
-      "Les paramètres de votre messagerie déterminent les messages qu’Aster peut importer. Dans l’onglet « Libellés », cochez « Afficher dans IMAP » pour « Tous les messages », « Messages envoyés » et chacun de vos libellés. Dans l’onglet « Transfert et POP/IMAP », réglez les limites de taille des dossiers sur « Ne pas limiter », puis cliquez sur « Enregistrer les modifications ».",
-    gmail_wizard_step_4_body:
-      "Utilisez l’adresse du compte pour lequel vous avez créé le mot de passe d’application.",
-    gmail_wizard_step_3_labels_action: "Ouvrir les paramètres des libellés",
-    gmail_wizard_step_3_imap_action: "Ouvrir les paramètres IMAP",
-    gmail_wizard_step_5_title: "Collez le mot de passe d’application",
-    gmail_wizard_step_5_body:
-      "Collez le mot de passe d’application ci-dessous, avec ou sans espaces. Aster le stocke chiffré et l’utilise uniquement pour synchroniser cette boîte aux lettres.",
-    gmail_wizard_import_note:
-      "Aster importe tous vos messages, y compris les messages archivés, les messages envoyés et les libellés. L’import d’une grande boîte aux lettres peut prendre quelques jours, et vous pouvez continuer à utiliser Aster pendant ce temps.",
-    gmail_wizard_title: "Connectez votre boîte aux lettres",
-    protocol_desc_imap:
-      "Synchronise les dossiers et reste à jour sur tous vos appareils.",
-    protocol_desc_pop3:
-      "Télécharge les messages une fois, puis ne synchronise plus rien.",
-    protocol_tooltip_imap:
-      "IMAP conserve vos messages sur le serveur et synchronise chaque changement sur tous vos appareils.",
-    protocol_tooltip_jmap:
-      "JMAP est un protocole de synchronisation moderne que peu de fournisseurs prennent en charge.",
-    protocol_tooltip_pop3:
-      "POP3 télécharge les messages sur un seul appareil et ne renvoie pas les changements.",
-    remove_account_tooltip: "Retirer le compte",
-    show_side_panel_description:
-      "Gardez vos contacts et d’autres outils rapides dans un panneau à côté de vos messages.",
+    feedback_support_notice:
+      "Ce formulaire est destiné aux commentaires, aux idées et aux signalements de bugs. Pour toute question ou aide concernant votre compte, écrivez plutôt à l'équipe d'assistance à l'adresse {{ email }}.",
   },
   mail: {
     image_size_prompt_title: "Réduire la taille des images de ce message ?",
@@ -8751,17 +9070,6 @@ export const fr = {
     alias_direction_sent: "Envoyés",
     alias_sent_indexing:
       "Les anciens messages envoyés sont en cours d'indexation.",
-    bulk_archive_title: "Archiver {{count}} e-mails ?",
-    bulk_archive_title_one: "Archiver 1 e-mail ?",
-    bulk_archive_title_other: "Archiver {{count}} e-mails ?",
-    bulk_delete_title: "Supprimer définitivement {{count}} e-mails ?",
-    bulk_delete_title_one: "Supprimer définitivement 1 e-mail ?",
-    bulk_delete_title_other: "Supprimer définitivement {{count}} e-mails ?",
-    bulk_trash_title: "Déplacer {{count}} e-mails vers la corbeille ?",
-    bulk_trash_title_one: "Déplacer 1 e-mail vers la corbeille ?",
-    bulk_trash_title_other: "Déplacer {{count}} e-mails vers la corbeille ?",
-    sender_rule_confirm: "Créer la règle",
-    sender_rule_name: "{{sender}} vers {{category}}",
     sender_identity_rotated:
       "L'identité de chiffrement de cet expéditeur a changé depuis votre dernier échange de messages. Si vous ne vous y attendiez pas, confirmez-le avec cette personne par un autre moyen.",
     sender_identity_downgraded:
@@ -8773,55 +9081,6 @@ export const fr = {
     recipient_identity_untrusted:
       "La clé de chiffrement de {{email}} a changé et la nouvelle clé ne peut pas être confirmée. Pour écrire à cette adresse, confirmez le changement avec cette personne par un autre moyen, puis choisissez Faire confiance à la nouvelle clé.",
     trust_new_key: "Faire confiance à la nouvelle clé",
-    load_all_thread_messages: "Charger tous les messages",
-    move_to_category: "Déplacer vers la catégorie",
-    menu_applies_to_selection: "S'applique à {count} sélectionnés",
-    menu_applies_to_all: "S'applique aux {count} messages",
-    menu_applies_to_all_one: "S'applique à {count} message",
-    moved_to_category: "Déplacé vers la catégorie",
-    drop_to_move_here: "Déposez ici pour déplacer",
-    tab_new_count: "nouveau(x)",
-    tab_unread_count: "{{count}} non lus",
-    tab_unread_count_one: "{{count}} non lu",
-    tab_counting_unread: "Comptage des messages non lus",
-    category_empty_primary_title: "Rien dans la boîte de réception",
-    category_empty_primary_desc:
-      "Vos messages personnels et vos conversations apparaîtront ici.",
-    category_empty_promotions_title: "Aucun bon plan",
-    category_empty_promotions_desc:
-      "Les bons plans, promotions et e-mails marketing apparaîtront ici, à l'écart du reste de votre courrier.",
-    category_empty_social_title: "Aucune actualité sociale",
-    category_empty_social_desc:
-      "Les messages des réseaux sociaux et des communautés apparaîtront ici.",
-    category_empty_updates_title: "Aucune notification",
-    category_empty_updates_desc:
-      "Les reçus, confirmations et factures apparaîtront ici.",
-    category_empty_forums_title: "Aucune discussion",
-    category_empty_forums_desc:
-      "Les messages des listes de diffusion et groupes de discussion apparaîtront ici.",
-    category_empty_finance_title: "Aucun e-mail financier",
-    category_empty_finance_desc:
-      "Les relevés, factures et alertes des banques et services financiers apparaîtront ici.",
-    category_empty_travel_title: "Aucun e-mail de voyage",
-    category_empty_travel_desc:
-      "Les réservations, itinéraires et confirmations apparaîtront ici.",
-    category_empty_shopping_title: "Aucun e-mail d'achat",
-    category_empty_shopping_desc:
-      "Les confirmations de commande et mises à jour de livraison apparaîtront ici.",
-    category_empty_newsletters_title: "Aucune lettre d’information",
-    category_empty_newsletters_desc:
-      "Les lettres d’information et listes de diffusion auxquelles vous êtes abonné apparaissent ici.",
-    category_empty_transactions_title: "Aucun reçu",
-    category_empty_transactions_desc:
-      "Les commandes, paiements et reçus des boutiques et des services apparaissent ici.",
-    category_empty_custom_desc:
-      "Les e-mails correspondant aux règles de cette catégorie apparaîtront ici.",
-    block_sender_on_alias: "Bloquer l'expéditeur sur l'alias",
-    block_sender_on_alias_success: "{{sender}} bloqué sur {{alias}}",
-    block_sender_on_alias_failed:
-      "Impossible de bloquer l'expéditeur. Réessayez.",
-    block_sender_on_alias_tooltip:
-      "Empêcher cet expéditeur de joindre {{alias}}",
     encrypted_message_unavailable:
       "Ce message n'a pas pu être déchiffré. L'expéditeur a peut-être utilisé une clé obsolète.",
     pgp_password_protected_title: "Message protégé par mot de passe",
@@ -8832,12 +9091,26 @@ export const fr = {
     pgp_password_decrypting: "Déchiffrement...",
     pgp_password_incorrect:
       "Ce mot de passe n'a pas fonctionné. Vérifiez-le auprès de l'expéditeur et réessayez.",
+    all_on_page_selected:
+      "Toutes les {{ count }} conversations de cette page sont sélectionnées.",
+    all_on_page_selected_one:
+      "{{ count }} conversation de cette page est sélectionnée.",
+    select_all_in_folder:
+      "Sélectionner toutes les {{ count }} conversations dans {{ folder }}",
+    select_all_in_folder_one:
+      "Sélectionner {{ count }} conversation dans {{ folder }}",
+    all_in_folder_selected:
+      "Toutes les {{ count }} conversations sont sélectionnées.",
+    all_in_folder_selected_one: "{{ count }} conversation est sélectionnée.",
     inbox: "Boîte de réception",
     sent: "Envoyés",
     drafts: "Brouillons",
     starred: "Suivis",
     archive: "Archiver",
     archive_action: "Archiver",
+    archive_conversation_count: "Archiver la conversation ({{count}} messages)",
+    move_conversation_to_trash_count:
+      "Déplacer la conversation vers la corbeille ({{count}} messages)",
     spam: "Indésirables",
     trash: "Corbeille",
     scheduled: "Programmés",
@@ -8853,10 +9126,18 @@ export const fr = {
     all: "Tout",
     reply: "Répondre",
     reply_all: "Répondre à tous",
+    forward: "Transférer",
     react: "Réagir",
     you_reacted_with: "Vous avez réagi avec {{emoji}}",
     reacted_with: "{{name}} a réagi avec {{emoji}}",
-    forward: "Transférer",
+    reply_subject_prefix: "Rép. :",
+    reply_from_mismatch_title: "Répondre depuis une autre adresse ?",
+    reply_from_mismatch_message:
+      "Cet e-mail a été reçu sur {{ received }}, mais votre réponse sera envoyée depuis {{ selected }}. Répondre depuis une autre adresse peut la révéler à l'expéditeur et la réponse peut être rejetée.",
+    reply_from_mismatch_use_received: "Utiliser l'adresse de réception",
+    reply_from_mismatch_send_anyway: "Envoyer quand même",
+    forward_subject_prefix: "Tr. :",
+    reply_quote_header: "Le {{date}}, {{name}} a écrit :",
     to: "À",
     cc: "Cc",
     bcc: "Cci",
@@ -8864,6 +9145,22 @@ export const fr = {
     from: "De",
     date: "Date",
     attachments: "Pièces jointes",
+    attachment_chips_more: "+{{count}} de plus",
+    page_of_total: "Page {{current}} sur {{total}}",
+    total_pages_label: "{{count}} pages",
+    total_pages_label_one: "{{count}} page",
+    loading_preview: "Chargement de l'aperçu…",
+    preview_failed:
+      "L'aperçu ne s'est pas chargé. Ouvrir le message l'affichera.",
+    pdf_preview_failed:
+      "Ce PDF ne peut pas s'afficher ici. Pour l'ouvrir, téléchargez-le.",
+    pdf_password_title: "Ce PDF est protégé par un mot de passe",
+    pdf_password_description:
+      "Pour afficher ce PDF, saisissez son mot de passe. Le mot de passe reste sur cet appareil.",
+    pdf_password_label: "Mot de passe du PDF",
+    pdf_password_incorrect: "Ce mot de passe est incorrect. Réessayez.",
+    pdf_password_submit: "Ouvrir",
+    pdf_password_protected: "Protégé par mot de passe",
     translation_offer: "Ce message est en {{language}}.",
     translation_translate: "Traduire",
     translation_offer_download:
@@ -8877,7 +9174,17 @@ export const fr = {
     translation_show_translation: "Afficher la traduction",
     translation_showing_original: "Affichage du message d'origine.",
     translation_unavailable: "Ce message n'a pas pu être traduit.",
-
+    translation_unsupported: "{{language}} n’est pas encore pris en charge.",
+    translation_unsupported_info_title:
+      "Pourquoi ce message n’a pas été traduit",
+    translation_unsupported_info_body:
+      "La traduction s’effectue entièrement sur votre appareil, elle ne fonctionne donc qu’avec les packs de langue fournis par Aster. Il n’existe pas encore de pack pour {{language}}, et rien n’a été envoyé à un serveur.",
+    translation_unsupported_info_body_list:
+      "La traduction s’effectue entièrement sur votre appareil, elle ne fonctionne donc qu’avec les packs de langue fournis par Aster. Il n’existe pas encore de pack pour {{language}}. Disponibles pour l’instant : {{languages}}. Rien n’a été envoyé à un serveur.",
+    translation_unavailable_info_title:
+      "Pourquoi ce message n’a pas été traduit",
+    translation_unavailable_info_body:
+      "Le traducteur intégré à l’appareil n’a pas pu terminer ce message. En général, le pack de langue est encore en cours de téléchargement, le message mélange plusieurs langues, ou il se compose surtout de noms, de chiffres et de liens. Rien n’a été envoyé à un serveur.",
     no_subject: "(Sans objet)",
     no_messages: "Aucun message",
     unread: "Non lu",
@@ -8885,6 +9192,9 @@ export const fr = {
     mark_as_unread: "Marquer comme non lu",
     find_emails_from: "Rechercher les e-mails de {{sender}}",
     move_to: "Déplacer vers",
+    move_n_conversations: "Déplacer {{ count }} conversations",
+    move_n_conversations_one: "Déplacer {{count}} conversation",
+    move_n_conversations_other: "Déplacer {{count}} conversations",
     label: "Libellé",
     send: "Envoyer",
     discard: "Supprimer",
@@ -8900,6 +9210,7 @@ export const fr = {
     sending_in: "Envoi dans",
     press_to_undo: "pour annuler",
     tap_undo_to_cancel: "Appuyez sur annuler pour annuler",
+    view_message: "Voir le message",
     cancel_sending: "Annuler l'envoi de l'e-mail",
     send_immediately: "Envoyer l'e-mail immédiatement",
     new_message: "Nouveau message",
@@ -8925,6 +9236,10 @@ export const fr = {
     show_plain_text: "Afficher en texte brut",
     show_original: "Afficher l'original",
     share: "Partager",
+    download_file_named: "Telecharger {{filename}}",
+    to_recipients_prefix: "à {{ recipients }}",
+    received_on_prefix: "reçu sur {{ address }}",
+    received_via_alias: "remis à votre alias {{ address }}",
     move_to_folder: "Déplacer vers un dossier",
     apply_label: "Appliquer un libellé",
     select: "Sélectionner",
@@ -8961,8 +9276,29 @@ export const fr = {
     spam_reason_sender_marked_spam:
       "Vous avez marqué cet expéditeur comme indésirable",
     block_sender: "Bloquer l'expéditeur",
+    block_sender_spam_warning:
+      "Désormais, les nouveaux messages de cet expéditeur iront directement dans les indésirables. Votre liste de blocage propose l'option de les débloquer plus tard.",
+    block_sender_confirm_message:
+      "Bloquer {{email}} ? Vous ne recevrez plus d'e-mails de sa part.",
+    blocking: "Blocage en cours...",
+    block: "Bloquer",
     unblock_sender: "Débloquer l'expéditeur",
     unsubscribe: "Se désabonner",
+    load_all_thread_messages: "Charger tous les messages",
+    load_external_content: "Charger le contenu externe",
+    image: "Image",
+    images: "Images",
+    tracker: "Traqueur",
+    trackers: "Traqueurs",
+    font: "Police",
+    fonts: "Polices",
+    stylesheet: "Feuille de style",
+    unsubscribe_title: "Se désabonner",
+    unsubscribe_confirm_message:
+      "Êtes-vous sûr de vouloir vous désabonner de cette liste de diffusion ?",
+    manual_unsubscribe_link: "Lien de désabonnement manuel :",
+    max_composers_warning:
+      "Jusqu'à trois compositeurs peuvent être ouverts à la fois. En fermer un en laissera un autre démarrer. Vos brouillons sont enregistrés.",
     edit_draft: "Modifier le brouillon",
     schedule: "Programmer",
     scheduling: "Programmation",
@@ -8981,6 +9317,9 @@ export const fr = {
     read_only: "Lus uniquement",
     with_attachments: "Avec pièces jointes",
     filter: "Filtrer",
+    sort_by: "Trier par",
+    newest_first: "Plus récents d’abord",
+    oldest_first: "Plus anciens d’abord",
     views: "Vues",
     quick_actions: "Actions rapides",
     archive_all_read_emails: "Archiver tous les e-mails lus",
@@ -9009,6 +9348,14 @@ export const fr = {
     archive_subtitle:
       "Archiver les e-mails pour garder votre boîte de réception propre",
     trash_subtitle: "Les e-mails supprimés apparaîtront ici",
+    trash_auto_delete_notice:
+      "Les éléments de la corbeille seront automatiquement supprimés après {{ days }} jours.",
+    spam_auto_delete_notice:
+      "Les éléments du spam seront automatiquement supprimés après {{ days }} jours.",
+    trash_auto_delete_notice_family:
+      "Les éléments de la corbeille seront automatiquement supprimés après {{ days }} jours (défini par l'administrateur de la famille).",
+    spam_auto_delete_notice_family:
+      "Les éléments du dossier spam seront automatiquement supprimés après {{ days }} jours (défini par l'administrateur de la famille).",
     compose_email: "Rédiger un e-mail",
     one_hour_option: "1 heure",
     twenty_four_hours_option: "24 heures",
@@ -9025,16 +9372,37 @@ export const fr = {
     empty_spam_button: "Vider les indésirables",
     archived_label: "Archivé",
     write_reply: "Rédigez votre réponse...",
-    trash_messages_confirmation:
-      "Les messages sélectionnés sont déplacés vers la Corbeille, d'où vous pouvez les restaurer.",
     delete_messages_title: "Supprimer les messages",
+    bulk_trash_title: "Déplacer {{count}} e-mails vers la corbeille ?",
+    bulk_trash_title_one: "Déplacer 1 e-mail vers la corbeille ?",
+    bulk_trash_title_other: "Déplacer {{count}} e-mails vers la corbeille ?",
+    bulk_delete_title: "Supprimer définitivement {{count}} e-mails ?",
+    bulk_delete_title_one: "Supprimer définitivement 1 e-mail ?",
+    bulk_delete_title_other: "Supprimer définitivement {{count}} e-mails ?",
+    bulk_archive_title: "Archiver {{count}} e-mails ?",
+    bulk_archive_title_one: "Archiver 1 e-mail ?",
+    bulk_archive_title_other: "Archiver {{count}} e-mails ?",
+    bulk_spam_title: "Signaler {{count}} e-mails comme indésirables ?",
+    bulk_spam_title_one: "Signaler 1 e-mail comme indésirable ?",
+    bulk_spam_title_other: "Signaler {{count}} e-mails comme indésirables ?",
     delete_messages_confirmation:
       "Les messages sélectionnés seront retirés pour de bon et vous ne pouvez pas annuler cette action.",
+    trash_messages_confirmation:
+      "Les messages sélectionnés sont déplacés vers la Corbeille, d'où vous pouvez les restaurer.",
+    confirm_bulk_action_title: "Confirmer l'action groupée",
+    confirm_bulk_action_scope_description:
+      "Cela concerne les {{count}} e-mails de {{scope}}.",
     confirm_bulk_action_scope_description_one:
       "Cela concerne l’e-mail de {{scope}}.",
+    confirm_bulk_action_scope_description_other:
+      "Cela concerne les {{count}} e-mails de {{scope}}.",
+    confirm_bulk_action_count_description:
+      "Cela concerne les {{count}} e-mails.",
     confirm_bulk_action_count_description_one: "Cela concerne 1 e-mail.",
+    confirm_bulk_action_count_description_other:
+      "Cela concerne les {{count}} e-mails.",
     remove_from_folder: "Retirer du dossier",
-    confirm_bulk_action_title: "Confirmer l'action groupée",
+    remove_label: "Retirer le libellé",
     bulk_action_index_not_ready:
       "Cet onglet est encore en cours d'indexation. Réessayez dans un instant.",
     bulk_action_index_building:
@@ -9043,8 +9411,6 @@ export const fr = {
       "Cet onglet contient trop de conversations pour tout mettre à jour en une fois. Sélectionne des conversations et réessaie.",
     archive_messages_confirmation:
       "Êtes-vous sûr de vouloir archiver les messages sélectionnés ?",
-    spam_email_sender_message:
-      "Ce message est déplacé vers le dossier Spam, avec les autres messages de cet expéditeur dans cette vue. Les nouveaux messages de cet expéditeur arrivent également dans le dossier Spam.",
     mark_spam_title: "Marquer comme indésirable ?",
     mark_spam_confirmation:
       "Êtes-vous sûr de vouloir marquer les messages sélectionnés comme indésirables ?",
@@ -9086,12 +9452,18 @@ export const fr = {
     compose_total_size: "Taille totale",
     display_text_placeholder: "Texte d'affichage",
     url_placeholder: "https://exemple.com",
+    insert_link_title: "Insérer un lien",
+    add_link_to_selection: 'Ajouter un lien à "{{text}}"',
+    url_label: "URL",
+    link_text_optional: "Texte du lien (facultatif)",
     schedule_send: "Programmer l'envoi",
     insert_template: "Insérer un modèle",
     insert_signature: "Insérer une signature",
     no_signature: "Aucune signature",
     self_destruct: "Autodestruction",
     self_destruct_after: "Autodestruction après",
+    self_destruct_tooltip:
+      "Cet e-mail sera définitivement supprimé après l'expiration du minuteur",
     search_history: "Historique de recherche",
     search_error: "Réessayez.",
     delete_draft_confirmation:
@@ -9120,9 +9492,14 @@ export const fr = {
     empty_spam_title: "Aucun indésirable",
     empty_spam_subtitle: "Les e-mails suspects seront interceptés ici",
     empty_trash_title: "La corbeille est vide",
+    empty_snoozed_title: "Rien en veille pour le moment",
+    empty_snoozed_subtitle: "Les e-mails en veille se réveilleront ici",
     empty_folder_title: "Ce dossier est vide",
     empty_folder_subtitle: "Déplacez des e-mails ici pour les organiser",
     empty_tag_title: "Aucun e-mail avec ce libellé",
+    empty_folder_named_title: "{{name}} est vide",
+    empty_tag_named_title: "Aucun e-mail avec le libellé {{name}}",
+    empty_alias_named_title: "Aucun e-mail pour {{name}}",
     empty_default_subtitle: "Rien à afficher ici pour le moment",
     add_label: "Ajouter un libellé",
     later_today_snooze: "Plus tard aujourd'hui (4 heures)",
@@ -9133,6 +9510,54 @@ export const fr = {
     pick_date_time: "Choisir date et heure",
     restore: "Restaurer",
     move_to_inbox: "Déplacer vers la boîte de réception",
+    menu_applies_to_selection: "S'applique à {count} sélectionnés",
+    menu_applies_to_all: "S'applique aux {count} messages",
+    menu_applies_to_all_one: "S'applique à {count} message",
+    move_to_category: "Déplacer vers la catégorie",
+    moved_to_category: "Déplacé vers la catégorie",
+    sender_rule_offer:
+      "Vous déplacez souvent les messages de {{sender}} vers {{category}}. Voulez-vous le faire automatiquement ?",
+    sender_rule_confirm: "Créer la règle",
+    sender_rule_created:
+      "Les nouveaux messages de cet expéditeur arrivent désormais dans {{category}}.",
+    sender_rule_name: "{{sender}} vers {{category}}",
+    drop_to_move_here: "Déposez ici pour déplacer",
+    tab_new_count: "nouveau(x)",
+    tab_unread_count: "{{count}} non lus",
+    tab_unread_count_one: "{{count}} non lu",
+    tab_counting_unread: "Comptage des messages non lus",
+    category_empty_primary_title: "Rien dans la boîte de réception",
+    category_empty_primary_desc:
+      "Vos messages personnels et vos conversations apparaîtront ici.",
+    category_empty_promotions_title: "Aucun bon plan",
+    category_empty_promotions_desc:
+      "Les bons plans, promotions et e-mails marketing apparaîtront ici, à l'écart du reste de votre courrier.",
+    category_empty_social_title: "Aucune actualité sociale",
+    category_empty_social_desc:
+      "Les messages des réseaux sociaux et des communautés apparaîtront ici.",
+    category_empty_updates_title: "Aucune notification",
+    category_empty_updates_desc:
+      "Les reçus, confirmations et factures apparaîtront ici.",
+    category_empty_forums_title: "Aucune discussion",
+    category_empty_forums_desc:
+      "Les messages des listes de diffusion et groupes de discussion apparaîtront ici.",
+    category_empty_finance_title: "Aucun e-mail financier",
+    category_empty_finance_desc:
+      "Les relevés, factures et alertes des banques et services financiers apparaîtront ici.",
+    category_empty_travel_title: "Aucun e-mail de voyage",
+    category_empty_travel_desc:
+      "Les réservations, itinéraires et confirmations apparaîtront ici.",
+    category_empty_shopping_title: "Aucun e-mail d'achat",
+    category_empty_shopping_desc:
+      "Les confirmations de commande et mises à jour de livraison apparaîtront ici.",
+    category_empty_newsletters_title: "Aucune lettre d’information",
+    category_empty_newsletters_desc:
+      "Les lettres d’information et listes de diffusion auxquelles vous êtes abonné apparaissent ici.",
+    category_empty_transactions_title: "Aucun reçu",
+    category_empty_transactions_desc:
+      "Les commandes, paiements et reçus des boutiques et des services apparaissent ici.",
+    category_empty_custom_desc:
+      "Les e-mails correspondant aux règles de cette catégorie apparaîtront ici.",
     report_spam: "Signaler comme indésirable",
     clear_selection: "Effacer la sélection",
     archive_email_question: "Archiver l'e-mail ?",
@@ -9141,6 +9566,7 @@ export const fr = {
       "Cet e-mail sera déplacé vers votre dossier Archive.",
     trash_email_message: "Cet e-mail sera déplacé vers votre Corbeille.",
     toggle_filters: "Basculer les filtres",
+    advanced_search: "Recherche avancée",
     save_search: "Enregistrer cette recherche",
     clear_search_data: "Effacer les données de recherche",
     cancel_scheduled_email: "Annuler l'e-mail programmé",
@@ -9199,8 +9625,8 @@ export const fr = {
     filter_this_week: "Cette semaine",
     filter_last_week: "La semaine dernière",
     filter_this_month: "Ce mois-ci",
-    filter_has_attachment: "Avec pièce jointe",
     filter_last_month: "Le mois dernier",
+    filter_has_attachment: "Avec pièce jointe",
     filter_unread: "Non lu",
     filter_starred: "Suivi",
     filter_attachments: "Pièces jointes",
@@ -9214,7 +9640,6 @@ export const fr = {
     starred_emails_search: "E-mails suivis",
     in_sent_folder: "Dans le dossier envoyés",
     after_date_search: "Après la date",
-    search_exact_match: "Correspondance exacte",
     from_today_search: "À partir d'aujourd'hui",
     exclude_sender: "Exclure l'expéditeur",
     please_enter_name: "Veuillez saisir un nom",
@@ -9235,14 +9660,129 @@ export const fr = {
     search_in: "Rechercher dans",
     from_date: "À partir de la date",
     to_date: "Jusqu'à la date",
+    search_scope_label: "Portée de la recherche",
+    search_scope_all: "Tout",
+    search_from_placeholder: "nom@exemple.com",
+    search_to_placeholder: "nom@exemple.com",
+    search_has_words: "Contient les mots",
+    search_section_message: "Message",
+    search_section_filters: "Filtres",
+    search_does_not_have: "Ne contient pas",
+    search_size_label: "Taille",
+    search_size_op: "Opérateur de taille",
+    search_size_unit: "Unité",
+    search_size_greater: "Plus grand que",
+    search_size_less: "Plus petit que",
+    search_date_within: "Dans les",
+    search_within_any: "N'importe quand",
+    search_within_1_day: "1 jour",
+    search_within_3_days: "3 jours",
+    search_within_1_week: "1 semaine",
+    search_within_2_weeks: "2 semaines",
+    search_within_1_month: "1 mois",
+    search_within_3_months: "3 mois",
+    search_within_6_months: "6 mois",
+    search_within_1_year: "1 an",
+    search_message_content: "Contenu du message",
+    create_filter: "Créer un filtre",
+    search_placeholder_hint: "Rechercher des e-mails...",
     no_results_found: "Aucun résultat trouvé",
+    try_adjusting_filters: "Essayez d'ajuster vos filtres",
+    no_emails_match_query: "Aucun e-mail ne correspond à “{{query}}”",
+    showing_results_for: "Résultats pour “{{corrected}}”",
+    search_instead_for: "Rechercher “{{original}}” à la place",
+    more_folders_count: "{{count}} dossier(s) supplémentaire(s)",
+    more_folders_count_one: "+{{count}} autre dossier",
+    more_folders_count_other: "+{{count}} autres dossiers",
+    more_messages_count: "{{count}} autres messages",
+    more_messages_count_one: "{{count}} autre message",
+    more_messages_count_other: "{{count}} autres messages",
+    reply_to_name: "Répondre à {{name}}",
+    reply_all_to_name: "Répondre à {{name}} et à tous",
+    forward_message_heading: "Transférer le message",
+    folder_item_count: "{{count}} éléments",
+    folder_item_count_singular: "{{count}} élément",
     view_all_results: "Voir tous les résultats pour “{{query}}”",
     folders: "Dossiers",
     showing_results: "Affichage de {{shown}} sur {{total}} résultats",
     indexing: "Indexation",
+    indexing_messages: "Indexation des messages...",
+    message_download_status:
+      "État du téléchargement des messages : {{done}} sur {{total}}",
+    message_download_count: "Messages téléchargés : {{done}}",
+    estimated_time_remaining: "Temps restant estimé : {{duration}}",
+    download_paused: "Téléchargement en pause",
+    pause_download_action: "Mettre en pause",
+    resume_download_action: "Reprendre",
+    searching_message_content: "Rechercher dans le contenu",
+    search_taking_too_long: "La recherche prend trop de temps",
+    search_refine_terms:
+      "Essayez d'affiner votre recherche avec des termes plus précis.",
+    refine_your_search_action: "Affiner votre recherche",
+    turn_off_indexing_action: "Désactiver l'indexation",
+    search_message_content_help: "Rechercher dans le contenu des messages",
+    search_message_content_help_body:
+      "Vos messages sont chiffrés de bout en bout : ils doivent donc être téléchargés et indexés sur cet appareil avant de pouvoir rechercher dans leur texte. Cela peut occuper beaucoup d'espace. L'index ne quitte jamais cet appareil et il est supprimé lorsque vous vous déconnectez.",
     active_filters: "Filtres actifs :",
     quick_filters: "Filtres rapides :",
     larger_than_search: "Plus grand que 5 Mo",
+    op_search_by_sender: "Rechercher par expéditeur",
+    op_search_by_recipient: "Rechercher par destinataire",
+    op_search_in_subject: "Rechercher dans l'objet",
+    op_has_attachments: "A des pièces jointes",
+    op_has_pdf: "A un PDF",
+    op_has_image: "A une image",
+    op_has_document: "A un document",
+    op_has_spreadsheet: "A une feuille de calcul",
+    op_has_video: "A une vidéo",
+    op_has_audio: "A un fichier audio",
+    op_has_archive: "A une archive",
+    op_unread_emails: "E-mails non lus",
+    op_starred_emails: "E-mails étoilés",
+    op_read_emails: "E-mails lus",
+    op_in_inbox: "Dans la boîte de réception",
+    op_in_sent: "Dans les envoyés",
+    op_in_trash: "Dans la corbeille",
+    op_in_drafts: "Dans les brouillons",
+    chip_any_time: "Toute date",
+    chip_older_than_week: "Plus d'une semaine",
+    chip_older_than_month: "Plus d'un mois",
+    chip_older_than_six_months: "Plus de 6 mois",
+    chip_older_than_year: "Plus d'un an",
+    chip_custom_range: "Période personnalisée",
+    chip_has_attachment: "Avec pièce jointe",
+    chip_attachment_image: "Image",
+    chip_attachment_document: "Document",
+    chip_attachment_pdf: "PDF",
+    chip_attachment_video: "Vidéo",
+    chip_is_unread: "Non lu",
+    chip_name_or_email: "Nom ou e-mail",
+    chip_no_people: "Aucune personne correspondante",
+    chip_advanced_search: "Recherche avancée",
+    spam_trash_hidden_notice:
+      "Certains messages dans Spam et Corbeille correspondent à votre recherche.",
+    search_index_incomplete:
+      "Une partie de votre index de recherche n’a pas pu être lue sur cet appareil, donc certains messages peuvent manquer dans ces résultats.",
+    view_spam_trash_messages: "Voir les messages",
+    search_scope_anywhere: "Messages, spam et corbeille",
+    op_in_anywhere: "Partout, y compris spam et corbeille",
+    op_before_date: "Avant le",
+    op_after_date: "Après le",
+    op_from_today: "Aujourd'hui",
+    op_from_yesterday: "Hier",
+    op_from_this_week: "Cette semaine",
+    op_from_last_week: "La semaine dernière",
+    op_from_this_month: "Ce mois-ci",
+    op_from_last_month: "Le mois dernier",
+    op_larger_than: "Plus grand que",
+    op_smaller_than: "Plus petit que",
+    op_size_range: "Plage de taille",
+    op_search_filename: "Rechercher par nom de fichier",
+    op_search_by_label: "Rechercher par étiquette",
+    op_search_by_folder: "Rechercher par dossier",
+    op_search_by_message_id: "Rechercher par identifiant",
+    op_exclude_sender: "Exclure l'expéditeur",
+    op_without_attachments: "Sans pièces jointes",
     navigate: "Naviguer",
     load_more_results: "Charger plus de résultats ({{remaining}} restants)",
     contacts: "Contacts",
@@ -9251,6 +9791,8 @@ export const fr = {
       "Ce message n'a pas pu être envoyé. Choisis une nouvelle heure d'envoi pour réessayer.",
     spam_email_message:
       "Cet e-mail sera déplacé vers votre dossier Indésirables.",
+    spam_email_sender_message:
+      "Ce message est déplacé vers le dossier Spam, avec les autres messages de cet expéditeur dans cette vue. Les nouveaux messages de cet expéditeur arrivent également dans le dossier Spam.",
     delete_permanently_question: "Supprimer définitivement ?",
     empty_spam_folder_question: "Vider le dossier indésirables ?",
     empty_spam_description:
@@ -9270,6 +9812,7 @@ export const fr = {
       "Cette étiquette a peut-être été retirée ou n'a jamais existé. Une autre de la barre latérale fonctionnera.",
     folder_locked_title: "Ce dossier est verrouillé.",
     enter_password_to_access: 'Votre mot de passe ouvrira "{{folder}}".',
+    shortcut_next_email: "E-mail suivant",
     shortcut_previous_email: "E-mail précédent",
     shortcut_open_email: "Ouvrir l'e-mail",
     shortcut_close_back: "Fermer / retour à la liste",
@@ -9300,6 +9843,7 @@ export const fr = {
       "Le désabonnement ne s'est pas terminé. Le lien dans le message vous emmènera sur le site de l'expéditeur pour le faire vous-même.",
     unsubscribe_manual_required:
       "Cet expéditeur ne prend pas en charge le désabonnement automatique. Le lien dans le message vous permettra de le faire vous-même.",
+    open_unsubscribe_page: "Ouvrir la page de désinscription",
     stop_receiving_from: "Arrêter de recevoir des e-mails de",
     send_email: "Envoyer un e-mail",
     order_number: "Commande n°{{id}}",
@@ -9328,6 +9872,15 @@ export const fr = {
     shipment_update: "Mise à jour de l'envoi",
     track_package: "Suivre le colis",
     external_content_blocked: "Contenu externe bloqué ({{message}})",
+    tracking_protection: "Protection contre le suivi",
+    spy_pixels_blocked: "Pixels espions bloqués",
+    links_cleaned: "Liens nettoyés",
+    email_is_clean:
+      "Cet e-mail semble sain : aucun élément de suivi n'a été détecté.",
+    param_removed_from_n_links: "{{param}} supprime de {{count}} lien(s)",
+    param_removed_from_n_links_other: "{{param}} retiré de {{count}} liens",
+    param_removed_from_n_links_one: "{{param}} retiré de {{count}} lien",
+    n_blocked: "{{count}} bloqué(s)",
     message_deleted: "Ce message a été supprimé",
     unknown_recipient: "(destinataire inconnu)",
     lines_count: "{{count}} lignes",
@@ -9338,6 +9891,9 @@ export const fr = {
     unstar: "Retirer l'étoile",
     mark_unread: "Marquer comme non lu",
     mark_read: "Marquer comme lu",
+    official_sender: "Adresse officielle Aster",
+    official_sender_desc:
+      "Ce message provient d'une adresse officielle Aster. Aster ne vous demandera jamais votre mot de passe ni votre phrase de récupération par e-mail.",
     verified_sender: "Expéditeur vérifié",
     verified_sender_desc:
       "L'expéditeur de cet e-mail a vérifié qu'il est propriétaire de {{domain}}.",
@@ -9409,6 +9965,23 @@ export const fr = {
     headers_raw: "Brut",
     headers_view_label: "Affichage des en-têtes",
     copy_message_id: "Copier l'ID du message",
+    message_details: "Détails du message",
+    message_headers: "En-têtes du message",
+    message_id_label: "Identifiant du message",
+    size_label: "Taille",
+    encryption_label: "Chiffrement",
+    format_label: "Format",
+    format_html: "HTML",
+    format_plain_text: "Texte brut",
+    format_html_and_plain_text: "HTML et texte brut",
+    location_label: "Emplacement",
+    zero_access_encrypted: "Chiffré sans accès",
+    download_headers: "Télécharger les en-têtes",
+    copy_headers: "Copier les en-têtes",
+    headers_copied: "En-têtes copiés",
+    no_raw_headers: "Aucun en-tête brut disponible",
+    show_headers: "Afficher les en-têtes",
+    hide_headers: "Masquer les en-têtes",
     hide_source: "Masquer la source",
     view_dark_mode: "Voir en mode sombre",
     exit_dark_mode: "Quitter le mode sombre",
@@ -9418,321 +9991,111 @@ export const fr = {
     scheduled_label: "Programmé",
     trashed_label: "Supprimé",
     spam_label: "Indésirable",
-    attachment_chips_more: "+{{count}} de plus",
-    page_of_total: "Page {{current}} sur {{total}}",
-    total_pages_label: "{{count}} pages",
-    total_pages_label_one: "{{count}} page",
-    loading_preview: "Chargement de l'aperçu…",
-    preview_failed:
-      "L'aperçu ne s'est pas chargé. Ouvrir le message l'affichera.",
-    pdf_preview_failed:
-      "Ce PDF ne peut pas s'afficher ici. Pour l'ouvrir, téléchargez-le.",
-    pdf_password_title: "Ce PDF est protégé par un mot de passe",
-    pdf_password_description:
-      "Pour afficher ce PDF, saisissez son mot de passe. Le mot de passe reste sur cet appareil.",
-    pdf_password_label: "Mot de passe du PDF",
-    pdf_password_incorrect: "Ce mot de passe est incorrect. Réessayez.",
-    pdf_password_submit: "Ouvrir",
-    pdf_password_protected: "Protégé par mot de passe",
-    move_n_conversations: "Déplacer {{ count }} conversations",
-    move_n_conversations_one: "Déplacer {{count}} conversation",
-    move_n_conversations_other: "Déplacer {{count}} conversations",
-    view_message: "Voir le message",
-    blocking: "Blocage en cours...",
-    block: "Bloquer",
-    unsubscribe_title: "Se désabonner",
-    manual_unsubscribe_link: "Lien de désabonnement manuel :",
-    empty_snoozed_title: "Rien en veille pour le moment",
-    empty_snoozed_subtitle: "Les e-mails en veille se réveilleront ici",
-    block_sender_spam_warning:
-      "Désormais, les nouveaux messages de cet expéditeur iront directement dans les indésirables. Votre liste de blocage propose l'option de les débloquer plus tard.",
-    block_sender_confirm_message:
-      "Bloquer {{email}} ? Vous ne recevrez plus d'e-mails de sa part.",
-    unsubscribe_confirm_message:
-      "Êtes-vous sûr de vouloir vous désabonner de cette liste de diffusion ?",
-    max_composers_warning:
-      "Jusqu'à trois compositeurs peuvent être ouverts à la fois. En fermer un en laissera un autre démarrer. Vos brouillons sont enregistrés.",
-    self_destruct_tooltip:
-      "Cet e-mail sera définitivement supprimé après l'expiration du minuteur",
-    add_link_to_selection: 'Ajouter un lien à "{{text}}"',
-    advanced_search: "Recherche avancée",
-    all_in_folder_selected:
-      "Toutes les {{ count }} conversations sont sélectionnées.",
-    all_in_folder_selected_one: "{{ count }} conversation est sélectionnée.",
-    all_on_page_selected:
-      "Toutes les {{ count }} conversations de cette page sont sélectionnées.",
-    all_on_page_selected_one:
-      "{{ count }} conversation de cette page est sélectionnée.",
+    show_trimmed_content: "Afficher le contenu tronqué",
+    search_exact_match: "Correspondance exacte",
+    bounced: "Rejeté",
+    delivered: "Livré",
+    n_messages: "{{count}} message(s)",
     attachment_singular: "pièce jointe",
     load_attachments: "Charger les pièces jointes",
-    bounced: "Rejeté",
-    copy_headers: "Copier les en-têtes",
-    create_filter: "Créer un filtre",
-    delivered: "Livré",
-    download_file_named: "Telecharger {{filename}}",
-    download_headers: "Télécharger les en-têtes",
-    email_is_clean:
-      "Cet e-mail semble sain : aucun élément de suivi n'a été détecté.",
-    encryption_label: "Chiffrement",
-    format_label: "Format",
-    format_html: "HTML",
-    format_plain_text: "Texte brut",
-    format_html_and_plain_text: "HTML et texte brut",
-    filter_after: "Après : {{ value }}",
-    filter_before: "Avant : {{ value }}",
-    filter_date: "Date : {{ value }}",
-    filter_filename: "Nom de fichier : {{ value }}",
-    filter_folder: "Dossier : {{ value }}",
-    filter_from: "De : {{ value }}",
-    filter_has_type: "A {{ type }}",
-    filter_id: "ID : {{ value }}",
-    filter_in: "Dans : {{ value }}",
-    filter_label: "Étiquette : {{ value }}",
-    filter_larger: "Plus grand que : {{ value }}",
-    filter_no_attachments: "Aucune pièce jointe",
-    filter_no_type: "Aucun {{ type }}",
-    filter_not_prefix: "non",
-    filter_not_starred: "Sans étoile",
-    filter_read: "Lu",
-    filter_size: "Taille : {{ value }}",
-    filter_smaller: "Plus petit que : {{ value }}",
-    filter_subject: "Objet : {{ value }}",
-    filter_to: "À : {{ value }}",
-    filter_contact: "Contact : {{ value }}",
-    filter_type_archive: "Archive",
-    filter_type_audio: "Audio",
-    filter_type_document: "Document",
-    filter_type_image: "Image",
-    filter_type_pdf: "PDF",
-    filter_type_spreadsheet: "Feuille de calcul",
-    filter_type_video: "Vidéo",
-    folder_item_count: "{{count}} éléments",
-    folder_item_count_singular: "{{count}} élément",
-    font: "Police",
-    fonts: "Polices",
-    forward_subject_prefix: "Tr. :",
     forwarded_count: "{{count}} transféré",
     forwarded_count_k: "{{count}}k transférés",
-    headers_copied: "En-têtes copiés",
-    hide_headers: "Masquer les en-têtes",
-    image: "Image",
-    images: "Images",
-    indexing_messages: "Indexation des messages...",
-    message_download_status:
-      "État du téléchargement des messages : {{done}} sur {{total}}",
-    message_download_count: "Messages téléchargés : {{done}}",
-    estimated_time_remaining: "Temps restant estimé : {{duration}}",
-    download_paused: "Téléchargement en pause",
-    pause_download_action: "Mettre en pause",
-    resume_download_action: "Reprendre",
-    insert_link_title: "Insérer un lien",
     last_forwarded: "Dernier : {{ date }}",
-    link_text_optional: "Texte du lien (facultatif)",
-    links_cleaned: "Liens nettoyés",
-    load_external_content: "Charger le contenu externe",
-    location_label: "Emplacement",
-    message_details: "Détails du message",
-    message_headers: "En-têtes du message",
-    message_id_label: "Identifiant du message",
-    more_folders_count: "{{count}} dossier(s) supplémentaire(s)",
-    n_blocked: "{{count}} bloqué(s)",
-    n_messages: "{{count}} message(s)",
-    no_emails_match_query: "Aucun e-mail ne correspond à “{{query}}”",
-    showing_results_for: "Résultats pour “{{corrected}}”",
-    search_instead_for: "Rechercher “{{original}}” à la place",
-    no_raw_headers: "Aucun en-tête brut disponible",
-    notification_mention: "{{ sender }} vous a mentionné",
     notification_new_email: "Nouvel e-mail de {{ sender }}",
     notification_reply: "{{ sender }} a répondu",
-    op_after_date: "Après le",
-    op_before_date: "Avant le",
-    op_exclude_sender: "Exclure l'expéditeur",
-    op_from_last_month: "Le mois dernier",
-    op_from_last_week: "La semaine dernière",
-    op_from_this_month: "Ce mois-ci",
-    op_from_this_week: "Cette semaine",
-    op_from_today: "Aujourd'hui",
-    op_from_yesterday: "Hier",
-    op_has_archive: "A une archive",
-    op_has_attachments: "A des pièces jointes",
-    op_has_audio: "A un fichier audio",
-    op_has_document: "A un document",
-    op_has_image: "A une image",
-    op_has_pdf: "A un PDF",
-    op_has_spreadsheet: "A une feuille de calcul",
-    op_has_video: "A une vidéo",
-    op_in_drafts: "Dans les brouillons",
-    chip_any_time: "Toute date",
-    chip_older_than_week: "Plus d'une semaine",
-    chip_older_than_month: "Plus d'un mois",
-    chip_older_than_six_months: "Plus de 6 mois",
-    chip_older_than_year: "Plus d'un an",
-    chip_custom_range: "Période personnalisée",
-    chip_has_attachment: "Avec pièce jointe",
-    chip_attachment_image: "Image",
-    chip_attachment_document: "Document",
-    chip_attachment_pdf: "PDF",
-    chip_attachment_video: "Vidéo",
-    chip_is_unread: "Non lu",
-    chip_name_or_email: "Nom ou e-mail",
-    chip_no_people: "Aucune personne correspondante",
-    chip_advanced_search: "Recherche avancée",
-    spam_trash_hidden_notice:
-      "Certains messages dans Spam et Corbeille correspondent à votre recherche.",
-    search_index_incomplete:
-      "Une partie de votre index de recherche n’a pas pu être lue sur cet appareil, donc certains messages peuvent manquer dans ces résultats.",
-    view_spam_trash_messages: "Voir les messages",
-    search_scope_anywhere: "Messages, spam et corbeille",
-    op_in_anywhere: "Partout, y compris spam et corbeille",
-    op_in_inbox: "Dans la boîte de réception",
-    op_in_sent: "Dans les envoyés",
-    op_in_trash: "Dans la corbeille",
-    op_larger_than: "Plus grand que",
-    op_read_emails: "E-mails lus",
-    op_search_by_folder: "Rechercher par dossier",
-    op_search_by_label: "Rechercher par étiquette",
-    op_search_by_message_id: "Rechercher par identifiant",
-    op_search_by_recipient: "Rechercher par destinataire",
-    op_search_by_sender: "Rechercher par expéditeur",
-    op_search_filename: "Rechercher par nom de fichier",
-    op_search_in_subject: "Rechercher dans l'objet",
-    op_size_range: "Plage de taille",
-    op_smaller_than: "Plus petit que",
-    op_starred_emails: "E-mails étoilés",
-    op_unread_emails: "E-mails non lus",
-    op_without_attachments: "Sans pièces jointes",
-    open_unsubscribe_page: "Ouvrir la page de désinscription",
-    param_removed_from_n_links: "{{param}} supprime de {{count}} lien(s)",
-    reply_quote_header: "Le {{date}}, {{name}} a écrit :",
-    reply_subject_prefix: "Rép. :",
-    reply_from_mismatch_title: "Répondre depuis une autre adresse ?",
-    reply_from_mismatch_message:
-      "Cet e-mail a été reçu sur {{ received }}, mais votre réponse sera envoyée depuis {{ selected }}. Répondre depuis une autre adresse peut la révéler à l'expéditeur et la réponse peut être rejetée.",
-    reply_from_mismatch_use_received: "Utiliser l'adresse de réception",
-    reply_from_mismatch_send_anyway: "Envoyer quand même",
-    search_date_within: "Dans les",
-    search_does_not_have: "Ne contient pas",
-    search_from_placeholder: "nom@exemple.com",
-    search_has_words: "Contient les mots",
-    search_section_message: "Message",
-    search_section_filters: "Filtres",
-    search_message_content: "Contenu du message",
-    search_message_content_help: "Rechercher dans le contenu des messages",
-    search_message_content_help_body:
-      "Vos messages sont chiffrés de bout en bout : ils doivent donc être téléchargés et indexés sur cet appareil avant de pouvoir rechercher dans leur texte. Cela peut occuper beaucoup d'espace. L'index ne quitte jamais cet appareil et il est supprimé lorsque vous vous déconnectez.",
-    search_placeholder_hint: "Rechercher des e-mails...",
-    search_scope_all: "Tout",
-    search_scope_label: "Portée de la recherche",
-    search_size_greater: "Plus grand que",
-    search_size_label: "Taille",
-    search_size_less: "Plus petit que",
-    search_size_op: "Opérateur de taille",
-    search_size_unit: "Unité",
-    search_to_placeholder: "nom@exemple.com",
-    search_within_1_day: "1 jour",
-    search_within_1_month: "1 mois",
-    search_within_1_week: "1 semaine",
-    search_within_1_year: "1 an",
-    search_within_2_weeks: "2 semaines",
-    search_within_3_days: "3 jours",
-    search_within_3_months: "3 mois",
-    search_within_6_months: "6 mois",
-    search_within_any: "N'importe quand",
-    searching_message_content: "Rechercher dans le contenu",
-    search_taking_too_long: "La recherche prend trop de temps",
-    search_refine_terms:
-      "Essayez d'affiner votre recherche avec des termes plus précis.",
-    refine_your_search_action: "Affiner votre recherche",
-    turn_off_indexing_action: "Désactiver l'indexation",
-    select_all_in_folder:
-      "Sélectionner toutes les {{ count }} conversations dans {{ folder }}",
-    select_all_in_folder_one:
-      "Sélectionner {{ count }} conversation dans {{ folder }}",
-    shortcut_next_email: "E-mail suivant",
-    show_headers: "Afficher les en-têtes",
-    show_trimmed_content: "Afficher le contenu tronqué",
-    size_label: "Taille",
-    spam_auto_delete_notice:
-      "Les éléments du spam seront automatiquement supprimés après {{ days }} jours.",
-    trash_auto_delete_notice_family:
-      "Les éléments de la corbeille seront automatiquement supprimés après {{ days }} jours (défini par l'administrateur de la famille).",
-    spam_auto_delete_notice_family:
-      "Les éléments du dossier spam seront automatiquement supprimés après {{ days }} jours (défini par l'administrateur de la famille).",
-    spy_pixels_blocked: "Pixels espions bloqués",
-    stylesheet: "Feuille de style",
-    to_recipients_prefix: "à {{ recipients }}",
-    received_on_prefix: "reçu sur {{ address }}",
-    received_via_alias: "remis à votre alias {{ address }}",
-    tracker: "Traqueur",
-    trackers: "Traqueurs",
-    tracking_protection: "Protection contre le suivi",
-    trash_auto_delete_notice:
-      "Les éléments de la corbeille seront automatiquement supprimés après {{ days }} jours.",
-    try_adjusting_filters: "Essayez d'ajuster vos filtres",
-    url_label: "URL",
-    official_sender: "Adresse officielle Aster",
-    official_sender_desc:
-      "Ce message provient d'une adresse officielle Aster. Aster ne vous demandera jamais votre mot de passe ni votre phrase de récupération par e-mail.",
-    zero_access_encrypted: "Chiffré sans accès",
-    sort_by: "Trier par",
-    newest_first: "Plus récents d’abord",
-    oldest_first: "Plus anciens d’abord",
-    archive_conversation_count: "Archiver la conversation ({{count}} messages)",
-    move_conversation_to_trash_count:
-      "Déplacer la conversation vers la corbeille ({{count}} messages)",
-    translation_unsupported: "{{language}} n’est pas encore pris en charge.",
-    translation_unsupported_info_title:
-      "Pourquoi ce message n’a pas été traduit",
-    translation_unavailable_info_title:
-      "Pourquoi ce message n’a pas été traduit",
-    translation_unsupported_info_body:
-      "La traduction s’effectue entièrement sur votre appareil, elle ne fonctionne donc qu’avec les packs de langue fournis par Aster. Il n’existe pas encore de pack pour {{language}}, et rien n’a été envoyé à un serveur.",
-    translation_unsupported_info_body_list:
-      "La traduction s’effectue entièrement sur votre appareil, elle ne fonctionne donc qu’avec les packs de langue fournis par Aster. Il n’existe pas encore de pack pour {{language}}. Disponibles pour l’instant : {{languages}}. Rien n’a été envoyé à un serveur.",
-    translation_unavailable_info_body:
-      "Le traducteur intégré à l’appareil n’a pas pu terminer ce message. En général, le pack de langue est encore en cours de téléchargement, le message mélange plusieurs langues, ou il se compose surtout de noms, de chiffres et de liens. Rien n’a été envoyé à un serveur.",
-    more_folders_count_one: "+{{count}} autre dossier",
-    more_folders_count_other: "+{{count}} autres dossiers",
-    more_messages_count: "{{count}} autres messages",
-    more_messages_count_one: "{{count}} autre message",
-    more_messages_count_other: "{{count}} autres messages",
-    reply_to_name: "Répondre à {{name}}",
-    reply_all_to_name: "Répondre à {{name}} et à tous",
-    forward_message_heading: "Transférer le message",
-    param_removed_from_n_links_one: "{{param}} retiré de {{count}} lien",
-    param_removed_from_n_links_other: "{{param}} retiré de {{count}} liens",
-    bulk_spam_title: "Signaler {{count}} e-mails comme indésirables ?",
-    bulk_spam_title_one: "Signaler 1 e-mail comme indésirable ?",
-    bulk_spam_title_other: "Signaler {{count}} e-mails comme indésirables ?",
-    confirm_bulk_action_count_description:
-      "Cela concerne les {{count}} e-mails.",
-    confirm_bulk_action_count_description_other:
-      "Cela concerne les {{count}} e-mails.",
-    confirm_bulk_action_scope_description:
-      "Cela concerne les {{count}} e-mails de {{scope}}.",
-    confirm_bulk_action_scope_description_other:
-      "Cela concerne les {{count}} e-mails de {{scope}}.",
-    remove_label: "Retirer le libellé",
-    sender_rule_created:
-      "Les nouveaux messages de cet expéditeur arrivent désormais dans {{category}}.",
-    sender_rule_offer:
-      "Vous déplacez souvent les messages de {{sender}} vers {{category}}. Voulez-vous le faire automatiquement ?",
+    notification_mention: "{{ sender }} vous a mentionné",
+    filter_not_prefix: "non",
+    filter_from: "De : {{ value }}",
+    filter_to: "À : {{ value }}",
+    filter_contact: "Contact : {{ value }}",
+    filter_subject: "Objet : {{ value }}",
+    filter_no_attachments: "Aucune pièce jointe",
+    filter_has_type: "A {{ type }}",
+    filter_no_type: "Aucun {{ type }}",
+    filter_type_pdf: "PDF",
+    filter_type_image: "Image",
+    filter_type_document: "Document",
+    filter_type_spreadsheet: "Feuille de calcul",
+    filter_type_video: "Vidéo",
+    filter_type_audio: "Audio",
+    filter_type_archive: "Archive",
+    filter_read: "Lu",
+    filter_not_starred: "Sans étoile",
+    filter_in: "Dans : {{ value }}",
+    filter_before: "Avant : {{ value }}",
+    filter_after: "Après : {{ value }}",
+    filter_date: "Date : {{ value }}",
+    filter_label: "Étiquette : {{ value }}",
+    filter_folder: "Dossier : {{ value }}",
+    filter_filename: "Nom de fichier : {{ value }}",
+    filter_id: "ID : {{ value }}",
+    filter_larger: "Plus grand que : {{ value }}",
+    filter_smaller: "Plus petit que : {{ value }}",
+    filter_size: "Taille : {{ value }}",
+    block_sender_on_alias: "Bloquer l'expéditeur sur l'alias",
+    block_sender_on_alias_success: "{{sender}} bloqué sur {{alias}}",
+    block_sender_on_alias_failed:
+      "Impossible de bloquer l'expéditeur. Réessayez.",
+    block_sender_on_alias_tooltip:
+      "Empêcher cet expéditeur de joindre {{alias}}",
   },
   auth: {
-    onboarding_address_label: "Votre adresse Aster",
-    onboarding_address_subtitle: "Choisissez votre adresse. Un seul compte Aster pour tous les services Aster.",
-    notifications_private_note: "Vous pouvez choisir à tout moment les notifications que vous recevez dans les Réglages.",
-    turn_on_notifications: "Activer les notifications",
-    password_requirements: "Exigences du mot de passe",
+    storage_of_used: "{{used}} sur {{total}} utilisés",
     bring_calendar_start_empty: "Commencer avec un calendrier vide",
-    recovery_codes_only_way: "Aster ne peut ni voir votre mot de passe ni lire votre calendrier. Si vous oubliez votre mot de passe, vous avez besoin de ces codes pour récupérer votre compte.",
-    passkey_verification: "Vérifier avec une clé d'accès",
-    use_passkey_or_key:
-      "Utilisez Windows Hello, Face ID ou votre clé de sécurité",
-    use_passkey_instead: "Utiliser une clé d'accès à la place",
+    onboarding_address_label: "Votre adresse Aster",
+    onboarding_address_subtitle:
+      "Choisissez votre adresse. Un seul compte Aster pour tous les services Aster.",
+    notifications_private_note:
+      "Vous pouvez choisir à tout moment les notifications que vous recevez dans les Réglages.",
+    password_requirements: "Exigences du mot de passe",
+    recovery_codes_only_way:
+      "Aster ne peut ni voir votre mot de passe ni lire votre calendrier. Si vous oubliez votre mot de passe, vous avez besoin de ces codes pour récupérer votre compte.",
+    turn_on_notifications: "Activer les notifications",
+    captcha_load_failed:
+      "Le contrôle de sécurité n’a pas pu se charger. Vérifiez votre connexion ou un éventuel bloqueur de contenu, puis réessayez.",
     sign_in: "Se connecter",
     sign_out: "Se déconnecter",
     sign_up: "S'inscrire",
+    recovery_phrase_title: "Sauvegardez votre phrase de récupération",
+    recovery_phrase_desc:
+      "Ces 12 mots sont le seul moyen de restaurer entièrement votre compte et tous vos courriels chiffrés si vous oubliez un jour votre mot de passe. Notez-les dans l'ordre et conservez-les en lieu sûr, hors ligne.",
+    recovery_phrase_copied: "Phrase de récupération copiée",
+    recovery_phrase_reveal:
+      "Cliquez sur l'icône en forme d'œil pour révéler votre phrase d'abord",
+    recovery_phrase_saved_checkbox:
+      "J'ai sauvegardé ma phrase de récupération en lieu sûr",
+    recovery_phrase_skip_warning:
+      "Sans votre phrase de récupération, oublier votre mot de passe signifie perdre définitivement vos courriels chiffrés et vos alias. Continuer sans l'enregistrer ?",
+    recovery_phrase_confirm_title: "Confirmez votre phrase de récupération",
+    recovery_phrase_confirm_desc:
+      "Sélectionnez les bons mots pour confirmer que vous avez sauvegardé votre phrase.",
+    recovery_phrase_confirm_word_prompt: "Mot n°{n}",
+    recovery_phrase_confirm_error:
+      "Un ou plusieurs mots ne correspondent pas. Vérifiez votre phrase sauvegardée et réessayez.",
+    recovery_phrase_skip_check:
+      "Je l'ai sauvegardée, ignorer cette vérification",
+    forgot_method_full_restore: "Restauration complète",
+    forgot_method_access_only: "Accès uniquement",
+    forgot_method_phrase_title: "Utiliser ma phrase de récupération",
+    forgot_method_phrase_desc:
+      "Saisissez votre phrase de 12 mots. Tous vos courriels, alias et paramètres sont restaurés.",
+    forgot_method_code_title: "Utiliser un code de récupération",
+    forgot_method_code_desc:
+      "Saisissez l'un de vos codes de récupération ASTER. Tous vos courriels, alias et paramètres sont restaurés.",
+    forgot_method_email_title: "M'envoyer un lien de réinitialisation",
+    forgot_method_email_desc:
+      "Retrouvez l'accès à votre compte. Les courriels chiffrés antérieurs à la réinitialisation ne pourront plus être lus, sauf si vous retrouvez plus tard votre phrase ou un code.",
+    phrase_recovery_failed:
+      "Cette phrase ne correspond pas à ce compte. Vérifiez les mots et l'adresse de courriel.",
+    reset_second_factor_title: "Confirmez que c'est bien vous",
+    reset_second_factor_description:
+      "Ce compte utilise l'authentification à deux facteurs. Vérifiez un second facteur avant de réinitialiser le mot de passe.",
+    reset_second_factor_backup_description:
+      "Saisissez l'un de vos codes de secours pour continuer.",
+    reset_second_factor_key_description:
+      "Utilisez la clé de sécurité ou la clé d'accès enregistrée sur ce compte pour continuer.",
+    reset_second_factor_use_key: "Utiliser plutôt une clé de sécurité",
+    reset_second_factor_use_key_button: "Continuer avec la clé de sécurité",
     your_accounts: "Vos comptes",
     greeting: "Bonjour, {{name}}",
     greeting_morning: "Bonjour",
@@ -9740,15 +10103,16 @@ export const fr = {
     greeting_evening: "Bonsoir",
     greeting_comma: ",",
     greeting_night: "Encore debout",
-    manage_account: "Paramètres du compte",
+    manage_account: "Gérer le compte Aster",
     sign_out_all: "Se déconnecter de tous les comptes",
     session_expired_tag: "Session expirée",
     default_account: "Par défaut",
-    storage_of_used: "{{used}} sur {{total}} utilisés",
     change_photo: "Changer la photo",
+    remove_photo: "Supprimer la photo",
     add_another_account: "Ajouter un autre compte",
     resubscribe_to_aster: "Se réabonner à Aster",
     switch_to_account: "Basculer vers ce compte",
+    email_copied: "E-mail copié",
     remove_account: "Retirer de cet appareil",
     account_limit_for_plan:
       "Votre formule autorise jusqu'à {{max}} comptes connectés. Passez à une formule supérieure pour en ajouter plus.",
@@ -9766,9 +10130,42 @@ export const fr = {
     username: "Nom d'utilisateur",
     sign_in_to_aster: "Se connecter à Aster",
     aster_calendar: "Aster Calendar",
-    enter_credentials_calendar: "Utilisez votre compte Aster pour ouvrir votre calendrier.",
+    enter_credentials_calendar:
+      "Utilisez votre compte Aster pour ouvrir votre calendrier.",
     enter_credentials: "Saisissez vos identifiants pour accéder à votre compte",
+    academic_verified_signin_note:
+      "Statut étudiant vérifié. Connectez-vous et votre remise de 30 % sera appliquée au paiement.",
+    academic_failed_signin_note:
+      "Ce lien de vérification a expiré ou a déjà été utilisé. Connectez-vous et demandez-en un nouveau dans les réglages de facturation.",
+    pair_device_cancel: "Annuler",
+    pair_device_failed:
+      "L'association n'a pas abouti. Recommencez depuis votre application de bureau. Votre compte est inchangé.",
     signing_in: "Connexion...",
+    device_code_title: "Code d'appareil",
+    device_code_instruction:
+      "Entrez ce code sur votre autre appareil pour vous connecter.",
+    device_code_copy: "Copier le code",
+    device_code_open_browser: "Ouvrir dans le navigateur",
+    device_code_expired: "Code expiré",
+    device_code_expired_description: "Ce code a expiré. Obtenez-en un nouveau.",
+    device_code_get_new: "Obtenir un nouveau code",
+    device_code_waiting: "En attente de la vérification...",
+    device_code_expires_in: "Expire dans",
+    link_device_title: "Lier un appareil",
+    link_device_cancel: "Annuler",
+    device_fingerprint: "Empreinte de l'appareil",
+    device_fingerprint_copy: "Copier l'empreinte de l'appareil",
+    device_code_fingerprint_required_hint:
+      "Votre navigateur demande cette empreinte de l'appareil avant d'associer l'appareil.",
+    link_device_choose_account: "Choisissez un compte",
+    hub_accounts_or_password: "Ou connectez-vous avec votre mot de passe",
+    hub_account_password_required: "Mot de passe requis",
+    hub_account_link_failed:
+      "Pour continuer avec ce compte, saisissez son mot de passe.",
+    link_device_failed:
+      "L'association n'a pas abouti. Recommencez depuis le début. Votre compte est inchangé.",
+    link_device_try_again:
+      "Cela n'a pas fonctionné. Recommencez depuis le début.",
     keep_signed_in: "Rester connecté",
     secure_devices_only: "uniquement sur des appareils sécurisés",
     back_to_inbox: "Retour à la boîte de réception",
@@ -9813,6 +10210,16 @@ export const fr = {
     enter_2fa_code:
       "Saisissez le code à 6 chiffres de votre application d'authentification",
     use_backup_code_instead: "Utiliser un code de secours à la place",
+    trust_this_device_30_days:
+      "Faire confiance à cet appareil pendant 30 jours",
+    passkey_verification: "Vérifier avec une clé d'accès",
+    use_passkey_or_key:
+      "Utilisez Windows Hello, Face ID ou votre clé de sécurité",
+    use_passkey_instead: "Utiliser une clé d'accès à la place",
+    passkey_sign_in: "Se connecter avec une clé d’accès",
+    use_another_method: "Utiliser une autre méthode",
+    webauthn_not_supported:
+      "WebAuthn n'est pas pris en charge sur cet appareil.",
     recovery_codes_warning:
       "Sans codes de récupération, personne ne peut vous redonner accès à ce compte si vous oubliez votre mot de passe, et vos données chiffrées seraient perdues pour de bon. Continuer sans les enregistrer ?",
     create_aster_account: "Créez votre compte Aster",
@@ -9832,7 +10239,6 @@ export const fr = {
       "Conservez ces codes en lieu sûr. Ils sont le seul moyen de récupérer votre compte si vous oubliez votre mot de passe.",
     download_key: "Télécharger la clé",
     download_as_text: "Télécharger en texte",
-    recovery_download_failed: "Échec du téléchargement. Veuillez réessayer.",
     add_backup_email: "Ajouter un e-mail de secours",
     skip_for_now: "Passer pour le moment",
     create_your_account: "Créez votre compte",
@@ -9842,7 +10248,8 @@ export const fr = {
     switch_domain: "Changer de domaine",
     sign_in_domain_hint:
       "Choisissez le domaine de votre adresse. En cas de doute, les deux fonctionnent.",
-    terms_footer_continue: "En continuant, vous confirmez avoir lu et accepté les documents suivants d'Aster :",
+    terms_footer_continue:
+      "En continuant, vous confirmez avoir lu et accepté les documents suivants d'Aster :",
     terms_footer_next:
       "En cliquant sur Suivant, vous confirmez avoir lu et accepté les documents suivants d'Aster :",
     create_a_password: "Créez un mot de passe",
@@ -9875,19 +10282,28 @@ export const fr = {
     notification_preview_body:
       "Vous avez un nouveau message dans votre boîte de réception.",
     calendar_notifications_step_title: "Recevez des rappels d'événements",
-    calendar_notifications_step_desc: "Activez les notifications pour qu'Aster Calendar vous prévienne avant le début de vos événements.",
+    calendar_notifications_step_desc:
+      "Activez les notifications pour qu'Aster Calendar vous prévienne avant le début de vos événements.",
     calendar_notification_preview_title: "Réunion d'équipe",
     calendar_notification_preview_body: "Commence dans 10 minutes",
-    calendar_notifications_sample_body: "Vous recevez un rappel comme celui-ci avant vos événements.",
-    calendar_plan_tier_description: "Jusqu'à {{calendars}} calendriers et {{booking_pages}} pages de réservation, sans la marque Aster.",
-    calendar_plan_free_limits: "Le forfait gratuit inclut {{calendars}} calendriers et {{booking_pages}} page de réservation.",
-    calendar_plan_tier_description_no_booking: "Jusqu'à {{calendars}} calendriers.",
-    calendar_plan_free_limits_no_booking: "Le forfait gratuit inclut {{calendars}} calendriers.",
+    calendar_notifications_sample_body:
+      "Vous recevez un rappel comme celui-ci avant vos événements.",
+    calendar_plan_tier_description:
+      "Jusqu'à {{calendars}} calendriers et {{booking_pages}} pages de réservation, sans la marque Aster.",
+    calendar_plan_free_limits:
+      "Le forfait gratuit inclut {{calendars}} calendriers et {{booking_pages}} page de réservation.",
+    calendar_plan_tier_description_no_booking:
+      "Jusqu'à {{calendars}} calendriers.",
+    calendar_plan_free_limits_no_booking:
+      "Le forfait gratuit inclut {{calendars}} calendriers.",
     bring_calendar_title: "Importez votre calendrier",
-    bring_calendar_desc: "Importez vos événements depuis un fichier .ics, ou commencez avec un calendrier vide.",
+    bring_calendar_desc:
+      "Importez vos événements depuis un fichier .ics, ou commencez avec un calendrier vide.",
     bring_calendar_import_label: "Importer un fichier .ics",
-    bring_calendar_import_hint: "Exportez d'abord le fichier depuis votre application de calendrier actuelle.",
-    bring_calendar_privacy_note: "Vos événements sont chiffrés sur votre appareil avant l'envoi.",
+    bring_calendar_import_hint:
+      "Exportez d'abord le fichier depuis votre application de calendrier actuelle.",
+    bring_calendar_privacy_note:
+      "Vos événements sont chiffrés sur votre appareil avant l'envoi.",
     turn_on: "Activer",
     addresses_step_title: "Créez des adresses pour différents usages",
     addresses_step_desc:
@@ -9909,6 +10325,10 @@ export const fr = {
       "Adresse e-mail de récupération requise",
     recovery_email_required_gate_desc:
       "Une adresse e-mail de récupération est requise pour créer un compte supplémentaire. Cela aide à protéger tous vos comptes.",
+    recovery_email_required_notice:
+      "Un e-mail de récupération est requis pour lutter contre le spam.",
+    account_flagged_notice:
+      "Notre système de sécurité automatique a temporairement limité votre compte, et certaines fonctionnalités peuvent être indisponibles. Le reste de votre compte fonctionne normalement. Si cela vous semble anormal, écrivez à hello@astermail.org.",
     username_min_length: "Utilisez au moins 3 caractères.",
     username_max_length: "Utilisez moins de 40 caractères.",
     username_alphanumeric:
@@ -9924,7 +10344,8 @@ export const fr = {
       "Les caractères standard du clavier sont l'ensemble autorisé.",
     password_error_length:
       "Utilisez au moins 8 caractères pour votre mot de passe.",
-    password_error_length_register: "Utilisez au moins 12 caractères pour votre mot de passe.",
+    password_error_length_register:
+      "Utilisez au moins 12 caractères pour votre mot de passe.",
     complete_captcha_first:
       "Terminez la vérification de sécurité pour continuer.",
     password_error_uppercase: "Incluez au moins une lettre majuscule.",
@@ -9939,10 +10360,27 @@ export const fr = {
       "Les deux mots de passe ne correspondent pas. Les saisir à nouveau devrait régler la chose.",
     registration_failed:
       "L'inscription ne s'est pas terminée. Recommencer et réessayer suffit en général. Aucun compte n'a été créé.",
+    abuse_flagged_message:
+      "Notre système de sécurité a arrêté pour l'instant les nouvelles inscriptions depuis ce réseau. Si cela semble être une erreur, hello@astermail.org peut vous aider.",
+    abuse_blocked_device:
+      "Cet appareil a déjà créé le nombre maximal de comptes Aster. Si cela semble être une erreur, contactez hello@astermail.org en indiquant votre numéro de référence.",
+    abuse_blocked_network:
+      "Notre système de sécurité a suspendu pour l'instant les nouvelles inscriptions depuis ce réseau. Réessayez plus tard, passez à un autre réseau ou désactivez votre VPN. Si cela semble être une erreur, hello@astermail.org peut vous aider.",
+    abuse_blocked_proof:
+      "Votre navigateur n'a pas terminé la vérification de sécurité. Mettez à jour l'application ou rechargez la page, puis réessayez. Si le problème persiste, hello@astermail.org peut vous aider.",
+    abuse_blocked_risk:
+      "Notre système de sécurité n'a pas pu vérifier cette inscription. Pour la faire examiner, contactez hello@astermail.org en indiquant votre numéro de référence.",
+    abuse_block_reference: "Référence : {{reference}}",
+    sign_up_temporarily_unavailable:
+      "L'inscription est temporairement indisponible. Réessayez dans quelques minutes.",
+    account_created_sign_in_pending:
+      "Votre compte est prêt, mais vous n'êtes pas encore connecté. Enregistrez vos codes de récupération, puis continuez pour vous connecter.",
+    contact_support: "contacter le support",
     recovery_codes_copied: "Codes de récupération copiés",
     recovery_code_copied: "Code de récupération copié",
     click_eye_reveal:
       "Cliquez sur l'icône en forme d'œil pour révéler les codes d'abord",
+    recovery_download_failed: "Échec du téléchargement. Veuillez réessayer.",
     continue_without_download: "Continuer sans télécharger",
     please_enter_recovery_email:
       "Un courriel de récupération est la façon de récupérer l'accès si vous oubliez votre mot de passe.",
@@ -9952,46 +10390,6 @@ export const fr = {
       "Cette adresse protège déjà le maximum de 20 comptes Aster. Utilisez une autre adresse.",
     failed_save_recovery_email:
       "Votre e-mail de récupération n'a pas été enregistré. Réessayez. Votre configuration de récupération actuelle est inchangée.",
-    recovery_phrase_title: "Sauvegardez votre phrase de récupération",
-    recovery_phrase_desc:
-      "Ces 12 mots sont le seul moyen de restaurer entièrement votre compte et tous vos courriels chiffrés si vous oubliez un jour votre mot de passe. Notez-les dans l'ordre et conservez-les en lieu sûr, hors ligne.",
-    recovery_phrase_copied: "Phrase de récupération copiée",
-    recovery_phrase_reveal:
-      "Cliquez sur l'icône en forme d'œil pour révéler votre phrase d'abord",
-    recovery_phrase_saved_checkbox:
-      "J'ai sauvegardé ma phrase de récupération en lieu sûr",
-    recovery_phrase_skip_warning:
-      "Sans votre phrase de récupération, oublier votre mot de passe signifie perdre définitivement vos courriels chiffrés et vos alias. Continuer sans l'enregistrer ?",
-    recovery_phrase_confirm_title: "Confirmez votre phrase de récupération",
-    recovery_phrase_confirm_desc:
-      "Sélectionnez les bons mots pour confirmer que vous avez sauvegardé votre phrase.",
-    recovery_phrase_confirm_word_prompt: "Mot n°{n}",
-    recovery_phrase_confirm_error:
-      "Un ou plusieurs mots ne correspondent pas. Vérifiez votre phrase sauvegardée et réessayez.",
-    recovery_phrase_skip_check:
-      "Je l'ai sauvegardée, ignorer cette vérification",
-    forgot_method_full_restore: "Restauration complète",
-    forgot_method_access_only: "Accès uniquement",
-    forgot_method_phrase_title: "Utiliser ma phrase de récupération",
-    forgot_method_phrase_desc:
-      "Saisissez votre phrase de 12 mots. Tous vos courriels, alias et paramètres sont restaurés.",
-    forgot_method_code_title: "Utiliser un code de récupération",
-    forgot_method_code_desc:
-      "Saisissez l'un de vos codes de récupération ASTER. Tous vos courriels, alias et paramètres sont restaurés.",
-    forgot_method_email_title: "M'envoyer un lien de réinitialisation",
-    forgot_method_email_desc:
-      "Retrouvez l'accès à votre compte. Les courriels chiffrés antérieurs à la réinitialisation ne pourront plus être lus, sauf si vous retrouvez plus tard votre phrase ou un code.",
-    phrase_recovery_failed:
-      "Cette phrase ne correspond pas à ce compte. Vérifiez les mots et l'adresse de courriel.",
-    reset_second_factor_title: "Confirmez que c'est bien vous",
-    reset_second_factor_description:
-      "Ce compte utilise l'authentification à deux facteurs. Vérifiez un second facteur avant de réinitialiser le mot de passe.",
-    reset_second_factor_backup_description:
-      "Saisissez l'un de vos codes de secours pour continuer.",
-    reset_second_factor_key_description:
-      "Utilisez la clé de sécurité ou la clé d'accès enregistrée sur ce compte pour continuer.",
-    reset_second_factor_use_key: "Utiliser plutôt une clé de sécurité",
-    reset_second_factor_use_key_button: "Continuer avec la clé de sécurité",
     no_ads_no_tracking: "Pas de publicité, pas de suivi",
     use_8_characters: "Utilisez au moins 8 caractères",
     try_12_characters: "Essayez 12+ caractères pour une meilleure sécurité",
@@ -10006,8 +10404,6 @@ export const fr = {
       "L'un de vos codes de récupération est nécessaire ici.",
     invalid_recovery_code:
       "Ce code ne correspond pas à ce compte. Comparez-le à votre liste enregistrée et saisissez-le à nouveau. Les espaces et les majuscules n'ont pas d'importance.",
-    recovery_locked_out:
-      "Ce compte a fait l'objet de trop de tentatives de récupération. Vous pouvez réessayer dans {{time}}. Aucun de vos codes n'a été utilisé, vous les avez donc tous encore.",
     invalid_backup_code:
       "Ce code de secours ne correspond pas. Chaque code ne sert qu'une fois, essayez donc le suivant non utilisé de votre liste.",
     new_password_placeholder: "Nouveau mot de passe",
@@ -10018,6 +10414,8 @@ export const fr = {
     add_special_characters: "Ajoutez des caractères spéciaux (!@#$%)",
     recovery_codes_start_with_aster:
       "Un code de récupération a ce format : ASTER-XXXX-XXXX-XXXX-XXXX. Vérifiez le code et saisissez-le à nouveau.",
+    recovery_locked_out:
+      "Ce compte a fait l'objet de trop de tentatives de récupération. Vous pouvez réessayer dans {{time}}. Aucun de vos codes n'a été utilisé, vous les avez donc tous encore.",
     verifying_recovery_code: "Vérification du code de récupération...",
     recovery_session_expired:
       "Cette session de récupération s'est terminée. Recommencer le processus de récupération la reprendra. Votre compte est inchangé.",
@@ -10037,9 +10435,9 @@ export const fr = {
     back_to_sign_in: "Retour à la connexion",
     email_me_reset_link: "M'envoyer un lien de réinitialisation par e-mail",
     reset_link_sent_title: "Consultez vos e-mails",
-    resend_reset_link: "Renvoyer le lien",
     reset_link_sent_desc:
       "Si ce compte a un e-mail de récupération vérifié, Aster Calendar y a envoyé un lien de réinitialisation. Le lien expire dans 30 minutes. Si vous ne voyez pas l'e-mail, vérifiez votre dossier de courrier indésirable.",
+    resend_reset_link: "Renvoyer le lien",
     sending_reset_link: "Envoi du lien de réinitialisation...",
     reset_your_password: "Réinitialiser votre mot de passe",
     reset_choose_new_password:
@@ -10073,9 +10471,9 @@ export const fr = {
     recovery_code_replaced:
       "Ce code provient d'un ancien ensemble que vous avez remplacé. Saisissez un code de votre liste enregistrée la plus récente.",
     try_another_way: "Essayer autrement",
-    recovery_email_label: "Adresse Aster",
     recovery_domain_hint:
       "Choisissez le domaine qui correspond à votre compte.",
+    recovery_email_label: "Adresse Aster",
     recovery_code_label: "Code de récupération",
     recovery_code_hint:
       "Chaque code fonctionne une seule fois. Les codes ressemblent à ASTER-XXXX-XXXX-XXXX-XXXX.",
@@ -10125,6 +10523,13 @@ export const fr = {
     password_reset_successful: "Votre mot de passe est réinitialisé",
     account_recovered_sign_in:
       "Connectez-vous avec votre nouveau mot de passe. Vous pouvez ensuite déverrouiller vos anciens e-mails avec un code de récupération ou votre ancien mot de passe.",
+    recovery_email_verified: "E-mail de récupération vérifié",
+    recovery_email_verified_desc:
+      "Votre e-mail de récupération a été vérifié avec succès et associé à votre compte.",
+    verification_failed: "La vérification ne s'est pas terminée.",
+    verification_failed_desc:
+      "Ce lien a expiré ou ne correspond plus. Un nouveau courriel de vérification depuis les paramètres de votre compte fonctionnera.",
+    go_to_inbox: "Aller à la boîte de réception",
     check_your_inbox: "Vérifiez votre boîte de réception",
     generating_encryption_keys: "Génération des clés de chiffrement...",
     creating_identity_keypair: "Création de la paire de clés d'identité...",
@@ -10136,6 +10541,9 @@ export const fr = {
     creating_your_account: "Création de votre compte...",
     setup_taking_longer:
       "Cela prend plus de temps que d'habitude. Gardez cette page ouverte pendant la configuration de votre compte.",
+    username_in_use: "Ce nom d'utilisateur est déjà pris.",
+    password_breach_warning:
+      "Ce mot de passe est apparu dans une fuite de données. Utilisez-en un autre de préférence.",
     by_continuing: "En continuant, vous acceptez nos",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Nom d'affichage (optionnel)",
@@ -10150,76 +10558,15 @@ export const fr = {
     resend_verification_email: "Renvoyer l'e-mail de vérification",
     resend_in_seconds: "Renvoyer dans {{seconds}}s",
     skip_verification: "Passer la vérification",
-    recovery_email_required_notice:
-      "Un e-mail de récupération est requis pour lutter contre le spam.",
-    abuse_flagged_message:
-      "Notre système de sécurité a arrêté pour l'instant les nouvelles inscriptions depuis ce réseau. Si cela semble être une erreur, hello@astermail.org peut vous aider.",
-    abuse_blocked_device:
-      "Cet appareil a déjà créé le nombre maximal de comptes Aster. Si cela semble être une erreur, contactez hello@astermail.org en indiquant votre numéro de référence.",
-    abuse_blocked_network:
-      "Notre système de sécurité a suspendu pour l'instant les nouvelles inscriptions depuis ce réseau. Réessayez plus tard, passez à un autre réseau ou désactivez votre VPN. Si cela semble être une erreur, hello@astermail.org peut vous aider.",
-    abuse_blocked_proof:
-      "Votre navigateur n'a pas terminé la vérification de sécurité. Mettez à jour l'application ou rechargez la page, puis réessayez. Si le problème persiste, hello@astermail.org peut vous aider.",
-    abuse_blocked_risk:
-      "Notre système de sécurité n'a pas pu vérifier cette inscription. Pour la faire examiner, contactez hello@astermail.org en indiquant votre numéro de référence.",
-    abuse_block_reference: "Référence : {{reference}}",
-    sign_up_temporarily_unavailable:
-      "L'inscription est temporairement indisponible. Réessayez dans quelques minutes.",
-    account_created_sign_in_pending:
-      "Votre compte est prêt, mais vous n'êtes pas encore connecté. Enregistrez vos codes de récupération, puis continuez pour vous connecter.",
-    contact_support: "contacter le support",
-    recovery_email_verified: "E-mail de récupération vérifié",
-    verification_failed: "La vérification ne s'est pas terminée.",
-    go_to_inbox: "Aller à la boîte de réception",
-    end_to_end_encrypted: "Chiffrement de bout en bout",
-    recovery_email_verified_desc:
-      "Votre e-mail de récupération a été vérifié avec succès et associé à votre compte.",
-    verification_failed_desc:
-      "Ce lien a expiré ou ne correspond plus. Un nouveau courriel de vérification depuis les paramètres de votre compte fonctionnera.",
-    browser_login_sign_in_password:
-      "Se connecter avec un mot de passe à la place",
-    log_in: "Se connecter",
-    welcome_subtitle:
-      "Une messagerie moderne, chiffrée pour vous et illisible pour tous les autres.",
-    browser_login_generate_new: "Générer un nouveau code",
-    browser_login_expires_in: "Expire dans ",
-    browser_login_desc:
-      "Ouvrez Aster Mail dans votre navigateur, allez dans Réglages et saisissez ce code pour associer votre téléphone.",
-    browser_login_title: "Se connecter avec le navigateur",
-    account_flagged_notice:
-      "Notre système de sécurité automatique a temporairement limité votre compte, et certaines fonctionnalités peuvent être indisponibles. Le reste de votre compte fonctionne normalement. Si cela vous semble anormal, écrivez à hello@astermail.org.",
-    backup_email_placeholder: "E-mail de secours",
-    close_this_tab: "Fermer cet onglet",
-    device_code_copy: "Copier le code",
-    device_code_expired: "Code expiré",
-    device_code_expired_description: "Ce code a expiré. Obtenez-en un nouveau.",
-    device_code_expires_in: "Expire dans",
-    device_code_get_new: "Obtenir un nouveau code",
-    device_code_instruction:
-      "Entrez ce code sur votre autre appareil pour vous connecter.",
-    device_code_open_browser: "Ouvrir dans le navigateur",
-    device_code_title: "Code d'appareil",
-    device_code_waiting: "En attente de la vérification...",
-    email_copied: "E-mail copié",
-    last_updated: "Dernière mise à jour : {{date}}",
-    link_device_cancel: "Annuler",
-    device_fingerprint: "Empreinte de l'appareil",
-    device_fingerprint_copy: "Copier l'empreinte de l'appareil",
-    device_code_fingerprint_required_hint:
-      "Votre navigateur demande cette empreinte de l'appareil avant d'associer l'appareil.",
-    link_device_choose_account: "Choisissez un compte",
-    link_device_failed:
-      "L'association n'a pas abouti. Recommencez depuis le début. Votre compte est inchangé.",
-    hub_accounts_or_password: "Ou connectez-vous avec votre mot de passe",
-    hub_account_password_required: "Mot de passe requis",
-    hub_account_link_failed:
-      "Pour continuer avec ce compte, saisissez son mot de passe.",
-    link_device_title: "Lier un appareil",
-    link_device_try_again:
-      "Cela n'a pas fonctionné. Recommencez depuis le début.",
-    pair_device_cancel: "Annuler",
-    pair_device_failed:
-      "L'association n'a pas abouti. Recommencez depuis votre application de bureau. Votre compte est inchangé.",
+    plan_selection_title: "Choisissez votre forfait",
+    plan_selection_subtitle:
+      "Commencez gratuitement ou choisissez un forfait premium.",
+    plan_academic_discount_note:
+      "Votre remise de 30 % s’applique automatiquement au paiement dès que votre e-mail est vérifié.",
+    plan_referral_discount_note:
+      "Votre remise de parrainage s’applique automatiquement au paiement.",
+    plan_referral_discount_percent_note:
+      "Votre remise de parrainage de {{percent}} % est déjà appliquée ci-dessous.",
     plan_continue_as_free: "Continuer avec le forfait gratuit",
     academic_offer_sent:
       "Lien de vérification envoyé à {{ email }}. Après le clic, votre code apparaîtra dans Paramètres, section Facturation.",
@@ -10231,62 +10578,16 @@ export const fr = {
     academic_offer_journalist_link: "Je suis journaliste",
     academic_offer_student_link: "Je suis étudiant",
     academic_offer_sent_title: "Vérifiez votre boîte",
+    academic_verified_title: "Vous êtes vérifié",
+    academic_verified_body:
+      "Votre remise étudiante de 30 % est confirmée. Direction vos abonnements...",
+    academic_verified_continue: "Choisir votre abonnement",
     academic_offer_continue: "Continuer",
     academic_offer_j_step1: "Terminez la création de votre compte",
     academic_offer_j_step2:
       "Écrivez à hello@astermail.org avec votre carte de presse, page d'équipe ou liens d'articles",
     academic_offer_j_step3:
       "Votre code de 30 % apparaîtra dans Paramètres, section Facturation",
-    plan_footer_reassurance:
-      "Tous les forfaits incluent le chiffrement à accès zéro, aucune publicité et une garantie de remboursement de 30 jours. Changez ou annulez à tout moment.",
-    plan_duo_description:
-      "Stockage chiffré partagé et une seule facture pour deux personnes.",
-    plan_family_description:
-      "Stockage chiffré partagé et une seule facture pour 6 personnes maximum.",
-    plan_starter_description:
-      "Plus de stockage et d'alias pour un usage personnel quotidien.",
-    plan_pro_description:
-      "Un stockage généreux et des alias pour les utilisateurs avancés.",
-    plan_loading: "Chargement des forfaits...",
-    plan_nova_description: "Idéal pour un usage personnel.",
-    plan_recommended: "Recommandé",
-    plan_select: "Choisir",
-    plan_selection_subtitle:
-      "Commencez gratuitement ou choisissez un forfait premium.",
-    plan_selection_title: "Choisissez votre forfait",
-    plan_star_description:
-      "Plus de stockage, plus d'alias et jusqu'à 5 domaines personnalisés.",
-    plan_supernova_description: "Pour les équipes et professionnels.",
-    plan_view_full_features: "Voir toutes les fonctionnalités",
-    passkey_sign_in: "Se connecter avec une clé d’accès",
-    trust_this_device_30_days:
-      "Faire confiance à cet appareil pendant 30 jours",
-    use_another_method: "Utiliser une autre méthode",
-    username_in_use: "Ce nom d'utilisateur est déjà pris.",
-    password_breach_warning:
-      "Ce mot de passe est apparu dans une fuite de données. Utilisez-en un autre de préférence.",
-    verification_success_desc:
-      "Votre adresse e-mail a été vérifiée avec succès.",
-    verification_success_title: "E-mail vérifié",
-    webauthn_not_supported:
-      "WebAuthn n'est pas pris en charge sur cet appareil.",
-    remove_photo: "Supprimer la photo",
-    captcha_load_failed:
-      "Le contrôle de sécurité n’a pas pu se charger. Vérifiez votre connexion ou un éventuel bloqueur de contenu, puis réessayez.",
-    academic_verified_signin_note:
-      "Statut étudiant vérifié. Connectez-vous et votre remise de 30 % sera appliquée au paiement.",
-    academic_failed_signin_note:
-      "Ce lien de vérification a expiré ou a déjà été utilisé. Connectez-vous et demandez-en un nouveau dans les réglages de facturation.",
-    plan_academic_discount_note:
-      "Votre remise de 30 % s’applique automatiquement au paiement dès que votre e-mail est vérifié.",
-    plan_referral_discount_note:
-      "Votre remise de parrainage s’applique automatiquement au paiement.",
-    plan_referral_discount_percent_note:
-      "Votre remise de parrainage de {{percent}} % est déjà appliquée ci-dessous.",
-    academic_verified_title: "Vous êtes vérifié",
-    academic_verified_body:
-      "Votre remise étudiante de 30 % est confirmée. Direction vos abonnements...",
-    academic_verified_continue: "Choisir votre abonnement",
     academic_offer_sending_title: "Envoi de votre lien de vérification",
     academic_offer_sending_body:
       "Envoi d’un lien de vérification pour la remise de 30 % à {{ email }}.",
@@ -10297,65 +10598,55 @@ export const fr = {
       "Créez votre compte gratuit, puis vérifiez votre e-mail étudiant pour obtenir 30 % de remise sur tout abonnement payant pendant 12 mois.",
     offer_welcome_subline_journalist:
       "Créez votre compte gratuit, puis vérifiez votre carte de presse pour obtenir 30 % de remise sur tout abonnement payant pendant 12 mois.",
-  },
-  passkeys: {
-    passkey_setup_cancelled: "Configuration de la clé d'accès annulée.",
-    security_key_not_found:
-      "Authentification annulée ou authentificateur de l'appareil non disponible.",
-    no_platform_authenticator:
-      "Windows Hello n'est pas configuré sur cet appareil. Accédez à Paramètres Windows > Comptes > Options de connexion pour ajouter un code PIN, une empreinte digitale ou la reconnaissance faciale.",
-    saved_to_password_manager:
-      "Clé d'accès enregistrée dans votre gestionnaire de mots de passe. Pour utiliser Windows Hello à la place, fermez la boîte de dialogue du gestionnaire de mots de passe lorsqu'elle apparaît.",
-    passkey_hint:
-      "Utilise Windows Hello, Face ID ou Touch ID. Si votre gestionnaire de mots de passe s'ouvre, vous pouvez l'y enregistrer ou mettre l'extension en pause pour utiliser Windows Hello directement.",
-    security_key_hint:
-      "Ajoute un second facteur via Windows Hello, un YubiKey ou votre gestionnaire de mots de passe.",
-    section_title: "Clés d’accès et clés de sécurité",
-    section_description:
-      "Utilisez des clés d’accès pour vous connecter rapidement et en toute sécurité avec la biométrie ou le code de votre appareil. Les clés de sécurité utilisent l’authentificateur de votre appareil comme deuxième facteur.",
-    add_passkey: "Ajouter une clé d’accès",
-    add_security_key: "Ajouter une clé de sécurité",
-    no_passkeys: "Aucune clé d’accès ni clé de sécurité enregistrée",
-    passkey_badge: "Clé d’accès",
-    security_key_badge: "Clé de sécurité",
-    registered: "Ajoutée",
-    last_used: "Dernière utilisation",
-    never_used: "Jamais utilisée",
-    remove: "Retirer",
-    delete_passkey_title: "Supprimer le passkey ?",
-    delete_passkey_description:
-      "« {{name}} » sera supprimé de votre compte. Vous ne pourrez plus l'utiliser pour vous connecter.",
-    delete_security_key_title: "Supprimer la clé de sécurité ?",
-    other_devices_signed_out:
-      "Aster vous a déconnecté sur vos autres appareils. Pour les utiliser à nouveau, connectez-vous et confirmez avec votre clé de sécurité.",
-    remove_last_key_step_up_title: "Supprimer votre dernière clé de sécurité ?",
-    remove_last_key_step_up_description:
-      "Il s'agit du dernier deuxième facteur de votre compte. Pour le supprimer, saisissez votre mot de passe.",
-    delete_security_key_description:
-      "« {{name}} » sera supprimée de votre compte. Elle ne pourra plus servir de second facteur.",
-    removed: "Clé d’accès supprimée",
-    register_success: "Clé d’accès enregistrée",
-    registering: "Enregistrement…",
-    not_supported:
-      "Votre navigateur ne prend pas en charge les clés d’accès. Essayez un navigateur récent comme Chrome, Safari ou Firefox.",
-    managed_in_mail:
-      "Les clés d’accès et les clés de sécurité ne sont pas disponibles dans Aster Calendar. Pour en ajouter une, utilisez Aster Mail.",
-    sign_in_with_passkey: "Se connecter avec une clé d’accès",
-    authenticating: "Authentification…",
-    vault_needs_password:
-      "Saisissez votre mot de passe pour déchiffrer votre coffre pour la première fois.",
-    unnamed_passkey: "Clé d’accès",
-    unnamed_security_key: "Clé de sécurité",
-    rename: "Renommer",
-    rename_saved: "Nom mis à jour",
+    plan_star_description:
+      "Plus de stockage, plus d'alias et jusqu'à 5 domaines personnalisés.",
+    plan_nova_description: "Idéal pour un usage personnel.",
+    plan_supernova_description: "Pour les équipes et professionnels.",
+    plan_duo_description:
+      "Stockage chiffré partagé et une seule facture pour deux personnes.",
+    plan_family_description:
+      "Stockage chiffré partagé et une seule facture pour 6 personnes maximum.",
+    plan_starter_description:
+      "Plus de stockage et d'alias pour un usage personnel quotidien.",
+    plan_pro_description:
+      "Un stockage généreux et des alias pour les utilisateurs avancés.",
+    plan_view_full_features: "Voir toutes les fonctionnalités",
+    plan_footer_reassurance:
+      "Tous les forfaits incluent le chiffrement à accès zéro, aucune publicité et une garantie de remboursement de 30 jours. Changez ou annulez à tout moment.",
+    plan_recommended: "Recommandé",
+    plan_select: "Choisir",
+    plan_loading: "Chargement des forfaits...",
+    verification_success_title: "E-mail vérifié",
+    verification_success_desc:
+      "Votre adresse e-mail a été vérifiée avec succès.",
+    close_this_tab: "Fermer cet onglet",
+    end_to_end_encrypted: "Chiffrement de bout en bout",
+    browser_login_title: "Se connecter avec le navigateur",
+    browser_login_desc:
+      "Ouvrez Aster Mail dans votre navigateur, allez dans Réglages et saisissez ce code pour associer votre téléphone.",
+    browser_login_expires_in: "Expire dans ",
+    browser_login_generate_new: "Générer un nouveau code",
+    browser_login_sign_in_password:
+      "Se connecter avec un mot de passe à la place",
+    log_in: "Se connecter",
+    welcome_subtitle:
+      "Une messagerie moderne, chiffrée pour vous et illisible pour tous les autres.",
+    last_updated: "Dernière mise à jour : {{date}}",
+    backup_email_placeholder: "E-mail de secours",
+    device_code_verify_toggle: "Vérifier cet appareil",
   },
   errors: {
+    crypto_module_unavailable:
+      "Le chiffrement n'a pas pu être chargé sur cet appareil. Recharger la page règle généralement le problème. Si cela se reproduit, vérifiez votre connexion.",
     auth_salt_collision:
       "La connexion a été interrompue parce que le serveur a envoyé une valeur non sécurisée. Rien n'a été déverrouillé. Contactez l'assistance avant de réessayer.",
     legacy_login_salt_new_device:
       "Pour terminer une mise à jour de sécurité de votre compte, connectez-vous sur un appareil que vous avez déjà utilisé avec Aster. Si ce n'est pas possible, réinitialisez votre mot de passe avec votre clé de récupération.",
     upload_too_large:
       "L'envoi est trop volumineux. Pour continuer, retirez ou réduisez un fichier, puis réessayez.",
+    post_quantum_unavailable:
+      "Aster protège les messages entre comptes Aster par un chiffrement post-quantique, et {{recipients}} n’a pas encore publié de clés post-quantiques. Demandez à cette personne d’ouvrir Aster ou de mettre à jour son app, puis réessayez. Votre brouillon est enregistré.",
+    generic: "Réessayez.",
     failed_remove_reaction:
       "Impossible de supprimer la réaction. Veuillez réessayer.",
     cannot_react_own_message:
@@ -10377,9 +10668,6 @@ export const fr = {
       "Ce message n'a pas d'expéditeur à qui envoyer la réaction.",
     failed_send_reaction: "La réaction n'a pas pu être envoyée. Réessayez.",
     reactions_disabled: "Les réactions sont désactivées dans vos paramètres.",
-    pending_email_verification:
-      "Consultez votre e-mail et cliquez sur le lien de vérification pour activer ce compte.",
-    generic: "Réessayez.",
     network:
       "Nous n'avons pas pu joindre le serveur. Vérifier votre connexion et réessayer suffit en général.",
     unauthorized:
@@ -10393,6 +10681,12 @@ export const fr = {
       "La requête a pris trop de temps à se terminer. Vérifier votre connexion et réessayer suffit en général.",
     rate_limit:
       "Vous faites cela trop rapidement. Veuillez patienter un instant et réessayer.",
+    send_limit_reached:
+      "Vous avez atteint votre limite d'envoi quotidienne. Un autre essai dans {{time}} fonctionnera. Votre brouillon est enregistré.",
+    pending_email_verification:
+      "Consultez votre e-mail et cliquez sur le lien de vérification pour activer ce compte.",
+    ip_blocked:
+      "Trop de tentatives de connexion ont échoué. Attendez {{time}}, puis réessayez. Votre compte n'est pas verrouillé.",
     invalid_credentials:
       "E-mail ou mot de passe incorrect. Réessayez, ou réinitialisez votre mot de passe sur astermail.org/reset.",
     session_expired:
@@ -10410,10 +10704,6 @@ export const fr = {
       "La connexion n'a pas abouti. Réessayez. Votre compte n'est pas verrouillé.",
     decrypt_failed:
       "Ce mot de passe n'a pas déverrouillé vos clés sur cet appareil. Réessayer fonctionnera, et un code de récupération sur astermail.org/reset est la solution de secours si cela continue d'échouer. Vos données sur le serveur sont inchangées.",
-    send_limit_reached:
-      "Vous avez atteint votre limite d'envoi quotidienne. Un autre essai dans {{time}} fonctionnera. Votre brouillon est enregistré.",
-    ip_blocked:
-      "Trop de tentatives de connexion ont échoué. Attendez {{time}}, puis réessayez. Votre compte n'est pas verrouillé.",
     an_error_occurred: "Réessayez.",
     failed_to_block_sender: "Impossible de bloquer cet expéditeur. Réessayez.",
     failed_to_snooze:
@@ -10433,6 +10723,192 @@ export const fr = {
     ghost_expiry_update_failed:
       "L'expiration n'a pas été mise à jour. Réessayez.",
     failed_to_activate_ghost_mode: "Réessayez.",
+    failed_to_queue_email:
+      "Impossible d'enregistrer cet e-mail pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
+    failed_to_send_queued:
+      "Cet e-mail n'a pas été envoyé. Réessayez. Votre brouillon est enregistré.",
+    failed_to_send_external_queued:
+      "Cet e-mail n'a pas été envoyé via votre compte externe associé. Réessayez. Votre brouillon est enregistré.",
+    authentication_failed:
+      "La connexion n'a pas abouti. Réessayez. Votre compte n'est pas verrouillé.",
+    failed_to_snooze_email:
+      "Cet e-mail n'a pas été mis en attente. Réessayez. Il est toujours dans votre boîte de réception.",
+    failed_to_snooze_emails: "Réessayez.",
+    failed_to_unsnooze_email:
+      "Cet e-mail n'est pas revenu dans votre boîte de réception. Réessayez.",
+    failed_to_list_snoozed:
+      "Vos e-mails en attente ne se sont pas chargés. Réessayez. Ils sont en sécurité sur le serveur.",
+    auth_required: "Connectez-vous pour continuer.",
+    no_permission:
+      "Vous n'avez pas accès à cette action. Si cela vous semble anormal, votre administrateur peut vous aider.",
+    invalid_request:
+      "Nous n'avons pas pu traiter cette demande. Actualisez la page et réessayez.",
+    conflict:
+      "Quelqu'un ou quelque chose a modifié cet élément avant vous. Actualisez pour voir la version la plus récente.",
+    rate_limited:
+      "Vous faites cela trop rapidement. Veuillez patienter un instant et réessayer.",
+    internal_error:
+      "Le serveur a rencontré un problème de notre côté. Réessayez d'ici peu. Nous examinons le problème.",
+    request_timeout:
+      "La requête a pris trop de temps. Vérifiez votre connexion et réessayez.",
+    unexpected_error: "Un problème inattendu s'est produit. Réessayez.",
+    encryption_keys_not_loaded:
+      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
+    session_expired_reenter:
+      "Session expirée - veuillez ré-entrer vos identifiants",
+    encryption_keys_unavailable:
+      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
+    session_expired_send:
+      "Votre session a expiré avant l'envoi de cet e-mail. Reconnectez-vous pour l'envoyer. Votre brouillon est enregistré.",
+    failed_encrypt_envelope:
+      "Impossible de sécuriser cet e-mail pour l'envoi. Réessayez. Votre brouillon est enregistré.",
+    failed_pgp_encrypt:
+      "Impossible de chiffrer cet e-mail avec la clé PGP du destinataire. Réessayez. Votre brouillon est enregistré.",
+    no_authenticated_account:
+      "Aucun compte connecté n'a été trouvé sur cet appareil. Connectez-vous pour continuer.",
+    daily_limit_reached:
+      "Vous avez atteint votre limite d'envoi quotidienne. Une nouvelle tentative dans {{time}} devrait fonctionner. Votre brouillon est enregistré.",
+    that_provider: "ce fournisseur",
+    too_many_recipients:
+      "Ce message compte plus de destinataires qu'un seul message ne peut en atteindre. Votre compte peut envoyer à {{max}} destinataires à la fois, et cette limite augmente au cours de votre première semaine. L'envoi par plus petits groupes fonctionnera. Votre brouillon est enregistré.",
+    recipient_concentration:
+      "Vous avez écrit à autant d'adresses chez {{domain}} que nous l'autorisons en une heure. Envoyer autant de messages d'un coup à un seul fournisseur fait bloquer nos serveurs de messagerie. Un nouvel essai dans {{time}} fonctionnera. Votre brouillon est enregistré.",
+    attachments_too_large:
+      "Ces pièces jointes dépassent {{size}} au total, le maximum qu'un message peut transporter avec votre forfait. Retirez ou réduisez un fichier pour pouvoir l'envoyer. Votre brouillon est enregistré.",
+    too_many_attachments:
+      "Ce message contient plus de {{max}} pièces jointes, le maximum qu'un message peut transporter. Retirez-en quelques-unes pour pouvoir l'envoyer. Votre brouillon est enregistré.",
+    failed_send_email:
+      "Cet e-mail n'a pas été envoyé. Réessayez. Votre brouillon est enregistré.",
+    cannot_send_no_keys:
+      "Le chiffrement obligatoire est activé et nous n'avons pas de clé pour {{recipients}}. Leur demander de partager une clé, ou désactiver le chiffrement obligatoire dans les Paramètres, permettra l'envoi. Votre brouillon est enregistré.",
+    sender_address_refused:
+      "Aster n'a pas pu envoyer ce message depuis l'adresse du champ De. Pour l'envoyer, choisissez une autre adresse. Votre brouillon est enregistré.",
+    cannot_send_no_recipient_keys:
+      "Le chiffrement obligatoire est activé et aucun de vos destinataires n'a de clé enregistrée. Demandez-leur d'en partager une, ou désactivez le chiffrement obligatoire dans Paramètres pour envoyer ce message. Votre brouillon est enregistré.",
+    cannot_send_no_recovery_key:
+      "Aster ne peut pas encore envoyer ce message car il manque au compte du destinataire les clés pour le lire. Demandez-lui d'ouvrir Aster sur un appareil ou de mettre à jour son application pour renouveler ces clés, puis réessayez. Votre brouillon est enregistré.",
+    message_password_too_weak:
+      "Le mot de passe du message est trop faible, le message n'a donc pas été envoyé. Utilisez au moins 12 caractères, avec un chiffre, un symbole ou des majuscules et des minuscules.",
+    recipient_key_untrusted:
+      "La clé de chiffrement d'un destinataire a changé, le message n'a donc pas été envoyé. Pour l'envoyer, confirmez le changement avec cette personne par un autre moyen, puis choisissez Faire confiance à la nouvelle clé.",
+    key_trust_check_failed:
+      "Impossible de vérifier les clés de chiffrement des destinataires, le message n'a donc pas été envoyé. Vérifiez votre connexion et réessayez.",
+    recipient_classification_unavailable:
+      "Impossible de confirmer comment distribuer le message à {{recipients}}. Vérifiez votre connexion et réessayez.",
+    failed_send_external:
+      "Cet e-mail n'a pas été envoyé via votre compte externe associé. Réessayez. Votre brouillon est enregistré.",
+    failed_queue_email:
+      "Impossible d'enregistrer cet e-mail pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
+    no_active_account:
+      "Aucun compte connecté n'a été trouvé sur cet appareil. Connectez-vous pour continuer.",
+    failed_queue_reply:
+      "Impossible d'enregistrer cette réponse pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
+    no_recipients: "Ajoutez au moins un destinataire avant d'envoyer.",
+    failed_queue_forward:
+      "Impossible d'enregistrer ce transfert pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
+    failed_send:
+      "Cet e-mail n'a pas été envoyé. Réessayez. Votre brouillon est enregistré.",
+    send_unconfirmed:
+      "Aster n'a pas pu confirmer l'envoi de cet e-mail. Vérifiez Envoyés avant de réessayer. Votre brouillon est enregistré.",
+    scheduled_may_have_sent:
+      "Cet e-mail programmé n'a pas été annulé, car il a peut-être déjà été envoyé. Vérifiez Envoyés.",
+    incorrect_password:
+      "Mot de passe incorrect. Réessayez. Votre compte n'est pas verrouillé.",
+    no_keys_available:
+      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
+    session_expired_login:
+      "Votre session est terminée. Reconnectez-vous pour continuer. Vos données et vos brouillons sont enregistrés sur le serveur.",
+    session_sign_in_as:
+      "Pour continuer à utiliser ce calendrier, connectez-vous en tant que {{email}}.",
+    session_account_switched:
+      "Vous avez changé de compte dans une autre app Aster. Pour utiliser ce compte ici, connectez-vous à celui-ci.",
+    session_identity_mismatch:
+      "Cet appareil était connecté à un autre compte, nous vous avons donc déconnecté pour garder les comptes séparés. Il suffit de vous reconnecter. Vos données sont intactes.",
+    vault_rolled_back:
+      "Cet appareil possède une copie plus récente de vos clés de chiffrement que celle envoyée par le serveur, donc Aster Calendar n'a pas utilisé l'ancienne copie. Reconnectez-vous. Si le problème persiste, contactez l'assistance.",
+    key_material_unavailable:
+      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
+    storage_compromised:
+      "Les données chiffrées de cet appareil ne correspondent pas à ce qui était attendu, ce qui peut indiquer une manipulation. Une déconnexion suivie d'une reconnexion règle souvent le problème. Si l'avertissement réapparaît, contactez immédiatement hello@astermail.org. Vos données sur le serveur sont intactes.",
+    registration_failed:
+      "L'inscription n'a pas abouti. Recommencez depuis le début. Aucun compte n'a été créé.",
+    registration_cancelled: "Inscription annulée",
+    authentication_failed_webauthn:
+      "La connexion par clé de sécurité n'a pas abouti ou a été annulée. Réessayez.",
+    authentication_cancelled: "Authentification annulée",
+    passkey_not_available_here:
+      "Cet appareil ne peut pas utiliser votre clé d'accès ici. Utilisez votre application d'authentification ou un code de secours.",
+    alias_empty: "L'alias ne peut pas être vide",
+    alias_too_short: "Utilisez au moins 3 caractères.",
+    alias_too_long: "Utilisez 64 caractères au maximum.",
+    alias_consecutive_dots:
+      "L'alias ne peut pas contenir des points consécutifs",
+    alias_numeric_only:
+      "Un nom d'alias ne peut pas être uniquement des chiffres.",
+    alias_not_available: "Cet alias n'est pas disponible",
+    domain_empty: "Le domaine ne peut pas être vide",
+    domain_too_long: "Le domaine est trop long",
+    domain_invalid_format: "Saisissez un domaine valide.",
+    domain_invalid_label:
+      "Une partie de ce domaine est trop longue ou trop courte. Vérifiez le domaine et réessayez.",
+    domain_invalid_chars:
+      "Ce domaine contient des caractères non autorisés. Vérifiez l'orthographe et réessayez.",
+    address_empty: "L'adresse ne peut pas être vide",
+    address_too_short: "Saisissez au moins un caractère.",
+    address_too_long: "Utilisez 64 caractères au maximum.",
+    address_consecutive_dots:
+      "L'adresse ne peut pas contenir des points consécutifs",
+    address_numeric_only:
+      "Une adresse ne peut pas être uniquement des chiffres.",
+    max_accounts:
+      "Un maximum de {{max}} comptes peuvent être actifs simultanément. En supprimer un libérera une place.",
+    account_already_added:
+      "Vous êtes déjà connecté à ce compte sur cet appareil. Passez-y depuis le menu des comptes.",
+    failed_encrypt_draft:
+      "Impossible d'enregistrer ce brouillon de manière sécurisée sur cet appareil. Réessayez. Votre texte est toujours dans l'éditeur.",
+    failed_decrypt_draft:
+      "Impossible d'ouvrir ce brouillon sur cet appareil. Déconnectez-vous, reconnectez-vous, puis réessayez.",
+    version_conflict:
+      "Quelqu'un ou quelque chose a modifié cet élément avant vous. Actualisez pour voir la version la plus récente.",
+    connection_failed:
+      "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+    alias_invalid_chars: "L'alias contient des caractères invalides",
+    address_invalid_chars: "L'adresse contient des caractères invalides",
+    domain_reserved:
+      "astermail.org et aster.cx ne peuvent pas être utilisés ici. Utilisez un autre domaine qui vous appartient.",
+    file_too_large:
+      "Ce fichier fait {{size}} Mo, ce qui dépasse la limite de {{limit}} Mo. Un fichier plus petit fonctionnera.",
+    no_emails_in_mbox: "Aucun e-mail trouvé dans le fichier MBOX",
+    no_emails_in_pst: "Aucun e-mail trouvé dans le fichier PST",
+    no_data_in_csv: "Aucune donnée dans le fichier CSV",
+    email_skipped_size:
+      "L'e-mail {{number}} a été ignoré car il dépasse la limite de 50 Mo. Le reste de votre importation continue.",
+    failed_parse_email:
+      "L'e-mail {{number}} n'a pas pu être lu : {{error}}. Le reste de votre importation continue.",
+    failed_parse_pst:
+      "Nous n'avons pas pu lire un message dans ce fichier PST : {{error}}. L'exportation depuis Outlook au format MBOX est la solution de contournement.",
+    pst_conversion_required:
+      "Aster ne peut pas lire directement les fichiers PST. Exportez vos e-mails depuis Outlook au format MBOX ou en fichiers EML individuels pour lancer l'importation.",
+    failed_parse_pst_file:
+      "Ce fichier PST n'a pas pu être lu : {{error}}. L'exportation depuis votre client de messagerie au format MBOX fonctionne généralement.",
+    no_valid_emails_csv:
+      "Aucun e-mail utilisable n'a été trouvé dans ce CSV. Le fichier doit contenir des colonnes comme from, to, subject, body et date. Vérifiez les en-têtes et réessayez.",
+    failed_parse_csv:
+      "Ce CSV n'a pas pu être lu : {{error}}. Vérifiez le fichier et réessayez.",
+    failed_parse_eml:
+      "Ce EML n'a pas pu être lu : {{error}}. Vérifiez le fichier et réessayez.",
+    row_skipped:
+      "La ligne {{number}} a été ignorée car il lui manquait des champs obligatoires. Le reste de votre importation continue.",
+    emails_skipped_invalid: "{{count}} e-mail(s) ignoré(s) - invalide(s)",
+    unrecognized_format:
+      "Aster ne peut pas lire {{name}}. Les formats pris en charge sont MBOX, EML, CSV et PST. Enregistrez le fichier dans l'un de ces formats et réessayez.",
+    unknown_error:
+      "Un problème inattendu s'est produit. Réessayez. Nous n'avons pas pu en déterminer la cause.",
+    health_check_failed: "Le diagnostic n'a pas abouti. Réessayez.",
+    unexpected_health_check_error:
+      "Le diagnostic a rencontré un problème. Réessayez.",
+    all_emails_rejected:
+      "Les {{count}} e-mails de ce fichier ont tous été ignorés car chacun était dépourvu d'expéditeur ou de corps, donc rien n'a été importé. Vérifiez l'export source et réessayez.",
     wrong_vault_password:
       "Ce mot de passe n'a pas déverrouillé vos clés sur cet appareil. Réessayez. Si l'échec persiste, utilisez un code de récupération sur astermail.org/reset. Vos données sur le serveur sont inchangées.",
     vault_tampered:
@@ -10471,196 +10947,6 @@ export const fr = {
       "La vérification d'identité de cet appareil n'a pas correspondu, ce qui peut indiquer une altération. Ré-appairez-le depuis votre application de bureau, et si l'avertissement revient, contactez hello@astermail.org.",
     metadata_migration_stalled:
       "Nous n'avons pas pu terminer la mise à niveau de votre stockage local après plusieurs essais. Vérifier votre connexion et rouvrir Aster suffit généralement. Votre courrier sur le serveur est en sécurité.",
-    account_already_added:
-      "Vous êtes déjà connecté à ce compte sur cet appareil. Passez-y depuis le menu des comptes.",
-    address_consecutive_dots:
-      "L'adresse ne peut pas contenir des points consécutifs",
-    address_numeric_only:
-      "Une adresse ne peut pas être uniquement des chiffres.",
-    address_empty: "L'adresse ne peut pas être vide",
-    address_invalid_chars: "L'adresse contient des caractères invalides",
-    address_too_long: "Utilisez 64 caractères au maximum.",
-    address_too_short: "Saisissez au moins un caractère.",
-    alias_consecutive_dots:
-      "L'alias ne peut pas contenir des points consécutifs",
-    alias_numeric_only:
-      "Un nom d'alias ne peut pas être uniquement des chiffres.",
-    alias_empty: "L'alias ne peut pas être vide",
-    alias_invalid_chars: "L'alias contient des caractères invalides",
-    alias_not_available: "Cet alias n'est pas disponible",
-    alias_too_long: "Utilisez 64 caractères au maximum.",
-    alias_too_short: "Utilisez au moins 3 caractères.",
-    all_emails_rejected:
-      "Les {{count}} e-mails de ce fichier ont tous été ignorés car chacun était dépourvu d'expéditeur ou de corps, donc rien n'a été importé. Vérifiez l'export source et réessayez.",
-    auth_required: "Connectez-vous pour continuer.",
-    authentication_cancelled: "Authentification annulée",
-    passkey_not_available_here:
-      "Cet appareil ne peut pas utiliser votre clé d'accès ici. Utilisez votre application d'authentification ou un code de secours.",
-    authentication_failed:
-      "La connexion n'a pas abouti. Réessayez. Votre compte n'est pas verrouillé.",
-    authentication_failed_webauthn:
-      "La connexion par clé de sécurité n'a pas abouti ou a été annulée. Réessayez.",
-    cannot_send_no_keys:
-      "Le chiffrement obligatoire est activé et nous n'avons pas de clé pour {{recipients}}. Leur demander de partager une clé, ou désactiver le chiffrement obligatoire dans les Paramètres, permettra l'envoi. Votre brouillon est enregistré.",
-    sender_address_refused:
-      "Aster n'a pas pu envoyer ce message depuis l'adresse du champ De. Pour l'envoyer, choisissez une autre adresse. Votre brouillon est enregistré.",
-    cannot_send_no_recipient_keys:
-      "Le chiffrement obligatoire est activé et aucun de vos destinataires n'a de clé enregistrée. Demandez-leur d'en partager une, ou désactivez le chiffrement obligatoire dans Paramètres pour envoyer ce message. Votre brouillon est enregistré.",
-    cannot_send_no_recovery_key:
-      "Aster ne peut pas encore envoyer ce message car il manque au compte du destinataire les clés pour le lire. Demandez-lui d'ouvrir Aster sur un appareil ou de mettre à jour son application pour renouveler ces clés, puis réessayez. Votre brouillon est enregistré.",
-    message_password_too_weak:
-      "Le mot de passe du message est trop faible, le message n'a donc pas été envoyé. Utilisez au moins 12 caractères, avec un chiffre, un symbole ou des majuscules et des minuscules.",
-    recipient_key_untrusted:
-      "La clé de chiffrement d'un destinataire a changé, le message n'a donc pas été envoyé. Pour l'envoyer, confirmez le changement avec cette personne par un autre moyen, puis choisissez Faire confiance à la nouvelle clé.",
-    key_trust_check_failed:
-      "Impossible de vérifier les clés de chiffrement des destinataires, le message n'a donc pas été envoyé. Vérifiez votre connexion et réessayez.",
-    recipient_classification_unavailable:
-      "Impossible de confirmer comment distribuer le message à {{recipients}}. Vérifiez votre connexion et réessayez.",
-    conflict:
-      "Quelqu'un ou quelque chose a modifié cet élément avant vous. Actualisez pour voir la version la plus récente.",
-    connection_failed:
-      "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
-    daily_limit_reached:
-      "Vous avez atteint votre limite d'envoi quotidienne. Une nouvelle tentative dans {{time}} devrait fonctionner. Votre brouillon est enregistré.",
-    that_provider: "ce fournisseur",
-    too_many_recipients:
-      "Ce message compte plus de destinataires qu'un seul message ne peut en atteindre. Votre compte peut envoyer à {{max}} destinataires à la fois, et cette limite augmente au cours de votre première semaine. L'envoi par plus petits groupes fonctionnera. Votre brouillon est enregistré.",
-    recipient_concentration:
-      "Vous avez écrit à autant d'adresses chez {{domain}} que nous l'autorisons en une heure. Envoyer autant de messages d'un coup à un seul fournisseur fait bloquer nos serveurs de messagerie. Un nouvel essai dans {{time}} fonctionnera. Votre brouillon est enregistré.",
-    domain_empty: "Le domaine ne peut pas être vide",
-    domain_invalid_chars:
-      "Ce domaine contient des caractères non autorisés. Vérifiez l'orthographe et réessayez.",
-    domain_invalid_format: "Saisissez un domaine valide.",
-    domain_invalid_label:
-      "Une partie de ce domaine est trop longue ou trop courte. Vérifiez le domaine et réessayez.",
-    domain_reserved:
-      "astermail.org et aster.cx ne peuvent pas être utilisés ici. Utilisez un autre domaine qui vous appartient.",
-    domain_too_long: "Le domaine est trop long",
-    email_skipped_size:
-      "L'e-mail {{number}} a été ignoré car il dépasse la limite de 50 Mo. Le reste de votre importation continue.",
-    emails_skipped_invalid: "{{count}} e-mail(s) ignoré(s) - invalide(s)",
-    encryption_keys_not_loaded:
-      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
-    encryption_keys_unavailable:
-      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
-    crypto_module_unavailable:
-      "Le chiffrement n'a pas pu être chargé sur cet appareil. Recharger la page règle généralement le problème. Si cela se reproduit, vérifiez votre connexion.",
-    failed_decrypt_draft:
-      "Impossible d'ouvrir ce brouillon sur cet appareil. Déconnectez-vous, reconnectez-vous, puis réessayez.",
-    failed_encrypt_draft:
-      "Impossible d'enregistrer ce brouillon de manière sécurisée sur cet appareil. Réessayez. Votre texte est toujours dans l'éditeur.",
-    failed_encrypt_envelope:
-      "Impossible de sécuriser cet e-mail pour l'envoi. Réessayez. Votre brouillon est enregistré.",
-    failed_pgp_encrypt:
-      "Impossible de chiffrer cet e-mail avec la clé PGP du destinataire. Réessayez. Votre brouillon est enregistré.",
-    failed_parse_csv:
-      "Ce CSV n'a pas pu être lu : {{error}}. Vérifiez le fichier et réessayez.",
-    failed_parse_email:
-      "L'e-mail {{number}} n'a pas pu être lu : {{error}}. Le reste de votre importation continue.",
-    failed_parse_eml:
-      "Ce EML n'a pas pu être lu : {{error}}. Vérifiez le fichier et réessayez.",
-    failed_parse_pst:
-      "Nous n'avons pas pu lire un message dans ce fichier PST : {{error}}. L'exportation depuis Outlook au format MBOX est la solution de contournement.",
-    failed_parse_pst_file:
-      "Ce fichier PST n'a pas pu être lu : {{error}}. L'exportation depuis votre client de messagerie au format MBOX fonctionne généralement.",
-    failed_queue_email:
-      "Impossible d'enregistrer cet e-mail pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
-    failed_queue_forward:
-      "Impossible d'enregistrer ce transfert pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
-    failed_queue_reply:
-      "Impossible d'enregistrer cette réponse pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
-    failed_send:
-      "Cet e-mail n'a pas été envoyé. Réessayez. Votre brouillon est enregistré.",
-    send_unconfirmed:
-      "Aster n'a pas pu confirmer l'envoi de cet e-mail. Vérifiez Envoyés avant de réessayer. Votre brouillon est enregistré.",
-    scheduled_may_have_sent:
-      "Cet e-mail programmé n'a pas été annulé, car il a peut-être déjà été envoyé. Vérifiez Envoyés.",
-    attachments_too_large:
-      "Ces pièces jointes dépassent {{size}} au total, le maximum qu'un message peut transporter avec votre forfait. Retirez ou réduisez un fichier pour pouvoir l'envoyer. Votre brouillon est enregistré.",
-    too_many_attachments:
-      "Ce message contient plus de {{max}} pièces jointes, le maximum qu'un message peut transporter. Retirez-en quelques-unes pour pouvoir l'envoyer. Votre brouillon est enregistré.",
-    failed_send_email:
-      "Cet e-mail n'a pas été envoyé. Réessayez. Votre brouillon est enregistré.",
-    failed_send_external:
-      "Cet e-mail n'a pas été envoyé via votre compte externe associé. Réessayez. Votre brouillon est enregistré.",
-    failed_to_list_snoozed:
-      "Vos e-mails en attente ne se sont pas chargés. Réessayez. Ils sont en sécurité sur le serveur.",
-    failed_to_queue_email:
-      "Impossible d'enregistrer cet e-mail pour un envoi ultérieur. Réessayez. Votre brouillon est enregistré.",
-    failed_to_send_external_queued:
-      "Cet e-mail n'a pas été envoyé via votre compte externe associé. Réessayez. Votre brouillon est enregistré.",
-    failed_to_send_queued:
-      "Cet e-mail n'a pas été envoyé. Réessayez. Votre brouillon est enregistré.",
-    failed_to_snooze_email:
-      "Cet e-mail n'a pas été mis en attente. Réessayez. Il est toujours dans votre boîte de réception.",
-    failed_to_snooze_emails: "Réessayez.",
-    failed_to_unsnooze_email:
-      "Cet e-mail n'est pas revenu dans votre boîte de réception. Réessayez.",
-    file_too_large:
-      "Ce fichier fait {{size}} Mo, ce qui dépasse la limite de {{limit}} Mo. Un fichier plus petit fonctionnera.",
-    health_check_failed: "Le diagnostic n'a pas abouti. Réessayez.",
-    incorrect_password:
-      "Mot de passe incorrect. Réessayez. Votre compte n'est pas verrouillé.",
-    internal_error:
-      "Le serveur a rencontré un problème de notre côté. Réessayez d'ici peu. Nous examinons le problème.",
-    invalid_request:
-      "Nous n'avons pas pu traiter cette demande. Actualisez la page et réessayez.",
-    session_sign_in_as:
-      "Pour continuer à utiliser ce calendrier, connectez-vous en tant que {{email}}.",
-    session_account_switched:
-      "Vous avez changé de compte dans une autre app Aster. Pour utiliser ce compte ici, connectez-vous à celui-ci.",
-    session_identity_mismatch:
-      "Cet appareil était connecté à un autre compte, nous vous avons donc déconnecté pour garder les comptes séparés. Il suffit de vous reconnecter. Vos données sont intactes.",
-    vault_rolled_back:
-      "Cet appareil possède une copie plus récente de vos clés de chiffrement que celle envoyée par le serveur, donc Aster Calendar n'a pas utilisé l'ancienne copie. Reconnectez-vous. Si le problème persiste, contactez l'assistance.",
-    key_material_unavailable:
-      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
-    max_accounts:
-      "Un maximum de {{max}} comptes peuvent être actifs simultanément. En supprimer un libérera une place.",
-    no_active_account:
-      "Aucun compte connecté n'a été trouvé sur cet appareil. Connectez-vous pour continuer.",
-    no_authenticated_account:
-      "Aucun compte connecté n'a été trouvé sur cet appareil. Connectez-vous pour continuer.",
-    no_data_in_csv: "Aucune donnée dans le fichier CSV",
-    no_emails_in_mbox: "Aucun e-mail trouvé dans le fichier MBOX",
-    no_emails_in_pst: "Aucun e-mail trouvé dans le fichier PST",
-    no_keys_available:
-      "Vos clés privées sont verrouillées sur cet appareil. Votre mot de passe les déverrouillera. Vos clés sur le serveur sont intactes.",
-    no_permission:
-      "Vous n'avez pas accès à cette action. Si cela vous semble anormal, votre administrateur peut vous aider.",
-    no_recipients: "Ajoutez au moins un destinataire avant d'envoyer.",
-    no_valid_emails_csv:
-      "Aucun e-mail utilisable n'a été trouvé dans ce CSV. Le fichier doit contenir des colonnes comme from, to, subject, body et date. Vérifiez les en-têtes et réessayez.",
-    pst_conversion_required:
-      "Aster ne peut pas lire directement les fichiers PST. Exportez vos e-mails depuis Outlook au format MBOX ou en fichiers EML individuels pour lancer l'importation.",
-    rate_limited:
-      "Vous faites cela trop rapidement. Veuillez patienter un instant et réessayer.",
-    registration_cancelled: "Inscription annulée",
-    registration_failed:
-      "L'inscription n'a pas abouti. Recommencez depuis le début. Aucun compte n'a été créé.",
-    request_timeout:
-      "La requête a pris trop de temps. Vérifiez votre connexion et réessayez.",
-    row_skipped:
-      "La ligne {{number}} a été ignorée car il lui manquait des champs obligatoires. Le reste de votre importation continue.",
-    session_expired_login:
-      "Votre session est terminée. Reconnectez-vous pour continuer. Vos données et vos brouillons sont enregistrés sur le serveur.",
-    session_expired_reenter:
-      "Session expirée - veuillez ré-entrer vos identifiants",
-    session_expired_send:
-      "Votre session a expiré avant l'envoi de cet e-mail. Reconnectez-vous pour l'envoyer. Votre brouillon est enregistré.",
-    storage_compromised:
-      "Les données chiffrées de cet appareil ne correspondent pas à ce qui était attendu, ce qui peut indiquer une manipulation. Une déconnexion suivie d'une reconnexion règle souvent le problème. Si l'avertissement réapparaît, contactez immédiatement hello@astermail.org. Vos données sur le serveur sont intactes.",
-    unexpected_error: "Un problème inattendu s'est produit. Réessayez.",
-    unexpected_health_check_error:
-      "Le diagnostic a rencontré un problème. Réessayez.",
-    unknown_error:
-      "Un problème inattendu s'est produit. Réessayez. Nous n'avons pas pu en déterminer la cause.",
-    unrecognized_format:
-      "Aster ne peut pas lire {{name}}. Les formats pris en charge sont MBOX, EML, CSV et PST. Enregistrez le fichier dans l'un de ces formats et réessayez.",
-    version_conflict:
-      "Quelqu'un ou quelque chose a modifié cet élément avant vous. Actualisez pour voir la version la plus récente.",
-    post_quantum_unavailable:
-      "Aster protège les messages entre comptes Aster par un chiffrement post-quantique, et {{recipients}} n’a pas encore publié de clés post-quantiques. Demandez à cette personne d’ouvrir Aster ou de mettre à jour son app, puis réessayez. Votre brouillon est enregistré.",
     load_failed: "Le chargement a échoué. Réessayez.",
     data_integrity_failed:
       "Ces données n'ont pas passé le contrôle d'intégrité et n'ont pas été chargées.",
@@ -10669,6 +10955,324 @@ export const fr = {
     number_out_of_range:
       "Saisissez un nombre entier compris entre {{min}} et {{max}}.",
     invalid_date: "Saisissez une date valide.",
+  },
+  mail_rules: {
+    editor_description: "Nommez votre règle et indiquez-lui quoi faire.",
+    editor_server_notice:
+      "Les règles s'exécutent sur les serveurs d'Aster, qui peut donc lire leurs conditions et leurs adresses de transfert.",
+    drag_handle: "Poignée de déplacement",
+    title: "Règles de messagerie",
+    subtitle: "Organisez automatiquement vos e-mails entrants.",
+    new_rule: "Nouvelle règle",
+    edit_rule: "Modifier la règle",
+    create_rule: "Créer une règle",
+    save_rule: "Enregistrer la règle",
+    cancel: "Annuler",
+    delete: "Supprimer",
+    rule_name_placeholder: "Nom de la règle",
+    rule_color: "Couleur",
+    when_mail_matches: "Quand le courrier correspond à",
+    match_all: "toutes les conditions",
+    match_any: "une des conditions",
+    do_this: "Faire ceci",
+    add_condition: "Ajouter une condition",
+    apply_to_existing: "Appliquer au courrier existant maintenant",
+    apply_to_existing_started:
+      "Application de cette règle à votre courrier existant. Le traitement s'exécute en arrière-plan.",
+    apply_to_existing_failed:
+      "Impossible de lancer l'application de cette règle.",
+    apply_to_existing_cancel: "Arrêter l'application",
+    apply_to_existing_cancel_failed: "Impossible d'arrêter cette exécution.",
+    apply_to_existing_queued: "En file d'attente...",
+    apply_to_existing_progress:
+      "Application en cours. Analysés : {{scanned}}, mis à jour : {{applied}}",
+    apply_to_existing_progress_total:
+      "Application en cours. Analysés : {{scanned}} sur {{total}}, mis à jour : {{applied}}",
+    apply_to_existing_done:
+      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}",
+    apply_to_existing_done_encrypted:
+      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
+    apply_to_existing_done_encrypted_one:
+      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}. Cette règle a ignoré {{count}} message chiffré, car seul votre appareil peut le lire.",
+    apply_to_existing_done_encrypted_other:
+      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
+    apply_to_existing_canceled: "Arrêté : {{applied}} mis à jour",
+    apply_to_existing_canceled_encrypted:
+      "Arrêté : {{applied}} mis à jour. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
+    apply_to_existing_canceled_encrypted_one:
+      "Arrêté : {{applied}} mis à jour. Cette règle a ignoré {{count}} message chiffré, car seul votre appareil peut le lire.",
+    apply_to_existing_canceled_encrypted_other:
+      "Arrêté : {{applied}} mis à jour. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
+    apply_to_existing_error:
+      "L'application au courrier existant a echoue. Reessayez.",
+    local_apply_progress:
+      "Vérification des messages chiffrés sur cet appareil : {{checked}} sur {{total}}",
+    local_apply_done:
+      "Messages chiffrés vérifiés sur cet appareil : {{checked}}, mis à jour : {{applied}}.",
+    local_apply_unreadable:
+      "Messages impossibles à déchiffrer : {{unreadable}}.",
+    local_apply_capped:
+      "Seuls vos {{limit}} messages les plus récents ont été vérifiés.",
+    local_apply_failed:
+      "Certains messages chiffrés n'ont pas pu être mis à jour. Réessayez.",
+    local_apply_unsupported:
+      "Cette règle utilise des conditions que seul le serveur peut vérifier. Elle ne peut donc pas trier les messages chiffrés.",
+    empty_title: "Aucune règle",
+    empty_description:
+      "Créez votre première règle pour organiser automatiquement vos e-mails entrants.",
+    empty_cta: "Créer une règle",
+    applied_count: "Appliqué à {{count}} messages",
+    applied_count_one: "Appliqué à {{count}} message",
+    field_from: "De",
+    field_to: "À/Cc/Cci",
+    field_subject: "Objet",
+    field_body: "Corps",
+    field_has_attachment: "A une pièce jointe",
+    op_is: "est",
+    op_contains: "contient",
+    op_is_not: "n'est pas",
+    op_starts_with: "commence par",
+    op_yes: "oui",
+    op_no: "non",
+    action_move_to: "Déplacer vers",
+    action_apply_label: "Appliquer une étiquette",
+    action_apply_labels: "Appliquer des étiquettes",
+    alias_delivery_conflict:
+      "L'alias {{ alias }} distribue vers {{ alias_target }}, cette règle qui l'envoie vers {{ rule_target }} l'emportera donc.",
+    alias_label_conflict:
+      "L'alias {{ alias }} étiquette son courrier avec {{ alias_target }}, cette règle ajoute aussi {{ rule_target }}.",
+    action_mark_as: "Marquer comme",
+    action_star: "Marquer d'une étoile",
+    action_skip_inbox: "Passer la boîte de réception",
+    action_delete: "Supprimer",
+    action_forward: "Transférer",
+    action_auto_reply: "Réponse automatique",
+    action_pin: "Épingler",
+    action_snooze: "Reporter",
+    action_categorize: "Catégoriser",
+    action_notify: "Notifier",
+    field_reply_to: "Répondre-À",
+    field_cc: "Cc",
+    field_bcc: "Cci",
+    field_any_recipient: "N'importe quel destinataire",
+    field_header: "En-tête",
+    field_list_id: "List-ID",
+    field_attachment_name: "Nom de la pièce jointe",
+    field_is_reply: "Est une réponse",
+    field_is_forward: "Est un transfert",
+    field_is_auto_submitted: "Soumis automatiquement",
+    field_has_calendar_invite: "A une invitation de calendrier",
+    field_has_list_id: "A un List-ID",
+    field_attachment_size: "Taille de la pièce jointe",
+    field_total_size: "Taille totale",
+    field_recipient_count: "Nombre de destinataires",
+    field_spam_score: "Score de spam",
+    field_date_received: "Date de réception",
+    field_dkim_result: "Résultat DKIM",
+    field_spf_result: "Résultat SPF",
+    field_dmarc_result: "Résultat DMARC",
+    op_does_not_contain: "ne contient pas",
+    op_ends_with: "se termine par",
+    op_is_empty: "est vide",
+    op_matches_regex: "correspond à l'expression régulière",
+    op_matches_domain: "correspond au domaine",
+    op_does_not_match_domain: "ne correspond pas au domaine",
+    op_greater_than: "supérieur à",
+    op_less_than: "inférieur à",
+    op_equals: "égal à",
+    op_older_than_days: "plus ancien que (jours)",
+    op_newer_than_days: "plus récent que (jours)",
+    regex_invalid:
+      "Ce motif regex n'est pas valide. Vérifiez la syntaxe et réessayez.",
+    regex_empty: "Un motif regex est requis avant d'enregistrer.",
+    regex_too_long:
+      "Ce regex est trop long. Une version raccourcie fonctionnera.",
+    regex_backreference:
+      "Les références arrière comme \\1 ne sont pas prises en charge. Réécrivez le motif sans elles.",
+    regex_lookaround:
+      "Le lookahead et le lookbehind ne sont pas pris en charge. Réécrivez le motif sans eux.",
+    last_condition_required:
+      "Au moins une condition est requise avant d'enregistrer cette règle.",
+    last_action_required:
+      "Au moins une action est requise avant d'enregistrer cette règle.",
+    read: "Lu",
+    unread: "Non lu",
+    none: "Aucun",
+    no_labels: "Aucune étiquette",
+    no_labels_create_hint:
+      "Aucune étiquette pour l'instant. Créez-en une depuis la barre latérale.",
+    delete_rule_title: "Supprimer la règle ?",
+    delete_rule_body:
+      "Les e-mails entrants ne seront plus filtrés par cette règle.",
+    menu_enable: "Activer",
+    menu_disable: "Désactiver",
+    menu_duplicate: "Dupliquer",
+    menu_delete: "Supprimer",
+    menu_run_on_existing: "Appliquer au courrier existant",
+    and_label: "ET",
+    or_label: "OU",
+    value_placeholder: "Valeur",
+    pick_folder: "Choisir un dossier",
+    pick_labels: "Choisir des étiquettes",
+    load_failed:
+      "Vos règles ne se sont pas chargées. Réessayez. Vos règles enregistrées sont en sécurité.",
+    save_failed:
+      "Cette règle n'a pas été enregistrée. Réessayez. La version précédente est toujours active.",
+    reorder_failed:
+      "Le nouvel ordre n'a pas été enregistré. Réessayez. Vos règles s'exécutent toujours dans l'ordre précédent.",
+    rule_delete_failed:
+      "Cette règle n'a pas été supprimée. Réessayez. La règle est toujours active.",
+    snooze_needs_future: "Choisissez une date et une heure à venir.",
+    at_limit_upgrade:
+      "Vous avez atteint la limite de règles de votre forfait. Mettez à niveau pour en ajouter.",
+    rule_limit_reached: "Limite de règles atteinte",
+    rule_limit_body:
+      "Vous avez atteint la limite de règles de votre forfait. Mettez à niveau pour en ajouter.",
+    match_case: "Respecter la casse",
+    header_name_placeholder: "Nom de l'en-tête",
+    value_unit_bytes: "o",
+    value_unit_kb: "Ko",
+    value_unit_mb: "Mo",
+    value_unit_gb: "Go",
+    value_unit_days: "jours",
+    auth_pass: "réussi",
+    auth_fail: "échoué",
+    auth_none: "aucun",
+    auth_missing: "manquant",
+    category_primary: "Boîte de réception",
+    category_important: "Important",
+    category_promotions: "Bons plans",
+    category_social: "Réseaux sociaux",
+    category_updates: "Notifications",
+    category_forums: "Discussions",
+    template_placeholder: "Modèle",
+    forward_to_placeholder: "alice@exemple.com",
+    snooze_1_hour: "1 heure",
+    snooze_1_day: "1 jour",
+    snooze_3_days: "3 jours",
+    snooze_1_week: "1 semaine",
+    snooze_custom: "Date personnalisée",
+    notify_on: "activé",
+    notify_off: "désactivé",
+    pin_label: "Épingler",
+    add_action: "Ajouter une action",
+    more_actions: "Plus d'actions",
+    coming_soon: "Bientôt disponible",
+    untitled_rule_name: "Règle sans titre",
+    hint_name_required: "Un nom pour cette règle est requis ici.",
+    hint_conditions_required:
+      "Au moins une condition est requise avant d'enregistrer cette règle.",
+    hint_actions_required:
+      "Au moins une action est requise avant d'enregistrer cette règle.",
+    hint_condition_incomplete:
+      "Chaque condition doit être remplie avant d'enregistrer cette règle.",
+    hint_forward_required: "L'adresse e-mail de transfert est requise ici.",
+    hint_snooze_required: "Une date de report est requise ici.",
+    hint_categorize_required: "Une catégorie est requise ici.",
+    hint_move_to_required: "Le dossier de destination est requis ici.",
+    hint_labels_required: "Au moins un libellé est requis ici.",
+    remove_action: "Supprimer l'action",
+    field_section_recipient: "Destinataire / Expéditeur",
+    field_section_content: "Contenu",
+    field_section_attachments: "Pièces jointes",
+    field_section_properties: "Propriétés",
+    field_section_authentication: "Authentification",
+    your_rules: "Vos règles ({{count}})",
+    pick_an_action: "Choisir une action",
+    pick_a_field: "Choisir un champ",
+    tab_visual: "Visuel",
+    tab_expression: "Expression",
+    expression_placeholder:
+      'from.address is "alice@exemple.com" and subject contains "reçu"',
+    expression_parse_error:
+      "Cette expression n'est pas valide. Vérifiez la syntaxe et réessayez.",
+    expr_empty_expression: "Saisissez une expression avant d'enregistrer.",
+    expr_unterminated_string: "Il manque le guillemet fermant d'une valeur.",
+    expr_unexpected_char: 'Le caractère "{{value}}" n\'est pas autorisé ici.',
+    expr_unexpected_token:
+      "\"{{value}}\" n'est pas attendu ici. Vérifiez l'orthographe, les guillemets et les parenthèses.",
+    expr_expected_rparen: "Il manque une parenthèse fermante.",
+    expr_expected_field:
+      "Saisissez ici un nom de champ, par exemple from.address, subject ou has_attachment.",
+    expr_unknown_field:
+      '"{{value}}" n\'est pas un champ utilisable. Essayez from.address, subject, body, has_attachment, spam_score ou date_received.',
+    expr_expected_operator:
+      "Saisissez ici un opérateur, par exemple is, contains, ends_with ou greater_than.",
+    expr_expected_string:
+      'Saisissez une valeur entre guillemets, par exemple "example.com".',
+    expr_expected_number: "Saisissez ici un nombre.",
+    expr_invalid_number: "Ce nombre n'est pas valide.",
+    expr_expected_is: 'Le mot "is" doit figurer ici.',
+    expr_expected_bool_value: "Saisissez ici true ou false.",
+    expr_expected_bool_value_got:
+      'Saisissez ici true ou false, et non "{{value}}".',
+    expr_expected_auth_value: "Saisissez ici pass, fail, none ou missing.",
+    expr_expected_auth_value_got:
+      'Saisissez ici pass, fail, none ou missing, et non "{{value}}".',
+    expr_expected_numeric_op:
+      "Saisissez ici une comparaison numérique, par exemple >, <, = ou equals.",
+    expr_expected_date_op: "Saisissez ici older_than_days ou newer_than_days.",
+    expr_expected_date_op_got:
+      'Saisissez ici older_than_days ou newer_than_days, et non "{{value}}".',
+    expr_bad_address_op:
+      "L'opérateur \"{{value}}\" ne fonctionne pas sur les champs d'adresse. Essayez is, contains, starts_with, ends_with, matches_domain ou matches_regex.",
+    expr_bad_text_op:
+      'L\'opérateur "{{value}}" ne fonctionne pas sur les champs de texte. Essayez is, contains, starts_with, ends_with, is_empty ou matches_regex.',
+    expr_bad_attachment_op:
+      'L\'opérateur "{{value}}" ne fonctionne pas sur les noms de pièces jointes. Essayez contains, ends_with ou matches_regex.',
+    expr_unhandled_field: "Ce champ ne peut pas être utilisé ici.",
+    expr_misplaced_case_flag:
+      "case_sensitive ne peut suivre qu'une valeur texte entre guillemets.",
+    expr_internal_error:
+      "Cette expression n'a pas pu être lue. Vérifiez la syntaxe, puis réessayez.",
+    expr_line_col: "(ligne {{line}}, colonne {{col}})",
+    cannot_render_visual:
+      "Cette règle a des conditions imbriquées que l'éditeur visuel ne peut pas afficher. La vue Expression permet de la modifier.",
+    templates_button: "Modèles",
+    templates_title: "Modèles de règles",
+    templates_subtitle:
+      "Partez d’une règle prête à l’emploi et personnalisez-la avant de l’enregistrer.",
+    templates_search_placeholder: "Rechercher des modèles",
+    templates_empty: "Aucun modèle ne correspond à votre recherche.",
+    templates_use: "Utiliser le modèle",
+    templates_customize: "Nécessite une information de votre part",
+    templates_category_organize: "Organiser",
+    templates_category_cleanup: "Nettoyer",
+    templates_category_priority: "Priorité",
+    templates_category_security: "Sécurité",
+    tpl_folder_auto_clean_name: "Nettoyage automatique des dossiers",
+    tpl_folder_auto_clean_desc:
+      "Supprime automatiquement les e-mails d’un dossier au-delà du nombre de jours que vous choisissez. Les e-mails suivis et épinglés sont toujours conservés.",
+    tpl_newsletters_name: "Trier les newsletters",
+    tpl_newsletters_desc:
+      "Lorsqu’un message provient d’une liste de diffusion (il porte un en-tête List-Id), classez-le dans la catégorie Lettres d’information.",
+    tpl_social_name: "Regrouper les notifications sociales",
+    tpl_social_desc:
+      "Lorsque l’expéditeur est Facebook, LinkedIn, X/Twitter ou Instagram, déplacez le message dans la catégorie Réseaux sociaux.",
+    tpl_promotions_name: "Repérer les bons plans",
+    tpl_promotions_desc:
+      "Lorsque l’objet mentionne soldes, remise, coupon ou « % de réduction », déplacez le message dans la catégorie Bons plans.",
+    tpl_calendar_name: "Regrouper les invitations d’agenda",
+    tpl_calendar_desc:
+      "Lorsqu’un message contient une invitation d’agenda (.ics), classez-le dans la catégorie Notifications.",
+    tpl_large_attachments_name: "Signaler les pièces jointes volumineuses",
+    tpl_large_attachments_desc:
+      "Lorsqu’un message comporte une pièce jointe de plus de 10 Mo, déplacez-le vers le dossier de votre choix. Choisissez le dossier avant d’enregistrer.",
+    tpl_no_reply_name: "Ranger les e-mails automatiques",
+    tpl_no_reply_desc:
+      "Lorsqu’un message est généré automatiquement (il porte un en-tête Auto-Submitted, par exemple des expéditeurs no-reply), classez-le dans Notifications.",
+    tpl_receipts_name: "Archiver les reçus",
+    tpl_receipts_desc:
+      "Lorsque l’objet mentionne reçu, facture ou confirmation de commande, contournez la boîte de réception et classez le message dans Notifications.",
+    tpl_vip_sender_name: "Suivre un expéditeur important",
+    tpl_vip_sender_desc:
+      "Lorsqu’un e-mail arrive d’un expéditeur de votre choix, suivez-le et envoyez une notification. Saisissez l’adresse de l’expéditeur avant d’enregistrer.",
+    tpl_keyword_star_name: "Suivre par mot-clé",
+    tpl_keyword_star_desc:
+      "Lorsque l’objet contient un mot de votre choix, suivez le message. Saisissez le mot-clé avant d’enregistrer.",
+    tpl_auth_failures_name: "Mettre de côté les e-mails suspects",
+    tpl_auth_failures_desc:
+      "Lorsqu’un message échoue à ses contrôles SPF, DKIM ou DMARC (un signe courant d’usurpation), gardez-le hors de la boîte de réception et marquez-le comme lu.",
   },
   folder_retention: {
     title: "Nettoyage automatique des dossiers",
@@ -10721,342 +11325,23 @@ export const fr = {
     deleted_toast: "Règle de nettoyage automatique supprimée.",
     saved_toast: "Règle de nettoyage automatique enregistrée.",
   },
-  mail_rules: {
-    expr_empty_expression: "Saisissez une expression avant d'enregistrer.",
-    expr_unterminated_string: "Il manque le guillemet fermant d'une valeur.",
-    expr_unexpected_char: 'Le caractère "{{value}}" n\'est pas autorisé ici.',
-    expr_unexpected_token:
-      "\"{{value}}\" n'est pas attendu ici. Vérifiez l'orthographe, les guillemets et les parenthèses.",
-    expr_expected_rparen: "Il manque une parenthèse fermante.",
-    expr_expected_field:
-      "Saisissez ici un nom de champ, par exemple from.address, subject ou has_attachment.",
-    expr_unknown_field:
-      '"{{value}}" n\'est pas un champ utilisable. Essayez from.address, subject, body, has_attachment, spam_score ou date_received.',
-    expr_expected_operator:
-      "Saisissez ici un opérateur, par exemple is, contains, ends_with ou greater_than.",
-    expr_expected_string:
-      'Saisissez une valeur entre guillemets, par exemple "example.com".',
-    expr_expected_number: "Saisissez ici un nombre.",
-    expr_invalid_number: "Ce nombre n'est pas valide.",
-    expr_expected_is: 'Le mot "is" doit figurer ici.',
-    expr_expected_bool_value: "Saisissez ici true ou false.",
-    expr_expected_bool_value_got:
-      'Saisissez ici true ou false, et non "{{value}}".',
-    expr_expected_auth_value: "Saisissez ici pass, fail, none ou missing.",
-    expr_expected_auth_value_got:
-      'Saisissez ici pass, fail, none ou missing, et non "{{value}}".',
-    expr_expected_numeric_op:
-      "Saisissez ici une comparaison numérique, par exemple >, <, = ou equals.",
-    expr_expected_date_op: "Saisissez ici older_than_days ou newer_than_days.",
-    expr_expected_date_op_got:
-      'Saisissez ici older_than_days ou newer_than_days, et non "{{value}}".',
-    expr_bad_address_op:
-      "L'opérateur \"{{value}}\" ne fonctionne pas sur les champs d'adresse. Essayez is, contains, starts_with, ends_with, matches_domain ou matches_regex.",
-    expr_bad_text_op:
-      'L\'opérateur "{{value}}" ne fonctionne pas sur les champs de texte. Essayez is, contains, starts_with, ends_with, is_empty ou matches_regex.',
-    expr_bad_attachment_op:
-      'L\'opérateur "{{value}}" ne fonctionne pas sur les noms de pièces jointes. Essayez contains, ends_with ou matches_regex.',
-    expr_unhandled_field: "Ce champ ne peut pas être utilisé ici.",
-    expr_misplaced_case_flag:
-      "case_sensitive ne peut suivre qu'une valeur texte entre guillemets.",
-    expr_internal_error:
-      "Cette expression n'a pas pu être lue. Vérifiez la syntaxe, puis réessayez.",
-    expr_line_col: "(ligne {{line}}, colonne {{col}})",
-    editor_description: "Nommez votre règle et indiquez-lui quoi faire.",
-    editor_server_notice:
-      "Les règles s'exécutent sur les serveurs d'Aster, qui peut donc lire leurs conditions et leurs adresses de transfert.",
-    drag_handle: "Poignée de déplacement",
-    action_apply_label: "Appliquer une étiquette",
-    action_apply_labels: "Appliquer des étiquettes",
-    alias_delivery_conflict:
-      "L'alias {{ alias }} distribue vers {{ alias_target }}, cette règle qui l'envoie vers {{ rule_target }} l'emportera donc.",
-    alias_label_conflict:
-      "L'alias {{ alias }} étiquette son courrier avec {{ alias_target }}, cette règle ajoute aussi {{ rule_target }}.",
-    action_auto_reply: "Réponse automatique",
-    action_categorize: "Catégoriser",
-    action_delete: "Supprimer",
-    action_forward: "Transférer",
-    action_mark_as: "Marquer comme",
-    action_move_to: "Déplacer vers",
-    action_notify: "Notifier",
-    action_pin: "Épingler",
-    action_skip_inbox: "Passer la boîte de réception",
-    action_snooze: "Reporter",
-    action_star: "Marquer d'une étoile",
-    add_action: "Ajouter une action",
-    add_condition: "Ajouter une condition",
-    and_label: "ET",
-    applied_count: "Appliqué à {{count}} messages",
-    applied_count_one: "Appliqué à {{count}} message",
-    apply_to_existing: "Appliquer au courrier existant maintenant",
-    apply_to_existing_started:
-      "Application de cette règle à votre courrier existant. Le traitement s'exécute en arrière-plan.",
-    apply_to_existing_failed:
-      "Impossible de lancer l'application de cette règle.",
-    apply_to_existing_cancel: "Arrêter l'application",
-    apply_to_existing_cancel_failed: "Impossible d'arrêter cette exécution.",
-    apply_to_existing_queued: "En file d'attente...",
-    apply_to_existing_progress:
-      "Application en cours. Analysés : {{scanned}}, mis à jour : {{applied}}",
-    apply_to_existing_progress_total:
-      "Application en cours. Analysés : {{scanned}} sur {{total}}, mis à jour : {{applied}}",
-    apply_to_existing_done:
-      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}",
-    apply_to_existing_done_encrypted:
-      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
-    apply_to_existing_done_encrypted_one:
-      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}. Cette règle a ignoré {{count}} message chiffré, car seul votre appareil peut le lire.",
-    apply_to_existing_done_encrypted_other:
-      "Terminé. Analysés : {{scanned}}, mis à jour : {{applied}}. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
-    apply_to_existing_canceled: "Arrêté : {{applied}} mis à jour",
-    apply_to_existing_canceled_encrypted:
-      "Arrêté : {{applied}} mis à jour. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
-    apply_to_existing_canceled_encrypted_one:
-      "Arrêté : {{applied}} mis à jour. Cette règle a ignoré {{count}} message chiffré, car seul votre appareil peut le lire.",
-    apply_to_existing_canceled_encrypted_other:
-      "Arrêté : {{applied}} mis à jour. Cette règle a ignoré {{count}} messages chiffrés, car seul votre appareil peut les lire.",
-    apply_to_existing_error:
-      "L'application au courrier existant a echoue. Reessayez.",
-    local_apply_progress:
-      "Vérification des messages chiffrés sur cet appareil : {{checked}} sur {{total}}",
-    local_apply_done:
-      "Messages chiffrés vérifiés sur cet appareil : {{checked}}, mis à jour : {{applied}}.",
-    local_apply_unreadable:
-      "Messages impossibles à déchiffrer : {{unreadable}}.",
-    local_apply_capped:
-      "Seuls vos {{limit}} messages les plus récents ont été vérifiés.",
-    local_apply_failed:
-      "Certains messages chiffrés n'ont pas pu être mis à jour. Réessayez.",
-    local_apply_unsupported:
-      "Cette règle utilise des conditions que seul le serveur peut vérifier. Elle ne peut donc pas trier les messages chiffrés.",
-    at_limit_upgrade:
-      "Vous avez atteint la limite de règles de votre forfait. Mettez à niveau pour en ajouter.",
-    auth_fail: "échoué",
-    auth_missing: "manquant",
-    auth_none: "aucun",
-    auth_pass: "réussi",
-    cancel: "Annuler",
-    cannot_render_visual:
-      "Cette règle a des conditions imbriquées que l'éditeur visuel ne peut pas afficher. La vue Expression permet de la modifier.",
-    category_forums: "Discussions",
-    category_important: "Important",
-    category_primary: "Boîte de réception",
-    category_promotions: "Bons plans",
-    category_social: "Réseaux sociaux",
-    category_updates: "Notifications",
-    coming_soon: "Bientôt disponible",
-    create_rule: "Créer une règle",
-    delete: "Supprimer",
-    delete_rule_body:
-      "Les e-mails entrants ne seront plus filtrés par cette règle.",
-    delete_rule_title: "Supprimer la règle ?",
-    do_this: "Faire ceci",
-    edit_rule: "Modifier la règle",
-    empty_cta: "Créer une règle",
-    empty_description:
-      "Créez votre première règle pour organiser automatiquement vos e-mails entrants.",
-    empty_title: "Aucune règle",
-    expression_parse_error:
-      "Cette expression n'est pas valide. Vérifiez la syntaxe et réessayez.",
-    expression_placeholder:
-      'from.address is "alice@exemple.com" and subject contains "reçu"',
-    field_any_recipient: "N'importe quel destinataire",
-    field_attachment_name: "Nom de la pièce jointe",
-    field_attachment_size: "Taille de la pièce jointe",
-    field_bcc: "Cci",
-    field_body: "Corps",
-    field_cc: "Cc",
-    field_date_received: "Date de réception",
-    field_dkim_result: "Résultat DKIM",
-    field_dmarc_result: "Résultat DMARC",
-    field_from: "De",
-    field_has_attachment: "A une pièce jointe",
-    field_has_calendar_invite: "A une invitation de calendrier",
-    field_has_list_id: "A un List-ID",
-    field_header: "En-tête",
-    field_is_auto_submitted: "Soumis automatiquement",
-    field_is_forward: "Est un transfert",
-    field_is_reply: "Est une réponse",
-    field_list_id: "List-ID",
-    field_recipient_count: "Nombre de destinataires",
-    field_reply_to: "Répondre-À",
-    field_section_attachments: "Pièces jointes",
-    field_section_authentication: "Authentification",
-    field_section_content: "Contenu",
-    field_section_properties: "Propriétés",
-    field_section_recipient: "Destinataire / Expéditeur",
-    field_spam_score: "Score de spam",
-    field_spf_result: "Résultat SPF",
-    field_subject: "Objet",
-    field_to: "À/Cc/Cci",
-    field_total_size: "Taille totale",
-    forward_to_placeholder: "alice@exemple.com",
-    header_name_placeholder: "Nom de l'en-tête",
-    hint_actions_required:
-      "Au moins une action est requise avant d'enregistrer cette règle.",
-    hint_categorize_required: "Une catégorie est requise ici.",
-    hint_move_to_required: "Le dossier de destination est requis ici.",
-    hint_labels_required: "Au moins un libellé est requis ici.",
-    hint_condition_incomplete:
-      "Chaque condition doit être remplie avant d'enregistrer cette règle.",
-    hint_conditions_required:
-      "Au moins une condition est requise avant d'enregistrer cette règle.",
-    hint_forward_required: "L'adresse e-mail de transfert est requise ici.",
-    untitled_rule_name: "Règle sans titre",
-    hint_name_required: "Un nom pour cette règle est requis ici.",
-    hint_snooze_required: "Une date de report est requise ici.",
-    last_action_required:
-      "Au moins une action est requise avant d'enregistrer cette règle.",
-    last_condition_required:
-      "Au moins une condition est requise avant d'enregistrer cette règle.",
-    load_failed:
-      "Vos règles ne se sont pas chargées. Réessayez. Vos règles enregistrées sont en sécurité.",
-    match_all: "toutes les conditions",
-    match_any: "une des conditions",
-    match_case: "Respecter la casse",
-    menu_delete: "Supprimer",
-    menu_disable: "Désactiver",
-    menu_duplicate: "Dupliquer",
-    menu_enable: "Activer",
-    menu_run_on_existing: "Appliquer au courrier existant",
-    more_actions: "Plus d'actions",
-    new_rule: "Nouvelle règle",
-    no_labels: "Aucune étiquette",
-    no_labels_create_hint:
-      "Aucune étiquette pour l'instant. Créez-en une depuis la barre latérale.",
-    none: "Aucun",
-    notify_off: "désactivé",
-    notify_on: "activé",
-    op_contains: "contient",
-    op_does_not_contain: "ne contient pas",
-    op_ends_with: "se termine par",
-    op_equals: "égal à",
-    op_greater_than: "supérieur à",
-    op_is: "est",
-    op_is_empty: "est vide",
-    op_is_not: "n'est pas",
-    op_less_than: "inférieur à",
-    op_matches_domain: "correspond au domaine",
-    op_does_not_match_domain: "ne correspond pas au domaine",
-    op_matches_regex: "correspond à l'expression régulière",
-    op_newer_than_days: "plus récent que (jours)",
-    op_no: "non",
-    op_older_than_days: "plus ancien que (jours)",
-    op_starts_with: "commence par",
-    op_yes: "oui",
-    or_label: "OU",
-    pick_a_field: "Choisir un champ",
-    pick_an_action: "Choisir une action",
-    pick_folder: "Choisir un dossier",
-    pick_labels: "Choisir des étiquettes",
-    pin_label: "Épingler",
-    read: "Lu",
-    regex_backreference:
-      "Les références arrière comme \\1 ne sont pas prises en charge. Réécrivez le motif sans elles.",
-    regex_lookaround:
-      "Le lookahead et le lookbehind ne sont pas pris en charge. Réécrivez le motif sans eux.",
-    regex_empty: "Un motif regex est requis avant d'enregistrer.",
-    regex_invalid:
-      "Ce motif regex n'est pas valide. Vérifiez la syntaxe et réessayez.",
-    regex_too_long:
-      "Ce regex est trop long. Une version raccourcie fonctionnera.",
-    remove_action: "Supprimer l'action",
-    reorder_failed:
-      "Le nouvel ordre n'a pas été enregistré. Réessayez. Vos règles s'exécutent toujours dans l'ordre précédent.",
-    rule_delete_failed:
-      "Cette règle n'a pas été supprimée. Réessayez. La règle est toujours active.",
-    snooze_needs_future: "Choisissez une date et une heure à venir.",
-    rule_color: "Couleur",
-    rule_limit_body:
-      "Vous avez atteint la limite de règles de votre forfait. Mettez à niveau pour en ajouter.",
-    rule_limit_reached: "Limite de règles atteinte",
-    rule_name_placeholder: "Nom de la règle",
-    save_failed:
-      "Cette règle n'a pas été enregistrée. Réessayez. La version précédente est toujours active.",
-    save_rule: "Enregistrer la règle",
-    snooze_1_day: "1 jour",
-    snooze_1_hour: "1 heure",
-    snooze_1_week: "1 semaine",
-    snooze_3_days: "3 jours",
-    snooze_custom: "Date personnalisée",
-    subtitle: "Organisez automatiquement vos e-mails entrants.",
-    tab_expression: "Expression",
-    tab_visual: "Visuel",
-    template_placeholder: "Modèle",
-    title: "Règles de messagerie",
-    unread: "Non lu",
-    value_placeholder: "Valeur",
-    value_unit_bytes: "o",
-    value_unit_days: "jours",
-    value_unit_gb: "Go",
-    value_unit_kb: "Ko",
-    value_unit_mb: "Mo",
-    when_mail_matches: "Quand le courrier correspond à",
-    your_rules: "Vos règles ({{count}})",
-    templates_button: "Modèles",
-    templates_title: "Modèles de règles",
-    templates_subtitle:
-      "Partez d’une règle prête à l’emploi et personnalisez-la avant de l’enregistrer.",
-    templates_search_placeholder: "Rechercher des modèles",
-    templates_empty: "Aucun modèle ne correspond à votre recherche.",
-    templates_use: "Utiliser le modèle",
-    templates_customize: "Nécessite une information de votre part",
-    templates_category_organize: "Organiser",
-    templates_category_cleanup: "Nettoyer",
-    templates_category_priority: "Priorité",
-    templates_category_security: "Sécurité",
-    tpl_folder_auto_clean_name: "Nettoyage automatique des dossiers",
-    tpl_folder_auto_clean_desc:
-      "Supprime automatiquement les e-mails d’un dossier au-delà du nombre de jours que vous choisissez. Les e-mails suivis et épinglés sont toujours conservés.",
-    tpl_newsletters_name: "Trier les newsletters",
-    tpl_newsletters_desc:
-      "Lorsqu’un message provient d’une liste de diffusion (il porte un en-tête List-Id), classez-le dans la catégorie Lettres d’information.",
-    tpl_social_name: "Regrouper les notifications sociales",
-    tpl_social_desc:
-      "Lorsque l’expéditeur est Facebook, LinkedIn, X/Twitter ou Instagram, déplacez le message dans la catégorie Réseaux sociaux.",
-    tpl_promotions_name: "Repérer les bons plans",
-    tpl_promotions_desc:
-      "Lorsque l’objet mentionne soldes, remise, coupon ou « % de réduction », déplacez le message dans la catégorie Bons plans.",
-    tpl_calendar_name: "Regrouper les invitations d’agenda",
-    tpl_calendar_desc:
-      "Lorsqu’un message contient une invitation d’agenda (.ics), classez-le dans la catégorie Notifications.",
-    tpl_large_attachments_name: "Signaler les pièces jointes volumineuses",
-    tpl_large_attachments_desc:
-      "Lorsqu’un message comporte une pièce jointe de plus de 10 Mo, déplacez-le vers le dossier de votre choix. Choisissez le dossier avant d’enregistrer.",
-    tpl_no_reply_name: "Ranger les e-mails automatiques",
-    tpl_no_reply_desc:
-      "Lorsqu’un message est généré automatiquement (il porte un en-tête Auto-Submitted, par exemple des expéditeurs no-reply), classez-le dans Notifications.",
-    tpl_receipts_name: "Archiver les reçus",
-    tpl_receipts_desc:
-      "Lorsque l’objet mentionne reçu, facture ou confirmation de commande, contournez la boîte de réception et classez le message dans Notifications.",
-    tpl_vip_sender_name: "Suivre un expéditeur important",
-    tpl_vip_sender_desc:
-      "Lorsqu’un e-mail arrive d’un expéditeur de votre choix, suivez-le et envoyez une notification. Saisissez l’adresse de l’expéditeur avant d’enregistrer.",
-    tpl_keyword_star_name: "Suivre par mot-clé",
-    tpl_keyword_star_desc:
-      "Lorsque l’objet contient un mot de votre choix, suivez le message. Saisissez le mot-clé avant d’enregistrer.",
-    tpl_auth_failures_name: "Mettre de côté les e-mails suspects",
-    tpl_auth_failures_desc:
-      "Lorsqu’un message échoue à ses contrôles SPF, DKIM ou DMARC (un signe courant d’usurpation), gardez-le hors de la boîte de réception et marquez-le comme lu.",
-  },
   badges: {
-    active_badge: "Badge actif",
-    claim_failed: "Réessayez.",
+    title: "Badges",
     description: "Des touches personnelles que vous avez collectées.",
-    empty_state: "Vous n'avez pas encore trouvé de badges.",
-    granted_at: "Obtenu le {date}",
-    none: "Aucun",
     not_earned: "Pas encore obtenu",
-    show_in_signature: "Afficher dans la signature",
-    show_in_signature_description:
-      "Inclure votre badge actif dans les signatures d'e-mails sortants.",
+    active_badge: "Badge actif",
+    none: "Aucun",
     show_on_profile: "Afficher sur le profil",
     show_on_profile_description:
       "Afficher votre badge actif aux autres utilisateurs d'Aster.",
-    title: "Badges",
+    show_in_signature: "Afficher dans la signature",
+    show_in_signature_description:
+      "Inclure votre badge actif dans les signatures d'e-mails sortants.",
+    granted_at: "Obtenu le {date}",
+    empty_state: "Vous n'avez pas encore trouvé de badges.",
+    claim_failed: "Réessayez.",
   },
   secure_view: {
-    powered_by_prefix: "Envoyé en toute sécurité via",
     title: "Message sécurisé",
     from: "De",
     expires: "Expire",
@@ -11073,6 +11358,7 @@ export const fr = {
     not_found: "Ce message sécurisé est introuvable.",
     attachments: "Pièces jointes",
     download: "Télécharger",
+    powered_by_prefix: "Envoyé en toute sécurité via",
     deleted: "Ce message sécurisé a été supprimé et n'est plus disponible.",
     reply_label: "Envoyer une réponse",
     reply_placeholder: "Écrivez votre réponse...",
@@ -11089,6 +11375,57 @@ export const fr = {
     delete_failed: "Impossible de supprimer ce message. Veuillez réessayer.",
   },
   compose: {},
+  passkeys: {
+    section_title: "Clés d’accès et clés de sécurité",
+    section_description:
+      "Utilisez des clés d’accès pour vous connecter rapidement et en toute sécurité avec la biométrie ou le code de votre appareil. Les clés de sécurité utilisent l’authentificateur de votre appareil comme deuxième facteur.",
+    add_passkey: "Ajouter une clé d’accès",
+    add_security_key: "Ajouter une clé de sécurité",
+    no_passkeys: "Aucune clé d’accès ni clé de sécurité enregistrée",
+    passkey_badge: "Clé d’accès",
+    security_key_badge: "Clé de sécurité",
+    registered: "Ajoutée",
+    last_used: "Dernière utilisation",
+    never_used: "Jamais utilisée",
+    remove: "Retirer",
+    delete_passkey_title: "Supprimer le passkey ?",
+    delete_passkey_description:
+      "« {{name}} » sera supprimé de votre compte. Vous ne pourrez plus l'utiliser pour vous connecter.",
+    delete_security_key_title: "Supprimer la clé de sécurité ?",
+    other_devices_signed_out:
+      "Aster vous a déconnecté sur vos autres appareils. Pour les utiliser à nouveau, connectez-vous et confirmez avec votre clé de sécurité.",
+    remove_last_key_step_up_title: "Supprimer votre dernière clé de sécurité ?",
+    remove_last_key_step_up_description:
+      "Il s'agit du dernier deuxième facteur de votre compte. Pour le supprimer, saisissez votre mot de passe.",
+    delete_security_key_description:
+      "« {{name}} » sera supprimée de votre compte. Elle ne pourra plus servir de second facteur.",
+    removed: "Clé d’accès supprimée",
+    rename: "Renommer",
+    rename_saved: "Nom mis à jour",
+    register_success: "Clé d’accès enregistrée",
+    registering: "Enregistrement…",
+    not_supported:
+      "Votre navigateur ne prend pas en charge les clés d’accès. Essayez un navigateur récent comme Chrome, Safari ou Firefox.",
+    managed_in_mail:
+      "Les clés d’accès et les clés de sécurité ne sont pas disponibles dans Aster Calendar. Pour en ajouter une, utilisez Aster Mail.",
+    sign_in_with_passkey: "Se connecter avec une clé d’accès",
+    authenticating: "Authentification…",
+    vault_needs_password:
+      "Saisissez votre mot de passe pour déchiffrer votre coffre pour la première fois.",
+    unnamed_passkey: "Clé d’accès",
+    unnamed_security_key: "Clé de sécurité",
+    passkey_setup_cancelled: "Configuration de la clé d'accès annulée.",
+    security_key_not_found:
+      "Authentification annulée ou authentificateur de l'appareil non disponible.",
+    no_platform_authenticator:
+      "Windows Hello n'est pas configuré sur cet appareil. Accédez à Paramètres Windows > Comptes > Options de connexion pour ajouter un code PIN, une empreinte digitale ou la reconnaissance faciale.",
+    saved_to_password_manager:
+      "Clé d'accès enregistrée dans votre gestionnaire de mots de passe. Pour utiliser Windows Hello à la place, fermez la boîte de dialogue du gestionnaire de mots de passe lorsqu'elle apparaît.",
+    passkey_hint:
+      "Utilise Windows Hello, Face ID ou Touch ID. Si votre gestionnaire de mots de passe s'ouvre, vous pouvez l'y enregistrer ou mettre l'extension en pause pour utiliser Windows Hello directement.",
+    security_key_hint:
+      "Ajoute un second facteur via Windows Hello, un YubiKey ou votre gestionnaire de mots de passe.",
+  },
   shared_mailboxes: {
     tab_label: "Boîtes partagées",
     create: "Créer",
@@ -11227,6 +11564,7 @@ export const fr = {
       "Merci ! Vos retours rendent Aster Mail meilleur pour tout le monde. Nous lisons chaque réponse.",
   },
   calendar: {
+    reminder_weeks_before_many: "{{count}} semaines avant",
     jump_to_now: "Aller à maintenant",
     up_next: "À venir",
     up_next_now: "Maintenant",
@@ -11236,7 +11574,8 @@ export const fr = {
     panel_beta: "Bêta",
     panel_open_calendar: "Ouvrir Calendrier",
     panel_open_in_calendar: "Ouvrir dans Calendrier",
-    panel_signed_out: "Pour voir votre agenda ici, connectez-vous à Aster Calendar.",
+    panel_signed_out:
+      "Pour voir votre agenda ici, connectez-vous à Aster Calendar.",
     panel_locked_hint: "Pour le déverrouiller, ouvrez Calendrier.",
     panel_load_failed: "Votre agenda ne s'est pas chargé.",
     panel_nothing_today: "Rien de prévu",
@@ -11288,59 +11627,14 @@ export const fr = {
     empty_trash_title: "La corbeille est vide",
     empty_trash_body: "Les événements que vous supprimez apparaissent ici.",
     no_calendars_title: "Aucun calendrier pour le moment",
-    unreadable_calendars_title: "Vos calendriers ne peuvent pas encore être ouverts",
+    unreadable_calendars_title:
+      "Vos calendriers ne peuvent pas encore être ouverts",
     unreadable_calendars_body:
       "Ce navigateur possède une ancienne copie de vos clés. Réessayez pour charger la copie la plus récente, ou déconnectez-vous puis reconnectez-vous.",
     no_calendars_body:
       "Créez un calendrier pour commencer à ajouter des événements.",
     import_empty_title: "Rien à importer",
     decrypt_failed_title: "Impossible d'ouvrir certains événements",
-    new_calendar: "Nouveau calendrier",
-    edit_calendar: "Modifier le calendrier",
-    calendar_name_placeholder: "Travail, Famille, Voyages",
-    delete_calendar_message:
-      "Cette action supprime définitivement « {{name}} » et tous ses événements. Les événements supprimés ne vont pas dans la corbeille.",
-    clear_calendar_events: "Supprimer tous les événements",
-    clear_calendar_title: "Supprimer tous les événements ?",
-    clear_calendar_message:
-      "Cette action supprime définitivement {{count}} événements de « {{name}} ». Les événements supprimés ne vont pas dans la corbeille, et vous ne pouvez pas annuler cette action.",
-    clear_calendar_message_one:
-      "Cette action supprime définitivement {{count}} événement de « {{name}} ». Les événements supprimés ne vont pas dans la corbeille, et vous ne pouvez pas annuler cette action.",
-    clear_calendar_counting: "Comptage des événements…",
-    clear_calendar_empty_title: "Aucun événement à supprimer",
-    clear_calendar_empty_message: "« {{name}} » ne contient aucun événement.",
-    clear_calendar_in_progress: "Suppression des événements…",
-    clear_calendar_done: "{{count}} événements supprimés",
-    clear_calendar_done_one: "{{count}} événement supprimé",
-    clear_calendar_failed:
-      "Certains événements n'ont pas pu être supprimés. Réessayez.",
-    clear_calendar_partial_failed: "{{count}} événements n'ont pas pu être supprimés. Réessayez.",
-    clear_calendar_partial_failed_one: "{{count}} événement n'a pas pu être supprimé. Réessayez.",
-    clear_calendar_count_failed: "Impossible de compter les événements de cet agenda. Réessayez.",
-    tour_welcome_title: "Bienvenue dans Aster Calendar",
-    tour_welcome_description:
-      "Vos événements sont chiffrés sur cet appareil avant de le quitter. Cette courte visite vous montre où tout se trouve.",
-    tour_create_title: "Créer un événement",
-    tour_create_description:
-      "Cliquez sur Créer pour ajouter un événement ou une tâche. Vous pouvez aussi appuyer sur C ou faire glisser sur la grille horaire pour choisir une heure.",
-    tour_views_title: "Changer de vue",
-    tour_views_description:
-      "Passez des vues jour, semaine, mois, année et agenda. Les touches D, W, M, Y et A font la même chose.",
-    tour_mini_month_title: "Aller à une date",
-    tour_mini_month_description:
-      "Cliquez sur un jour du mini-calendrier pour y aller. Appuyez sur T pour revenir à aujourd'hui.",
-    tour_calendars_title: "Vos calendriers",
-    tour_calendars_description:
-      "Ajoutez un calendrier avec le bouton plus. Le menu d'un calendrier vous permet de le renommer, de changer sa couleur, de le masquer ou de le supprimer.",
-    tour_search_title: "Rechercher vos événements",
-    tour_search_description:
-      "Trouvez des événements par titre, lieu ou participant. Appuyez sur la touche barre oblique pour lancer une recherche.",
-    tour_settings_title: "Personnalisez-le",
-    tour_settings_description:
-      "Définissez le début de semaine, le fuseau horaire, les rappels par défaut et les couleurs dans les Réglages.",
-    tour_done_title: "Vous êtes prêt",
-    tour_done_description:
-      "Appuyez à tout moment sur la touche point d'interrogation pour voir tous les raccourcis clavier.",
     week_number_short: "S{{number}}",
     settings_sync_note:
       "Ces réglages se synchronisent avec chaque application Aster de votre compte.",
@@ -11404,6 +11698,13 @@ export const fr = {
     trash_delete_forever: "Supprimer définitivement",
     trash_deleted_on: "Supprime le {{date}}",
     trash_restored: "Événement restaure",
+    day_of_span: "Jour {{current}} sur {{total}}",
+    continues_from_previous_day: "Suite de la veille",
+    continues_to_next_day: "Se poursuit le lendemain",
+    guests_can_list: "Les invités peuvent {{list}}",
+    guest_permission_modify_phrase: "modifier l'événement",
+    guest_permission_invite_phrase: "inviter d'autres personnes",
+    guest_permission_see_guests_phrase: "voir la liste des invités",
     trash_search_placeholder: "Rechercher dans la corbeille",
     trash_search_label: "Rechercher des événements supprimés",
     trash_filter_label: "Filtrer par agenda",
@@ -11488,14 +11789,17 @@ export const fr = {
     settings_birthdays: "Anniversaires",
     remove_birthdays_calendar: "Retirer le calendrier",
     remove_birthdays_calendar_title: "Retirer {{name}} ?",
-    remove_birthdays_calendar_message: "Les anniversaires de vos contacts n'apparaîtront plus dans votre calendrier sur tous vos appareils. Vos contacts ne changent pas, et vous pouvez rajouter le calendrier dans les Réglages.",
+    remove_birthdays_calendar_message:
+      "Les anniversaires de vos contacts n'apparaîtront plus dans votre calendrier sur tous vos appareils. Vos contacts ne changent pas, et vous pouvez rajouter le calendrier dans les Réglages.",
     birthdays_removed_toast: "Calendrier retiré",
     birthdays_restored_toast: "Calendrier rajouté",
-    birthdays_removed_description: "Les anniversaires de vos contacts sont masqués sur tous vos appareils.",
+    birthdays_removed_description:
+      "Les anniversaires de vos contacts sont masqués sur tous vos appareils.",
     add_birthdays_calendar_back: "Rajouter",
     settings_birthdays_desc: "Afficher les anniversaires de vos contacts",
     busy_feed_section_title: "Partager les heures occupées",
-    busy_feed_section_desc: "Donnez aux outils de planification un lien privé qui indique quand vous êtes occupé. Le lien ne partage que les heures de début et de fin, jamais les titres, lieux, invités ou notes.",
+    busy_feed_section_desc:
+      "Donnez aux outils de planification un lien privé qui indique quand vous êtes occupé. Le lien ne partage que les heures de début et de fin, jamais les titres, lieux, invités ou notes.",
     busy_feed_not_shared: "Non partagé",
     busy_feed_waiting: "Partagé. En attente de la première mise à jour.",
     busy_feed_updated: "Partagé. Mis à jour {{time}}",
@@ -11504,21 +11808,30 @@ export const fr = {
     busy_feed_new_link: "Créer un nouveau lien",
     busy_feed_stop: "Arrêter le partage",
     busy_feed_link_title: "Votre lien des heures occupées",
-    busy_feed_link_desc: "Pour indiquer quand {{name}} est occupé, collez ce lien dans votre outil de planification.",
+    busy_feed_link_desc:
+      "Pour indiquer quand {{name}} est occupé, collez ce lien dans votre outil de planification.",
     busy_feed_copy: "Copier le lien",
-    busy_feed_shared_detail: "Le lien n'indique que le début et la fin de chaque période occupée. Les titres, lieux, invités et notes restent privés et chiffrés.",
-    busy_feed_keep_private: "Toute personne disposant du lien peut voir vos heures occupées. Partagez-le donc uniquement avec des outils de confiance. Vous pouvez créer un nouveau lien ou arrêter le partage à tout moment dans les Réglages.",
+    busy_feed_shared_detail:
+      "Le lien n'indique que le début et la fin de chaque période occupée. Les titres, lieux, invités et notes restent privés et chiffrés.",
+    busy_feed_keep_private:
+      "Toute personne disposant du lien peut voir vos heures occupées. Partagez-le donc uniquement avec des outils de confiance. Vous pouvez créer un nouveau lien ou arrêter le partage à tout moment dans les Réglages.",
     busy_feed_stop_title: "Arrêter de partager les heures occupées ?",
-    busy_feed_stop_message: "Le lien cesse immédiatement de fonctionner et les outils de planification qui l'utilisent ne voient plus quand vous êtes occupé.",
+    busy_feed_stop_message:
+      "Le lien cesse immédiatement de fonctionner et les outils de planification qui l'utilisent ne voient plus quand vous êtes occupé.",
     busy_feed_new_link_title: "Créer un nouveau lien ?",
-    busy_feed_new_link_message: "Votre lien actuel cesse immédiatement de fonctionner. Mettez à jour les outils de planification qui l'utilisent avec le nouveau lien.",
+    busy_feed_new_link_message:
+      "Votre lien actuel cesse immédiatement de fonctionner. Mettez à jour les outils de planification qui l'utilisent avec le nouveau lien.",
     busy_feed_stopped: "Les heures occupées ne sont plus partagées",
     busy_feed_copied: "Lien copié",
-    busy_feed_error: "Impossible de mettre à jour le partage des heures occupées. Réessayez.",
-    busy_feed_publish_later: "Le lien est prêt. Vos heures occupées apparaîtront après la prochaine mise à jour.",
-    busy_feed_paused: "En pause. Pour continuer à partager avec votre lien actuel, activez cette option.",
+    busy_feed_error:
+      "Impossible de mettre à jour le partage des heures occupées. Réessayez.",
+    busy_feed_publish_later:
+      "Le lien est prêt. Vos heures occupées apparaîtront après la prochaine mise à jour.",
+    busy_feed_paused:
+      "En pause. Pour continuer à partager avec votre lien actuel, activez cette option.",
     busy_feed_resumed: "Les heures occupées sont de nouveau partagées",
-    busy_feed_resumed_later: "Le partage est activé. Vos heures occupées apparaîtront après la prochaine mise à jour.",
+    busy_feed_resumed_later:
+      "Le partage est activé. Vos heures occupées apparaîtront après la prochaine mise à jour.",
     settings_info_birthdays:
       "Ajoute l'anniversaire de chaque contact en entrée journée entière en lecture seule, répétée chaque année.",
     settings_subscriptions: "Abonnements",
@@ -11540,7 +11853,6 @@ export const fr = {
     booking_confirm: "Confirmer la réservation",
     booking_submitting: "Réservation...",
     booking_failed: "Ce créneau n'est plus disponible. Choisissez-en un autre.",
-    booking_details_invalid: "Saisissez votre nom et un e-mail valide.",
     booking_slot_taken:
       "Quelqu'un d'autre a réservé ce créneau. Choisissez un autre horaire.",
     booking_limit_reached:
@@ -11556,6 +11868,7 @@ export const fr = {
     booking_time_zone: "Les horaires sont indiqués en {{time_zone}}.",
     booking_load_failed:
       "Cette page de réservation n'a pas pu se charger. Vérifiez votre connexion, puis réessayez.",
+    booking_details_invalid: "Saisissez votre nom et un e-mail valide.",
     booking_received: "Nouvelle réservation : {{guest}} ({{schedule}})",
     cancel_booking: "Annuler la réservation",
     cancel_booking_confirmation:
@@ -11581,39 +11894,54 @@ export const fr = {
     decrypt_failed_banner_one:
       "{{count}} élément du calendrier n'a pas pu être déchiffré. Vos autres événements sont affichés.",
     decrypt_failed_retry: "Réessayer",
-    decrypt_retry_opened: "{{count}} éléments ouverts",
-    decrypt_retry_opened_one: "{{count}} élément ouvert",
-    decrypt_retry_still_failed: "Impossible d'ouvrir {{count}} éléments",
-    decrypt_retry_still_failed_one: "Impossible d'ouvrir {{count}} élément",
     unreadable_remove_action: "Supprimer les calendriers illisibles",
     unreadable_remove_title: "Supprimer {{count}} calendriers illisibles ?",
     unreadable_remove_title_one: "Supprimer {{count}} calendrier illisible ?",
-    unreadable_remove_message: "Vos clés actuelles ne peuvent pas ouvrir ces calendriers ni leurs événements, leur suppression est donc définitive. Vos autres calendriers restent inchangés, et vous pourrez importer à nouveau vos événements ensuite.",
+    unreadable_remove_message:
+      "Vos clés actuelles ne peuvent pas ouvrir ces calendriers ni leurs événements, leur suppression est donc définitive. Vos autres calendriers restent inchangés, et vous pourrez importer à nouveau vos événements ensuite.",
     unreadable_remove_recoverable_message:
       "Vous pouvez encore ouvrir ces calendriers avec votre ancien mot de passe, un code de récupération ou un fichier de clé d'avant la réinitialisation. Si vous les supprimez, vous ne pourrez plus les récupérer. Vos autres calendriers restent inchangés et, s'il n'en reste aucun, vous obtenez un nouveau calendrier vide.",
     unreadable_remove_confirm: "Supprimer",
     unreadable_removed: "{{count}} calendriers illisibles supprimés",
     unreadable_removed_one: "{{count}} calendrier illisible supprimé",
-    unreadable_opened_instead: "Vos calendriers se sont ouverts, rien n'a donc été supprimé.",
-    unreadable_remove_keys_unavailable: "Vos clés ne sont pas encore chargées. Déconnectez-vous, reconnectez-vous, puis réessayez.",
-    unreadable_remove_failed: "Certains calendriers n'ont pas pu être supprimés. Réessayez.",
-    unreadable_partial_body: "{{count}} calendriers ne peuvent pas être ouverts avec vos clés actuelles.",
-    unreadable_partial_body_one: "{{count}} calendrier ne peut pas être ouvert avec vos clés actuelles.",
-    unreadable_blocks_new_calendar: "Les calendriers illisibles comptent toujours dans votre limite de calendriers. Pour ajouter un calendrier, supprimez-les d'abord depuis la barre latérale.",
+    unreadable_opened_instead:
+      "Vos calendriers se sont ouverts, rien n'a donc été supprimé.",
+    unreadable_remove_keys_unavailable:
+      "Vos clés ne sont pas encore chargées. Déconnectez-vous, reconnectez-vous, puis réessayez.",
+    unreadable_remove_failed:
+      "Certains calendriers n'ont pas pu être supprimés. Réessayez.",
+    unreadable_partial_body:
+      "{{count}} calendriers ne peuvent pas être ouverts avec vos clés actuelles.",
+    unreadable_partial_body_one:
+      "{{count}} calendrier ne peut pas être ouvert avec vos clés actuelles.",
+    unreadable_blocks_new_calendar:
+      "Les calendriers illisibles comptent toujours dans votre limite de calendriers. Pour ajouter un calendrier, supprimez-les d'abord depuis la barre latérale.",
+    decrypt_retry_opened: "{{count}} éléments ouverts",
+    decrypt_retry_opened_one: "{{count}} élément ouvert",
+    decrypt_retry_still_failed: "Impossible d'ouvrir {{count}} éléments",
+    decrypt_retry_still_failed_one: "Impossible d'ouvrir {{count}} élément",
     decrypt_failed_remove: "Supprimer les éléments illisibles",
     decrypt_removed: "{{count}} éléments illisibles supprimés",
     decrypt_removed_one: "{{count}} élément illisible supprimé",
     decrypt_remove_title: "Supprimer {{count}} éléments illisibles ?",
     decrypt_remove_title_one: "Supprimer {{count}} élément illisible ?",
-    decrypt_remove_message: "Vos clés actuelles ne peuvent pas ouvrir ces éléments, leur suppression est donc définitive. Vos autres événements restent inchangés.",
-    decrypt_remove_failed: "Certains éléments n'ont pas pu être supprimés. Réessayez.",
-    decrypt_remove_opened_instead: "Vos éléments se sont ouverts, rien n'a donc été supprimé.",
-    decrypt_failed_recoverable_banner: "Certains éléments du calendrier utilisent une clé antérieure à la réinitialisation de votre mot de passe. Pour les ouvrir, récupérez vos données.",
+    decrypt_remove_message:
+      "Vos clés actuelles ne peuvent pas ouvrir ces éléments, leur suppression est donc définitive. Vos autres événements restent inchangés.",
+    decrypt_remove_failed:
+      "Certains éléments n'ont pas pu être supprimés. Réessayez.",
+    decrypt_remove_opened_instead:
+      "Vos éléments se sont ouverts, rien n'a donc été supprimé.",
+    decrypt_failed_recoverable_banner:
+      "Certains éléments du calendrier utilisent une clé antérieure à la réinitialisation de votre mot de passe. Pour les ouvrir, récupérez vos données.",
     unreadable_recover_action: "Récupérer les données",
-    unreadable_recoverable: "Ces éléments utilisent une clé que vous pouvez encore récupérer, donc rien n'a été supprimé. Pour les ouvrir, récupérez vos données.",
-    locked_state_title: "Vos éléments de calendrier ne peuvent pas encore être ouverts",
-    locked_state_body: "Vos clés actuelles ne peuvent pas ouvrir ces éléments. Réessayez ou supprimez les calendriers illisibles pour commencer un nouveau calendrier.",
-    locked_state_recoverable_body: "Ces éléments utilisent une clé antérieure à la réinitialisation de votre mot de passe. Pour les ouvrir, récupérez vos données avec votre ancien mot de passe, un code de récupération ou un fichier de clé.",
+    unreadable_recoverable:
+      "Ces éléments utilisent une clé que vous pouvez encore récupérer, donc rien n'a été supprimé. Pour les ouvrir, récupérez vos données.",
+    locked_state_title:
+      "Vos éléments de calendrier ne peuvent pas encore être ouverts",
+    locked_state_body:
+      "Vos clés actuelles ne peuvent pas ouvrir ces éléments. Réessayez ou supprimez les calendriers illisibles pour commencer un nouveau calendrier.",
+    locked_state_recoverable_body:
+      "Ces éléments utilisent une clé antérieure à la réinitialisation de votre mot de passe. Pour les ouvrir, récupérez vos données avec votre ancien mot de passe, un code de récupération ou un fichier de clé.",
     sync_conflict_title: "Cet événement a été modifié sur un autre appareil",
     sync_conflict_calendar_title:
       "Ce calendrier a été modifié sur un autre appareil",
@@ -11637,8 +11965,8 @@ export const fr = {
     settings_appointment_create: "Créer la page de réservation",
     settings_appointment_created: "Page de réservation créée",
     settings_appointment_link_copied: "Lien de réservation copie",
-    settings_appointment_duration: "Durée du rendez-vous",
     settings_appointment_days: "Jours",
+    settings_appointment_duration: "Durée du rendez-vous",
     settings_appointment_from: "De",
     settings_appointment_to: "À",
     insights_title: "Aperçu du temps",
@@ -11724,6 +12052,55 @@ export const fr = {
       "Votre agenda n'a pas pu être enregistré. Réessayez.",
     settings_calendar_delete_failed:
       "Votre agenda n'a pas pu être supprimé. Réessayez.",
+    new_calendar: "Nouveau calendrier",
+    edit_calendar: "Modifier le calendrier",
+    calendar_name_placeholder: "Travail, Famille, Voyages",
+    delete_calendar_message:
+      "Cette action supprime définitivement « {{name}} » et tous ses événements. Les événements supprimés ne vont pas dans la corbeille.",
+    clear_calendar_events: "Supprimer tous les événements",
+    clear_calendar_title: "Supprimer tous les événements ?",
+    clear_calendar_message:
+      "Cette action supprime définitivement {{count}} événements de « {{name}} ». Les événements supprimés ne vont pas dans la corbeille, et vous ne pouvez pas annuler cette action.",
+    clear_calendar_message_one:
+      "Cette action supprime définitivement {{count}} événement de « {{name}} ». Les événements supprimés ne vont pas dans la corbeille, et vous ne pouvez pas annuler cette action.",
+    clear_calendar_counting: "Comptage des événements…",
+    clear_calendar_empty_title: "Aucun événement à supprimer",
+    clear_calendar_empty_message: "« {{name}} » ne contient aucun événement.",
+    clear_calendar_in_progress: "Suppression des événements…",
+    clear_calendar_done: "{{count}} événements supprimés",
+    clear_calendar_done_one: "{{count}} événement supprimé",
+    clear_calendar_failed:
+      "Certains événements n'ont pas pu être supprimés. Réessayez.",
+    clear_calendar_partial_failed:
+      "{{count}} événements n'ont pas pu être supprimés. Réessayez.",
+    clear_calendar_partial_failed_one:
+      "{{count}} événement n'a pas pu être supprimé. Réessayez.",
+    clear_calendar_count_failed:
+      "Impossible de compter les événements de cet agenda. Réessayez.",
+    tour_welcome_title: "Bienvenue dans Aster Calendar",
+    tour_welcome_description:
+      "Vos événements sont chiffrés sur cet appareil avant de le quitter. Cette courte visite vous montre où tout se trouve.",
+    tour_create_title: "Créer un événement",
+    tour_create_description:
+      "Cliquez sur Créer pour ajouter un événement ou une tâche. Vous pouvez aussi appuyer sur C ou faire glisser sur la grille horaire pour choisir une heure.",
+    tour_views_title: "Changer de vue",
+    tour_views_description:
+      "Passez des vues jour, semaine, mois, année et agenda. Les touches D, W, M, Y et A font la même chose.",
+    tour_mini_month_title: "Aller à une date",
+    tour_mini_month_description:
+      "Cliquez sur un jour du mini-calendrier pour y aller. Appuyez sur T pour revenir à aujourd'hui.",
+    tour_calendars_title: "Vos calendriers",
+    tour_calendars_description:
+      "Ajoutez un calendrier avec le bouton plus. Le menu d'un calendrier vous permet de le renommer, de changer sa couleur, de le masquer ou de le supprimer.",
+    tour_search_title: "Rechercher vos événements",
+    tour_search_description:
+      "Trouvez des événements par titre, lieu ou participant. Appuyez sur la touche barre oblique pour lancer une recherche.",
+    tour_settings_title: "Personnalisez-le",
+    tour_settings_description:
+      "Définissez le début de semaine, le fuseau horaire, les rappels par défaut et les couleurs dans les Réglages.",
+    tour_done_title: "Vous êtes prêt",
+    tour_done_description:
+      "Appuyez à tout moment sur la touche point d'interrogation pour voir tous les raccourcis clavier.",
     settings_group: "Agenda",
     invite_yes: "Oui",
     invite_maybe: "Peut-être",
@@ -11900,10 +12277,11 @@ export const fr = {
     change_view: "Changer de vue",
     clear_search: "Effacer la recherche",
     loading_calendar: "Chargement de votre agenda",
-    empty_range_title: "Aucun événement",
     first_run_title: "Votre calendrier est vide",
-    first_run_body: "Créez votre premier événement, ou importez des événements depuis un fichier .ics.",
+    first_run_body:
+      "Créez votre premier événement, ou importez des événements depuis un fichier .ics.",
     first_run_import: "Importer un fichier .ics",
+    empty_range_title: "Aucun événement",
     empty_range_body: "Il n'y a aucun événement sur cette période.",
     schedule_range_label: "Période du planning",
     schedule_range_upcoming: "À venir",
@@ -11917,9 +12295,12 @@ export const fr = {
     schedule_range_start: "Date de début",
     schedule_range_end: "Date de fin",
     schedule_range_apply: "Appliquer",
-    schedule_range_cap_hint: "Une période personnalisée peut durer jusqu'à 2 ans.",
-    schedule_range_end_before_start: "Choisissez une date de fin identique ou postérieure à la date de début.",
-    schedule_range_too_long: "Choisissez une date de fin dans les 2 ans qui suivent la date de début.",
+    schedule_range_cap_hint:
+      "Une période personnalisée peut durer jusqu'à 2 ans.",
+    schedule_range_end_before_start:
+      "Choisissez une date de fin identique ou postérieure à la date de début.",
+    schedule_range_too_long:
+      "Choisissez une date de fin dans les 2 ans qui suivent la date de début.",
     empty_search_title: "Aucun événement correspondant",
     empty_search_body:
       "Rien dans cette période ne correspond à votre recherche. Essayez un autre terme ou effacez la recherche.",
@@ -11999,7 +12380,6 @@ export const fr = {
     reminder_hours_before: "{{count}} heures avant",
     reminder_hours_before_one: "{{count}} heure avant",
     reminder_weeks_before: "{{count}} semaines avant",
-    reminder_weeks_before_many: "{{count}} semaines avant",
     reminder_weeks_before_one: "{{count}} semaine avant",
     reminders_label: "Rappels",
     add_reminder: "Ajouter un rappel",
@@ -12012,13 +12392,15 @@ export const fr = {
     email_reminder_open_event: "Voir l’événement",
     reminder_custom: "Personnalisé…",
     custom_reminder_title: "Rappel personnalisé",
-    custom_reminder_message: "Choisissez combien de temps avant l'événement vous voulez un rappel.",
+    custom_reminder_message:
+      "Choisissez combien de temps avant l'événement vous voulez un rappel.",
     custom_reminder_amount: "Durée",
     reminder_unit_minutes: "Minutes",
     reminder_unit_hours: "Heures",
     reminder_unit_days: "Jours",
     reminder_unit_weeks: "Semaines",
-    custom_reminder_too_long: "Choisissez au maximum 4 semaines avant l'événement.",
+    custom_reminder_too_long:
+      "Choisissez au maximum 4 semaines avant l'événement.",
     reminder_limit_reached: "Vous pouvez ajouter jusqu'à {{count}} rappels.",
     reminder_days_before: "{{count}} jours avant",
     reminder_days_before_one: "{{count}} jour avant",
@@ -12331,30 +12713,6 @@ export const fr = {
     settings_import_done_one: "{{count}} événement importé",
     settings_import_none: "Aucun événement trouvé dans ce fichier",
     settings_import_failed: "Ce fichier n'a pas pu être importé",
-    recurrence_position_first: "premier",
-    recurrence_position_second: "deuxième",
-    recurrence_position_third: "troisième",
-    recurrence_position_fourth: "quatrième",
-    recurrence_position_last: "dernier",
-    recurrence_monthly_by_position: "{{rule}} le {{position}} {{weekday}}",
-    recurrence_has_advanced_rules: "{{rule}} avec des règles personnalisées",
-    recurrence_ends_before_start:
-      "La date de fin doit être égale ou postérieure à la date de début",
-    settings_export_failed: "Le calendrier n'a pas pu être exporté",
-    settings_import_too_large: "Choisissez un fichier de moins de 25 Mo",
-    import_partial: "{{count}} événements importés avant l'arrêt",
-    invite_card_organizer_label: "Organisateur : {{name}}",
-    invite_card_reply_from: "Vous répondez depuis {{email}}.",
-    invite_card_reply_from_label: "Répondre depuis",
-    invite_card_choose_reply_address: "Choisir une adresse",
-    invite_card_reply_address_needed: "Pour répondre, choisissez l'adresse depuis laquelle vous souhaitez répondre.",
-    invite_card_reply_to: "Votre réponse sera envoyée à {{email}}.",
-    invite_card_confirm_organizer: "Envoyer ma réponse à l'organisateur, {{email}}",
-    invite_card_reply_target_unverified: "Aster ne peut pas confirmer l'adresse de l'organisateur. Pour envoyer une réponse, confirmez que vous lui faites confiance.",
-    invite_reply_needs_address: "Votre réponse a été enregistrée. Pour l'envoyer, ouvrez l'invitation et choisissez l'adresse depuis laquelle répondre.",
-    invite_card_remove_canceled: "Supprimer l'événement annulé",
-    settings_conference_url_invalid: "Saisissez une URL https valide",
-    attendee_limit_reached: "Vous pouvez ajouter jusqu'à 100 participants",
     invite_send_title: "Envoyer les invitations ?",
     invite_send_message: "Envoyer des invitations à {{count}} invités ?",
     invite_send_message_one: "Envoyer une invitation à {{count}} invité ?",
@@ -12430,9 +12788,11 @@ export const fr = {
       "Cette réponse n'a pas modifié votre événement.",
     invite_card_update_unmatched:
       "Ce message ne provient pas de l'organisateur de cet événement, votre événement n'a donc pas été modifié.",
-    invite_not_sent_toast: "L'événement est enregistré. Aucune invitation n'a été envoyée.",
+    invite_not_sent_toast:
+      "L'événement est enregistré. Aucune invitation n'a été envoyée.",
     invite_cancel_not_sent_toast: "Aucun avis d'annulation n'a été envoyé.",
-    invite_reply_not_sent_toast: "Votre réponse est enregistrée. L'organisateur n'a pas été prévenu.",
+    invite_reply_not_sent_toast:
+      "Votre réponse est enregistrée. L'organisateur n'a pas été prévenu.",
     invite_card_reply_sent: "Votre réponse a été envoyée à l'organisateur.",
     invite_card_reply_send_failed:
       "Votre réponse a été enregistrée mais n'a pas été envoyée.",
@@ -12440,6 +12800,18 @@ export const fr = {
     invite_card_you: "Vous",
     invite_card_loading: "Lecture de l'invitation...",
     invite_card_organizer_self: "Vous organisez cet événement.",
+    invite_card_reply_from: "Vous répondez depuis {{email}}.",
+    invite_card_reply_from_label: "Répondre depuis",
+    invite_card_choose_reply_address: "Choisir une adresse",
+    invite_card_reply_address_needed:
+      "Pour répondre, choisissez l'adresse depuis laquelle vous souhaitez répondre.",
+    invite_card_reply_to: "Votre réponse sera envoyée à {{email}}.",
+    invite_card_confirm_organizer:
+      "Envoyer ma réponse à l'organisateur, {{email}}",
+    invite_card_reply_target_unverified:
+      "Aster ne peut pas confirmer l'adresse de l'organisateur. Pour envoyer une réponse, confirmez que vous lui faites confiance.",
+    invite_reply_needs_address:
+      "Votre réponse a été enregistrée. Pour l'envoyer, ouvrez l'invitation et choisissez l'adresse depuis laquelle répondre.",
     invite_your_response: "Votre réponse",
     import_title: "Importer des événements",
     import_file: "Fichier",
@@ -12449,7 +12821,8 @@ export const fr = {
     import_already_present: "{{count}} déjà dans votre calendrier",
     import_already_present_one: "{{count}} déjà dans votre calendrier",
     import_already_present_other: "{{count}} déjà dans votre calendrier",
-    import_unknown_time_zones: "Certains événements utilisent un fuseau horaire non reconnu ({{zones}}) et s'affichent donc dans votre heure locale. Vérifiez leurs horaires après l'importation.",
+    import_unknown_time_zones:
+      "Certains événements utilisent un fuseau horaire non reconnu ({{zones}}) et s'affichent donc dans votre heure locale. Vérifiez leurs horaires après l'importation.",
     import_target: "Ajouter à",
     import_action: "Importer {{count}} événements",
     import_action_one: "Importer {{count}} événement",
@@ -12517,7 +12890,8 @@ export const fr = {
       "Aster creates the file on this device. Once you save it, the file isn't encrypted, so store it somewhere you trust.",
     ie_sub_name_placeholder: "Team holidays",
     ie_sub_url_label: "Calendar URL",
-    ie_sub_url_hint: "Use a public iCal link that starts with https:// or webcal://",
+    ie_sub_url_hint:
+      "Use a public iCal link that starts with https:// or webcal://",
     ie_sub_fetch_note:
       "Les serveurs d'Aster téléchargent le flux pour vous, afin que son hébergeur ne voie jamais votre adresse IP. Lors du téléchargement, les serveurs d'Aster peuvent lire le lien et les événements du flux.",
     ie_sub_url_error: "Enter a URL that starts with https:// or webcal://",
@@ -12549,13 +12923,22 @@ export const fr = {
     ie_sub_removed: "Unsubscribed from {{ name }}",
     event_save_failed:
       "Cet événement n'a pas été enregistré. Un nouvel essai devrait suffire.",
-    day_of_span: "Jour {{current}} sur {{total}}",
-    continues_from_previous_day: "Suite de la veille",
-    continues_to_next_day: "Se poursuit le lendemain",
-    guests_can_list: "Les invités peuvent {{list}}",
-    guest_permission_modify_phrase: "modifier l'événement",
-    guest_permission_invite_phrase: "inviter d'autres personnes",
-    guest_permission_see_guests_phrase: "voir la liste des invités",
+    recurrence_position_first: "premier",
+    recurrence_position_second: "deuxième",
+    recurrence_position_third: "troisième",
+    recurrence_position_fourth: "quatrième",
+    recurrence_position_last: "dernier",
+    recurrence_monthly_by_position: "{{rule}} le {{position}} {{weekday}}",
+    recurrence_has_advanced_rules: "{{rule}} avec des règles personnalisées",
+    recurrence_ends_before_start:
+      "La date de fin doit être égale ou postérieure à la date de début",
+    settings_export_failed: "Le calendrier n'a pas pu être exporté",
+    settings_import_too_large: "Choisissez un fichier de moins de 25 Mo",
+    import_partial: "{{count}} événements importés avant l'arrêt",
+    invite_card_organizer_label: "Organisateur : {{name}}",
+    invite_card_remove_canceled: "Supprimer l'événement annulé",
+    settings_conference_url_invalid: "Saisissez une URL https valide",
+    attendee_limit_reached: "Vous pouvez ajouter jusqu'à 100 participants",
   },
   tasks: {
     created_on: "Créée le {{date}}",
@@ -12766,72 +13149,115 @@ export const fr = {
   },
   guard: {
     approve_expires_in: "Expire dans {{time}}",
-    rescue_applied_body: "Aster Guard est désactivé. Connectez-vous avec votre mot de passe, puis configurez à nouveau Guard pour protéger votre compte.",
+    rescue_applied_body:
+      "Aster Guard est désactivé. Connectez-vous avec votre mot de passe, puis configurez à nouveau Guard pour protéger votre compte.",
     rescue_applied_title: "Secours terminé",
     rescue_sign_in: "Se connecter",
-    rescue_stopped_body: "Un appareil connecté à votre compte a arrêté cette récupération, donc Aster Guard reste activé.",
+    rescue_stopped_body:
+      "Un appareil connecté à votre compte a arrêté cette récupération, donc Aster Guard reste activé.",
     rescue_stopped_title: "Secours arrêté",
     rescue_waiting_title: "Secours en cours",
     sign_in_back: "Retour à la connexion",
-    sign_in_code_hint: "Sur votre autre appareil, ouvrez Réglages > Guard pour voir un code de 5 caractères.",
+    sign_in_code_hint:
+      "Sur votre autre appareil, ouvrez Réglages > Guard pour voir un code de 5 caractères.",
     sign_in_code_label: "Code Guard",
     sign_in_code_submit: "Continuer",
-    sign_in_code_wrong: "Ce code n'a pas fonctionné. Vérifiez votre autre appareil et réessayez.",
+    sign_in_code_wrong:
+      "Ce code n'a pas fonctionné. Vérifiez votre autre appareil et réessayez.",
     sign_in_completing: "Votre connexion est approuvée et Aster vous connecte…",
     sign_in_denied: "Cette connexion a été refusée sur votre autre appareil.",
     sign_in_denied_title: "Connexion refusée",
-    sign_in_error: "Aster n'a pas pu terminer cette demande. Pour réessayer, reconnectez-vous.",
+    sign_in_error:
+      "Aster n'a pas pu terminer cette demande. Pour réessayer, reconnectez-vous.",
     sign_in_error_title: "La connexion n'a pas abouti",
-    sign_in_expired: "Reconnectez-vous pour envoyer une nouvelle demande à vos appareils.",
+    sign_in_expired:
+      "Reconnectez-vous pour envoyer une nouvelle demande à vos appareils.",
     sign_in_expired_title: "Demande expirée",
-    sign_in_match_number: "Quand votre autre appareil le demande, saisissez ce numéro pour approuver.",
+    sign_in_match_number:
+      "Quand votre autre appareil le demande, saisissez ce numéro pour approuver.",
     sign_in_number_label: "Votre numéro",
-    sign_in_paused: "Il y a eu trop de tentatives, la demande est donc en pause. Elle reprendra dans un instant.",
-    sign_in_rescue_hint: "Saisissez le code de secours enregistré lors de la configuration de Guard. Votre compte s'ouvre après un délai de 72 heures, et vos appareils peuvent l'arrêter.",
-    sign_in_rescue_invalid: "Ce code de secours n'a pas fonctionné. Vérifiez-le et réessayez.",
+    sign_in_paused:
+      "Il y a eu trop de tentatives, la demande est donc en pause. Elle reprendra dans un instant.",
+    sign_in_rescue_hint:
+      "Saisissez le code de secours enregistré lors de la configuration de Guard. Votre compte s'ouvre après un délai de 72 heures, et vos appareils peuvent l'arrêter.",
+    sign_in_rescue_invalid:
+      "Ce code de secours n'a pas fonctionné. Vérifiez-le et réessayez.",
     sign_in_rescue_label: "Code de secours",
-    sign_in_rescue_started: "Secours lancé. Vous pourrez vous connecter après le {{date}}. D'ici là, n'importe lequel de vos appareils connectés peut l'arrêter.",
+    sign_in_rescue_started:
+      "Secours lancé. Vous pourrez vous connecter après le {{date}}. D'ici là, n'importe lequel de vos appareils connectés peut l'arrêter.",
     sign_in_rescue_submit: "Lancer le secours",
     sign_in_starting: "Envoi de la demande…",
     sign_in_use_code: "Utiliser un code Guard",
     sign_in_use_rescue: "Utiliser votre code de secours",
     sign_in_waiting_chip: "En attente d'approbation",
-    sign_in_waiting_description: "Ouvrez Aster Mail sur un appareil déjà connecté et approuvez cette demande.",
+    sign_in_waiting_description:
+      "Ouvrez Aster Mail sur un appareil déjà connecté et approuvez cette demande.",
     sign_in_waiting_title: "Approuvez cette connexion",
-    approve_number_rejected: "Ce numéro ne correspond pas, Guard a donc refusé cette connexion. Pour vous connecter, recommencez sur le nouvel appareil.",
-    error_action_invalid: "Aster Guard n'a pas pu vérifier la signature de cet appareil. Rechargez la page et réessayez.",
-    error_device_keys: "Les clés Aster Guard de cet appareil ne sont pas valides. Retirez cet appareil d'Aster Guard, puis ajoutez-le de nouveau.",
-    error_device_pending: "Cet appareil pourra approuver des demandes à partir de {{time}}.",
-    error_device_pending_soon: "Cet appareil n'est pas encore approuvé. Il pourra approuver des demandes dans quelques minutes.",
-    error_device_required: "Seul un appareil approuvé peut faire cela. Utilisez un appareil que vous avez approuvé pour Aster Guard.",
-    error_device_unknown: "Aster Guard ne reconnaît pas cet appareil. Ajoutez-le de nouveau dans les réglages d'Aster Guard.",
-    error_disabled: "Aster Guard est désactivé pour ce compte, il n'y a donc rien à approuver.",
-    error_held: "Aster Guard retient cette modification pour protéger votre compte. Elle s'appliquera à {{time}}, sauf si vous l'annulez.",
-    error_held_soon: "Aster Guard retient cette modification pour protéger votre compte. Elle s'appliquera bientôt, sauf si vous l'annulez.",
-    error_last_device: "C'est le seul appareil approuvé pour Aster Guard : vous ne pouvez donc ni le retirer ni le déconnecter. Approuvez d'abord un autre appareil ou désactivez Aster Guard.",
-    error_not_allowed: "Cet appareil ne peut pas faire cela. Utilisez un autre appareil approuvé.",
-    error_offline: "Vous êtes hors ligne. Vérifiez votre connexion et réessayez.",
-    error_paused: "Aster Guard a mis cette demande en pause après trop de tentatives. Vous pourrez réessayer à {{time}}.",
-    error_paused_soon: "Aster Guard a mis cette demande en pause après trop de tentatives. Réessayez dans un instant.",
-    error_request_conflict: "Un autre appareil a modifié cette demande au même moment. Actualisez la page et réessayez.",
-    error_request_gone: "Cette demande a expiré ou a déjà reçu une réponse sur un autre appareil.",
+    approve_number_rejected:
+      "Ce numéro ne correspond pas, Guard a donc refusé cette connexion. Pour vous connecter, recommencez sur le nouvel appareil.",
+    error_action_invalid:
+      "Aster Guard n'a pas pu vérifier la signature de cet appareil. Rechargez la page et réessayez.",
+    error_device_keys:
+      "Les clés Aster Guard de cet appareil ne sont pas valides. Retirez cet appareil d'Aster Guard, puis ajoutez-le de nouveau.",
+    error_device_pending:
+      "Cet appareil pourra approuver des demandes à partir de {{time}}.",
+    error_device_pending_soon:
+      "Cet appareil n'est pas encore approuvé. Il pourra approuver des demandes dans quelques minutes.",
+    error_device_required:
+      "Seul un appareil approuvé peut faire cela. Utilisez un appareil que vous avez approuvé pour Aster Guard.",
+    error_device_unknown:
+      "Aster Guard ne reconnaît pas cet appareil. Ajoutez-le de nouveau dans les réglages d'Aster Guard.",
+    error_disabled:
+      "Aster Guard est désactivé pour ce compte, il n'y a donc rien à approuver.",
+    error_held:
+      "Aster Guard retient cette modification pour protéger votre compte. Elle s'appliquera à {{time}}, sauf si vous l'annulez.",
+    error_held_soon:
+      "Aster Guard retient cette modification pour protéger votre compte. Elle s'appliquera bientôt, sauf si vous l'annulez.",
+    error_last_device:
+      "C'est le seul appareil approuvé pour Aster Guard : vous ne pouvez donc ni le retirer ni le déconnecter. Approuvez d'abord un autre appareil ou désactivez Aster Guard.",
+    error_not_allowed:
+      "Cet appareil ne peut pas faire cela. Utilisez un autre appareil approuvé.",
+    error_offline:
+      "Vous êtes hors ligne. Vérifiez votre connexion et réessayez.",
+    error_paused:
+      "Aster Guard a mis cette demande en pause après trop de tentatives. Vous pourrez réessayer à {{time}}.",
+    error_paused_soon:
+      "Aster Guard a mis cette demande en pause après trop de tentatives. Réessayez dans un instant.",
+    error_request_conflict:
+      "Un autre appareil a modifié cette demande au même moment. Actualisez la page et réessayez.",
+    error_request_gone:
+      "Cette demande a expiré ou a déjà reçu une réponse sur un autre appareil.",
     error_step_up: "Pour continuer, confirmez de nouveau votre identité.",
-    error_too_many: "Ce compte reçoit trop de demandes de connexion en ce moment. Vous pourrez réessayer à {{time}}.",
-    error_too_many_soon: "Ce compte reçoit trop de demandes en ce moment. Patientez un instant, puis réessayez.",
-    error_upgrade: "Cette version d'Aster Calendar est obsolète. Mettez l'application à jour, puis réessayez.",
-    error_veto_invalid: "Vous ne pouvez plus arrêter cette récupération, car elle est déjà terminée ou arrêtée.",
+    error_too_many:
+      "Ce compte reçoit trop de demandes de connexion en ce moment. Vous pourrez réessayer à {{time}}.",
+    error_too_many_soon:
+      "Ce compte reçoit trop de demandes en ce moment. Patientez un instant, puis réessayez.",
+    error_upgrade:
+      "Cette version d'Aster Calendar est obsolète. Mettez l'application à jour, puis réessayez.",
+    error_veto_invalid:
+      "Vous ne pouvez plus arrêter cette récupération, car elle est déjà terminée ou arrêtée.",
     setup_already_on: "Aster Guard est déjà activé sur ce compte.",
     sign_in_again: "Se reconnecter",
-    sign_in_no_method: "Aucun appareil ne peut approuver cette connexion et votre compte n'a pas de code de secours. Pour retrouver l'accès, réinitialisez votre mot de passe avec votre clé de récupération.",
-    sign_in_on_hold: "La connexion est suspendue sur ce compte, car plusieurs demandes sont restées sans réponse. Réessayez dans environ une heure.",
+    sign_in_no_method:
+      "Aucun appareil ne peut approuver cette connexion et votre compte n'a pas de code de secours. Pour retrouver l'accès, réinitialisez votre mot de passe avec votre clé de récupération.",
+    sign_in_on_hold:
+      "La connexion est suspendue sur ce compte, car plusieurs demandes sont restées sans réponse. Réessayez dans environ une heure.",
     sign_in_on_hold_title: "Connexion en pause",
-    sign_in_on_hold_until: "La connexion est en pause sur ce compte, car plusieurs demandes sont restées sans réponse. Vous pourrez réessayer à {{time}}.",
-    sign_in_paused_until: "Il y a eu trop de tentatives, cette demande est donc en pause jusqu'à {{time}}.",
-    sign_in_rescue_failed: "La procédure de secours n'a pas pu démarrer. Vérifiez votre connexion et réessayez.",
-    sign_in_rescue_in_progress: "Une procédure de secours est déjà en cours pour ce compte. Consultez vos e-mails pour savoir quand elle se termine.",
-    sign_in_rescue_not_allowed: "Impossible de lancer une procédure de secours depuis cette connexion. Revenez en arrière, connectez-vous avec votre mot de passe et réessayez.",
-    sign_in_rescue_only: "Aucun de vos appareils ne peut approuver cette connexion. Saisissez votre code de secours pour retrouver l'accès.",
-    sign_in_rescue_paused: "Trop de tentatives. Attendez 15 minutes, puis saisissez à nouveau votre code de secours.",
-    sign_in_where_to_approve: "La demande apparaît dans Aster Mail sur vos appareils approuvés, comme votre téléphone. Ouvrez-y Aster Mail pour l'approuver. Si vous utilisez ce téléphone en ce moment, passez à Aster Mail pour l'approuver, puis revenez ici.",
+    sign_in_on_hold_until:
+      "La connexion est en pause sur ce compte, car plusieurs demandes sont restées sans réponse. Vous pourrez réessayer à {{time}}.",
+    sign_in_paused_until:
+      "Il y a eu trop de tentatives, cette demande est donc en pause jusqu'à {{time}}.",
+    sign_in_rescue_failed:
+      "La procédure de secours n'a pas pu démarrer. Vérifiez votre connexion et réessayez.",
+    sign_in_rescue_in_progress:
+      "Une procédure de secours est déjà en cours pour ce compte. Consultez vos e-mails pour savoir quand elle se termine.",
+    sign_in_rescue_not_allowed:
+      "Impossible de lancer une procédure de secours depuis cette connexion. Revenez en arrière, connectez-vous avec votre mot de passe et réessayez.",
+    sign_in_rescue_only:
+      "Aucun de vos appareils ne peut approuver cette connexion. Saisissez votre code de secours pour retrouver l'accès.",
+    sign_in_rescue_paused:
+      "Trop de tentatives. Attendez 15 minutes, puis saisissez à nouveau votre code de secours.",
+    sign_in_where_to_approve:
+      "La demande apparaît dans Aster Mail sur vos appareils approuvés, comme votre téléphone. Ouvrez-y Aster Mail pour l'approuver. Si vous utilisez ce téléphone en ce moment, passez à Aster Mail pour l'approuver, puis revenez ici.",
   },
 };

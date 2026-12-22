@@ -1,0 +1,104 @@
+@keyframes aster_spinner_rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+svg.aster_spinner {
+  --aster-spinner-color: var(--accent-color, #1b5cfc);
+  --aster-spinner-stroke: 3;
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: aster_spinner_rotate 940ms linear infinite;
+}
+
+svg.aster_spinner > path {
+  display: none;
+}
+
+svg.aster_spinner > circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 1;
+  fill: none;
+  stroke: var(--aster-spinner-color);
+  stroke-width: var(--aster-spinner-stroke);
+  stroke-linecap: round;
+  stroke-dasharray: 42.72px, 20.11px;
+  stroke-dashoffset: 0;
+  animation: aster_spinner_sweep 1600ms ease-in-out infinite;
+}
+
+svg.aster_spinner.w-3,
+svg.aster_spinner.aster_spinner_xs {
+  --aster-spinner-stroke: 3.5;
+}
+
+svg.aster_spinner.w-5,
+svg.aster_spinner.aster_spinner_md {
+  --aster-spinner-stroke: 2.6;
+}
+
+svg.aster_spinner.w-6,
+svg.aster_spinner.aster_spinner_lg {
+  --aster-spinner-stroke: 2.4;
+}
+
+svg.aster_spinner.w-8,
+svg.aster_spinner.aster_spinner_xl {
+  --aster-spinner-stroke: 2.1;
+}
+
+svg.aster_spinner.w-10,
+svg.aster_spinner.w-12,
+svg.aster_spinner.aster_spinner_2xl {
+  --aster-spinner-stroke: 1.9;
+}
+
+button svg.aster_spinner,
+[role="button"] svg.aster_spinner,
+.aster_btn svg.aster_spinner,
+.aster_btn_spinner svg.aster_spinner,
+svg.aster_spinner[class*="text-white"],
+svg.aster_spinner[class*="text-black"],
+svg.aster_spinner[class*="text-red"],
+svg.aster_spinner[data-tone="current"] {
+  --aster-spinner-color: currentColor;
+}
+
+.reduce-motion svg.aster_spinner {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg.aster_spinner {
+    animation: none !important;
+  }
+}
+
+svg.aster_spinner[data-offscreen],
+svg.aster_spinner[data-offscreen] > circle {
+  animation-play-state: paused;
+}
+
+@keyframes aster_spinner_sweep {
+  0%,
+  100% {
+    stroke-dasharray: 42.72px 20.11px;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 13.82px 49.01px;
+    stroke-dashoffset: -14.45px;
+  }
+}
+.reduce-motion svg.aster_spinner > circle {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  svg.aster_spinner > circle {
+    animation: none;
+  }
+}

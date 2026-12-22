@@ -22,7 +22,7 @@ import type { SettingsSection } from "@/components/settings/settings_content";
 import type { ReactNode } from "react";
 
 import { useRef } from "react";
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import { XMarkIcon } from "@heroicons/react/20/solid";
 import { Button, Switch } from "@aster/ui";
 
 import { use_i18n } from "@/lib/i18n/context";
@@ -258,8 +258,7 @@ export function QuickSettingsPanel({
 }: QuickSettingsPanelProps) {
   const { t } = use_i18n();
   const { theme_preference, set_theme_preference } = useTheme();
-  const { preferences, update_preferences } =
-    use_preferences();
+  const { preferences, update_preferences } = use_preferences();
 
   const handle_theme_select = (mode: "light" | "dark" | "system") => {
     set_theme_preference(mode);

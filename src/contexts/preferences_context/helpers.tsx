@@ -177,10 +177,35 @@ export function sync_accent_derived_appearance() {
   const { accent_fg } = refresh_resolved_accent();
 
   root.style.setProperty("--accent-fg", accent_fg);
-  root.style.setProperty(
-    "--accent-shade",
-    accent_fg === "#ffffff" ? "#000000" : "#ffffff",
-  );
+  cache_boot_colors();
+}
+
+function cache_boot_colors() {
+  const root = document.documentElement;
+  const computed = getComputedStyle(root);
+  const read = (name: string) => computed.getPropertyValue(name).trim();
+  const colors = {
+    bg: read("--bg-secondary"),
+    text: read("--text-primary"),
+    muted: read("--text-muted"),
+    accent: read("--accent-color"),
+    surface: read("--bg-primary"),
+  };
+
+  if (Object.values(colors).some((value) => !value)) return;
+
+  for (const [name, value] of Object.entries(colors)) {
+    if (name !== "bg") root.style.setProperty(`--boot-cache-${name}`, value);
+  }
+
+  try {
+    localStorage.setItem(
+      "astermail_boot_colors",
+      JSON.stringify({ ...colors, dark: root.classList.contains("dark") }),
+    );
+  } catch {
+    return;
+  }
 }
 
 export function sync_meta_theme_color() {

@@ -51,7 +51,7 @@ import {
   UserGroupIcon,
   UserPlusIcon,
   UsersIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 export const PLAN_FEATURE_ICONS = {
   accounts: UserGroupIcon,

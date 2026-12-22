@@ -25,7 +25,7 @@ import {
   ComputerDesktopIcon,
   ShieldCheckIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 import {
   Button,
   Island,
@@ -44,9 +44,7 @@ import {
   type ListDevicesResponse,
 } from "@/services/api/devices";
 import { show_toast } from "@/components/toast/simple_toast";
-import {
-  use_settings_panel_data,
-} from "@/components/settings/hooks/use_settings_prefetch";
+import { use_settings_panel_data } from "@/components/settings/hooks/use_settings_prefetch";
 import {
   app_locale,
   app_relative_dates,
@@ -145,7 +143,6 @@ export function TrustedDevicesPanel() {
 
   return (
     <IslandSections>
-
       <IslandSection
         bare
         description={t("settings.trusted_devices_description")}

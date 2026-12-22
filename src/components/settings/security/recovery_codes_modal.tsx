@@ -30,7 +30,7 @@ import {
   ArrowDownTrayIcon,
   ClipboardDocumentIcon,
   PrinterIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { login_safety_error_key } from "@/services/crypto/auth_salt_guard";
 import { Button } from "@/components/ui/button";
@@ -321,7 +321,10 @@ function RecoveryCodesForm({
         ...latest.vault,
         recovery_codes: new_codes,
         ...(binding
-          ? { recovery_backup_generation: binding.generation, recovery_backup_v2: true }
+          ? {
+              recovery_backup_generation: binding.generation,
+              recovery_backup_v2: true,
+            }
           : {}),
       };
       const new_backup = await encrypt_vault_backup(
@@ -368,7 +371,8 @@ function RecoveryCodesForm({
 
       require_current_profile();
       if (save_response.server_code === "RECOVERY_BACKUP_OUTDATED") {
-        if (interrupted || !follows_interrupted_save(save_response, next)) return failed;
+        if (interrupted || !follows_interrupted_save(save_response, next))
+          return failed;
         interrupted = next;
         continue;
       }

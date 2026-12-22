@@ -23,7 +23,7 @@ import type { SettingsSection } from "@/components/settings/settings_content";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { PlusIcon } from "@heroicons/react/24/outline";
+import { PlusIcon } from "@heroicons/react/24/solid";
 
 import { CalendarContent } from "@/components/calendar/calendar_content";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -441,9 +441,7 @@ export function CalendarApp({ on_open_settings }: CalendarAppProps) {
                           on_include_subscriptions_change={
                             state.set_insights_include_subscriptions
                           }
-                          subscription_count={
-                            state.insights_subscription_count
-                          }
+                          subscription_count={state.insights_subscription_count}
                           self_email={state.self_email}
                           t={state.t}
                           week_start_day={state.week_start_day}

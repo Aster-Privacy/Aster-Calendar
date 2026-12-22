@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { SectionSpinner } from "@/components/ui/section_spinner";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -542,9 +543,7 @@ export default function SignInPage() {
         } else if (response.server_code === "GUARD_REQUIRED") {
           if (signed_in_password !== password) set_password(signed_in_password);
         } else {
-          set_error(
-            sign_in_error_text(t, response, t("errors.login_failed")),
-          );
+          set_error(sign_in_error_text(t, response, t("errors.login_failed")));
         }
         set_is_loading(false);
         set_captcha_token("");
@@ -885,13 +884,15 @@ export default function SignInPage() {
                     type="button"
                     onClick={handle_resend_pending}
                   >
-                    {resend_cooldown > 0
-                      ? t("auth.resend_in_seconds", {
-                          seconds: resend_cooldown,
-                        })
-                      : is_resending
-                        ? t("common.loading")
-                        : t("auth.resend_verification_email")}
+                    {resend_cooldown > 0 ? (
+                      t("auth.resend_in_seconds", {
+                        seconds: resend_cooldown,
+                      })
+                    ) : is_resending ? (
+                      <SectionSpinner className="py-0" />
+                    ) : (
+                      t("auth.resend_verification_email")
+                    )}
                   </button>
                 </motion.div>
               )}
@@ -900,7 +901,7 @@ export default function SignInPage() {
             {hub_accounts.length > 0 && (
               <div className="w-full mt-6">
                 <p
-                  className="mb-2 text-start text-[11px] font-medium uppercase tracking-[0.06em]"
+                  className="mb-2 text-start text-[12px] font-medium"
                   style={{ color: "var(--text-muted)" }}
                 >
                   {t("auth.link_device_choose_account")}
@@ -913,7 +914,7 @@ export default function SignInPage() {
                     return (
                       <button
                         key={acc.id}
-                        className="account_menu_row group relative w-full h-[60px] flex-shrink-0 px-3.5 flex items-center gap-3.5 rounded-[16px]"
+                        className="account_menu_row group relative w-full h-[60px] flex-shrink-0 px-3.5 flex items-center gap-3.5 rounded-xl"
                         disabled={hub_signing_in_id !== null || is_loading}
                         type="button"
                         onClick={() => handle_hub_account(acc)}
@@ -1033,7 +1034,7 @@ export default function SignInPage() {
                       <DropdownMenuTrigger asChild>
                         <button
                           aria-label={t("auth.switch_domain")}
-                          className="notranslate absolute end-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-1 rounded-[var(--aster-radius-item,8px)] px-1.5 py-1 text-sm text-txt-secondary transition-colors hover:bg-[var(--aster-hover)] hover:text-txt-primary"
+                          className="notranslate absolute end-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-1 rounded-[var(--aster-radius-item)] px-1.5 py-1 text-sm text-txt-secondary transition-colors hover:bg-[var(--aster-hover)] hover:text-txt-primary"
                           disabled={is_loading}
                           tabIndex={-1}
                           translate="no"
@@ -1152,12 +1153,12 @@ export default function SignInPage() {
                 disabled={
                   is_loading || (!!TURNSTILE_SITE_KEY && !captcha_token)
                 }
+                is_loading={is_loading}
                 size="xl"
                 type="submit"
                 variant="depth"
               >
                 {t("auth.sign_in")}
-                {is_loading && <ButtonSpinner />}
               </Button>
             </form>
 

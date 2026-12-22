@@ -22,10 +22,10 @@ import { Button, Input, Island, IslandRow } from "@aster/ui";
 import {
   ArrowLeftIcon,
   BackspaceIcon,
-  CheckIcon,
   EyeIcon,
   EyeSlashIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
+import { CheckIcon } from "@heroicons/react/16/solid";
 
 import { login_safety_error_key } from "@/services/crypto/auth_salt_guard";
 import { show_toast } from "@/components/toast/simple_toast";
@@ -113,6 +113,7 @@ function PinPad({
   on_check?: () => void;
   disabled?: boolean;
 }) {
+  const { t } = use_i18n();
   const [pressed_key, set_pressed_key] = useState<string | null>(null);
 
   const flash = useCallback((k: string) => {
@@ -165,6 +166,7 @@ function PinPad({
         </button>
       ))}
       <button
+        aria-label={t("common.delete")}
         className={btn(pressed_key === "Backspace")}
         disabled={disabled}
         type="button"
@@ -182,6 +184,7 @@ function PinPad({
         0
       </button>
       <button
+        aria-label={t("common.confirm")}
         className={btn(pressed_key === "Enter")}
         disabled={disabled}
         type="button"
@@ -587,6 +590,11 @@ function SetupDuressPinModal({
                   }}
                 />
                 <button
+                  aria-label={
+                    show_password
+                      ? t("settings.hide_password_toggle")
+                      : t("settings.show_password_toggle")
+                  }
                   className="absolute end-3 top-1/2 -translate-y-1/2 text-txt-muted hover:text-txt-primary transition-colors"
                   tabIndex={-1}
                   type="button"
@@ -699,6 +707,11 @@ function SetupDuressPinModal({
                 }
               />
               <button
+                aria-label={
+                  show_passphrase
+                    ? t("settings.hide_password_toggle")
+                    : t("settings.show_password_toggle")
+                }
                 className="absolute end-3 top-1/2 -translate-y-1/2 text-txt-muted hover:text-txt-primary transition-colors"
                 tabIndex={-1}
                 type="button"
@@ -952,6 +965,11 @@ function RemoveDuressPinModal({
                   }}
                 />
                 <button
+                  aria-label={
+                    show_passphrase
+                      ? t("settings.hide_password_toggle")
+                      : t("settings.show_password_toggle")
+                  }
                   className="absolute end-3 top-1/2 -translate-y-1/2 text-txt-muted hover:text-txt-primary transition-colors"
                   tabIndex={-1}
                   type="button"

@@ -27,7 +27,7 @@ import {
   BriefcaseIcon,
   CalendarIcon,
   DocumentTextIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import {
   ContactDateClearButton,

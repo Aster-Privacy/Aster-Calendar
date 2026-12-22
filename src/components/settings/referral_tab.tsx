@@ -20,18 +20,20 @@
 //
 import { useState, useEffect, useCallback } from "react";
 import {
+  CheckCircleIcon,
+  ClockIcon,
   UserGroupIcon,
-  ClipboardDocumentIcon,
+} from "@heroicons/react/16/solid";
+import {
   ArrowPathIcon,
+  BanknotesIcon,
+  ClipboardDocumentIcon,
   EnvelopeIcon,
   GiftIcon,
-  BanknotesIcon,
-  ClockIcon,
-  CheckCircleIcon,
-  ShareIcon,
   QrCodeIcon,
+  ShareIcon,
   TagIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 import {
   Button,
   Input,
@@ -970,7 +972,6 @@ export function ReferralTab() {
               </div>
             )}
           </div>
-
         </IslandSection>
       )}
 

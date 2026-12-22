@@ -22,19 +22,19 @@ import type { TranslationKey } from "@/lib/i18n";
 import type { CalendarViewMode } from "@/types/calendar";
 
 import { Fragment } from "react";
+import { CalendarIcon as CalendarOutlineIcon } from "@heroicons/react/24/outline";
 import {
   CalendarIcon,
   CalendarDaysIcon,
   ChartBarIcon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   ListBulletIcon,
   PrinterIcon,
   Squares2X2Icon,
   TableCellsIcon,
   ViewColumnsIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
+import { ChevronDownIcon } from "@heroicons/react/16/solid";
 import { PillButton, SegmentedToggle, Tooltip } from "@aster/ui";
 
 import { use_i18n } from "@/lib/i18n/context";
@@ -450,7 +450,7 @@ function PhoneTodayButton({
       type="button"
       onClick={on_today}
     >
-      <CalendarIcon aria-hidden="true" className="absolute h-6 w-6" />
+      <CalendarOutlineIcon aria-hidden="true" className="absolute h-6 w-6" />
       <span
         aria-hidden="true"
         className="relative mt-[5px] text-[9px] font-semibold leading-none tabular-nums text-[var(--icon-active)]"

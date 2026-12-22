@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { SectionSpinner } from "@/components/ui/section_spinner";
 import type { UseRegistrationReturn } from "@/components/register/hooks/use_registration";
 import type { AvailablePlan } from "@/services/api/billing";
 
@@ -39,7 +40,7 @@ import {
   ShieldCheckIcon,
   TagIcon,
   UserGroupIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { safe_local_set } from "@/lib/safe_storage";
 import { Spinner } from "@/components/ui/spinner";
@@ -586,7 +587,7 @@ export const RegisterStepPlanSelection = ({
   ) : is_promo_open ? (
     <div className="flex flex-col gap-2">
       <label
-        className="text-[11px] font-semibold uppercase tracking-wider text-txt-muted"
+        className="text-[12px] font-semibold text-txt-muted"
         htmlFor="register_promo_code"
       >
         {t("settings.promo_code")}
@@ -662,12 +663,12 @@ export const RegisterStepPlanSelection = ({
       transition={page_transition}
       variants={page_variants}
     >
-      {(
+      {
         <DatedCalendarLogo
           alt={t("calendar.aster_calendar_brand")}
           className="h-10 w-auto object-contain"
         />
-      )}
+      }
 
       <h1 className="mt-5 text-base font-semibold text-txt-primary">
         {t("auth.plan_selection_title")}
@@ -784,10 +785,7 @@ export const RegisterStepPlanSelection = ({
       </p>
 
       {is_loading ? (
-        <div className="flex items-center gap-2 mt-10 text-txt-tertiary">
-          <Spinner size="md" />
-          <span className="text-sm">{t("auth.plan_loading")}</span>
-        </div>
+        <SectionSpinner className="mt-10" />
       ) : plan_type === "family" ? (
         <div className="w-full grid gap-5 mt-10 md:grid-cols-2 max-w-3xl items-stretch">
           {FAMILY_PLAN_TIERS.map((tier) => {
@@ -921,13 +919,13 @@ export const RegisterStepPlanSelection = ({
             const saves = billing_period === "yearly" ? tier.savings_cents : 0;
             const features = feature_list_for_tier(tier.id, t);
             const description = calendar_booking_available()
-                ? t("auth.calendar_plan_tier_description", {
-                    calendars: calendar_plan_limits(tier.id).calendars,
-                    booking_pages: calendar_plan_limits(tier.id).booking_pages,
-                  })
-                : t("auth.calendar_plan_tier_description_no_booking", {
-                    calendars: calendar_plan_limits(tier.id).calendars,
-                  });
+              ? t("auth.calendar_plan_tier_description", {
+                  calendars: calendar_plan_limits(tier.id).calendars,
+                  booking_pages: calendar_plan_limits(tier.id).booking_pages,
+                })
+              : t("auth.calendar_plan_tier_description_no_booking", {
+                  calendars: calendar_plan_limits(tier.id).calendars,
+                });
 
             return (
               <div
@@ -1105,15 +1103,15 @@ export const RegisterStepPlanSelection = ({
 
       <div className="mt-8 flex w-full max-w-md flex-col items-center gap-4">
         <p className="text-center text-sm text-txt-tertiary">
-            {calendar_booking_available()
-              ? t("auth.calendar_plan_free_limits", {
-                  calendars: calendar_plan_limits("free").calendars,
-                  booking_pages: calendar_plan_limits("free").booking_pages,
-                })
-              : t("auth.calendar_plan_free_limits_no_booking", {
-                  calendars: calendar_plan_limits("free").calendars,
-                })}
-          </p>
+          {calendar_booking_available()
+            ? t("auth.calendar_plan_free_limits", {
+                calendars: calendar_plan_limits("free").calendars,
+                booking_pages: calendar_plan_limits("free").booking_pages,
+              })
+            : t("auth.calendar_plan_free_limits_no_booking", {
+                calendars: calendar_plan_limits("free").calendars,
+              })}
+        </p>
         <div className="flex w-full flex-col gap-2 sm:flex-row">
           <OnboardingButton
             className="w-full sm:flex-1"

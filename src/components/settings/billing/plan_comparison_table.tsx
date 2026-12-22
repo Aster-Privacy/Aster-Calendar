@@ -25,12 +25,12 @@ import type { ComponentType, SVGProps } from "react";
 import { useMemo } from "react";
 import {
   CalendarDaysIcon,
+  CheckCircleIcon,
   LifebuoyIcon,
   ShieldCheckIcon,
   Squares2X2Icon,
   XCircleIcon,
-} from "@heroicons/react/24/outline";
-import { CheckCircleIcon } from "@heroicons/react/24/solid";
+} from "@heroicons/react/24/solid";
 import { IslandRow, IslandSection, IslandSections } from "@aster/ui";
 
 import { InfoPopover } from "@/components/ui/info_popover";
@@ -166,13 +166,13 @@ export function get_plan_comparison_rows(
   return get_calendar_comparison_rows(t);
 }
 
-type ColumnKey = "free" | "star" | "nova" | "supernova";
+export type ColumnKey = "free" | "star" | "nova" | "supernova";
 
 const COLUMNS: ColumnKey[] = ["free", "star", "nova", "supernova"];
 
 type HeroIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
-const CATEGORY_ICONS: [TranslationKey, HeroIcon][] = [
+export const CATEGORY_ICONS: [TranslationKey, HeroIcon][] = [
   ["settings.plan_cat_general", Squares2X2Icon],
   ["settings.plan_cat_calendar", CalendarDaysIcon],
   ["settings.plan_cat_security", ShieldCheckIcon],
@@ -190,7 +190,7 @@ const ROW_CLASS =
 const VALUES_CLASS =
   "grid w-full grid-cols-4 items-center gap-x-1.5 @max-md:-mx-2 @max-md:w-[calc(100%+1rem)] @max-md:gap-x-1";
 
-function group_rows(rows: ComparisonRow[]): ComparisonGroup[] {
+export function group_rows(rows: ComparisonRow[]): ComparisonGroup[] {
   return rows.reduce<ComparisonGroup[]>((groups, row) => {
     const last = groups[groups.length - 1];
 
@@ -251,7 +251,7 @@ function ComparisonCell({
   );
 }
 
-function FeatureLabel({ label, tip }: { label: string; tip?: string }) {
+export function FeatureLabel({ label, tip }: { label: string; tip?: string }) {
   if (!tip) {
     return <>{label}</>;
   }

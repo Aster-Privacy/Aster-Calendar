@@ -21,11 +21,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import {
-  UserGroupIcon,
   CheckCircleIcon,
   ExclamationTriangleIcon,
   ShieldCheckIcon,
-} from "@heroicons/react/24/outline";
+  UserGroupIcon,
+} from "@heroicons/react/24/solid";
 
 import {
   join_family,

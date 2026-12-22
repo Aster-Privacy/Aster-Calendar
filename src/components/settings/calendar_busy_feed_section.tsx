@@ -27,7 +27,7 @@ import {
   ClipboardDocumentIcon,
   EllipsisHorizontalIcon,
   ShareIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -141,7 +141,7 @@ export function use_busy_feeds(): BusyFeedsState {
   const current =
     snapshot.cache_key === cache_key
       ? snapshot.value
-      : busy_feeds_cache.get(cache_key) ?? EMPTY_BUSY_FEEDS;
+      : (busy_feeds_cache.get(cache_key) ?? EMPTY_BUSY_FEEDS);
 
   return { ...current, reload };
 }
@@ -168,7 +168,8 @@ function BusyFeedControls({
 }: CalendarBusyFeedSectionProps) {
   const { t, language } = use_i18n();
   const { user, current_account_id } = use_auth();
-  const { preferences, update_preference, has_loaded_from_server } = use_preferences();
+  const { preferences, update_preference, has_loaded_from_server } =
+    use_preferences();
   const opt_ins = preferences.calendar_busy_feed_calendars ?? [];
   const permitted = permitted_busy_calendars(current_account_id, opt_ins);
   const { feeds, is_available, reload } = busy_feeds;
@@ -237,7 +238,10 @@ function BusyFeedControls({
         (await publish_busy_calendar(
           calendar_id,
           user?.email ?? null,
-          () => active.current ? permitted_busy_calendars(current_account_id, allowed) : [],
+          () =>
+            active.current
+              ? permitted_busy_calendars(current_account_id, allowed)
+              : [],
           { force: true },
         )) !== null
       );
@@ -391,7 +395,10 @@ function BusyFeedControls({
                   name: calendar.name,
                 }),
                 checked: is_shared,
-                disabled: working_id !== null || !current_account_id || !has_loaded_from_server,
+                disabled:
+                  working_id !== null ||
+                  !current_account_id ||
+                  !has_loaded_from_server,
                 on_change: (next) => {
                   if (next && is_paused) {
                     void resume_sharing(calendar);

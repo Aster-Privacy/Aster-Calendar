@@ -22,7 +22,7 @@ import type { DecryptedCalendarEvent } from "@/types/calendar";
 
 import { useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import { XMarkIcon } from "@heroicons/react/20/solid";
 import { Button, Tooltip } from "@aster/ui";
 
 import { DatedCalendarImage } from "@/components/icons/dated_calendar_image";

@@ -39,7 +39,7 @@ import {
   ExclamationTriangleIcon,
   GlobeAltIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

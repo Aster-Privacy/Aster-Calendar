@@ -11,7 +11,7 @@
     <style>
       html,
       body {
-        background-color: #0a0a0a;
+        background-color: var(--bg-secondary, #0a0a0a);
         height: 100%;
         overflow: hidden;
       }
@@ -25,10 +25,7 @@
     <style>
       html.light,
       html.light body {
-        background-color: #ffffff;
-      }
-      html.light #initial-loader {
-        background-color: var(--bg-secondary, #f5f5f5);
+        background-color: #f5f5f5;
       }
       @font-face {
         font-family: "Google Sans Flex";
@@ -62,145 +59,342 @@
       body {
         font-family: "Google Sans Flex", system-ui, sans-serif;
       }
-      #initial-loader {
+      #initial-loader,
+      .boot_screen {
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        inset: 0;
+        z-index: 10000;
         display: flex;
         align-items: center;
         justify-content: center;
         background-color: var(--bg-secondary, #0a0a0a);
-        z-index: 10000;
+        color: var(--text-primary, #f5f5f5);
+        --boot-text: var(--boot-cache-text, var(--text-primary, #f5f5f5));
+        --boot-muted: var(--boot-cache-muted, var(--text-muted, #909090));
+        --boot-accent: var(--boot-cache-accent, var(--accent-color, #4f84ff));
+        --boot-surface: var(--boot-cache-surface, var(--bg-primary, #121212));
+        -webkit-font-smoothing: antialiased;
       }
-      #initial-loader-content {
+      html.light #initial-loader,
+      html.light .boot_screen {
+        background-color: var(--bg-secondary, #f5f5f5);
+        color: var(--text-primary, #111827);
+        --boot-text: var(--boot-cache-text, var(--text-primary, #111827));
+        --boot-muted: var(--boot-cache-muted, var(--text-muted, #5c616d));
+        --boot-accent: var(--boot-cache-accent, var(--accent-color, #1b5cfc));
+        --boot-surface: var(--boot-cache-surface, var(--bg-primary, #ffffff));
+      }
+      .boot_center {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 24px;
+        gap: 40px;
+        animation: boot_in 200ms ease-out 300ms both;
       }
-      #initial-loader-content img {
-        height: 28px;
-        width: 112.56px;
+      .boot_lockup {
         display: block;
-        user-select: none;
-        -webkit-user-drag: none;
+        height: 36px;
+        width: calc(36px * 6.8009);
+        max-width: calc(100vw - 48px);
+        background: url("/aster_calendar_boot_dark.webp") center / contain
+          no-repeat;
       }
-      #initial-loader-spinner {
-        width: 24px !important;
-        height: 24px !important;
-        min-width: 24px !important;
-        min-height: 24px !important;
-        border: 2.5px solid var(--border-secondary, rgba(0, 0, 0, 0.08)) !important;
-        border-top-color: var(--text-tertiary, rgba(0, 0, 0, 0.5)) !important;
-        border-radius: 50% !important;
-        animation: initial-loader-spin 0.7s linear infinite !important;
-        flex-shrink: 0 !important;
-        box-sizing: border-box !important;
+      html.light .boot_lockup {
+        background-image: url("/aster_calendar_boot_light.webp");
       }
-      @keyframes initial-loader-spin {
-        to {
-          transform: rotate(360deg);
+      .boot_spinner {
+        display: block;
+        width: 36px;
+        height: 36px;
+        position: relative;
+      }
+      .boot_spinner svg {
+        position: absolute;
+        inset: -36px;
+        display: block;
+        overflow: visible;
+        width: 108px;
+        height: 108px;
+        transform: scale(0.3333333333);
+        transform-origin: center;
+        will-change: transform;
+        animation: boot_rotate 940ms linear infinite;
+      }
+      .boot_spinner circle {
+        fill: none;
+        stroke: var(--boot-accent);
+        shape-rendering: geometricPrecision;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 68 32;
+        animation: boot_sweep 1600ms ease-in-out infinite;
+      }
+      @keyframes boot_sweep {
+        0%,
+        100% {
+          stroke-dasharray: 68 32;
+          stroke-dashoffset: 0;
+        }
+        50% {
+          stroke-dasharray: 22 78;
+          stroke-dashoffset: -23;
         }
       }
-      #initial-loader-stack {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
+      .reduce-motion .boot_spinner circle,
+      [data-boot-hidden] .boot_spinner circle {
+        animation: none;
       }
-      #initial-loader-text {
+      @media (prefers-reduced-motion: reduce) {
+        .boot_spinner circle {
+          animation: none;
+        }
+      }
+      @keyframes boot_rotate {
+        from {
+          transform: rotate(0turn) scale(0.3333333333);
+        }
+        to {
+          transform: rotate(1turn) scale(0.3333333333);
+        }
+      }
+      .reduce-motion .boot_spinner svg {
+        animation: none;
+      }
+      [data-boot-hidden] .boot_spinner svg {
+        animation-play-state: paused;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot_spinner svg {
+          animation: none;
+        }
+      }
+      @keyframes boot_in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .boot_below {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: max-content;
+        max-width: min(420px, 86vw);
+        transform: translateX(-50%);
+        padding-top: 24px;
+        display: grid;
+        justify-items: center;
+        text-align: center;
+      }
+      .boot_slow,
+      .boot_fail_title,
+      .boot_fail_text {
+        margin: 0;
+      }
+      .boot_slow,
+      .boot_fail {
+        grid-area: 1 / 1;
+      }
+      .boot_slow {
         font-size: 13px;
         line-height: 20px;
-        height: 20px;
-        font-weight: 500;
-        color: var(--text-tertiary, rgba(0, 0, 0, 0.5));
+        color: var(--boot-muted);
       }
-      #initial-loader-dots span {
-        opacity: 0;
-      }
-      #initial-loader-dots span:nth-child(1) {
-        animation: initial-loader-dot-one 1.6s steps(1, end) infinite;
-      }
-      #initial-loader-dots span:nth-child(2) {
-        animation: initial-loader-dot-two 1.6s steps(1, end) infinite;
-      }
-      #initial-loader-dots span:nth-child(3) {
-        animation: initial-loader-dot-three 1.6s steps(1, end) infinite;
-      }
-      #initial-loader-fallback {
+      .boot_fail {
         display: none;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        margin-top: 4px;
-        opacity: 0;
-        transition: opacity 0.3s ease-in;
+        justify-items: center;
+        gap: 2px;
       }
-      #initial-loader-fallback.visible {
-        display: flex;
-        opacity: 1;
+      [data-boot-state="failed"] .boot_fail {
+        display: grid;
       }
-      #initial-loader-fallback-text {
+      .boot_fail_title {
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 600;
+        color: var(--boot-text);
+      }
+      .boot_fail_text {
         font-size: 13px;
-        color: rgba(0, 0, 0, 0.45);
+        line-height: 20px;
+        color: var(--boot-muted);
       }
-      html.dark #initial-loader-fallback-text {
-        color: rgba(255, 255, 255, 0.5);
-      }
-      #initial-loader-fallback-actions {
-        display: flex;
-        gap: 8px;
-      }
-      .initial-loader-btn {
+      .boot_retry {
+        --aster-primary-top: color-mix(in srgb, var(--boot-accent) 90%, white);
+        --aster-primary-bottom: var(--boot-accent);
+        --aster-primary-border: color-mix(
+          in srgb,
+          var(--boot-accent) 82%,
+          black
+        );
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        height: 32px;
+        margin: 0;
+        padding: 0 14px;
+        border: 1px solid var(--aster-primary-border);
+        border-radius: var(--aster-radius-control, 16px);
+        background: linear-gradient(
+          to bottom,
+          var(--aster-primary-top),
+          var(--aster-primary-bottom)
+        );
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 1px 2px rgba(0, 0, 0, 0.3);
+        color: var(--accent-fg, #ffffff);
         font-family: inherit;
         font-size: 13px;
         font-weight: 500;
-        padding: 6px 12px;
+        text-decoration: none;
+        cursor: pointer;
+        filter: none;
+      }
+      .boot_retry:hover {
+        filter: brightness(1.05);
+      }
+      .boot_retry:active {
+        filter: brightness(0.94);
+        box-shadow: none;
+      }
+      .boot_retry:focus-visible {
+        outline: 2px solid var(--boot-accent);
+        outline-offset: 2px;
+      }
+      .boot_below .boot_retry {
+        grid-area: 2 / 1;
+        margin-top: 20px;
+      }
+      .boot_clear {
+        grid-area: 3 / 1;
+        justify-self: center;
+        margin: 12px 0 0;
+        padding: 4px 8px;
+        border: 0;
         border-radius: 8px;
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        background: rgba(0, 0, 0, 0.03);
-        color: rgba(0, 0, 0, 0.75);
+        background: none;
+        color: var(--boot-muted);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
         cursor: pointer;
       }
-      html.dark .initial-loader-btn {
-        border-color: rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.06);
-        color: rgba(255, 255, 255, 0.85);
+      .boot_clear:hover {
+        color: var(--boot-text);
       }
-      .initial-loader-btn:hover {
-        background: rgba(0, 0, 0, 0.06);
+      .boot_clear:focus-visible {
+        outline: 2px solid var(--boot-accent);
+        outline-offset: 2px;
       }
-      html.dark .initial-loader-btn:hover {
-        background: rgba(255, 255, 255, 0.1);
+      .boot_slow,
+      .boot_fail,
+      .boot_clear,
+      .boot_below .boot_retry {
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          opacity 240ms ease-out,
+          visibility 0s linear 240ms,
+          filter 0.12s ease,
+          box-shadow 0.12s ease;
       }
-      @keyframes initial-loader-dot-one {
-        0% {
-          opacity: 0;
+      [data-boot-state="slow"] .boot_slow,
+      [data-boot-state="stalled"] .boot_slow,
+      [data-boot-state="stalled"] .boot_below .boot_retry,
+      [data-boot-state="stalled"] .boot_clear,
+      [data-boot-state="failed"] .boot_fail,
+      [data-boot-state="failed"] .boot_clear,
+      [data-boot-state="failed"] .boot_below .boot_retry {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 240ms ease-out,
+          filter 0.12s ease,
+          box-shadow 0.12s ease;
+      }
+      [data-boot-state="failed"] .boot_center {
+        animation: none;
+      }
+      [data-boot-state="failed"] .boot_spinner {
+        display: none;
+      }
+      [data-boot-state="failed"] .boot_below .boot_retry {
+        margin-top: 24px;
+      }
+      [data-boot-state="failed"] .boot_slow {
+        display: none;
+      }
+      .boot_footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        box-sizing: border-box;
+        padding: 0 24px;
+        animation: boot_in 200ms ease-out 300ms both;
+      }
+      .boot_legal {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 12px;
+        line-height: 20px;
+        color: var(--boot-muted);
+      }
+      .boot_legal a {
+        overflow-wrap: anywhere;
+        border-radius: 6px;
+        color: var(--boot-muted);
+        text-decoration: none;
+        transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .boot_legal a:hover {
+        color: var(--boot-text);
+      }
+      .boot_legal a:focus-visible {
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+        box-shadow:
+          0 0 0 2px var(--boot-surface),
+          0 0 0 4px var(--boot-accent);
+      }
+      .boot_legal span {
+        opacity: 0.6;
+      }
+      [data-boot-shell="native"] .boot_footer {
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .boot_center {
+          gap: 32px;
         }
-        25%,
-        100% {
-          opacity: 1;
+        .boot_lockup {
+          height: 28px;
+          width: calc(28px * 6.8009);
         }
       }
-      @keyframes initial-loader-dot-two {
-        0% {
-          opacity: 0;
-        }
-        50%,
-        100% {
-          opacity: 1;
+      @media (prefers-reduced-motion: reduce) {
+        .boot_spinner {
+          animation: none !important;
         }
       }
-      @keyframes initial-loader-dot-three {
-        0% {
-          opacity: 0;
-        }
-        75%,
-        100% {
-          opacity: 1;
-        }
+      .reduce-motion .boot_spinner {
+        animation: none !important;
+      }
+      [data-boot-hidden] .boot_spinner {
+        animation-play-state: paused !important;
       }
       @font-face {
         font-family: "OpenDyslexic";
@@ -231,16 +425,6 @@
       href="/fonts/GoogleSansFlex-500.woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      as="image"
-      imagesrcset="
-        /text_logo_28.webp 1x,
-        /text_logo_56.webp 2x,
-        /text_logo_84.webp 3x
-      "
-      fetchpriority="high"
-    />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -266,54 +450,66 @@
     />
   </head>
   <body>
-    <div id="initial-loader">
-      <div id="initial-loader-content">
-        <img
-          alt="Aster"
-          draggable="false"
-          height="84"
-          src="/text_logo_84.webp"
-          srcset="
-            /text_logo_28.webp 1x,
-            /text_logo_56.webp 2x,
-            /text_logo_84.webp 3x
-          "
-          width="338"
-        />
-        <div id="initial-loader-stack">
-          <div id="initial-loader-spinner"></div>
-          <div id="initial-loader-text">
-            Loading<span id="initial-loader-dots"
-              ><span>.</span><span>.</span><span>.</span></span
-            >
-          </div>
+    <div id="initial-loader" aria-busy="true" data-boot-state="">
+      <div class="boot_center" aria-live="polite">
+        <span aria-label="Aster Calendar" class="boot_lockup" role="img"></span>
+        <div
+          aria-label="Loading"
+          class="boot_spinner"
+          data-boot-label="loading"
+          role="progressbar"
+        >
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="15.5" pathLength="100" />
+          </svg>
         </div>
-        <div id="initial-loader-fallback">
-          <div id="initial-loader-fallback-text">
+        <div class="boot_below">
+          <div class="boot_fail">
+            <p class="boot_fail_title" data-boot-text="failed_title">
+              Aster Calendar couldn't load
+            </p>
+            <p class="boot_fail_text" data-boot-text="failed_text">
+              Check your connection, then try again.
+            </p>
+          </div>
+          <p class="boot_slow" data-boot-text="stuck">
             This is taking longer than usual
-          </div>
-          <div id="initial-loader-fallback-actions">
-            <button
-              class="initial-loader-btn"
-              id="initial-loader-reload"
-              type="button"
-            >
-              Reload
-            </button>
-            <button
-              class="initial-loader-btn"
-              id="initial-loader-hard-reset"
-              type="button"
-            >
-              Clear cache &amp; reload
-            </button>
-          </div>
+          </p>
+          <button
+            class="aster_btn aster_btn_depth aster_btn_md boot_retry"
+            data-boot-text="try_again"
+            type="button"
+          >
+            Try again
+          </button>
+          <button class="boot_clear" data-boot-text="clear_cache" type="button">
+            Clear cache and reload
+          </button>
         </div>
       </div>
+      <footer class="boot_footer">
+        <nav class="boot_legal" aria-label="Legal" data-boot-label="legal">
+          <a
+            href="https://astermail.org/terms"
+            rel="noopener noreferrer"
+            target="_blank"
+            data-boot-text="terms"
+            >Terms</a
+          >
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://astermail.org/privacy"
+            rel="noopener noreferrer"
+            target="_blank"
+            data-boot-text="privacy"
+            >Privacy</a
+          >
+        </nav>
+      </footer>
     </div>
     <div id="root"></div>
     <script src="/font-loader.js"></script>
-    <script src="/initial_loader_fallback.js"></script>
+    <script src="/boot_screen.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
