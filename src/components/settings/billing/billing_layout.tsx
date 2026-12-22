@@ -20,27 +20,19 @@
 //
 import type { ComponentType, ReactNode, SVGProps } from "react";
 
-import { Island, type IslandTone } from "@aster/ui";
 import { ExclamationCircleIcon } from "@heroicons/react/24/solid";
+
+import {
+  StatusAlert,
+  type StatusAlertTone,
+} from "@/components/ui/status_alert";
 
 type NoticeTone = "warning" | "danger" | "neutral";
 
-const notice_tone_styles: Record<
-  NoticeTone,
-  { tone: IslandTone; icon: string }
-> = {
-  warning: {
-    tone: "warning",
-    icon: "var(--color-warning)",
-  },
-  danger: {
-    tone: "danger",
-    icon: "var(--color-danger)",
-  },
-  neutral: {
-    tone: "default",
-    icon: "var(--text-muted)",
-  },
+const NOTICE_ALERT_TONE: Record<NoticeTone, StatusAlertTone> = {
+  warning: "warning",
+  danger: "error",
+  neutral: "neutral",
 };
 
 export function BillingSectionLabel({ children }: { children: ReactNode }) {
@@ -72,30 +64,20 @@ export function BillingNotice({
   class_name?: string;
   children?: ReactNode;
 }) {
-  const styles = notice_tone_styles[tone];
-
   return (
-    <Island className={class_name} padding="md" role={role} tone={styles.tone}>
-      <div className="flex items-start gap-3">
-        <Icon
-          aria-hidden="true"
-          className="mt-px h-[18px] w-[18px] flex-shrink-0"
-          style={{ color: styles.icon }}
-        />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-txt-primary">{title}</p>
-          {body && (
-            <div className="mt-1 text-[13px] leading-relaxed text-txt-secondary">
-              {body}
-            </div>
-          )}
-          {children && (
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              {children}
-            </div>
-          )}
+    <StatusAlert
+      className={class_name}
+      icon={Icon}
+      role={role}
+      title={title}
+      tone={NOTICE_ALERT_TONE[tone]}
+    >
+      {body && <div className="mt-0.5">{body}</div>}
+      {children && (
+        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          {children}
         </div>
-      </div>
-    </Island>
+      )}
+    </StatusAlert>
   );
 }

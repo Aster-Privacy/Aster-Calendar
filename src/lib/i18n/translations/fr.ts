@@ -9069,6 +9069,14 @@ export const fr = {
       "{{used}} places sur {{max}} utilisées · {{count}} places disponibles",
     feedback_support_notice:
       "Ce formulaire est destiné aux commentaires, aux idées et aux signalements de bugs. Pour toute question ou aide concernant votre compte, écrivez plutôt à l'équipe d'assistance à l'adresse {{ email }}.",
+    passkeys_open_in_browser: "Ouvrir dans le navigateur",
+    two_step_verification_security_key_description:
+      "Activée avec une clé de sécurité ou une clé d’accès. Vous confirmez chaque connexion avec votre clé en plus de votre mot de passe.",
+    two_step_verification_both_description:
+      "Activée avec une app d’authentification et une clé de sécurité. Vous confirmez chaque connexion avec un code ou votre clé en plus de votre mot de passe.",
+    account_security_hide_title: "Masquer le score de sécurité ?",
+    account_security_hide_message:
+      "Le score de sécurité n'apparaîtra plus dans vos paramètres de sécurité.",
   },
   mail: {
     image_size_prompt_title: "Réduire la taille des images de ce message ?",
@@ -10649,6 +10657,8 @@ export const fr = {
     last_updated: "Dernière mise à jour : {{date}}",
     backup_email_placeholder: "E-mail de secours",
     device_code_verify_toggle: "Vérifier cet appareil",
+    link_device_enter_code:
+      "Entrez le code d'association affiché dans l'application que vous associez.",
   },
   errors: {
     crypto_module_unavailable:
@@ -13278,5 +13288,58 @@ export const fr = {
       "Trop de tentatives. Attendez 15 minutes, puis saisissez à nouveau votre code de secours.",
     sign_in_where_to_approve:
       "La demande apparaît dans Aster Mail sur vos appareils approuvés, comme votre téléphone. Ouvrez-y Aster Mail pour l'approuver. Si vous utilisez ce téléphone en ce moment, passez à Aster Mail pour l'approuver, puis revenez ici.",
+  },
+  plan_pricing: {
+    title: "Une seule formule pour tous les services Aster",
+    subtitle:
+      "Toutes les formules comprennent une messagerie et un agenda chiffrés de bout en bout, et chaque formule payante est assortie d'une garantie satisfait ou remboursé de 30 jours.",
+    tabs_label: "Type de formule",
+    tab_personal: "Aster Personnel",
+    tab_family: "Aster Family",
+    billing_label: "Période de facturation",
+    monthly: "Mensuel",
+    annual: "Annuel",
+    save_note: "Jusqu'à {{ percent }} % d'économies en payant à l'année",
+    most_popular: "Le plus choisi",
+    free_no_card: "Gratuit pour toujours. Sans carte bancaire.",
+    per_month_annual: "par mois, {{ amount }} facturés à l'année",
+    per_month_monthly: "par mois, facturé mensuellement",
+    save_per_year: "Vous économisez {{ amount }} par an",
+    save_if_annual: "Économisez {{ amount }} en payant à l'année",
+    cta_free: "Commencer gratuitement",
+    cta_plan: "Obtenir {{ plan }}",
+    card_guarantee: "Satisfait ou remboursé 30 jours",
+    apps_label: "Applications incluses",
+    list_first: "{{ plan }} comprend :",
+    list_next: "Tout ce que comprend {{ plan }}, plus :",
+    up_to: "Jusqu'à {{ number }}",
+    unlimited: "Illimité",
+    storage: "de stockage chiffré",
+    shared_storage: "de stockage partagé",
+    accounts: "comptes séparés",
+    alias_one: "alias e-mail",
+    aliases: "alias e-mail",
+    domain_one: "domaine personnalisé",
+    domains: "domaines personnalisés",
+    external_account_one: "compte e-mail connecté",
+    external_accounts: "comptes e-mail connectés",
+    folders: "dossiers, étiquettes et règles de messagerie",
+    attachments: "de pièces jointes",
+    calendar_one_booking: "agendas et 1 page de réservation",
+    calendar_bookings: "agendas et {{ booking }} pages de réservation",
+    privacy: "Chiffrement de bout en bout et blocage des traqueurs",
+    bridge: "Vos e-mails Aster dans d'autres applications",
+    vanguard: "Verrouillage Aster Vanguard et mode Lockdown",
+    display_address: "Domaine ou alias comme adresse principale",
+    family_aliases: "Alias familiaux partagés",
+    notes_line:
+      "Les prix sont en dollars américains. Votre première formule payante est assortie d'une garantie satisfait ou remboursé de 30 jours, et vous pouvez résilier à tout moment.",
+    compare_all: "Comparer toutes les fonctionnalités",
+    discounts_line:
+      "Les étudiants et les journalistes bénéficient de 30 % de réduction sur Star, Nova et Supernova pendant 12 mois après vérification.",
+    discounts_link: "Voir si vous y avez droit",
+    shared_line:
+      "Pour partager une formule, choisissez Duo pour deux personnes ou Family jusqu'à six.",
+    shared_link: "Comparer Duo et Family",
   },
 };

@@ -21,9 +21,8 @@
 import type { ApiResponse } from "@/services/api/client";
 
 import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { PlusIcon } from "@heroicons/react/16/solid";
 import { FingerPrintIcon, KeyIcon } from "@heroicons/react/24/solid";
+import { PlusIcon } from "@heroicons/react/16/solid";
 import {
   Badge,
   Button,
@@ -46,13 +45,13 @@ import {
   webauthn_available_here,
 } from "@/lib/app_kind";
 import { is_desktop } from "@/native/invoke_bridge";
+import { open_external } from "@/utils/open_link";
 import { show_toast } from "@/components/toast/simple_toast";
 import { use_auth } from "@/contexts/auth_context";
 import { use_settings_cache } from "@/contexts/settings_cache_context";
 import { get_session_passphrase } from "@/contexts/auth/session_passphrase";
 import {
   initiate_hardware_key_registration,
-  list_hardware_keys,
   remove_hardware_key,
   rename_hardware_key,
   type HardwareKeyInfo,
@@ -70,12 +69,16 @@ import {
   register_platform_passkey,
   register_security_key,
   is_passkey_supported,
-  is_platform_passkey_available,
 } from "@/services/api/passkeys";
 import { app_locale, get_display_time_zone } from "@/utils/date_format";
 import { is_composing } from "@/utils/ime";
-import { ButtonSpinner, Spinner } from "@/components/ui/spinner";
-import { platform_buttons_ready } from "@/components/settings/security/security_ready";
+import { ButtonSpinner } from "@/components/ui/spinner";
+import { use_settings_panel_data } from "@/components/settings/hooks/use_settings_prefetch";
+import { ignore_error } from "@/lib/ignore_error";
+
+const SECURITY_SETTINGS_PATH = "/settings/security";
+
+const EMPTY_KEYS: HardwareKeyInfo[] = [];
 
 function format_date(iso: string): string {
   try {
@@ -177,7 +180,7 @@ function KeyRow({
             <Button
               disabled={saving}
               size="sm"
-              variant="primary"
+              variant="depth"
               onClick={save_name}
             >
               {t("common.save")}
@@ -230,9 +233,19 @@ export function PasskeySection() {
   const { t } = use_i18n();
   const { current_account_id } = use_auth();
   const cache = use_settings_cache();
-  const [keys, set_keys] = useState<HardwareKeyInfo[]>([]);
-  const [loading, set_loading] = useState(true);
-  const [load_error, set_load_error] = useState(false);
+  const {
+    data: passkey_response,
+    error: passkey_error,
+    is_loading: passkey_loading,
+    revalidate: revalidate_keys,
+  } = use_settings_panel_data<ApiResponse<HardwareKeysListResponse>>(
+    "passkey_list",
+  );
+  const loaded_keys = passkey_response?.data?.keys ?? null;
+  const keys = loaded_keys ?? EMPTY_KEYS;
+  const load_error =
+    loaded_keys === null && (!!passkey_error || !!passkey_response?.error);
+  const loading = loaded_keys === null && !load_error && passkey_loading;
   const [removing_id, set_removing_id] = useState<string | null>(null);
   const [pending_delete, set_pending_delete] = useState<HardwareKeyInfo | null>(
     null,
@@ -244,19 +257,15 @@ export function PasskeySection() {
   const [registering, set_registering] = useState<
     "passkey" | "security_key" | null
   >(null);
-  const [platform_available, set_platform_available] = useState<boolean | null>(
-    null,
-  );
   const [, set_webauthn_probe_done] = useState(false);
+  const desktop_app = is_desktop();
   const webauthn_supported = is_passkey_supported();
 
   useEffect(() => {
     let is_active = true;
 
     void probe_webauthn_related_origins().then(() => {
-      if (is_active) {
-        set_webauthn_probe_done(true);
-      }
+      if (is_active) set_webauthn_probe_done(true);
     });
 
     return () => {
@@ -265,44 +274,31 @@ export function PasskeySection() {
   }, []);
 
   const load_keys = useCallback(async () => {
-    set_load_error(false);
-    try {
-      const resp = await list_hardware_keys();
+    await revalidate_keys().catch((caught) =>
+      ignore_error(
+        "components/settings/security/passkey_section:load_keys",
+        caught,
+      ),
+    );
+  }, [revalidate_keys]);
 
-      if (resp.data) {
-        set_keys(resp.data.keys);
-        cache.set_entry("passkey_list", {
-          data: resp,
-          error: null,
-          fetched_at: Date.now(),
-          is_loading: false,
-        });
-      } else {
-        set_load_error(true);
-      }
-    } finally {
-      set_loading(false);
-    }
-  }, [cache]);
+  const update_cached_keys = useCallback(
+    (update: (prev: HardwareKeyInfo[]) => HardwareKeyInfo[]) => {
+      const cached =
+        cache.get_entry<ApiResponse<HardwareKeysListResponse>>("passkey_list");
 
-  useEffect(() => {
-    load_keys();
-  }, [load_keys]);
-
-  useEffect(() => {
-    let is_active = true;
-
-    void probe_webauthn_related_origins()
-      .then(() => is_platform_passkey_available())
-      .catch(() => false)
-      .then((available) => {
-        if (is_active) set_platform_available(available);
+      cache.set_entry<ApiResponse<HardwareKeysListResponse>>("passkey_list", {
+        data: {
+          ...cached?.data,
+          data: { keys: update(cached?.data?.data?.keys ?? []) },
+        },
+        error: null,
+        fetched_at: cached?.fetched_at || Date.now(),
+        is_loading: cached?.is_loading ?? false,
       });
-
-    return () => {
-      is_active = false;
-    };
-  }, []);
+    },
+    [cache],
+  );
 
   const handle_remove = useCallback(
     async (key_id: string, credentials?: ReauthProof) => {
@@ -312,25 +308,7 @@ export function PasskeySection() {
         const resp = await remove_hardware_key(key_id, credentials);
 
         if (resp.data?.success) {
-          set_keys((prev) => prev.filter((k) => k.id !== key_id));
-          const cached =
-            cache.get_entry<ApiResponse<HardwareKeysListResponse>>(
-              "passkey_list",
-            );
-
-          cache.set_entry("passkey_list", {
-            data: {
-              ...cached?.data,
-              data: {
-                keys: (cached?.data?.data?.keys ?? keys).filter(
-                  (key) => key.id !== key_id,
-                ),
-              },
-            },
-            error: null,
-            fetched_at: Date.now(),
-            is_loading: false,
-          });
+          update_cached_keys((prev) => prev.filter((k) => k.id !== key_id));
           set_step_up_key_id(null);
           show_toast(t("passkeys.removed"), "success");
 
@@ -349,14 +327,17 @@ export function PasskeySection() {
         set_removing_id(null);
       }
     },
-    [cache, keys, t],
+    [t, update_cached_keys],
   );
 
-  const handle_rename = useCallback((key_id: string, name: string | null) => {
-    set_keys((prev) =>
-      prev.map((k) => (k.id === key_id ? { ...k, name_encrypted: name } : k)),
-    );
-  }, []);
+  const handle_rename = useCallback(
+    (key_id: string, name: string | null) => {
+      update_cached_keys((prev) =>
+        prev.map((k) => (k.id === key_id ? { ...k, name_encrypted: name } : k)),
+      );
+    },
+    [update_cached_keys],
+  );
 
   const run_add_passkey = useCallback(
     async (options?: HardwareKeyRegistrationOptions) => {
@@ -479,18 +460,15 @@ export function PasskeySection() {
               description={`${t("passkeys.passkey_hint")} ${t("passkeys.security_key_hint")}`}
               title={t("passkeys.section_title")}
             />
-            {webauthn_supported &&
-              !loading &&
-              !load_error &&
-              keys.length === 0 && (
-                <ActionRecommendedBadge
-                  tip={t("settings.no_passkeys_recommendation")}
-                />
-              )}
+            {webauthn_supported && loaded_keys?.length === 0 && (
+              <ActionRecommendedBadge
+                tip={t("settings.no_passkeys_recommendation")}
+              />
+            )}
           </span>
         }
       >
-        {!webauthn_supported && (
+        {!webauthn_supported && !desktop_app && (
           <RecommendationBox>
             {webauthn_available_here()
               ? t("passkeys.not_supported")
@@ -499,109 +477,103 @@ export function PasskeySection() {
         )}
 
         {loading ? (
-          <Island className="flex justify-center" padding="lg">
-            <Spinner className="text-txt-muted" size="md" />
+          <Island aria-busy="true" data-testid="passkey_list_placeholder">
+            <IslandRow
+              aria-hidden="true"
+              className="invisible"
+              description={t("passkeys.never_used")}
+              icon={<FingerPrintIcon />}
+              label={t("passkeys.unnamed_passkey")}
+              layout="stacked"
+              trailing={
+                <>
+                  <Button size="sm" tabIndex={-1} variant="outline">
+                    {t("passkeys.rename")}
+                  </Button>
+                  <Button size="sm" tabIndex={-1} variant="outline">
+                    {t("common.delete")}
+                  </Button>
+                </>
+              }
+            />
+          </Island>
+        ) : load_error ? (
+          <Island className="text-center" padding="lg">
+            <p className="text-sm text-txt-muted mb-3">
+              {t("settings.failed_load_security_status")}
+            </p>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void load_keys()}
+            >
+              {t("settings.try_again")}
+            </Button>
+          </Island>
+        ) : keys.length === 0 ? (
+          <Island className="text-center" padding="lg">
+            <FingerPrintIcon className="w-8 h-8 text-txt-muted mx-auto mb-2" />
+            <p className="text-sm text-txt-muted">
+              {t("passkeys.no_passkeys")}
+            </p>
           </Island>
         ) : (
-          <AnimatePresence mode="popLayout">
-            {load_error && keys.length === 0 ? (
-              <motion.div
-                key="error"
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                initial={{ opacity: 0 }}
-              >
-                <Island className="text-center" padding="lg">
-                  <p className="text-sm text-txt-muted mb-3">
-                    {t("settings.failed_load_security_status")}
-                  </p>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => {
-                      set_loading(true);
-                      void load_keys();
-                    }}
-                  >
-                    {t("settings.try_again")}
-                  </Button>
-                </Island>
-              </motion.div>
-            ) : keys.length === 0 ? (
-              <motion.div
-                key="empty"
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                initial={{ opacity: 0 }}
-              >
-                <Island className="text-center" padding="lg">
-                  <FingerPrintIcon className="w-8 h-8 text-txt-muted mx-auto mb-2" />
-                  <p className="text-sm text-txt-muted">
-                    {t("passkeys.no_passkeys")}
-                  </p>
-                </Island>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="list"
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                initial={{ opacity: 0 }}
-              >
-                <Island>
-                  {keys.map((key) => (
-                    <KeyRow
-                      key={key.id}
-                      key_info={key}
-                      on_delete_click={set_pending_delete}
-                      on_rename={handle_rename}
-                      removing={removing_id === key.id}
-                    />
-                  ))}
-                </Island>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <Island>
+            {keys.map((key) => (
+              <KeyRow
+                key={key.id}
+                key_info={key}
+                on_delete_click={set_pending_delete}
+                on_rename={handle_rename}
+                removing={removing_id === key.id}
+              />
+            ))}
+          </Island>
         )}
 
-        {webauthn_supported && is_desktop() && (
-          <p className="px-1 text-sm text-txt-muted">
-            {t("settings.passkeys_desktop_note")}
-          </p>
+        {desktop_app && (
+          <div className="flex flex-col items-start gap-2">
+            <p className="px-1 text-sm text-txt-muted">
+              {t("settings.passkeys_desktop_note")}
+            </p>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => open_external(SECURITY_SETTINGS_PATH)}
+            >
+              {t("settings.passkeys_open_in_browser")}
+            </Button>
+          </div>
         )}
 
-        {webauthn_supported &&
-          !is_desktop() &&
-          platform_buttons_ready(platform_available) && (
-            <div className="flex flex-wrap items-center gap-2">
-              {platform_available === true && (
-                <Button
-                  disabled={registering !== null}
-                  size="sm"
-                  variant="outline"
-                  onClick={handle_add_passkey}
-                >
-                  <FingerPrintIcon className="w-4 h-4 me-2" />
-                  {registering === "passkey" && <ButtonSpinner size="xs" />}
-                  {registering === "passkey"
-                    ? t("passkeys.registering")
-                    : t("passkeys.add_passkey")}
-                </Button>
-              )}
-              <Button
-                disabled={registering !== null}
-                size="sm"
-                variant="outline"
-                onClick={handle_add_security_key}
-              >
-                <PlusIcon className="w-4 h-4 me-2" />
-                {registering === "security_key" && <ButtonSpinner size="xs" />}
-                {registering === "security_key"
-                  ? t("passkeys.registering")
-                  : t("passkeys.add_security_key")}
-              </Button>
-            </div>
-          )}
+        {webauthn_supported && !desktop_app && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              disabled={registering !== null}
+              size="sm"
+              variant="outline"
+              onClick={handle_add_passkey}
+            >
+              <FingerPrintIcon className="w-4 h-4 me-2" />
+              {registering === "passkey" && <ButtonSpinner size="xs" />}
+              {registering === "passkey"
+                ? t("passkeys.registering")
+                : t("passkeys.add_passkey")}
+            </Button>
+            <Button
+              disabled={registering !== null}
+              size="sm"
+              variant="outline"
+              onClick={handle_add_security_key}
+            >
+              <PlusIcon className="w-4 h-4 me-2" />
+              {registering === "security_key" && <ButtonSpinner size="xs" />}
+              {registering === "security_key"
+                ? t("passkeys.registering")
+                : t("passkeys.add_security_key")}
+            </Button>
+          </div>
+        )}
       </IslandSection>
 
       <ConfirmModal

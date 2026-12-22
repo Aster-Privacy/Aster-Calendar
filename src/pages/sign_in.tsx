@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { FullPageLoader } from "@/components/common/full_page_loader";
 import { SectionSpinner } from "@/components/ui/section_spinner";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
@@ -162,11 +163,7 @@ export default function SignInPage() {
   } = use_sign_in_page();
 
   if (auth_loading || has_existing_session) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center bg-surf-primary">
-        <Spinner size="lg" />
-      </div>
-    );
+    return <FullPageLoader />;
   }
 
   if (is_checkout_login) {
@@ -714,7 +711,7 @@ export default function SignInPage() {
     return (
       <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
         <div className="flex min-h-full items-center justify-center px-4 py-8">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={active_2fa_method}
               animate="animate"
@@ -769,7 +766,7 @@ export default function SignInPage() {
   return (
     <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
       <div className="flex min-h-full items-center justify-center px-5 py-10 sm:py-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key="signin"
             animate="animate"

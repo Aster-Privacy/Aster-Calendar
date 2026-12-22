@@ -18,28 +18,14 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-export interface SecurityReadyInput {
-  totp_known: boolean;
-  totp_status_failed: boolean;
-  login_alerts_loaded: boolean;
-  login_alerts_failed: boolean;
-  login_events_loading: boolean;
-  login_events_failed: boolean;
-  login_events_count: number;
+export interface SecurityReadyState {
+  totp_settled: boolean;
+  login_alerts_settled: boolean;
+  recovery_settled: boolean;
+  recovery_section_settled: boolean;
+  passkeys_settled: boolean;
 }
 
-export function security_ready(input: SecurityReadyInput): boolean {
-  const totp_settled = input.totp_known || input.totp_status_failed;
-  const login_alerts_settled =
-    input.login_alerts_loaded || input.login_alerts_failed;
-  const login_events_settled =
-    !input.login_events_loading ||
-    input.login_events_failed ||
-    input.login_events_count > 0;
-
-  return totp_settled && login_alerts_settled && login_events_settled;
-}
-
-export function platform_buttons_ready(platform_available: boolean | null) {
-  return platform_available !== null;
+export function security_section_ready(state: SecurityReadyState): boolean {
+  return Object.values(state).every(Boolean);
 }

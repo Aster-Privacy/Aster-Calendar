@@ -137,6 +137,13 @@ export async function request_sibling_session(
   }
 }
 
+export class HandoffUnavailableError extends Error {
+  constructor() {
+    super("session_handoff_unavailable");
+    this.name = "HandoffUnavailableError";
+  }
+}
+
 export async function renew_sibling_session(
   deps: HandoffConsumerDeps,
   user_id: string,
@@ -152,13 +159,15 @@ export async function renew_sibling_session(
 
   try {
     channel = await deps.open_channel(sibling_origin);
-    if (!channel) return null;
+    if (!channel) throw new HandoffUnavailableError();
 
     channel.send(build_handoff_message({ type: "renew", user_id, access_token }));
 
-    const reply = parse_handoff_bridge_reply(
-      await channel.next(RENEW_TIMEOUT_MS),
-    );
+    const answer = await channel.next(RENEW_TIMEOUT_MS);
+
+    if (answer === null) throw new HandoffUnavailableError();
+
+    const reply = parse_handoff_bridge_reply(answer);
 
     if (!reply || reply.type !== "session") return null;
     if (reply.session.user.id !== user_id) return null;
@@ -169,8 +178,6 @@ export async function renew_sibling_session(
     );
 
     return confirmed === user_id ? reply.session : null;
-  } catch {
-    return null;
   } finally {
     channel?.close();
   }

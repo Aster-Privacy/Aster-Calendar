@@ -8730,6 +8730,14 @@ export const en: Translations = {
       "{{used}} of {{max}} seats used · {{count}} seats available",
     feedback_support_notice:
       "This form is for feedback, ideas, and bug reports. For questions or help with your account, email the support team at {{ email }} instead.",
+    passkeys_open_in_browser: "Open in browser",
+    two_step_verification_security_key_description:
+      "On, using a security key or passkey. You confirm each sign-in with your key in addition to your password.",
+    two_step_verification_both_description:
+      "On, using an authenticator app and a security key. You confirm each sign-in with a code or your key in addition to your password.",
+    account_security_hide_title: "Hide the security score?",
+    account_security_hide_message:
+      "The security score no longer appears in your Security settings.",
   },
   mail: {
     image_size_prompt_title: "Reduce the size of images in this message?",
@@ -10246,6 +10254,8 @@ export const en: Translations = {
     last_updated: "Last updated: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Verify this device",
+    link_device_enter_code:
+      "Enter the linking code shown in the app that you're linking.",
   },
   errors: {
     crypto_module_unavailable:
@@ -12778,5 +12788,58 @@ export const en: Translations = {
       "Too many tries. Wait 15 minutes, then enter your rescue code again.",
     sign_in_where_to_approve:
       "The request appears in Aster Mail on your approved devices, such as your phone. Open Aster Mail there to approve it. If you're on that phone now, switch to Aster Mail to approve it, then come back here.",
+  },
+  plan_pricing: {
+    title: "One plan for all of Aster.",
+    subtitle:
+      "Every plan includes end-to-end encrypted mail and calendar, and every paid plan comes with a 30-day money-back guarantee.",
+    tabs_label: "Plan type",
+    tab_personal: "Aster Personal",
+    tab_family: "Aster Family",
+    billing_label: "Billing period",
+    monthly: "Monthly",
+    annual: "Annual",
+    save_note: "Save up to {{ percent }}% when you pay yearly",
+    most_popular: "Most popular",
+    free_no_card: "Free forever. No card needed.",
+    per_month_annual: "per month, billed {{ amount }} yearly",
+    per_month_monthly: "per month, billed monthly",
+    save_per_year: "You save {{ amount }} a year",
+    save_if_annual: "Save {{ amount }} with yearly billing",
+    cta_free: "Start free",
+    cta_plan: "Get {{ plan }}",
+    card_guarantee: "30-day money-back guarantee",
+    apps_label: "Included apps",
+    list_first: "{{ plan }} includes:",
+    list_next: "Everything in {{ plan }}, plus:",
+    up_to: "Up to {{ number }}",
+    unlimited: "Unlimited",
+    storage: "encrypted storage",
+    shared_storage: "shared storage",
+    accounts: "separate accounts",
+    alias_one: "email alias",
+    aliases: "email aliases",
+    domain_one: "custom domain",
+    domains: "custom domains",
+    external_account_one: "connected mail account",
+    external_accounts: "connected mail accounts",
+    folders: "folders, labels, and mail rules",
+    attachments: "attachments",
+    calendar_one_booking: "calendars and 1 booking page",
+    calendar_bookings: "calendars and {{ booking }} booking pages",
+    privacy: "End-to-end encryption and tracker blocking",
+    bridge: "Use your Aster email in other mail apps",
+    vanguard: "Aster Vanguard app lock and Lockdown Mode",
+    display_address: "Domain or alias as primary address",
+    family_aliases: "Shared family aliases",
+    notes_line:
+      "Prices are in US dollars. Your first paid plan comes with a 30-day money-back guarantee, and you can cancel anytime.",
+    compare_all: "Compare all features",
+    discounts_line:
+      "Students and journalists get 30% off Star, Nova, and Supernova for 12 months after verifying.",
+    discounts_link: "See if you qualify",
+    shared_line:
+      "To share a plan, choose Duo for two people or Family for up to six.",
+    shared_link: "Compare Duo and Family",
   },
 };

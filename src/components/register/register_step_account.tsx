@@ -59,7 +59,7 @@ export const RegisterStepAccount = ({ reg }: RegisterStepAccountProps) => {
       {reg.is_abuse_blocked && (
         <OnboardingNote
           className="mb-4"
-          icon={<ExclamationTriangleIcon />}
+          icon={ExclamationTriangleIcon}
           tone="warning"
         >
           <span className="block">

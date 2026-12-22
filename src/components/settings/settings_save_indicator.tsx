@@ -25,6 +25,7 @@ import {
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/solid";
 
+import { StatusAlert } from "@/components/ui/status_alert";
 import {
   use_preferences,
   use_preferences_save_status,
@@ -123,29 +124,21 @@ export function SettingsSaveIndicatorInline({
   if (save_status !== "error") return null;
 
   return (
-    <div
-      className={`flex items-start gap-2.5 rounded-lg px-3 py-2.5 text-[13px] ${className}`}
-      role="alert"
-      style={{
-        backgroundColor: "var(--bg-tertiary)",
-        border: "1px solid var(--border-secondary)",
-      }}
+    <StatusAlert
+      actions={
+        <button
+          className="flex-shrink-0 text-[13px] leading-5 underline underline-offset-2"
+          disabled={is_retrying}
+          type="button"
+          onClick={handle_retry}
+        >
+          {is_retrying ? t("common.saving") : t("common.retry")}
+        </button>
+      }
+      className={className}
+      tone="error"
     >
-      <ExclamationTriangleIcon
-        className="w-4 h-4 flex-shrink-0 mt-0.5"
-        style={{ color: "var(--color-error, #ef4444)" }}
-      />
-      <span className="flex-1 text-txt-secondary">
-        {t("common.save_failed")}
-      </span>
-      <button
-        className="flex-shrink-0 underline underline-offset-2 text-txt-primary"
-        disabled={is_retrying}
-        type="button"
-        onClick={handle_retry}
-      >
-        {is_retrying ? t("common.saving") : t("common.retry")}
-      </button>
-    </div>
+      {t("common.save_failed")}
+    </StatusAlert>
   );
 }

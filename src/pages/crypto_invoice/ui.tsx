@@ -18,7 +18,13 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { useEffect, useRef, type ComponentType, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  type ComponentType,
+  type ReactNode,
+  type SVGProps,
+} from "react";
 import { CheckIcon } from "@heroicons/react/16/solid";
 import {
   ArrowLeftIcon,
@@ -26,6 +32,7 @@ import {
   ExclamationCircleIcon,
 } from "@heroicons/react/24/solid";
 
+import { StatusAlert } from "@/components/ui/status_alert";
 import { Spinner } from "@/components/ui/spinner";
 
 export interface StatusStep {
@@ -107,7 +114,7 @@ export const TicketDivider = ticket_divider;
 
 export interface NoticeProps {
   children: ReactNode;
-  icon?: ComponentType<{ className?: string }>;
+  icon?: ComponentType<SVGProps<SVGSVGElement>>;
   role?: "alert" | "note" | "status";
   tone?: "warning" | "neutral";
 }
@@ -118,18 +125,15 @@ export function notice({
   role,
   tone = "warning",
 }: NoticeProps) {
-  const is_warning = tone === "warning";
-
   return (
-    <div
-      className={`flex items-start gap-2.5 text-start text-[13px] leading-5 ${
-        is_warning ? "font-medium text-amber-500" : "text-txt-secondary"
-      }`}
-      role={role}
+    <StatusAlert
+      className="text-start"
+      icon={Icon}
+      role={role ?? "note"}
+      tone={tone}
     >
-      <Icon className="mt-0.5 h-4 w-4 shrink-0" />
-      <div className="min-w-0 flex-1">{children}</div>
-    </div>
+      {children}
+    </StatusAlert>
   );
 }
 

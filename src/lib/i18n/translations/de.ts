@@ -9064,6 +9064,14 @@ export const de = {
       "{{used}} von {{max}} Plätzen belegt · {{count}} Plätze verfügbar",
     feedback_support_notice:
       "Dieses Formular ist für Feedback, Ideen und Fehlerberichte gedacht. Bei Fragen oder für Hilfe mit Ihrem Konto senden Sie stattdessen eine E-Mail an das Support-Team unter {{ email }}.",
+    passkeys_open_in_browser: "Im Browser öffnen",
+    two_step_verification_security_key_description:
+      "Aktiviert mit einem Sicherheitsschlüssel oder Passkey. Sie bestätigen jede Anmeldung zusätzlich zum Passwort mit Ihrem Schlüssel.",
+    two_step_verification_both_description:
+      "Aktiviert mit einer Authentifizierungs-App und einem Sicherheitsschlüssel. Sie bestätigen jede Anmeldung zusätzlich zum Passwort mit einem Code oder Ihrem Schlüssel.",
+    account_security_hide_title: "Sicherheitswert ausblenden?",
+    account_security_hide_message:
+      "Der Sicherheitswert wird in deinen Sicherheitseinstellungen nicht mehr angezeigt.",
   },
   mail: {
     image_size_prompt_title: "Größe der Bilder in dieser Nachricht verringern?",
@@ -10642,6 +10650,8 @@ export const de = {
     last_updated: "Zuletzt aktualisiert: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Dieses Gerät überprüfen",
+    link_device_enter_code:
+      "Geben Sie den Verknüpfungscode ein, der in der App angezeigt wird, die Sie verknüpfen.",
   },
   errors: {
     crypto_module_unavailable:
@@ -13281,5 +13291,58 @@ export const de = {
       "Zu viele Versuche. Warte 15 Minuten und gib deinen Rettungscode dann erneut ein.",
     sign_in_where_to_approve:
       "Die Anfrage erscheint in Aster Mail auf deinen bestätigten Geräten, zum Beispiel auf deinem Smartphone. Öffne dort Aster Mail, um sie zu bestätigen. Wenn du gerade dieses Smartphone verwendest, wechsle zu Aster Mail, um sie zu bestätigen, und kehre dann hierher zurück.",
+  },
+  plan_pricing: {
+    title: "Ein Tarif für alle Aster-Dienste",
+    subtitle:
+      "Jeder Tarif enthält Ende-zu-Ende-verschlüsselte E-Mail und Kalender, und für jeden kostenpflichtigen Tarif gilt eine 30-tägige Geld-zurück-Garantie.",
+    tabs_label: "Tarifart",
+    tab_personal: "Aster Personal",
+    tab_family: "Aster Family",
+    billing_label: "Abrechnungszeitraum",
+    monthly: "Monatlich",
+    annual: "Jährlich",
+    save_note: "Bei jährlicher Zahlung bis zu {{ percent }} % sparen",
+    most_popular: "Am beliebtesten",
+    free_no_card: "Dauerhaft kostenlos. Keine Karte nötig.",
+    per_month_annual: "pro Monat, {{ amount }} jährlich abgerechnet",
+    per_month_monthly: "pro Monat, monatlich abgerechnet",
+    save_per_year: "Sie sparen {{ amount }} im Jahr",
+    save_if_annual: "Bei jährlicher Zahlung {{ amount }} sparen",
+    cta_free: "Kostenlos starten",
+    cta_plan: "{{ plan }} wählen",
+    card_guarantee: "30 Tage Geld-zurück-Garantie",
+    apps_label: "Enthaltene Apps",
+    list_first: "{{ plan }} enthält:",
+    list_next: "Alles aus {{ plan }}, dazu:",
+    up_to: "Bis zu {{ number }}",
+    unlimited: "Unbegrenzt",
+    storage: "verschlüsselter Speicher",
+    shared_storage: "gemeinsamer Speicher",
+    accounts: "getrennte Konten",
+    alias_one: "E-Mail-Alias",
+    aliases: "E-Mail-Aliasse",
+    domain_one: "eigene Domain",
+    domains: "eigene Domains",
+    external_account_one: "verbundenes E-Mail-Konto",
+    external_accounts: "verbundene E-Mail-Konten",
+    folders: "Ordner, Labels und E-Mail-Regeln",
+    attachments: "Anhänge",
+    calendar_one_booking: "Kalender und 1 Buchungsseite",
+    calendar_bookings: "Kalender und {{ booking }} Buchungsseiten",
+    privacy: "Ende-zu-Ende-Verschlüsselung und Tracker-Blockierung",
+    bridge: "Ihre Aster-E-Mails in anderen E-Mail-Programmen nutzen",
+    vanguard: "App-Sperre von Aster Vanguard und Lockdown-Modus",
+    display_address: "Domain oder Alias als Hauptadresse",
+    family_aliases: "Geteilte Familien-Aliasse",
+    notes_line:
+      "Preise in US-Dollar. Für Ihren ersten kostenpflichtigen Tarif gilt eine 30-tägige Geld-zurück-Garantie, und Sie können jederzeit kündigen.",
+    compare_all: "Alle Funktionen vergleichen",
+    discounts_line:
+      "Wer studiert oder journalistisch arbeitet, erhält nach der Verifizierung 12 Monate lang 30 % Rabatt auf Star, Nova und Supernova.",
+    discounts_link: "Berechtigung prüfen",
+    shared_line:
+      "Möchten Sie einen Tarif teilen, wählen Sie Duo für zwei Personen oder Family für bis zu sechs.",
+    shared_link: "Duo und Family vergleichen",
   },
 };

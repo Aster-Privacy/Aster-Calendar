@@ -152,7 +152,8 @@ export class ApiClient {
   private has_ever_authenticated: boolean = false;
   private account_add_in_progress: boolean = false;
   private expected_user_id: string | null = null;
-  private session_renewer: (() => Promise<boolean>) | null = null;
+  private session_renewer: (() => Promise<boolean | null>) | null = null;
+  private refresh_undecided = false;
   private identity_mismatch_dispatched: boolean = false;
   private identity_mismatch_user_id: string | null = null;
   private last_identity_check_timestamp: number = 0;
@@ -417,17 +418,19 @@ export class ApiClient {
     }
   }
 
-  private async recover_session_from_refresh_cookie(): Promise<boolean> {
+  private async recover_session_from_refresh_cookie(): Promise<
+    "recovered" | "signed_out" | "unavailable"
+  > {
     if (Capacitor.isNativePlatform() || is_tauri_env()) {
-      return false;
+      return "signed_out";
     }
 
     try {
       if (localStorage.getItem(ACCOUNTS_ROSTER_KEY) === null) {
-        return false;
+        return "signed_out";
       }
     } catch {
-      return false;
+      return "signed_out";
     }
 
     try {
@@ -450,7 +453,9 @@ export class ApiClient {
       }>("/core/v1/auth/refresh", body, { skip_session_refresh: true });
 
       if (!response.data?.csrf_token) {
-        return false;
+        return this.is_undecided_refresh_code(response.code)
+          ? "unavailable"
+          : "signed_out";
       }
 
       clear_csrf_cache();
@@ -464,9 +469,9 @@ export class ApiClient {
         );
       }
 
-      return true;
+      return "recovered";
     } catch {
-      return false;
+      return "unavailable";
     }
   }
 
@@ -499,7 +504,15 @@ export class ApiClient {
     if (!csrf_token && !has_stored_token) {
       const recovered = await this.recover_session_from_refresh_cookie();
 
-      if (!recovered) {
+      if (recovered === "unavailable" && this.expected_user_id) {
+        this.is_authenticated_flag = true;
+        this.initial_auth_verified = true;
+        this.note_refresh_failure();
+
+        return true;
+      }
+
+      if (recovered !== "recovered") {
         this.initial_auth_verified = true;
 
         return false;
@@ -580,7 +593,9 @@ export class ApiClient {
     this.request_hold = null;
   }
 
-  set_session_renewer(renewer: (() => Promise<boolean>) | null): void {
+  set_session_renewer(
+    renewer: (() => Promise<boolean | null>) | null,
+  ): void {
     this.session_renewer = renewer;
   }
 
@@ -847,9 +862,11 @@ export class ApiClient {
   private reset_refresh_backoff(): void {
     this.refresh_failures = 0;
     this.refresh_retry_at = 0;
+    this.refresh_undecided = false;
   }
 
-  private note_refresh_failure(): void {
+  private note_refresh_failure(undecided: boolean = true): void {
+    this.refresh_undecided = undecided;
     this.refresh_failures += 1;
     const wait_ms = refresh_backoff_ms(this.refresh_failures);
 
@@ -1021,6 +1038,12 @@ export class ApiClient {
     );
   }
 
+  private is_undecided_refresh_code(code: ApiErrorCode | undefined): boolean {
+    return (
+      code === "RATE_LIMIT_EXCEEDED" || this.is_transient_error_code(code)
+    );
+  }
+
   private async shared_session_moved(
     owner_account_id: string | null | undefined,
   ): Promise<boolean> {
@@ -1051,13 +1074,23 @@ export class ApiClient {
 
   private async refresh_session_impl(): Promise<void> {
     if (this.session_renewer) {
-      if (await this.session_renewer()) {
+      const renewed = await this.session_renewer();
+
+      if (renewed) {
         this.last_refresh_timestamp = Date.now();
+        this.reset_refresh_backoff();
+
+        return;
+      }
+
+      if (renewed === null) {
+        this.note_refresh_failure();
 
         return;
       }
 
       this.session_renewer = null;
+      this.refresh_undecided = false;
       this.is_authenticated_flag = false;
       this.session_expired_dispatched = true;
 
@@ -1129,7 +1162,9 @@ export class ApiClient {
         }
 
         if (response.code !== "UNAUTHORIZED" && response.code !== "FORBIDDEN") {
-          this.note_refresh_failure();
+          this.note_refresh_failure(
+            this.is_undecided_refresh_code(response.code),
+          );
 
           return;
         }
@@ -1149,7 +1184,7 @@ export class ApiClient {
 
             return;
           }
-          this.note_refresh_failure();
+          this.note_refresh_failure(false);
 
           return;
         }
@@ -1158,6 +1193,7 @@ export class ApiClient {
           me_response.code === "UNAUTHORIZED" ||
           me_response.code === "FORBIDDEN"
         ) {
+          this.refresh_undecided = false;
           this.is_authenticated_flag = false;
           this.dispatch_session_expired();
 
@@ -1192,6 +1228,7 @@ export class ApiClient {
   }
 
   private end_session_after_revoked_refresh(): void {
+    this.refresh_undecided = false;
     this.is_authenticated_flag = false;
     request_cache.clear();
     this._cached_user_info = null;
@@ -1412,6 +1449,7 @@ export class ApiClient {
   }
 
   private clear_auth_state(): void {
+    this.refresh_undecided = false;
     this.is_authenticated_flag = false;
     this.initial_auth_verified = false;
     this.release_request_hold();
@@ -1786,6 +1824,10 @@ export class ApiClient {
           this.last_identity_check_timestamp = Date.now();
 
           return true;
+        }
+
+        if (response.code === "UNAUTHORIZED" && this.refresh_undecided) {
+          return this.is_authenticated_flag;
         }
 
         if (response.code === "UNAUTHORIZED" || response.code === "FORBIDDEN") {

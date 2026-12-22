@@ -8939,6 +8939,14 @@ export const nl = {
       "{{used}} van {{max}} plekken gebruikt · {{count}} plekken beschikbaar",
     feedback_support_notice:
       "Dit formulier is bedoeld voor feedback, ideeën en bugmeldingen. Stuur voor vragen of hulp met je account in plaats daarvan een e-mail naar het supportteam via {{ email }}.",
+    passkeys_open_in_browser: "Openen in browser",
+    two_step_verification_security_key_description:
+      "Aan, met een beveiligingssleutel of passkey. Je bevestigt elke aanmelding naast je wachtwoord met je sleutel.",
+    two_step_verification_both_description:
+      "Aan, met een authenticator-app en een beveiligingssleutel. Je bevestigt elke aanmelding naast je wachtwoord met een code of je sleutel.",
+    account_security_hide_title: "Beveiligingsscore verbergen?",
+    account_security_hide_message:
+      "De beveiligingsscore wordt niet meer weergegeven in je beveiligingsinstellingen.",
   },
   mail: {
     image_size_prompt_title:
@@ -10493,6 +10501,8 @@ export const nl = {
     last_updated: "Laatste update: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Dit apparaat verifiëren",
+    link_device_enter_code:
+      "Voer de koppelcode in die in de app staat die je koppelt.",
   },
   errors: {
     crypto_module_unavailable:
@@ -13105,5 +13115,58 @@ export const nl = {
       "Te veel pogingen. Wacht 15 minuten en voer je herstelcode daarna opnieuw in.",
     sign_in_where_to_approve:
       "Het verzoek verschijnt in Aster Mail op je goedgekeurde apparaten, zoals je telefoon. Open daar Aster Mail om het goed te keuren. Gebruik je die telefoon nu, schakel dan over naar Aster Mail om het goed te keuren en kom daarna hier terug.",
+  },
+  plan_pricing: {
+    title: "Eén abonnement voor heel Aster.",
+    subtitle:
+      "Elk abonnement bevat end-to-end versleutelde e-mail en agenda, en elk betaald abonnement heeft 30 dagen geld-terug-garantie.",
+    tabs_label: "Type abonnement",
+    tab_personal: "Aster Personal",
+    tab_family: "Aster Family",
+    billing_label: "Factureringsperiode",
+    monthly: "Maandelijks",
+    annual: "Jaarlijks",
+    save_note: "Bespaar tot {{ percent }}% als je per jaar betaalt",
+    most_popular: "Populairst",
+    free_no_card: "Altijd gratis. Geen betaalkaart nodig.",
+    per_month_annual: "per maand, {{ amount }} per jaar gefactureerd",
+    per_month_monthly: "per maand, maandelijks gefactureerd",
+    save_per_year: "Je bespaart {{ amount }} per jaar",
+    save_if_annual: "Bespaar {{ amount }} met jaarlijkse facturering",
+    cta_free: "Gratis beginnen",
+    cta_plan: "{{ plan }} nemen",
+    card_guarantee: "30 dagen geld-terug-garantie",
+    apps_label: "Inbegrepen apps",
+    list_first: "{{ plan }} bevat:",
+    list_next: "Alles van {{ plan }}, plus:",
+    up_to: "Tot {{ number }}",
+    unlimited: "Onbeperkt",
+    storage: "versleutelde opslag",
+    shared_storage: "gedeelde opslag",
+    accounts: "aparte accounts",
+    alias_one: "e-mailalias",
+    aliases: "e-mailaliassen",
+    domain_one: "eigen domein",
+    domains: "eigen domeinen",
+    external_account_one: "gekoppeld e-mailaccount",
+    external_accounts: "gekoppelde e-mailaccounts",
+    folders: "mappen, labels en e-mailregels",
+    attachments: "bijlagen",
+    calendar_one_booking: "agenda's en 1 boekingspagina",
+    calendar_bookings: "agenda's en {{ booking }} boekingspagina's",
+    privacy: "End-to-end versleuteling en blokkering van trackers",
+    bridge: "Gebruik je Aster-adres in andere e-mailapps",
+    vanguard: "Aster Vanguard-appvergrendeling en Lockdown-modus",
+    display_address: "Domein of alias als hoofdadres",
+    family_aliases: "Gedeelde familie-aliassen",
+    notes_line:
+      "Prijzen zijn in Amerikaanse dollars. Je eerste betaalde abonnement heeft 30 dagen geld-terug-garantie, en je kunt op elk moment opzeggen.",
+    compare_all: "Alle functies vergelijken",
+    discounts_line:
+      "Studenten en journalisten krijgen na verificatie 12 maanden lang 30% korting op Star, Nova en Supernova.",
+    discounts_link: "Kijk of je in aanmerking komt",
+    shared_line:
+      "Als je een abonnement wilt delen, kies je Duo voor twee personen of Family voor maximaal zes.",
+    shared_link: "Duo en Family vergelijken",
   },
 };

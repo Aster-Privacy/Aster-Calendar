@@ -26,6 +26,9 @@ const SESSION_KEY_ID = "session_encryption_key";
 
 const IDB_OPEN_TIMEOUT_MS = 10000;
 const IDB_TX_TIMEOUT_MS = 8000;
+const IDB_READ_ATTEMPTS = 3;
+const IDB_READ_RETRY_DELAY_MS = 100;
+const IDB_READ_RETRY_BUDGET_MS = 2000;
 
 let session_encryption_key: CryptoKey | null = null;
 
@@ -118,44 +121,63 @@ async function delete_session_key_row(): Promise<void> {
   }
 }
 
-async function get_session_key_from_db(): Promise<CryptoKey | null> {
+type SessionKeyRow = { key?: unknown; raw?: unknown };
+
+async function read_session_key_row(): Promise<SessionKeyRow | null | "failed"> {
   let db: IDBDatabase;
 
   try {
     db = await open_session_key_db();
   } catch {
-    return null;
+    return "failed";
   }
 
-  const row = await new Promise<{ key?: unknown; raw?: unknown } | null>(
-    (resolve) => {
-      const timeout_id = setTimeout(() => {
-        try {
-          db.close();
-        } catch (caught) {
-          ignore_error(
-            "contexts/auth/session_key_db:get_session_key_from_db",
-            caught,
-          );
-        }
-        resolve(null);
-      }, IDB_TX_TIMEOUT_MS);
+  return new Promise<SessionKeyRow | null | "failed">((resolve) => {
+    const timeout_id = setTimeout(() => {
+      try {
+        db.close();
+      } catch (caught) {
+        ignore_error(
+          "contexts/auth/session_key_db:get_session_key_from_db",
+          caught,
+        );
+      }
+      resolve("failed");
+    }, IDB_TX_TIMEOUT_MS);
 
-      const tx = db.transaction(SESSION_KEY_STORE, "readonly");
-      const store = tx.objectStore(SESSION_KEY_STORE);
-      const request = store.get(SESSION_KEY_ID);
+    const tx = db.transaction(SESSION_KEY_STORE, "readonly");
+    const store = tx.objectStore(SESSION_KEY_STORE);
+    const request = store.get(SESSION_KEY_ID);
 
-      request.onerror = () => {
-        clearTimeout(timeout_id);
-        resolve(null);
-      };
-      request.onsuccess = () => {
-        clearTimeout(timeout_id);
-        resolve(request.result ?? null);
-      };
-      tx.oncomplete = () => db.close();
-    },
-  );
+    request.onerror = () => {
+      clearTimeout(timeout_id);
+      resolve("failed");
+    };
+    request.onsuccess = () => {
+      clearTimeout(timeout_id);
+      resolve(request.result ?? null);
+    };
+    tx.oncomplete = () => db.close();
+  });
+}
+
+async function read_session_key_row_with_retries(): Promise<SessionKeyRow | null> {
+  const give_up_at = Date.now() + IDB_READ_RETRY_BUDGET_MS;
+
+  for (let attempt = 1; ; attempt += 1) {
+    const row = await read_session_key_row();
+
+    if (row !== "failed") return row;
+    if (attempt >= IDB_READ_ATTEMPTS || Date.now() >= give_up_at) return null;
+
+    await new Promise((resolve) =>
+      setTimeout(resolve, IDB_READ_RETRY_DELAY_MS * attempt),
+    );
+  }
+}
+
+async function get_session_key_from_db(): Promise<CryptoKey | null> {
+  const row = await read_session_key_row_with_retries();
 
   if (!row) {
     return null;

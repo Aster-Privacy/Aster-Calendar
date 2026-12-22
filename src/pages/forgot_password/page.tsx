@@ -750,7 +750,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
       <div className="min-h-full flex items-start md:items-center justify-center py-8 md:py-4 px-4">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={step}
             animate="animate"

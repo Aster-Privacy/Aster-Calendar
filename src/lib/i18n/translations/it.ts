@@ -9004,6 +9004,14 @@ export const it = {
       "{{used}} di {{max}} posti usati · {{count}} posti disponibili",
     feedback_support_notice:
       "Questo modulo è per feedback, idee e segnalazioni di bug. Per domande o assistenza con il tuo account, scrivi invece al team di assistenza all'indirizzo {{ email }}.",
+    passkeys_open_in_browser: "Apri nel browser",
+    two_step_verification_security_key_description:
+      "Attiva con una chiave di sicurezza o una passkey. Confermi ogni accesso con la tua chiave oltre alla password.",
+    two_step_verification_both_description:
+      "Attiva con un'app di autenticazione e una chiave di sicurezza. Confermi ogni accesso con un codice o la tua chiave oltre alla password.",
+    account_security_hide_title: "Nascondere il punteggio di sicurezza?",
+    account_security_hide_message:
+      "Il punteggio di sicurezza non apparirà più nelle impostazioni di sicurezza.",
   },
   mail: {
     image_size_prompt_title:
@@ -10567,6 +10575,8 @@ export const it = {
     last_updated: "Ultimo aggiornamento: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Verifica questo dispositivo",
+    link_device_enter_code:
+      "Inserisci il codice di collegamento mostrato nell'app che stai collegando.",
   },
   errors: {
     crypto_module_unavailable:
@@ -13176,5 +13186,58 @@ export const it = {
       "Troppi tentativi. Attendi 15 minuti, poi inserisci di nuovo il codice di soccorso.",
     sign_in_where_to_approve:
       "La richiesta compare in Aster Mail sui tuoi dispositivi approvati, come il tuo telefono. Apri Aster Mail lì per approvarla. Se stai usando quel telefono adesso, passa ad Aster Mail per approvarla, poi torna qui.",
+  },
+  plan_pricing: {
+    title: "Un piano per tutto Aster.",
+    subtitle:
+      "Ogni piano include posta e calendario con crittografia end-to-end, e ogni piano a pagamento ha una garanzia di rimborso di 30 giorni.",
+    tabs_label: "Tipo di piano",
+    tab_personal: "Aster Personal",
+    tab_family: "Aster Family",
+    billing_label: "Periodo di fatturazione",
+    monthly: "Mensile",
+    annual: "Annuale",
+    save_note: "Risparmia fino al {{ percent }}% con il pagamento annuale",
+    most_popular: "Più scelto",
+    free_no_card: "Gratis per sempre. Nessuna carta richiesta.",
+    per_month_annual: "al mese, {{ amount }} fatturati ogni anno",
+    per_month_monthly: "al mese, con fatturazione mensile",
+    save_per_year: "Risparmi {{ amount }} all'anno",
+    save_if_annual: "Risparmia {{ amount }} con la fatturazione annuale",
+    cta_free: "Inizia gratis",
+    cta_plan: "Passa a {{ plan }}",
+    card_guarantee: "Garanzia di rimborso di 30 giorni",
+    apps_label: "App incluse",
+    list_first: "{{ plan }} include:",
+    list_next: "Tutto ciò che include {{ plan }}, più:",
+    up_to: "Fino a {{ number }}",
+    unlimited: "Illimitati",
+    storage: "di spazio crittografato",
+    shared_storage: "di spazio condiviso",
+    accounts: "account separati",
+    alias_one: "alias email",
+    aliases: "alias email",
+    domain_one: "dominio personalizzato",
+    domains: "domini personalizzati",
+    external_account_one: "account di posta collegato",
+    external_accounts: "account di posta collegati",
+    folders: "cartelle, etichette e regole di posta",
+    attachments: "di allegati",
+    calendar_one_booking: "calendari e 1 pagina di prenotazione",
+    calendar_bookings: "calendari e {{ booking }} pagine di prenotazione",
+    privacy: "Crittografia end-to-end e blocco dei tracker",
+    bridge: "Usa la tua email Aster in altre app di posta",
+    vanguard: "Blocco app Aster Vanguard e modalità di isolamento",
+    display_address: "Dominio o alias come indirizzo principale",
+    family_aliases: "Alias di famiglia condivisi",
+    notes_line:
+      "I prezzi sono in dollari statunitensi. Il primo piano a pagamento ha una garanzia di rimborso di 30 giorni e puoi annullare quando vuoi.",
+    compare_all: "Confronta tutte le funzionalità",
+    discounts_line:
+      "Studenti e giornalisti ottengono il 30% di sconto su Star, Nova e Supernova per 12 mesi dopo la verifica.",
+    discounts_link: "Verifica se hai i requisiti",
+    shared_line:
+      "Per condividere un piano, scegli Duo per due persone o Family per un massimo di sei.",
+    shared_link: "Confronta Duo e Family",
   },
 };

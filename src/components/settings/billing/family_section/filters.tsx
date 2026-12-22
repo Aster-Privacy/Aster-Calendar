@@ -162,7 +162,10 @@ export function FilterCard({ filter, on_toggle, on_delete }: FilterCardProps) {
       description={
         <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5">
           <span>{field_label}</span>
-          <span className="max-w-[220px] truncate font-medium text-txt-secondary">
+          <span
+            data-selectable
+            className="max-w-[220px] truncate font-medium text-txt-secondary"
+          >
             {filter.value}
           </span>
           <ArrowRightIcon

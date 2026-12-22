@@ -8869,6 +8869,14 @@ export const tr = {
       "{{max}} yerin {{used}} tanesi kullanıldı · {{count}} kullanılabilir yer",
     feedback_support_notice:
       "Bu form geri bildirim, fikir ve hata bildirimleri içindir. Sorularınız veya hesabınızla ilgili yardım için bunun yerine {{ email }} adresinden destek ekibine e-posta gönderin.",
+    passkeys_open_in_browser: "Tarayıcıda aç",
+    two_step_verification_security_key_description:
+      "Bir güvenlik anahtarı veya geçiş anahtarıyla açık. Her oturum açmayı şifrenize ek olarak anahtarınızla onaylarsınız.",
+    two_step_verification_both_description:
+      "Bir kimlik doğrulama uygulaması ve güvenlik anahtarıyla açık. Her oturum açmayı şifrenize ek olarak bir kod veya anahtarınızla onaylarsınız.",
+    account_security_hide_title: "Güvenlik puanı gizlensin mi?",
+    account_security_hide_message:
+      "Güvenlik puanı artık Güvenlik ayarlarınızda görünmez.",
   },
   mail: {
     image_size_prompt_title: "Bu iletideki görsellerin boyutu küçültülsün mü?",
@@ -10396,6 +10404,8 @@ export const tr = {
     last_updated: "Son güncelleme: {{date}}",
     backup_email_placeholder: "yedek@email.com",
     device_code_verify_toggle: "Bu cihazı doğrula",
+    link_device_enter_code:
+      "Bağladığınız uygulamada gösterilen bağlama kodunu girin.",
   },
   errors: {
     crypto_module_unavailable:
@@ -12950,5 +12960,58 @@ export const tr = {
       "Çok fazla deneme yapıldı. 15 dakika bekleyin, ardından kurtarma kodunuzu yeniden girin.",
     sign_in_where_to_approve:
       "İstek, telefonunuz gibi onaylı cihazlarınızdaki Aster Mail'de görünür. Onaylamak için orada Aster Mail'i açın. Şu anda o telefonu kullanıyorsanız onaylamak için Aster Mail'e geçin, ardından buraya dönün.",
+  },
+  plan_pricing: {
+    title: "Tüm Aster için tek plan.",
+    subtitle:
+      "Her plan uçtan uca şifreli e-posta ve takvim içerir; her ücretli planda 30 gün para iade garantisi vardır.",
+    tabs_label: "Plan türü",
+    tab_personal: "Aster Personal",
+    tab_family: "Aster Family",
+    billing_label: "Faturalama dönemi",
+    monthly: "Aylık",
+    annual: "Yıllık",
+    save_note: "Yıllık ödemede %{{ percent }} oranına varan tasarruf",
+    most_popular: "En popüler",
+    free_no_card: "Sonsuza kadar ücretsiz. Kart gerekmez.",
+    per_month_annual: "aylık, yılda {{ amount }} olarak faturalanır",
+    per_month_monthly: "aylık, her ay faturalanır",
+    save_per_year: "Yılda {{ amount }} tasarruf edersiniz",
+    save_if_annual: "Yıllık faturalamayla {{ amount }} tasarruf edin",
+    cta_free: "Ücretsiz başlayın",
+    cta_plan: "{{ plan }} planını alın",
+    card_guarantee: "30 gün para iade garantisi",
+    apps_label: "Dahil uygulamalar",
+    list_first: "{{ plan }} şunları içerir:",
+    list_next: "{{ plan }} planındaki her şey ve ayrıca:",
+    up_to: "En fazla {{ number }}",
+    unlimited: "Sınırsız",
+    storage: "şifreli depolama",
+    shared_storage: "ortak depolama",
+    accounts: "ayrı hesap",
+    alias_one: "e-posta takma adı",
+    aliases: "e-posta takma adı",
+    domain_one: "özel alan adı",
+    domains: "özel alan adı",
+    external_account_one: "bağlı e-posta hesabı",
+    external_accounts: "bağlı e-posta hesabı",
+    folders: "klasör, etiket ve posta kuralı",
+    attachments: "ek boyutu",
+    calendar_one_booking: "takvim ve 1 rezervasyon sayfası",
+    calendar_bookings: "takvim ve {{ booking }} rezervasyon sayfası",
+    privacy: "Uçtan uca şifreleme ve izleyici engelleme",
+    bridge: "Aster e-postanızı diğer posta uygulamalarında kullanın",
+    vanguard: "Aster Vanguard uygulama kilidi ve Karantina Modu",
+    display_address: "Ana adres olarak alan adı veya takma ad",
+    family_aliases: "Ortak aile takma adları",
+    notes_line:
+      "Fiyatlar ABD doları cinsindendir. İlk ücretli planınızda 30 gün para iade garantisi vardır ve istediğiniz zaman iptal edebilirsiniz.",
+    compare_all: "Tüm özellikleri karşılaştır",
+    discounts_line:
+      "Öğrenciler ve gazeteciler, doğrulamadan sonra 12 ay boyunca Star, Nova ve Supernova planlarında %30 indirim alır.",
+    discounts_link: "Uygun olup olmadığınızı görün",
+    shared_line:
+      "Planı paylaşmak için iki kişiye Duo'yu, altı kişiye kadar Family'yi seçin.",
+    shared_link: "Duo ve Family'yi karşılaştır",
   },
 };

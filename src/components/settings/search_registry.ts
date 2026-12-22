@@ -310,6 +310,14 @@ export const SETTINGS_SEARCH_REGISTRY: SearchEntry[] = [
     keywords: ["security checkup", "protection score", "account protection"],
   },
   {
+    label: "Link device",
+    label_key: "auth.link_device_title",
+    section: "security",
+    breadcrumb: "Security > Sessions",
+    crumb_key: "settings_search.sessions",
+    keywords: ["link device", "add device", "device code", "pair device"],
+  },
+  {
     label: "Trusted Devices",
     label_key: "settings.trusted_devices",
     section: "trusted_devices",

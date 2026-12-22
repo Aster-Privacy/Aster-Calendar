@@ -8617,6 +8617,13 @@ export const ko = {
       "좌석 {{max}}개 중 {{used}}개 사용 중 · 사용 가능 {{count}}개",
     feedback_support_notice:
       "이 양식은 피드백, 아이디어, 버그 신고용입니다. 질문이 있거나 계정 관련 도움이 필요하면 대신 지원팀({{ email }})으로 이메일을 보내세요.",
+    passkeys_open_in_browser: "브라우저에서 열기",
+    two_step_verification_security_key_description:
+      "보안 키 또는 패스키로 켜져 있습니다. 로그인할 때마다 비밀번호와 함께 키로 확인합니다.",
+    two_step_verification_both_description:
+      "인증 앱과 보안 키로 켜져 있습니다. 로그인할 때마다 비밀번호와 함께 코드 또는 키로 확인합니다.",
+    account_security_hide_title: "보안 점수를 숨길까요?",
+    account_security_hide_message: "보안 점수가 더 이상 보안 설정에 표시되지 않습니다.",
   },
   mail: {
     image_size_prompt_title: "이 메시지의 이미지 크기를 줄일까요?",
@@ -10097,6 +10104,7 @@ export const ko = {
     last_updated: "최종 업데이트: {{date}}",
     backup_email_placeholder: "backup@example.com",
     device_code_verify_toggle: "이 기기 확인",
+    link_device_enter_code: "연결하려는 앱에 표시된 연결 코드를 입력하세요.",
   },
   errors: {
     crypto_module_unavailable:
@@ -12562,5 +12570,58 @@ export const ko = {
       "시도 횟수가 너무 많습니다. 15분 후에 복구 코드를 다시 입력하세요.",
     sign_in_where_to_approve:
       "요청은 휴대폰과 같은 승인된 기기의 Aster Mail에 표시됩니다. 그 기기에서 Aster Mail을 열어 승인하세요. 지금 그 휴대폰을 사용 중이라면 Aster Mail로 전환해 승인한 후 여기로 돌아오세요.",
+  },
+  plan_pricing: {
+    title: "모든 Aster 서비스를 하나의 요금제로",
+    subtitle:
+      "모든 요금제에 종단간 암호화 메일과 캘린더가 포함되며, 모든 유료 요금제는 30일 환불을 보장합니다.",
+    tabs_label: "요금제 유형",
+    tab_personal: "Aster 개인용",
+    tab_family: "Aster Family",
+    billing_label: "결제 주기",
+    monthly: "월간",
+    annual: "연간",
+    save_note: "연간 결제 시 최대 {{ percent }}% 절약",
+    most_popular: "가장 인기 있는 요금제",
+    free_no_card: "평생 무료. 카드 필요 없음.",
+    per_month_annual: "/월, 연간 {{ amount }} 청구",
+    per_month_monthly: "/월, 매월 청구",
+    save_per_year: "연간 {{ amount }} 절약",
+    save_if_annual: "연간 결제 시 {{ amount }} 절약",
+    cta_free: "무료로 시작",
+    cta_plan: "{{ plan }} 시작하기",
+    card_guarantee: "30일 환불 보장",
+    apps_label: "포함된 앱",
+    list_first: "{{ plan }}에 포함:",
+    list_next: "{{ plan }}의 모든 기능과 추가로:",
+    up_to: "최대 {{ number }}",
+    unlimited: "무제한",
+    storage: "암호화된 저장 공간",
+    shared_storage: "공유 저장 공간",
+    accounts: "개별 계정",
+    alias_one: "이메일 별칭",
+    aliases: "이메일 별칭",
+    domain_one: "맞춤 도메인",
+    domains: "맞춤 도메인",
+    external_account_one: "연결된 메일 계정",
+    external_accounts: "연결된 메일 계정",
+    folders: "폴더, 라벨, 메일 규칙",
+    attachments: "첨부 파일",
+    calendar_one_booking: "캘린더 및 예약 페이지 1개",
+    calendar_bookings: "캘린더 및 예약 페이지 {{ booking }}",
+    privacy: "종단간 암호화 및 추적기 차단",
+    bridge: "다른 메일 앱에서 Aster 이메일 사용",
+    vanguard: "Aster Vanguard 앱 잠금 및 잠금 모드",
+    display_address: "도메인 또는 별칭을 기본 주소로 사용",
+    family_aliases: "공유 가족 별칭",
+    notes_line:
+      "가격은 미국 달러 기준입니다. 첫 유료 요금제에는 30일 환불 보장이 적용되며 언제든지 해지할 수 있습니다.",
+    compare_all: "모든 기능 비교",
+    discounts_line:
+      "학생과 기자는 인증 후 12개월 동안 Star, Nova, Supernova를 30% 할인받습니다.",
+    discounts_link: "할인 대상인지 확인하기",
+    shared_line:
+      "요금제를 함께 쓰려면 두 명은 Duo, 최대 6명은 Family를 선택하세요.",
+    shared_link: "Duo와 Family 비교",
   },
 };

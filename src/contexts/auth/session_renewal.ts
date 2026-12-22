@@ -20,6 +20,9 @@
 //
 export const RENEW_AHEAD_MS = 60_000;
 
+const RENEW_RETRY_BASE_MS = 5_000;
+const RENEW_RETRY_MAX_MS = 60_000;
+
 export function token_expiry_ms(access_token: string): number | null {
   const payload = access_token.split(".")[1];
 
@@ -62,7 +65,7 @@ export interface SessionRenewalDeps {
 }
 
 export interface SessionRenewal {
-  renew_now(): Promise<boolean>;
+  renew_now(): Promise<boolean | null>;
   stop(): void;
   current_token(): string;
 }
@@ -75,7 +78,8 @@ export function create_session_renewal(
   let token = initial_token;
   let timer: unknown = null;
   let stopped = false;
-  let in_flight: Promise<boolean> | null = null;
+  let unanswered = 0;
+  let in_flight: Promise<boolean | null> | null = null;
   let remove_visible: (() => void) | null = null;
 
   const clear = () => {
@@ -91,7 +95,7 @@ export function create_session_renewal(
     remove_visible = null;
   };
 
-  const run = async (): Promise<boolean> => {
+  const run = async (): Promise<boolean | null> => {
     if (!deps.is_active_user(user_id)) {
       stop();
 
@@ -99,11 +103,12 @@ export function create_session_renewal(
     }
 
     let next: string | null = null;
+    let answered = true;
 
     try {
       next = await deps.renew(user_id, token);
     } catch {
-      next = null;
+      answered = false;
     }
 
     if (stopped) return false;
@@ -114,6 +119,12 @@ export function create_session_renewal(
       return false;
     }
 
+    if (!answered) {
+      schedule_retry();
+
+      return null;
+    }
+
     if (!next) {
       stop();
       deps.on_failure();
@@ -122,13 +133,14 @@ export function create_session_renewal(
     }
 
     token = next;
+    unanswered = 0;
     deps.apply_token(next, user_id);
     schedule();
 
     return true;
   };
 
-  const renew_now = (): Promise<boolean> => {
+  const renew_now = (): Promise<boolean | null> => {
     if (stopped) return Promise.resolve(false);
     if (!in_flight) {
       in_flight = run().finally(() => {
@@ -137,6 +149,21 @@ export function create_session_renewal(
     }
 
     return in_flight;
+  };
+
+  const schedule_retry = () => {
+    clear();
+
+    const delay = Math.min(
+      RENEW_RETRY_BASE_MS * 2 ** unanswered,
+      RENEW_RETRY_MAX_MS,
+    );
+
+    unanswered += 1;
+    timer = deps.set_timer(() => {
+      timer = null;
+      void renew_now();
+    }, delay);
   };
 
   const schedule = () => {

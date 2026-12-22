@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { StatusChip } from "@/components/ui/status_chip";
 import type { PlanFeature } from "@/components/settings/billing/plan_card";
 
 import { IslandSection, PillButton } from "@aster/ui";
@@ -280,18 +281,11 @@ export function CurrentPlanCard({
               <h4 className="text-2xl font-semibold tracking-tight text-txt-primary">
                 {subscription?.plan.name || t("settings.free")}
               </h4>
-              <span
-                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                style={{
-                  color: "var(--color-success)",
-                  backgroundColor:
-                    "color-mix(in srgb, var(--color-success) 12%, transparent)",
-                }}
-              >
+              <StatusChip tone="success">
                 {is_paid_plan && subscription.active_discount_description
                   ? subscription.active_discount_description
                   : t("common.active")}
-              </span>
+              </StatusChip>
             </div>
             <p className="mt-1.5 text-sm text-txt-secondary">
               <span className="font-medium text-txt-primary">

@@ -422,7 +422,7 @@ export function DesktopCodeSignIn({
   return (
     <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
       <div className="min-h-full flex items-center justify-center px-4 py-8">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           {flow_state === "requesting_code" && (
             <motion.div
               key="loading"

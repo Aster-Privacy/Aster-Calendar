@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { StatusAlert } from "@/components/ui/status_alert";
 import type { AlertProps } from "@/components/register/register_types";
 
 import * as React from "react";
@@ -211,7 +212,7 @@ export const OptionList = ({ items, aria_label }: OptionListProps) => (
 
 interface OnboardingNoteProps {
   children: React.ReactNode;
-  icon?: React.ReactNode;
+  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   tone?: "default" | "warning";
   className?: string;
 }
@@ -222,23 +223,13 @@ export const OnboardingNote = ({
   tone = "default",
   className,
 }: OnboardingNoteProps) => (
-  <Island
-    className={cn("flex items-start gap-3", className)}
-    padding="md"
-    tone={tone}
+  <StatusAlert
+    className={cn("text-start", className)}
+    icon={icon}
+    tone={tone === "warning" ? "warning" : "neutral"}
   >
-    {icon && (
-      <span
-        aria-hidden="true"
-        className="mt-[1px] flex h-5 w-5 flex-shrink-0 items-center justify-center text-txt-secondary [&>svg]:h-5 [&>svg]:w-5"
-      >
-        {icon}
-      </span>
-    )}
-    <div className="min-w-0 text-[13.5px] leading-5 text-txt-secondary">
-      {children}
-    </div>
-  </Island>
+    {children}
+  </StatusAlert>
 );
 
 type OnboardingButtonVariant = "primary" | "secondary";

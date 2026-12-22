@@ -8785,6 +8785,13 @@ export const ja = {
       "{{max}} 席中 {{used}} 席を使用中 · 空き {{count}} 席",
     feedback_support_notice:
       "このフォームは、フィードバック、アイデア、バグの報告用です。ご質問やアカウントに関するサポートについては、サポートチーム（{{ email }}）までメールでお問い合わせください。",
+    passkeys_open_in_browser: "ブラウザで開く",
+    two_step_verification_security_key_description:
+      "セキュリティキーまたはパスキーで有効です。サインインのたびに、パスワードに加えてキーで確認します。",
+    two_step_verification_both_description:
+      "認証アプリとセキュリティキーで有効です。サインインのたびに、パスワードに加えてコードまたはキーで確認します。",
+    account_security_hide_title: "セキュリティスコアを非表示にしますか？",
+    account_security_hide_message: "セキュリティスコアはセキュリティ設定に表示されなくなります。",
   },
   mail: {
     image_size_prompt_title: "このメッセージの画像サイズを縮小しますか？",
@@ -10298,6 +10305,8 @@ export const ja = {
     last_updated: "最終更新：{{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "このデバイスを確認",
+    link_device_enter_code:
+      "リンクするアプリに表示されているリンクコードを入力してください。",
   },
   errors: {
     crypto_module_unavailable:
@@ -12808,5 +12817,58 @@ export const ja = {
       "試行回数が多すぎます。15分待ってから、レスキューコードをもう一度入力してください。",
     sign_in_where_to_approve:
       "リクエストは、スマートフォンなどの承認済みデバイスの Aster Mail に表示されます。そこで Aster Mail を開いて承認してください。今そのスマートフォンを使っている場合は、Aster Mail に切り替えて承認してから、ここに戻ってください。",
+  },
+  plan_pricing: {
+    title: "すべての Aster サービスを 1 つのプランで",
+    subtitle:
+      "どのプランにもエンドツーエンド暗号化のメールとカレンダーが含まれ、すべての有料プランに 30 日間返金保証が付いています。",
+    tabs_label: "プランの種類",
+    tab_personal: "Aster Personal",
+    tab_family: "Aster Family",
+    billing_label: "お支払い期間",
+    monthly: "月払い",
+    annual: "年払い",
+    save_note: "年払いなら最大 {{ percent }}% お得",
+    most_popular: "一番人気",
+    free_no_card: "ずっと無料。カード登録は不要です。",
+    per_month_annual: "/ 月 (年額 {{ amount }} を一括請求)",
+    per_month_monthly: "/ 月 (毎月請求)",
+    save_per_year: "年間 {{ amount }} お得",
+    save_if_annual: "年払いなら {{ amount }} お得",
+    cta_free: "無料で始める",
+    cta_plan: "{{ plan }} を始める",
+    card_guarantee: "30 日間返金保証",
+    apps_label: "含まれるアプリ",
+    list_first: "{{ plan }} に含まれるもの:",
+    list_next: "{{ plan }} のすべてに加えて:",
+    up_to: "最大 {{ number }}",
+    unlimited: "無制限",
+    storage: "の暗号化ストレージ",
+    shared_storage: "の共有ストレージ",
+    accounts: "個の独立したアカウント",
+    alias_one: "個のメールエイリアス",
+    aliases: "個のメールエイリアス",
+    domain_one: "個の独自ドメイン",
+    domains: "個の独自ドメイン",
+    external_account_one: "個の連携メールアカウント",
+    external_accounts: "個の連携メールアカウント",
+    folders: "個のフォルダー、ラベル、メールルール",
+    attachments: "の添付ファイル",
+    calendar_one_booking: "個のカレンダーと 1 個の予約ページ",
+    calendar_bookings: "個のカレンダーと {{ booking }} 個の予約ページ",
+    privacy: "エンドツーエンド暗号化とトラッカーブロック",
+    bridge: "ほかのメールアプリで Aster のメールを利用",
+    vanguard: "Aster Vanguard のアプリロックとロックダウンモード",
+    display_address: "ドメインやエイリアスをメインアドレスに",
+    family_aliases: "共有のファミリーエイリアス",
+    notes_line:
+      "価格は米ドル表示です。初めての有料プランには 30 日間返金保証が付き、いつでも解約できます。",
+    compare_all: "すべての機能を比較",
+    discounts_line:
+      "学生とジャーナリストは、認証後 12 か月間、Star、Nova、Supernova が 30% オフになります。",
+    discounts_link: "対象かどうかを確認",
+    shared_line:
+      "プランを共有するなら、2 人向けの Duo か、最大 6 人で使える Family をお選びください。",
+    shared_link: "Duo と Family を比較",
   },
 };

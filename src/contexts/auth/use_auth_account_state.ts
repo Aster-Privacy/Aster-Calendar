@@ -51,6 +51,7 @@ import {
 } from "./auth_helpers";
 import { clear_signed_out_account_caches } from "./signed_out_account_caches";
 import { restore_from_server_vault } from "./stale_local_vault_restore";
+import { run_boot_attempts } from "./boot_attempts";
 
 import {
   init_desktop_device_auth,
@@ -71,7 +72,7 @@ import {
 } from "@/services/crypto/memory_key_store";
 import {
   type User,
-  initialize_accounts,
+  load_accounts_at_boot,
   get_all_accounts,
   get_current_account,
   add_account as storage_add_account,
@@ -344,12 +345,23 @@ export function use_auth_account_state() {
   );
 
   useEffect(() => {
+    let boot_settled = false;
+
+    const give_up = (caught: unknown) => {
+      safe_log_error(caught);
+      sync_client.disconnect();
+      set_state((prev) => ({
+        ...prev,
+        is_loading: false,
+      }));
+    };
+
     const init = async () => {
       try {
         await finish_pending_sign_out().catch((caught) =>
           ignore_error("contexts/auth/use_auth_account_state:init", caught),
         );
-        const data = await initialize_accounts();
+        const data = await load_accounts_at_boot();
 
         const requested = requested_account();
         let current = await get_current_account();
@@ -502,9 +514,10 @@ export function use_auth_account_state() {
           }
         };
         const session_keys_restore = restore_session_keys();
-        const verdict = verify_auth_status().catch(() => false);
+        const verdict = verify_auth_status().catch(() => true);
 
         const reject_session = async () => {
+          boot_settled = true;
           stop_session_timeout();
 
           const mismatched_user_id = api_client.get_identity_mismatch_user_id();
@@ -715,6 +728,8 @@ export function use_auth_account_state() {
         }
 
         if (!has_keys) {
+          boot_settled = true;
+
           if (refused_rolled_back_vault) {
             show_toast(t("errors.vault_rolled_back"), "error");
           }
@@ -786,6 +801,8 @@ export function use_auth_account_state() {
 
         start_session_timeout(current.id, undefined, { resume: true });
 
+        boot_settled = true;
+
         const auth_state = (user: User): AuthState => ({
           user,
           is_loading: false,
@@ -829,16 +846,12 @@ export function use_auth_account_state() {
 
         start_background_sync(synced_user);
       } catch (e) {
-        safe_log_error(e);
-        sync_client.disconnect();
-        set_state((prev) => ({
-          ...prev,
-          is_loading: false,
-        }));
+        if (!boot_settled) throw e;
+        give_up(e);
       }
     };
 
-    init().finally(() => {
+    run_boot_attempts(init, () => !boot_settled, give_up).finally(() => {
       window.dispatchEvent(new CustomEvent("astermail:auth-loaded"));
     });
   }, []);

@@ -20,6 +20,7 @@
 //
 import { useEffect, useState } from "react";
 
+import { StatusAlert } from "@/components/ui/status_alert";
 import { ignore_error } from "@/lib/ignore_error";
 import { use_i18n } from "@/lib/i18n/context";
 import { is_desktop_runtime } from "@/services/updates/updater";
@@ -70,16 +71,16 @@ export function SandboxNotice() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-2 z-[9998] flex justify-center px-4">
-      <div
-        className="aster_island aster_island_tone_warning pointer-events-auto max-w-xl px-3 py-1.5 text-[12px] font-medium text-txt-primary"
-        role="status"
+      <StatusAlert
+        className="pointer-events-auto max-w-xl py-1.5"
+        tone="warning"
       >
         {t(
           OFF_BY_SETTING.has(status.reason)
             ? "settings.sandbox_off_by_setting_notice"
             : "settings.sandbox_off_notice",
         )}
-      </div>
+      </StatusAlert>
     </div>
   );
 }

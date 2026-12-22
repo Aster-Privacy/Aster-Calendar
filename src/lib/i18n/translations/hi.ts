@@ -8518,6 +8518,14 @@ export const hi = {
       "{{max}} में से {{used}} जगहें इस्तेमाल हुईं · {{count}} जगहें उपलब्ध",
     feedback_support_notice:
       "यह फ़ॉर्म फ़ीडबैक, सुझावों और बग रिपोर्ट के लिए है। सवालों या अपने खाते से जुड़ी मदद के लिए, इसके बजाय सहायता टीम को {{ email }} पर ईमेल करें।",
+    passkeys_open_in_browser: "ब्राउज़र में खोलें",
+    two_step_verification_security_key_description:
+      "सुरक्षा कुंजी या पासकी के साथ चालू है। आप पासवर्ड के साथ हर साइन-इन की पुष्टि अपनी कुंजी से करते हैं।",
+    two_step_verification_both_description:
+      "ऑथेंटिकेटर ऐप और सुरक्षा कुंजी के साथ चालू है। आप पासवर्ड के साथ हर साइन-इन की पुष्टि कोड या अपनी कुंजी से करते हैं।",
+    account_security_hide_title: "सुरक्षा स्कोर छिपाएं?",
+    account_security_hide_message:
+      "सुरक्षा स्कोर अब आपकी सुरक्षा सेटिंग्स में नहीं दिखेगा।",
   },
   mail: {
     image_size_prompt_title: "क्या इस संदेश की इमेज का आकार कम करें?",
@@ -9990,6 +9998,8 @@ export const hi = {
     last_updated: "आखिरी बार अपडेट किया गया: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "इस डिवाइस की पुष्टि करें",
+    link_device_enter_code:
+      "जिस ऐप को आप लिंक कर रहे हैं, उसमें दिख रहा लिंकिंग कोड डालें।",
   },
   errors: {
     crypto_module_unavailable:
@@ -12462,5 +12472,58 @@ export const hi = {
       "बहुत ज़्यादा कोशिशें हो गईं। 15 मिनट रुकें, फिर अपना रेस्क्यू कोड दोबारा डालें।",
     sign_in_where_to_approve:
       "अनुरोध आपके स्वीकृत डिवाइस, जैसे आपके फ़ोन, पर Aster Mail में दिखता है। इसे स्वीकृत करने के लिए वहाँ Aster Mail खोलें। अगर आप अभी उसी फ़ोन पर हैं, तो इसे स्वीकृत करने के लिए Aster Mail पर जाएँ, फिर यहाँ वापस आएँ।",
+  },
+  plan_pricing: {
+    title: "सभी Aster सेवाओं के लिए एक प्लान",
+    subtitle:
+      "हर प्लान में एंड-टू-एंड एन्क्रिप्टेड मेल और कैलेंडर शामिल है, और हर सशुल्क प्लान के साथ 30 दिन की पैसा-वापसी गारंटी मिलती है।",
+    tabs_label: "प्लान का प्रकार",
+    tab_personal: "Aster व्यक्तिगत",
+    tab_family: "Aster Family",
+    billing_label: "बिलिंग अवधि",
+    monthly: "मासिक",
+    annual: "सालाना",
+    save_note: "सालाना भुगतान पर {{ percent }}% तक बचाएं",
+    most_popular: "सबसे लोकप्रिय",
+    free_no_card: "हमेशा के लिए मुफ़्त। कार्ड की ज़रूरत नहीं।",
+    per_month_annual: "प्रति माह, सालाना {{ amount }} का बिल",
+    per_month_monthly: "प्रति माह, हर महीने बिल",
+    save_per_year: "आप साल में {{ amount }} बचाते हैं",
+    save_if_annual: "सालाना बिलिंग पर {{ amount }} बचाएं",
+    cta_free: "मुफ़्त शुरू करें",
+    cta_plan: "{{ plan }} लें",
+    card_guarantee: "30 दिन की पैसा-वापसी गारंटी",
+    apps_label: "शामिल ऐप",
+    list_first: "{{ plan }} में शामिल है:",
+    list_next: "{{ plan }} की हर चीज़, और साथ में:",
+    up_to: "{{ number }} तक",
+    unlimited: "असीमित",
+    storage: "एन्क्रिप्टेड स्टोरेज",
+    shared_storage: "साझा स्टोरेज",
+    accounts: "अलग-अलग खाते",
+    alias_one: "ईमेल उपनाम",
+    aliases: "ईमेल उपनाम",
+    domain_one: "कस्टम डोमेन",
+    domains: "कस्टम डोमेन",
+    external_account_one: "कनेक्ट किया हुआ मेल खाता",
+    external_accounts: "कनेक्ट किए हुए मेल खाते",
+    folders: "फ़ोल्डर, लेबल और मेल नियम",
+    attachments: "अटैचमेंट",
+    calendar_one_booking: "कैलेंडर और 1 बुकिंग पेज",
+    calendar_bookings: "कैलेंडर और {{ booking }} बुकिंग पेज",
+    privacy: "एंड-टू-एंड एन्क्रिप्शन और ट्रैकर ब्लॉकिंग",
+    bridge: "अपना Aster ईमेल दूसरे मेल ऐप में इस्तेमाल करें",
+    vanguard: "Aster Vanguard ऐप लॉक और Lockdown Mode",
+    display_address: "डोमेन या एलियास मुख्य पते के तौर पर",
+    family_aliases: "साझा परिवार एलियास",
+    notes_line:
+      "कीमतें अमेरिकी डॉलर में हैं। आपके पहले सशुल्क प्लान के साथ 30 दिन की पैसा-वापसी गारंटी मिलती है, और आप कभी भी रद्द कर सकते हैं।",
+    compare_all: "सभी सुविधाओं की तुलना करें",
+    discounts_line:
+      "सत्यापन के बाद छात्रों और पत्रकारों को Star, Nova और Supernova पर 12 महीने तक 30% की छूट मिलती है।",
+    discounts_link: "देखें कि आप पात्र हैं या नहीं",
+    shared_line:
+      "प्लान साझा करने के लिए, दो लोगों के लिए Duo या छह लोगों तक के लिए Family चुनें।",
+    shared_link: "Duo और Family की तुलना करें",
   },
 };

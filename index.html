@@ -103,6 +103,19 @@
       html.light .boot_lockup {
         background-image: url("/aster_calendar_boot_light.webp");
       }
+      .boot_day {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .boot_day text {
+        fill: #ffffff;
+        font-family:
+          "Google Sans Flex", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        font-kerning: none;
+        font-weight: 600;
+      }
       .boot_spinner {
         display: block;
         width: 36px;
@@ -452,7 +465,11 @@
   <body>
     <div id="initial-loader" aria-busy="true" data-boot-state="">
       <div class="boot_center" aria-live="polite">
-        <span aria-label="Aster Calendar" class="boot_lockup" role="img"></span>
+        <span aria-label="Aster Calendar" class="boot_lockup" role="img">
+          <svg aria-hidden="true" class="boot_day" viewBox="0 0 3176 467">
+            <text text-anchor="middle" x="319.5"></text>
+          </svg>
+        </span>
         <div
           aria-label="Loading"
           class="boot_spinner"

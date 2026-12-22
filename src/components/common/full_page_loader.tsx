@@ -96,6 +96,7 @@ function build_labels(
 export function FullPageLoader() {
   const { t } = use_i18n();
   const labels = build_labels(t);
+  const day = String(new Date().getDate());
   const [static_present, set_static_present] = useState(
     () => !!document.getElementById("initial-loader"),
   );
@@ -166,7 +167,18 @@ export function FullPageLoader() {
           aria-label={t("auth.aster_calendar")}
           className="boot_lockup"
           role="img"
-        />
+        >
+          <svg aria-hidden="true" className="boot_day" viewBox="0 0 3176 467">
+            <text
+              fontSize={day.length > 1 ? 228 : 250}
+              textAnchor="middle"
+              x={319.5}
+              y={day.length > 1 ? 396 : 404}
+            >
+              {day}
+            </text>
+          </svg>
+        </span>
         <div
           aria-label={labels.loading}
           className="boot_spinner"

@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { StatusAlert } from "@/components/ui/status_alert";
 import type {
   GuardRescueError,
   GuardSignInState,
@@ -369,14 +370,11 @@ export function GuardWaitingScreen({
           {t("guard.sign_in_match_number")}
         </p>
         {state.phase === "paused" && (
-          <p
-            className="rounded-xl bg-red-500/10 px-3 py-2 text-center text-sm text-red-600 dark:text-red-400"
-            role="alert"
-          >
+          <StatusAlert tone="error">
             {paused_until
               ? t("guard.sign_in_paused_until", { time: paused_until })
               : t("guard.sign_in_paused")}
-          </p>
+          </StatusAlert>
         )}
         {state.phase === "completing" && (
           <p className="text-sm text-center text-txt-muted" role="status">

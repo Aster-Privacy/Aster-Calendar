@@ -46,6 +46,7 @@ import {
   family_row_icon,
 } from "./family_section/family_ui";
 
+import { StatusAlert } from "@/components/ui/status_alert";
 import { apply_input_transform } from "@/utils/input_transform";
 import { show_toast } from "@/components/toast/simple_toast";
 import { ButtonSpinner } from "@/components/ui/spinner";
@@ -805,18 +806,10 @@ export function SharedMailboxesTab({
                   <>
                     {mailbox.rotation_required && mailbox.my_grant && (
                       <div className="px-4 pb-3">
-                        <div
-                          className="flex flex-col gap-3 rounded-[var(--aster-radius-field)] p-4 sm:flex-row sm:items-center"
-                          style={{
-                            backgroundColor:
-                              "color-mix(in srgb, var(--color-warning) 10%, transparent)",
-                          }}
-                        >
-                          <p className="min-w-0 flex-1 text-[13px] leading-5 text-txt-secondary">
-                            {t("shared_mailboxes.rotation_explainer")}
-                          </p>
+                        <StatusAlert tone="warning">
+                          <p>{t("shared_mailboxes.rotation_explainer")}</p>
                           <PillButton
-                            className="flex-shrink-0 self-start sm:self-auto"
+                            className="mt-2.5"
                             disabled={is_busy}
                             leading={
                               is_busy ? (
@@ -831,7 +824,7 @@ export function SharedMailboxesTab({
                           >
                             {t("shared_mailboxes.rotate")}
                           </PillButton>
-                        </div>
+                        </StatusAlert>
                       </div>
                     )}
 

@@ -28,12 +28,16 @@ import { use_preferences } from "@/contexts/preferences_context";
 export type StorageFormat = "aster" | "ipfs";
 
 export function use_storage_format() {
-  const { preferences, update_preference } = use_preferences();
+  const { preferences, update_preference, has_loaded_from_server } =
+    use_preferences();
   const { t } = use_i18n();
   const has_synced = useRef(false);
+  const current_format = useRef(preferences.storage_format);
+
+  current_format.current = preferences.storage_format;
 
   useEffect(() => {
-    if (has_synced.current) return;
+    if (!has_loaded_from_server || has_synced.current) return;
 
     has_synced.current = true;
 
@@ -50,13 +54,15 @@ export function use_storage_format() {
         ? "ipfs"
         : "aster";
 
+      if (server_format === current_format.current) return;
+
       update_preference("storage_format", server_format, true);
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [update_preference]);
+  }, [has_loaded_from_server, update_preference]);
 
   const handle_storage_format_change = async (format: StorageFormat) => {
     const previous = preferences.storage_format;

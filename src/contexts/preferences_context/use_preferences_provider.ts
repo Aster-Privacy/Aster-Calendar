@@ -111,6 +111,7 @@ export function use_preferences_provider() {
     preferences_ref,
     pending_keys_ref,
     has_loaded_ref,
+    is_load_pending_ref,
     fallback_base_ref,
     server_base_ref,
     debounce_timer,
@@ -218,6 +219,8 @@ export function use_preferences_provider() {
 
         cache_preferences_locally(applied);
 
+        if (latest_prefs_ref.current) latest_prefs_ref.current = applied;
+
         if (!preferences_equal(applied, preferences_ref.current)) {
           preferences_ref.current = applied;
           set_preferences(applied);
@@ -262,14 +265,27 @@ export function use_preferences_provider() {
       save_retry_timer.current = null;
     }
 
+    if (!has_loaded_ref.current && !is_load_pending_ref.current) {
+      await reload_preferences(true);
+    }
+
     await flush_save();
-  }, [flush_save, vault_ref, debounce_timer, save_retry_timer]);
+  }, [
+    flush_save,
+    reload_preferences,
+    vault_ref,
+    has_loaded_ref,
+    is_load_pending_ref,
+    debounce_timer,
+    save_retry_timer,
+  ]);
 
   const vault_identity = vault?.identity_key ?? null;
   const loaded_identity_ref = useRef<string | null>(null);
 
   useEffect(() => {
     if (!vault_identity || is_completing_registration) {
+      is_load_pending_ref.current = false;
       set_has_loaded_from_server(false);
       set_is_loading(false);
 
@@ -297,6 +313,7 @@ export function use_preferences_provider() {
     latest_prefs_ref.current = null;
     pending_keys_ref.current.clear();
     has_loaded_ref.current = false;
+    is_load_pending_ref.current = true;
     fallback_base_ref.current = null;
     server_base_ref.current = null;
     server_blob_unusable_ref.current = false;
@@ -445,6 +462,15 @@ export function use_preferences_provider() {
         set_has_loaded_from_server(response.loaded_from_server);
       } finally {
         set_is_loading(false);
+
+        if (!cancelled) {
+          is_load_pending_ref.current = false;
+
+          if (latest_prefs_ref.current && debounce_timer.current === null) {
+            latest_prefs_ref.current = preferences_ref.current;
+            void flush_save();
+          }
+        }
       }
     })();
 

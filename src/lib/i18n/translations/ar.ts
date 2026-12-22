@@ -8769,6 +8769,14 @@ export const ar = {
       "تم استخدام {{used}} من {{max}} مقعدًا · {{count}} مقاعد متاحة",
     feedback_support_notice:
       "هذا النموذج مخصص للملاحظات والأفكار والإبلاغ عن الأخطاء. للأسئلة أو للمساعدة في حسابك، راسل فريق الدعم على {{ email }} بدلاً من ذلك.",
+    passkeys_open_in_browser: "فتح في المتصفح",
+    two_step_verification_security_key_description:
+      "مفعّل باستخدام مفتاح أمان أو مفتاح مرور. تؤكد كل عملية تسجيل دخول بمفتاحك بالإضافة إلى كلمة المرور.",
+    two_step_verification_both_description:
+      "مفعّل باستخدام تطبيق مصادقة ومفتاح أمان. تؤكد كل عملية تسجيل دخول برمز أو بمفتاحك بالإضافة إلى كلمة المرور.",
+    account_security_hide_title: "هل تريد إخفاء درجة الأمان؟",
+    account_security_hide_message:
+      "لن تظهر درجة الأمان بعد الآن في إعدادات الأمان.",
   },
   mail: {
     param_removed_from_n_links_many: "تمت إزالة {{param}} من {{count}} روابط",
@@ -10262,6 +10270,7 @@ export const ar = {
     last_updated: "آخر تحديث: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "التحقق من هذا الجهاز",
+    link_device_enter_code: "أدخل رمز الربط المعروض في التطبيق الذي تربطه.",
   },
   errors: {
     crypto_module_unavailable:
@@ -12756,5 +12765,58 @@ export const ar = {
       "محاولات كثيرة جدًا. انتظر 15 دقيقة ثم أدخل رمز الإنقاذ مرة أخرى.",
     sign_in_where_to_approve:
       "يظهر الطلب في Aster Mail على أجهزتك المعتمدة، مثل هاتفك. افتح Aster Mail هناك لاعتماده. إذا كنت تستخدم هذا الهاتف الآن، فانتقل إلى Aster Mail لاعتماده، ثم عد إلى هنا.",
+  },
+  plan_pricing: {
+    title: "خطة واحدة لجميع خدمات Aster",
+    subtitle:
+      "تشمل كل خطة بريداً وتقويماً مشفّرين من طرف إلى طرف، وتأتي كل خطة مدفوعة مع ضمان استرداد الأموال لمدة 30 يوماً.",
+    tabs_label: "نوع الخطة",
+    tab_personal: "Aster للأفراد",
+    tab_family: "Aster Family",
+    billing_label: "فترة الفوترة",
+    monthly: "شهرياً",
+    annual: "سنوياً",
+    save_note: "وفّر حتى {{ percent }}% عند الدفع سنوياً",
+    most_popular: "الأكثر شعبية",
+    free_no_card: "مجاني للأبد. بلا بطاقة.",
+    per_month_annual: "شهرياً، بفاتورة سنوية قدرها {{ amount }}",
+    per_month_monthly: "شهرياً، بفاتورة شهرية",
+    save_per_year: "توفّر {{ amount }} سنوياً",
+    save_if_annual: "وفّر {{ amount }} مع الفوترة السنوية",
+    cta_free: "ابدأ مجاناً",
+    cta_plan: "احصل على {{ plan }}",
+    card_guarantee: "ضمان استرداد الأموال لمدة 30 يوماً",
+    apps_label: "التطبيقات المشمولة",
+    list_first: "تشمل {{ plan }}:",
+    list_next: "كل ما في {{ plan }}، إضافةً إلى:",
+    up_to: "حتى {{ number }}",
+    unlimited: "غير محدود",
+    storage: "مساحة تخزين مشفّرة",
+    shared_storage: "مساحة تخزين مشتركة",
+    accounts: "حسابات منفصلة",
+    alias_one: "اسم مستعار للبريد",
+    aliases: "أسماء مستعارة للبريد",
+    domain_one: "نطاق مخصص",
+    domains: "نطاقات مخصصة",
+    external_account_one: "حساب بريد مرتبط",
+    external_accounts: "حسابات بريد مرتبطة",
+    folders: "مجلدات ووسوم وقواعد بريد",
+    attachments: "مرفقات",
+    calendar_one_booking: "تقاويم وصفحة حجز واحدة",
+    calendar_bookings: "تقاويم و{{ booking }} صفحات حجز",
+    privacy: "تشفير من طرف إلى طرف وحظر أدوات التتبع",
+    bridge: "استخدم بريدك على Aster في تطبيقات بريد أخرى",
+    vanguard: "قفل التطبيق Aster Vanguard ووضع Lockdown Mode",
+    display_address: "نطاق أو اسم مستعار كعنوان أساسي",
+    family_aliases: "أسماء مستعارة عائلية مشتركة",
+    notes_line:
+      "الأسعار بالدولار الأمريكي. تأتي أول خطة مدفوعة لك مع ضمان استرداد الأموال لمدة 30 يوماً، ويمكنك الإلغاء في أي وقت.",
+    compare_all: "قارن كل الميزات",
+    discounts_line:
+      "يحصل الطلاب والصحفيون على خصم 30% على Star وNova وSupernova لمدة 12 شهراً بعد التحقق.",
+    discounts_link: "تحقق من أهليتك",
+    shared_line:
+      "لمشاركة خطة، اختر Duo لشخصين أو Family لما يصل إلى ستة أشخاص.",
+    shared_link: "قارن بين Duo وFamily",
   },
 };

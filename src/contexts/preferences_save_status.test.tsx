@@ -31,6 +31,7 @@ import {
 import { SettingsSaveIndicator } from "@/components/settings/settings_save_indicator";
 import {
   DEFAULT_PREFERENCES,
+  get_preferences,
   type UserPreferences,
 } from "@/services/api/preferences";
 
@@ -286,5 +287,63 @@ describe("preference save status does not re-render preference readers", () => {
 
     expect(probe().dataset.status).toBe("idle");
     expect(indicator_text()).toBe("");
+  });
+
+  const render_with_status = async () => {
+    root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <PreferencesProvider>
+          <Rows />
+          <StatusProbe />
+        </PreferencesProvider>,
+      );
+    });
+  };
+  const status = () =>
+    (container.querySelector("i") as HTMLElement).dataset.status;
+
+  it("holds a change made while settings load and saves it afterward", async () => {
+    let finish_load: () => void = () => undefined;
+
+    vi.mocked(get_preferences).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish_load = () =>
+            resolve({ data: DEFAULT_PREFERENCES, loaded_from_server: true });
+        }),
+    );
+    await render_with_status();
+
+    await act(async () => {
+      update_preference("storage_format", "ipfs", true);
+    });
+    await settle(5000);
+
+    expect(status()).toBe("pending");
+    expect(pending_saves).toHaveLength(0);
+
+    await act(async () => finish_load());
+    await settle(1000);
+    await finish_save();
+
+    expect(status()).toBe("saved");
+  });
+
+  it("reports a held change when settings never load", async () => {
+    vi.mocked(get_preferences).mockResolvedValue({
+      data: DEFAULT_PREFERENCES,
+      loaded_from_server: false,
+    });
+    await render_with_status();
+
+    await act(async () => {
+      update_preference("storage_format", "ipfs", true);
+    });
+    await settle(1000);
+    expect(status()).toBe("pending");
+
+    await settle(60000);
+    expect(status()).toBe("error");
   });
 });

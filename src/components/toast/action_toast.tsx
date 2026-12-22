@@ -303,9 +303,8 @@ export function ActionToast({ position }: ActionToastProps) {
             }`}
             style={{
               minWidth: toast.progress
-                ? "min(300px, calc(100vw - 32px))"
+                ? "min(300px, var(--aster-toast-max-width))"
                 : undefined,
-              maxWidth: "min(480px, calc(100vw - 32px))",
             }}
           >
             <div className="flex items-center gap-2">
@@ -313,12 +312,9 @@ export function ActionToast({ position }: ActionToastProps) {
                 {get_icon_for_action(toast.action_type)}
               </span>
               <span
-                className={`min-w-0 text-[13px] font-medium leading-snug text-txt-primary ${
-                  toast.progress
-                    ? "flex-1 truncate"
-                    : "line-clamp-2 break-words"
+                className={`min-w-0 text-[13px] font-medium leading-snug text-txt-primary text-pretty [overflow-wrap:anywhere] ${
+                  toast.progress ? "flex-1" : ""
                 }`}
-                title={toast.progress ? undefined : toast.message}
               >
                 {toast.message}
               </span>

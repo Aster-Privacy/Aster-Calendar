@@ -232,6 +232,32 @@ describe("session renewal", () => {
     expect(h.failures).toBe(1);
   });
 
+  it("keeps trying without a failure while Mail cannot answer", async () => {
+    let reachable = false;
+    const renew = vi.fn(async () => {
+      if (!reachable) throw new Error("unreachable");
+
+      return token_expiring_at(START + TTL_MS * 4, "later");
+    });
+    const h = harness(renew);
+    const renewal = create_session_renewal(
+      h.deps,
+      FINDLEY_ID,
+      token_expiring_at(START + TTL_MS, "first"),
+    );
+
+    await expect(renewal.renew_now()).resolves.toBeNull();
+    expect(h.failures).toBe(0);
+
+    reachable = true;
+    await h.advance(10_000);
+
+    expect(renew).toHaveBeenCalledTimes(2);
+    expect(h.failures).toBe(0);
+    expect(h.applied).toEqual([token_expiring_at(START + TTL_MS * 4, "later")]);
+    renewal.stop();
+  });
+
   it("never applies a token once Calendar switched to another account", async () => {
     let release: (token: string) => void = () => undefined;
     const renew = vi.fn(

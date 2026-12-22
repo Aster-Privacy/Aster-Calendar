@@ -268,7 +268,7 @@ export function DesktopPairGate({ children }: { children: React.ReactNode }) {
   return (
     <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
       <div className="min-h-full flex items-center justify-center px-4 py-8">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={gate_state}
             animate="animate"
