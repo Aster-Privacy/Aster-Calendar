@@ -83,6 +83,7 @@ import {
 } from "@/services/api/preferences";
 import { calendar_store_fully_v3 } from "@/services/calendar/blob_migration";
 import { calendar_sync_engine } from "@/services/calendar/sync_engine";
+import { track_calendar_refresh } from "@/services/calendar_refresh";
 import {
   calendar_write_key,
   set_calendar_v3_floor,
@@ -311,7 +312,8 @@ export function use_calendar_state() {
   const custom_view_days = clamp_custom_view_days(
     preferences.calendar_custom_view_days ?? 4,
   );
-  const schedule_custom_start = preferences.calendar_schedule_custom_start ?? "";
+  const schedule_custom_start =
+    preferences.calendar_schedule_custom_start ?? "";
   const schedule_custom_end = preferences.calendar_schedule_custom_end ?? "";
   const { is_phone } = use_calendar_breakpoint();
   const schedule_range = resolve_visible_schedule_range(
@@ -340,9 +342,7 @@ export function use_calendar_state() {
   const [trashed_events, set_trashed_events] = useState<
     DecryptedCalendarEvent[]
   >([]);
-  const [server_calendars, set_calendars] = useState<DecryptedCalendar[]>(
-    [],
-  );
+  const [server_calendars, set_calendars] = useState<DecryptedCalendar[]>([]);
   const local_visibility = use_local_calendar_visibility({
     calendars: server_calendars,
     subscriptions: preferences.calendar_ics_subscriptions ?? [],
@@ -1064,7 +1064,10 @@ export function use_calendar_state() {
     }
 
     set_subscription_events(
-      cached_subscription_events(ics_subscriptions, subscription_cache_ref.current),
+      cached_subscription_events(
+        ics_subscriptions,
+        subscription_cache_ref.current,
+      ),
     );
 
     if (feeds_paused) return;
@@ -1185,7 +1188,13 @@ export function use_calendar_state() {
   }, [subscriptions_key, feeds_paused]);
 
   const refresh_subscriptions = useCallback(async () => {
-    await refresh_subscriptions_ref.current?.();
+    const refresh = refresh_subscriptions_ref.current;
+
+    if (!refresh) {
+      return;
+    }
+
+    await track_calendar_refresh(refresh);
   }, []);
 
   const displayed_subscriptions = useMemo(
@@ -1224,14 +1233,12 @@ export function use_calendar_state() {
     return shift_events_to_view(
       expand_events(colored_subscription_events, real_start, real_end, {
         candidate_budget: SUBSCRIPTION_EXPANSION_BUDGET,
-      }).filter(
-        (event) => {
-          const start = new Date(event.starts_at).getTime();
-          const end = new Date(event.ends_at).getTime();
+      }).filter((event) => {
+        const start = new Date(event.starts_at).getTime();
+        const end = new Date(event.ends_at).getTime();
 
-          return !Number.isNaN(start) && end >= from && start <= to;
-        },
-      ),
+        return !Number.isNaN(start) && end >= from && start <= to;
+      }),
       view_zone,
     );
   }, [colored_subscription_events, range_start, range_end, view_zone]);
@@ -1381,41 +1388,43 @@ export function use_calendar_state() {
         return [];
       }
 
-      return holidays_in_range(region, range_start, range_end).map((holiday) => {
-        const day_start = start_of_day(holiday.date);
-        const day_end = end_of_day(holiday.date);
+      return holidays_in_range(region, range_start, range_end).map(
+        (holiday) => {
+          const day_start = start_of_day(holiday.date);
+          const day_end = end_of_day(holiday.date);
 
-        return {
-          attendees: [],
-          availability: "free",
-          calendar_id: holiday_calendar_id(region),
-          color: HOLIDAY_COLOR,
-          conference_url: "",
-          created_at: day_start.toISOString(),
-          description: "",
-          ends_at: day_end.toISOString(),
-          event_kind: "default",
-          guests_can_invite: false,
-          guests_can_modify: false,
-          guests_can_see_guests: false,
-          id: `${HOLIDAY_EVENT_PREFIX}${region}-${day_start.toISOString().slice(0, 10)}-${holiday.title}`,
-          is_all_day: true,
-          is_completed: false,
-          location: "",
-          occurrence_start: null,
-          recurrence: null,
-          recurrence_exceptions: [],
-          recurrence_master_id: null,
-          reminder_minutes: null,
-          starts_at: day_start.toISOString(),
-          status: "confirmed",
-          tags: [],
-          title: holiday.title,
-          updated_at: day_start.toISOString(),
-          visibility: "default",
-          working_location: null,
-        } as DecryptedCalendarEvent;
-      });
+          return {
+            attendees: [],
+            availability: "free",
+            calendar_id: holiday_calendar_id(region),
+            color: HOLIDAY_COLOR,
+            conference_url: "",
+            created_at: day_start.toISOString(),
+            description: "",
+            ends_at: day_end.toISOString(),
+            event_kind: "default",
+            guests_can_invite: false,
+            guests_can_modify: false,
+            guests_can_see_guests: false,
+            id: `${HOLIDAY_EVENT_PREFIX}${region}-${day_start.toISOString().slice(0, 10)}-${holiday.title}`,
+            is_all_day: true,
+            is_completed: false,
+            location: "",
+            occurrence_start: null,
+            recurrence: null,
+            recurrence_exceptions: [],
+            recurrence_master_id: null,
+            reminder_minutes: null,
+            starts_at: day_start.toISOString(),
+            status: "confirmed",
+            tags: [],
+            title: holiday.title,
+            updated_at: day_start.toISOString(),
+            visibility: "default",
+            working_location: null,
+          } as DecryptedCalendarEvent;
+        },
+      );
     });
   }, [holiday_calendars, visibility, range_start, range_end]);
 

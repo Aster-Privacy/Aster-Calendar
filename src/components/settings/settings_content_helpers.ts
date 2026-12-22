@@ -34,7 +34,7 @@ import {
   CalendarDaysIcon,
   ClockIcon,
   Squares2X2Icon,
-} from "@heroicons/react/24/outline";
+} from "@/components/icons/theme_icons";
 
 import {
   read_last_settings_section,
@@ -427,8 +427,7 @@ export function get_nav_items(
       id: "feedback",
       label: t("common.help"),
       icon: ChatBubbleBottomCenterTextIcon,
-      description:
-        "Report bugs, request features, and check for app updates",
+      description: "Report bugs, request features, and check for app updates",
       keywords: [
         "feedback",
         "report bug",

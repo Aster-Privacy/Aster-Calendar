@@ -21,6 +21,7 @@
 import { useNavigate } from "react-router-dom";
 import { Button } from "@aster/ui";
 
+import calendar_icon from "@/assets/app_icons/calendar.png?inline";
 import { use_i18n } from "@/lib/i18n/context";
 
 export default function NotFoundPage() {
@@ -28,19 +29,24 @@ export default function NotFoundPage() {
   const { t } = use_i18n();
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6 text-center bg-surf-secondary">
-      <div
-        className="text-7xl font-extrabold tracking-tighter mb-3 select-none"
-        style={{ color: "var(--accent-color, #3b82f6)" }}
-      >
-        404
-      </div>
-      <div className="text-sm mb-8 text-txt-muted max-w-xs">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-surf-secondary px-6 text-center">
+      <img
+        alt={t("common.app_name")}
+        className="mb-5 h-14 w-14"
+        draggable={false}
+        src={calendar_icon}
+      />
+      <h1 className="text-xl font-semibold text-txt-primary">404</h1>
+      <p className="mb-6 mt-2 max-w-xs text-sm text-txt-secondary">
         {t("errors.not_found")}
-      </div>
-      <Button size="md" variant="depth" onClick={() => navigate("/")}>
+      </p>
+      <Button
+        size="md"
+        variant="depth"
+        onClick={() => navigate("/", { replace: true })}
+      >
         {t("common.go_back")}
       </Button>
-    </div>
+    </main>
   );
 }

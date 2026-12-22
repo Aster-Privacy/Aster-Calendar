@@ -19,11 +19,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  ChevronDownIcon,
-  InformationCircleIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+import { ChevronDownIcon } from "@heroicons/react/16/solid";
+import { XMarkIcon } from "@heroicons/react/20/solid";
+import { InformationCircleIcon } from "@heroicons/react/24/solid";
 
 import { Button } from "@/components/ui/button";
 import { Modal, ModalTitle } from "@/components/ui/modal";
@@ -319,7 +317,9 @@ export function SpecialOfferModal() {
           {
             id: term_id,
             label: t(
-              is_yearly ? "settings.billing_yearly" : "settings.billing_monthly",
+              is_yearly
+                ? "settings.billing_yearly"
+                : "settings.billing_monthly",
             ),
             per_month_cents: Math.round(
               pricing.list_cents / special_offer_interval_months(interval),

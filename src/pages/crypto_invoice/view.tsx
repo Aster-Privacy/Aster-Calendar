@@ -30,7 +30,7 @@ import {
   LockClosedIcon,
   QrCodeIcon,
   WalletIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { measure_clock_skew, write_to_clipboard } from "./clipboard";
 import {

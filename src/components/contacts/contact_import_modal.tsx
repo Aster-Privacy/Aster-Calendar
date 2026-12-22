@@ -31,16 +31,18 @@ import {
   useId,
 } from "react";
 import {
-  XMarkIcon,
-  ArrowUpTrayIcon,
-  CheckCircleIcon,
-  ExclamationTriangleIcon,
   ArrowRightIcon,
-  ArrowLeftIcon,
+  CheckCircleIcon,
   MagnifyingGlassIcon,
   UserGroupIcon,
+  XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { CheckIcon } from "@heroicons/react/24/solid";
+import {
+  ArrowLeftIcon,
+  ArrowUpTrayIcon,
+  CheckIcon,
+  ExclamationTriangleIcon,
+} from "@heroicons/react/24/solid";
 
 import { Button } from "@/components/ui/button";
 import { ContactAvatar } from "@/components/common/contacts/contact_avatar";

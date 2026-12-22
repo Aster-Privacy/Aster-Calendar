@@ -32,7 +32,7 @@ import {
   ShieldExclamationIcon,
   TagIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 import {
   IslandRow,
   IslandSection,

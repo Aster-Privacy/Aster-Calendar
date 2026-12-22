@@ -37,11 +37,10 @@ import {
 import { createPortal } from "react-dom";
 import {
   XMarkIcon,
-  ArrowLeftIcon,
   ArrowUturnLeftIcon,
   MagnifyingGlassIcon,
-  ChevronRightIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/20/solid";
+import { ArrowLeftIcon, ChevronRightIcon } from "@heroicons/react/16/solid";
 import { Button, Input } from "@aster/ui";
 
 import { StorageSection } from "./settings_lazy_sections";
@@ -51,22 +50,21 @@ import {
   set_persisted_section,
 } from "./settings_content_helpers";
 import { use_settings_content } from "./use_settings_content";
+import {
+  SETTINGS_COLUMN_CLASS,
+  SETTINGS_MOBILE_NAV_ICON_CLASS,
+  SETTINGS_NAV_ICON_CLASS,
+  SETTINGS_PAGE_TITLE_CLASS,
+} from "./settings_shell_parts";
 
 import { SearchRegistryProvider } from "@/components/settings/search_context";
 import { AccountSection } from "@/components/settings/account_section";
-import {
-  AppearanceGroupSection,
-} from "@/components/settings/appearance_group_section";
-import {
-  SecurityGroupSection,
-} from "@/components/settings/security_group_section";
-import {
-  BillingGroupSection,
-} from "@/components/settings/billing_group_section";
+import { AppearanceGroupSection } from "@/components/settings/appearance_group_section";
+import { SecurityGroupSection } from "@/components/settings/security_group_section";
+import { BillingGroupSection } from "@/components/settings/billing_group_section";
 import { prefetch_billing_data } from "@/components/settings/billing_section";
-import {
-  prefetch_family_data,
-} from "@/components/settings/billing/family_section/family_cache";
+import { prefetch_family_data } from "@/components/settings/billing/family_section/family_cache";
+import { nav_icon } from "@/lib/nav_icon_pairs";
 import { use_auth } from "@/contexts/auth_context";
 import { HelpGroupSection } from "@/components/settings/help_group_section";
 import {
@@ -78,9 +76,7 @@ import {
 } from "@/components/settings/calendar_settings_section";
 import { ReferralTab } from "@/components/settings/referral_tab";
 import { SettingsSkeleton } from "@/components/settings/settings_skeleton";
-import {
-  SettingsSaveIndicator,
-} from "@/components/settings/settings_save_indicator";
+import { SettingsSaveIndicator } from "@/components/settings/settings_save_indicator";
 import { SettingsCacheProvider } from "@/contexts/settings_cache_context";
 import { is_onion_host } from "@/lib/onion_host";
 import {
@@ -89,6 +85,7 @@ import {
 } from "@/components/calendar/up_next_card";
 import { is_desktop_runtime } from "@/services/updates/updater";
 import { is_composing } from "@/utils/ime";
+import { SearchField } from "@/components/ui/search_field";
 
 export type { SettingsSection } from "./settings_content_helpers";
 
@@ -171,11 +168,7 @@ function SettingsContentInner(props: SettingsContentProps) {
 
         return <ReferralTab />;
       case "feedback":
-        return (
-          <HelpGroupSection
-            show_updates={is_desktop_runtime()}
-          />
-        );
+        return <HelpGroupSection show_updates={is_desktop_runtime()} />;
       case "calendar_views":
         return <CalendarViewsSection />;
       case "calendar_events":
@@ -214,10 +207,12 @@ function SettingsContentInner(props: SettingsContentProps) {
 
   const render_nav_item = (item: NavItem) => {
     const is_selected = section === item.id;
+    const NavGlyph = nav_icon(item.icon, is_selected);
 
     return (
       <button
         key={item.id}
+        aria-current={is_selected ? "page" : undefined}
         ref={(el) => {
           nav_item_refs.current[item.id] = el;
         }}
@@ -227,8 +222,8 @@ function SettingsContentInner(props: SettingsContentProps) {
         }}
         onClick={() => handle_desktop_nav_click(item.id)}
       >
-        <item.icon
-          className="w-[17px] h-[17px] flex-shrink-0"
+        <NavGlyph
+          className={SETTINGS_NAV_ICON_CLASS}
           style={{ transform: "translateZ(0)" }}
         />
         <span className="truncate">{item.label}</span>
@@ -237,6 +232,8 @@ function SettingsContentInner(props: SettingsContentProps) {
   };
 
   const render_mobile_nav_item = (item: NavItem) => {
+    const RowGlyph = nav_icon(item.icon, true);
+
     return (
       <button
         key={item.id}
@@ -249,7 +246,7 @@ function SettingsContentInner(props: SettingsContentProps) {
           on_section_change(item.id);
         }}
       >
-        <item.icon className="w-5 h-5 flex-shrink-0 text-txt-secondary" />
+        <RowGlyph className={SETTINGS_MOBILE_NAV_ICON_CLASS} />
         <span>{item.label}</span>
       </button>
     );
@@ -268,7 +265,7 @@ function SettingsContentInner(props: SettingsContentProps) {
     <div key={group.id}>
       <div
         className={
-          "text-[11px] font-semibold uppercase tracking-wider px-4 py-3 text-txt-muted" +
+          "text-[12px] font-semibold px-4 py-3 text-txt-muted" +
           (index === 0 ? "" : " mt-2")
         }
       >
@@ -388,33 +385,16 @@ function SettingsContentInner(props: SettingsContentProps) {
       ? null
       : createPortal(
           <div ref={search_field_ref} className="relative w-full max-w-[620px]">
-            <MagnifyingGlassIcon
-              className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5"
-              style={{ color: "var(--icon-muted)" }}
-            />
-            <input
-              autoComplete="off"
-              className="aster_search_field w-full h-10 ps-11 pe-4 rounded-full border-0 text-sm truncate text-txt-primary placeholder:text-[var(--text-secondary)] outline-none focus:outline-none focus:ring-0"
+            <SearchField
+              className="aster_search_field"
               placeholder={t("settings.search_placeholder")}
-              spellCheck={false}
-              type="search"
               value={search_query}
-              onChange={(e) => set_search_query(e.target.value)}
+              on_value_change={set_search_query}
               onClick={() => set_results_dismissed(false)}
               onKeyDown={handle_search_keydown}
             />
-            {search_query.length > 0 && (
-              <button
-                aria-label={t("common.clear")}
-                className="absolute end-3 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-full text-txt-muted transition-colors hover:bg-surf-hover hover:text-txt-primary"
-                type="button"
-                onClick={() => set_search_query("")}
-              >
-                <XMarkIcon className="h-4 w-4" />
-              </button>
-            )}
             {is_searching && results_open && (
-              <div className="aster_search_field absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 w-full max-w-[620px] rounded-2xl z-50 p-1.5 shadow-lg">
+              <div className="bg-[var(--aster-floating-bg)] absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 w-full max-w-[620px] rounded-2xl z-50 p-1.5 shadow-lg">
                 <div className="max-h-80 overflow-y-auto">
                   {registry_results.length === 0 ? (
                     <div
@@ -433,7 +413,7 @@ function SettingsContentInner(props: SettingsContentProps) {
                       return (
                         <button
                           key={`${entry.section}-${idx}`}
-                          className={`w-full flex items-center gap-2.5 px-3 py-2 text-start rounded-[10px] transition-colors duration-100 cursor-pointer ${is_active ? "bg-surf-hover" : ""}`}
+                          className={`w-full flex items-center gap-2.5 px-3 py-2 text-start rounded-lg transition-colors duration-100 cursor-pointer ${is_active ? "bg-[var(--aster-floating-hover)]" : ""}`}
                           type="button"
                           onClick={() => open_search_result(entry)}
                           onMouseMove={() => set_active_result_index(idx)}
@@ -495,9 +475,7 @@ function SettingsContentInner(props: SettingsContentProps) {
               onClick={on_close}
             >
               <ArrowLeftIcon className="w-[15px] h-[15px] flex-shrink-0 rtl:-scale-x-100" />
-              <span className="truncate">
-                {t("calendar.back_to_calendar")}
-              </span>
+              <span className="truncate">{t("calendar.back_to_calendar")}</span>
             </Button>
           </div>
         )}
@@ -681,7 +659,40 @@ function SettingsContentInner(props: SettingsContentProps) {
             )}
             <div
               key={section}
-              className={is_popup ? "w-full" : "w-full max-w-[1040px] mx-auto"}
+              data-settings-page={section}
+              onMouseDownCapture={(event) => {
+                if (
+                  event.detail > 1 &&
+                  event.target instanceof Element &&
+                  event.target.closest(
+                    ".aster_island_row:has(.aster_switch), .aster_switch_labeled",
+                  ) &&
+                  !event.target.closest(
+                    "input:not([type=checkbox]), textarea, [contenteditable=true]",
+                  )
+                ) {
+                  event.preventDefault();
+                }
+              }}
+              onKeyDownCapture={(event) => {
+                if (
+                  (event.metaKey ||
+                    event.ctrlKey ||
+                    event.altKey ||
+                    (event.shiftKey && event.key.length === 1)) &&
+                  event.target instanceof Element &&
+                  event.target.closest(
+                    '.aster_select_trigger, [role="listbox"]',
+                  )
+                ) {
+                  event.stopPropagation();
+                }
+              }}
+              className={
+                is_popup
+                  ? "w-full py-4 md:py-6"
+                  : `${SETTINGS_COLUMN_CLASS} py-4 md:py-8`
+              }
               style={
                 is_suspended
                   ? { opacity: 0.4, pointerEvents: "none" }
@@ -728,9 +739,17 @@ function SettingsContentInner(props: SettingsContentProps) {
                       {get_current_section_label()}
                     </span>
                   </nav>
-                  <h1 className="text-[26px] font-bold text-txt-primary">
-                    {get_current_section_label()}
-                  </h1>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h1 className={SETTINGS_PAGE_TITLE_CLASS}>
+                      {get_current_section_label()}
+                    </h1>
+                    {section === "security" && (
+                      <span
+                        id="settings-security-score"
+                        className="flex shrink-0 items-center self-center"
+                      />
+                    )}
+                  </div>
                 </div>
               )}
               {active_section_element}

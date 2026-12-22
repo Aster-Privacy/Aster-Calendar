@@ -21,7 +21,7 @@
 import type { TranslationKey } from "@/lib/i18n";
 
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { ExclamationTriangleIcon } from "@heroicons/react/24/solid";
 import { Checkbox } from "@aster/ui";
 
 import { Button } from "@/components/ui/button";

@@ -33,9 +33,7 @@ import {
   is_activated_plan,
   wait_for_slow_activation,
 } from "@/lib/billing_activation_poll";
-import {
-  CheckoutReturnHandler,
-} from "@/components/common/checkout_return_handler";
+import { CheckoutReturnHandler } from "@/components/common/checkout_return_handler";
 import { request_cache } from "@/services/api/request_cache";
 import { is_tauri_env } from "@/services/api/client/helpers";
 import { open_external } from "@/utils/open_link";
@@ -47,13 +45,9 @@ import {
 import { use_i18n } from "@/lib/i18n/context";
 import { use_auth } from "@/contexts/auth_context";
 import { ProtectedRoute } from "@/components/common/protected_route";
-import {
-  SuspendedAccountGate,
-} from "@/components/common/suspended_account_gate";
+import { SuspendedAccountGate } from "@/components/common/suspended_account_gate";
 import { Family2faDialog } from "@/components/common/family_2fa_dialog";
-import {
-  PendingDeletionDialog,
-} from "@/components/common/pending_deletion_dialog";
+import { PendingDeletionDialog } from "@/components/common/pending_deletion_dialog";
 import { DesktopPairGate } from "@/components/common/desktop_pair_gate";
 import { UpdateBanner } from "@/components/updates/update_banner";
 import { SandboxNotice } from "@/components/desktop/sandbox_notice";
@@ -61,17 +55,14 @@ import { SharedGrantPrompt } from "@/components/settings/billing/shared_grant_pr
 import { PostQuantumSendPrompt } from "@/components/calendar/post_quantum_send_prompt";
 import { ActionToast } from "@/components/toast/action_toast";
 import { SimpleToast } from "@/components/toast/simple_toast";
+import { RefreshLoadingNotice } from "@/components/common/refresh_loading_notice";
 import {
   show_checkout_cancelled_upgrade,
   use_upgrade_prompt_events,
   type UpgradeInterval,
 } from "@/stores/upgrade_store";
-import {
-  is_resumable_checkout_plan,
-} from "@/components/settings/billing/billing_constants";
-import {
-  ProfilePictureDialog,
-} from "@/components/profile/profile_picture_dialog";
+import { is_resumable_checkout_plan } from "@/components/settings/billing/billing_constants";
+import { ProfilePictureDialog } from "@/components/profile/profile_picture_dialog";
 import { request_special_offer_checkout } from "@/stores/special_offer_store";
 import { OfflineIndicator } from "@/components/common/offline_indicator";
 import { FullPageLoader } from "@/components/common/full_page_loader";
@@ -521,6 +512,7 @@ function App() {
       </ErrorBoundary>
       <ActionToast />
       <SimpleToast />
+      <RefreshLoadingNotice />
       <SharedGrantPrompt />
       <PostQuantumSendPrompt />
       <ErrorBoundary fallback={null}>

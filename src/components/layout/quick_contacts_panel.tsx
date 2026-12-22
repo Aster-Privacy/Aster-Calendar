@@ -30,26 +30,25 @@ import type { CSSProperties } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
+  StarIcon as StarSolidIcon,
   ArrowDownTrayIcon,
   ArrowLeftIcon,
-  ArrowUpTrayIcon,
   ArrowsRightLeftIcon,
   MagnifyingGlassIcon,
-  EllipsisHorizontalIcon,
   EnvelopeIcon,
-  ExclamationTriangleIcon,
   LockClosedIcon,
   LockOpenIcon,
   PencilIcon,
-  PlusIcon,
   PrinterIcon,
   Square2StackIcon,
   TrashIcon,
   UserGroupIcon,
+  ArrowUpTrayIcon,
+  ExclamationTriangleIcon,
   UsersIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
-import { StarIcon as StarSolidIcon } from "@heroicons/react/24/solid";
+} from "@heroicons/react/24/solid";
+import { EllipsisHorizontalIcon, PlusIcon } from "@heroicons/react/16/solid";
+import { XMarkIcon } from "@heroicons/react/20/solid";
 import { Checkbox, PillButton, Spinner, Tooltip } from "@aster/ui";
 
 import { Button } from "@/components/ui/button";

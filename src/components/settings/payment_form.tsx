@@ -28,7 +28,7 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
-import { CheckCircleIcon } from "@heroicons/react/24/outline";
+import { CheckCircleIcon } from "@heroicons/react/24/solid";
 import { Button } from "@aster/ui";
 
 import {
@@ -821,7 +821,9 @@ export function PaymentForm({
           : colors.border_rest
     }`,
     boxShadow:
-      focused_field === key ? `inset 0 0 0 1px ${colors.accent}` : "none",
+      focused_field === key
+        ? `inset 0 0 0 1px ${colors.text_secondary}`
+        : "none",
     background: colors.bg_input,
     color: colors.text_primary,
     fontFamily: "'Google Sans Flex', system-ui, sans-serif",

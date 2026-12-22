@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { IconButtonTooltips } from "@/components/common/icon_button_tooltips";
 import { Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, HashRouter } from "react-router-dom";
@@ -51,6 +52,7 @@ import {
   app_pathname,
   resolve_account_basename,
 } from "@/lib/account_index_url";
+import { bind_mouse_history_buttons } from "@/lib/mouse_history_buttons";
 import "@/styles/fonts.css";
 import "@/styles/globals.css";
 import "@/styles/mobile.css";
@@ -61,6 +63,7 @@ import { safe_local_get } from "@/lib/safe_storage";
 import { capture_support_return } from "@/lib/support_return";
 import { lazy_with_retry } from "@/utils/lazy_with_retry";
 import {
+  dismiss_boot_loader,
   reveal_boot_fallback,
   when_boot_root_has_content,
 } from "@/lib/boot_loader";
@@ -208,8 +211,7 @@ window.addEventListener(
   "error",
   (event) => {
     const target = event.target as
-      | (HTMLElement & { src?: string; href?: string })
-      | null;
+      (HTMLElement & { src?: string; href?: string }) | null;
 
     if (
       target &&
@@ -366,6 +368,7 @@ if ("serviceWorker" in navigator && import.meta.env.PROD && !is_tauri_runtime) {
 
 const Router = is_tauri_runtime ? HashRouter : BrowserRouter;
 const router_basename = resolve_account_basename();
+bind_mouse_history_buttons(window);
 
 function RootShell(): JSX.Element {
   if (!browser_supported) return <UnsupportedBrowserPage />;
@@ -420,6 +423,7 @@ function mount_app(): void {
         <Provider>
           <ErrorBoundary>
             <RootShell />
+            <IconButtonTooltips />
           </ErrorBoundary>
         </Provider>
       </Router>,
@@ -440,12 +444,8 @@ setTimeout(() => {
 }, 3000);
 
 function dismiss_initial_loader() {
-  const loader = document.getElementById("initial-loader");
-
-  if (!loader) return;
-  loader.style.transition = "opacity 0.12s ease-out";
-  loader.style.opacity = "0";
-  setTimeout(() => loader.remove(), 120);
+  if (typeof document === "undefined") return;
+  dismiss_boot_loader();
 }
 
 let loader_dismissed = false;

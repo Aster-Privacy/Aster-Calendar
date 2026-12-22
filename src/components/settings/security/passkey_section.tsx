@@ -22,11 +22,8 @@ import type { ApiResponse } from "@/services/api/client";
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FingerPrintIcon,
-  KeyIcon,
-  PlusIcon,
-} from "@heroicons/react/24/outline";
+import { PlusIcon } from "@heroicons/react/16/solid";
+import { FingerPrintIcon, KeyIcon } from "@heroicons/react/24/solid";
 import {
   Badge,
   Button,

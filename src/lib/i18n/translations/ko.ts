@@ -20,174 +20,167 @@
 //
 export const ko = {
   common: {
+    add_birthdays_hint: "연락처에 생일을 추가하면 Aster가 미리 알려줍니다.",
+    add_birthdays: "생일 추가",
+    birthdays_upcoming: "다가오는 생일 {{count}}건",
     merge_primary_label: "기본",
     merge_primary_description:
       "기본 연락처의 정보가 유지되고 모든 이메일 주소가 합쳐집니다. 나머지 연락처는 휴지통으로 이동합니다.",
     merge_make_primary: "기본으로 설정",
-    add_group: "그룹 추가",
-    add_new_group: "새 그룹",
-    add_to_group: "그룹에 추가",
-    added_to_group: "그룹에 추가함",
-    app_lock_attempts_remaining_one: "{{count}}회 남음",
-    app_lock_server_unreachable: "지금은 Aster Calendar에서 PIN을 확인할 수 없습니다. 연결을 확인하거나 비밀번호로 잠금을 해제하세요.",
-    app_lock_unlock_with_password: "비밀번호로 잠금 해제",
-    app_lock_use_pin: "PIN 사용",
-    app_lock_enter_password: "비밀번호 입력",
-    app_lock_wrong_password: "비밀번호가 올바르지 않습니다. 다시 시도하세요.",
-    app_lock_try_again_later: "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
-    app_lock_pin_reset: "이 기기에서 앱 잠금이 해제되었습니다. 로그인하라는 메시지가 표시되면 비밀번호를 사용한 다음 설정에서 새 PIN을 설정하세요.",
-    birthdays_upcoming: "다가오는 생일 {{count}}건",
-    bulk_create_hint:
-      "한 줄에 연락처 하나씩 입력합니다. 이름과 이메일 주소를 함께 저장하려면 주소를 꺾쇠괄호로 감쌉니다.",
-    bulk_create_placeholder: "Ada Lovelace <ada@example.com>",
-    bulk_create_ready: "연락처 {{count}}개를 만들 준비가 되었습니다",
-    change_history: "변경 기록",
-    change_photo: "사진 변경",
-    clear_selection: "선택 해제",
-    compose_to_selection: "선택한 연락처에 메일 쓰기",
-    contacts_created: "연락처 {{count}}개를 만듦",
-    contacts_deleted_one: "연락처 {{count}}개를 삭제했습니다",
-    contacts_starred_one: "연락처 {{count}}개에 별표를 표시했습니다",
-    contacts_unstarred_one: "연락처 {{count}}개의 별표를 해제했습니다",
-    contacts_updated_stat: "업데이트됨",
-    conversations_added_label_one:
-      "{{count}}개의 대화에 라벨 {{label}}을(를) 추가했습니다",
-    conversations_marked_as_not_spam_bulk_one:
-      "{{count}}개의 대화를 스팸 아님으로 표시했습니다",
-    conversations_marked_as_read_bulk_one:
-      "{{count}}개의 대화를 읽음으로 표시했습니다",
-    conversations_marked_as_spam_bulk_one:
-      "{{count}}개의 대화를 스팸으로 표시했습니다",
-    conversations_marked_as_unread_bulk_one:
-      "{{count}}개의 대화를 읽지 않음으로 표시했습니다",
-    conversations_moved_to_folder_one:
-      "{{count}}개의 대화를 {{folder}}(으)로 옮겼습니다",
-    conversations_moved_to_inbox_bulk_one:
-      "{{count}}개의 대화를 받은편지함으로 옮겼습니다",
-    conversations_removed_from_folder_one:
-      "{{count}}개의 대화를 {{folder}}에서 제거했습니다",
-    conversations_removed_label_one:
-      "{{count}}개의 대화에서 라벨 {{label}}을(를) 제거했습니다",
-    conversations_restored_bulk_one: "{{count}}개의 대화를 복원했습니다",
-    conversations_snoozed_bulk_one:
-      "{{count}}개의 대화를 다시 알림으로 설정했습니다",
-    conversations_starred_bulk_one: "{{count}}개의 대화에 별표를 표시했습니다",
-    conversations_unstarred_bulk_one:
-      "{{count}}개의 대화의 별표를 해제했습니다",
-    create_contact: "연락처 만들기",
-    create_multiple_contacts: "여러 연락처 만들기",
-    days_ago_long_one: "{{count}}일 전",
-    days_remaining_one: "{{count}}일 남음",
-    delete_contacts: "연락처 삭제",
-    delete_contacts_confirmation_one:
-      "연락처 {{count}}개를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
-    delete_group: "그룹 삭제",
-    deselect_contact: "연락처 선택 해제",
-    drafts_deleted_one: "{{count}}개의 임시보관 메일을 영구 삭제했습니다",
-    email_count_one: "메일 {{count}}개",
-    email_group: "그룹에 메일 쓰기",
-    emails_added_to_folder_one:
-      "{{count}}개의 메일을 {{folder}}에 추가했습니다",
-    emails_archived_one: "{{count}}개의 메일을 보관했습니다",
-    emails_from_senders_archived_one:
-      "{{senders}}의 메일 {{count}}개를 보관했습니다",
-    emails_from_senders_deleted_one:
-      "{{senders}}의 메일 {{count}}개를 삭제했습니다",
-    emails_marked_as_read_one: "{{count}}개의 메일을 읽음으로 표시했습니다",
-    emails_moved_to_trash_one: "{{count}}개의 메일을 휴지통으로 옮겼습니다",
-    emails_permanently_deleted_one: "{{count}}개의 메일을 영구 삭제했습니다",
-    emails_snoozed_until_one:
-      "{{count}}개의 메일을 {{time}}까지 다시 알림으로 설정했습니다",
-    emails_starred_one: "{{count}}개의 메일에 별표를 표시했습니다",
-    emails_unstarred_one: "{{count}}개의 메일의 별표를 해제했습니다",
-    emails_will_reappear_one: "{{count}}개의 메일이 {{time}}에 다시 표시됩니다",
-    export_selection_vcf: "vCard로 내보내기",
-    failed_to_add_to_group: "연락처를 그룹에 추가하지 못했습니다.",
-    failed_to_delete_group: "그룹을 삭제하지 못했습니다.",
-    failed_to_load_groups: "그룹을 불러오지 못했습니다.",
-    failed_to_move_to_trash: "연락처를 휴지통으로 옮기지 못했습니다.",
-    failed_to_remove_from_group: "연락처를 그룹에서 제거하지 못했습니다.",
-    file_count_one: "파일 {{count}}개",
-    frequent_contacts: "자주 사용",
-    frequent_contacts_hint:
-      "메일을 가장 자주 주고받는 사람이 여기에 표시됩니다.",
-    group_contact_count: "연락처 {{count}}개",
-    group_empty_title: "이 그룹에 연락처가 없습니다",
-    group_name: "그룹 이름",
-    groups: "그룹",
-    hours_ago_long_one: "{{count}}시간 전",
-    hours_remaining_one: "{{count}}시간 남음",
-    images_count_one: "이미지 {{count}}개",
-    import_add_to_group: "가져온 연락처를 그룹에 추가",
-    import_clear_all: "모두 지우기",
-    import_no_group: "그룹 없음",
-    import_search_placeholder: "가져올 연락처 검색",
-    import_select_all: "모두 선택",
-    in_x_minutes_one: "{{count}}분 후",
-    manage_contacts: "연락처 관리",
-    merge: "병합",
-    merge_and_fix: "병합 및 수정",
-    merged_contact_preview: "병합된 연락처",
-    minutes_ago_long_one: "{{count}}분 전",
-    minutes_remaining_one: "{{count}}분 남음",
-    months_ago_long_one: "{{count}}개월 전",
-    more_aliases_one: "별칭 {{count}}개 더",
-    more_folders_one: "폴더 {{count}}개 더",
-    more_labels_one: "라벨 {{count}}개 더",
-    n_conversations_archived_one: "{{count}}개의 대화를 보관했습니다",
-    n_conversations_moved_to_trash_one:
-      "{{count}}개의 대화를 휴지통으로 옮겼습니다",
-    newsletters_archived_one: "{{count}}개의 뉴스레터을 보관했습니다",
-    no_contact_changes: "아직 변경 사항이 없습니다",
-    no_contacts_in_trash: "휴지통이 비어 있습니다",
-    no_duplicates_found: "수정할 중복 연락처가 없습니다",
-    no_email: "이메일 주소 없음",
-    no_frequent_contacts: "자주 사용하는 연락처가 아직 없습니다",
-    no_groups_match: "검색과 일치하는 그룹이 없습니다",
-    no_groups_yet: "아직 그룹이 없습니다",
-    no_other_contacts: "다른 연락처가 없습니다",
-    no_published_key: "게시된 키 없음",
+    post_quantum_unavailable_title: "양자 내성 암호 없이 보낼까요?",
+    post_quantum_unavailable_message:
+      "{{recipients}}님이 아직 양자 내성 키를 게시하지 않아 이 메일은 표준 종단 간 암호화만 사용할 수 있습니다. 상대방에게 Aster를 열거나 앱을 업데이트해 달라고 요청하세요.",
+    post_quantum_send_anyway: "그래도 보내기",
+    key_trust_change_title: "암호화 키가 변경됨",
+    key_trust_change_message:
+      "마지막 조회 이후 {{recipients}}의 암호화 키가 바뀌었습니다. 보내기 전에 다른 경로로 수신자와 새 지문을 확인하세요.",
+    key_trust_change_detail: "{{email}}: 이전 {{prior}}, 현재 {{current}}.",
+    key_trust_unconfirmed_title: "암호화 키가 확인되지 않음",
+    key_trust_unconfirmed_message:
+      "이 기기에서 {{recipients}}의 암호화 키를 아직 확인하지 않았습니다. 계속하기 전에 다른 방법으로 상대방과 지문을 비교하세요.",
+    key_trust_unconfirmed_confirm: "키 신뢰",
+    key_trust_change_confirm: "새 키 신뢰",
+    post_quantum_downgrade_title: "예상된 양자 내성 키 없이 보낼까요?",
+    post_quantum_downgrade_message:
+      "{{recipients}} 계정은 양자 내성 키를 게시하지만, 이 메시지에 전달된 키 번들에는 양자 내성 키가 없습니다. 서버 문제일 수도 있고 키 조회가 조작되었을 수도 있습니다. 양자 내성 보호를 유지하려면 취소하고 나중에 다시 시도하세요.",
+    upgrade_tooltip: "Aster 계정의 저장 공간과 기능 늘리기",
+    help: "도움말",
+    removing: "삭제하는 중...",
+    qr_code: "QR 코드",
+    app_name: "Aster Mail",
+    loading: "로딩 중...",
+    loading_stuck: "평소보다 오래 걸리고 있습니다",
+    reload_page: "새로고침",
+    press_enter: "Enter",
+    press_enter_to_view_all: "Enter 키를 눌러 모든 결과 보기",
+    save: "저장",
+    cancel: "취소",
+    delete: "삭제",
+    edit: "편집",
+    create: "만들기",
+    search: "검색",
+    close: "닫기",
+    confirm: "확인",
+    contact_support: "지원팀에 문의",
+    back: "뒤로",
+    next: "다음",
+    previous: "이전",
+    done: "완료",
+    yes: "예",
+    no: "아니오",
+    ok: "확인",
+    stop: "중지",
+    retry: "재시도",
+    learn_more: "자세히 알아보기",
+    refresh: "새로고침",
+    copy: "복사",
+    copied: "복사됨",
+    download: "다운로드",
+    upload: "업로드",
+    unsupported_image_type:
+      "이 파일 형식은 지원하지 않습니다. 이미지를 PNG, JPEG, WebP 또는 GIF로 저장한 뒤 다시 시도하세요.",
+    csv_too_large:
+      "이 CSV는 10,000행을 넘습니다. 작은 파일로 나눠 각각 가져오면 모두 들어갑니다.",
+    export: "내보내기",
+    import: "가져오기",
+    select_all: "모두 선택",
+    deselect_all: "모두 선택 해제",
+    no_results: "결과를 찾을 수 없습니다",
+    show_more: "더 보기",
+    show_less: "접기",
+    contacts: "연락처",
     security_center: "보안 센터",
     open_contacts: "연락처 열기",
-    other_contacts: "기타",
-    other_contacts_hint:
-      "메일에서 저장되었지만 아직 이름이 없는 주소가 여기에 표시됩니다.",
-    preview_contact: "연락처 미리 보기",
-    print_contacts: "연락처 인쇄",
-    remove_from_group: "그룹에서 제거",
-    removed_from_group: "그룹에서 제거함",
-    search_groups: "그룹 검색",
-    select_contact: "연락처 선택",
-    sender_count_one: "발신자 {{count}}명",
-    share_contact: "연락처 공유",
-    some_contacts_not_created: "일부 연락처를 만들지 못했습니다.",
-    spam_emails_moved_to_trash_one:
-      "{{count}}개의 스팸 메일을 휴지통으로 옮겼습니다",
-    spam_emails_permanently_deleted_one:
-      "{{count}}개의 스팸 메일을 영구 삭제했습니다",
-    taps_to_developer_mode_one: "개발자 모드까지 {{count}}번 남았습니다",
-    trash_days_left: "{{count}}일 남음",
-    undo_change: "변경 실행 취소",
-    weeks_ago_long_one: "{{count}}주 전",
-    weeks_remaining_one: "{{count}}주 남음",
-    delete_folder_account_password: "계정 비밀번호",
-    delete_folder_step_up_hint:
-      "이 폴더는 비밀번호로 보호되어 있습니다. 삭제하려면 계정 비밀번호를 입력하세요.",
-    delete_folder_totp_code: "2단계 인증 코드",
-    delete_folder_purge_option: "안에 있는 메일을 영구 삭제",
-    delete_folder_purge_warning:
-      "영구 삭제된 메일은 모든 기기에서 사라지며 복구할 수 없습니다.",
-    delete_folder_purge_acknowledge: "이 메일을 복구할 수 없음을 이해합니다.",
-    delete_folder_purged_items:
-      "폴더를 삭제하고 {count}개의 메시지를 영구 삭제했습니다.",
-    delete_folder_deleted_no_purge:
-      "폴더를 삭제했습니다. 안에 있던 메일은 계정에 남아 있습니다.",
-    delete_folder_password_required: "계정 비밀번호를 입력하세요.",
-    delete_folder_totp_required: "2단계 인증 코드를 입력하세요.",
-    delete_folder_verification_failed:
-      "비밀번호와 코드를 확인한 뒤 다시 시도하세요.",
-    qr_code: "QR 코드",
+    send_feedback_to_aster: "Aster에 의견 보내기",
+    folders: "폴더",
+    add_to_folders: "폴더에 추가",
+    more: "더 보기",
+    mail: "메일",
+    labels: "라벨",
+    no_folders_yet: "아직 폴더가 없습니다",
+    no_labels_yet: "아직 라벨이 없습니다",
+    label_unable_to_decrypt: "복호화할 수 없음",
+    aliases: "별칭",
+    no_aliases_yet: "아직 별칭이 없습니다",
+    storage_used: "사용된 저장 공간",
+    storage_under_one_percent: "1% 미만",
+    buy_more_storage: "저장 공간 추가 구매",
+    upgrade: "업그레이드",
+    of: "중",
+    page: "페이지",
+    aster_mail: "Aster Mail",
+    aster_authenticator: "Aster Authenticator",
+    aster_apps: "Aster 앱",
+    app_name_mail: "메일",
+    app_name_calendar: "캘린더",
+    app_you_are_here: "사용 중",
+    app_current_tip: "{{app}} (현재)",
+    app_description_mail: "종단 간 암호화 이메일",
+    app_description_calendar: "종단 간 암호화 캘린더",
+    app_name_authenticator: "인증 앱",
+    app_description_domains: "Buy and manage your domains",
+    aster_account: "내 Aster 계정",
+    workspace_title: "{{name}}의 워크스페이스 | Aster Mail",
+    create_folder: "폴더 만들기",
+    create_label: "라벨 만들기",
+    more_folders: "{{count}}개의 추가 폴더",
+    more_folders_one: "폴더 {{count}}개 더",
+    more_folders_other: "폴더 {{count}}개 더",
+    more_labels: "{{count}}개의 추가 라벨",
+    more_labels_one: "라벨 {{count}}개 더",
+    more_labels_other: "라벨 {{count}}개 더",
+    more_aliases: "{{count}}개의 추가 별칭",
+    more_aliases_one: "별칭 {{count}}개 더",
+    more_aliases_other: "별칭 {{count}}개 더",
+    profile: "프로필",
+    sending_in_seconds: "{{seconds}}초 후에 전송됩니다...",
+    sending_in_one_second: "1초 후에 전송됩니다...",
+    message_will_be_sent_shortly: "메시지가 곧 전송됩니다",
+    saving: "저장 중...",
+    save_failed:
+      "변경 사항이 저장되지 않았습니다. 연결을 확인하고 다시 시도하면 보통 해결됩니다. 이전 버전은 그대로 있습니다.",
+    saved: "저장됨",
+    settings_not_saved: "저장되지 않음",
+    searching: "검색 중...",
+    update: "업데이트",
+    add: "추가",
+    block: "차단",
+    resend: "재전송",
+    verified: "인증됨",
+    not_verified: "미인증",
+    reset_all_settings: "모든 설정 초기화",
+    restore_defaults_description: "모든 환경설정을 기본값으로 복원합니다",
+    reset_confirm_message:
+      "모든 설정을 초기화하시겠습니까? 모든 환경설정이 기본값으로 복원됩니다.",
+    all_settings_reset: "모든 설정이 기본값으로 초기화되었습니다",
+    delete_account: "계정 삭제",
+    erase_all_data: "모든 콘텐츠와 데이터를 영구적으로 삭제합니다",
+    display_name_visible: "워크스페이스의 다른 사용자에게 표시되는 이름",
+    recovery_email: "복구 이메일 주소",
+    recovery_email_description: "이 이메일은 계정 복구에 사용됩니다",
+    recovery_email_modal_description:
+      "이 이메일은 계정에 접근할 수 없을 때 복구하는 데 사용됩니다.",
+    enter_recovery_email: "복구 이메일 입력",
+    enter_valid_email: "유효한 이메일을 입력하세요",
+    failed_to_save:
+      "변경 사항이 저장되지 않았습니다. 연결을 확인하고 다시 시도하면 보통 해결됩니다. 이전 버전은 그대로 있습니다.",
+    verification_sent:
+      "인증 이메일이 {{email}}로 전송되었습니다. 받은 편지함을 확인하고 링크를 클릭하여 인증하세요.",
+    verification_email_sent: "인증 이메일 전송됨",
+    failed_verification_email:
+      "지금은 인증 이메일을 보낼 수 없었습니다. 잠시 뒤 다시 시도하면 보통 해결됩니다. 계정은 그대로입니다.",
+    remove_recovery_email: "복구 이메일 제거",
+    step_up_description: "보안을 위해 계속하려면 비밀번호를 확인하세요.",
+    step_up_error:
+      "비밀번호 또는 인증 코드가 올바르지 않습니다. 다시 시도하세요.",
+    step_up_security_key_hint:
+      "비밀번호를 입력하면 보안 키로 추가 인증을 진행하게 됩니다.",
+    recovery_email_removed: "복구 이메일이 제거되었습니다",
+    recovery_email_hidden: "이 계정에 저장됨",
+    profile_picture_updated: "프로필 사진이 업데이트되었습니다",
     profile_picture_removed: "프로필 사진이 삭제되었습니다",
+    failed_save_profile_picture:
+      "새 프로필 사진을 저장하지 못했습니다. 다시 시도하세요. 이전 사진이 계속 표시됩니다.",
     failed_remove_profile_picture:
       "프로필 사진을 삭제하지 못했습니다. 다시 시도하세요.",
     remove_photo: "사진 삭제",
@@ -212,127 +205,50 @@ export const ko = {
     profile_picture_cat_ocean: "바다",
     profile_picture_cat_desert: "사막",
     profile_picture_credit: "사진: {{credit}}. 자르고 크기를 조정했습니다.",
-    toggle_alias: "이 별칭 사용 또는 사용 안 함",
-    enter_passphrase: "암호문을 입력하세요",
-    app_name: "Aster Mail",
-    loading_stuck: "평소보다 오래 걸리고 있습니다",
-    reload_page: "새로고침",
-    loading: "로딩 중...",
-    save: "저장",
-    cancel: "취소",
-    delete: "삭제",
-    edit: "편집",
-    create: "만들기",
-    search: "검색",
-    close: "닫기",
-    confirm: "확인",
-    contact_support: "지원팀에 문의",
-    back: "뒤로",
-    next: "다음",
-    previous: "이전",
-    done: "완료",
-    yes: "예",
-    no: "아니오",
-    ok: "확인",
-    retry: "재시도",
-    refresh: "새로고침",
-    copy: "복사",
-    copied: "복사됨",
-    inactive: "비활성",
-    download: "다운로드",
-    upload: "업로드",
-    unsupported_image_type:
-      "이 파일 형식은 지원하지 않습니다. 이미지를 PNG, JPEG, WebP 또는 GIF로 저장한 뒤 다시 시도하세요.",
-    csv_too_large:
-      "이 CSV는 10,000행을 넘습니다. 작은 파일로 나눠 각각 가져오면 모두 들어갑니다.",
-    export: "내보내기",
-    import: "가져오기",
-    select_all: "모두 선택",
-    deselect_all: "모두 선택 해제",
-    no_results: "결과를 찾을 수 없습니다",
-    show_more: "더 보기",
-    show_less: "접기",
-    contacts: "연락처",
-    send_feedback_to_aster: "Aster에 의견 보내기",
-    folders: "폴더",
-    add_to_folders: "폴더에 추가",
-    more: "더 보기",
-    mail: "메일",
-    labels: "라벨",
-    no_folders_yet: "아직 폴더가 없습니다",
-    no_labels_yet: "아직 라벨이 없습니다",
-    label_unable_to_decrypt: "복호화할 수 없음",
-    aliases: "별칭",
-    no_aliases_yet: "아직 별칭이 없습니다",
-    storage_used: "사용된 저장 공간",
-    storage_under_one_percent: "1% 미만",
-    upgrade: "업그레이드",
-    of: "중",
-    page: "페이지",
-    aster_mail: "Aster Mail",
-    aster_authenticator: "Aster Authenticator",
-    aster_apps: "Aster 앱",
-    app_name_mail: "메일",
-    app_name_calendar: "캘린더",
-    app_you_are_here: "사용 중",
-    app_current_tip: "{{app}} (현재)",
-    app_description_mail: "종단 간 암호화 이메일",
-    app_description_calendar: "종단 간 암호화 캘린더",
-    app_name_authenticator: "인증 앱",
-    aster_account: "내 Aster 계정",
-    workspace_title: "{{name}}의 워크스페이스 | Aster Mail",
-    create_folder: "폴더 만들기",
-    create_label: "라벨 만들기",
-    more_folders: "{{count}}개의 추가 폴더",
-    more_labels: "{{count}}개의 추가 라벨",
-    saved: "저장됨",
-    settings_not_saved: "저장되지 않음",
-    saving: "저장 중...",
-    searching: "검색 중...",
-    update: "업데이트",
-    add: "추가",
-    resend: "재전송",
-    verified: "인증됨",
-    not_verified: "미인증",
-    reset_all_settings: "모든 설정 초기화",
-    restore_defaults_description: "모든 환경설정을 기본값으로 복원합니다",
-    reset_confirm_message:
-      "모든 설정을 초기화하시겠습니까? 모든 환경설정이 기본값으로 복원됩니다.",
-    all_settings_reset: "모든 설정이 기본값으로 초기화되었습니다",
-    delete_account: "계정 삭제",
-    erase_all_data: "모든 콘텐츠와 데이터를 영구적으로 삭제합니다",
-    display_name_visible: "워크스페이스의 다른 사용자에게 표시되는 이름",
-    inactivity_window: "미사용 기간",
-    inactivity_window_description:
-      "이 개월 수 동안 사용하지 않은 무료 계정은 영구 삭제됩니다. 경고는 Aster 받은편지함과 복구 이메일로 전송됩니다.",
-    inactivity_window_info_title: "미사용 정책 작동 방식",
-    inactivity_window_info_description:
-      "If your account has no activity for the duration you set, it will be permanently deleted. Activity includes signing in from any client - web, desktop, mobile, or the bridge. You will receive warning emails after {{first}}, {{second}}, and {{final}} of inactivity.",
-    inactivity_window_step_up_description:
-      "보안을 위해 비밀번호를 확인해야 미사용 기간을 변경할 수 있습니다.",
-    inactivity_window_months: "{{n}}개월",
-    inactivity_window_saved: "미사용 기간을 업데이트했습니다",
-    recovery_email: "복구 이메일 주소",
-    recovery_email_description: "이 이메일은 계정 복구에 사용됩니다",
-    recovery_email_modal_description:
-      "이 이메일은 계정에 접근할 수 없을 때 복구하는 데 사용됩니다.",
-    enter_recovery_email: "복구 이메일 입력",
-    enter_valid_email: "유효한 이메일을 입력하세요",
-    failed_to_save:
-      "변경 사항이 저장되지 않았습니다. 연결을 확인하고 다시 시도하면 보통 해결됩니다. 이전 버전은 그대로 있습니다.",
-    verification_sent:
-      "인증 이메일이 {{email}}로 전송되었습니다. 받은 편지함을 확인하고 링크를 클릭하여 인증하세요.",
-    verification_email_sent: "인증 이메일 전송됨",
-    failed_verification_email:
-      "지금은 인증 이메일을 보낼 수 없었습니다. 잠시 뒤 다시 시도하면 보통 해결됩니다. 계정은 그대로입니다.",
-    profile_picture_updated: "프로필 사진이 업데이트되었습니다",
-    failed_save_profile_picture:
-      "새 프로필 사진을 저장하지 못했습니다. 다시 시도하세요. 이전 사진이 계속 표시됩니다.",
+    failed_save_profile_color:
+      "색상 선택을 저장하지 못했습니다. 다시 시도하세요.",
     failed_upload_image: "다시 시도하세요.",
+    image_load_failed:
+      "이 이미지가 불러와지지 않았습니다. 새로고침하면 보통 해결됩니다.",
+    image_processing_failed:
+      "이 이미지를 준비할 수 없었습니다. 다른 파일이면 됩니다.",
     valid_image_error:
       "이 파일은 지원되는 이미지가 아닙니다. JPEG, PNG 또는 WebP면 됩니다.",
     image_size_error:
       "이 이미지는 5 MB 제한을 넘습니다. 더 작은 이미지나 압축된 버전이면 됩니다.",
+    alias_avatar_updated: "별칭 아바타가 업데이트되었습니다",
+    alias_avatar_removed: "별칭 아바타가 제거되었습니다",
+    failed_update_alias_avatar:
+      "별칭 아바타를 업데이트하지 못했습니다. 다시 시도하세요.",
+    alias_display_name_updated: "표시 이름이 업데이트되었습니다",
+    failed_update_alias_display_name:
+      "표시 이름을 업데이트하지 못했습니다. 다시 시도하세요.",
+    display_name_too_long:
+      "이 표시 이름은 길이 제한을 넘습니다. 더 짧은 이름이면 됩니다.",
+    add_display_name_placeholder: "표시 이름 추가",
+    edit_display_name: "표시 이름 편집",
+    alias_note_updated: "메모가 업데이트되었습니다",
+    alias_websites_updated: "웹사이트가 업데이트되었습니다",
+    failed_update_alias_websites:
+      "웹사이트를 저장하지 못했습니다. 다시 시도하세요.",
+    alias_website_invalid:
+      "유효한 웹사이트 주소가 아닌 것 같습니다. example.com 같은 형식을 사용해 보세요.",
+    alias_websites_limit_reached:
+      "별칭당 최대 10개의 웹사이트를 저장할 수 있습니다.",
+    add_alias_website: "웹사이트 추가",
+    add_alias_website_placeholder: "가입한 웹사이트를 추가하세요",
+    alias_add_details: "세부정보 추가",
+    alias_websites_count: "웹사이트 {{count}}개",
+    remove_alias_website: "웹사이트 제거",
+    failed_update_alias_note: "다시 시도하세요.",
+    alias_note_too_long: "이 메모는 길이 제한을 넘습니다. 더 짧게 하면 됩니다.",
+    add_alias_note_placeholder: "메모 추가",
+    edit_alias_note: "메모 편집",
+    toggle_alias: "이 별칭 사용 또는 사용 안 함",
+    change_alias_avatar: "아바타 변경",
+    remove_alias_avatar: "아바타 제거",
+    alias_avatars_locked:
+      "맞춤 아바타는 유료 플랜에 포함됩니다. 업그레이드하면 이용할 수 있습니다.",
     recovery_conflict:
       "이 주소는 이미 최대 20개의 Aster 계정에 사용되고 있습니다. 다른 주소를 사용하세요.",
     copied_to_clipboard: "클립보드에 복사됨",
@@ -342,6 +258,7 @@ export const ko = {
       "지금은 오프라인 상태입니다. 다시 연결될 때까지 일부 기능은 작동하지 않습니다.",
     back_online: "다시 온라인",
     dont_ask_again: "다시 묻지 않기",
+    not_now: "나중에",
     enable: "활성화",
     test: "테스트",
     preview: "미리보기",
@@ -354,6 +271,7 @@ export const ko = {
     apply: "적용",
     manage: "관리",
     undo: "실행 취소",
+    undo_all: "{count}개 모두 실행 취소",
     send_now: "지금 보내기",
     create_subfolder: "하위 폴더 만들기",
     mute_notifications: "알림 음소거",
@@ -406,6 +324,22 @@ export const ko = {
       "이 폴더는 제거되며 되돌릴 수 없습니다. 안에 있던 이메일은 계정에 그대로 남고, 단지 이 폴더에 묶여 있지 않게 됩니다.",
     delete_folder_subfolders: " 하위 폴더는 최상위로 이동됩니다.",
     delete_folder_confirm: "정말로 폴더를 삭제하시겠습니까",
+    delete_folder_account_password: "계정 비밀번호",
+    delete_folder_step_up_hint:
+      "이 폴더는 비밀번호로 보호되어 있습니다. 삭제하려면 계정 비밀번호를 입력하세요.",
+    delete_folder_totp_code: "2단계 인증 코드",
+    delete_folder_purge_option: "안에 있는 메일을 영구 삭제",
+    delete_folder_purge_warning:
+      "영구 삭제된 메일은 모든 기기에서 사라지며 복구할 수 없습니다.",
+    delete_folder_purge_acknowledge: "이 메일을 복구할 수 없음을 이해합니다.",
+    delete_folder_purged_items:
+      "폴더를 삭제하고 {count}개의 메시지를 영구 삭제했습니다.",
+    delete_folder_deleted_no_purge:
+      "폴더를 삭제했습니다. 안에 있던 메일은 계정에 남아 있습니다.",
+    delete_folder_password_required: "계정 비밀번호를 입력하세요.",
+    delete_folder_totp_required: "2단계 인증 코드를 입력하세요.",
+    delete_folder_verification_failed:
+      "비밀번호와 코드를 확인한 뒤 다시 시도하세요.",
     collapse_all: "모두 접기",
     expand_all: "모두 펼치기",
     unsubscribed_successfully: "구독을 해제했습니다",
@@ -482,9 +416,9 @@ export const ko = {
     this_weekend: "이번 주말",
     next_week: "다음 주",
     next_month: "다음 달",
-    tomorrow_morning: "내일 아침",
     in_one_hour: "1시간 후",
     tonight: "오늘 밤",
+    tomorrow_morning: "내일 아침",
     tomorrow_afternoon: "내일 오후",
     monday_morning: "월요일 아침",
     search_senders: "발신자 검색...",
@@ -520,11 +454,17 @@ export const ko = {
     continue: "계속",
     processing: "처리 중...",
     action_cannot_be_undone: "이 작업은 되돌릴 수 없습니다.",
+    discard: "취소",
+    discard_new_contact_message:
+      "작성 중인 연락처가 아직 저장되지 않았습니다. 지금 다른 연락처를 열면 내용이 사라집니다.",
     discard_changes_title: "변경사항을 버릴까요?",
     discard_changes_message:
       "변경사항이 저장되지 않았습니다. 지금 닫으면 변경사항이 사라집니다.",
     select_placeholder: "선택...",
     processing_count: "{{completed}}/{{total}} 처리 중...",
+    scanning_mailbox: "메일함 검색 중...",
+    marking_as_read_count:
+      "{{total}}개 중 {{completed}}개를 읽음으로 표시 중...",
     add_to_contacts: "연락처에 추가",
     work: "직장",
     personal: "개인",
@@ -542,6 +482,7 @@ export const ko = {
     email: "이메일",
     job_title: "직함",
     postal_code: "우편번호",
+    state_province: "시/도",
     website: "웹사이트",
     first_name_placeholder: "길동",
     last_name_placeholder: "홍",
@@ -626,6 +567,10 @@ export const ko = {
       "{{name}}을(를) 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
     delete_contacts_confirmation:
       "{{count}}개의 연락처를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    delete_contacts_confirmation_other:
+      "연락처 {{count}}개를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    delete_contacts_confirmation_one:
+      "연락처 {{count}}개를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
     add_new_field_type: "새 필드 유형 추가",
     field_name_placeholder: "필드 이름...",
     skip: "건너뛰기",
@@ -633,6 +578,8 @@ export const ko = {
     password_strength_fair: "보통",
     password_strength_strong: "강함",
     password_strength_very_secure: "매우 안전함",
+    password_strength_very_secure_tip:
+      "Your password is long and unique enough to resist guessing.",
     selected: "선택됨",
     are_you_sure: "정말로 하시겠습니까?",
     go_back: "뒤로 가기",
@@ -706,7 +653,7 @@ export const ko = {
     tag_icon_chart: "차트",
     tag_icon_cart: "장바구니",
     tag_icon_gift: "선물",
-    tag_icon_ticket: "티\ucf13",
+    tag_icon_ticket: "티켓",
     tag_icon_crypto: "암호화폐",
     tag_icon_briefcase: "서류가방",
     tag_icon_building: "건물",
@@ -779,13 +726,31 @@ export const ko = {
     no_matching_labels: "일치하는 라벨이 없습니다",
     and: "그리고",
     emails_marked_as_read: "{{count}}개의 이메일이 읽음으로 표시됨",
+    emails_marked_as_read_other: "{{count}}개의 메일을 읽음으로 표시했습니다",
+    emails_marked_as_read_one: "{{count}}개의 메일을 읽음으로 표시했습니다",
     emails_archived: "{{count}}개의 이메일이 보관됨",
+    emails_archived_other: "{{count}}개의 메일을 보관했습니다",
+    emails_archived_one: "{{count}}개의 메일을 보관했습니다",
     emails_moved_to_trash: "{{count}}개의 이메일이 휴지통으로 이동됨",
+    emails_moved_to_trash_other: "{{count}}개의 메일을 휴지통으로 옮겼습니다",
+    emails_moved_to_trash_one: "{{count}}개의 메일을 휴지통으로 옮겼습니다",
     emails_starred: "{{count}}개의 이메일에 별표 표시됨",
+    emails_starred_other: "{{count}}개의 메일에 별표를 표시했습니다",
+    emails_starred_one: "{{count}}개의 메일에 별표를 표시했습니다",
     emails_unstarred: "{{count}}개의 이메일에서 별표 해제됨",
+    emails_unstarred_other: "{{count}}개의 메일의 별표를 해제했습니다",
+    emails_unstarred_one: "{{count}}개의 메일의 별표를 해제했습니다",
     emails_permanently_deleted: "{{count}}개의 이메일이 영구 삭제됨",
+    emails_permanently_deleted_other: "{{count}}개의 메일을 영구 삭제했습니다",
+    emails_permanently_deleted_one: "{{count}}개의 메일을 영구 삭제했습니다",
     drafts_deleted: "{{count}}개의 임시 저장이 영구 삭제됨",
+    drafts_deleted_other: "{{count}}개의 임시보관 메일을 영구 삭제했습니다",
+    drafts_deleted_one: "{{count}}개의 임시보관 메일을 영구 삭제했습니다",
     spam_emails_moved_to_trash: "{{count}}개의 스팸 이메일이 휴지통으로 이동됨",
+    spam_emails_moved_to_trash_other:
+      "{{count}}개의 스팸 메일을 휴지통으로 옮겼습니다",
+    spam_emails_moved_to_trash_one:
+      "{{count}}개의 스팸 메일을 휴지통으로 옮겼습니다",
     trash_already_empty: "휴지통이 이미 비어 있습니다",
     remaining: "남음",
     creating: "생성 중...",
@@ -794,12 +759,37 @@ export const ko = {
     host_name: "호스트 이름",
     dns_required: "필수",
     dns_recommended: "권장",
+    dns_required_tip:
+      "Your domain needs this record for mail to work. Add it at your DNS provider, then verify.",
+    dns_recommended_tip:
+      "Optional. This record improves delivery and security, but mail works without it.",
+    dns_check_txt_tip:
+      "Proves you own the domain. Aster looks for this record to confirm it.",
+    dns_check_mx_tip:
+      "Sends incoming mail for your domain to Aster. Without it, you can't receive mail.",
+    dns_check_spf_tip:
+      "Lists the servers allowed to send mail for your domain, so it's less likely to land in spam.",
+    dns_check_dkim_tip:
+      "Adds a signature to your outgoing mail so recipients can tell it wasn't altered.",
+    dns_check_dmarc_tip:
+      "Tells recipients what to do with mail that fails SPF or DKIM checks.",
+    dns_status_verified: "Verified",
+    dns_status_warning: "Not set up yet",
+    dns_status_failed: "Record missing",
+    dns_status_verified_note: "Aster found this record and it is correct.",
+    dns_status_warning_note:
+      "Aster hasn't found this record yet. Add it at your DNS provider, then verify.",
+    dns_status_failed_note:
+      "This record worked before, but Aster can't find it now. Add it again at your DNS provider.",
     dns_caveat_mx_replaces_existing:
       "기존 MX 레코드를 대체합니다. 이전 메일 제공업체의 MX 레코드를 제거하지 않으면 새 메일이 Aster에 도달하지 않습니다.",
     dns_caveat_spf_single_record_other_senders:
       "SPF 레코드는 하나만 게시하세요. 다른 서비스도 이 도메인으로 메일을 보낸다면 해당 include: 값을 이 하나의 레코드에 합치세요.",
     dns_caveat_dmarc_add_after_spf_dkim:
       "이 항목은 마지막에, SPF와 DKIM이 모두 확인된 뒤에 추가하세요. 너무 일찍 게시하면 본인 메일이 스팸으로 갈 수 있습니다.",
+    dns_host_leave_blank: "비워 두기",
+    dns_host_provider_hint:
+      "{{provider}}은(는) 호스트 항목에 이 형식을 사용합니다. 표시된 그대로 복사하세요.",
     dns_propagation_note:
       "DNS 변경 사항이 전파되는 데 최대 48시간이 걸릴 수 있습니다",
     post: "게시",
@@ -838,6 +828,8 @@ export const ko = {
     recipient: "수신자",
     sending_soon: "곧 전송됩니다...",
     in_x_minutes: "{{count}}분 후",
+    in_x_minutes_other: "{{count}}분 후",
+    in_x_minutes_one: "{{count}}분 후",
     never: "사용 안 함",
     just_now: "방금",
     today: "오늘",
@@ -848,9 +840,17 @@ export const ko = {
     date_at_time: "{{date}} {{time}}",
     snooze_expired: "이 이메일의 다시 알림이 종료되었습니다.",
     minutes_remaining: "{{count}}분 남음",
+    minutes_remaining_other: "{{count}}분 남음",
+    minutes_remaining_one: "{{count}}분 남음",
     hours_remaining: "{{count}}시간 남음",
+    hours_remaining_other: "{{count}}시간 남음",
+    hours_remaining_one: "{{count}}시간 남음",
     days_remaining: "{{count}}일 남음",
+    days_remaining_other: "{{count}}일 남음",
+    days_remaining_one: "{{count}}일 남음",
     weeks_remaining: "{{count}}주 남음",
+    weeks_remaining_other: "{{count}}주 남음",
+    weeks_remaining_one: "{{count}}주 남음",
     minutes_ago_short: "{{count}}분 전",
     hours_ago_short: "{{count}}시간 전",
     days_ago_short: "{{count}}일 전",
@@ -859,11 +859,22 @@ export const ko = {
     years_ago_short: "{{count}}년 전",
     x_days_ago: "{{count}}일 전",
     minutes_ago_long: "{{count}}분 전",
+    minutes_ago_long_other: "{{count}}분 전",
+    minutes_ago_long_one: "{{count}}분 전",
     hours_ago_long: "{{count}}시간 전",
+    hours_ago_long_other: "{{count}}시간 전",
+    hours_ago_long_one: "{{count}}시간 전",
     days_ago_long: "{{count}}일 전",
+    days_ago_long_other: "{{count}}일 전",
+    days_ago_long_one: "{{count}}일 전",
     weeks_ago_long: "{{count}}주 전",
+    weeks_ago_long_other: "{{count}}주 전",
+    weeks_ago_long_one: "{{count}}주 전",
     months_ago_long: "{{count}}개월 전",
+    months_ago_long_other: "{{count}}개월 전",
+    months_ago_long_one: "{{count}}개월 전",
     active: "활성",
+    inactive: "비활성",
     paused: "일시정지",
     unnamed_contact: "이름 없는 연락처",
     unnamed: "이름 없음",
@@ -886,6 +897,15 @@ export const ko = {
     failed_to_save_contact:
       "이 연락처의 변경 사항을 저장하지 못했습니다. 다시 시도하세요. 이전 버전이 그대로 있습니다.",
     failed_to_delete_contacts: "연락처를 삭제하지 못했습니다. 다시 시도하세요.",
+    contacts_deleted: "{{ count }}개 연락처 삭제됨",
+    contacts_deleted_other: "연락처 {{count}}개를 삭제했습니다",
+    contacts_deleted_one: "연락처 {{count}}개를 삭제했습니다",
+    contacts_starred: "{{ count }}개 연락처 별표 표시됨",
+    contacts_starred_other: "연락처 {{count}}개에 별표를 표시했습니다",
+    contacts_starred_one: "연락처 {{count}}개에 별표를 표시했습니다",
+    contacts_unstarred: "{{ count }}개 연락처 별표 해제됨",
+    contacts_unstarred_other: "연락처 {{count}}개의 별표를 해제했습니다",
+    contacts_unstarred_one: "연락처 {{count}}개의 별표를 해제했습니다",
     failed_to_update_favorites:
       "즐겨찾기를 업데이트하지 못했습니다. 다시 시도하세요.",
     failed_to_read_file: "이 파일을 읽을 수 없었습니다. 다른 파일이면 됩니다.",
@@ -924,22 +944,101 @@ export const ko = {
     removed_label: "{{label}} 라벨 제거됨",
     added_label: "{{label}} 라벨 추가됨",
     spam_emails_permanently_deleted: "{{count}}개의 스팸 이메일이 영구 삭제됨",
+    spam_emails_permanently_deleted_other:
+      "{{count}}개의 스팸 메일을 영구 삭제했습니다",
+    spam_emails_permanently_deleted_one:
+      "{{count}}개의 스팸 메일을 영구 삭제했습니다",
     trash_emptied: "휴지통이 비워졌습니다",
+    trash_empty_failed:
+      "휴지통을 비울 수 없었습니다. 잠시 뒤 다시 시도하면 보통 해결됩니다. 아무것도 제거되지 않았습니다.",
     spam_empty_failed:
       "스팸을 비울 수 없습니다. 잠시 후 다시 시도하면 보통 해결됩니다. 삭제된 항목은 없습니다.",
     conversations_marked_as_spam_bulk: "{{count}}개의 대화가 스팸으로 표시됨",
+    conversations_marked_as_spam_bulk_other:
+      "{{count}}개의 대화를 스팸으로 표시했습니다",
+    conversations_marked_as_spam_bulk_one:
+      "{{count}}개의 대화를 스팸으로 표시했습니다",
     conversations_restored_bulk: "{{count}}개의 대화가 복원됨",
+    conversations_restored_bulk_other: "{{count}}개의 대화를 복원했습니다",
+    conversations_restored_bulk_one: "{{count}}개의 대화를 복원했습니다",
     failed_to_restore_conversations:
       "대화를 복원하지 못했습니다. 다시 시도하세요.",
     conversations_snoozed_bulk: "{{count}}개의 대화가 다시 알림 설정됨",
+    conversations_snoozed_bulk_other:
+      "{{count}}개의 대화를 다시 알림으로 설정했습니다",
+    conversations_snoozed_bulk_one:
+      "{{count}}개의 대화를 다시 알림으로 설정했습니다",
     conversations_marked_as_read_bulk: "{{count}}개의 대화가 읽음으로 표시됨",
+    conversations_marked_as_read_bulk_other:
+      "{{count}}개의 대화를 읽음으로 표시했습니다",
+    conversations_marked_as_read_bulk_one:
+      "{{count}}개의 대화를 읽음으로 표시했습니다",
     conversations_marked_as_unread_bulk:
       "{{count}}개의 대화가 읽지 않음으로 표시됨",
+    conversations_marked_as_unread_bulk_other:
+      "{{count}}개의 대화를 읽지 않음으로 표시했습니다",
+    conversations_marked_as_unread_bulk_one:
+      "{{count}}개의 대화를 읽지 않음으로 표시했습니다",
+    conversations_starred_bulk: "{{count}}개의 대화에 별표 표시됨",
+    conversations_starred_bulk_other:
+      "{{count}}개의 대화에 별표를 표시했습니다",
+    conversations_starred_bulk_one: "{{count}}개의 대화에 별표를 표시했습니다",
+    conversations_unstarred_bulk: "{{count}}개의 대화에서 별표 해제됨",
+    conversations_unstarred_bulk_other:
+      "{{count}}개의 대화의 별표를 해제했습니다",
+    conversations_unstarred_bulk_one:
+      "{{count}}개의 대화의 별표를 해제했습니다",
+    conversations_moved_to_inbox_bulk:
+      "{{count}}개의 대화가 받은편지함으로 이동됨",
+    conversations_moved_to_inbox_bulk_other:
+      "{{count}}개의 대화를 받은편지함으로 옮겼습니다",
+    conversations_moved_to_inbox_bulk_one:
+      "{{count}}개의 대화를 받은편지함으로 옮겼습니다",
+    conversations_marked_as_not_spam_bulk:
+      "{{count}}개의 대화가 스팸이 아님으로 표시됨",
+    conversations_marked_as_not_spam_bulk_other:
+      "{{count}}개의 대화를 스팸 아님으로 표시했습니다",
+    conversations_marked_as_not_spam_bulk_one:
+      "{{count}}개의 대화를 스팸 아님으로 표시했습니다",
+    bulk_action_partially_applied:
+      "{{total}}개 중 {{count}}개의 대화가 업데이트되었습니다. 나머지는 변경되지 않았습니다.",
+    bulk_action_truncated:
+      "이번 작업은 처음 {{count}}개의 메일을 처리했습니다. 나머지를 처리하려면 다시 실행하세요.",
+    bulk_action_continues_in_background:
+      "나머지 메일은 백그라운드에서 계속 업데이트되고 있습니다.",
+    select_none: "없음",
+    select_read: "읽음",
+    select_unread: "읽지 않음",
+    select_starred: "별표",
+    select_unstarred: "별표 없음",
+    select_label: "선택",
+    simple_toolbar: "간단",
+    advanced_toolbar: "고급",
+    switch_to_simple: "간단 모드로 전환",
+    switch_to_advanced: "고급 모드로 전환",
+    star_selected: "별표",
+    all_short: "전체",
     conversations_removed_from_folder:
       "{{count}}개의 대화가 {{folder}}에서 제거됨",
+    conversations_removed_from_folder_other:
+      "{{count}}개의 대화를 {{folder}}에서 제거했습니다",
+    conversations_removed_from_folder_one:
+      "{{count}}개의 대화를 {{folder}}에서 제거했습니다",
     conversations_moved_to_folder: "{{count}}개의 대화가 {{folder}}로 이동됨",
+    conversations_moved_to_folder_other:
+      "{{count}}개의 대화를 {{folder}}(으)로 옮겼습니다",
+    conversations_moved_to_folder_one:
+      "{{count}}개의 대화를 {{folder}}(으)로 옮겼습니다",
     conversations_removed_label: "{{count}}개의 대화: {{label}} 라벨 제거됨",
+    conversations_removed_label_other:
+      "{{count}}개의 대화에서 라벨 {{label}}을(를) 제거했습니다",
+    conversations_removed_label_one:
+      "{{count}}개의 대화에서 라벨 {{label}}을(를) 제거했습니다",
     conversations_added_label: "{{count}}개의 대화: {{label}} 라벨 추가됨",
+    conversations_added_label_other:
+      "{{count}}개의 대화에 라벨 {{label}}을(를) 추가했습니다",
+    conversations_added_label_one:
+      "{{count}}개의 대화에 라벨 {{label}}을(를) 추가했습니다",
     already_in_folder: "이미 {{folder}}에 있습니다",
     cannot_move_from_view: "이 화면에서는 메시지를 이동할 수 없습니다.",
     already_has_label: "이미 {{label}} 라벨이 있습니다",
@@ -959,9 +1058,6 @@ export const ko = {
     imported: "가져옴",
     skipped: "건너뜀",
     failed: "실패",
-    disable: "비활성화",
-    sync: "동기화",
-    unknown_time: "알 수 없는 시간",
     relationship: "관계",
     no_contact_selected: "선택된 연락처 없음",
     select_contact_hint: "목록에서 연락처를 선택하여 세부 정보를 확인하세요",
@@ -971,6 +1067,9 @@ export const ko = {
     mass_email_limited: "처음 {{count}}개 주소만 추가되었습니다.",
     add_contacts_hint: "시작하려면 연락처를 추가하세요",
     add_contact: "연락처 추가",
+    disable: "비활성화",
+    sync: "동기화",
+    unknown_time: "알 수 없는 시간",
     file_too_large: "파일은 {{size}}보다 작아야 합니다.",
     delete_failed: "다시 시도하세요.",
     download_failed: "다운로드가 완료되지 않았습니다. 다시 시도하세요.",
@@ -1001,19 +1100,54 @@ export const ko = {
       "이 이미지는 10 MB 제한을 넘습니다. 더 작은 이미지나 압축된 버전이면 됩니다.",
     failed_to_upload_photo: "다시 시도하세요.",
     contact_photo: "연락처 사진",
+    change_history: "변경 기록",
+    undo_change: "변경 실행 취소",
+    no_contact_changes: "아직 변경 사항이 없습니다",
+    contact_change_undone: "변경을 실행 취소함",
+    contact_moved_to_trash: "연락처를 휴지통으로 옮김",
+    contacts_moved_to_trash: "연락처를 휴지통으로 옮김",
+    contact_restored: "연락처를 복원함",
+    no_contacts_in_trash: "휴지통이 비어 있습니다",
+    contacts_in_trash_notice:
+      "휴지통에 있는 연락처는 30일 후에 완전히 삭제됩니다.",
+    trash_days_left: "{{count}}일 남음",
+    print_contacts: "연락처 인쇄",
+    share_contact: "연락처 공유",
+    share_contact_via_email: "새 메일에 첨부",
+    share_contact_device: "다른 앱으로 공유",
+    failed_to_move_to_trash: "연락처를 휴지통으로 옮기지 못했습니다.",
+    change_photo: "사진 변경",
     failed_to_delete_account: "계정 삭제 실패. 다시 시도해 주세요.",
     no_emails_older_than_30_days: "30일 이상 된 이메일이 없습니다",
     no_newsletters_found: "보관할 뉴스레터를 찾을 수 없습니다",
     newsletters_archived: "{{count}}개의 뉴스레터가 보관됨",
+    newsletters_archived_other: "{{count}}개의 뉴스레터을 보관했습니다",
+    newsletters_archived_one: "{{count}}개의 뉴스레터을 보관했습니다",
     reported_as_phishing: "피싱으로 신고됨",
     pinned_to_top: "상단에 고정됨",
     emails_snoozed_until:
       "{{count}}개의 이메일이 {{time}}까지 다시 알림 설정됨",
+    emails_snoozed_until_other:
+      "{{count}}개의 메일을 {{time}}까지 다시 알림으로 설정했습니다",
+    emails_snoozed_until_one:
+      "{{count}}개의 메일을 {{time}}까지 다시 알림으로 설정했습니다",
     emails_from_senders_archived:
+      "{{senders}}의 메일 {{count}}개를 보관했습니다",
+    emails_from_senders_archived_other:
+      "{{senders}}의 메일 {{count}}개를 보관했습니다",
+    emails_from_senders_archived_one:
       "{{senders}}의 메일 {{count}}개를 보관했습니다",
     emails_from_senders_deleted:
       "{{senders}}의 메일 {{count}}개를 삭제했습니다",
+    emails_from_senders_deleted_other:
+      "{{senders}}의 메일 {{count}}개를 삭제했습니다",
+    emails_from_senders_deleted_one:
+      "{{senders}}의 메일 {{count}}개를 삭제했습니다",
     emails_added_to_folder: "{{count}}개의 이메일이 {{folder}}에 추가됨",
+    emails_added_to_folder_other:
+      "{{count}}개의 메일을 {{folder}}에 추가했습니다",
+    emails_added_to_folder_one:
+      "{{count}}개의 메일을 {{folder}}에 추가했습니다",
     failed_to_snooze_emails:
       "이메일에 다시 알림을 설정하지 못했습니다. 다시 시도하세요. 이메일은 아직 받은편지함에 있습니다.",
     failed_to_copy: "다시 시도하세요.",
@@ -1079,10 +1213,20 @@ export const ko = {
     offline_action_queued:
       "지금은 오프라인 상태입니다. 이 작업은 대기 중이며 다시 연결되는 즉시 완료됩니다.",
     failed_to_update: "다시 시도하세요.",
+    search_failed_try_again:
+      "검색이 완료되지 않았습니다. 잠시 뒤 다시 시도하면 보통 해결됩니다.",
+    search_load_failed_try_again:
+      "검색할 이메일을 불러오지 못했습니다. 다시 시도하세요. 메일은 안전합니다.",
     failed_to_fetch_tags: "다시 시도하세요.",
     failed_to_fetch_folders: "다시 시도하세요.",
     failed_to_unlock_folder:
       "이 폴더를 잠금 해제할 수 없습니다. 비밀번호를 확인하고 다시 시도하세요. 폴더 내용은 안전합니다.",
+    failed_to_set_folder_password:
+      "폴더 비밀번호를 저장하지 못했습니다. 다시 시도하세요. 폴더 내용은 변경되지 않았습니다.",
+    failed_to_change_folder_password:
+      "폴더 비밀번호가 변경되지 않았습니다. 다시 시도하세요. 기존 비밀번호를 계속 사용할 수 있습니다.",
+    failed_to_remove_folder_password:
+      "폴더 비밀번호를 제거하지 못했습니다. 다시 시도하세요. 폴더는 이전처럼 잠겨 있습니다.",
     incorrect_password:
       "비밀번호가 올바르지 않습니다. 다시 시도하세요. 계정은 잠기지 않았습니다.",
     folder_no_password_protection:
@@ -1133,6 +1277,8 @@ export const ko = {
     later: "나중에",
     welcome_to_aster: "Aster Calendar에 오신 것을 환영합니다",
     purchase_thank_you: "구매해 주셔서 감사합니다. 구독이 활성화되었습니다.",
+    purchase_congrats_title: "축하합니다",
+    go_to_inbox: "받은편지함으로 이동",
     view_billing_settings: "결제 설정 보기",
     welcome_description:
       "이 둘러보기는 약 1분 걸립니다. 첫날에 도움이 되는 네 가지를 안내합니다.",
@@ -1148,6 +1294,9 @@ export const ko = {
     get_started: "시작하기",
     step: "단계",
     protected_in_transit: "전송 중 보호됨",
+    recipient_key_outdated: "받는 사람의 키가 오래되었습니다",
+    recipient_key_outdated_desc:
+      "이 받는 사람이 공개한 키가 만료되었거나 유효하지 않아 종단 간 암호화를 할 수 없습니다. 전송 중에만 보호됩니다.",
     encryption_available: "암호화 사용 가능",
     encryption_available_desc:
       "이 수신자는 사용 가능한 암호화 키를 공개하고 있습니다. 자반쇠를 클릭하면 이 메시지를 종단간 암호화합니다.",
@@ -1161,6 +1310,22 @@ export const ko = {
     only_you_and_sender: "나와 발신자만 이 내용을 읽을 수 있습니다.",
     only_you_can_read_contacts:
       "연락처는 오직 나만 읽을 수 있습니다. Aster는 이 데이터를 볼 수 없습니다.",
+    wkd_encrypted_description: "수신자의 공개된 공개 키로 암호화됩니다.",
+    files_end_to_end_encrypted: "이 파일은 종단간 암호화되어 있습니다.",
+    files_protected_in_transit:
+      "이 파일은 전송 중에 보호되고 암호화되었습니다.",
+    sender_verified: "발신자 인증됨",
+    sender_verified_desc: "이 메시지의 서명이 발신자의 공개된 키와 일치합니다.",
+    sender_invalid: "발신자 서명이 일치하지 않음",
+    sender_invalid_desc:
+      "이 메시지는 서명되어 있지만 서명이 발신자의 공개된 신원과 일치하지 않습니다. 변조되었거나 다른 사람이 보냈을 가능성이 있습니다. 행동하기 전에 다른 경로로 확인하는 것이 더 안전합니다.",
+    sender_invalid_short: "서명 불일치",
+    sender_no_keys: "이 발신자의 신원을 확인할 수 없었습니다",
+    sender_no_keys_desc:
+      "이 발신자의 신원을 조회할 수 없어 메시지가 실제로 해당 사람에게서 온 것인지 확인할 수 없습니다. 민감한 내용은 신중하게 다루면 됩니다.",
+    sender_unsigned: "발신자가 이 이메일에 서명하지 않음",
+    sender_unsigned_desc:
+      "이 메시지는 서명되지 않아 실제로 이 발신자에게서 온 것인지 확인할 수 없습니다. 민감한 내용은 신중하게 다루면 됩니다.",
     failed_to_send_email:
       "이 이메일을 보내지 못했습니다. 다시 시도하세요. 임시 보관함에 저장되었습니다.",
     failed_to_send_external_email:
@@ -1178,6 +1343,11 @@ export const ko = {
       "이 이메일을 나중에 보내도록 대기열에 추가하지 못했습니다. 다시 시도하세요. 임시 보관함에 저장되었습니다.",
     password_needs_outside_recipients_only:
       "비밀번호 보호는 모든 수신자가 다른 이메일 서비스를 사용할 때만 작동합니다. Aster 사용자를 포함하려면 비밀번호 보호를 끄거나 별도의 메시지를 보내세요.",
+    empty_body_error: "이 메일이 발송되려면 제목이나 본문이 필요합니다.",
+    duplicate_send_blocked:
+      "이 메일은 방금 발송되었습니다. 다시 보내기 전에 보낸편지함을 확인하세요.",
+    subject_too_long:
+      "제목이 998자 제한을 넘습니다. 더 짧은 형태면 발송됩니다.",
     failed_to_schedule_email:
       "예약을 저장하지 못했습니다. 다시 시도하세요. 임시 보관함에 저장되었습니다.",
     failed_to_restore_draft:
@@ -1191,6 +1361,7 @@ export const ko = {
     message_moved_to_trash: "메시지가 휴지통으로 이동됨",
     message_marked_as_spam: "메시지가 스팸으로 표시됨",
     undo_failed: "다시 시도하세요.",
+    action_undone: "작업이 취소되었습니다",
     expired: "만료됨",
     expires_in: "만료까지 ",
     report_phishing: "스팸 신고",
@@ -1223,11 +1394,14 @@ export const ko = {
     failed_to_mark_as_unread:
       "이메일이 아직 읽음으로 표시되어 있습니다. 다시 시도하세요.",
     n_conversations_archived: "{{ count }}개의 대화가 보관됨",
-    n_conversations_archived_other: "{{count}}개의 대화를 보관했습니다",
     n_conversations_moved_to_trash: "{{ count }}개의 대화가 휴지통으로 이동됨",
+    n_conversations_marked_as_spam: "{{ count }}개의 대화가 스팸으로 표시됨",
+    n_conversations_archived_one: "{{count}}개의 대화를 보관했습니다",
+    n_conversations_archived_other: "{{count}}개의 대화를 보관했습니다",
+    n_conversations_moved_to_trash_one:
+      "{{count}}개의 대화를 휴지통으로 옮겼습니다",
     n_conversations_moved_to_trash_other:
       "{{count}}개의 대화를 휴지통으로 옮겼습니다",
-    n_conversations_marked_as_spam: "{{ count }}개의 대화가 스팸으로 표시됨",
     external_only: "외부 전용",
     all_accounts: "모든 계정",
     failed_to_rotate_keys:
@@ -1276,7 +1450,8 @@ export const ko = {
     link_dialog_title: "이 링크를 열까요?",
     link_dialog_body: "이 링크는 Aster Calendar 외부의 웹 페이지를 엽니다.",
     link_dialog_mail_title: "이메일 앱을 열까요?",
-    link_dialog_mail_body: "이 링크는 기기의 이메일 앱에서 이 주소로 보내는 새 메시지를 만듭니다.",
+    link_dialog_mail_body:
+      "이 링크는 기기의 이메일 앱에서 이 주소로 보내는 새 메시지를 만듭니다.",
     link_dialog_blocked_title: "이 링크를 열 수 없습니다",
     link_dialog_blocked_body:
       "이 유형의 링크는 코드를 실행하거나 이동할 곳을 숨길 수 있어서 Aster Calendar에서 열지 않습니다.",
@@ -1289,7 +1464,8 @@ export const ko = {
       "이 주소는 {{host}}(으)로 표시될 수도 있습니다. 서로 다른 문자 체계의 글자가 섞여 있어 다른 웹사이트처럼 보일 수 있습니다.",
     link_dialog_warning_mismatch:
       "링크 텍스트에는 {{shown}}(이)라고 표시되지만 실제로는 {{site}}을(를) 엽니다.",
-    link_dialog_warning_ip: "이 링크는 웹사이트 이름 대신 숫자 주소를 사용하므로 페이지 운영자를 알기 어렵습니다.",
+    link_dialog_warning_ip:
+      "이 링크는 웹사이트 이름 대신 숫자 주소를 사용하므로 페이지 운영자를 알기 어렵습니다.",
     link_dialog_full_address: "전체 주소",
     unlock_aster_mail: "Aster Calendar 잠금 해제",
     aster_mail_locked: "Aster Calendar가 잠겨 있습니다",
@@ -1313,13 +1489,25 @@ export const ko = {
     messages_from_sender: "이 발신자의 메시지",
     app_lock: "앱 잠금",
     app_locked: "Aster Calendar가 잠겨 있습니다",
+    enter_passphrase: "암호문을 입력하세요",
     wrong_pin: "PIN이 올바르지 않습니다",
     app_lock_locked_out: "시도 횟수 초과",
     app_lock_attempts_remaining: "{{count}}회 남음",
+    app_lock_server_unreachable:
+      "지금은 Aster Calendar에서 PIN을 확인할 수 없습니다. 연결을 확인하거나 비밀번호로 잠금을 해제하세요.",
+    app_lock_unlock_with_password: "비밀번호로 잠금 해제",
+    app_lock_use_pin: "PIN 사용",
+    app_lock_enter_password: "비밀번호 입력",
+    app_lock_wrong_password: "비밀번호가 올바르지 않습니다. 다시 시도하세요.",
+    app_lock_try_again_later:
+      "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+    app_lock_pin_reset:
+      "이 기기에서 앱 잠금이 해제되었습니다. 로그인하라는 메시지가 표시되면 비밀번호를 사용한 다음 설정에서 새 PIN을 설정하세요.",
     app_lock_try_again_in: "{{s}}초 후 재시도",
     duress_confirm_title: "계속하시겠습니까?",
     duress_confirm_subtitle: "로컬 데이터 삭제",
-    duress_confirm_desc: "이 기기에 저장된 일정, 키, 세션 데이터를 지우고 로그아웃합니다.",
+    duress_confirm_desc:
+      "이 기기에 저장된 일정, 키, 세션 데이터를 지우고 로그아웃합니다.",
     duress_confirm_detail:
       "계정과 암호화된 데이터는 Aster 서버에 안전하게 남아 있습니다. 언제든 다시 로그인하면 됩니다.",
     duress_confirm_proceed: "로컬 데이터 삭제",
@@ -1358,25 +1546,6 @@ export const ko = {
     notification_banner_message:
       "새 이메일 알림을 받으려면 데스크톱 알림을 활성화하세요",
     notification_banner_allow: "허용",
-    subscriptions: "구독",
-    unsubscribed_count: "구독 취소됨 ({{count}})",
-    one_click_unsubscribe: "원클릭 구독 취소 지원",
-    no_unsubscribed_senders: "구독 취소된 발신자 없음",
-    total: "합계",
-    learn_more: "자세히 알아보기",
-    buy_more_storage: "저장 공간 추가 구매",
-    save_failed:
-      "변경 사항이 저장되지 않았습니다. 연결을 확인하고 다시 시도하면 보통 해결됩니다. 이전 버전은 그대로 있습니다.",
-    block: "차단",
-    state_province: "시/도",
-    files_end_to_end_encrypted: "이 파일은 종단간 암호화되어 있습니다.",
-    files_protected_in_transit:
-      "이 파일은 전송 중에 보호되고 암호화되었습니다.",
-    duplicate_send_blocked:
-      "이 메일은 방금 발송되었습니다. 다시 보내기 전에 보낸편지함을 확인하세요.",
-    empty_body_error: "이 메일이 발송되려면 제목이나 본문이 필요합니다.",
-    subject_too_long:
-      "제목이 998자 제한을 넘습니다. 더 짧은 형태면 발송됩니다.",
     notification_banner_no_thanks: "괜찮습니다",
     locked_data_banner_message: "이전에 암호화된 데이터 일부가 잠겨 있습니다.",
     locked_data_banner_action: "데이터 복구",
@@ -1418,6 +1587,11 @@ export const ko = {
     payment_past_due_message_days:
       "지난 결제가 처리되지 않았습니다. 요금제를 유지하려면 {{days}}일 이내에 결제 수단을 업데이트하세요.",
     payment_past_due_action: "결제 업데이트",
+    subscriptions: "구독",
+    unsubscribed_count: "구독 취소됨 ({{count}})",
+    one_click_unsubscribe: "원클릭 구독 취소 지원",
+    no_unsubscribed_senders: "구독 취소된 발신자 없음",
+    total: "합계",
     ghost_label: "고스트",
     ghost_mode_tooltip:
       "고스트 모드로 전송되었습니다. 실제 주소가 숨겨졌습니다.",
@@ -1447,6 +1621,8 @@ export const ko = {
     developer_mode_enabled: "개발자 모드 활성화됨",
     developer_mode_disabled: "개발자 모드 비활성화됨",
     taps_to_developer_mode: "개발자 모드까지 {{count}}번 탭",
+    taps_to_developer_mode_other: "개발자 모드까지 {{count}}번 남았습니다",
+    taps_to_developer_mode_one: "개발자 모드까지 {{count}}번 남았습니다",
     service_workers_unregistered: "서비스 워커 등록 해제됨",
     disable_developer_mode: "개발자 모드 비활성화",
     storage_keys: "저장소 키",
@@ -1527,6 +1703,13 @@ export const ko = {
     auth_fail_banner_title: "보낸 사람을 확인할 수 없습니다.",
     auth_fail_banner_body:
       "이 이메일이 표시된 주소에서 실제로 발송되었는지 확인할 수 없으며, 위장되었을 가능성이 있습니다. 링크나 첨부 파일을 열기 전에 다른 경로로 보낸 사람을 확인하면 더 안전합니다. 계정에는 영향이 없습니다.",
+    auth_fail_tooltip_intro: "이 메시지는 다음 발신자 검사에 실패했습니다:",
+    auth_fail_tooltip_spf:
+      "이 메시지를 보낸 서버는 보낸 사람 줄 도메인의 승인된 발신자가 아닙니다.",
+    auth_fail_tooltip_dkim:
+      "발신자 서명이 없거나 일치하지 않아 전송 중 변경되지 않았음을 확인할 수 없습니다.",
+    auth_fail_tooltip_dmarc:
+      "이 도메인 자체의 정책은 이 같은 메시지를 거부해야 한다고 명시합니다.",
     shipment_update: "배송 업데이트",
     track_package: "배송 추적",
     tracking_number: "송장 번호",
@@ -1547,8 +1730,13 @@ export const ko = {
       "세션이 종료되었습니다. 계속하려면 다시 로그인하세요. 데이터와 임시 저장 메일은 서버에 저장되어 있습니다.",
     signed_out_inactivity:
       "계정을 보호하기 위해 일정 시간 활동이 없어 로그아웃되었습니다. 계속하려면 다시 로그인하세요.",
+    device_revoked:
+      "이 기기가 계정에서 제거되어 로그아웃되었습니다. 본인이 아니라면 astermail.org/security에서 즉시 비밀번호를 변경하세요.",
     emails_snoozed: "이메일을 다시 알림 설정함",
     emails_will_reappear: "{{count}}개의 이메일이 {{time}}에 다시 표시됩니다",
+    emails_will_reappear_other:
+      "{{count}}개의 메일이 {{time}}에 다시 표시됩니다",
+    emails_will_reappear_one: "{{count}}개의 메일이 {{time}}에 다시 표시됩니다",
     snoozing_emails: "이메일을 다시 알림 설정 중...",
     no_senders_with_multiple_emails: "여러 이메일을 보낸 발신자가 없습니다",
     count_emails: "이메일 {{count}}개",
@@ -1572,9 +1760,23 @@ export const ko = {
     suspended_start_appeal: "이의 신청 시작",
     settings_disabled_suspended:
       "계정이 정지된 동안 설정은 사용할 수 없습니다. 이의 신청이나 자세한 안내는 hello@astermail.org에서 도움을 받을 수 있습니다.",
+    pending_deletion_title: "계정 삭제 예약됨",
+    pending_deletion_body:
+      "계정 삭제가 예약되어 있습니다. 삭제를 취소하면 계정을 유지하고 메일에 다시 접근할 수 있습니다.",
+    pending_deletion_days:
+      "계정이 {{days}}일 후 삭제될 예정입니다. 계정을 유지하고 메일에 다시 접근하려면 삭제를 취소하세요.",
+    pending_deletion_sign_out: "로그아웃",
+    pending_deletion_error: "계정을 복원하지 못했습니다. 다시 시도하세요.",
+    pending_deletion_keep: "계정 유지",
+    pending_deletion_cancelling: "취소 중...",
+    family_2fa_title: "이중 인증이 필요합니다",
+    family_2fa_body:
+      "가족 요금제에는 이중 인증이 필요합니다. 이 계정을 계속 사용하려면 이중 인증을 켜세요.",
+    family_2fa_action: "이중 인증 켜기",
+    family_2fa_sign_out: "로그아웃",
     new_email_body: "새 이메일이 도착했습니다",
-    new_emails_body_one: "새 이메일 {{count}}통이 도착했습니다",
     new_emails_body: "새 이메일 {{count}}통이 도착했습니다",
+    new_emails_body_one: "새 이메일 {{count}}통이 도착했습니다",
     new_emails_body_other: "새 이메일 {{count}}통이 도착했습니다",
     create_ghost_alias: "고스트 별칭 만들기",
     hide_real_address_expiry: "실제 주소 숨기기 ({{days}}일 후 만료)",
@@ -1587,6 +1789,8 @@ export const ko = {
     sender_type_domain: "도메인",
     sender_type_external: "외부",
     sender_type_ghost: "고스트",
+    pin_preferred_sender: "선호 발신자로 고정",
+    unpin_preferred_sender: "선호 발신자 고정 해제",
     recovery_email_label: "복구 이메일",
     check_spam_folder_note:
       "이메일을 받지 못했나요? 스팸 폴더를 확인하세요. 링크는 24시간 후 만료됩니다.",
@@ -1597,6 +1801,84 @@ export const ko = {
     add_contacts_quick_email_hint:
       "자주 연락하는 사람에게 빠르게 이메일을 보내려면 연락처를 추가하세요.",
     no_contacts_match: '"{{ query }}"와 일치하는 연락처가 없습니다.',
+    merge_contacts_hint:
+      "보관할 정보를 선택합니다. 나머지 연락처는 휴지통으로 이동합니다.",
+    merge_keeps_this: "보관함",
+    merged_contact_preview: "병합된 연락처",
+    preview_contact: "연락처 미리 보기",
+    merge: "병합",
+    contacts_merged: "연락처를 병합함",
+    duplicates_found: "중복된 연락처를 찾음",
+    review_duplicates: "중복 연락처 검토",
+    no_email: "이메일 주소 없음",
+    groups: "그룹",
+    group_name: "그룹 이름",
+    add_group: "그룹 추가",
+    create_contact: "연락처 만들기",
+    create_multiple_contacts: "여러 연락처 만들기",
+    bulk_create_hint:
+      "한 줄에 연락처 하나씩 입력합니다. 이름과 이메일 주소를 함께 저장하려면 주소를 꺾쇠괄호로 감쌉니다.",
+    bulk_create_placeholder: "Ada Lovelace <ada@example.com>",
+    bulk_create_ready: "연락처 {{count}}개를 만들 준비가 되었습니다",
+    contacts_created: "연락처 {{count}}개를 만듦",
+    some_contacts_not_created: "일부 연락처를 만들지 못했습니다.",
+    manage_contacts: "연락처 관리",
+    merge_and_fix: "병합 및 수정",
+    no_duplicates_found: "수정할 중복 연락처가 없습니다",
+    frequent_contacts: "자주 사용",
+    other_contacts: "기타",
+    no_frequent_contacts: "자주 사용하는 연락처가 아직 없습니다",
+    frequent_contacts_hint:
+      "메일을 가장 자주 주고받는 사람이 여기에 표시됩니다.",
+    no_other_contacts: "다른 연락처가 없습니다",
+    other_contacts_hint:
+      "메일에서 저장되었지만 아직 이름이 없는 주소가 여기에 표시됩니다.",
+    add_new_group: "새 그룹",
+    contact_encryption_info:
+      "연락처가 공개 키를 게시하면 Aster가 해당 상대에게 보내는 메일을 자동으로 암호화합니다.",
+    no_published_key: "게시된 키 없음",
+    checking_for_keys: "키를 확인하는 중",
+    search_groups: "그룹 검색",
+    group_modal_description:
+      "여러 연락처에 한 번에 메일을 보내려면 그룹을 만듭니다.",
+    no_groups_yet: "아직 그룹이 없습니다",
+    no_groups_match: "검색과 일치하는 그룹이 없습니다",
+    delete_group: "그룹 삭제",
+    group_created: "그룹을 만듦",
+    group_deleted: "그룹을 삭제함",
+    failed_to_delete_group: "그룹을 삭제하지 못했습니다.",
+    failed_to_load_groups: "그룹을 불러오지 못했습니다.",
+    add_to_group: "그룹에 추가",
+    added_to_group: "그룹에 추가함",
+    delete_group_confirmation:
+      "“{{name}}”을(를) 삭제하면 그룹만 사라집니다. 연락처는 주소록에 그대로 남습니다.",
+    email_group: "그룹에 메일 쓰기",
+    no_contact_details:
+      "이 연락처에는 아직 정보가 없습니다. 편집을 눌러 추가하세요.",
+    failed_to_remove_from_group: "연락처를 그룹에서 제거하지 못했습니다.",
+    group_empty_hint:
+      "이 그룹을 채우려면 연락처 탭에서 연락처를 선택하고 그룹에 추가를 사용합니다.",
+    group_empty_title: "이 그룹에 연락처가 없습니다",
+    remove_from_group: "그룹에서 제거",
+    removed_from_group: "그룹에서 제거함",
+    failed_to_add_to_group: "연락처를 그룹에 추가하지 못했습니다.",
+    group_contact_count: "연락처 {{count}}개",
+    select_contact: "연락처 선택",
+    deselect_contact: "연락처 선택 해제",
+    clear_selection: "선택 해제",
+    delete_contacts: "연락처 삭제",
+    export_selection_vcf: "vCard로 내보내기",
+    export_selection_csv: "CSV로 내보내기",
+    export_selection: "선택 항목 내보내기",
+    contacts_exported: "연락처를 내보냄",
+    compose_to_selection: "선택한 연락처에 메일 쓰기",
+    import_search_placeholder: "가져올 연락처 검색",
+    import_selected_count: "{{total}}개 중 {{selected}}개 선택됨",
+    import_select_all: "모두 선택",
+    import_clear_all: "모두 지우기",
+    import_add_to_group: "가져온 연락처를 그룹에 추가",
+    import_no_group: "그룹 없음",
+    contacts_updated_stat: "업데이트됨",
     contact_count_one: "연락처 {{ count }}개",
     contact_count_other: "연락처 {{count}}개",
     n_of_n_contacts: "{{ total }}개 중 {{ filtered }}개",
@@ -1644,23 +1926,21 @@ export const ko = {
       "이 기기에서 이 메시지를 열 수 없었습니다. 세션이 종료된 경우가 많습니다. 서버의 메시지와 키는 그대로입니다.",
     decrypt_try_sign_out:
       "로그아웃 후 다시 로그인하면 키가 다시 불러와집니다. 그래도 메시지가 열리지 않으면 hello@astermail.org에서 도움을 받을 수 있습니다.",
-    pin_preferred_sender: "선호 발신자로 고정",
-    unpin_preferred_sender: "선호 발신자 고정 해제",
-    pending_deletion_title: "계정 삭제 예약됨",
-    pending_deletion_days:
-      "계정이 {{days}}일 후 삭제될 예정입니다. 계정을 유지하고 메일에 다시 접근하려면 삭제를 취소하세요.",
-    pending_deletion_body:
-      "계정 삭제가 예약되어 있습니다. 삭제를 취소하면 계정을 유지하고 메일에 다시 접근할 수 있습니다.",
-    pending_deletion_sign_out: "로그아웃",
-    pending_deletion_error: "계정을 복원하지 못했습니다. 다시 시도하세요.",
-    pending_deletion_keep: "계정 유지",
-    pending_deletion_cancelling: "취소 중...",
-    family_2fa_title: "이중 인증이 필요합니다",
-    family_2fa_body:
-      "가족 요금제에는 이중 인증이 필요합니다. 이 계정을 계속 사용하려면 이중 인증을 켜세요.",
-    family_2fa_action: "이중 인증 켜기",
-    family_2fa_sign_out: "로그아웃",
     n_more_recipients: "+{{count}}명 더",
+    file_exceeds_max_size:
+      '"{{name}}"은(는) {{size}} 단일 파일 제한을 넘습니다. 더 작은 버전이나 공유 링크로 보내면 됩니다.',
+    file_exceeds_max_size_upgradable:
+      '"{{name}}"은(는) 현재 요금제의 {{size}} 제한을 넘습니다. 업그레이드하면 {{max_size}}까지 늘어납니다.',
+    adding_file_would_exceed_limit:
+      '"{{name}}"를 추가하면 첨부 파일이 {{size}} 제한을 초과합니다. 먼저 파일을 제거하거나 별도의 이메일로 보내면 됩니다.',
+    too_many_attachments:
+      "메일 한 통에 첨부할 수 있는 파일은 {{count}}개입니다. 나머지는 다른 메일로 보내세요.",
+    file_already_attached:
+      '"{{name}}"은(는) 이미 이 이메일에 첨부되어 있습니다. 다시 첨부할 필요가 없습니다.',
+    metadata_not_removed:
+      "{{names}}에서 숨겨진 메타데이터를 제거하지 못했습니다. 파일이 변경되지 않은 상태로 첨부되었습니다.",
+    failed_to_read_named_file:
+      '"{{name}}"을(를) 읽을 수 없었습니다. 다른 파일이면 됩니다.',
     unknown_error:
       "예상대로 작동하지 않았습니다. 다시 시도하세요. 원인을 파악하지 못했습니다.",
     unsaved_changes_title: "변경 사항을 버릴까요?",
@@ -1671,6 +1951,9 @@ export const ko = {
     uncategorized: "분류 없음",
     draft_category: "임시 저장",
     scheduled_category: "예약됨",
+    account_suspended: "계정이 정지된 상태입니다.",
+    account_limit_reached:
+      "이 네트워크의 계정 제한에 도달했습니다. 잘못된 표시로 보이면 hello@astermail.org에서 도움을 받을 수 있습니다.",
     health_check_failed: "진단이 완료되지 않았습니다. 다시 시도하세요.",
     print_from: "보낸 사람:",
     print_to: "받는 사람:",
@@ -1679,6 +1962,8 @@ export const ko = {
     print_date: "날짜:",
     print_no_subject: "(제목 없음)",
     print_email_title: "이메일",
+    save_recovery_codes_title: "Aster Calendar 복구 코드",
+    save_recovery_codes_dialog: "복구 코드 저장",
     recovery_pdf_title: "Aster Calendar 복구 코드",
     recovery_pdf_keep_safe: "이 문서를 안전하게 보관하세요",
     recovery_pdf_account: "계정:",
@@ -1702,16 +1987,19 @@ export const ko = {
     recovery_text_your_codes: "복구 코드:",
     recovery_text_mark_used: "사용된 코드 표시:",
     recovery_text_code_used_on: "코드 {{ number }} 사용일: ____________",
-    custom_fields: "사용자 정의 필드",
-    no_custom_fields_yet: "아직 정의된 사용자 정의 필드가 없습니다",
-    and_n_more: "{{count}}개 더...",
-    one_email: "이메일 1개",
     use_biometry_to_unlock: "{{name}}(으)로 잠금 해제",
     unlock_with_biometry: "{{name}}(으)로 잠금 해제",
     images_count: "이미지 {{count}}개",
     blocked_items_count: "{{count}}개 항목",
     n_more: "+{{count}}개 더",
     x_of_y: "{{ total }} 중 {{ current }}",
+    custom_fields: "사용자 정의 필드",
+    no_custom_fields_yet: "아직 정의된 사용자 정의 필드가 없습니다",
+    click_to_add_value: "값을 추가하려면 클릭...",
+    and_n_more: "{{count}}개 더...",
+    import_n_contacts: "연락처 {{count}}개 가져오기",
+    import_one_contact: "연락처 1개 가져오기",
+    one_email: "이메일 1개",
     back_to_inbox: "받은 편지함으로",
     to_recipient: "받는 사람",
     on_separator: "~에",
@@ -1725,16 +2013,10 @@ export const ko = {
       "해당 작업을 할 수 있는 권한이 없습니다. 잘못된 표시로 보이면 관리자가 도움을 줄 수 있습니다.",
     n_contacts_imported: "{{ count }}개 연락처 가져옴",
     yourname_placeholder: "yourname",
-    contacts_deleted: "{{ count }}개 연락처 삭제됨",
-    contacts_starred: "{{ count }}개 연락처 별표 표시됨",
-    contacts_unstarred: "{{ count }}개 연락처 별표 해제됨",
-    auth_fail_tooltip_intro: "이 메시지는 다음 발신자 검사에 실패했습니다:",
-    auth_fail_tooltip_spf:
-      "이 메시지를 보낸 서버는 보낸 사람 줄 도메인의 승인된 발신자가 아닙니다.",
-    auth_fail_tooltip_dkim:
-      "발신자 서명이 없거나 일치하지 않아 전송 중 변경되지 않았음을 확인할 수 없습니다.",
-    auth_fail_tooltip_dmarc:
-      "이 도메인 자체의 정책은 이 같은 메시지를 거부해야 한다고 명시합니다.",
+    allow_sender: "허용 목록에 추가",
+    remove_from_allowlist_action: "허용 목록에서 제거",
+    failed_to_allow_sender:
+      "이 발신자를 허용 목록에 추가하지 못했습니다. 다시 시도하세요.",
     label_system_inbox: "받은 편지함",
     label_system_sent: "보낸 편지함",
     label_system_drafts: "임시 보관함",
@@ -1769,243 +2051,29 @@ export const ko = {
       "유료 요금제에서는 저장 공간이 늘어나고 맞춤 도메인과 무제한 별칭을 사용할 수 있습니다.",
     plan_prompt_action: "요금제 보기",
     plan_prompt_dismiss: "닫기",
-    device_revoked:
-      "이 기기가 계정에서 제거되어 로그아웃되었습니다. 본인이 아니라면 astermail.org/security에서 즉시 비밀번호를 변경하세요.",
-    allow_sender: "허용 목록에 추가",
-    remove_from_allowlist_action: "허용 목록에서 제거",
-    failed_to_allow_sender:
-      "이 발신자를 허용 목록에 추가하지 못했습니다. 다시 시도하세요.",
-    press_enter: "Enter",
-    press_enter_to_view_all: "Enter 키를 눌러 모든 결과 보기",
-    stop: "중지",
-    more_aliases: "{{count}}개의 추가 별칭",
-    profile: "프로필",
-    sending_in_seconds: "{{seconds}}초 후에 전송됩니다...",
-    sending_in_one_second: "1초 후에 전송됩니다...",
-    message_will_be_sent_shortly: "메시지가 곧 전송됩니다",
-    remove_recovery_email: "복구 이메일 제거",
-    step_up_description: "보안을 위해 계속하려면 비밀번호를 확인하세요.",
-    step_up_error:
-      "비밀번호 또는 인증 코드가 올바르지 않습니다. 다시 시도하세요.",
-    step_up_security_key_hint:
-      "비밀번호를 입력하면 보안 키로 추가 인증을 진행하게 됩니다.",
-    recovery_email_removed: "복구 이메일이 제거되었습니다",
-    recovery_email_hidden: "이 계정에 저장됨",
-    failed_save_profile_color:
-      "색상 선택을 저장하지 못했습니다. 다시 시도하세요.",
-    image_load_failed:
-      "이 이미지가 불러와지지 않았습니다. 새로고침하면 보통 해결됩니다.",
-    image_processing_failed:
-      "이 이미지를 준비할 수 없었습니다. 다른 파일이면 됩니다.",
-    alias_avatar_updated: "별칭 아바타가 업데이트되었습니다",
-    alias_avatar_removed: "별칭 아바타가 제거되었습니다",
-    failed_update_alias_avatar:
-      "별칭 아바타를 업데이트하지 못했습니다. 다시 시도하세요.",
-    alias_display_name_updated: "표시 이름이 업데이트되었습니다",
-    failed_update_alias_display_name:
-      "표시 이름을 업데이트하지 못했습니다. 다시 시도하세요.",
-    display_name_too_long:
-      "이 표시 이름은 길이 제한을 넘습니다. 더 짧은 이름이면 됩니다.",
-    add_display_name_placeholder: "표시 이름 추가",
-    edit_display_name: "표시 이름 편집",
-    alias_note_updated: "메모가 업데이트되었습니다",
-    alias_websites_updated: "웹사이트가 업데이트되었습니다",
-    failed_update_alias_websites:
-      "웹사이트를 저장하지 못했습니다. 다시 시도하세요.",
-    alias_website_invalid:
-      "유효한 웹사이트 주소가 아닌 것 같습니다. example.com 같은 형식을 사용해 보세요.",
-    alias_websites_limit_reached:
-      "별칭당 최대 10개의 웹사이트를 저장할 수 있습니다.",
-    add_alias_website: "웹사이트 추가",
-    add_alias_website_placeholder: "가입한 웹사이트를 추가하세요",
-    alias_add_details: "세부정보 추가",
-    alias_websites_count: "웹사이트 {{count}}개",
-    remove_alias_website: "웹사이트 제거",
-    failed_update_alias_note: "다시 시도하세요.",
-    alias_note_too_long: "이 메모는 길이 제한을 넘습니다. 더 짧게 하면 됩니다.",
-    add_alias_note_placeholder: "메모 추가",
-    edit_alias_note: "메모 편집",
-    change_alias_avatar: "아바타 변경",
-    remove_alias_avatar: "아바타 제거",
-    alias_avatars_locked:
-      "맞춤 아바타는 유료 플랜에 포함됩니다. 업그레이드하면 이용할 수 있습니다.",
-    not_now: "나중에",
-    scanning_mailbox: "메일함 검색 중...",
-    marking_as_read_count:
-      "{{total}}개 중 {{completed}}개를 읽음으로 표시 중...",
-    trash_empty_failed:
-      "휴지통을 비울 수 없었습니다. 잠시 뒤 다시 시도하면 보통 해결됩니다. 아무것도 제거되지 않았습니다.",
-    conversations_starred_bulk: "{{count}}개의 대화에 별표 표시됨",
-    conversations_unstarred_bulk: "{{count}}개의 대화에서 별표 해제됨",
-    conversations_moved_to_inbox_bulk:
-      "{{count}}개의 대화가 받은편지함으로 이동됨",
-    conversations_marked_as_not_spam_bulk:
-      "{{count}}개의 대화가 스팸이 아님으로 표시됨",
-    bulk_action_partially_applied:
-      "{{total}}개 중 {{count}}개의 대화가 업데이트되었습니다. 나머지는 변경되지 않았습니다.",
-    bulk_action_truncated:
-      "이번 작업은 처음 {{count}}개의 메일을 처리했습니다. 나머지를 처리하려면 다시 실행하세요.",
-    bulk_action_continues_in_background:
-      "나머지 메일은 백그라운드에서 계속 업데이트되고 있습니다.",
-    select_none: "없음",
-    select_read: "읽음",
-    select_unread: "읽지 않음",
-    select_starred: "별표",
-    select_unstarred: "별표 없음",
-    select_label: "선택",
-    simple_toolbar: "간단",
-    advanced_toolbar: "고급",
-    switch_to_simple: "간단 모드로 전환",
-    switch_to_advanced: "고급 모드로 전환",
-    star_selected: "별표",
-    all_short: "전체",
-    search_failed_try_again:
-      "검색이 완료되지 않았습니다. 잠시 뒤 다시 시도하면 보통 해결됩니다.",
-    search_load_failed_try_again:
-      "검색할 이메일을 불러오지 못했습니다. 다시 시도하세요. 메일은 안전합니다.",
-    failed_to_set_folder_password:
-      "폴더 비밀번호를 저장하지 못했습니다. 다시 시도하세요. 폴더 내용은 변경되지 않았습니다.",
-    failed_to_change_folder_password:
-      "폴더 비밀번호가 변경되지 않았습니다. 다시 시도하세요. 기존 비밀번호를 계속 사용할 수 있습니다.",
-    failed_to_remove_folder_password:
-      "폴더 비밀번호를 제거하지 못했습니다. 다시 시도하세요. 폴더는 이전처럼 잠겨 있습니다.",
-    wkd_encrypted_description: "수신자의 공개된 공개 키로 암호화됩니다.",
-    sender_verified: "발신자 인증됨",
-    sender_verified_desc: "이 메시지의 서명이 발신자의 공개된 키와 일치합니다.",
-    sender_invalid: "발신자 서명이 일치하지 않음",
-    sender_invalid_desc:
-      "이 메시지는 서명되어 있지만 서명이 발신자의 공개된 신원과 일치하지 않습니다. 변조되었거나 다른 사람이 보냈을 가능성이 있습니다. 행동하기 전에 다른 경로로 확인하는 것이 더 안전합니다.",
-    sender_invalid_short: "서명 불일치",
-    sender_no_keys: "이 발신자의 신원을 확인할 수 없었습니다",
-    sender_no_keys_desc:
-      "이 발신자의 신원을 조회할 수 없어 메시지가 실제로 해당 사람에게서 온 것인지 확인할 수 없습니다. 민감한 내용은 신중하게 다루면 됩니다.",
-    sender_unsigned: "발신자가 이 이메일에 서명하지 않음",
-    sender_unsigned_desc:
-      "이 메시지는 서명되지 않아 실제로 이 발신자에게서 온 것인지 확인할 수 없습니다. 민감한 내용은 신중하게 다루면 됩니다.",
-    action_undone: "작업이 취소되었습니다",
-    file_exceeds_max_size:
-      '"{{name}}"은(는) {{size}} 단일 파일 제한을 넘습니다. 더 작은 버전이나 공유 링크로 보내면 됩니다.',
-    file_exceeds_max_size_upgradable:
-      '"{{name}}"은(는) 현재 요금제의 {{size}} 제한을 넘습니다. 업그레이드하면 {{max_size}}까지 늘어납니다.',
-    adding_file_would_exceed_limit:
-      '"{{name}}"를 추가하면 첨부 파일이 {{size}} 제한을 초과합니다. 먼저 파일을 제거하거나 별도의 이메일로 보내면 됩니다.',
-    file_already_attached:
-      '"{{name}}"은(는) 이미 이 이메일에 첨부되어 있습니다. 다시 첨부할 필요가 없습니다.',
-    metadata_not_removed:
-      "{{names}}에서 숨겨진 메타데이터를 제거하지 못했습니다. 파일이 변경되지 않은 상태로 첨부되었습니다.",
-    failed_to_read_named_file:
-      '"{{name}}"을(를) 읽을 수 없었습니다. 다른 파일이면 됩니다.',
-    account_suspended: "계정이 정지된 상태입니다.",
-    account_limit_reached:
-      "이 네트워크의 계정 제한에 도달했습니다. 잘못된 표시로 보이면 hello@astermail.org에서 도움을 받을 수 있습니다.",
-    save_recovery_codes_title: "Aster Calendar 복구 코드",
-    save_recovery_codes_dialog: "복구 코드 저장",
-    click_to_add_value: "값을 추가하려면 클릭...",
-    import_one_contact: "연락처 1개 가져오기",
-    import_n_contacts: "연락처 {{count}}개 가져오기",
     or: "또는",
-    help: "도움말",
-    go_to_inbox: "받은편지함으로 이동",
-    removing: "삭제하는 중...",
-    upgrade_tooltip: "Aster 계정의 저장 공간과 기능 늘리기",
-    dns_host_leave_blank: "비워 두기",
-    dns_host_provider_hint:
-      "{{provider}}은(는) 호스트 항목에 이 형식을 사용합니다. 표시된 그대로 복사하세요.",
-    purchase_congrats_title: "축하합니다",
-    recipient_key_outdated: "받는 사람의 키가 오래되었습니다",
-    recipient_key_outdated_desc:
-      "이 받는 사람이 공개한 키가 만료되었거나 유효하지 않아 종단 간 암호화를 할 수 없습니다. 전송 중에만 보호됩니다.",
-    post_quantum_unavailable_title: "양자 내성 암호 없이 보낼까요?",
-    post_quantum_send_anyway: "그래도 보내기",
-    key_trust_change_title: "암호화 키가 변경됨",
-    key_trust_change_message:
-      "마지막 조회 이후 {{recipients}}의 암호화 키가 바뀌었습니다. 보내기 전에 다른 경로로 수신자와 새 지문을 확인하세요.",
-    key_trust_change_detail: "{{email}}: 이전 {{prior}}, 현재 {{current}}.",
-    key_trust_unconfirmed_title: "암호화 키가 확인되지 않음",
-    key_trust_unconfirmed_message:
-      "이 기기에서 {{recipients}}의 암호화 키를 아직 확인하지 않았습니다. 계속하기 전에 다른 방법으로 상대방과 지문을 비교하세요.",
-    key_trust_unconfirmed_confirm: "키 신뢰",
-    key_trust_change_confirm: "새 키 신뢰",
-    post_quantum_downgrade_title: "예상된 양자 내성 키 없이 보낼까요?",
-    post_quantum_downgrade_message:
-      "{{recipients}} 계정은 양자 내성 키를 게시하지만, 이 메시지에 전달된 키 번들에는 양자 내성 키가 없습니다. 서버 문제일 수도 있고 키 조회가 조작되었을 수도 있습니다. 양자 내성 보호를 유지하려면 취소하고 나중에 다시 시도하세요.",
-    post_quantum_unavailable_message:
-      "{{recipients}}님이 아직 양자 내성 키를 게시하지 않아 이 메일은 표준 종단 간 암호화만 사용할 수 있습니다. 상대방에게 Aster를 열거나 앱을 업데이트해 달라고 요청하세요.",
-    too_many_attachments:
-      "메일 한 통에 첨부할 수 있는 파일은 {{count}}개입니다. 나머지는 다른 메일로 보내세요.",
-    more_folders_other: "폴더 {{count}}개 더",
-    more_labels_other: "라벨 {{count}}개 더",
-    more_aliases_other: "별칭 {{count}}개 더",
-    in_x_minutes_other: "{{count}}분 후",
-    minutes_remaining_other: "{{count}}분 남음",
-    hours_remaining_other: "{{count}}시간 남음",
-    days_remaining_other: "{{count}}일 남음",
-    weeks_remaining_other: "{{count}}주 남음",
-    minutes_ago_long_other: "{{count}}분 전",
-    hours_ago_long_other: "{{count}}시간 전",
-    days_ago_long_other: "{{count}}일 전",
-    weeks_ago_long_other: "{{count}}주 전",
-    months_ago_long_other: "{{count}}개월 전",
-    emails_marked_as_read_other: "{{count}}개의 메일을 읽음으로 표시했습니다",
-    emails_archived_other: "{{count}}개의 메일을 보관했습니다",
-    emails_moved_to_trash_other: "{{count}}개의 메일을 휴지통으로 옮겼습니다",
-    emails_starred_other: "{{count}}개의 메일에 별표를 표시했습니다",
-    emails_unstarred_other: "{{count}}개의 메일의 별표를 해제했습니다",
-    emails_permanently_deleted_other: "{{count}}개의 메일을 영구 삭제했습니다",
-    emails_snoozed_until_other:
-      "{{count}}개의 메일을 {{time}}까지 다시 알림으로 설정했습니다",
-    emails_added_to_folder_other:
-      "{{count}}개의 메일을 {{folder}}에 추가했습니다",
-    emails_will_reappear_other:
-      "{{count}}개의 메일이 {{time}}에 다시 표시됩니다",
-    drafts_deleted_other: "{{count}}개의 임시보관 메일을 영구 삭제했습니다",
-    spam_emails_moved_to_trash_other:
-      "{{count}}개의 스팸 메일을 휴지통으로 옮겼습니다",
-    spam_emails_permanently_deleted_other:
-      "{{count}}개의 스팸 메일을 영구 삭제했습니다",
-    newsletters_archived_other: "{{count}}개의 뉴스레터을 보관했습니다",
-    conversations_marked_as_spam_bulk_other:
-      "{{count}}개의 대화를 스팸으로 표시했습니다",
-    conversations_restored_bulk_other: "{{count}}개의 대화를 복원했습니다",
-    conversations_snoozed_bulk_other:
-      "{{count}}개의 대화를 다시 알림으로 설정했습니다",
-    conversations_marked_as_read_bulk_other:
-      "{{count}}개의 대화를 읽음으로 표시했습니다",
-    conversations_marked_as_unread_bulk_other:
-      "{{count}}개의 대화를 읽지 않음으로 표시했습니다",
-    conversations_starred_bulk_other:
-      "{{count}}개의 대화에 별표를 표시했습니다",
-    conversations_unstarred_bulk_other:
-      "{{count}}개의 대화의 별표를 해제했습니다",
-    conversations_moved_to_inbox_bulk_other:
-      "{{count}}개의 대화를 받은편지함으로 옮겼습니다",
-    conversations_marked_as_not_spam_bulk_other:
-      "{{count}}개의 대화를 스팸 아님으로 표시했습니다",
-    conversations_removed_from_folder_other:
-      "{{count}}개의 대화를 {{folder}}에서 제거했습니다",
-    conversations_moved_to_folder_other:
-      "{{count}}개의 대화를 {{folder}}(으)로 옮겼습니다",
-    conversations_removed_label_other:
-      "{{count}}개의 대화에서 라벨 {{label}}을(를) 제거했습니다",
-    conversations_added_label_other:
-      "{{count}}개의 대화에 라벨 {{label}}을(를) 추가했습니다",
-    contacts_deleted_other: "연락처 {{count}}개를 삭제했습니다",
-    contacts_starred_other: "연락처 {{count}}개에 별표를 표시했습니다",
-    contacts_unstarred_other: "연락처 {{count}}개의 별표를 해제했습니다",
-    taps_to_developer_mode_other: "개발자 모드까지 {{count}}번 남았습니다",
-    delete_contacts_confirmation_other:
-      "연락처 {{count}}개를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    inactivity_window: "미사용 기간",
+    inactivity_window_description:
+      "이 개월 수 동안 사용하지 않은 무료 계정은 영구 삭제됩니다. 경고는 Aster 받은편지함과 복구 이메일로 전송됩니다.",
+    inactivity_window_info_title: "미사용 정책 작동 방식",
+    inactivity_window_info_description:
+      "If your account has no activity for the duration you set, it will be permanently deleted. Activity includes signing in from any client - web, desktop, mobile, or the bridge. You will receive warning emails after {{first}}, {{second}}, and {{final}} of inactivity.",
+    inactivity_window_step_up_description:
+      "보안을 위해 비밀번호를 확인해야 미사용 기간을 변경할 수 있습니다.",
+    inactivity_window_months: "{{n}}개월",
+    inactivity_window_saved: "미사용 기간을 업데이트했습니다",
+    sender_count_one: "발신자 {{count}}명",
     sender_count_other: "발신자 {{count}}명",
+    email_count_one: "메일 {{count}}개",
     email_count_other: "메일 {{count}}개",
+    file_count_one: "파일 {{count}}개",
     file_count_other: "파일 {{count}}개",
-    emails_from_senders_archived_other:
-      "{{senders}}의 메일 {{count}}개를 보관했습니다",
-    emails_from_senders_deleted_other:
-      "{{senders}}의 메일 {{count}}개를 삭제했습니다",
+    app_lock_attempts_remaining_one: "{{count}}회 남음",
     app_lock_attempts_remaining_other: "{{count}}회 남음",
     sender_count: "발신자 {{count}}명",
     email_count: "메일 {{count}}개",
     file_count: "파일 {{count}}개",
+    images_count_one: "이미지 {{count}}개",
     images_count_other: "이미지 {{count}}개",
     contact_count: "연락처 {{count}}개",
     tray_show: "Aster Mail 보기",
@@ -2021,48 +2089,22 @@ export const ko = {
       "메시지 한 통은 받는 사람, 참조, 숨은 참조를 합쳐 최대 {{max}}개의 주소에 도달합니다. 목록을 여러 메시지로 나누면 전송됩니다.",
     credit_balance_changed:
       "결제 화면이 열려 있는 동안 크레딧 잔액이 변경되었습니다. 결제를 닫고 다시 시작하면 현재 잔액을 적용할 수 있습니다.",
-    add_birthdays: "생일 추가",
-    add_birthdays_hint: "연락처에 생일을 추가하면 Aster가 미리 알려줍니다.",
-    checking_for_keys: "키를 확인하는 중",
-    contact_change_undone: "변경을 실행 취소함",
-    contact_encryption_info:
-      "연락처가 공개 키를 게시하면 Aster가 해당 상대에게 보내는 메일을 자동으로 암호화합니다.",
-    contact_moved_to_trash: "연락처를 휴지통으로 옮김",
-    contact_restored: "연락처를 복원함",
-    contacts_exported: "연락처를 내보냄",
-    contacts_in_trash_notice:
-      "휴지통에 있는 연락처는 30일 후에 완전히 삭제됩니다.",
-    contacts_merged: "연락처를 병합함",
-    contacts_moved_to_trash: "연락처를 휴지통으로 옮김",
-    delete_group_confirmation:
-      "“{{name}}”을(를) 삭제하면 그룹만 사라집니다. 연락처는 주소록에 그대로 남습니다.",
-    discard: "취소",
-    discard_new_contact_message:
-      "작성 중인 연락처가 아직 저장되지 않았습니다. 지금 다른 연락처를 열면 내용이 사라집니다.",
-    duplicates_found: "중복된 연락처를 찾음",
-    export_selection_csv: "CSV로 내보내기",
-    export_selection: "선택 항목 내보내기",
-    group_created: "그룹을 만듦",
-    group_deleted: "그룹을 삭제함",
-    group_empty_hint:
-      "이 그룹을 채우려면 연락처 탭에서 연락처를 선택하고 그룹에 추가를 사용합니다.",
-    group_modal_description:
-      "여러 연락처에 한 번에 메일을 보내려면 그룹을 만듭니다.",
-    import_selected_count: "{{total}}개 중 {{selected}}개 선택됨",
-    merge_contacts_hint:
-      "보관할 정보를 선택합니다. 나머지 연락처는 휴지통으로 이동합니다.",
-    merge_keeps_this: "보관함",
-    no_contact_details:
-      "이 연락처에는 아직 정보가 없습니다. 편집을 눌러 추가하세요.",
-    review_duplicates: "중복 연락처 검토",
-    share_contact_via_email: "새 메일에 첨부",
-    share_contact_device: "다른 앱으로 공유",
     biometry_fingerprint: "지문",
     biometry_face_recognition: "얼굴 인식",
     biometry_iris: "홍채",
     biometry_generic: "생체 인증",
     share_via: "공유 방법",
     zip_archive: "ZIP 압축 파일",
+    remove_from_favorites: "즐겨찾기에서 삭제",
+    add_to_favorites: "즐겨찾기에 추가",
+    sender_note_load_failed: "메모를 불러오지 못했습니다.",
+    sender_note_save_failed: "메모를 저장하지 못했습니다.",
+    recovery_email_reminder_description:
+      "복구 이메일을 추가할 때까지 기기에 알림을 표시합니다.",
+    recovery_email_reminder: "복구 이메일 알림",
+    boot_failed_title: "Aster Calendar를 불러오지 못했습니다",
+    boot_failed_text: "연결을 확인한 후 다시 시도하세요.",
+    boot_clear_cache: "캐시 지우고 다시 불러오기",
   },
   settings: {
     sandbox_off_by_setting_notice:
@@ -2085,25 +2127,6 @@ export const ko = {
       "아이디어를 공유하거나 버그를 신고하거나 Aster 팀에 의견을 알려 주세요. 피드백은 지원 요청을 생성하지 않으므로 도움이나 답변이 필요하면 지원팀에 문의하세요.",
     security_center_account: "내 계정",
     security_center_met_of_total: "보호 기능 {{total}}개 중 {{met}}개 켜짐",
-    bill_thanks_title: "Aster를 지원해 주셔서 감사합니다",
-    bill_thanks_body:
-      "여러분의 지원은 저희에게 큰 힘이 됩니다. 덕분에 작은 팀이 매일 정성껏 Aster를 계속 만들어 갈 수 있습니다.",
-    bill_thanks_free_title: "Aster를 사용해 주셔서 감사합니다",
-    bill_thanks_free_body:
-      "작은 팀이 정성껏 Aster를 만들고 있으며, 메일을 맡겨 주시는 모든 분이 저희의 원동력입니다. 더 많은 저장 공간, 별칭, 사용자 지정 도메인이 필요할 때 언제든 업그레이드하세요.",
-    bill_attachments: "첨부파일",
-    bill_dedicated_support: "전담 지원",
-    bill_early_access: "새 기능 우선 이용",
-    bill_encrypted_export: "암호화된 내보내기",
-    bill_external_accounts: "외부 계정",
-    bill_key_rotation: "키 교체",
-    bill_members: "구성원",
-    bill_priority_support: "우선 지원",
-    bill_protected_folders: "보호된 폴더",
-    bill_receipt_tracking: "영수증 추적",
-    bill_shared_aliases: "공유 별칭",
-    bill_shared_storage: "공유 저장 공간",
-    bill_tracker_protection: "추적기 차단",
     bill_action_required: "조치 필요",
     bill_add_funds: "잔액 충전",
     bill_add_funds_body:
@@ -2113,6 +2136,7 @@ export const ko = {
     bill_all_good: "이상 없음",
     bill_almost_at_limit: "한도 임박",
     bill_almost_full: "거의 가득 참",
+    bill_attachments: "첨부파일",
     bill_billed_monthly: "매월 청구됩니다. 언제든지 해지할 수 있습니다.",
     bill_billed_yearly: "{{total}} 연 1회 청구",
     bill_bonus: "+{{amount}} 보너스",
@@ -2122,11 +2146,17 @@ export const ko = {
     bill_credits: "크레딧",
     bill_current_plan: "현재 요금제",
     bill_custom_domains: "사용자 지정 도메인",
+    bill_dedicated_support: "전담 지원",
+    bill_early_access: "새 기능 우선 이용",
+    bill_encrypted_export: "암호화된 내보내기",
+    bill_external_accounts: "외부 계정",
     bill_family: "가족",
     bill_history: "결제 내역",
     bill_individual: "개인",
+    bill_key_rotation: "키 교체",
     bill_limit_reached: "한도 도달",
     bill_manage_plan: "요금제 관리",
+    bill_members: "구성원",
     bill_of: "{{limit}} 중 {{used}}",
     bill_paid_until_crypto: "{{date}}까지 결제됨",
     bill_pay_monthly: "월간 결제",
@@ -2136,17 +2166,29 @@ export const ko = {
     bill_payment: "결제 수단",
     bill_payment_subtitle: "카드 및 결제 정보",
     bill_plans: "요금제",
+    bill_priority_support: "우선 지원",
+    bill_protected_folders: "보호된 폴더",
+    bill_receipt_tracking: "영수증 추적",
     bill_recent_transactions: "최근 거래",
     bill_recommended: "추천",
     bill_renew_with_crypto: "암호화폐로 갱신",
     bill_renews_on: "{{date}}에 갱신",
     bill_save_percent: "{{percent}}% 절약",
+    bill_shared_aliases: "공유 별칭",
+    bill_shared_storage: "공유 저장 공간",
     bill_status_active: "활성",
     bill_status_canceled: "해지됨",
     bill_status_ends: "{{date}} 종료",
     bill_status_payment_needed: "결제 필요",
+    bill_thanks_body:
+      "여러분의 지원은 저희에게 큰 힘이 됩니다. 덕분에 작은 팀이 매일 정성껏 Aster를 계속 만들어 갈 수 있습니다.",
+    bill_thanks_free_body:
+      "작은 팀이 정성껏 Aster를 만들고 있으며, 메일을 맡겨 주시는 모든 분이 저희의 원동력입니다. 더 많은 저장 공간, 별칭, 사용자 지정 도메인이 필요할 때 언제든 업그레이드하세요.",
+    bill_thanks_free_title: "Aster를 사용해 주셔서 감사합니다",
+    bill_thanks_title: "Aster를 지원해 주셔서 감사합니다",
     bill_top_up: "충전",
     bill_top_ups_unavailable: "지금은 충전을 이용할 수 없습니다.",
+    bill_tracker_protection: "추적기 차단",
     bill_up_to: "최대 {{count}}개",
     bill_update_payment: "업데이트",
     bill_upgrade: "업그레이드",
@@ -2155,79 +2197,19 @@ export const ko = {
       "카드에 청구되기 전에 잔액이 먼저 적용됩니다.",
     alias_sent_mail_label: "보낸 메일",
     alias_sent_mail_desc: "이 주소에서 보낸 메일을 확인합니다.",
-    account_resume_tooltip: "동기화 재개",
-    alias_export_summary_one: "{{files}}에 걸쳐 항목 {{count}}개.",
-    allowed_senders_count_one: "허용된 발신자 {{count}}명",
-    app_lock_attempts_remaining_one: "{{count}}회 남음",
-    app_password_create_link: "앱 비밀번호 만들기",
-    app_password_required: "앱 비밀번호 필요",
-    blocked_senders_count_one: "차단된 발신자 {{count}}명",
-    category_newsletters: "뉴스레터",
-    category_transactions: "구매",
-    deleted_emails_count_one: "메일 {{count}}개를 삭제했습니다",
-    edit_account_tooltip: "계정 편집",
-    email_count_one: "메일 {{count}}개",
-    export_complete_errors_one: "메시지 {{count}}개를 내보내지 못했습니다.",
-    export_complete_skipped_attachments_one:
-      "첨부 파일 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
-    export_complete_skipped_undecryptable_one:
-      "메시지 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
-    external_account_count_one: "외부 계정 {{count}}개",
-    fam_consent_body_one:
-      "이 변경은 모든 가족 구성원의 데이터에 영향을 줍니다. 구성원 {{count}}명에게 동의 요청이 전송됩니다. 모든 구성원이 수락해야 변경이 적용됩니다.",
-    fam_org_2fa_banner_one:
-      "구성원 {{count}}명이 2단계 인증을 사용하지 않습니다",
-    fam_org_activity_events_one: "이벤트 {{count}}개",
-    fam_org_members_count_one:
-      "좌석 {{max}}개 중 {{used}}개 사용 중 · 사용 가능 {{count}}개",
-    fam_org_sec_session_count_one: "활성 세션 {{count}}개",
-    fam_org_stat_seats_available_one: "사용 가능한 좌석 {{count}}개",
-    family_activity_events_one: "이벤트 {{count}}개",
-    family_security_warning_2fa_one:
-      "구성원 {{count}}명이 2단계 인증을 사용하지 않습니다",
-    forwarding_rules_count_one: "전달 규칙 {{count}}개",
-    gmail_sync_continue: "계속",
-    gmail_sync_open_google: "계정 설정 열기",
-    gmail_sync_step_3:
-      "메일 설정에서 전체보관함, 보낸편지함, 각 라벨의 'IMAP에 표시'를 선택하고 폴더 크기 제한을 '제한하지 않음'으로 설정합니다.",
-    gmail_sync_step_4:
-      "이메일 주소를 입력하고 앱 비밀번호를 Aster에 붙여 넣습니다.",
-    gmail_sync_title: "앱 비밀번호 만들기",
-    gmail_wizard_connect: "메일함 연결",
-    gmail_wizard_password_label: "앱 비밀번호",
-    gmail_wizard_progress: "{{total}}단계 중 {{current}}단계",
-    gmail_wizard_reveal_password: "앱 비밀번호 표시",
-    gmail_wizard_step_1_action: "2단계 인증 열기",
-    gmail_wizard_step_2_title: "앱 비밀번호를 만듭니다",
-    gmail_wizard_step_3_body:
-      "Aster가 가져올 수 있는 메일은 메일 설정에 따라 달라집니다. '라벨' 탭에서 전체보관함, 보낸편지함, 각 라벨의 'IMAP에 표시'를 선택합니다. '전달 및 POP/IMAP' 탭에서 폴더 크기 제한을 '제한하지 않음'으로 설정하고 '변경사항 저장'을 클릭합니다.",
-    gmail_wizard_step_3_title: "모든 메일을 사용할 수 있게 합니다",
-    gmail_wizard_step_4_title: "이메일 주소를 입력합니다",
-    not_synced_tooltip: "이 계정은 아직 동기화되지 않았습니다.",
-    plan_domains_count_one: "도메인 {{count}}개",
-    purge_confirm_message_one:
-      "{{email}}에서 가져온 메일 {{count}}개를 영구 삭제합니다. 이 작업은 취소할 수 없습니다.",
-    remove_account_tooltip: "계정 제거",
-    show_side_panel: "사이드 패널 표시",
-    sign_out_everywhere_success_one:
-      "다른 세션 {{count}}개에서 로그아웃했습니다",
-    sync_now_tooltip: "지금 동기화",
-    vacation_n_replies_sent_one: "답장 {{count}}개를 보냈습니다",
-    purge_locked_folder_on_delete: "보호된 폴더 내용 완전 삭제",
-    purge_locked_folder_on_delete_description:
-      "비밀번호로 보호된 폴더를 삭제할 때 안의 메일을 영구 삭제하도록 미리 선택합니다",
+    quick_settings: "설정",
     settings_view_mode: "설정 보기",
     settings_view_mode_description: "설정을 전체 페이지 또는 팝업 창으로 열기",
-    quick_settings: "설정",
     see_all_settings: "모든 설정 보기",
-    quick_inbox_list: "받은편지함 목록",
-    quick_layout: "레이아웃",
-    quick_more_appearance: "테마 더보기",
-    quick_preview_text: "미리보기 텍스트",
     quick_sender_pictures: "보낸사람 사진",
     sender_pictures: "보낸사람 사진",
     sender_pictures_description:
       "받은편지함의 각 메시지 옆에 보낸사람의 사진 또는 이니셜을 표시합니다.",
+    quick_preview_text: "미리보기 텍스트",
+    quick_pane_hidden: "숨김",
+    quick_more_appearance: "테마 더보기",
+    quick_layout: "레이아웃",
+    quick_inbox_list: "받은편지함 목록",
     fam_welcome_step1_title: "가족 요금제에 오신 것을 환영합니다",
     fam_welcome_step1_desc:
       "가족 구성원 모두가 내 것과 완전히 분리된 자신만의 비공개 암호화 받은편지함을 갖게 됩니다.",
@@ -2251,6 +2233,148 @@ export const ko = {
     fam_welcome_summary: "구성원 {{count}}명 · {{storage}}",
     fam_welcome_setup: "가족 설정하기",
     fam_welcome_step_aria: "{{number}}단계: {{title}}",
+    title: "설정",
+    search_placeholder: "설정 검색...",
+    account_recovery_title: "계정 복구",
+    account_recovery_desc:
+      "비밀번호를 잊었을 때 계정에 다시 들어가고 암호화된 데이터를 잠금 해제할 수 있는 방법입니다.",
+    recovery_status_protected: "전체 복원 보호됨",
+    recovery_status_protected_desc:
+      "데이터 복구 수단이 있습니다. 비밀번호를 잊어도 암호화된 메일을 잃지 않습니다.",
+    recovery_status_at_risk: "위험: 오프라인 복구 수단 없음",
+    recovery_status_at_risk_desc:
+      "복구 코드가 없으면, 비밀번호를 잊는 순간 암호화된 메일이 영구적으로 잠깁니다.",
+    recovery_codes_row: "복구 코드",
+    recovery_codes_row_desc:
+      "계정과 암호화된 모든 데이터를 복구하는 일회용 코드입니다.",
+    recovery_codes_generate: "코드 받기",
+    recovery_codes_regenerate: "새 코드 받기",
+    recovery_codes_regenerate_warning:
+      "새 코드를 받으면 현재 코드는 바로 사용할 수 없습니다.",
+    recovery_codes_show: "코드 보기",
+    recovery_codes_get_new_title: "새 복구 코드를 받으시겠습니까?",
+    recovery_codes_confirm_title: "본인 확인",
+    recovery_codes_confirm_desc: "복구 코드를 보려면 비밀번호를 입력하세요.",
+    recovery_codes_title: "복구 코드",
+    recovery_codes_status:
+      "{{date}}에 생성됨. {{total}}개 중 {{remaining}}개 남음.",
+    recovery_codes_low:
+      "복구 코드가 얼마 남지 않았습니다. 계정이 잠기지 않도록 새 코드를 받으세요.",
+    recovery_codes_used: "사용됨",
+    recovery_codes_unavailable:
+      "이 기기에는 코드가 저장되어 있지 않습니다. 보려면 새 코드를 받으세요.",
+    recovery_method_active: "활성",
+    recovery_method_not_set: "설정 안 됨",
+    recovery_codes_saved_confirm:
+      "닫기 전에 새 코드를 저장하세요. 한 번만 표시됩니다.",
+    recovery_codes_saved_checkbox: "복구 코드를 안전한 곳에 저장했습니다.",
+    recovery_codes_save_failed:
+      "복구 코드를 서버에 저장하지 못했습니다. 다시 시도하세요.",
+    legacy_phrase_row: "복구 문구 (기존)",
+    legacy_phrase_row_desc:
+      "기존 복구 문구는 계속 유효합니다. 이제는 복구 코드를 사용합니다.",
+    recovery_email_row_moved_hint:
+      "복구 이메일 설정은 보안 > 계정 복구로 이동했습니다",
+    phrase_wrap_save_failed:
+      "복구 문구를 서버에 저장하지 못했습니다. 다시 시도하세요.",
+    general: "일반",
+    account: "계정",
+    appearance: "외관",
+    security: "보안",
+    security_description: "개인정보 보호 및 보안 환경설정",
+    trusted_devices: "신뢰할 수 있는 기기",
+    trusted_devices_description:
+      "계정에 페어링된 데스크톱 및 모바일 앱입니다. 기기를 취소하면 로그아웃되고 로컬 볼트 키가 삭제됩니다.",
+    trusted_devices_empty: "아직 페어링된 기기가 없습니다.",
+    trusted_devices_revoke: "취소",
+    trusted_devices_never: "없음",
+    trusted_devices_created: "페어링됨",
+    trusted_devices_last_seen: "마지막 확인",
+    trusted_devices_revoke_confirm: "{{ name }}을(를) 취소하시겠습니까?",
+    trusted_devices_revoke_all: "모두 취소",
+    trusted_devices_revoke_all_confirm: "모든 기기를 취소하시겠습니까?",
+    trusted_devices_revoked_all_toast: "모든 기기가 해지되었습니다",
+    bridge: "Bridge",
+    bridge_app_name: "Aster Bridge",
+    bridge_description: "Aster를 모든 IMAP 또는 SMTP 메일 앱에 연결하세요",
+    bridge_download_windows: "Windows용 다운로드",
+    bridge_download_msi: "MSI",
+    bridge_windows_name: "Windows",
+    bridge_windows_desc:
+      "설치 프로그램을 내려받아 Windows 컴퓨터에서 Aster Bridge를 실행하세요.",
+    bridge_linux_name: "Linux",
+    bridge_linux_desc:
+      "주요 배포판을 위한 AppImage, .deb, .rpm 패키지를 제공합니다.",
+    bridge_linux_cta: "AppImage 다운로드",
+    bridge_linux_deb_link: ".deb",
+    bridge_linux_rpm_link: ".rpm",
+    bridge_linux_pacman_link: "Arch Linux",
+    bridge_linux_appimage_arm64_link: "AppImage",
+    bridge_linux_deb_arm64_link: ".deb",
+    bridge_linux_rpm_arm64_link: ".rpm",
+    bridge_other_formats: "기타 형식",
+    bridge_arch_x64: "x86-64",
+    bridge_arch_arm64: "ARM64",
+    bridge_format_msi_desc: "그룹 정책으로 관리하는 설치용",
+    bridge_format_appimage_desc: "대부분의 배포판에서 실행됩니다",
+    bridge_format_deb_desc: "Debian, Ubuntu 및 파생 배포판",
+    bridge_format_rpm_desc: "Fedora, RHEL, openSUSE",
+    bridge_format_pacman_desc: "Arch Linux 및 파생 배포판",
+    bridge_all_platforms: "모든 플랫폼",
+    bridge_upgrade_headline: "{{ plan }}(으)로 즐겨 쓰는 이메일 앱 사용하기",
+    bridge_upgrade_benefit_clients:
+      "그 밖의 거의 모든 이메일 앱도 지원합니다. IMAP과 SMTP를 지원하면 Aster Bridge에서 작동합니다.",
+    bridge_upgrade_benefit_local:
+      "로컬에서 실행되므로 메일이 암호화된 상태로 유지됩니다",
+    bridge_upgrade_benefit_platforms:
+      "Windows, macOS, Linux에서 사용할 수 있습니다",
+    bridge_upgrade_benefit_cli: "서버용 명령줄 버전이 포함됩니다",
+    bridge_cli_install_hint_windows:
+      "아카이브를 다운로드하고 압축을 푼 다음 폴더를 PATH에 추가합니다.",
+    bridge_download_started: "다운로드를 시작했습니다",
+    bridge_download_failed: "다운로드를 시작하지 못했습니다. 다시 시도하세요.",
+    bridge_support_help_desc: "설정 가이드와 자주 묻는 질문에 대한 답변",
+    bridge_support_discord_desc: "팀과 다른 Aster 사용자에게 질문하세요",
+    bridge_support_reddit_desc: "공지를 확인하고 토론에 참여하세요",
+    bridge_support_github_desc: "소스 코드를 확인하고 문제를 신고하세요",
+    bridge_cli_name: "명령줄",
+    bridge_cli_desc:
+      "창 없이 동일한 서버를 실행합니다. 서버에서도 SSH로도 사용할 수 있습니다.",
+    bridge_cli_download: "다운로드",
+    bridge_cli_install_hint:
+      "사용 중인 플랫폼용 아카이브를 다운로드하고 압축을 푼 다음 바이너리를 PATH로 옮깁니다.",
+    bridge_cli_copy_command: "설치 명령 복사",
+    bridge_cli_docs_link: "명령줄 가이드 읽기",
+    bridge_cli_windows_link: "Windows",
+    bridge_cli_macos_link: "macOS",
+    bridge_cli_linux_link: "Linux (x86-64)",
+    bridge_cli_linux_arm64_link: "Linux (ARM64)",
+    bridge_macos_name: "macOS",
+    bridge_macos_desc:
+      "Apple 실리콘과 Intel Mac에서 모두 쓸 수 있는 유니버설 DMG를 내려받으세요.",
+    bridge_macos_cta: "macOS용 다운로드",
+    bridge_coming_soon: "곧 제공",
+    bridge_info_link: "자세히 알아보기",
+    bridge_popover_description:
+      "데스크톱에서 실행되는 경량 로컬 프록시. 메일함을 복호화하여 표준 IMAP과 SMTP로 제공하므로 모든 메일 클라이언트가 연결할 수 있습니다.",
+    bridge_installations: "연결된 설치",
+    bridge_installations_description:
+      "각 항목은 계정에 연결된 Bridge 앱입니다. 취소하면 해당 설치를 사용하는 모든 메일 클라이언트 연결이 끊깁니다.",
+    bridge_installations_empty: "연결된 Bridge 설치가 없습니다.",
+    bridge_revoke_title: "설치를 취소하시겠습니까?",
+    bridge_revoke_message:
+      "{{ name }}와 이를 사용하는 모든 메일 클라이언트가 연결 해제됩니다. Bridge를 다시 연결하면 재연결할 수 있습니다.",
+    bridge_revoke_all_message:
+      "모든 Bridge 설치와 이를 사용하는 메일 클라이언트가 연결 해제됩니다.",
+    bridge_active_now: "현재 활성 중",
+    bridge_support_title: "도움이 필요하신가요?",
+    bridge_support_description:
+      "메일 클라이언트로 Aster Bridge를 설정하는 데 도움을 받으세요.",
+    bridge_support_help: "도움말 센터",
+    bridge_support_discord: "Discord 커뮤니티",
+    bridge_support_x: "X에서 팔로우",
+    bridge_support_github: "GitHub",
+    bridge_support_reddit: "Reddit",
     smtp_tokens: "SMTP, IMAP, POP3 및 JMAP",
     smtp_tokens_description:
       "원하는 메일 클라이언트나 앱을 연결하세요. IMAP, POP3, SMTP 및 JMAP에 모두 접근하려면 위의 Aster Bridge 앱을 사용하세요(메일은 기기에서 복호화됩니다). 인증된 사용자 지정 도메인 주소에서 발송만 하면 되는 앱과 스크립트에는 아래에서 발송 전용 SMTP 자격 증명을 생성하세요.",
@@ -2300,74 +2424,153 @@ export const ko = {
       "SMTP 토큰으로 보낸 메시지는 종단간 암호화되지 않습니다",
     smtp_token_not_e2e_body:
       "SMTP 토큰을 통해 보낸 이메일은 전송 중에는 TLS로 보호되고 당사 서버에는 무접근 암호화로 저장되지만, 종단간 암호화되지는 않습니다. Aster는 Aster 앱 외부에서 발신되는 메일에는 종단간 암호화를 적용할 수 없습니다. 종단간 암호화가 필요하지 않은 자동화 메일이나 거래 메일에만 SMTP 토큰을 사용하세요.",
-    fam_org_sec_member_notice:
-      "이 보안 규칙은 플랜 소유자가 설정하며 귀하의 계정에 적용됩니다.",
-    fam_org_sec_saved: "보안 설정이 업데이트되었습니다",
-    fam_org_sec_unsaved: "저장되지 않은 변경 사항이 있습니다",
-    fam_org_sec_discard: "취소",
-    fam_org_sec_apply: "변경 사항 적용",
-    fam_org_sec_confirm_title: "보안 설정을 적용하시겠습니까?",
-    fam_org_sec_confirm_desc: "이 변경 사항은 모든 구성원에게 즉시 적용됩니다.",
-    fam_org_sec_confirm_on: "켜기",
-    fam_org_sec_confirm_off: "끄기",
-    fam_org_sec_confirm_cancel: "취소",
-    fam_org_sec_confirm_apply: "적용",
-    fam_org_event_group_member_added: "그룹 구성원 추가됨",
-    fam_org_event_group_member_removed: "그룹 구성원 제거됨",
-    fam_org_captcha_required: "초대를 보내려면 캡차를 완료하세요.",
-    fam_org_left_title: "가족 요금제에서 나갔습니다",
-    fam_org_left_desc:
-      "계정은 계속 활성 상태입니다. 새 초대를 받으면 언제든 다시 참여할 수 있습니다.",
-    fam_org_invite_summary:
-      "이 구성원에게 {{member}}가 할당됩니다. {{pool}} 가족 풀 중 {{free}}가 다른 구성원을 위해 남습니다.",
-    fam_org_invite_summary_over:
-      "{{member}}는 가족 풀 용량을 초과합니다. {{avail}}만 사용할 수 있습니다. 더 작은 값을 선택하세요.",
-    fam_org_action_failed: "문제가 발생했습니다. 다시 시도해 주세요.",
-    fam_org_invite_exists: "이 이메일 주소로 보낸 초대가 이미 대기 중입니다.",
-    plan_desc_ghost_aliases: "신원을 감추는 임의 주소로 보냅니다",
-    plan_desc_advanced_aliases: "아바타, 발신자 고정, 별칭별 규칙",
-    plan_desc_catch_all: "내 도메인의 모든 주소로 온 메일을 받습니다",
-    plan_desc_apps: "Aster Bridge로 원하는 메일 앱을 연결합니다",
-    plan_desc_vanguard: "피싱과 추적기에 대한 추가 방어",
-    plan_desc_smart_folders: "규칙에 따라 스스로 채워지는 폴더",
-    plan_desc_folder_lock: "비공개 폴더를 두 번째 비밀번호로 잠급니다",
-    plan_desc_external_accounts: "다른 메일함을 Aster 안에서 읽습니다",
-    plan_desc_alias_directory: "메일이 도착하면 새 별칭이 만들어집니다",
-    plan_desc_multi_accounts: "여러 계정에 동시에 로그인한 상태를 유지합니다",
-    plan_desc_instant_alias_delete: "30일을 기다리지 않고 별칭을 삭제합니다",
-    plan_desc_encrypted_exports: "메일을 암호화된 보관 파일로 내려받습니다",
-    plan_desc_support_dedicated: "내 계정을 아는 담당자와의 실시간 채팅",
-    plan_desc_early_access: "새 기능을 누구보다 먼저 사용해 보세요",
-    plan_feat_storage_50: "50GB 암호화 저장 공간",
-    plan_feat_storage_500: "500GB 암호화 저장 공간",
-    plan_feat_storage_5tb: "5TB 암호화 저장 공간",
-    plan_feat_aliases_15: "15개 이메일 별칭",
-    plan_feat_aliases_unlimited: "무제한 이메일 별칭",
-    plan_feat_domains_5: "5개 맞춤 도메인",
-    plan_feat_domains_30: "30개 맞춤 도메인",
-    plan_feat_domains_unlimited: "무제한 맞춤 도메인",
-    plan_feat_attachments_50: "50MB 첨부 파일",
-    plan_feat_attachments_100: "100MB 첨부 파일",
-    plan_feat_attachments_250: "250MB 첨부 파일",
-    plan_feat_mail_rules_unlimited: "무제한 메일 규칙",
-    plan_feat_e2ee: "종단간 암호화",
-    plan_feat_zero_knowledge: "제로 액세스 아키텍처",
-    plan_feat_tracker: "추적기 & 원격 이미지 차단",
-    plan_feat_advanced_aliases: "고급 별칭",
-    plan_feat_catch_all: "캐치올 이메일 주소",
-    plan_feat_auto_forward: "자동 전달 & 부재중 회신",
-    plan_feat_priority_support: "우선 지원",
-    plan_feat_imap_smtp: "원하는 메일 앱 사용(Aster Bridge 이용)",
-    plan_feat_folder_lock: "폴더 잠금",
-    plan_feat_smart_folders: "스마트 폴더",
-    plan_feat_vanguard: "Aster Vanguard",
-    plan_feat_read_receipts: "읽음 확인",
-    fam_org_invite_pool_title: "가족 저장공간 풀",
-    fam_org_invite_alloc: "할당됨",
-    fam_org_invite_this_member: "이 구성원",
-    fam_org_invite_available: "사용 가능",
-    fam_org_invite_over: "풀 한도 초과",
+    desktop_bridge_title: "데스크톱 메일 클라이언트",
+    desktop_bridge_description:
+      "Thunderbird, Apple Mail, Outlook 또는 IMAP/JMAP 클라이언트와 함께 Aster를 사용하세요. Aster Bridge가 로컬에서 실행되어 복호화된 메일함을 클라이언트에 제공합니다.",
+    desktop_bridge_set_up: "{{ client }} 설정",
+    desktop_bridge_install_hint:
+      "Aster Bridge가 설치되어 실행 중이어야 합니다. 설정 > Bridge에서 다운로드하세요.",
+    desktop_bridge_not_opened:
+      "Aster Bridge가 열리지 않았습니다. 설치되어 실행 중인지 확인하거나 설정 > Bridge에서 다운로드하세요.",
+    desktop_bridge_opening: "Aster Bridge를 여는 중...",
+    desktop_bridge_upgrade_title: "좋아하는 메일 클라이언트 사용",
+    desktop_bridge_upgrade_description:
+      "Aster Bridge를 통해 Apple Mail, Thunderbird 또는 Outlook을 Aster에 연결하세요. Star 이상 플랜에서 이용 가능합니다.",
+    desktop_bridge_upgrade_cta: "Star로 업그레이드",
+    notifications: "알림",
+    notifications_denied_help:
+      "브라우저가 알림을 차단하고 있습니다. 브라우저의 사이트 설정에서 켜세요.",
+    preferences: "환경설정",
+    compose: "작성",
+    templates: "템플릿",
+    feedback: "피드백",
+    feedback_description: "개선할 수 있는 방법을 알려주세요",
+    language: "언어",
+    language_description: "선호하는 언어를 선택하세요",
+    theme: "테마",
+    theme_description: "선호하는 색상 구성을 선택하세요",
+    theme_light: "라이트",
+    theme_dark: "다크",
+    theme_system: "시스템",
+    theme_sync_across_devices: "기기 간 테마 동기화",
+    theme_sync_across_devices_description:
+      "끄면 이 기기에서만 다른 테마를 쓸 수 있습니다.",
+    color_theme: "색상 테마",
+    color_theme_description: "앱에 사용할 사전 설정 색상 팔레트를 선택하세요",
+    color_theme_default: "기본값",
+    color_theme_purple: "퍼플",
+    color_theme_green: "그린",
+    color_theme_rose: "로즈",
+    color_theme_orange: "오렌지",
+    color_theme_teal: "틸",
+    color_theme_indigo: "인디고",
+    color_theme_amber: "앰버",
+    color_theme_cyan: "시안",
+    color_theme_slate: "슬레이트",
+    color_theme_aster_blue: "Aster Blue",
+    color_theme_lime: "라임",
+    color_theme_fuchsia: "푸크시아",
+    color_theme_emerald: "에메랄드",
+    color_theme_pink: "핑크",
+    color_theme_black: "블랙",
+    custom_theme_title: "커스텀 테마",
+    custom_theme_description:
+      "하나의 색상으로 나만의 색상 팔레트를 만들어 보세요. 기기에서 안전하게 생성됩니다",
+    custom_theme_colors_title: "테마 색상",
+    custom_theme_color_label: "기본 색상",
+    language_format_title: "언어 및 형식",
+    custom_theme_active: "현재 적용됨",
+    custom_theme_inactive: "색상을 선택하여 커스텀 테마를 적용하세요",
+    custom_theme_role_accent: "강조색",
+    custom_theme_role_accent_hover: "강조색(호버)",
+    custom_theme_role_background: "배경",
+    custom_theme_role_background_secondary: "배경(보조)",
+    custom_theme_role_text: "텍스트",
+    custom_theme_role_text_secondary: "텍스트(보조)",
+    custom_theme_role_border: "테두리",
+    custom_theme_reset_role: "자동으로 재설정",
+    custom_theme_reset_all: "모두 자동으로 재설정",
+    font_choice_title: "글꼴",
+    font_choice_description: "앱 전체에서 사용할 글꼴을 선택하세요",
+    font_option_default: "Aster 기본 글꼴",
+    font_option_system: "시스템 UI",
+    email_font_choice_title: "메일 글꼴",
+    email_font_choice_description: "메일을 읽을 때 사용하는 글꼴",
+    email_font_option_match_app: "앱과 동일",
+    email_address: "이메일 주소",
+    email_address_description: "기본 이메일 주소",
+    badges_title: "배지",
+    badges_description: "획득한 배지를 보여주세요.",
+    badges_description_full:
+      "계정에서 획득한 배지가 프로필에 표시되며 선택적으로 이메일에도 표시됩니다.",
+    display_name: "표시 이름",
+    display_name_description: "수신자에게 표시되는 이름",
+    signature: "서명",
+    signature_description: "이메일 서명 설정",
+    signature_disabled: "비활성화됨",
+    signature_enabled: "활성화됨",
+    signature_custom: "사용자 정의",
+    custom_signature: "사용자 정의 서명",
+    time_zone: "시간대",
+    time_zone_description:
+      "모든 기기에서 이메일 시간을 표시하는 데 사용할 시간대",
+    time_zone_description_calendar:
+      "모든 기기에서 일정 시간을 표시하는 데 사용할 시간대",
+    time_zone_auto: "자동 (기기 시간대)",
+    time_zone_search_placeholder: "도시 또는 지역 검색",
+    time_zone_no_results: "일치하는 표준 시간대가 없습니다",
+    time_zone_show_all: "모든 표준 시간대 표시",
+    date_format: "날짜 형식",
+    date_format_description: "날짜 표시 방식",
+    density: "밀도",
+    density_description: "항목 간격 조정",
+    density_comfortable: "편안함",
+    density_compact: "컴팩트",
+    auto_save_drafts: "자동 저장 임시 편지함",
+    auto_save_drafts_description: "작성 중 자동으로 임시 저장합니다",
+    desktop_notifications: "데스크톱 알림",
+    desktop_notifications_description: "새 이메일에 대한 알림을 받습니다",
+    email_notifications: "이메일 알림",
+    email_notifications_description: "이메일 요약을 받습니다",
+    sound: "소리",
+    sound_description: "새 이메일에 대해 소리를 재생합니다",
+    two_factor_auth: "이중 인증",
+    two_factor_auth_description: "추가 보안 계층을 추가합니다",
+    security_keys: "보안 키",
+    security_keys_description: "로그인에 하드웨어 보안 키 또는 패스키 사용",
+    add_security_key: "보안 키 추가",
+    no_security_keys: "등록된 보안 키 없음",
+    security_keys_desktop_note:
+      "보안 키는 app.astermail.org의 Aster 웹 앱에서 추가할 수 있습니다. 여기에서는 기존 키를 보고 삭제할 수 있습니다.",
+    passkeys_desktop_note:
+      "패스키는 app.astermail.org의 Aster 웹 앱에서 추가할 수 있습니다. 여기에서는 기존 패스키를 보고 삭제할 수 있습니다.",
+    security_key_registered: "보안 키가 성공적으로 등록되었습니다",
+    security_key_removed: "보안 키가 제거되었습니다",
+    name_your_key: "보안 키 이름 입력",
+    key_name_placeholder: "예: YubiKey 5, MacBook Touch ID",
+    registered: "등록됨",
+    last_used: "마지막 사용",
+    never_used: "사용된 적 없음",
+    remove_key: "키 제거",
+    confirm_remove_key: "이 보안 키를 제거하시겠습니까?",
+    app_lock_pin: "PIN 잠금",
+    app_lock_pin_description:
+      "이 브라우저에서 Aster Calendar를 표시하기 전에 PIN을 요청합니다. 이 기기를 사용하는 다른 사람에게서 일정을 숨기지만, 여기에 저장된 데이터를 암호화하지는 않습니다.",
+    app_lock_choose_digits: "PIN 자릿수 선택",
+    app_lock_digits_4: "4자리",
+    app_lock_digits_6: "6자리",
+    app_lock_digits_8: "8자리",
+    app_lock_set_pin: "PIN 설정",
+    app_lock_confirm_pin: "PIN 확인",
+    app_lock_pin_mismatch: "PIN이 일치하지 않습니다. 다시 시도하세요.",
+    app_lock_enabled_toast: "앱 잠금 활성화됨",
+    app_lock_disabled_toast: "앱 잠금 비활성화됨",
+    app_lock_change_pin: "PIN 변경",
+    app_lock_enter_to_disable: "잠금을 비활성화하려면 PIN을 입력하세요",
+    app_lock_enter_to_change: "계속하려면 현재 PIN을 입력하세요",
+    app_lock_wrong_pin: "PIN이 올바르지 않습니다",
     app_lock_attempts_remaining: "{{count}}회 남음",
+    app_lock_locked_out_for: "시도 횟수 초과 - {{s}}초 후 재시도",
     app_lock_choose_mode: "잠금 유형 선택",
     app_lock_mode_numeric: "숫자 PIN",
     app_lock_mode_numeric_desc: "숫자 코드 사용",
@@ -2405,8 +2608,395 @@ export const ko = {
     duress_pin_invalid_credentials:
       "비밀번호 또는 인증 코드가 올바르지 않습니다",
     duress_pin_how_it_works: "강제 상황용 PIN 작동 방식",
-    duress_pin_how_it_works_body: "잠금 화면에서 이 PIN을 입력하면 Aster Calendar가 이 기기에 저장된 모든 데이터를 즉시 지우고 로그아웃합니다. 계정은 삭제되지 않습니다. 암호화된 일정은 Aster 서버에 남아 있으며 다시 로그인하면 돌아옵니다.",
+    duress_pin_how_it_works_body:
+      "잠금 화면에서 이 PIN을 입력하면 Aster Calendar가 이 기기에 저장된 모든 데이터를 즉시 지우고 로그아웃합니다. 계정은 삭제되지 않습니다. 암호화된 일정은 Aster 서버에 남아 있으며 다시 로그인하면 돌아옵니다.",
     duress_pin_confirm_setup: "강제 상황용 PIN 설정",
+    vanguard_title: "Aster Vanguard",
+    vanguard_description:
+      "기자, 활동가 및 고위험 계정을 위한 고급 보호 기능입니다. Nova+ 전용입니다.",
+    vanguard_info:
+      "Aster Vanguard는 기자, 변호사, 위험 노출이 높은 사용자를 위한 정교한 보안 기능을 활성화합니다. PIN 앱 잠금, 향상된 세션 제어 등이 포함됩니다.",
+    vanguard_active: "Vanguard 활성",
+    vanguard_learn_more: "자세히 알아보기",
+    vanguard_enable: "Vanguard 활성화",
+    vanguard_disable: "Vanguard 비활성화",
+    vanguard_requires_nova: "Nova 플랜 이상 필요",
+    vanguard_upgrade_cta: "Nova로 업그레이드",
+    vanguard_what_you_get: "제공되는 기능:",
+    vanguard_feature_app_lock: "PIN 앱 잠금",
+    vanguard_feature_app_lock_desc: "자리를 비울 때 PIN으로 앱 잠금",
+    vanguard_feature_enhanced_monitoring: "강화된 보안 모니터링",
+    vanguard_feature_enhanced_monitoring_desc: "계정에 대한 추가 보호 기능",
+    vanguard_confirm_disable_title: "Aster Vanguard를 비활성화할까요?",
+    vanguard_confirm_disable_desc:
+      "PIN 앱 잠금을 포함한 모든 Vanguard 기능이 비활성화됩니다. 언제든지 다시 활성화할 수 있습니다.",
+    vanguard_enabled_toast: "Aster Vanguard가 활성화되었습니다",
+    vanguard_disabled_toast: "Aster Vanguard가 비활성화되었습니다",
+    lockdown_title: "차단 모드",
+    lockdown_description:
+      "알림에서 일정 세부정보를 숨기고, 실시간 동기화를 끄고, 외부 링크를 차단합니다. 켜져 있는 동안에는 우회할 수 없습니다.",
+    lockdown_active: "차단 모드 사용 중",
+    lockdown_enable: "차단 모드 켜기",
+    lockdown_disable: "차단 모드 끄기",
+    lockdown_enabled_toast: "차단 모드를 켰습니다",
+    lockdown_disabled_toast: "차단 모드를 껐습니다",
+    lockdown_confirm_disable_title: "차단 모드를 끌까요?",
+    lockdown_confirm_disable_desc:
+      "실시간 동기화와 알림의 일정 세부정보가 다시 켜집니다. 잠금 모드는 언제든지 다시 켤 수 있습니다.",
+    lockdown_notification_generic: "새 메시지",
+    lockdown_content_blocked_note: "차단 모드 사용 중",
+    lockdown_link_warning_title: "외부 링크를 여는 중",
+    lockdown_link_warning_body: "다음에게 IP 주소가 노출됩니다:",
+    lockdown_info:
+      "잠금 모드는 세션에서 드러나는 정보를 제한합니다. 알림에 일정 세부정보가 표시되지 않고, 실시간 동기화가 꺼지며, 외부 링크가 열리지 않습니다. 각 링크의 전체 주소는 계속 확인하고 복사할 수 있습니다.",
+    lockdown_badge: "차단",
+    lockdown_must_disable_first:
+      "Vanguard를 끄기 전에 차단 모드를 먼저 끄세요.",
+    encryption_keys: "암호화 키",
+    encryption_keys_description: "암호화 키는 메모리에 안전하게 저장됩니다",
+    no_encryption_key: "암호화 키 없음",
+    no_encryption_key_description: "암호화 키가 자동으로 생성됩니다",
+    encryption_key_load_failed:
+      "암호화 키를 불러오지 못했습니다. 연결 상태를 확인하고 다시 시도하세요.",
+    end_to_end_encryption: "종단간 암호화",
+    always_on: "항상 켜짐",
+    your_encryption_key: "내 OpenPGP 키",
+    key_fingerprint: "확인 코드",
+    info_fingerprint_title: "이 코드는 무엇인가요?",
+    info_fingerprint_description:
+      "암호화 키로 만들어진 짧은 코드입니다. 메일을 주고받는 상대방이 이 코드를 자신의 코드와 비교했을 때 일치하면, 두 사람 모두 메시지가 비공개이며 조작되지 않았음을 확신할 수 있습니다.",
+    info_active_key_title: "활성 키",
+    info_active_key_description:
+      "Aster는 이 키로 이메일을 암호화하고 서명합니다. 이전 키도 저장되므로 예전 메시지를 계속 읽을 수 있습니다.",
+    copy_fingerprint: "확인 코드 복사",
+    copy_public_key: "공개 키 복사",
+    view_public_key: "공개 키 보기",
+    failed_download_codes:
+      "복구 코드를 다운로드할 수 없습니다. 다시 시도해 주세요.",
+    export_keys: "키 및 복구 코드 내보내기",
+    recovery_codes: "복구 코드",
+    changes_saved_automatically: "변경 사항이 자동으로 저장됩니다",
+    reset: "초기화",
+    behavior: "동작",
+    behavior_description: "앱 동작 방식을 맞춤 설정합니다",
+    developer: "개발자",
+    developer_description: "개발 도구 및 디버깅 정보",
+    updates: "업데이트",
+    updates_description: "앱 업데이트를 확인하고 자동 업데이트를 설정합니다",
+    updates_check_now: "업데이트 확인",
+    updates_checking: "업데이트 확인 중...",
+    updates_up_to_date: "최신 버전을 사용 중입니다",
+    updates_check_failed:
+      "업데이트를 확인하지 못했습니다. 잠시 후에 다시 시도하세요.",
+    updates_install_failed:
+      "업데이트가 설치되지 않았습니다. 다시 시도하거나 astermail.org/download에서 최신 버전을 다운로드하세요.",
+    updates_available: "업데이트 가능: {{version}}",
+    updates_current_version: "현재 버전: {{version}}",
+    updates_install_and_restart: "설치 후 재시작",
+    updates_installing: "업데이트 다운로드 중... {{percent}}%",
+    updates_downloading: "업데이트 다운로드 중...",
+    updates_last_checked: "마지막 확인: {{when}}",
+    updates_never_checked: "확인한 적 없음",
+    updates_auto_label: "업데이트 자동 확인",
+    updates_auto_description:
+      "Aster Calendar이 새 버전을 찾아 설치할 수 있을 때 알려줍니다.",
+    updates_release_notes: "릴리스 노트",
+    updates_banner_title: "Aster Calendar {{version}}을 사용할 수 있습니다",
+    updates_banner_action: "지금 설치",
+    updates_unsupported: "업데이트는 운영 체제 또는 브라우저에서 관리합니다",
+    updates_dismiss: "나중에",
+    billing: "결제",
+    billing_description: "구독 및 결제 방법을 관리합니다",
+    undo_send: "보내기 취소",
+    undo_send_description: "취소 기능을 위한 이메일 전송 지연 설정",
+    blocked: "차단됨",
+    blocked_description: "차단된 발신자를 관리합니다",
+    accessibility: "접근성",
+    encryption: "암호화",
+    aliases_and_domains: "별칭 및 도메인",
+    ghost_aliases: "고스트 별칭",
+    snooze: "다시 알림",
+    mail_management: "메일 관리",
+    change_appearance: "Aster의 외관을 변경합니다",
+    encryption_banner_title: "개인 키는 사용자만 잠금 해제할 수 있습니다",
+    encryption_pq_heading: "양자 내성 보호",
+    encryption_pq_detail:
+      "두 Aster 계정 모두 호환되는 키를 가지고 있으면 앱은 기존 키 합의와 ML-KEM-768을 결합하고 HKDF-SHA-256으로 공유 비밀을 도출합니다. 이를 통해 향후 양자 공격으로부터 메시지를 보호할 수 있습니다.",
+    encryption_pq_compatibility:
+      "Aster 외부의 호환되는 수신자에게는 표준 OpenPGP를 계속 사용할 수 있습니다. 양자 내성 보호에는 호환되는 수신자 키가 필요합니다.",
+    encryption_banner_subtitle:
+      "Aster는 메일을 암호화하여 저장하므로 저희는 메일을 읽을 수 없습니다. Aster 사용자 간의 메일도 전송 전에 기기에서 암호화됩니다.",
+    encryption_banner_you: "나",
+    encryption_banner_recipient: "수신자",
+    security_settings: "보안 설정",
+    login_alerts_sessions_title: "로그인 알림 및 세션",
+    basics_section_title: "기본",
+    manage_security_description: "계정 보안 및 인증 환경설정을 관리합니다",
+    session_timeout: "세션 시간 초과",
+    session_timeout_disabled: "세션 시간 초과가 비활성화되어 있습니다",
+    timeout_duration: "시간 초과 기간",
+    timeout_logout_description:
+      "비활성 기간이 지나면 로그아웃됩니다. 다시 로그인해야 합니다.",
+    login_alerts: "로그인 알림",
+    login_alerts_description: "계정에 새로운 로그인이 있으면 알림을 받습니다",
+    recent_sign_ins: "최근 로그인",
+    no_sign_in_history: "아직 로그인 기록이 없습니다",
+    external_link_warnings: "외부 링크 경고",
+    external_link_warning_enabled:
+      "이메일의 외부 링크를 열기 전에 경고를 표시합니다",
+    external_link_warning_disabled: "확인 없이 링크가 바로 열립니다",
+    ipfs_attachment_storage: "IPFS 첨부 파일 저장소",
+    ipfs_enabled_description:
+      "첨부 파일이 Aster의 비공개 IPFS 저장소에 저장됩니다",
+    ipfs_disabled_description:
+      "첨부 파일을 Aster의 비공개 IPFS 저장소에 저장합니다",
+    storage_format_title: "저장 형식",
+    storage_format_description:
+      "암호화된 파일과 정적 콘텐츠를 저장할 위치를 선택하세요.",
+    storage_format_aster_server: "Aster 서버",
+    storage_format_decentralized_ipfs: "비공개 IPFS",
+    storage_format_ipfs_confirm_title: "IPFS 저장소로 전환",
+    storage_format_ipfs_confirm_description:
+      "종단간 암호화된 IPFS로 전환하시겠습니까?",
+    storage_format_ipfs_hint:
+      "비공개 IPFS는 암호화된 파일을 콘텐츠 해시 기준으로 Aster 자체 서버에 저장합니다. 공개 IPFS 네트워크에 연결되어 있지 않으며, 파일은 사용자의 키로만 복호화할 수 있습니다.",
+    forward_secrecy: "전방 비밀성",
+    forward_secrecy_disable_title: "순방향 비밀성을 끌까요?",
+    forward_secrecy_disable_message:
+      "새 메시지에 순환 키가 더 이상 사용되지 않으므로, 나중에 유출된 키로 더 많은 메일이 열릴 수 있습니다. 언제든지 다시 켤 수 있습니다.",
+    login_alerts_disable_title: "로그인 알림을 끌까요?",
+    login_alerts_disable_message:
+      "새 기기가 계정에 로그인할 때 이메일을 받지 않게 됩니다.",
+    turn_off_action: "끄기",
+    forward_secrecy_enabled_description: "키가 {{frequency}}마다 교체됩니다",
+    forward_secrecy_disabled_description:
+      "보안 강화를 위해 자동으로 암호화 키를 교체합니다",
+    forward_secrecy_setup_failed:
+      "순방향 비밀성을 켜지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+    current_key_status: "현재 키 상태",
+    age: "경과 시간",
+    fingerprint: "지문",
+    pgp_key_checking: "PGP 키를 확인하는 중...",
+    pgp_key_found: "PGP 키를 찾았습니다",
+    pgp_key_not_found: "등록된 PGP 키가 없습니다",
+    pgp_key_discovered_via: "{source}을(를) 통해 발견됨",
+    key_rotation_interval: "키 교체 주기",
+    key_history_limit: "키 기록 제한",
+    key_history_description:
+      "이전 이메일을 복호화하기 위해 이전 키가 보관됩니다. 전체 기록을 위해 무제한으로 설정하세요.",
+    rotate_keys_now: "지금 키 교체",
+    rotate_keys_description:
+      "수동으로 암호화 키를 교체합니다. 이전 이메일은 계속 읽을 수 있습니다.",
+    rotate_keys_button: "교체",
+    password: "비밀번호",
+    change_password: "비밀번호 변경",
+    change_password_description: "계정 비밀번호를 변경합니다",
+    password_last_updated: "마지막 업데이트: {{date}}",
+    current_password: "현재 비밀번호",
+    new_password: "새 비밀번호",
+    confirm_new_password: "새 비밀번호 확인",
+    enter_current_password: "현재 비밀번호 입력",
+    enter_new_password: "새 비밀번호 입력",
+    confirm_new_password_placeholder: "새 비밀번호 확인",
+    passwords_do_not_match: "비밀번호가 일치하지 않습니다",
+    password_min_length: "비밀번호는 최소 8자 이상이어야 합니다",
+    password_max_length: "비밀번호는 128자 미만이어야 합니다",
+    user_not_found: "사용자를 찾을 수 없습니다",
+    session_expired_sign_in: "세션이 만료되었습니다. 다시 로그인해 주세요.",
+    current_password_incorrect: "현재 비밀번호가 올바르지 않습니다",
+    failed_change_password: "비밀번호 변경 실패",
+    plan_badge_star: "Star",
+    plan_badge_nova: "Nova",
+    plan_badge_supernova: "Supernova",
+    plan_badge_aria: "{{plan}} 구독자",
+    plan_badge_thanks: "{{plan}} 구독자가 되어 주셔서 감사합니다.",
+    alias_reencrypt_failed:
+      "별칭 중 하나를 안전하게 재암호화할 수 없습니다. 비밀번호가 변경되지 않았습니다. 지원팀에 문의하시거나 해당 별칭을 제거한 후 다시 시도해 주세요.",
+    contact_reencrypt_failed:
+      "연락처 중 하나를 안전하게 재암호화할 수 없습니다. 비밀번호가 변경되지 않았습니다. 지원팀에 문의하시거나 해당 연락처를 제거한 후 다시 시도해 주세요.",
+    password_change_client_upgrade_required:
+      "이 버전의 Aster Calendar에서는 비밀번호를 변경할 수 없습니다. 최신 버전으로 업데이트한 다음 다싈 시도해 주세요.",
+    password_change_reencryption_incomplete:
+      "일부 별칭의 재암호화가 완료되지 않아 비밀번호가 변경되지 않았습니다. 다시 시도하고, 계속 발생하면 지원팀에 문의해 주세요.",
+    password_change_fingerprint_mismatch:
+      "이 세션은 다른 네트워크 또는 브라우저에서 시작되었으므로 Aster Calendar이 비밀번호를 변경하지 않았습니다. 비밀번호를 변경하려면 로그아웃한 후 다시 로그인하고 시도해 주세요.",
+    password_change_identity_continuity_required:
+      "변경하면 이전 메시지에 필요한 암호화 키가 제거되므로 Aster Calendar이 비밀번호를 변경하지 않았습니다. 다시 시도하려면 로그아웃한 후 다시 로그인하고 비밀번호를 변경해 주세요.",
+    password_change_vault_out_of_date:
+      "다른 기기에서 비밀번호가 변경되어 이 세션은 최신 상태가 아닙니다. 비밀번호를 변경하려면 로그아웃한 후 현재 비밀번호로 다시 로그인해 주세요.",
+    update_password: "비밀번호 업데이트",
+    updating: "업데이트 중...",
+    password_change_encrypted_data_warning:
+      "비밀번호를 변경하면 라벨, 서명, 템플릿이 재암호화됩니다. 이 과정 중 연결이 끊기면 해당 데이터는 복구할 수 없습니다.",
+    password_changed_items_unreadable:
+      "비밀번호를 변경했습니다. 키를 사용할 수 없어 암호화된 항목 {{count}}개가 이전 암호화를 유지합니다. 메일 수신에는 영향이 없습니다. 복원하려면 지원팀에 문의하세요.",
+    password_change_background_reencrypt_failed:
+      "비밀번호가 변경되었지만 보낸 메일과 설정 일부가 다시 암호화되지 않았습니다. 메일이나 설정이 읽힐 수 없는 상태라면 고객 지원에 문의하세요.",
+    previous_password: "이전 비밀번호",
+    password_change_sent_mail_locked:
+      "비밀번호가 변경되었습니다. 보낸 이메일 {{count}}개가 이전 비밀번호로 암호화되어 있어 업데이트되지 않았습니다. 잠금 해제하려면 받은편지함 상단 배너에서 데이터 복구를 선택하세요.",
+    password_changed_signing_out:
+      "비밀번호가 성공적으로 변경되었습니다. 로그아웃 중...",
+    password_changed_success: "비밀번호를 변경했습니다",
+    session_security: "세션 보안",
+    browsers_and_devices: "브라우저 및 기기",
+    session_privacy_description:
+      "개인정보 보호를 위해 세션 세부 정보나 기기 정보를 추적하지 않습니다",
+    sign_out_everywhere: "다른 모든 곳에서 로그아웃",
+    signing_out: "로그아웃 중...",
+    sign_out_description: "다른 모든 기기와 브라우저에서 로그아웃됩니다",
+    sign_out_everywhere_confirm:
+      "모든 곳에서 로그아웃하시겠습니까? 다른 모든 활성 세션이 종료됩니다.",
+    sign_out_everywhere_success: "다른 세션 {{count}}개에서 로그아웃됨",
+    sign_out_everywhere_success_other:
+      "다른 세션 {{count}}개에서 로그아웃했습니다",
+    sign_out_everywhere_success_one:
+      "다른 세션 {{count}}개에서 로그아웃했습니다",
+    failed_sign_out: "다른 세션 로그아웃 실패",
+    active_now: "현재 활성",
+    minutes_ago: "{{count}}분 전",
+    hours_ago: "{{count}}시간 전",
+    days_ago: "{{count}}일 전",
+    this_device: "현재 기기",
+    signed_in_date: "{{date}}에 로그인",
+    sign_out: "로그아웃",
+    sign_out_all_other: "다른 모든 세션 로그아웃",
+    sign_out_session_confirm: "이 세션을 로그아웃하시겠습니까?",
+    no_active_sessions: "활성 세션이 없습니다",
+    trusted_2fa_title: "신뢰할 수 있는 2FA 기기",
+    trusted_2fa_description:
+      "신뢰할 수 있는 것으로 표시한 기기는 30일간 2FA 입력을 건너뜁니다. 비밀번호를 변경하면 모든 신뢰 기기가 즉시 무효화됩니다.",
+    trusted_2fa_empty: "신뢰할 수 있는 기기가 없습니다.",
+    trusted_2fa_revoke: "취소",
+    trusted_2fa_revoke_all: "모든 신뢰 기기 취소",
+    trusted_2fa_revoke_confirm:
+      "이 기기는 다음 로그인 시 인증 코드를 요구합니다.",
+    trusted_2fa_revoke_all_confirm:
+      "모든 신뢰할 수 있는 기기는 다음 로그인 시 인증 코드를 요구합니다.",
+    trusted_2fa_revoked_toast: "신뢰 기기가 취소되었습니다",
+    trusted_2fa_revoked_all_toast: "모든 신뢰 기기가 취소되었습니다",
+    trusted_2fa_last_used: "{{when}}에 마지막 사용",
+    trusted_2fa_expires: "{{when}}에 만료",
+    failed_load_sessions: "세션을 불러오지 못했습니다",
+    failed_load_security_status:
+      "보안 설정을 불러오지 못했습니다. 다시 시도하세요.",
+    load_more_sessions: "{{count}}개 세션 더 불러오기",
+    two_fa_enabled: "활성화됨 (백업 코드 {{count}}개 남음)",
+    two_fa_add_security: "2FA로 추가 보안 계층을 추가하세요",
+    two_step_verification: "2단계 인증",
+    two_step_verification_description:
+      "비밀번호 외에 인증 코드를 요구하는 것을 권장합니다.",
+    authenticator_app: "2FA 인증 앱",
+    enable_2fa: "2FA 활성화",
+    setup_2fa: "설정",
+    notifications_configure: "알림을 받는 방법과 시기를 설정합니다",
+    notifications_enabled: "알림 활성화됨",
+    notifications_blocked: "알림 차단됨",
+    notifications_not_supported: "지원되지 않음",
+    permission_required: "권한 필요",
+    notifications_enabled_description:
+      "새 이메일에 대한 데스크톱 알림을 받습니다",
+    notifications_blocked_description: "브라우저 설정에서 알림을 활성화하세요",
+    notifications_unsupported_description:
+      "브라우저가 알림을 지원하지 않습니다",
+    permission_required_description: "알림을 받으려면 권한을 부여하세요",
+    channels: "채널",
+    desktop: "데스크톱",
+    show_desktop_notifications: "데스크톱 알림 표시",
+    blocked_by_browser: "브라우저에 의해 차단됨",
+    blocked_by_os: "시스템 알림 설정에서 켜세요",
+    open_system_notification_settings: "설정 열기",
+    sound_new_notifications: "새 알림에 대해 소리 재생",
+    badge_count_setting: "읽지 않음 배지",
+    badge_count_setting_description:
+      "앱 아이콘에 읽지 않은 메일 수를 표시합니다",
+    push: "푸시",
+    push_notifications_description: "모바일에서 푸시 알림을 받습니다",
+    push_subscribe_failed:
+      "알림이 켜져 있지만 백그라운드 전송을 설정하지 못했습니다. Aster Mail이 열려 있는 동안에만 알림을 받습니다.",
+    events: "이벤트",
+    new_emails: "새 이메일",
+    new_email_description: "새 이메일을 받을 때",
+    replies: "답장",
+    replies_description: "누군가가 이메일에 답장할 때",
+    product_updates: "제품 소식",
+    product_updates_description:
+      "Aster가 주요 업데이트를 출시하면 소식을 받습니다",
+    product_updates_info:
+      "보안 및 정책 공지는 이 설정이 꺼져 있어도 항상 전달됩니다. Aster는 이 메일을 열었는지 클릭했는지 기록하지 않습니다.",
+    product_updates_turned_off:
+      "제품 소식이 꺼져 있습니다. 여기에서 다시 켤 수 있습니다.",
+    product_updates_save_failed:
+      "제품 소식 설정을 저장하지 못했습니다. 다시 시도하세요.",
+    special_offers: "특별 혜택",
+    special_offers_description:
+      "할인된 요금제 혜택을 앱에서 가끔 표시합니다. 끄면 혜택이 표시되지 않으며 혜택 결과에도 포함되지 않습니다.",
+    special_offers_save_failed:
+      "특별 혜택 설정을 저장하지 못했습니다. 다시 시도하세요.",
+    toast_position: "알림 위치",
+    toast_position_description: "알림 팝업이 화면에 표시되는 위치",
+    toast_position_top: "위쪽",
+    toast_position_top_right: "오른쪽 위",
+    toast_position_middle: "중앙",
+    toast_position_bottom_right: "오른쪽 아래",
+    toast_position_top_left: "왼쪽 위",
+    toast_position_bottom_left: "왼쪽 아래",
+    toast_duration: "알림 표시 시간",
+    toast_duration_description: "알림이 화면에 표시되는 시간",
+    toast_duration_default: "기본 (2초)",
+    toast_duration_long: "길게 (5초)",
+    toast_duration_longer: "더 길게 (10초)",
+    toast_duration_longest: "가장 길게 (20초)",
+    send_test_notification: "테스트 알림 보내기",
+    test_notification_blocked: "테스트하려면 데스크톱 알림을 켜세요.",
+    choose_notification_events: "알림을 트리거할 이벤트를 선택하세요",
+    quiet_hours: "방해 금지 시간",
+    enable_quiet_hours: "방해 금지 시간 활성화",
+    mute_notifications_description: "설정된 시간 동안 알림을 음소거합니다",
+    quiet_hours_schedule: "스케줄",
+    quiet_hours_schedule_description:
+      "방해 금지 시간의 시작 및 종료 시간을 설정하세요",
+    from: "시작",
+    to: "종료",
+    behavior_shortcuts: "동작 및 단축키",
+    reading_and_conversations: "읽기 및 대화",
+    composing_and_replies: "작성 및 답장",
+    conversation_order: "대화 순서",
+    conversation_order_description: "대화 스레드에서 메시지 순서",
+    oldest_first: "오래된 것 먼저",
+    newest_first: "최신 것 먼저",
+    mark_as_read: "읽음으로 표시",
+    mark_as_read_description: "이메일을 읽음으로 표시할 시점",
+    emails_per_page: "페이지당 이메일 수",
+    emails_per_page_description:
+      "받은편지함, 보관함 및 기타 폴더에서 페이지당 표시되는 이메일 수",
+    immediately: "즉시",
+    after_1_second: "1초 후",
+    after_3_seconds: "3초 후",
+    never_manual: "사용 안 함 (수동만)",
+    auto_advance: "보관 또는 삭제 후",
+    auto_advance_description:
+      "읽고 있는 이메일을 보관하거나 삭제한 후 열 이메일",
+    reactions_enabled: "반응",
+    reactions_enabled_description:
+      "이모지로 메시지에 반응하고 다른 사람의 반응을 볼 수 있습니다",
+    purge_locked_folder_on_delete: "보호된 폴더 내용 완전 삭제",
+    purge_locked_folder_on_delete_description:
+      "비밀번호로 보호된 폴더를 삭제할 때 안의 메일을 영구 삭제하도록 미리 선택합니다",
+    auto_advance_next: "다음 이메일로 이동",
+    auto_advance_previous: "이전 이메일로 이동",
+    auto_advance_back: "이메일 목록으로 돌아가기",
+    reading_pane_position: "읽기 창 위치",
+    reading_pane_description: "이메일 미리보기를 표시할 위치",
+    right_side: "오른쪽",
+    bottom: "하단",
+    hidden_click_to_open: "숨김 (클릭하여 열기)",
+    default_reply: "기본 답장",
+    default_reply_description: "이메일에 답장할 때 기본 작업",
+    reply_to_sender: "발신자에게 답장",
+    reply_to_all: "전체 답장",
+    conversation_grouping: "대화 그룹화",
+    conversation_grouping_description: "같은 대화의 이메일을 함께 그룹화합니다",
     inbox_categories: "받은편지함 카테고리",
     inbox_categories_short: "받은편지함을 탭으로 분류",
     inbox_categories_description:
@@ -2414,6 +3004,8 @@ export const ko = {
     categories_title: "카테고리",
     categories_description:
       "받은편지함에 표시할 카테고리 탭을 선택하고 나만의 카테고리를 만드세요. 모든 분류는 기기에서 로컬로 이루어집니다.",
+    category_newsletters: "뉴스레터",
+    category_transactions: "구매",
     category_forums: "토론",
     category_finance: "금융",
     category_travel: "여행",
@@ -2423,6 +3015,9 @@ export const ko = {
     category_info_promotions: "마케팅 메일, 프로모션, 할인 정보입니다.",
     category_info_social: "소셜 네트워크와 커뮤니티에서 온 알림입니다.",
     category_info_updates: "영수증, 확인 메일, 서비스 알림입니다.",
+    category_info_newsletters: "구독 중인 소식과 메일링 리스트입니다.",
+    category_info_transactions:
+      "스토어와 서비스에서 온 주문, 결제, 영수증입니다.",
     category_info_forums: "메일링 리스트, 포럼, 토론 그룹에서 온 메시지입니다.",
     category_info_finance: "은행 및 금융 서비스의 명세서, 청구서, 알림입니다.",
     category_info_travel:
@@ -2485,6 +3080,61 @@ export const ko = {
       "단어를 쉼표로 구분하세요. 제목에 하나라도 포함되면 해당 메일은 이 카테고리로 분류됩니다.",
     category_tutorial_text:
       "팁: 사용자 지정 카테고리는 발신자 도메인 또는 제목에 키워드가 포함되어 있으면 일치합니다. 사용자 지정 카테고리는 기본 카테고리보다 먼저 확인되므로 항상 우선순위를 가집니다.",
+    conversation_grouping_confirm_title: "정말로 하시겠습니까?",
+    conversation_grouping_confirm_description:
+      "대화 그룹화를 끄면 답장을 그룹으로 묶는 대신 각 이메일이 받은 편지함에 별도 항목으로 표시됩니다. 이메일 스레드를 따라가기 어려울 수 있습니다.",
+    show_message_size: "메시지 크기 표시",
+    show_message_size_description:
+      "받은 편지함 목록에서 각 이메일의 크기를 표시합니다",
+    relative_dates: "상대 날짜",
+    relative_dates_description:
+      "최근 메일에 날짜 대신 오늘과 어제를 표시합니다",
+    info_relative_dates_title: "상대 날짜",
+    info_relative_dates_description:
+      "켜면 오늘과 어제에 주고받은 메일이 오늘, 어제로 표시됩니다. 끄면 메일 목록과 메일 본문, 인쇄물에서 메일을 보내거나 받은 날짜와 시간이 항상 표시됩니다.",
+    show_alias_indicators: "별칭 표시 보기",
+    show_alias_indicators_description: "별칭으로 도착한 메시지에 표시합니다",
+    force_dark_mode_emails: "이메일 다크 모드 강제",
+    force_dark_mode_emails_description:
+      "Aster가 다크 테마를 사용하는 동안 이메일의 원래 스타일을 무시하고 다크 모드로 이메일 콘텐츠를 렌더링합니다",
+    translation: "번역",
+    translate_incoming: "받은 메일 번역",
+    translate_incoming_description:
+      "다른 언어로 작성된 메시지를 기기에서 번역합니다.",
+    translate_incoming_info:
+      "번역은 자체 호스팅 모델을 사용하여 전적으로 기기에서 실행됩니다. 읽는 내용은 번역 서비스로 전송되지 않습니다.",
+    translate_off: "끄기",
+    translate_ask: "매번 확인",
+    translate_always: "항상 번역",
+    translate_my_languages: "읽는 언어",
+    translate_my_languages_description:
+      "이미 읽을 수 있는 언어입니다. '매번 확인' 모드에서는 Aster가 이 언어의 번역을 제안하지 않습니다. '항상 번역' 모드에서도 그대로 두려면 '번역하지 않을 언어'에 추가하세요.",
+    translate_never_languages: "번역하지 않을 언어",
+    translate_never_languages_description:
+      "이 언어의 메일은 어떤 모드에서도 번역하지 않습니다.",
+    translate_add_language: "언어 추가",
+    translate_auto_detected: "기기에서 자동 감지됨",
+    translate_confirm_title: "번역을 켤까요?",
+    translate_confirm_description:
+      "Aster는 기기에서 메일을 번역하므로 읽는 내용이 번역 서비스로 전송되지 않습니다. 어떤 언어에서 처음 번역할 때 Aster가 20~55MB 크기의 언어 팩을 다운로드해 이 기기에 보관합니다. 언제든지 팩을 제거할 수 있습니다.",
+    translate_confirm_enable: "켜기",
+    translation_packs: "다운로드한 언어 팩",
+    translation_packs_description:
+      "언어 팩은 이 기기에 저장됩니다. 공간을 확보하려면 팩을 제거하세요. 해당 언어를 다시 번역할 때 Aster가 다시 다운로드합니다.",
+    translation_packs_empty: "아직 다운로드한 언어 팩이 없습니다.",
+    translation_packs_total: "이 기기에서 {{size}} 사용 중",
+    translation_packs_remove: "제거",
+    translation_packs_remove_all: "모두 제거",
+    translation_packs_unavailable:
+      "이 브라우저는 언어 팩을 저장할 수 없으므로 Aster가 번역할 때마다 다운로드합니다.",
+    block_external_content: "외부 콘텐츠 차단",
+    block_external_content_description:
+      "로드하기 전까지 외부 콘텐츠를 차단합니다",
+    blocking_mode: "차단 모드",
+    blocking_mode_description: "차단할 외부 콘텐츠를 선택합니다",
+    trackers_only: "추적기만",
+    images_only: "이미지만",
+    images_and_trackers: "이미지 및 추적기",
     html_content_section_title: "HTML 콘텐츠",
     html_rendering_mode_label: "HTML 렌더링 차단",
     html_rendering_mode_description:
@@ -2495,6 +3145,652 @@ export const ko = {
     plain_text_compose_label: "일반 텍스트로 작성",
     plain_text_compose_description:
       "새 메시지, 답장, 전달이 일반 텍스트로 시작합니다. 메시지마다 도구 모음에서 전환할 수 있습니다.",
+    images_section_title: "이미지",
+    block_remote_images_label: "원격 이미지 차단",
+    block_remote_images_description:
+      "외부 서버에 호스팅된 이미지를 이메일에서 불러오지 않습니다",
+    remote_image_loading: "원격 이미지 로드",
+    remote_image_loading_description:
+      "이메일에서 원격 이미지를 불러오는 시기 설정",
+    remote_images_always: "항상 로드",
+    remote_images_ask: "로드 전 확인",
+    remote_images_never: "절대 로드 안 함",
+    tracking_protection_title: "추적 방지",
+    tracking_protection_enabled: "추적 방지 활성화",
+    tracking_protection_enabled_description:
+      "개인정보 보호를 위해 이메일에 포함된 추적 요소를 차단합니다",
+    block_spy_pixels: "스파이 픽셀 차단",
+    block_spy_pixels_description:
+      "이메일을 열면 발신자에게 알리는 보이지 않는 추적 픽셀을 차단합니다",
+    block_tracking_links: "추적 링크 정리",
+    block_tracking_links_description:
+      "이메일 링크에서 추적 매개변수를 제거합니다",
+    block_remote_fonts_label: "원격 글꼴 차단",
+    block_remote_fonts_description:
+      "외부 서버에서 글꼴을 불러오는 이메일을 차단합니다",
+    block_remote_css_label: "원격 CSS 차단",
+    block_remote_css_description:
+      "외부 서버에서 스타일시트를 불러오는 이메일을 차단합니다",
+    strip_exif_on_compose_label: "이미지 메타데이터 제거",
+    strip_exif_on_compose_description:
+      "위치 및 기기 정보 보호를 위해 이미지 전송 전 EXIF 등 메타데이터를 제거합니다",
+    error_reports_title: "오류 보고서",
+    send_error_reports_label: "오류 보고서 보내기",
+    send_error_reports_description:
+      "문제가 발생하면 Aster Mail이 오류 코드, 기능 이름, 사용 중이던 앱 영역, 앱 버전, 플랫폼이 담긴 짧은 보고서를 보냅니다. 보고서에는 메시지, 연락처, 이메일 주소, 비밀번호가 절대 포함되지 않습니다.",
+    account_protection_title: "계정 보호",
+    account_protection_weak: "약함",
+    account_protection_fair: "보통",
+    account_protection_partial: "부분",
+    account_protection_strong: "강함",
+    account_protection_hint_weak:
+      "계정이 위험합니다. 지금 보호 옵션을 활성화하세요.",
+    account_protection_hint_fair: "계정에 더 많은 보호가 필요합니다.",
+    account_protection_hint_partial:
+      "더 강한 보호를 위해 더 많은 옵션을 활성화하세요.",
+    account_protection_hint_strong: "계정이 잘 보호되어 있습니다.",
+    account_security_percent_title: "계정 보안 수준: {{percent}}%",
+    account_security_review_subtitle:
+      "계정 보안 설정을 정기적으로 검토하고 비밀번호를 업데이트하세요.",
+    account_security_dismiss: "닫기",
+    account_security_review_cta: "보안 검토",
+    account_security_dont_show_again: "다시 보지 않기",
+    security_score_hide_title: "보안 점수를 숨길까요?",
+    security_score_hide_message: "보안 점수가 보안 설정에서 숨겨집니다.",
+    protection_breakdown_title: "보호 세부 정보",
+    security_center_recommended: "권장 작업",
+    security_center_protected: "보호됨",
+    security_center_all_clear: "모든 보호 기능이 켜져 있습니다.",
+    security_center_protection_score: "보호 점수",
+    security_center_encryption_title: "종단 간 암호화",
+    security_center_encryption_detail:
+      "메일, 연락처, 파일은 Aster에 도달하기 전에 기기에서 암호화됩니다.",
+    security_center_identity_key: "신원 키",
+    criterion_two_factor: "이중 인증",
+    criterion_passkey: "패스키 등록됨",
+    criterion_recovery_codes: "복구 코드 저장됨",
+    criterion_recovery_email: "인증된 복구 이메일",
+    criterion_auto_lock: "자동 잠금",
+    criterion_login_alerts: "로그인 알림",
+    criterion_read_receipts_off: "읽음 확인 꺼짐",
+    send_read_receipts_label: "읽음 확인 보내기",
+    send_read_receipts_description:
+      "보낸 사람에게 메시지를 언제 열었는지 알립니다.",
+    criterion_forward_secrecy: "순방향 비밀성",
+    action_recommended: "조치 권장",
+    two_step_verification_enabled_description:
+      "계정에 비밀번호 외에 인증 코드가 필요합니다.",
+    two_step_verification_recommendation:
+      "비밀번호가 유출되더라도 계정을 안전하게 유지하려면 2단계 인증을 켜세요.",
+    no_passkeys_recommendation:
+      "기기의 생체 인증 또는 PIN을 사용해 더 빠르고 안전하게 로그인하려면 패스키를 추가하세요.",
+    password_weak_recommendation:
+      "비밀번호가 취약할 수 있습니다. 더 길고 고유한 비밀번호로 변경하는 것을 고려하세요.",
+    login_alerts_off_recommendation:
+      "새 기기가 계정에 로그인할 때 알림을 받으려면 로그인 알림을 켜세요.",
+    enable_undo_send: "보내기 취소 활성화",
+    undo_send_delay_description:
+      "필요 시 취소할 수 있도록 이메일 전송을 지연합니다",
+    cancellation_period: "취소 기간",
+    cancellation_period_description:
+      "보낸 이메일을 취소할 수 있는 시간 ({{min}}-{{max}}초)",
+    navigation_panel: "탐색 패널",
+    sidebar_width: "사이드바 너비",
+    sidebar_width_description: "사이드바의 너비를 조정합니다",
+    protected_folders: "보호된 폴더",
+    protected_folders_description: "비밀번호로 보호된 폴더의 동작을 설정합니다",
+    folder_lock_mode: "폴더 잠금 모드",
+    folder_lock_mode_description: "보호된 폴더를 잠글 시점을 선택합니다",
+    lock_mode_session: "세션 동안 잠금 해제",
+    lock_mode_on_leave: "떠날 때 잠금",
+    auto_save_recipients: "최근 수신자 자동 저장",
+    auto_save_recipients_description:
+      "빠른 작성을 위해 보낸 이메일 주소를 자동으로 기억합니다",
+    auto_save_recipients_to_contacts: "최근 수신자를 연락처에 자동 저장",
+    auto_save_recipients_to_contacts_description:
+      "보내는 이메일 주소를 자동으로 연락처에 추가합니다",
+    disable_recent_recipients_title: "최근 수신자를 비활성화하시겠습니까?",
+    disable_recent_recipients_description:
+      "저장된 모든 최근 수신자 데이터가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.",
+    disable_and_clear: "비활성화 및 데이터 삭제",
+    confirmations: "확인",
+    confirm_actions_description: "다음 작업 전에 확인을 요청합니다",
+    confirm_delete: "삭제 확인",
+    confirm_delete_description: "이메일을 영구 삭제하기 전에 확인합니다",
+    confirm_archive: "보관 확인",
+    confirm_archive_description: "이메일을 보관하기 전에 확인합니다",
+    confirm_spam: "스팸 확인",
+    confirm_spam_description: "이메일을 스팸으로 표시하기 전에 확인합니다",
+    advanced: "고급",
+    advanced_description: "고급 사용자를 위한 설정",
+    developer_mode: "개발자 모드",
+    developer_mode_description:
+      "빌드 정보, 암호화 상태 및 디버그 도구가 있는 개발자 탭을 표시합니다",
+    close_to_tray: "창을 닫아도 계속 실행",
+    close_to_tray_description:
+      "Aster Mail이 알림 영역에 남아 새 메일을 계속 받습니다. 창을 닫을 때 종료하려면 끄세요.",
+    default_email_app: "기본 이메일 앱",
+    default_email_app_description:
+      "기본 이메일 앱 대신 Aster Mail에서 mailto: 링크를 엽니다",
+    default_email_app_desktop_description:
+      "브라우저와 다른 앱의 이메일 링크를 Aster Mail에서 엽니다",
+    default_email_app_confirm_in_settings:
+      "완료하려면 열린 시스템 설정 창에서 이메일 앱으로 Aster Mail을 선택하세요.",
+    default_email_app_change_in_settings:
+      "이메일 링크를 Aster Mail에서 열지 않으려면 열린 시스템 설정 창에서 다른 이메일 앱을 선택하세요.",
+    time_format: "시간 형식",
+    time_format_description: "시간 표시 방식을 선택합니다",
+    twelve_hours: "12시간",
+    twenty_four_hours: "24시간",
+    email_view_mode: "이메일 보기 모드",
+    email_view_description: "이메일을 클릭했을 때 여는 방식을 선택합니다",
+    popup: "팝업",
+    popup_description: "크기 조절 및 이동 가능한 팝업으로 엽니다",
+    split_view: "분할 보기",
+    split_view_description: "이메일 목록과 미리보기를 나란히 표시합니다",
+    full_page: "전체 페이지",
+    full_page_description: "받은 편지함 목록 없이 전체 너비로 이메일을 엽니다",
+    thread_count_position: "스레드 수 배지 위치",
+    thread_count_position_description:
+      "발신자 이름을 기준으로 스레드 수 배지가 표시될 위치를 선택하세요",
+    thread_count_left: "발신자 왼쪽",
+    thread_count_right: "발신자 오른쪽",
+    compose_window_mode: "작성 창 모드",
+    compose_window_mode_description:
+      "작성 창이 기본적으로 열리는 방식을 선택하세요",
+    compose_mode_default: "기본 - 플로팅 팝업",
+    compose_mode_fullscreen: "항상 전체 화면",
+    compose_mode_minimized: "최소화로 시작",
+    default_sender_group: "보내기",
+    default_sender_group_description: "새 메일을 보낼 주소를 선택하세요.",
+    default_sender_title: "기본 보내는 주소",
+    default_sender_description:
+      "새 메일은 이 주소에서 시작합니다. 답장에는 메일을 받은 주소를 사용합니다.",
+    default_sender_summary: "Used when you start a new message.",
+    default_sender_info_title: "How your sender address is chosen",
+    default_sender_info_description:
+      "New messages start from the address you pick here. You can still change it in the From field while you write. When you reply, Aster uses the address the message was sent to, so your reply comes from the address the sender wrote to.",
+    default_sender_no_addresses: "다른 주소 없음",
+    compose_defaults_title: "기본 서식",
+    compose_defaults_description:
+      "새 메시지, 답장, 전달을 쓰기 시작할 때의 모양을 선택하세요.",
+    compose_default_font_size: "기본 글자 크기",
+    compose_default_font_size_description:
+      "새 메시지가 이 크기로 시작합니다. 작성하는 중에도 크기를 변경할 수 있습니다.",
+    compose_default_font_color: "기본 글자 색",
+    compose_default_font_color_description:
+      "새 메시지가 이 색으로 시작합니다. 앱 테마를 따르려면 테마 기본값을 선택하세요.",
+    compose_default_font_color_picker_label: "기본 글자 색 선택",
+    compose_default_font_color_theme: "테마 기본값",
+    compose_default_font_color_reset: "테마 기본값 사용",
+    reply_defaults_title: "답장",
+    reply_defaults_description: "새 답장이 무엇으로 시작할지 선택합니다.",
+    reply_include_quoted: "인용된 텍스트 포함",
+    reply_include_quoted_description:
+      "모든 답장이 작성 영역 아래에 인용된 원본 메시지로 시작합니다.",
+    reply_prefix_subject: "제목에 Re: 추가",
+    reply_prefix_subject_description:
+      "답장할 때 원본 제목 앞에 Re: 를 붙입니다.",
+    build_info: "빌드 정보",
+    release: "릴리스",
+    build: "빌드",
+    environment: "환경",
+    platform: "플랫폼",
+    crypto_status: "암호화 상태",
+    vault: "금고",
+    loaded: "로드됨",
+    not_loaded: "로드되지 않음",
+    passphrase: "암호 문구",
+    cached: "캐시됨",
+    not_cached: "캐시되지 않음",
+    key_age: "키 경과 시간",
+    wkd: "WKD",
+    published: "게시됨",
+    not_published: "게시되지 않음",
+    keyserver: "키서버",
+    session_account: "세션 및 계정",
+    user_id: "사용자 ID",
+    session_duration: "세션 지속 시간",
+    user_agent: "사용자 에이전트",
+    email_statistics: "이메일 통계",
+    total_emails: "전체 이메일",
+    archived: "보관됨",
+    custom_folders: "사용자 정의 폴더",
+    storage: "저장 공간",
+    performance: "성능",
+    page_load: "페이지 로드",
+    dom_ready: "DOM 준비",
+    js_heap: "JS 힙",
+    screen: "화면",
+    viewport: "뷰포트",
+    network: "네트워크",
+    status: "상태",
+    online: "온라인",
+    connection: "연결이 끊겼습니다. 자동으로 다시 시도하고 있습니다.",
+    speed: "속도",
+    latency: "지연 시간",
+    service_worker: "서비스 워커",
+    local_storage: "로컬 저장소",
+    session_storage: "세션 저장소",
+    indexed_db: "IndexedDB",
+    actions: "작업",
+    export_debug_report: "디버그 보고서 내보내기",
+    refresh_crypto_status: "암호화 상태 새로고침",
+    force_reload: "강제 새로고침",
+    unregister_service_workers: "서비스 워커 등록 해제",
+    clear_cache_reload: "모든 캐시 지우기 및 새로고침",
+    clear_cache_confirm_message:
+      "이 기기의 캐시 데이터를 지우고 Aster Mail을 다시 불러옵니다. 다시 로그인해야 할 수 있습니다.",
+    iconic_sounds: "Iconic Sounds",
+    iconic_sounds_description:
+      "메일을 보내거나, 보내기를 취소하거나, 작성하거나, 파일을 첨부하거나, 메일을 받을 때 Aster 사운드를 재생합니다.",
+    iconic_sounds_info:
+      "Iconic Sounds는 Aster에 기억에 남는 사운드를 추가합니다. 사운드는 변경될 수 있습니다.",
+    iconic_sounds_beta: "베타",
+    iconic_sounds_confirm_title: "Iconic Sounds를 켤까요?",
+    iconic_sounds_confirm_message:
+      "이 기능을 켜시겠습니까? Aster Mail은 메일 보내기, 보내기 취소 같은 동작에 사운드를 재생합니다. 이 설정은 웹 앱 및 데스크톱 앱과 동기화됩니다.",
+    iconic_sounds_turn_on: "켜기",
+    current_plan: "현재 플랜",
+    free: "무료",
+    or_pay_with_card: "또는 카드로 결제",
+    cardholder_name_placeholder: "성명",
+    billing_postal_placeholder: "12345",
+    available_plans: "사용 가능한 플랜",
+    current: "현재",
+    manage_payment: "결제 관리",
+    reactivate: "재활성화",
+    manage_plan: "플랜 관리",
+    manage_plan_description: "구독을 변경합니다",
+    change_plan: "플랜 변경",
+    change_plan_description:
+      "결제 포털을 통해 구독을 업그레이드하거나 다운그레이드하세요",
+    cancel_plan: "플랜 취소",
+    cancel_plan_warning:
+      "이번 결제 주기가 끝날 때까지는 프리미엄 기능을 그대로 사용할 수 있으며, 이후로는 요금제가 무료로 전환됩니다. 메일, 연락처, 설정은 그대로 보관됩니다.",
+    billing_history: "결제 내역",
+    billing_addons_subtitle: "공간 추가, 플랜은 그대로",
+    billing_support_subtitle: "팀에 메시지 보내기",
+    billing_upsell_title: "{{name}}로 더 많은 기능 이용",
+    billing_upsell_price: "월 {{price}}부터, 연간 청구",
+    billing_advantages_title_paid: "내 요금제에 포함된 항목",
+    billing_advantages_title_free: "{{name}}에서 제공하는 항목",
+    billing_see_all_features: "{{name}}의 모든 기능 보기",
+    billing_compare_all_plans_subtitle: "개인 및 가족 요금제, 월간 또는 연간",
+    billing_usage_upgrade_hint: "업그레이드하여 여유 공간 확보",
+    usage_in_use: "{{current}}개 사용 중",
+    billing_credits_subtitle: "잔액 및 충전",
+    billing_academic_subtitle: "학교 이메일로 할인 받기",
+    billing_history_empty:
+      "아직 청구서가 없습니다. 첫 결제 후 여기에 표시됩니다.",
+    billing_invoice_count: "청구서 {{count}}건",
+    billing_invoice_count_one: "청구서 {{count}}건",
+    billing_invoice_count_other: "청구서 {{count}}건",
+    billing_addons_active_count: "{{count}}개 사용 중",
+    billing_addons_active_count_one: "{{count}}개 사용 중",
+    billing_addons_active_count_other: "{{count}}개 사용 중",
+    academic_status_none: "신청 안 함",
+    academic_status_pending: "확인 대기 중",
+    academic_status_verified: "확인됨",
+    billing_plan_heading: "요금제",
+    billing_status_active: "활성",
+    billing_status_renews: "{{date}}에 갱신",
+    billing_status_ending: "{{date}}에 종료",
+    billing_status_attention: "결제 확인이 필요합니다",
+    billing_member_since: "{{date}}부터 회원",
+    billing_keep_title: "플랜 유지하기",
+    billing_payment_method: "결제 수단",
+    billing_switch_yearly_subtitle: "월 {{monthly}}, 연 {{yearly}} 청구",
+    billing_save_amount: "{{amount}} 절약",
+    billing_term_heading: "결제 주기",
+    billing_pay_yearly: "연간 결제",
+    billing_pay_monthly: "월간 결제",
+    billing_billed_yearly_total: "연 {{amount}} 청구",
+    plan_most_popular: "가장 인기",
+    plan_billed_monthly: "매월 청구",
+    billing_billed_monthly: "매월 청구",
+    billing_save_percent: "{{percent}}% 절약",
+    billing_select_plan_hint: "계속하려면 플랜을 선택하세요",
+    billing_addon_active: "활성",
+    billing_addon_ending: "종료 예정",
+    billing_addon_ends: "{{date}}에 종료",
+    billing_add_storage_summary: "{{size}} 저장 공간 추가",
+    billing_storage_status_ok: "모두 정상",
+    billing_storage_status_near: "거의 가득 참",
+    billing_storage_status_full: "조치 필요",
+    billing_storage_status_full_tip:
+      "You have reached the limit for your plan. Upgrade to add more.",
+    billing_storage_status_near_tip:
+      "You are close to the limit for your plan.",
+    billing_upgrade_note:
+      "언제든 해지할 수 있습니다. 메일은 계속 여러분의 것입니다.",
+    billing_thanks_title: "Aster를 후원해 주셔서 감사합니다",
+    billing_thanks_body:
+      "여러분의 후원은 저희에게 전부입니다. 덕분에 작은 팀이 매일 정성껏 Aster를 만들어 갈 수 있습니다.",
+    billing_thanks_free_title: "Aster를 사용해 주셔서 감사합니다",
+    billing_thanks_free_body:
+      "작은 팀이 정성껏 Aster를 만들고 있으며, 메일을 맡겨 주시는 한 분 한 분이 저희의 원동력입니다. 더 많은 저장 공간, 별칭, 사용자 지정 도메인이 필요하면 언제든 업그레이드하세요.",
+    billing_hide_plans: "요금제 숨기기",
+    billing_cancel_notice_title: "요금제가 해지될 예정입니다",
+    billing_cancel_notice_body:
+      "요금제가 {{date}}에 종료됩니다. 이후 계정은 무료 요금제로 전환됩니다.",
+    billing_renewals_heading: "갱신",
+    billing_amount: "금액",
+    billing_desc_payment_failed: "결제에 실패했습니다",
+    billing_desc_refund_processed: "환불이 처리되었습니다",
+    billing_desc_payment_disputed: "결제 이의 제기: {{reason}}",
+    billing_desc_crypto_payment:
+      "{{plan}}, {{months}}개월 이용, {{chain}}의 {{currency}}로 결제",
+    billing_desc_crypto_credit:
+      "{{plan}}, {{months}}개월 이용, {{chain}}의 {{currency}}로 적립",
+    billing_desc_crypto_prepaid:
+      "{{plan}}, {{months}}개월 이용, 암호화폐로 선결제",
+    credit_desc_applied_invoice: "청구서에 적용됨",
+    credit_desc_applied_storage: "저장 공간 추가 상품에 적용됨",
+    credit_desc_applied_subscription_checkout: "구독 결제에 적용됨",
+    credit_desc_applied_subscription_payment: "구독 요금 결제에 적용됨",
+    credit_desc_returned_checkout_not_started: "결제를 시작할 수 없어 반환됨",
+    credit_desc_returned_checkout_incomplete: "결제가 완료되지 않아 반환됨",
+    credit_desc_returned_payment_failed: "지연된 결제가 실패하여 반환됨",
+    credit_desc_reversed_invoice_voided: "청구서가 취소되어 되돌려짐",
+    credit_desc_reversed_refunded: "구매가 환불되거나 이의 제기되어 되돌려짐",
+    credit_desc_referral_commission: "친구의 구독으로 받은 추천 수수료",
+    credit_desc_reversal_crypto_overpayment: "암호화폐 초과 결제 크레딧 취소",
+    credit_desc_reversal_prepaid_residual: "선불 요금제 변경 크레딧 취소",
+    credit_desc_unused_prepaid: "이전 요금제의 사용하지 않은 기간",
+    credit_desc_purchased: "{{amount}} 상당의 크레딧 구매",
+    credit_desc_referral_reversed: "추천 수수료가 취소됨: {{reason}}",
+    credit_desc_install_bonus: "데스크톱 앱 설치 보너스",
+    credit_desc_crypto_overpayment: "{{chain}}의 {{currency}} 초과 결제 크레딧",
+    storage_limit_exceeded: "저장 공간이 가득 찼습니다.",
+    storage_limit_description:
+      "공간을 비울 때까지 새 메일 수신이 잠시 멈춥니다. 이메일 일부를 정리하거나 요금제를 업그레이드하면 다시 흐릅니다. 기존 메일은 안전합니다.",
+    cancel_subscription: "구독 취소",
+    cancel_subscription_description:
+      "현재 결제 기간이 끝날 때까지 구독이 유지됩니다. 이후 무료 플랜으로 전환됩니다.",
+    keep_plan: "플랜 유지",
+    cancelling: "취소 중...",
+    continue_to_checkout: "결제 진행",
+    redirect_payment_description:
+      "구매를 완료하기 위해 안전한 결제 제공업체로 이동합니다.",
+    plan_not_available:
+      "이 요금제는 지금 구매할 수 없습니다. 다른 요금제나 잠시 뒤에 다시 확인하면 됩니다.",
+    billing_unavailable:
+      "결제를 일시적으로 사용할 수 없습니다. 몇 분 후에 다시 시도하세요.",
+    checkout_rate_limited:
+      "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
+    checkout_already_active:
+      "이미 활성 구독이 있습니다. 페이지를 새로 고치면 표시됩니다.",
+    checkout_session_mismatch:
+      "이 세션은 다른 네트워크나 브라우저에서 시작되었습니다. 로그아웃한 후 다시 로그인하고 시도하세요.",
+    checkout_family_group_member:
+      "이미 가족 그룹에 속해 있습니다. 새 그룹을 만들기 전에 현재 그룹에서 나가세요.",
+    checkout_family_plan_active:
+      "가족 요금제가 이미 사용 중입니다. 페이지를 새로 고치면 표시됩니다.",
+    checkout_crypto_open_invoice_limit:
+      "처리 중인 암호화폐 청구서가 너무 많습니다. 하나를 완료하거나 취소한 후 다시 시도하세요.",
+    checkout_crypto_active_card:
+      "암호화폐로 결제하기 전에 카드 구독을 취소하세요.",
+    checkout_unpaid_subscription:
+      "마지막 청구서가 결제되지 않았습니다. 설정의 결제에서 납부한 후 다시 시도하세요.",
+    checkout_pending_cancellation:
+      "구독이 취소 예정입니다. 요금제를 변경하기 전에 자동 갱신을 다시 켜세요.",
+    checkout_duplicate_subscription:
+      "이 구독을 이미 사용 중입니다. 페이지를 새로 고치면 표시됩니다.",
+    checkout_provider_unreachable:
+      "결제 서비스가 응답하지 않습니다. 잠시 기다린 후 다시 시도하세요. 청구된 금액은 없습니다.",
+    checkout_sca_required:
+      "이 결제는 은행 확인이 필요합니다. 은행 안내에 따른 후 다시 시도하세요.",
+    checkout_card_declined:
+      "은행에서 카드를 거절했습니다. 다른 카드를 사용하거나 은행에 문의하세요.",
+    checkout_collection_failed:
+      "결제를 처리하지 못했습니다. 설정의 결제에서 결제 수단을 업데이트한 후 다시 시도하세요.",
+    failed_checkout:
+      "지금은 결제 페이지를 열지 못했습니다. 다시 시도하세요. 결제 정보는 변경되지 않았습니다.",
+    checkout_welcome: "Aster에 오신 것을 환영합니다! 구독이 활성화되었습니다.",
+    crypto_pay_button: "암호화폐로 결제",
+    crypto_summary_plan: "요금제",
+    crypto_summary_addon: "부가 기능",
+    crypto_summary_length: "기간",
+    crypto_modal_title: "암호화폐로 결제",
+    crypto_term_1mo: "1개월",
+    crypto_term_3mo: "3개월",
+    crypto_term_6mo: "6개월",
+    crypto_term_12mo: "1년",
+    crypto_term_24mo: "2년",
+    crypto_modal_price: "{{amount}}",
+    crypto_modal_confirm: "결제로 진행",
+    crypto_price_unavailable:
+      "이 요금제는 암호화폐 가격을 사용할 수 없습니다. 고객 지원에 문의해 주세요.",
+    crypto_charged_in_usd: "USD로 청구됩니다.",
+    crypto_rate_notice:
+      "코인을 선택하면 환율을 고정하고 보내야 할 정확한 금액을 알려드립니다. 환율은 모든 네트워크에서 60분 동안 유지됩니다. 직접 결제를 보내기 전까지는 아무것도 청구되지 않습니다.",
+    crypto_exchange_warning:
+      "직접 관리하는 지갑에서 결제하세요. 거래소나 스왑 서비스에서 자금을 보내면 본인 소유가 아닌 주소에서 결제가 도착하므로 결제 처리업체가 주문과 대조할 수 없습니다. 결제 페이지에 표시된 시간 안에 결제를 완료하세요.",
+    crypto_energy_toggle: "이 네트워크들의 에너지 사용량",
+    crypto_energy_btc:
+      "비트코인: 거래당 약 700~1,400kWh로 추정됩니다. 출처: Cambridge Bitcoin Electricity Consumption Index, 2026.",
+    crypto_energy_eth:
+      "이더리움: 거래당 약 0.01~0.05kWh로 추정되며, Base처럼 이더리움에서 정산하는 네트워크는 이보다 더 적습니다. 출처: Ethereum Foundation, CCRI 인용, 2026.",
+    crypto_energy_l2:
+      "Base처럼 거래를 묶어 이더리움에서 한꺼번에 정산하는 네트워크는 이더리움 메인넷 거래보다 훨씬 적게 소비합니다. 하나의 수치를 제시할 만한 1차 출처가 없어 수치는 공개하지 않습니다.",
+    crypto_energy_xmr:
+      "모네로: 작업 증명 방식이며 범용 프로세서로 채굴합니다. 신뢰할 만한 최신 수치를 찾지 못해 공개하지 않습니다.",
+    crypto_energy_caveat:
+      "모두 제3자의 추정치이며 저희가 측정한 값이 아니고, 거래당 수치에는 이견이 있습니다. 저희는 어떤 결제 수단에 대해서도 환경 관련 주장을 하지 않습니다.",
+    crypto_native_continue: "계속",
+    crypto_native_choose_method: "결제 방법 선택",
+    crypto_native_loading_coins: "결제 옵션을 불러오는 중...",
+    crypto_native_on_chain: "{{chain}} 네트워크",
+    crypto_native_recommended: "추천",
+    crypto_native_resume_selected: "선택됨",
+    crypto_native_status_underpaid: "부분 결제됨",
+    crypto_native_what_happens: "결제 진행 상황",
+    crypto_native_stripe_option: "스테이블코인으로 결제",
+    crypto_native_stripe_desc:
+      "결제 대행사를 통해 USDC 등 스테이블코인으로 결제하세요",
+    crypto_native_too_many_open:
+      "완료되지 않은 암호화폐 인보이스가 너무 많습니다. 먼저 하나를 완료하거나 취소하세요.",
+    crypto_native_daily_limit:
+      "오늘 생성한 암호화폐 인보이스가 너무 많습니다. 나중에 다시 시도해 주세요.",
+    crypto_native_invoice_title: "{{coin}}(으)로 결제",
+    crypto_native_awaiting_body:
+      "아래 주소로 정확한 금액을 보내세요. 이 페이지는 자동으로 업데이트됩니다.",
+    crypto_native_received_title: "결제 수신됨",
+    crypto_native_received_body:
+      "전액이 수신되어 처리 중입니다. 추가로 결제하지 않으셔도 됩니다.",
+    crypto_native_send_exactly: "정확히 보낼 금액",
+    crypto_native_send_remaining: "남은 금액 보내기",
+    crypto_native_to_address: "받는 주소",
+    crypto_native_open_wallet: "지갑에서 열기",
+    crypto_native_status_processing: "처리 중",
+    crypto_native_hint_processing:
+      "이 결제는 처리 중입니다. 이 페이지는 자동으로 업데이트되므로 따로 하실 일은 없습니다.",
+    crypto_native_copy_invoice_ref: "청구서 참조 번호 복사",
+    crypto_native_no_wallet_handler:
+      "지갑 앱이 열리지 않았습니다. 주소를 복사해 지갑에 붙여넣으세요.",
+    crypto_native_copied: "클립보드에 복사됨",
+    crypto_native_network_warning:
+      "{{chain}} 네트워크의 {{coin}}만 보내세요. 다른 자산을 보내거나 다른 네트워크를 사용하면 자금을 잃게 됩니다.",
+    crypto_native_usd_value_label: "결제 금액",
+    crypto_native_usd_total_label: "청구 총액",
+    crypto_native_rate_locked: "환율은 이 청구서가 만료될 때까지 고정됩니다.",
+    crypto_native_rate_label: "환율",
+    crypto_native_last_checked_label: "마지막 확인",
+    crypto_native_rate_value: "적용 환율: 1 {{coin}} = {{rate}}",
+    crypto_native_commit_notice:
+      "코인을 선택하면 환율이 고정됩니다. 그 다음 본인 지갑에서 직접 결제를 보내세요.",
+    crypto_native_expires_in: "{{time}} 후 만료",
+    crypto_native_status_awaiting: "결제 대기 중",
+    crypto_native_status_detected: "결제 감지됨",
+    crypto_native_status_confirming: "승인 중 ({{current}}/{{required}})",
+    crypto_native_status_confirming_short: "승인 중",
+    crypto_native_status_credited: "결제 완료",
+    crypto_native_underpaid_body:
+      "{{expected}} {{coin}} 중 {{received}}을(를) 받았습니다. 이 청구서를 완료하려면 남은 {{remaining}} {{coin}}을(를) 같은 주소로 보내세요.",
+    crypto_native_manual_review: "검토 중",
+    crypto_native_manual_review_body:
+      "결제에 대한 간단한 수동 확인이 필요합니다. 곧 계정에 반영해 드리겠습니다.",
+    crypto_native_transaction: "트랜잭션",
+    crypto_native_refund_notice:
+      "청구 금액보다 많이 보내면 초과분은 미국 달러로 Aster 계정 잔액에 적립됩니다.",
+    crypto_native_cancel_invoice: "이 청구서 취소",
+    crypto_native_cancel_failed: "이 청구서를 취소하지 못했습니다.",
+    crypto_native_cancel_has_payment:
+      "이 청구서는 이미 결제가 접수되어 더 이상 취소할 수 없습니다.",
+    crypto_native_paid_title: "모두 완료되었습니다",
+    crypto_native_paid_body: "요금제가 활성화되었습니다. 감사합니다!",
+    crypto_native_paid_body_addon:
+      "스토리지 추가 용량이 활성화되었습니다. 감사합니다!",
+    crypto_native_go_to_inbox: "받은편지함으로 이동",
+    crypto_native_view_billing: "결제 정보로 돌아가기",
+    crypto_native_invoice_cancelled: "청구서가 취소되었습니다",
+    crypto_native_expired_title: "이 청구서는 만료되었습니다",
+    crypto_native_expired_body:
+      "환율이 변동하므로 이 결제 창은 마감되었습니다. 계속하려면 새 결제를 시작하세요.",
+    crypto_native_cancelled_body:
+      "이 결제는 취소되었습니다. 청구된 금액은 없습니다. 언제든지 새 결제를 시작할 수 있습니다.",
+    crypto_native_start_new_payment: "새 결제 시작",
+    crypto_native_check_now: "지금 확인",
+    crypto_native_checking: "확인 중",
+    crypto_native_check_no_change:
+      "아직 결제를 확인하지 못했지만 계속 확인하고 있습니다.",
+    crypto_native_check_updated: "결제 상태가 업데이트되었습니다: {{status}}",
+    crypto_native_check_failed:
+      "네트워크에 연결하지 못했습니다. 결제에는 영향이 없습니다. 잠시 후 다시 시도하세요.",
+    crypto_native_last_checked: "마지막 확인 {{time}}",
+    crypto_native_copy_amount: "금액 복사",
+    crypto_native_copy_address: "주소 복사",
+    crypto_native_verify_address:
+      "보내기 전에 지갑 화면의 주소와 여기 표시된 주소를 대조하세요. 주문에 대해 모니터링하는 주소는 이 주소뿐입니다.",
+    crypto_native_fee_headroom:
+      "지갑이 입력한 금액에서 네트워크 수수료를 차감한다면, 전액이 도착하도록 조금 더 넉넉히 보내세요.",
+    crypto_native_network_only: "{{chain}} 네트워크에서 {{coin}}만 보내세요",
+    crypto_native_tip_unrecoverable:
+      "다른 네트워크로 보낸 자금은 복구할 수 없습니다.",
+    crypto_native_tip_check_address: "보내기 전에 지갑에서 주소를 확인하세요.",
+    crypto_native_tip_fee:
+      "지갑이 금액에서 수수료를 차감한다면 조금 더 보내세요.",
+    crypto_native_expired_do_not_send:
+      "이 청구서의 주소로 보내지 마세요. 지금 보낸 자금은 반영되기 전에 수동 검토가 필요합니다.",
+    crypto_native_not_found: "이 청구서를 찾을 수 없습니다",
+    crypto_native_unavailable: "결제를 불러오지 못했습니다",
+    crypto_native_unavailable_body:
+      "서버에 연결하지 못했습니다. 연결을 확인한 후 다시 시도하세요. 결제에는 영향이 없습니다.",
+    crypto_native_pending_banner: "진행 중인 암호화폐 결제가 있습니다",
+    crypto_native_pending_banner_action: "결제 재개",
+    crypto_native_pending_banner_multi:
+      "진행 중인 암호화폐 결제가 {{count}}건 있습니다",
+    crypto_native_back_hint:
+      "이 청구서는 아직 유효합니다. 결제 정보에서 언제든지 다시 진행할 수 있습니다.",
+    crypto_native_scan_hint: "지갑 앱으로 스캔하세요",
+    crypto_native_scan_hint_address_only:
+      "지갑 앱으로 스캔한 다음 {{amount}}을(를) 직접 입력하세요",
+    crypto_native_network_label: "네트워크",
+    crypto_native_confirmations_label: "승인 수",
+    crypto_native_confirmations_value: "{{required}}회 중 {{current}}회",
+    crypto_native_received_label: "현재까지 받은 금액",
+    crypto_native_invoice_ref_label: "청구서",
+    crypto_native_paying_with_label: "결제 수단",
+    crypto_native_cancel_confirm_title: "이 청구서를 취소할까요?",
+    crypto_native_cancel_confirm_body:
+      "결제 주소 모니터링이 중단됩니다. 취소 후에는 이 주소로 자금을 보내지 마세요. 새 결제는 언제든지 시작할 수 있습니다.",
+    crypto_native_hint_awaiting:
+      "네트워크에서 거래를 자동으로 확인하고 있습니다.",
+    crypto_native_hint_detected:
+      "거래가 네트워크에 도달했으며 블록에 포함되기를 기다리고 있습니다.",
+    crypto_native_hint_confirming:
+      "네트워크 승인을 기다리는 중입니다. 승인이 끝나면 요금제가 활성화됩니다.",
+    crypto_native_hint_confirming_addon:
+      "네트워크 승인을 기다리는 중입니다. 승인이 끝나면 스토리지 추가 용량이 활성화됩니다.",
+    crypto_native_hint_credited: "승인되었습니다. 요금제가 활성화되었습니다.",
+    crypto_native_hint_credited_addon:
+      "승인되었습니다. 스토리지 추가 용량이 활성 상태입니다.",
+    crypto_native_time_remaining: "남은 시간",
+    crypto_native_expiring_soon:
+      "5분 미만 남았습니다. 결제가 도착하기 전에 이 시간이 끝나면 현재 환율로 새 결제를 시작할 수 있습니다.",
+    crypto_native_hint_underpaid:
+      "위에 표시된 잔액을 동일한 주소로 보내 이 결제를 완료하세요.",
+    crypto_native_hint_manual_review:
+      "저희 팀이 이 결제를 검토하고 있습니다. 추가로 하실 일은 없습니다.",
+    crypto_native_connection_lost:
+      "연결이 끊겼습니다. 자동으로 다시 시도하고 있습니다.",
+    crypto_native_coins_unavailable:
+      "암호화폐 결제 수단을 불러오지 못했습니다.",
+    crypto_native_copy_tx_hash: "트랜잭션 해시 복사",
+    crypto_native_expiry_progress: "이 청구서가 만료되기까지 남은 시간",
+    crypto_native_confirmations_progress: "네트워크 승인 수",
+    crypto_paid_until: "{{date}}까지 결제됨 (암호화폐)",
+    crypto_no_renew_notice: "암호화폐 구매는 자동 갱신되지 않습니다.",
+    special_offer_crypto_one_payment:
+      "{{percent}}% 할인은 이번 결제에만 적용되며, 이후 암호화폐 결제는 정상가로 청구됩니다. 1년 내내 할인을 받으려면 12개월을 선택하세요.",
+    crypto_renew_link: "암호화폐로 갱신",
+    crypto_success_toast: "암호화폐 결제 완료. 플랜이 활성화되었습니다.",
+    crypto_cancelled_toast: "암호화폐 결제가 취소되었습니다.",
+    failed_billing_portal:
+      "결제 포털을 열지 못했습니다. 다시 시도하세요. 요금제는 변경되지 않았습니다.",
+    subscription_cancelled: "결제 기간이 끝나면 구독이 취소됩니다",
+    failed_cancel_subscription:
+      "취소가 처리되지 않았습니다. 다시 시도하세요. 요금제는 계속 활성 상태입니다.",
+    subscription_reactivated: "구독이 재활성화되었습니다",
+    failed_reactivate: "요금제를 다시 활성화하지 못했습니다. 다시 시도하세요.",
+    payment_failed_warning:
+      "결제 수단에 대한 마지막 결제가 통과되지 않았습니다. 설정의 결제에서 업데이트하면 요금제가 계속 유지됩니다. 메일에는 영향이 없습니다.",
+    grace_period_remaining:
+      "요금제가 무료로 전환되기까지 결제 수단을 업데이트할 수 있는 기간이 {{days}}일 남았습니다.",
+    update_payment_method: "결제 수단 업데이트",
+    switch_to_yearly: "연간 결제로 전환",
+    switch_to_monthly: "월간 결제로 전환",
+    switch_billing_confirm: "결제 주기 전환",
+    switch_billing_description:
+      "결제 주기가 즉시 전환됩니다. 비례 배분된 크레딧 또는 청구가 다음 인보이스에 적용됩니다.",
+    switch_billing_savings: "연간 결제로 전환하면 연 {{amount}} 절약됩니다.",
+    switch_billing_loss:
+      "월간 결제로 전환하면 연간 {{amount}}를 더 지불하게 됩니다.",
+    billing_switched: "결제 주기가 성공적으로 전환되었습니다",
+    failed_switch_billing:
+      "결제 주기를 변경하지 못했습니다. 다시 시도하세요. 현재 주기가 계속 적용됩니다.",
+    plan_change_confirm_title: "플랜 변경 확인",
+    plan_change_confirm_description:
+      "{{plan}}으로 업그레이드합니다. 현재 플랜의 남은 기간이 새 플랜에 크레딧으로 적용됩니다.",
+    plan_change_credit: "현재 플랜 크레딧",
+    plan_change_due_today: "오늘 결제 금액",
+    plan_change_preview_failed:
+      "요금 내역을 불러오지 못했습니다. 다시 시도해 주세요.",
+    plan_change_confirm_button: "확인 및 결제",
+    plan_change_confirming: "처리 중...",
+    promo_error_invalid:
+      "유효하지 않은 프로모션 코드입니다. 코드를 확인한 후 다시 시도하세요.",
+    promo_error_expired:
+      "만료되었거나 더 이상 사용할 수 없는 프로모션 코드입니다.",
+    promo_error_not_for_plan: "이 프로모션 코드는 이 플랜에 적용되지 않습니다.",
+    promo_error_not_for_plan_change:
+      "이 프로모션 코드는 플랜을 변경할 때 사용할 수 없습니다.",
+    promo_error_discount_active:
+      "구독에 이미 할인이 적용되어 있어 다른 프로모션 코드를 추가할 수 없습니다.",
+    promo_error_same_plan:
+      "이미 이 플랜을 사용 중입니다. 프로모션 코드는 다른 플랜으로 변경할 때 적용됩니다.",
+    promo_error_not_upgrade:
+      "프로모션 코드는 상위 플랜으로 업그레이드할 때 적용됩니다.",
+    promo_error_card_only:
+      "이 프로모션 코드는 카드 결제에서만 사용할 수 있습니다.",
+    promo_error_with_credits:
+      "같은 결제에 프로모션 코드와 계정 크레딧을 함께 사용할 수 없습니다.",
+    promo_error_not_for_addon:
+      "프로모션 코드는 부가 기능에 사용할 수 없습니다.",
+    promo_error_generic:
+      "프로모션 코드를 확인할 수 없습니다. 잠시 후 다시 시도하세요.",
+    plan_change_discount_amount: "{{amount}} 할인",
+    plan_change_discount_once: "이번 결제에 {{discount}}",
+    plan_change_discount_forever: "모든 결제에 {{discount}}",
+    plan_change_discount_months: "{{count}}개월 동안 {{discount}}",
+    plan_change_discount_months_one: "{{count}}개월 동안 {{discount}}",
+    plan_change_discount_months_other: "{{count}}개월 동안 {{discount}}",
+    plan_change_discount_label: "프로모션 코드 {{code}}",
+    plan_change_price_before_discount: "할인 전 가격",
+    plan_change_promo_applied:
+      "{{code}} 코드가 적용되었습니다. 오늘 {{amount}}을(를) 절약합니다.",
+    plan_change_promo_remove: "삭제",
     family_plan_title: "가족 요금제",
     family_plan_subtitle: "가족 그룹 구성원과 저장 공간을 관리하세요",
     family_members: "구성원",
@@ -2514,6 +3810,32 @@ export const ko = {
     family_invite_revoke: "취소",
     family_invite_wrong_recipient:
       "이 초대는 다른 주소로 발송되었습니다. 보낸 사람에게 초대 링크를 직접 공유해 달라고 요청하세요.",
+    family_join_inviter: "{{ name }} 님이 회원님을 초대했습니다",
+    family_join_shared_storage: "공유 저장공간",
+    family_join_storage_suffix: "저장공간 {{ size }}",
+    family_join_benefits_heading: "받을 수 있는 혜택",
+    family_join_benefit_private_inbox: "나만의 비공개 암호화 받은편지함",
+    family_join_benefit_separate: "다른 가족 구성원과 분리됨",
+    family_join_benefit_e2e: "종단 간 암호화 이메일",
+    family_join_benefit_no_tracking: "광고 없음, 추적 없음",
+    family_join_2fa_title: "보안 요구사항",
+    family_join_2fa_body:
+      "이 가족은 2단계 인증이 필요합니다. 참여 후 2FA를 활성화해야 합니다.",
+    family_join_accept: "수락하고 참여하기",
+    family_join_joining: "참여하는 중...",
+    family_join_success_title: "참여 완료!",
+    family_join_success_body:
+      "저장공간 {{ size }}의 가족 요금제에 참여했습니다.",
+    family_join_redirecting: "받은편지함으로 이동 중...",
+    family_join_invalid_title: "유효하지 않은 초대",
+    family_join_invalid_link: "유효하지 않은 초대 링크입니다.",
+    family_join_failed:
+      "회원님을 이 가족에 추가하지 못했습니다. 초대가 만료되었거나 이미 사용되었을 수 있습니다.",
+    family_join_sign_in_cta: "Aster에 로그인",
+    family_join_terms_prefix: "참여하면 다음에 동의하는 것입니다",
+    family_join_terms_link: "서비스 약관",
+    family_join_terms_and: "및",
+    family_join_privacy_link: "개인정보 처리방침",
     family_member_owner: "소유자",
     family_member_member: "구성원",
     family_member_grace: "유예 기간",
@@ -2556,8 +3878,7 @@ export const ko = {
     invite_cal_subtitle:
       "이메일과 캘린더를 위한 하나의 비공개 계정입니다. 둘 다 종단 간 암호화되므로 오직 사용자만 읽을 수 있으며, 저희도 읽을 수 없습니다.",
     invite_cal_benefit_email: "종단 간 암호화 이메일",
-    invite_cal_benefit_calendar:
-      "일정과 할 일을 갖춘 종단 간 암호화 캘린더",
+    invite_cal_benefit_calendar: "일정과 할 일을 갖춘 종단 간 암호화 캘린더",
     invite_cal_benefit_no_ads: "광고 및 추적 없음",
     invite_cal_benefit_open_source: "전화번호 필요 없음",
     invite_cal_not_found_body:
@@ -2567,32 +3888,6 @@ export const ko = {
       "링크가 만료되었거나 잘못되었을 수 있습니다. 그래도 무료로 Aster Mail 계정을 만들 수 있습니다.",
     invite_not_found_cta_register: "계정 만들기",
     invite_not_found_cta_sign_in: "로그인",
-    family_join_inviter: "{{ name }} 님이 회원님을 초대했습니다",
-    family_join_shared_storage: "공유 저장공간",
-    family_join_storage_suffix: "저장공간 {{ size }}",
-    family_join_benefits_heading: "받을 수 있는 혜택",
-    family_join_benefit_private_inbox: "나만의 비공개 암호화 받은편지함",
-    family_join_benefit_separate: "다른 가족 구성원과 분리됨",
-    family_join_benefit_e2e: "종단 간 암호화 이메일",
-    family_join_benefit_no_tracking: "광고 없음, 추적 없음",
-    family_join_2fa_title: "보안 요구사항",
-    family_join_2fa_body:
-      "이 가족은 2단계 인증이 필요합니다. 참여 후 2FA를 활성화해야 합니다.",
-    family_join_accept: "수락하고 참여하기",
-    family_join_joining: "참여하는 중...",
-    family_join_success_title: "참여 완료!",
-    family_join_success_body:
-      "저장공간 {{ size }}의 가족 요금제에 참여했습니다.",
-    family_join_redirecting: "받은편지함으로 이동 중...",
-    family_join_invalid_title: "유효하지 않은 초대",
-    family_join_invalid_link: "유효하지 않은 초대 링크입니다.",
-    family_join_failed:
-      "회원님을 이 가족에 추가하지 못했습니다. 초대가 만료되었거나 이미 사용되었을 수 있습니다.",
-    family_join_sign_in_cta: "Aster에 로그인",
-    family_join_terms_prefix: "참여하면 다음에 동의하는 것입니다",
-    family_join_terms_link: "서비스 약관",
-    family_join_terms_and: "및",
-    family_join_privacy_link: "개인정보 처리방침",
     family_plan_grace: "이 요금제는 유예 기간이며 {{date}}에 종료됩니다.",
     family_storage_edit: "저장 공간 편집",
     family_storage_save: "저장",
@@ -2715,498 +4010,66 @@ export const ko = {
     family_retention_saved: "보존 정책이 저장되었습니다",
     family_retention_save_failed: "보존 정책을 저장하지 못했습니다",
     family_retention_load_failed: "보존 설정을 불러오지 못했습니다",
-    family_per_member: "구성원당",
-    family_seat_upgrade_msg:
-      "{{count}}석을 모두 사용했습니다. 최대 6명까지 가능한 가족 요금제로 업그레이드하세요.",
-    family_billing_section: "결제",
-    family_billing_empty: "아직 결제 내역이 없습니다.",
-    family_billing_view_all: "모든 결제 보기",
-    family_setting_up: "가족 요금제를 설정하는 중...",
-    family_storage_updated: "저장 공간이 업데이트되었습니다",
-    family_plan_billing_notice:
-      "{{plan_name}} 요금제를 사용 중입니다. 가족 탭에서 구성원, 저장 공간, 설정을 관리하세요.",
-    go_to_family_settings: "가족 설정으로 이동",
-    category_advanced_aliases: "고급 별칭",
-    feature_extra_alias_domains: "추가 별칭 도메인",
-    feature_alias_sender_pinning: "발신자 고정",
-    feature_per_alias_rules: "별칭별 규칙 (차단 및 필터)",
-    feature_alias_stats_restore: "별칭 통계 및 복원",
-    feature_soft_delete_restore: "소프트 삭제 및 복원",
-    feature_alias_directory: "디렉터리 자동 생성",
-    feature_instant_alias_delete: "별칭 즉시 삭제",
-    feature_reverse_alias: "별칭으로 답장",
-    first_addon_discount_applied:
-      "첫 {{months}}개월을 {{percent}}% 할인받습니다",
-    first_addon_discount_applied_singular: "첫 달을 {{percent}}% 할인받습니다",
-    credits_will_be_applied: "결제 시 {{amount}}의 크레딧이 적용됩니다",
-    minimize_sidebar: "사이드바 최소화",
-    minimize_sidebar_description:
-      "공간을 절약하기 위해 사이드바를 아이콘으로 축소합니다",
-    create_alias_display_name_label: "표시 이름 (선택 사항)",
-    create_alias_display_name_placeholder: "발신자 이름으로 표시됨",
-    create_alias_note_label: "메모 (선택 사항)",
-    create_alias_note_placeholder: "회원님만 볼 수 있습니다",
-    alias_availability_on_save: "사용 가능 여부는 저장할 때 확인됩니다.",
-    alias_decrypt_failed_title: "이 별칭을 복호화할 수 없습니다",
-    alias_decrypt_failed_hint:
-      "이 기기에서는 세부 정보를 사용할 수 없습니다. 다시 로그인하거나 키를 복원하면 보통 해결됩니다.",
-    alias_orphaned_title: "이 별칭은 계속 메일을 받습니다",
-    alias_orphaned_hint:
-      "라벨이 이전 비밀번호로 암호화되어 있어 이 기기에서는 읽을 수 없습니다. 주소를 기억한다면 라벨을 복원할 수 있습니다. 이 주소로 보낸 메일은 계속 도착하며, 도착한 메시지의 헤더에서 전체 주소를 확인할 수 있습니다.",
-    alias_restore_action: "이 별칭 복원",
-    alias_restore_prompt:
-      "주소를 입력하세요. Aster가 이 별칭과 대조한 다음 라벨을 복원합니다.",
-    alias_restore_placeholder: "주소",
-    alias_restore_confirm: "복원",
-    alias_restore_mismatch:
-      "이 주소는 별칭과 일치하지 않습니다. 도착한 메시지의 헤더를 확인하세요.",
-    alias_restore_failed: "다시 시도하세요.",
-    recently_deleted_load_failed:
-      "최근 삭제한 별칭을 불러오지 못했습니다. 다시 시도하세요.",
-    ghost_aliases_info:
-      "고스트 별칭은 임시이며 자동으로 만료됩니다. 일회성 가입이나 영구 주소를 원하지 않는 곳에 사용하세요. 별도의 정리 없이 저절로 사라집니다.",
-    recently_deleted_aliases_title: "최근에 삭제됨",
-    recently_deleted_aliases_description:
-      "삭제한 별칭을 복원하세요. 삭제된 별칭은 제한된 기간 동안 보관됩니다.",
-    recently_deleted_aliases_empty: "최근에 삭제된 별칭이 없습니다",
-    alias_deleted_at: "{{ date }}에 삭제됨",
-    restore_alias_action: "복원",
-    alias_restored: "별칭이 복원되었습니다",
-    failed_restore_alias: "다시 시도하세요.",
-    recently_deleted_empty_trash: "휴지통 비우기",
-    delete_alias_permanently_action: "영구 삭제",
-    purge_alias_confirm_title: "별칭을 영구적으로 삭제하시겠습니까?",
-    purge_alias_confirm_message:
-      "{{ address }}을(를) 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다. 주소는 계정에 예약된 상태로 유지되므로 다른 사람이 절대 사용할 수 없습니다.",
-    alias_purged: "별칭이 영구적으로 삭제되었습니다",
-    failed_purge_alias: "이 별칭이 삭제되지 않았습니다. 다시 시도해 주세요.",
-    empty_trash_confirm_title: "최근 삭제된 항목을 비우시겠습니까?",
-    empty_trash_confirm_message:
-      "최근 삭제됨에 있는 {{ count }}개의 별칭을 모두 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다. 주소는 계정에 예약된 상태로 유지되므로 다른 사람이 사용할 수 없습니다.",
-    trash_emptied: "최근 삭제된 항목을 비웠습니다",
-    failed_empty_trash: "최근 삭제됨을 비울 수 없습니다. 다시 시도해 주세요.",
-    recently_deleted_directories_title: "최근 삭제됨",
-    recently_deleted_directories_description:
-      "삭제한 디렉터리를 복원하세요. 삭제된 디렉터리는 복원될 때까지 새 메일을 받지 않습니다.",
-    directory_restored: "디렉터리가 복원되었습니다",
-    failed_restore_directory:
-      "이 디렉터리를 복원하지 못했습니다. 다시 시도하세요.",
-    purge_directory_confirm_title: "디렉터리를 영구 삭제할까요?",
-    purge_directory_confirm_message:
-      "{{ key }}@{{ domain }}을(를) 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다. 디렉터리는 계정에 예약된 상태로 유지되어 다른 사람이 가져갈 수 없습니다.",
-    directory_purged: "디렉터리가 영구 삭제되었습니다",
-    failed_purge_directory:
-      "디렉터리가 삭제되지 않았습니다. 다시 시도해 주세요.",
-    empty_directory_trash_confirm_message:
-      "최근 삭제됨의 디렉터리 {{ count }}개를 모두 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다. 디렉터리는 계정에 예약된 상태로 유지되어 다른 사람이 가져갈 수 없습니다.",
-    alias_stats_title: "통계",
-    alias_stats_received: "{{ count }}건 수신",
-    alias_stats_forwarded: "{{ count }}건 전달",
-    alias_stats_blocked: "{{ count }}건 차단",
-    alias_stats_replied: "{{ count }}건 답장",
-    alias_stats_created: "생성일 {{ date }}",
-    alias_generate_random: "무작위 별칭 생성",
-    alias_pin: "별칭 고정",
-    alias_unpin: "별칭 고정 해제",
-    alias_pinned_toast: "별칭이 고정되었습니다",
-    alias_unpinned_toast: "별칭 고정이 해제되었습니다",
-    alias_advanced: "고급",
-    alias_advanced_hide: "고급 숨기기",
-    alias_advanced_show: "고급 설정",
-    alias_details_title: "세부정보",
-    alias_display_name_label: "표시 이름",
-    alias_note_label: "메모",
-    alias_details_description:
-      "이 별칭에 이름을 붙이고 어디에 쓰는지 메모하세요.",
-    alias_display_name_desc:
-      "이 별칭으로 메일을 보낼 때 보내는 사람 이름으로 표시됩니다.",
-    alias_note_desc: "이 별칭의 용도를 적어 두는 비공개 메모입니다.",
-    alias_websites_desc: "이 별칭으로 가입한 사이트입니다.",
-    alias_stats_description: "이 별칭이 처리한 메일 양입니다.",
-    alias_usage_used_of: "별칭 {{ max }}개 중 {{ used }}개 사용",
-    alias_usage_unlock: "무제한으로 전환",
-    alias_usage_nudge:
-      "유료 플랜에는 무제한 별칭, 사용자 지정 도메인, 별칭 규칙, 발신자 고정이 포함됩니다.",
-    alias_sender_pin_mode_label: "모드",
-    alias_feature_locked_stats:
-      "이 별칭의 활동을 보려면 플랜을 업그레이드하세요.",
-    alias_feature_locked_delivery_log:
-      "차단된 메일을 보려면 플랜을 업그레이드하세요.",
-    alias_paid_badge: "유료",
-    alias_field_display_name_label: "표시 이름",
-    alias_field_note_label: "메모",
-    alias_field_websites_label: "웹사이트",
-    alias_sender_pinning_title: "발신자 고정",
-    alias_sender_pinning_info:
-      "이 별칭으로 메일을 보낼 수 있는 사람을 정하세요. 사용 안 함은 모든 사람이 통과합니다. 첫 발신자로 잠금은 처음 메일을 보낸 사람으로 잠가 일회성 가입에 유용합니다. 허용 목록은 추가한 사람만 회원님에게 연락할 수 있습니다.",
-    alias_sender_pinning_description:
-      "이 별칭에 도달할 수 있는 발신자를 제어합니다.",
-    alias_sender_pin_mode_off: "사용 안 함",
-    alias_sender_pin_mode_off_hint: "누구에게서나 메일을 수신합니다.",
-    alias_sender_pin_mode_lock_first: "첫 발신자로 잠금",
-    alias_sender_pin_mode_lock_first_hint:
-      "이 별칭에 처음 메일을 보낸 발신자만 이후에 수신됩니다.",
-    alias_sender_pin_mode_allowlist: "허용 목록",
-    alias_sender_pin_mode_allowlist_hint: "아래에 추가한 발신자만 수신됩니다.",
-    alias_sender_add: "발신자 추가",
-    alias_sender_email_placeholder: "sender@example.com",
-    alias_sender_list_empty: "아직 고정된 발신자가 없습니다.",
-    alias_sender_unknown: "고정된 발신자",
-    alias_sender_added: "발신자가 추가되었습니다",
-    alias_sender_removed: "발신자가 삭제되었습니다",
-    alias_sender_add_failed:
-      "이 발신자가 추가되지 않았습니다. 다시 시도하세요.",
-    alias_sender_invalid: "유효한 이메일 주소를 입력하세요.",
-    alias_pin_mode_updated: "발신자 고정이 업데이트되었습니다",
-    alias_toggle_failed: "별칭을 업데이트할 수 없습니다. 다시 시도하세요.",
-    alias_enabled_toast: "별칭이 활성화되었습니다",
-    alias_disabled_toast: "별칭이 비활성화되었습니다",
-    alias_delete_failed: "별칭을 삭제할 수 없습니다. 다시 시도하세요.",
-    domain_address_delete_failed: "주소를 삭제할 수 없습니다. 다시 시도하세요.",
-    domain_delete_failed: "도메인을 삭제할 수 없습니다. 다시 시도하세요.",
-    aliases_load_failed: "별칭을 불러올 수 없습니다. 다시 시도하세요.",
-    alias_rules_title: "규칙",
-    alias_rules_info:
-      "메일이 받은편지함에 도착하기 전에 자동으로 처리합니다. 발신자, 또는 제목 줄 내용에 따라 발신자의 이메일을 차단하거나 휴지통으로 옮기거나 라벨을 지정할 수 있습니다.",
-    alias_rules_description:
-      "조건에 일치하는 수신 메일에 대해 작업을 실행합니다.",
-    alias_rules_empty: "아직 규칙이 없습니다.",
-    alias_rule_add: "규칙 추가",
-    alias_rule_save: "규칙 저장",
-    alias_rule_added: "규칙이 추가되었습니다",
-    alias_rule_removed: "규칙이 삭제되었습니다",
-    alias_rule_updated: "규칙이 업데이트되었습니다",
-    alias_rule_save_failed: "이 규칙이 저장되지 않았습니다. 다시 시도하세요.",
-    alias_rule_when: "조건",
-    alias_rule_then: "작업",
-    alias_rule_add_condition: "조건 추가",
-    alias_rule_field_all: "모든 필드",
-    alias_rule_field_from: "보낸 사람",
-    alias_rule_field_to: "받는 사람",
-    alias_rule_field_subject: "제목",
-    alias_rule_op_contains: "포함",
-    alias_rule_op_equals: "일치",
-    alias_rule_op_starts_with: "다음으로 시작",
-    alias_rule_op_ends_with: "다음으로 끝남",
-    alias_rule_op_matches_regex: "정규식 일치",
-    alias_rule_value_placeholder: "값",
-    alias_rule_action_block: "차단",
-    alias_rule_action_to_trash: "휴지통으로 이동",
-    alias_rule_action_label: "라벨 적용",
-    alias_rule_action_banner: "배너 표시",
-    alias_rule_action_subject_mask: "제목 가리기",
-    alias_rule_action_auto_reply: "자동 답장",
-    alias_rule_action_label_placeholder: "라벨",
-    alias_rule_action_banner_placeholder: "배너 텍스트",
-    alias_rule_action_subject_mask_placeholder: "대체 제목",
-    alias_rule_action_auto_reply_placeholder: "자동 답장 메시지",
-    alias_rule_needs_action: "작업을 하나 이상 선택하세요.",
-    alias_contacts_title: "역방향 연락처",
-    alias_contacts_info:
-      "이 별칭에서 누군가에게 이메일을 보내려면 여기에 추가하세요. 상대방에게는 회원님의 별칭이 발신자로 표시되어 실제 주소가 비공개로 유지됩니다. 나머지에 영향을 주지 않고 개별 연락처를 차단할 수 있습니다.",
-    alias_contacts_description:
-      "연락처별 역방향 별칭 뒤의 발신자를 추적하고 개별적으로 차단합니다.",
-    alias_contacts_empty: "아직 연락처가 없습니다.",
-    alias_contact_add: "연락처 추가",
-    alias_contact_email_placeholder: "contact@example.com",
-    alias_contact_unknown: "연락처",
-    alias_contact_added: "연락처가 추가되었습니다",
-    alias_contact_removed: "연락처가 삭제되었습니다",
-    alias_contact_add_failed:
-      "이 연락처가 추가되지 않았습니다. 다시 시도하세요.",
-    alias_contact_block: "차단",
-    alias_contact_unblock: "차단 해제",
-    alias_contact_blocked: "차단됨",
-    alias_delivery_log_title: "차단된 메일 로그",
-    alias_delivery_log_info:
-      "받은편지함에 도달하기 전에 차단된 이메일입니다. 로그는 30일간 보관됩니다.",
-    alias_delivery_log_empty: "지난 30일 동안 차단된 이메일이 없습니다.",
-    alias_delivery_log_reason_sender_pin: "발신자 필터에 의해 차단됨",
-    alias_delivery_log_reason_alias_rule: "규칙에 의해 삭제됨",
-    alias_delivery_log_reason_alias_disabled: "별칭이 사용 중지됨",
-    alias_delivery_log_reason_unknown: "차단됨",
-    alias_delivery_title: "전달",
-    alias_delivery_folder: "받을 위치",
-    alias_delivery_folder_desc:
-      "이 별칭으로 보낸 메일은 선택한 폴더로 이동합니다. 기본값은 받은편지함입니다.",
-    alias_delivery_folder_info:
-      "규칙 없이도 선택한 폴더로 바로 들어옵니다. 일치하는 규칙이 있으면 규칙이 우선합니다.",
-    alias_delivery_folder_error: "다시 시도하세요.",
-    alias_delivery_folder_missing: "삭제된 폴더",
-    alias_delivery_label: "라벨",
-    alias_delivery_label_desc:
-      "이 별칭으로 도착하는 모든 메일에 라벨을 지정합니다.",
-    alias_delivery_label_info:
-      "이 별칭으로 오는 메일에는 규칙 없이 자동으로 라벨이 붙습니다. 라벨은 배달 폴더와 별개로 적용됩니다.",
-    alias_delivery_label_none: "라벨 없음",
-    alias_delivery_label_missing: "삭제된 라벨",
-    alias_apply_existing: "기존 메일에 적용",
-    alias_apply_existing_desc:
-      "이 별칭이 이미 받은 메일을 선택한 폴더와 라벨로 정리합니다.",
-    alias_apply_existing_info:
-      "위에서 선택한 배달 폴더와 라벨을 계정에 이미 있는 메일에 적용합니다. 백그라운드에서 실행되며 메일 규칙은 다시 실행되지 않습니다.",
-    alias_apply_existing_action: "지금 적용",
-    alias_apply_existing_cancel: "중지",
-    alias_apply_existing_started:
-      "배달 설정을 기존 메일에 적용하고 있습니다. 백그라운드에서 실행됩니다.",
-    alias_apply_existing_failed: "이 설정을 적용할 수 없습니다.",
-    alias_apply_existing_cancel_failed: "이 작업을 중지할 수 없습니다.",
-    alias_apply_existing_queued: "대기 중...",
-    alias_apply_existing_progress:
-      "적용 중: {{scanned}}개 검사, {{applied}}개 업데이트",
-    alias_apply_existing_progress_total:
-      "적용 중: {{total}}개 중 {{scanned}}개 검사, {{applied}}개 업데이트",
-    alias_apply_existing_done:
-      "완료: {{scanned}}개 검사, {{applied}}개 업데이트",
-    alias_apply_existing_canceled: "중지됨: {{applied}}개 업데이트",
-    alias_apply_existing_error:
-      "기존 메일에 적용하지 못했습니다. 다시 시도하세요.",
-    alias_apply_existing_unavailable:
-      "계정에 이미 있는 메일은 스팸으로 옮길 수 없습니다.",
-    alias_delivery_label_error: "다시 시도하세요.",
-    alias_delivery_rule_note:
-      '메일 규칙 "{{ rule }}"이(가) 이미 이 별칭의 메일을 {{ target }}(으)로 옮깁니다.',
-    alias_delivery_rule_conflict:
-      '메일 규칙 "{{ rule }}"이(가) 이 별칭의 메일을 {{ rule_target }}(으)로 옮기므로 {{ target }}에 도착하지 않습니다.',
-    alias_delivery_label_rule_note:
-      '메일 규칙 "{{ rule }}"이(가) 이미 이 별칭의 메일에 {{ target }}을(를) 지정합니다.',
-    alias_delivery_label_rule_conflict:
-      '메일 규칙 "{{ rule }}"은(는) 이 별칭의 메일에 {{ target }}이(가) 아닌 {{ rule_target }}을(를) 지정합니다.',
-    alias_relay_title: "전송",
-    alias_relay_description: "이 별칭으로 오는 메일의 전송 방식을 선택하세요.",
-    alias_relay_mode_native: "네이티브",
-    alias_relay_mode_native_hint:
-      "메일이 암호화된 Aster 사서함 내부에 유지됩니다.",
-    alias_relay_mode_relay: "릴레이",
-    alias_relay_mode_relay_hint:
-      "회원님이 관리하는 외부 주소로 메일을 전달합니다.",
-    alias_relay_not_private_warning:
-      "외부 주소로 릴레이하는 것은 종단 간 비공개가 아닙니다. 대상 제공업체가 전달된 메일을 읽을 수 있습니다.",
-    alias_relay_destinations_title: "전달 대상",
-    alias_relay_destination_empty: "아직 대상이 없습니다.",
-    alias_relay_destination_unknown: "대상",
-    alias_relay_destination_placeholder: "you@external.com",
-    alias_relay_destination_add: "대상 추가",
-    alias_relay_destination_added: "대상이 추가되었습니다",
-    alias_relay_destination_removed: "대상이 삭제되었습니다",
-    alias_relay_destination_add_failed:
-      "이 대상이 추가되지 않았습니다. 다시 시도하세요.",
-    alias_relay_pgp_key: "PGP 공개 키 (선택 사항)",
-    alias_relay_pgp_key_placeholder: "-----BEGIN PGP PUBLIC KEY BLOCK-----",
-    alias_relay_strip_trackers: "추적기 제거",
-    alias_relay_keep_copy: "이 사서함에 사본 보관",
-    alias_relay_mode_updated: "전송 모드가 업데이트되었습니다",
-    alias_directories_title: "디렉터리",
-    alias_directories_info:
-      "키워드를 선택하면 anything.keyword@astermail.org로 오는 메일이 그 자리에서 새 별칭을 자동 생성합니다 - 앱이 필요 없습니다. 매번 새 주소를 떠올리지 않고도 무언가에 가입하기에 좋습니다.",
-    alias_directories_description:
-      "anything.<key>@astermail.org로 오는 메일이 자동으로 별칭을 생성합니다.",
-    alias_directories_empty: "아직 디렉터리가 없습니다.",
-    alias_directory_key_label: "디렉터리 키",
-    alias_directory_key_placeholder: "shopping",
-    alias_directory_create: "디렉터리 만들기",
-    alias_directory_created: "디렉터리가 생성되었습니다",
-    alias_directory_available: "이 디렉터리는 사용 가능합니다.",
-    alias_directory_not_available: "이 디렉터리는 이미 사용 중입니다.",
-    alias_directory_removed: "디렉터리가 삭제되었습니다",
-    alias_directory_separator_hint:
-      "디렉터리 이름 앞에는 마침표, 슬래시, 더하기 기호, 우물 정 기호를 사용할 수 있습니다.",
-    alias_bulk_enabled: "선택한 별칭이 켜져 있습니다.",
-    alias_bulk_disabled: "선택한 별칭이 꺼져 있습니다.",
-    alias_bulk_update_partial_failed:
-      "별칭 {{total}}개 중 {{count}}개를 업데이트하지 못했습니다.",
-    alias_bulk_delete_partial_failed:
-      "별칭 {{total}}개 중 {{count}}개를 삭제하지 못했습니다. 별칭은 만든 지 30일 후에 삭제할 수 있습니다.",
-    alias_directory_create_failed:
-      "이 디렉터리가 생성되지 않았습니다. 다시 시도하세요.",
-    alias_directory_auto_create: "별칭 자동 생성",
-    alias_directory_pattern_hint:
-      "anything.{{ key }}@{{ domain }}로 보내 새 별칭을 만드세요.",
-    alias_directory_color: "색상",
-    alias_directory_updated: "디렉터리가 업데이트되었습니다",
-    alias_feature_locked_directories:
-      "별칭 디렉터리를 사용하려면 요금제를 업그레이드하세요.",
-    alias_feature_locked_rules:
-      "별칭 규칙을 사용하려면 요금제를 업그레이드하세요.",
-    alias_feature_locked_relay:
-      "외부 릴레이를 사용하려면 요금제를 업그레이드하세요.",
-    alias_feature_locked_contacts:
-      "역방향 별칭 연락처를 사용하려면 요금제를 업그레이드하세요.",
-    alias_feature_locked_sender_pinning:
-      "발신자 고정을 사용하려면 요금제를 업그레이드하세요.",
-    requires_plan: "{{plan}} 필요",
-    alias_domain_group_extra: "추가 도메인",
-    alias_domain_requires_plan:
-      "이 도메인은 {{plan}} 플랜 이상에서 사용할 수 있습니다.",
-    alias_feature_locked_view_plans: "요금제 보기",
-    alias_feature_locked_upgrade_plan: "요금제 업그레이드",
-    alias_feature_locked_upgrade_cta: "업그레이드",
-    feature_requires_upgrade:
-      "이 기능을 사용하려면 플랜을 업그레이드해야 합니다.",
-    alias_rule_cancel: "취소",
-    alias_rule_close: "규칙 작성기 닫기",
-    alias_rule_field_label: "필드",
-    alias_rule_operator_label: "조건",
-    alias_rule_value_label: "값",
-    alias_rule_new_title: "새 규칙",
-    alias_rule_edit_title: "규칙 편집",
-    alias_rule_save_changes: "변경 사항 저장",
-    alias_rule_needs_condition: "조건을 하나 이상 추가하세요.",
-    alias_rule_match_all_emails: "모든 이메일 일치",
-    alias_tab_aliases: "별칭",
-    alias_tab_domains: "도메인",
-    alias_tab_directories: "디렉터리",
-    alias_tab_ghost: "고스트 별칭",
-    alias_tab_preferences: "환경설정",
-    alias_search_placeholder: "별칭 검색...",
-    alias_filter_all: "전체",
-    alias_filter_enabled: "사용 설정됨",
-    alias_filter_disabled: "사용 중지됨",
-    alias_bulk_edit: "일괄 편집",
-    alias_bulk_selected: "{{count}}개 선택됨",
-    alias_bulk_enable: "사용 설정",
-    alias_bulk_disable: "사용 중지",
-    alias_bulk_delete: "삭제",
-    alias_bulk_select_all: "전체 선택",
-    alias_format_words: "단어",
-    alias_format_uuid: "UUID",
-    alias_directory_separator: "구분자",
-    alias_export_csv: "CSV 내보내기",
-    alias_export_title: "별칭 내보내기",
-    alias_export_description:
-      "포함할 항목을 선택하세요. 파일은 브라우저에서 생성되며 서버로 전송되지 않습니다.",
-    alias_export_format_csv: "CSV(스프레드시트)",
-    alias_export_format_json: "JSON",
-    alias_export_confirm_description: "다운로드할 내용을 확인하세요.",
-    alias_export_source_aliases: "별칭",
-    alias_export_source_domain_addresses: "사용자 도메인 주소",
-    alias_export_source_directories: "디렉터리",
-    alias_export_source_ghost: "고스트 별칭",
-    alias_export_source_count: "{{count}}개 항목",
-    alias_export_choose_columns: "열 선택({{count}}개 선택됨)",
-    alias_export_hide_columns: "열 숨기기",
-    alias_export_format_label: "파일 형식",
-    alias_export_column_address: "주소",
-    alias_export_column_display_name: "표시 이름",
-    alias_export_column_note: "메모",
-    alias_export_column_websites: "웹사이트",
-    alias_export_column_enabled: "사용",
-    alias_export_column_created_at: "생성일",
-    alias_export_column_directory: "디렉터리",
-    alias_export_column_domain: "도메인",
-    alias_export_column_auto_create: "자동 생성",
-    alias_export_column_color: "색상",
-    alias_export_column_expires_at: "만료일",
-    alias_export_warning_title: "이 파일은 암호화되지 않았습니다",
-    alias_export_warning_body:
-      "파일을 여는 사람은 모든 별칭, 메모, 웹사이트를 읽을 수 있습니다. 비밀번호 관리자나 암호화된 드라이브에 보관하세요.",
-    alias_export_summary: "{{files}}에 걸쳐 항목 {{count}}개.",
-    alias_export_download: "다운로드",
-    alias_export_incomplete:
-      "별칭 {{total}}개 중 {{loaded}}개만 불러왔습니다. 별칭을 다시 불러온 뒤 시도하세요.",
-    alias_export_undecryptable:
-      "별칭 {{count}}개를 복호화하지 못해 포함되지 않았습니다.",
-    alias_export_undecryptable_ghost:
-      "고스트 별칭 {{count}}개를 복호화하지 못해 포함되지 않았습니다.",
-    alias_export_load_failed:
-      "디렉터리 또는 고스트 별칭을 불러오지 못했습니다.",
-    alias_export_failed:
-      "내보내기에 실패했습니다. 아무것도 다운로드되지 않았습니다.",
-    alias_import_csv: "별칭 가져오기",
-    alias_import_progress: "{{total}}개 중 {{current}}개 가져오는 중...",
-    alias_import_done: "별칭 {{count}}개를 가져왔습니다.",
-    alias_import_skipped: "{{skipped}}개 건너뜀 (지원되지 않는 도메인).",
-    alias_import_title: "별칭 가져오기",
-    alias_import_drop_hint:
-      "CSV, 텍스트 목록 또는 JSON 내보내기 파일을 여기에 놓거나 파일을 선택하세요",
-    alias_import_choose_file: "파일 선택",
-    alias_import_preview_title: "미리보기",
-    alias_import_will_import: "가져올 항목",
-    alias_import_already_exists: "이미 존재함",
-    alias_import_unsupported_domain: "지원되지 않는 도메인",
-    alias_import_skip_existing: "기존 항목 건너뛰기",
-    alias_import_update_existing: "사용 중지된 경우 다시 사용 설정",
-    alias_import_confirm: "별칭 {{count}}개 가져오기",
-    alias_import_summary_created: "{{count}}개 가져옴",
-    alias_import_summary_re_enabled: "{{count}}개 다시 사용 설정됨",
-    alias_import_summary_skipped: "{{count}}개 이미 존재함",
-    alias_import_summary_invalid: "{{count}}개 유효하지 않음",
-    alias_import_summary_unselected: "{{count}}개 선택 안 됨",
-    alias_import_summary_failed: "{{count}}개 실패",
-    alias_import_failed_hint:
-      "주소가 이미 사용 중이거나(다른 Aster Mail 계정 포함), 이전에 사용된 적이 있거나, 요금제의 별칭 한도에 도달한 경우에는 가져올 수 없습니다.",
-    alias_import_error_no_aliases:
-      "이 파일에서 가져올 수 있는 별칭을 찾을 수 없습니다.",
-    alias_import_protonpass_encrypted_error:
-      "이 Proton Pass 내보내기는 암호화되어 있습니다. Proton Pass에서 '암호화 없이 내보내기'를 사용한 후 다시 가져오세요.",
-    alias_import_target_domain: "가져올 대상",
-    alias_import_invalid: "유효하지 않음",
-    alias_import_col_address: "주소",
-    alias_import_col_status: "상태",
-    alias_pref_section: "환경설정",
-    alias_pref_default_domain: "기본 도메인",
-    alias_pref_default_domain_desc: "새 별칭을 만들 때 사용되는 도메인입니다.",
-    alias_pref_sender_format: "발신자 표시 형식",
-    alias_pref_sender_format_desc:
-      "메일이 별칭으로 전달될 때 발신자 이름이 표시되는 방식입니다.",
-    alias_pref_sender_via: "이름 via 이메일",
-    alias_pref_sender_at: "이름 - 이메일 at 도메인",
-    alias_pref_readable_reverse: "역방향 별칭에 발신자 포함",
-    alias_pref_readable_reverse_desc:
-      "새 역방향 별칭은 발신자의 주소를 사용하므로 누가 이메일을 보내는지 한눈에 알 수 있습니다.",
-    alias_pref_always_expand: "항상 별칭 세부 정보 표시",
-    alias_pref_always_expand_desc:
-      "톱니바퀴 아이콘 뒤에 숨기는 대신 전체 별칭 설정 패널을 기본으로 표시합니다.",
-    alias_pref_unsubscribe_action: "수신 거부 버튼 동작",
-    alias_pref_unsubscribe_action_desc:
-      "전달된 이메일에서 수신 거부 버튼을 클릭할 때 발생하는 동작입니다.",
-    alias_pref_unsubscribe_preserve: "원래 정책 사용",
-    alias_pref_unsubscribe_disable_alias: "별칭 사용 중지",
-    alias_pref_unsubscribe_block_contact: "발신자 차단",
-    alias_pref_disabled_response: "차단된 메일에 대한 응답",
-    alias_pref_disabled_response_desc:
-      "메일이 자동으로 삭제될 때 발신자에게 표시되는 내용입니다.",
-    alias_pref_disabled_ignore: "조용히 무시",
-    alias_pref_disabled_reject: "거부 (반송)",
-    alias_pref_delete_action: "별칭을 삭제할 때",
-    alias_pref_delete_action_desc:
-      "삭제된 별칭을 휴지통으로 보낼지(30일간 복구 가능) 즉시 삭제할지 선택하세요.",
-    alias_pref_sender_format_info:
-      "전달된 이메일에서 발신자 이름이 표시되는 방식입니다.",
-    alias_pref_readable_reverse_info:
-      "켜면 역방향 별칭 주소에 발신자의 이메일이 포함되어 누가 보냈는지 한눈에 알 수 있습니다.",
-    alias_pref_always_expand_info:
-      "각 별칭의 전체 설정 패널을 톱니바퀴 아이콘 뒤에 숨기지 않고 자동으로 표시합니다.",
-    alias_pref_unsubscribe_action_info:
-      "전달된 이메일에서 구독 취소 버튼을 클릭할 때 일어나는 동작입니다.",
-    alias_pref_disabled_response_info:
-      "발신자가 비활성화된 별칭이나 차단된 연락처에 메일을 보낼 때 보게 되는 내용입니다.",
-    alias_pref_delete_action_info:
-      "휴지통으로 이동하면 삭제된 별칭을 30일간 복구할 수 있습니다. 즉시 삭제하면 영구히 제거됩니다.",
-    alias_pref_delete_trash: "휴지통으로 이동",
-    alias_pref_delete_immediate: "즉시 삭제",
-    alias_activity_title: "활동 (지난 14일)",
-    alias_activity_received: "{{count}}건 수신",
-    alias_activity_forwarded: "{{count}}건 전달",
-    alias_activity_blocked: "{{count}}건 차단",
-    alias_activity_empty: "아직 활동 없음",
-    alias_transfer: "별칭 이전",
-    alias_transfer_title: "별칭 이전",
-    alias_transfer_warning: "이전하면 이 별칭에 더 이상 접근할 수 없습니다.",
-    alias_transfer_recipient_label: "받는 사람 이메일",
-    alias_transfer_recipient_placeholder: "user@astermail.org",
-    alias_transfer_confirm: "이전",
-    alias_transfer_success: "별칭이 성공적으로 이전되었습니다.",
-    low_network_mode_section_title: "성능",
-    low_network_mode_label: "저속 네트워크 모드",
-    low_network_mode_description:
-      "프로필 사진, 파비콘, 외부 이미지, 이메일 미리 불러오기를 건너뜁니다. 모든 이메일이 일반 텍스트로 표시됩니다. 느리거나 데이터 제한이 있는 연결에서 유용합니다.",
-    low_network_mode_active_banner: "저속 네트워크 모드 활성화됨",
-    info_low_network_mode_title: "저속 네트워크 모드는 무엇을 하나요?",
-    info_low_network_mode_description:
-      "느리거나 데이터 제한이 있는 연결에서 Aster를 사용할 수 있도록 모든 비필수 네트워크 요청을 차단합니다. 프로필 사진, 발신자 로고, 도메인 파비콘, 이메일 내 외부 이미지, 이메일 미리 불러오기, 사용자 지정 글꼴, 첨부 파일 미리보기, 알림 소리를 비활성화합니다. 모든 이메일이 일반 텍스트로 렌더링됩니다. 이메일 스레드는 메시지 4개로 제한됩니다. 2G 또는 데이터 절약 연결에서 자동으로 활성화됩니다. URL에 ?low_bandwidth=1을 사용하여 활성화할 수도 있습니다.",
     fam_org_tab_overview: "개요",
     fam_org_tab_members: "구성원",
+    fam_kids_tab: "자녀",
+    fam_kids_title: "자녀용 예약 주소",
+    fam_kids_subtitle:
+      "지금 자녀용 주소를 확보해 두고, 나중에 자녀가 직접 비밀번호를 만들어 설정을 마치게 하세요.",
+    fam_kids_seats_used: "가족 좌석 {{max}}개 중 {{used}}개 사용 중",
+    fam_kids_reserve_btn: "주소 예약하기",
+    fam_kids_seats_full:
+      "가족 그룹이 가득 찼습니다. 다른 주소를 예약하려면 좌석을 비우세요.",
+    fam_kids_empty: "아직 예약된 주소가 없습니다.",
+    fam_kids_username_label: "주소",
+    fam_kids_username_ph: "자녀의 사용자 이름",
+    fam_kids_info_title: "예약한 자녀 주소",
+    fam_kids_info_desc:
+      "주소는 자녀를 위해 확보되며 다른 사람은 사용할 수 없습니다. 나중에 자녀(또는 보호자)가 비공개 비밀번호로 설정을 마치면, 가족에 자동으로 참여하는 실제 제로 액세스 계정이 만들어집니다.",
+    fam_kids_nickname_label: "별명(선택)",
+    fam_kids_nickname_ph: "예: 민준",
+    fam_kids_storage_label: "이 주소의 저장 공간",
+    fam_kids_checking: "사용 가능 여부 확인 중...",
+    fam_kids_available: "사용 가능",
+    fam_kids_taken: "이미 사용 중",
+    fam_kids_reserved_taken: "이미 예약됨",
+    fam_kids_invalid: "올바른 사용자 이름이 아닙니다",
+    fam_kids_consent_label:
+      "저는 이 아동의 부모 또는 법정 대리인이며 계정 생성에 동의합니다.",
+    fam_kids_consent_required: "계속하려면 보호자 동의를 확인하세요.",
+    fam_kids_link_hint:
+      "이 링크가 있으면 누구나 이 주소를 설정할 수 있습니다. 자녀에게만 공유하고, 유출되면 새로 만드세요.",
+    fam_kids_create: "예약",
+    fam_kids_creating: "예약하는 중...",
+    fam_kids_cancel: "취소",
+    fam_kids_created: "주소를 예약했습니다 · 링크를 복사했습니다",
+    fam_kids_address_reserved: "주소를 예약했습니다",
+    fam_kids_create_failed: "해당 주소를 예약하지 못했습니다",
+    fam_kids_copy_link: "설정 링크 복사",
+    fam_kids_link_copied: "설정 링크를 복사했습니다",
+    fam_kids_regenerate: "링크 다시 만들기",
+    fam_kids_regenerated: "새 링크를 만들었습니다",
+    fam_kids_setup_now: "지금 설정",
+    fam_kids_release: "해제",
+    fam_kids_released: "예약을 해제했습니다",
+    fam_kids_release_confirm:
+      "이 예약 주소를 해제할까요? 다시 누구나 사용할 수 있게 됩니다.",
+    fam_kids_status_reserved: "예약됨",
+    fam_kids_status_claimed: "활성",
+    fam_kids_claimed_active: "계정을 설정하고 가족에 참여했습니다",
+    fam_kids_load_failed: "예약을 불러오지 못했습니다",
+    fam_kids_claim_setup_for: "{{address}} 설정 중",
+    fam_kids_claim_intro: "비밀번호를 정해 이 가족 주소 설정을 마치세요.",
+    fam_kids_claim_invalid_title: "이 링크는 더 이상 유효하지 않습니다",
+    fam_kids_claim_invalid_body:
+      "이 링크는 만료되었거나 이미 사용되었거나 취소되었습니다. 가족 관리자에게 새 링크를 요청하세요.",
+    fam_kids_claim_signed_in_title: "다른 계정에 로그인되어 있습니다",
+    fam_kids_claim_signed_in_body:
+      "이 링크는 새 자녀 계정을 설정합니다. 시크릿 창에서 열거나 링크를 복사해 자녀 기기에서 사용하세요.",
+    fam_kids_release_modal_title: "이 주소를 해제할까요?",
+    fam_kids_release_modal_body:
+      "{{address}}는 누구나 등록할 수 있게 됩니다. 되돌릴 수 없습니다.",
+    fam_kids_release_btn: "해제",
     fam_org_tab_groups: "그룹",
     fam_org_tab_activity: "활동",
     fam_org_tab_filters: "필터",
@@ -3215,7 +4078,6 @@ export const ko = {
     fam_org_tab_retention: "데이터 보존",
     fam_org_groups_name_placeholder: "그룹 이름",
     fam_org_groups_prefix_placeholder: "접두사",
-    fam_org_groups_domain_placeholder: "도메인 선택",
     fam_org_groups_create: "만들기",
     fam_org_groups_info_title: "조직 그룹",
     fam_org_groups_info_desc:
@@ -3237,6 +4099,7 @@ export const ko = {
     fam_org_groups_add_someone: "구성원 추가",
     fam_org_groups_remove: "제거",
     fam_org_groups_remove_from_group: "그룹에서 제거",
+    fam_org_groups_domain_placeholder: "도메인 선택",
     fam_org_groups_select_member: "구성원 선택...",
     fam_org_groups_add: "추가",
     fam_org_groups_cancel: "취소",
@@ -3263,6 +4126,8 @@ export const ko = {
     fam_org_event_admin_transferred: "관리자 이전",
     fam_org_event_group_created: "그룹 생성됨",
     fam_org_event_group_deleted: "그룹 삭제됨",
+    fam_org_event_group_member_added: "그룹 구성원 추가됨",
+    fam_org_event_group_member_removed: "그룹 구성원 제거됨",
     fam_org_event_filter_created: "필터 생성됨",
     fam_org_event_domain_shared: "도메인 공유됨",
     fam_org_event_retention_updated: "보존 정책 업데이트됨",
@@ -3271,6 +4136,42 @@ export const ko = {
     fam_org_event_invite_revoked: "초대 취소됨",
     fam_org_event_storage_updated: "저장 용량 업데이트됨",
     fam_org_event_security_notify_sent: "2FA 알림 전송됨",
+    fam_org_event_address_reserved: "주소 예약됨",
+    fam_org_event_reservation_released: "예약 해제됨",
+    fam_org_event_shared_mailbox_created: "공유 사서함 생성됨",
+    fam_org_event_shared_mailbox_deleted: "공유 사서함 삭제됨",
+    fam_org_event_shared_mailbox_grant_added: "공유 사서함 접근 권한 부여됨",
+    fam_org_event_shared_mailbox_grant_revoked: "공유 사서함 접근 권한 해제됨",
+    fam_org_event_shared_mailbox_rotated: "공유 사서함 키 교체됨",
+    fam_org_event_consent_request_created: "동의 요청됨",
+    fam_org_event_consent_declined: "동의 거절됨",
+    fam_org_event_consent_all_accepted: "동의 완료됨",
+    fam_org_activity_address_reserved:
+      "{{actor}}님이 자녀용 주소를 예약했습니다",
+    fam_org_activity_reservation_released:
+      "{{actor}}님이 예약 주소를 해제했습니다",
+    fam_org_activity_shared_mailbox_created:
+      "{{actor}}님이 공유 사서함을 만들었습니다",
+    fam_org_activity_shared_mailbox_deleted:
+      "{{actor}}님이 공유 사서함을 삭제했습니다",
+    fam_org_activity_shared_mailbox_grant_added:
+      "{{actor}}님이 공유 사서함 접근 권한을 부여했습니다",
+    fam_org_activity_shared_mailbox_grant_revoked:
+      "{{actor}}님이 공유 사서함 접근 권한을 해제했습니다",
+    fam_org_activity_shared_mailbox_rotated:
+      "{{actor}}님이 공유 사서함 키를 교체했습니다",
+    fam_org_activity_group_member_added:
+      "{{actor}}님이 {{target}}님을 그룹에 추가했습니다",
+    fam_org_activity_group_member_added_generic:
+      "{{actor}}님이 그룹에 구성원을 추가했습니다",
+    fam_org_activity_group_member_removed:
+      "{{actor}}님이 {{target}}님을 그룹에서 제외했습니다",
+    fam_org_activity_group_member_removed_generic:
+      "{{actor}}님이 그룹에서 구성원을 제외했습니다",
+    fam_org_activity_consent_request_created:
+      "{{actor}}님이 동의를 요청했습니다",
+    fam_org_activity_consent_declined: "{{actor}}님이 동의 요청을 거절했습니다",
+    fam_org_activity_consent_all_accepted: "모두가 동의 요청을 수락했습니다",
     fam_org_activity_someone: "누군가",
     fam_org_activity_member_joined: "{{target}}님이 가족에 참여했습니다",
     fam_org_activity_member_joined_generic: "구성원이 참여했습니다",
@@ -3309,8 +4210,8 @@ export const ko = {
       "{{actor}}님이 저장 용량을 업데이트했습니다",
     fam_org_activity_events: "이벤트 {{count}}개",
     fam_org_activity_events_plural: "이벤트 {{count}}개",
-    fam_org_activity_search_placeholder: "활동 검색...",
     fam_org_activity_all_events: "모든 이벤트",
+    fam_org_activity_search_placeholder: "활동 검색...",
     fam_org_activity_empty_title: "아직 활동이 없습니다",
     fam_org_activity_empty_desc:
       "구성원 참여, 보안 변경, 관리 작업이 여기에 표시됩니다.",
@@ -3444,7 +4345,19 @@ export const ko = {
       "이 시간만큼 활동이 없으면 구성원을 자동으로 로그아웃하여 다시 로그인하도록 합니다. 시간 초과를 사용하지 않으려면 비워 두세요.",
     fam_org_sec_never: "안 함",
     fam_org_sec_hours: "시간",
+    fam_org_sec_member_notice:
+      "이 보안 규칙은 플랜 소유자가 설정하며 귀하의 계정에 적용됩니다.",
     fam_org_sec_saving: "저장 중...",
+    fam_org_sec_saved: "보안 설정이 업데이트되었습니다",
+    fam_org_sec_unsaved: "저장되지 않은 변경 사항이 있습니다",
+    fam_org_sec_discard: "취소",
+    fam_org_sec_apply: "변경 사항 적용",
+    fam_org_sec_confirm_title: "보안 설정을 적용하시겠습니까?",
+    fam_org_sec_confirm_desc: "이 변경 사항은 모든 구성원에게 즉시 적용됩니다.",
+    fam_org_sec_confirm_on: "켜기",
+    fam_org_sec_confirm_off: "끄기",
+    fam_org_sec_confirm_cancel: "취소",
+    fam_org_sec_confirm_apply: "적용",
     fam_org_sec_loading: "불러오는 중...",
     fam_org_sec_compliance: "구성원 준수 현황",
     fam_org_sec_2fa_badge: "2FA",
@@ -3498,6 +4411,10 @@ export const ko = {
     fam_consent_title: "구성원 동의 필요",
     fam_consent_body:
       "이 변경 사항은 모든 가족 구성원의 데이터에 영향을 미칩니다. {{count}}명의 구성원에게 동의 요청이 전송됩니다. 모든 구성원이 수락한 후에만 변경 사항이 적용됩니다.",
+    fam_consent_body_other:
+      "이 변경은 모든 가족 구성원의 데이터에 영향을 줍니다. 구성원 {{count}}명에게 동의 요청이 전송됩니다. 모든 구성원이 수락해야 변경이 적용됩니다.",
+    fam_consent_body_one:
+      "이 변경은 모든 가족 구성원의 데이터에 영향을 줍니다. 구성원 {{count}}명에게 동의 요청이 전송됩니다. 모든 구성원이 수락해야 변경이 적용됩니다.",
     fam_consent_cancel: "취소",
     fam_consent_send: "동의 요청 전송",
     fam_consent_sent_toast: "모든 구성원에게 동의 요청이 전송되었습니다",
@@ -3524,6 +4441,18 @@ export const ko = {
     fam_org_member_no_2fa: "2FA 없음",
     fam_org_member_last_seen: "마지막 접속 {{time}}",
     fam_org_member_pool_remaining: "풀에 {{count}} GB 남음",
+    fam_org_invite_pool_title: "가족 저장공간 풀",
+    fam_org_invite_alloc: "할당됨",
+    fam_org_invite_this_member: "이 구성원",
+    fam_org_invite_available: "사용 가능",
+    fam_org_invite_over: "풀 한도 초과",
+    fam_org_action_failed: "문제가 발생했습니다. 다시 시도해 주세요.",
+    fam_org_invite_exists: "이 이메일 주소로 보낸 초대가 이미 대기 중입니다.",
+    fam_org_captcha_required: "초대를 보내려면 캡차를 완료하세요.",
+    fam_org_invite_summary:
+      "이 구성원에게 {{member}}가 할당됩니다. {{pool}} 가족 풀 중 {{free}}가 다른 구성원을 위해 남습니다.",
+    fam_org_invite_summary_over:
+      "{{member}}는 가족 풀 용량을 초과합니다. {{avail}}만 사용할 수 있습니다. 더 작은 값을 선택하세요.",
     fam_org_time_never_seen: "접속 기록 없음",
     fam_org_time_just_now: "방금 전",
     fam_org_time_minutes: "{{count}}분 전",
@@ -3559,6 +4488,9 @@ export const ko = {
       "구성원 {{members}}명, 초대 {{invites}}건, 예약 주소 {{reserved}}건",
     fam_org_setting_up: "가족 요금제를 설정하는 중...",
     fam_org_refresh: "새로 고침",
+    fam_org_left_title: "가족 요금제에서 나갔습니다",
+    fam_org_left_desc:
+      "계정은 계속 활성 상태입니다. 새 초대를 받으면 언제든 다시 참여할 수 있습니다.",
     fam_org_checklist_title: "가족 요금제 시작하기",
     fam_org_checklist_subscribe: "가족 요금제 구독하기",
     fam_org_checklist_invite: "첫 구성원 초대하기",
@@ -3681,853 +4613,19 @@ export const ko = {
     fam_org_invite_revoked_toast: "초대가 취소되었습니다",
     fam_org_member_removed_toast: "구성원이 제거되었습니다",
     fam_org_admin_transferred_toast: "관리자 권한이 이전되었습니다",
-    title: "설정",
-    account_recovery_title: "계정 복구",
-    account_recovery_desc:
-      "비밀번호를 잊었을 때 계정에 다시 들어가고 암호화된 데이터를 잠금 해제할 수 있는 방법입니다.",
-    recovery_status_protected: "전체 복원 보호됨",
-    recovery_status_protected_desc:
-      "데이터 복구 수단이 있습니다. 비밀번호를 잊어도 암호화된 메일을 잃지 않습니다.",
-    recovery_status_at_risk: "위험: 오프라인 복구 수단 없음",
-    recovery_status_at_risk_desc:
-      "복구 코드가 없으면, 비밀번호를 잊는 순간 암호화된 메일이 영구적으로 잠깁니다.",
-    recovery_codes_row: "복구 코드",
-    recovery_codes_row_desc:
-      "계정과 암호화된 모든 데이터를 복구하는 일회용 코드입니다.",
-    recovery_codes_generate: "코드 받기",
-    recovery_codes_regenerate: "새 코드 받기",
-    recovery_codes_regenerate_warning:
-      "새 코드를 받으면 현재 코드는 바로 사용할 수 없습니다.",
-    recovery_codes_show: "코드 보기",
-    recovery_codes_get_new_title: "새 복구 코드를 받으시겠습니까?",
-    recovery_codes_confirm_title: "본인 확인",
-    recovery_codes_confirm_desc: "복구 코드를 보려면 비밀번호를 입력하세요.",
-    recovery_codes_title: "복구 코드",
-    recovery_codes_status:
-      "{{date}}에 생성됨. {{total}}개 중 {{remaining}}개 남음.",
-    recovery_codes_low:
-      "복구 코드가 얼마 남지 않았습니다. 계정이 잠기지 않도록 새 코드를 받으세요.",
-    recovery_codes_used: "사용됨",
-    recovery_codes_unavailable:
-      "이 기기에는 코드가 저장되어 있지 않습니다. 보려면 새 코드를 받으세요.",
-    recovery_method_active: "활성",
-    recovery_method_not_set: "설정 안 됨",
-    recovery_codes_saved_confirm:
-      "닫기 전에 새 코드를 저장하세요. 한 번만 표시됩니다.",
-    recovery_codes_saved_checkbox: "복구 코드를 안전한 곳에 저장했습니다.",
-    recovery_codes_save_failed:
-      "복구 코드를 서버에 저장하지 못했습니다. 다시 시도하세요.",
-    legacy_phrase_row: "복구 문구 (기존)",
-    legacy_phrase_row_desc:
-      "기존 복구 문구는 계속 유효합니다. 이제는 복구 코드를 사용합니다.",
-    recovery_email_row_moved_hint:
-      "복구 이메일 설정은 보안 > 계정 복구로 이동했습니다",
-    phrase_wrap_save_failed:
-      "복구 문구를 서버에 저장하지 못했습니다. 다시 시도하세요.",
-    general: "일반",
-    account: "계정",
-    appearance: "외관",
-    security: "보안",
-    trusted_devices: "신뢰할 수 있는 기기",
-    trusted_devices_description:
-      "계정에 페어링된 데스크톱 및 모바일 앱입니다. 기기를 취소하면 로그아웃되고 로컬 볼트 키가 삭제됩니다.",
-    trusted_devices_empty: "아직 페어링된 기기가 없습니다.",
-    trusted_devices_revoke: "취소",
-    trusted_devices_never: "없음",
-    trusted_devices_created: "페어링됨",
-    trusted_devices_last_seen: "마지막 확인",
-    trusted_devices_revoke_confirm: "{{ name }}을(를) 취소하시겠습니까?",
-    trusted_devices_revoke_all: "모두 취소",
-    trusted_devices_revoke_all_confirm: "모든 기기를 취소하시겠습니까?",
-    trusted_devices_revoked_all_toast: "모든 기기가 해지되었습니다",
-    bridge: "Bridge",
-    bridge_description: "Aster를 모든 IMAP 또는 SMTP 메일 앱에 연결하세요",
-    bridge_download_windows: "Windows용 다운로드",
-    bridge_download_msi: "MSI",
-    bridge_app_name: "Aster Bridge",
-    bridge_windows_name: "Windows",
-    bridge_windows_desc:
-      "설치 프로그램을 내려받아 Windows 컴퓨터에서 Aster Bridge를 실행하세요.",
-    bridge_linux_name: "Linux",
-    bridge_linux_desc:
-      "주요 배포판을 위한 AppImage, .deb, .rpm 패키지를 제공합니다.",
-    bridge_linux_cta: "AppImage 다운로드",
-    bridge_linux_deb_link: ".deb",
-    bridge_linux_rpm_link: ".rpm",
-    bridge_linux_pacman_link: "Arch Linux",
-    bridge_linux_appimage_arm64_link: "AppImage",
-    bridge_linux_deb_arm64_link: ".deb",
-    bridge_linux_rpm_arm64_link: ".rpm",
-    bridge_other_formats: "기타 형식",
-    bridge_arch_x64: "x86-64",
-    bridge_arch_arm64: "ARM64",
-    bridge_format_msi_desc: "그룹 정책으로 관리하는 설치용",
-    bridge_format_appimage_desc: "대부분의 배포판에서 실행됩니다",
-    bridge_format_deb_desc: "Debian, Ubuntu 및 파생 배포판",
-    bridge_format_rpm_desc: "Fedora, RHEL, openSUSE",
-    bridge_format_pacman_desc: "Arch Linux 및 파생 배포판",
-    bridge_download_started: "다운로드를 시작했습니다",
-    bridge_download_failed: "다운로드를 시작하지 못했습니다. 다시 시도하세요.",
-    bridge_support_help_desc: "설정 가이드와 자주 묻는 질문에 대한 답변",
-    bridge_support_discord_desc: "팀과 다른 Aster 사용자에게 질문하세요",
-    bridge_support_reddit_desc: "공지를 확인하고 토론에 참여하세요",
-    bridge_support_github_desc: "소스 코드를 확인하고 문제를 신고하세요",
-    bridge_all_platforms: "모든 플랫폼",
-    bridge_upgrade_benefit_clients:
-      "Apple Mail, Thunderbird, Outlook에서 사용할 수 있습니다",
-    bridge_upgrade_benefit_local:
-      "로컬에서 실행되므로 메일이 암호화된 상태로 유지됩니다",
-    bridge_upgrade_benefit_platforms:
-      "Windows, macOS, Linux에서 사용할 수 있습니다",
-    bridge_upgrade_benefit_cli: "서버용 명령줄 버전이 포함됩니다",
-    bridge_cli_download: "다운로드",
-    bridge_cli_install_hint:
-      "사용 중인 플랫폼용 아카이브를 다운로드하고 압축을 푼 다음 바이너리를 PATH로 옮깁니다.",
-    bridge_cli_install_hint_windows:
-      "아카이브를 다운로드하고 압축을 푼 다음 폴더를 PATH에 추가합니다.",
-    bridge_cli_copy_command: "설치 명령 복사",
-    bridge_cli_docs_link: "명령줄 가이드 읽기",
-    bridge_cli_name: "명령줄",
-    bridge_cli_desc:
-      "창 없이 동일한 서버를 실행합니다. 서버에서도 SSH로도 사용할 수 있습니다.",
-    bridge_cli_windows_link: "Windows",
-    bridge_cli_macos_link: "macOS",
-    bridge_cli_linux_link: "Linux (x86-64)",
-    bridge_cli_linux_arm64_link: "Linux (ARM64)",
-    bridge_macos_name: "macOS",
-    bridge_macos_desc:
-      "Apple 실리콘과 Intel Mac에서 모두 쓸 수 있는 유니버설 DMG를 내려받으세요.",
-    bridge_macos_cta: "macOS용 다운로드",
-    bridge_coming_soon: "곧 제공",
-    bridge_info_link: "자세히 알아보기",
-    bridge_popover_description:
-      "데스크톱에서 실행되는 경량 로컬 프록시. 메일함을 복호화하여 표준 IMAP과 SMTP로 제공하므로 모든 메일 클라이언트가 연결할 수 있습니다.",
-    bridge_installations: "연결된 설치",
-    bridge_installations_description:
-      "각 항목은 계정에 연결된 Bridge 앱입니다. 취소하면 해당 설치를 사용하는 모든 메일 클라이언트 연결이 끊깁니다.",
-    bridge_installations_empty: "연결된 Bridge 설치가 없습니다.",
-    bridge_revoke_title: "설치를 취소하시겠습니까?",
-    bridge_revoke_message:
-      "{{ name }}와 이를 사용하는 모든 메일 클라이언트가 연결 해제됩니다. Bridge를 다시 연결하면 재연결할 수 있습니다.",
-    bridge_revoke_all_message:
-      "모든 Bridge 설치와 이를 사용하는 메일 클라이언트가 연결 해제됩니다.",
-    bridge_active_now: "현재 활성 중",
-    bridge_support_title: "도움이 필요하신가요?",
-    bridge_support_description:
-      "메일 클라이언트로 Aster Bridge를 설정하는 데 도움을 받으세요.",
-    bridge_support_help: "도움말 센터",
-    bridge_support_discord: "Discord 커뮤니티",
-    bridge_support_x: "X에서 팔로우",
-    bridge_support_github: "GitHub",
-    bridge_support_reddit: "Reddit",
-    desktop_bridge_title: "데스크톱 메일 클라이언트",
-    desktop_bridge_description:
-      "Thunderbird, Apple Mail, Outlook 또는 IMAP/JMAP 클라이언트와 함께 Aster를 사용하세요. Aster Bridge가 로컬에서 실행되어 복호화된 메일함을 클라이언트에 제공합니다.",
-    desktop_bridge_set_up: "{{ client }} 설정",
-    desktop_bridge_install_hint:
-      "Aster Bridge가 설치되어 실행 중이어야 합니다. 설정 > Bridge에서 다운로드하세요.",
-    desktop_bridge_not_opened:
-      "Aster Bridge가 열리지 않았습니다. 설치되어 실행 중인지 확인하거나 설정 > Bridge에서 다운로드하세요.",
-    desktop_bridge_opening: "Aster Bridge를 여는 중...",
-    desktop_bridge_upgrade_title: "좋아하는 메일 클라이언트 사용",
-    desktop_bridge_upgrade_description:
-      "Aster Bridge를 통해 Apple Mail, Thunderbird 또는 Outlook을 Aster에 연결하세요. Star 이상 플랜에서 이용 가능합니다.",
-    desktop_bridge_upgrade_cta: "Star로 업그레이드",
-    security_description: "개인정보 보호 및 보안 환경설정",
-    notifications: "알림",
-    notifications_denied_help:
-      "브라우저가 알림을 차단하고 있습니다. 브라우저의 사이트 설정에서 켜세요.",
-    preferences: "환경설정",
-    compose: "작성",
-    templates: "템플릿",
-    feedback: "피드백",
-    feedback_description: "개선할 수 있는 방법을 알려주세요",
-    language: "언어",
-    language_description: "선호하는 언어를 선택하세요",
-    theme: "테마",
-    theme_description: "선호하는 색상 구성을 선택하세요",
-    theme_light: "라이트",
-    theme_dark: "다크",
-    theme_system: "시스템",
-    color_theme: "색상 테마",
-    color_theme_description: "앱에 사용할 사전 설정 색상 팔레트를 선택하세요",
-    color_theme_default: "기본값",
-    color_theme_purple: "퍼플",
-    color_theme_green: "그린",
-    color_theme_rose: "로즈",
-    color_theme_orange: "오렌지",
-    color_theme_teal: "틸",
-    color_theme_indigo: "인디고",
-    color_theme_amber: "앰버",
-    color_theme_cyan: "시안",
-    color_theme_slate: "슬레이트",
-    color_theme_aster_blue: "Aster Blue",
-    color_theme_lime: "라임",
-    color_theme_fuchsia: "푸크시아",
-    custom_theme_title: "커스텀 테마",
-    custom_theme_description:
-      "하나의 색상으로 나만의 색상 팔레트를 만들어 보세요. 기기에서 안전하게 생성됩니다",
-    custom_theme_colors_title: "테마 색상",
-    custom_theme_color_label: "기본 색상",
-    language_format_title: "언어 및 형식",
-    custom_theme_active: "현재 적용됨",
-    custom_theme_inactive: "색상을 선택하여 커스텀 테마를 적용하세요",
-    custom_theme_role_accent: "강조색",
-    custom_theme_role_accent_hover: "강조색(호버)",
-    custom_theme_role_background: "배경",
-    custom_theme_role_background_secondary: "배경(보조)",
-    custom_theme_role_text: "텍스트",
-    custom_theme_role_text_secondary: "텍스트(보조)",
-    custom_theme_role_border: "테두리",
-    custom_theme_reset_role: "자동으로 재설정",
-    custom_theme_reset_all: "모두 자동으로 재설정",
-    font_choice_title: "글꼴",
-    font_choice_description: "앱 전체에서 사용할 글꼴을 선택하세요",
-    font_option_default: "Aster 기본 글꼴",
-    font_option_system: "시스템 UI",
-    email_font_choice_title: "메일 글꼴",
-    email_font_choice_description: "메일을 읽을 때 사용하는 글꼴",
-    email_font_option_match_app: "앱과 동일",
-    email_address: "이메일 주소",
-    email_address_description: "기본 이메일 주소",
-    display_name: "표시 이름",
-    display_name_description: "수신자에게 표시되는 이름",
-    signature: "서명",
-    signature_description: "이메일 서명 설정",
-    signature_disabled: "비활성화됨",
-    signature_enabled: "활성화됨",
-    signature_custom: "사용자 정의",
-    custom_signature: "사용자 정의 서명",
-    time_zone: "시간대",
-    time_zone_description:
-      "모든 기기에서 이메일 시간을 표시하는 데 사용할 시간대",
-    time_zone_description_calendar:
-      "모든 기기에서 일정 시간을 표시하는 데 사용할 시간대",
-    time_zone_auto: "자동 (기기 시간대)",
-    time_zone_search_placeholder: "도시 또는 지역 검색",
-    time_zone_no_results: "일치하는 표준 시간대가 없습니다",
-    time_zone_show_all: "모든 표준 시간대 표시",
-    date_format: "날짜 형식",
-    date_format_description: "날짜 표시 방식",
-    density: "밀도",
-    density_description: "항목 간격 조정",
-    density_comfortable: "편안함",
-    density_compact: "컴팩트",
-    auto_save_drafts: "자동 저장 임시 편지함",
-    auto_save_drafts_description: "작성 중 자동으로 임시 저장합니다",
-    desktop_notifications: "데스크톱 알림",
-    desktop_notifications_description: "새 이메일에 대한 알림을 받습니다",
-    email_notifications: "이메일 알림",
-    email_notifications_description: "이메일 요약을 받습니다",
-    sound: "소리",
-    sound_description: "새 이메일에 대해 소리를 재생합니다",
-    two_factor_auth: "이중 인증",
-    two_factor_auth_description: "추가 보안 계층을 추가합니다",
-    encryption_keys: "암호화 키",
-    encryption_keys_description: "암호화 키는 메모리에 안전하게 저장됩니다",
-    end_to_end_encryption: "종단간 암호화",
-    always_on: "항상 켜짐",
-    your_encryption_key: "내 OpenPGP 키",
-    key_fingerprint: "확인 코드",
-    info_fingerprint_title: "이 코드는 무엇인가요?",
-    info_fingerprint_description:
-      "암호화 키로 만들어진 짧은 코드입니다. 메일을 주고받는 상대방이 이 코드를 자신의 코드와 비교했을 때 일치하면, 두 사람 모두 메시지가 비공개이며 조작되지 않았음을 확신할 수 있습니다.",
-    copy_fingerprint: "확인 코드 복사",
-    copy_public_key: "공개 키 복사",
-    view_public_key: "공개 키 보기",
-    failed_download_codes:
-      "복구 코드를 다운로드할 수 없습니다. 다시 시도해 주세요.",
-    export_keys: "키 및 복구 코드 내보내기",
-    recovery_codes: "복구 코드",
-    changes_saved_automatically: "변경 사항이 자동으로 저장됩니다",
-    reset: "초기화",
-    behavior: "동작",
-    behavior_description: "앱 동작 방식을 맞춤 설정합니다",
-    developer: "개발자",
-    developer_description: "개발 도구 및 디버깅 정보",
-    updates: "업데이트",
-    updates_description: "앱 업데이트를 확인하고 자동 업데이트를 설정합니다",
-    updates_check_now: "업데이트 확인",
-    updates_checking: "업데이트 확인 중...",
-    updates_up_to_date: "최신 버전을 사용 중입니다",
-    updates_check_failed:
-      "업데이트를 확인하지 못했습니다. 잠시 후에 다시 시도하세요.",
-    updates_install_failed:
-      "업데이트가 설치되지 않았습니다. 다시 시도하거나 astermail.org/download에서 최신 버전을 다운로드하세요.",
-    updates_available: "업데이트 가능: {{version}}",
-    updates_current_version: "현재 버전: {{version}}",
-    updates_install_and_restart: "설치 후 재시작",
-    updates_installing: "업데이트 다운로드 중... {{percent}}%",
-    updates_downloading: "업데이트 다운로드 중...",
-    updates_last_checked: "마지막 확인: {{when}}",
-    updates_never_checked: "확인한 적 없음",
-    updates_auto_label: "업데이트 자동 확인",
-    updates_auto_description:
-      "Aster Calendar이 새 버전을 찾아 설치할 수 있을 때 알려줍니다.",
-    updates_release_notes: "릴리스 노트",
-    updates_banner_title: "Aster Calendar {{version}}을 사용할 수 있습니다",
-    updates_banner_action: "지금 설치",
-    updates_unsupported: "업데이트는 운영 체제 또는 브라우저에서 관리합니다",
-    updates_dismiss: "나중에",
-    billing: "결제",
-    billing_description: "구독 및 결제 방법을 관리합니다",
-    undo_send: "보내기 취소",
-    undo_send_description: "취소 기능을 위한 이메일 전송 지연 설정",
-    blocked: "차단됨",
-    blocked_description: "차단된 발신자를 관리합니다",
-    accessibility: "접근성",
-    encryption: "암호화",
-    aliases_and_domains: "별칭 및 도메인",
-    ghost_aliases: "고스트 별칭",
-    snooze: "다시 알림",
-    mail_management: "메일 관리",
-    change_appearance: "Aster의 외관을 변경합니다",
-    security_settings: "보안 설정",
-    login_alerts_sessions_title: "로그인 알림 및 세션",
-    manage_security_description: "계정 보안 및 인증 환경설정을 관리합니다",
-    session_timeout: "세션 시간 초과",
-    session_timeout_disabled: "세션 시간 초과가 비활성화되어 있습니다",
-    timeout_duration: "시간 초과 기간",
-    timeout_logout_description:
-      "비활성 기간이 지나면 로그아웃됩니다. 다시 로그인해야 합니다.",
-    login_alerts: "로그인 알림",
-    login_alerts_description: "계정에 새로운 로그인이 있으면 알림을 받습니다",
-    recent_sign_ins: "최근 로그인",
-    no_sign_in_history: "아직 로그인 기록이 없습니다",
-    external_link_warnings: "외부 링크 경고",
-    external_link_warning_enabled:
-      "이메일의 외부 링크를 열기 전에 경고를 표시합니다",
-    external_link_warning_disabled: "확인 없이 링크가 바로 열립니다",
-    ipfs_attachment_storage: "IPFS 첨부 파일 저장소",
-    ipfs_enabled_description:
-      "첨부 파일이 Aster의 비공개 IPFS 저장소에 저장됩니다",
-    ipfs_disabled_description:
-      "첨부 파일을 Aster의 비공개 IPFS 저장소에 저장합니다",
-    forward_secrecy: "전방 비밀성",
-    forward_secrecy_disable_title: "순방향 비밀성을 끌까요?",
-    forward_secrecy_disable_message:
-      "새 메시지에 순환 키가 더 이상 사용되지 않으므로, 나중에 유출된 키로 더 많은 메일이 열릴 수 있습니다. 언제든지 다시 켤 수 있습니다.",
-    login_alerts_disable_title: "로그인 알림을 끌까요?",
-    login_alerts_disable_message:
-      "새 기기가 계정에 로그인할 때 이메일을 받지 않게 됩니다.",
-    turn_off_action: "끄기",
-    forward_secrecy_enabled_description: "키가 {{frequency}}마다 교체됩니다",
-    forward_secrecy_disabled_description:
-      "보안 강화를 위해 자동으로 암호화 키를 교체합니다",
-    forward_secrecy_setup_failed:
-      "순방향 비밀성을 켜지 못했습니다. 연결을 확인하고 다시 시도하세요.",
-    current_key_status: "현재 키 상태",
-    age: "경과 시간",
-    fingerprint: "지문",
-    pgp_key_checking: "PGP 키를 확인하는 중...",
-    pgp_key_found: "PGP 키를 찾았습니다",
-    pgp_key_not_found: "등록된 PGP 키가 없습니다",
-    pgp_key_discovered_via: "{source}을(를) 통해 발견됨",
-    key_rotation_interval: "키 교체 주기",
-    key_history_limit: "키 기록 제한",
-    key_history_description:
-      "이전 이메일을 복호화하기 위해 이전 키가 보관됩니다. 전체 기록을 위해 무제한으로 설정하세요.",
-    rotate_keys_now: "지금 키 교체",
-    rotate_keys_description:
-      "수동으로 암호화 키를 교체합니다. 이전 이메일은 계속 읽을 수 있습니다.",
-    password: "비밀번호",
-    change_password: "비밀번호 변경",
-    change_password_description: "계정 비밀번호를 변경합니다",
-    password_last_updated: "마지막 업데이트: {{date}}",
-    current_password: "현재 비밀번호",
-    new_password: "새 비밀번호",
-    confirm_new_password: "새 비밀번호 확인",
-    enter_current_password: "현재 비밀번호 입력",
-    enter_new_password: "새 비밀번호 입력",
-    confirm_new_password_placeholder: "새 비밀번호 확인",
-    passwords_do_not_match: "비밀번호가 일치하지 않습니다",
-    password_min_length: "비밀번호는 최소 8자 이상이어야 합니다",
-    password_max_length: "비밀번호는 128자 미만이어야 합니다",
-    user_not_found: "사용자를 찾을 수 없습니다",
-    session_expired_sign_in: "세션이 만료되었습니다. 다시 로그인해 주세요.",
-    current_password_incorrect: "현재 비밀번호가 올바르지 않습니다",
-    failed_change_password: "비밀번호 변경 실패",
-    plan_badge_star: "Star",
-    plan_badge_nova: "Nova",
-    plan_badge_supernova: "Supernova",
-    plan_badge_aria: "{{plan}} 구독자",
-    plan_badge_thanks: "{{plan}} 구독자가 되어 주셔서 감사합니다.",
-    alias_reencrypt_failed:
-      "별칭 중 하나를 안전하게 재암호화할 수 없습니다. 비밀번호가 변경되지 않았습니다. 지원팀에 문의하시거나 해당 별칭을 제거한 후 다시 시도해 주세요.",
-    contact_reencrypt_failed:
-      "연락처 중 하나를 안전하게 재암호화할 수 없습니다. 비밀번호가 변경되지 않았습니다. 지원팀에 문의하시거나 해당 연락처를 제거한 후 다시 시도해 주세요.",
-    password_change_client_upgrade_required:
-      "이 버전의 Aster Calendar에서는 비밀번호를 변경할 수 없습니다. 최신 버전으로 업데이트한 다음 다싈 시도해 주세요.",
-    password_change_reencryption_incomplete:
-      "일부 별칭의 재암호화가 완료되지 않아 비밀번호가 변경되지 않았습니다. 다시 시도하고, 계속 발생하면 지원팀에 문의해 주세요.",
-    password_change_fingerprint_mismatch:
-      "이 세션은 다른 네트워크 또는 브라우저에서 시작되었으므로 Aster Calendar이 비밀번호를 변경하지 않았습니다. 비밀번호를 변경하려면 로그아웃한 후 다시 로그인하고 시도해 주세요.",
-    password_change_identity_continuity_required:
-      "변경하면 이전 메시지에 필요한 암호화 키가 제거되므로 Aster Calendar이 비밀번호를 변경하지 않았습니다. 다시 시도하려면 로그아웃한 후 다시 로그인하고 비밀번호를 변경해 주세요.",
-    password_change_vault_out_of_date:
-      "다른 기기에서 비밀번호가 변경되어 이 세션은 최신 상태가 아닙니다. 비밀번호를 변경하려면 로그아웃한 후 현재 비밀번호로 다시 로그인해 주세요.",
-    update_password: "비밀번호 업데이트",
-    updating: "업데이트 중...",
-    password_change_encrypted_data_warning:
-      "비밀번호를 변경하면 라벨, 서명, 템플릿이 재암호화됩니다. 이 과정 중 연결이 끊기면 해당 데이터는 복구할 수 없습니다.",
-    password_changed_items_unreadable:
-      "비밀번호를 변경했습니다. 키를 사용할 수 없어 암호화된 항목 {{count}}개가 이전 암호화를 유지합니다. 메일 수신에는 영향이 없습니다. 복원하려면 지원팀에 문의하세요.",
-    password_change_background_reencrypt_failed:
-      "비밀번호가 변경되었지만 보낸 메일과 설정 일부가 다시 암호화되지 않았습니다. 메일이나 설정이 읽힐 수 없는 상태라면 고객 지원에 문의하세요.",
-    previous_password: "이전 비밀번호",
-    password_change_sent_mail_locked:
-      "비밀번호가 변경되었습니다. 보낸 이메일 {{count}}개가 이전 비밀번호로 암호화되어 있어 업데이트되지 않았습니다. 잠금 해제하려면 받은편지함 상단 배너에서 데이터 복구를 선택하세요.",
-    password_changed_signing_out:
-      "비밀번호가 성공적으로 변경되었습니다. 로그아웃 중...",
-    password_changed_success: "비밀번호를 변경했습니다",
-    session_security: "세션 보안",
-    browsers_and_devices: "브라우저 및 기기",
-    session_privacy_description:
-      "개인정보 보호를 위해 세션 세부 정보나 기기 정보를 추적하지 않습니다",
-    sign_out_everywhere: "다른 모든 곳에서 로그아웃",
-    signing_out: "로그아웃 중...",
-    sign_out_description: "다른 모든 기기와 브라우저에서 로그아웃됩니다",
-    sign_out_everywhere_confirm:
-      "모든 곳에서 로그아웃하시겠습니까? 다른 모든 활성 세션이 종료됩니다.",
-    sign_out_everywhere_success: "다른 세션 {{count}}개에서 로그아웃됨",
-    failed_sign_out: "다른 세션 로그아웃 실패",
-    active_now: "현재 활성",
-    minutes_ago: "{{count}}분 전",
-    hours_ago: "{{count}}시간 전",
-    days_ago: "{{count}}일 전",
-    this_device: "현재 기기",
-    signed_in_date: "{{date}}에 로그인",
-    sign_out: "로그아웃",
-    sign_out_all_other: "다른 모든 세션 로그아웃",
-    sign_out_session_confirm: "이 세션을 로그아웃하시겠습니까?",
-    no_active_sessions: "활성 세션이 없습니다",
-    failed_load_sessions: "세션을 불러오지 못했습니다",
-    failed_load_security_status:
-      "보안 설정을 불러오지 못했습니다. 다시 시도하세요.",
-    load_more_sessions: "{{count}}개 세션 더 불러오기",
-    two_fa_enabled: "활성화됨 (백업 코드 {{count}}개 남음)",
-    two_fa_add_security: "2FA로 추가 보안 계층을 추가하세요",
-    basics_section_title: "기본",
-    two_step_verification: "2단계 인증",
-    two_step_verification_description:
-      "비밀번호 외에 인증 코드를 요구하는 것을 권장합니다.",
-    authenticator_app: "2FA 인증 앱",
-    enable_2fa: "2FA 활성화",
-    setup_2fa: "설정",
-    notifications_configure: "알림을 받는 방법과 시기를 설정합니다",
-    notifications_enabled: "알림 활성화됨",
-    notifications_blocked: "알림 차단됨",
-    notifications_not_supported: "지원되지 않음",
-    permission_required: "권한 필요",
-    notifications_enabled_description:
-      "새 이메일에 대한 데스크톱 알림을 받습니다",
-    notifications_blocked_description: "브라우저 설정에서 알림을 활성화하세요",
-    notifications_unsupported_description:
-      "브라우저가 알림을 지원하지 않습니다",
-    permission_required_description: "알림을 받으려면 권한을 부여하세요",
-    channels: "채널",
-    desktop: "데스크톱",
-    show_desktop_notifications: "데스크톱 알림 표시",
-    blocked_by_browser: "브라우저에 의해 차단됨",
-    blocked_by_os: "시스템 알림 설정에서 켜세요",
-    open_system_notification_settings: "설정 열기",
-    sound_new_notifications: "새 알림에 대해 소리 재생",
-    badge_count_setting: "읽지 않음 배지",
-    badge_count_setting_description:
-      "앱 아이콘에 읽지 않은 메일 수를 표시합니다",
-    push: "푸시",
-    push_subscribe_failed:
-      "알림이 켜져 있지만 백그라운드 전송을 설정하지 못했습니다. Aster Mail이 열려 있는 동안에만 알림을 받습니다.",
-    push_notifications_description: "모바일에서 푸시 알림을 받습니다",
-    events: "이벤트",
-    new_emails: "새 이메일",
-    new_email_description: "새 이메일을 받을 때",
-    replies: "답장",
-    replies_description: "누군가가 이메일에 답장할 때",
-    toast_position: "알림 위치",
-    toast_position_description: "알림 팝업이 화면에 표시되는 위치",
-    toast_position_top: "위쪽",
-    toast_position_top_right: "오른쪽 위",
-    toast_position_middle: "중앙",
-    toast_position_bottom_right: "오른쪽 아래",
-    toast_position_top_left: "왼쪽 위",
-    toast_position_bottom_left: "왼쪽 아래",
-    toast_duration: "알림 표시 시간",
-    toast_duration_description: "알림이 화면에 표시되는 시간",
-    toast_duration_default: "기본 (2초)",
-    toast_duration_long: "길게 (5초)",
-    toast_duration_longer: "더 길게 (10초)",
-    toast_duration_longest: "가장 길게 (20초)",
-    send_test_notification: "테스트 알림 보내기",
-    test_notification_blocked: "테스트하려면 데스크톱 알림을 켜세요.",
-    quiet_hours: "방해 금지 시간",
-    enable_quiet_hours: "방해 금지 시간 활성화",
-    mute_notifications_description: "설정된 시간 동안 알림을 음소거합니다",
-    from: "시작",
-    to: "종료",
-    behavior_shortcuts: "동작 및 단축키",
-    mark_as_read: "읽음으로 표시",
-    mark_as_read_description: "이메일을 읽음으로 표시할 시점",
-    emails_per_page: "페이지당 이메일 수",
-    emails_per_page_description:
-      "받은편지함, 보관함 및 기타 폴더에서 페이지당 표시되는 이메일 수",
-    immediately: "즉시",
-    after_1_second: "1초 후",
-    after_3_seconds: "3초 후",
-    never_manual: "사용 안 함 (수동만)",
-    auto_advance: "보관 또는 삭제 후",
-    reactions_enabled: "반응",
-    reactions_enabled_description:
-      "이모지로 메시지에 반응하고 다른 사람의 반응을 볼 수 있습니다",
-    auto_advance_description:
-      "읽고 있는 이메일을 보관하거나 삭제한 후 열 이메일",
-    auto_advance_next: "다음 이메일로 이동",
-    auto_advance_previous: "이전 이메일로 이동",
-    auto_advance_back: "이메일 목록으로 돌아가기",
-    reading_pane_position: "읽기 창 위치",
-    reading_pane_description: "이메일 미리보기를 표시할 위치",
-    right_side: "오른쪽",
-    bottom: "하단",
-    hidden_click_to_open: "숨김 (클릭하여 열기)",
-    default_reply: "기본 답장",
-    default_reply_description: "이메일에 답장할 때 기본 작업",
-    reply_to_sender: "발신자에게 답장",
-    reply_to_all: "전체 답장",
-    force_dark_mode_emails: "이메일 다크 모드 강제",
-    force_dark_mode_emails_description:
-      "Aster가 다크 테마를 사용하는 동안 이메일의 원래 스타일을 무시하고 다크 모드로 이메일 콘텐츠를 렌더링합니다",
-    translation: "번역",
-    translate_incoming: "받은 메일 번역",
-    translate_incoming_description:
-      "다른 언어로 작성된 메시지를 기기에서 번역합니다.",
-    translate_incoming_info:
-      "번역은 자체 호스팅 모델을 사용하여 전적으로 기기에서 실행됩니다. 읽는 내용은 번역 서비스로 전송되지 않습니다.",
-    translate_off: "끄기",
-    translate_ask: "매번 확인",
-    translate_always: "항상 번역",
-    translate_my_languages: "읽는 언어",
-    translate_my_languages_description:
-      "이미 읽을 수 있는 언어입니다. '매번 확인' 모드에서는 Aster가 이 언어의 번역을 제안하지 않습니다. '항상 번역' 모드에서도 그대로 두려면 '번역하지 않을 언어'에 추가하세요.",
-    translate_never_languages: "번역하지 않을 언어",
-    translate_never_languages_description:
-      "이 언어의 메일은 어떤 모드에서도 번역하지 않습니다.",
-    translate_add_language: "언어 추가",
-    translate_auto_detected: "기기에서 자동 감지됨",
-    translate_confirm_title: "번역을 켤까요?",
-    translate_confirm_description:
-      "Aster는 기기에서 메일을 번역하므로 읽는 내용이 번역 서비스로 전송되지 않습니다. 어떤 언어에서 처음 번역할 때 Aster가 20~55MB 크기의 언어 팩을 다운로드해 이 기기에 보관합니다. 언제든지 팩을 제거할 수 있습니다.",
-    translate_confirm_enable: "켜기",
-    translation_packs: "다운로드한 언어 팩",
-    translation_packs_description:
-      "언어 팩은 이 기기에 저장됩니다. 공간을 확보하려면 팩을 제거하세요. 해당 언어를 다시 번역할 때 Aster가 다시 다운로드합니다.",
-    translation_packs_empty: "아직 다운로드한 언어 팩이 없습니다.",
-    translation_packs_total: "이 기기에서 {{size}} 사용 중",
-    translation_packs_remove: "제거",
-    translation_packs_remove_all: "모두 제거",
-    translation_packs_unavailable:
-      "이 브라우저는 언어 팩을 저장할 수 없으므로 Aster가 번역할 때마다 다운로드합니다.",
-
-    block_external_content: "외부 콘텐츠 차단",
-    block_external_content_description:
-      "로드하기 전까지 외부 콘텐츠를 차단합니다",
-    blocking_mode: "차단 모드",
-    blocking_mode_description: "차단할 외부 콘텐츠를 선택합니다",
-    trackers_only: "추적기만",
-    images_only: "이미지만",
-    images_and_trackers: "이미지 및 추적기",
-    enable_undo_send: "보내기 취소 활성화",
-    undo_send_delay_description:
-      "필요 시 취소할 수 있도록 이메일 전송을 지연합니다",
-    cancellation_period: "취소 기간",
-    cancellation_period_description:
-      "보낸 이메일을 취소할 수 있는 시간 ({{min}}-{{max}}초)",
-    protected_folders: "보호된 폴더",
-    protected_folders_description: "비밀번호로 보호된 폴더의 동작을 설정합니다",
-    folder_lock_mode: "폴더 잠금 모드",
-    folder_lock_mode_description: "보호된 폴더를 잠글 시점을 선택합니다",
-    lock_mode_session: "세션 동안 잠금 해제",
-    lock_mode_on_leave: "떠날 때 잠금",
-    auto_save_recipients_to_contacts: "최근 수신자를 연락처에 자동 저장",
-    auto_save_recipients_to_contacts_description:
-      "보내는 이메일 주소를 자동으로 연락처에 추가합니다",
-    confirmations: "확인",
-    confirm_actions_description: "다음 작업 전에 확인을 요청합니다",
-    confirm_delete: "삭제 확인",
-    confirm_delete_description: "이메일을 영구 삭제하기 전에 확인합니다",
-    confirm_archive: "보관 확인",
-    confirm_archive_description: "이메일을 보관하기 전에 확인합니다",
-    confirm_spam: "스팸 확인",
-    confirm_spam_description: "이메일을 스팸으로 표시하기 전에 확인합니다",
-    advanced: "고급",
-    advanced_description: "고급 사용자를 위한 설정",
-    developer_mode: "개발자 모드",
-    developer_mode_description:
-      "빌드 정보, 암호화 상태 및 디버그 도구가 있는 개발자 탭을 표시합니다",
-    close_to_tray: "창을 닫아도 계속 실행",
-    close_to_tray_description:
-      "Aster Mail이 알림 영역에 남아 새 메일을 계속 받습니다. 창을 닫을 때 종료하려면 끄세요.",
-    time_format: "시간 형식",
-    time_format_description: "시간 표시 방식을 선택합니다",
-    twelve_hours: "12시간",
-    twenty_four_hours: "24시간",
-    email_view_mode: "이메일 보기 모드",
-    email_view_description: "이메일을 클릭했을 때 여는 방식을 선택합니다",
-    popup: "팝업",
-    popup_description: "크기 조절 및 이동 가능한 팝업으로 엽니다",
-    split_view: "분할 보기",
-    split_view_description: "이메일 목록과 미리보기를 나란히 표시합니다",
-    full_page: "전체 페이지",
-    full_page_description: "받은 편지함 목록 없이 전체 너비로 이메일을 엽니다",
-    thread_count_position: "스레드 수 배지 위치",
-    thread_count_position_description:
-      "발신자 이름을 기준으로 스레드 수 배지가 표시될 위치를 선택하세요",
-    thread_count_left: "발신자 왼쪽",
-    thread_count_right: "발신자 오른쪽",
-    compose_window_mode: "작성 창 모드",
-    compose_window_mode_description:
-      "작성 창이 기본적으로 열리는 방식을 선택하세요",
-    compose_mode_default: "기본 - 플로팅 팝업",
-    compose_mode_fullscreen: "항상 전체 화면",
-    compose_mode_minimized: "최소화로 시작",
-    default_sender_group: "보내기",
-    default_sender_group_description: "새 메일을 보낼 주소를 선택하세요.",
-    default_sender_title: "기본 보내는 주소",
-    default_sender_description:
-      "새 메일은 이 주소에서 시작합니다. 답장에는 메일을 받은 주소를 사용합니다.",
-    default_sender_no_addresses: "다른 주소 없음",
-    compose_defaults_title: "기본 서식",
-    compose_defaults_description:
-      "새 메시지, 답장, 전달을 쓰기 시작할 때의 모양을 선택하세요.",
-    compose_default_font_size: "기본 글자 크기",
-    compose_default_font_size_description:
-      "새 메시지가 이 크기로 시작합니다. 작성하는 중에도 크기를 변경할 수 있습니다.",
-    compose_default_font_color: "기본 글자 색",
-    compose_default_font_color_description:
-      "새 메시지가 이 색으로 시작합니다. 앱 테마를 따르려면 테마 기본값을 선택하세요.",
-    compose_default_font_color_picker_label: "기본 글자 색 선택",
-    compose_default_font_color_theme: "테마 기본값",
-    compose_default_font_color_reset: "테마 기본값 사용",
-    reply_defaults_title: "답장",
-    reply_defaults_description: "새 답장이 무엇으로 시작할지 선택합니다.",
-    reply_include_quoted: "인용된 텍스트 포함",
-    reply_include_quoted_description:
-      "모든 답장이 작성 영역 아래에 인용된 원본 메시지로 시작합니다.",
-    reply_prefix_subject: "제목에 Re: 추가",
-    reply_prefix_subject_description:
-      "답장할 때 원본 제목 앞에 Re: 를 붙입니다.",
-    build_info: "빌드 정보",
-    release: "릴리스",
-    build: "빌드",
-    environment: "환경",
-    platform: "플랫폼",
-    crypto_status: "암호화 상태",
-    vault: "금고",
-    loaded: "로드됨",
-    not_loaded: "로드되지 않음",
-    passphrase: "암호 문구",
-    cached: "캐시됨",
-    not_cached: "캐시되지 않음",
-    key_age: "키 경과 시간",
-    wkd: "WKD",
-    published: "게시됨",
-    not_published: "게시되지 않음",
-    keyserver: "키서버",
-    session_account: "세션 및 계정",
-    user_id: "사용자 ID",
-    session_duration: "세션 지속 시간",
-    user_agent: "사용자 에이전트",
-    email_statistics: "이메일 통계",
-    total_emails: "전체 이메일",
-    archived: "보관됨",
-    custom_folders: "사용자 정의 폴더",
-    storage: "저장 공간",
-    performance: "성능",
-    page_load: "페이지 로드",
-    dom_ready: "DOM 준비",
-    js_heap: "JS 힙",
-    screen: "화면",
-    viewport: "뷰포트",
-    network: "네트워크",
-    status: "상태",
-    online: "온라인",
-    connection: "연결이 끊겼습니다. 자동으로 다시 시도하고 있습니다.",
-    speed: "속도",
-    latency: "지연 시간",
-    service_worker: "서비스 워커",
-    local_storage: "로컬 저장소",
-    session_storage: "세션 저장소",
-    indexed_db: "IndexedDB",
-    actions: "작업",
-    export_debug_report: "디버그 보고서 내보내기",
-    refresh_crypto_status: "암호화 상태 새로고침",
-    force_reload: "강제 새로고침",
-    unregister_service_workers: "서비스 워커 등록 해제",
-    clear_cache_reload: "모든 캐시 지우기 및 새로고침",
-    clear_cache_confirm_message:
-      "이 기기의 캐시 데이터를 지우고 Aster Mail을 다시 불러옵니다. 다시 로그인해야 할 수 있습니다.",
-    iconic_sounds: "Iconic Sounds",
-    iconic_sounds_description:
-      "메일을 보내거나, 보내기를 취소하거나, 작성하거나, 파일을 첨부하거나, 메일을 받을 때 Aster 사운드를 재생합니다.",
-    iconic_sounds_info:
-      "Iconic Sounds는 Aster에 기억에 남는 사운드를 추가합니다. 사운드는 변경될 수 있습니다.",
-    iconic_sounds_beta: "베타",
-    iconic_sounds_confirm_title: "Iconic Sounds를 켤까요?",
-    iconic_sounds_confirm_message:
-      "이 기능을 켜시겠습니까? Aster Mail은 메일 보내기, 보내기 취소 같은 동작에 사운드를 재생합니다. 이 설정은 웹 앱 및 데스크톱 앱과 동기화됩니다.",
-    iconic_sounds_turn_on: "켜기",
-    current_plan: "현재 플랜",
-    free: "무료",
-    available_plans: "사용 가능한 플랜",
-    current: "현재",
-    manage_payment: "결제 관리",
-    reactivate: "재활성화",
-    manage_plan: "플랜 관리",
-    manage_plan_description: "구독을 변경합니다",
-    cancel_plan_warning:
-      "이번 결제 주기가 끝날 때까지는 프리미엄 기능을 그대로 사용할 수 있으며, 이후로는 요금제가 무료로 전환됩니다. 메일, 연락처, 설정은 그대로 보관됩니다.",
-    cancel_plan: "플랜 취소",
-    billing_history: "결제 내역",
-    billing_plan_heading: "요금제",
-    billing_hide_plans: "요금제 숨기기",
-    billing_cancel_notice_title: "요금제가 해지될 예정입니다",
-    billing_cancel_notice_body:
-      "요금제가 {{date}}에 종료됩니다. 이후 계정은 무료 요금제로 전환됩니다.",
-    billing_status_active: "활성",
-    billing_status_renews: "{{date}}에 갱신",
-    billing_status_ending: "{{date}}에 종료",
-    billing_status_attention: "결제 확인이 필요합니다",
-    billing_member_since: "{{date}}부터 회원",
-    billing_keep_title: "플랜 유지하기",
-    billing_payment_method: "결제 수단",
-    billing_switch_yearly_subtitle: "월 {{monthly}}, 연 {{yearly}} 청구",
-    billing_save_amount: "{{amount}} 절약",
-    billing_term_heading: "결제 주기",
-    billing_pay_yearly: "연간 결제",
-    billing_pay_monthly: "월간 결제",
-    billing_billed_yearly_total: "연 {{amount}} 청구",
-    plan_most_popular: "가장 인기",
-    plan_billed_monthly: "매월 청구",
-    billing_billed_monthly: "매월 청구",
-    billing_save_percent: "{{percent}}% 절약",
-    billing_select_plan_hint: "계속하려면 플랜을 선택하세요",
-    billing_addon_active: "활성",
-    billing_addon_ending: "종료 예정",
-    billing_addon_ends: "{{date}}에 종료",
-    billing_add_storage_summary: "{{size}} 저장 공간 추가",
-    billing_storage_status_ok: "모두 정상",
-    billing_storage_status_near: "거의 가득 참",
-    billing_storage_status_full: "조치 필요",
-    billing_upgrade_note:
-      "언제든 해지할 수 있습니다. 메일은 계속 여러분의 것입니다.",
-    billing_thanks_title: "Aster를 후원해 주셔서 감사합니다",
-    billing_thanks_body:
-      "여러분의 후원은 저희에게 전부입니다. 덕분에 작은 팀이 매일 정성껏 Aster를 만들어 갈 수 있습니다.",
-    billing_thanks_free_title: "Aster를 사용해 주셔서 감사합니다",
-    billing_thanks_free_body:
-      "작은 팀이 정성껏 Aster를 만들고 있으며, 메일을 맡겨 주시는 한 분 한 분이 저희의 원동력입니다. 더 많은 저장 공간, 별칭, 사용자 지정 도메인이 필요하면 언제든 업그레이드하세요.",
-    billing_addons_subtitle: "공간 추가, 플랜은 그대로",
-    billing_support_subtitle: "팀에 메시지 보내기",
-    billing_upsell_title: "{{name}}로 더 많은 기능 이용",
-    billing_upsell_price: "월 {{price}}부터, 연간 청구",
-    billing_advantages_title_paid: "내 요금제에 포함된 항목",
-    billing_advantages_title_free: "{{name}}에서 제공하는 항목",
-    billing_see_all_features: "{{name}}의 모든 기능 보기",
-    billing_compare_all_plans_subtitle: "개인 및 가족 요금제, 월간 또는 연간",
-    billing_usage_upgrade_hint: "업그레이드하여 여유 공간 확보",
-    usage_in_use: "{{current}}개 사용 중",
-    billing_credits_subtitle: "잔액 및 충전",
-    billing_academic_subtitle: "학교 이메일로 할인 받기",
-    billing_history_empty:
-      "아직 청구서가 없습니다. 첫 결제 후 여기에 표시됩니다.",
-    billing_invoice_count: "청구서 {{count}}건",
-    billing_invoice_count_one: "청구서 {{count}}건",
-    billing_invoice_count_other: "청구서 {{count}}건",
-    billing_addons_active_count: "{{count}}개 사용 중",
-    billing_addons_active_count_one: "{{count}}개 사용 중",
-    billing_addons_active_count_other: "{{count}}개 사용 중",
-    academic_status_none: "신청 안 함",
-    academic_status_pending: "확인 대기 중",
-    academic_status_verified: "확인됨",
-    billing_renewals_heading: "갱신",
-    billing_amount: "금액",
-    billing_desc_payment_failed: "결제에 실패했습니다",
-    billing_desc_refund_processed: "환불이 처리되었습니다",
-    billing_desc_payment_disputed: "결제 이의 제기: {{reason}}",
-    billing_desc_crypto_payment:
-      "{{plan}}, {{months}}개월 이용, {{chain}}의 {{currency}}로 결제",
-    billing_desc_crypto_credit:
-      "{{plan}}, {{months}}개월 이용, {{chain}}의 {{currency}}로 적립",
-    billing_desc_crypto_prepaid:
-      "{{plan}}, {{months}}개월 이용, 암호화폐로 선결제",
-    credit_desc_applied_invoice: "청구서에 적용됨",
-    credit_desc_applied_storage: "저장 공간 추가 상품에 적용됨",
-    credit_desc_applied_subscription_checkout: "구독 결제에 적용됨",
-    credit_desc_applied_subscription_payment: "구독 요금 결제에 적용됨",
-    credit_desc_returned_checkout_not_started: "결제를 시작할 수 없어 반환됨",
-    credit_desc_returned_checkout_incomplete: "결제가 완료되지 않아 반환됨",
-    credit_desc_returned_payment_failed: "지연된 결제가 실패하여 반환됨",
-    credit_desc_reversed_invoice_voided: "청구서가 취소되어 되돌려짐",
-    credit_desc_reversed_refunded: "구매가 환불되거나 이의 제기되어 되돌려짐",
-    credit_desc_referral_commission: "친구의 구독으로 받은 추천 수수료",
-    credit_desc_reversal_crypto_overpayment: "암호화폐 초과 결제 크레딧 취소",
-    credit_desc_reversal_prepaid_residual: "선불 요금제 변경 크레딧 취소",
-    credit_desc_unused_prepaid: "이전 요금제의 사용하지 않은 기간",
-    credit_desc_purchased: "{{amount}} 상당의 크레딧 구매",
-    credit_desc_referral_reversed: "추천 수수료가 취소됨: {{reason}}",
-    credit_desc_install_bonus: "데스크톱 앱 설치 보너스",
-    credit_desc_crypto_overpayment: "{{chain}}의 {{currency}} 초과 결제 크레딧",
-    storage_limit_exceeded: "저장 공간이 가득 찼습니다.",
-    storage_limit_description:
-      "공간을 비울 때까지 새 메일 수신이 잠시 멈춥니다. 이메일 일부를 정리하거나 요금제를 업그레이드하면 다시 흐릅니다. 기존 메일은 안전합니다.",
-    cancel_subscription: "구독 취소",
-    cancel_subscription_description:
-      "현재 결제 기간이 끝날 때까지 구독이 유지됩니다. 이후 무료 플랜으로 전환됩니다.",
-    keep_plan: "플랜 유지",
-    cancelling: "취소 중...",
-    continue_to_checkout: "결제 진행",
-    redirect_payment_description:
-      "구매를 완료하기 위해 안전한 결제 제공업체로 이동합니다.",
-    billing_unavailable:
-      "결제를 일시적으로 사용할 수 없습니다. 몇 분 후에 다시 시도하세요.",
-    checkout_rate_limited:
-      "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
-    checkout_already_active:
-      "이미 활성 구독이 있습니다. 페이지를 새로 고치면 표시됩니다.",
-    checkout_session_mismatch:
-      "이 세션은 다른 네트워크나 브라우저에서 시작되었습니다. 로그아웃한 후 다시 로그인하고 시도하세요.",
-    checkout_family_group_member:
-      "이미 가족 그룹에 속해 있습니다. 새 그룹을 만들기 전에 현재 그룹에서 나가세요.",
-    checkout_family_plan_active:
-      "가족 요금제가 이미 사용 중입니다. 페이지를 새로 고치면 표시됩니다.",
-    checkout_crypto_open_invoice_limit:
-      "처리 중인 암호화폐 청구서가 너무 많습니다. 하나를 완료하거나 취소한 후 다시 시도하세요.",
-    checkout_crypto_active_card:
-      "암호화폐로 결제하기 전에 카드 구독을 취소하세요.",
-    checkout_unpaid_subscription:
-      "마지막 청구서가 결제되지 않았습니다. 설정의 결제에서 납부한 후 다시 시도하세요.",
-    checkout_pending_cancellation:
-      "구독이 취소 예정입니다. 요금제를 변경하기 전에 자동 갱신을 다시 켜세요.",
-    checkout_duplicate_subscription:
-      "이 구독을 이미 사용 중입니다. 페이지를 새로 고치면 표시됩니다.",
-    checkout_provider_unreachable:
-      "결제 서비스가 응답하지 않습니다. 잠시 기다린 후 다시 시도하세요. 청구된 금액은 없습니다.",
-    checkout_sca_required:
-      "이 결제는 은행 확인이 필요합니다. 은행 안내에 따른 후 다시 시도하세요.",
-    checkout_card_declined:
-      "은행에서 카드를 거절했습니다. 다른 카드를 사용하거나 은행에 문의하세요.",
-    checkout_collection_failed:
-      "결제를 처리하지 못했습니다. 설정의 결제에서 결제 수단을 업데이트한 후 다시 시도하세요.",
-    plan_not_available:
-      "이 요금제는 지금 구매할 수 없습니다. 다른 요금제나 잠시 뒤에 다시 확인하면 됩니다.",
-    failed_checkout:
-      "지금은 결제 페이지를 열지 못했습니다. 다시 시도하세요. 결제 정보는 변경되지 않았습니다.",
-    failed_billing_portal:
-      "결제 포털을 열지 못했습니다. 다시 시도하세요. 요금제는 변경되지 않았습니다.",
-    subscription_cancelled: "결제 기간이 끝나면 구독이 취소됩니다",
-    failed_cancel_subscription:
-      "취소가 처리되지 않았습니다. 다시 시도하세요. 요금제는 계속 활성 상태입니다.",
-    subscription_reactivated: "구독이 재활성화되었습니다",
-    failed_reactivate: "요금제를 다시 활성화하지 못했습니다. 다시 시도하세요.",
+    family_per_member: "구성원당",
+    family_seat_upgrade_msg:
+      "{{count}}석을 모두 사용했습니다. 최대 6명까지 가능한 가족 요금제로 업그레이드하세요.",
+    family_billing_section: "결제",
+    family_billing_empty: "아직 결제 내역이 없습니다.",
+    family_billing_view_all: "모든 결제 보기",
+    family_setting_up: "가족 요금제를 설정하는 중...",
+    family_storage_updated: "저장 공간이 업데이트되었습니다",
+    family_plan_billing_notice:
+      "{{plan_name}} 요금제를 사용 중입니다. 가족 탭에서 구성원, 저장 공간, 설정을 관리하세요.",
+    go_to_family_settings: "가족 설정으로 이동",
+    current_billing_interval: "{{interval}} 결제",
+    switching_billing: "전환 중...",
     daily: "매일",
     weekly: "매주",
     biweekly: "격주",
@@ -4551,10 +4649,327 @@ export const ko = {
     failed_get_auth_data: "로그인 정보를 불러오지 못했습니다. 다시 시도하세요.",
     downgrade: "다운그레이드",
     upgrade: "업그레이드",
+    downgrade_scheduled: "현재 기간 종료 시 다운그레이드 예약됨",
     upgrade_to: "{{name}}으로 업그레이드",
     get_plan: "{{name}} 선택",
     save_percent: "{{percent}}% 절약",
     downgrade_to: "{{name}}으로 다운그레이드",
+    billing_banner_title: "Aster로 더 많은 기능 잠금 해제",
+    billing_banner_subtitle:
+      "플랜을 업그레이드하거나 추가 저장 공간을 구매하여 개인정보를 보호하세요.",
+    billing_banner_cta: "옵션 살펴보기",
+    storage_addons: "추가 저장 공간",
+    storage_addons_monthly_note:
+      "추가 저장 공간은 매월 갱신되며 요금제와 별도로 청구됩니다. 암호화폐로 결제하면 선결제 기간을 직접 선택할 수 있습니다.",
+    storage_addons_yearly_note:
+      "애드온은 매년 갱신되며 요금제와 별도로 청구됩니다. 암호화폐로 결제하면 선불 기간을 선택할 수 있습니다.",
+    storage_addon_supernova_nudge:
+      "1TB보다 많은 용량이 필요하다면 5TB 저장 공간이 포함된 Supernova를 고려해 보세요.",
+    storage_addon_add_size: "{{size}} 추가",
+    storage_addon_usage_near:
+      "저장 공간이 거의 가득 찼습니다. 메일을 계속 받으려면 공간을 추가하세요.",
+    storage_addon_usage_full:
+      "저장 공간이 가득 찼습니다. 메일을 계속 받으려면 공간을 추가하세요.",
+    bill_addon_summary: "추가 저장 공간 {size}",
+    bill_addon_pick_size: "추가할 용량을 선택하세요",
+    storage_addons_description:
+      "더 많은 공간이 필요하세요? 계정에 추가 암호화된 저장 공간을 구매하세요.",
+    per_month_short: "/월",
+    add_storage: "저장 공간 추가",
+    popular: "인기",
+    best_value: "최고 가치",
+    storage_purchase_coming_soon: "저장 공간 추가 기능이 곧 제공됩니다!",
+    purchase_addon: "추가 기능 구매",
+    addon_purchased: "저장 공간 추가 기능이 성공적으로 구매되었습니다.",
+    subscription_activated: "구독이 활성화되었습니다.",
+    cancel_addon: "취소",
+    addon_cancelled: "저장 공간 추가 기능이 성공적으로 취소되었습니다.",
+    active_addons: "활성 추가 기능",
+    no_active_addons: "활성 저장 공간 추가 기능이 없습니다.",
+    addon_limit_one_active:
+      "이미 활성화된 스토리지 추가 기능이 있습니다. 새 것을 구매하기 전에 취소해 주세요.",
+    confirm_cancel_addon: "저장 공간 추가 기능 취소",
+    confirm_cancel_addon_description:
+      "이 저장 공간 추가 기능을 취소하시겠습니까? 현재 결제 기간이 끝날 때까지 추가 저장 공간을 사용할 수 있습니다.",
+    addon_purchase_failed:
+      "추가 기능 구매를 시작하지 못했습니다. 다시 시도하세요. 결제 정보는 변경되지 않았습니다.",
+    addon_cancel_failed:
+      "저장 공간 추가 기능을 취소하지 못했습니다. 다시 시도하세요. 추가 기능은 계속 활성 상태입니다.",
+    addon_purchase_success: "결제 페이지로 이동 중...",
+    addon_checkout_opened: "새 탭에서 구매를 완료하세요.",
+    plan_recommended: "추천",
+    plan_top_tier_title: "최상위 요금제를 사용 중입니다",
+    plan_top_tier_note:
+      "{{plan}}은 모든 요금제 중 가장 큰 저장 공간을 포함합니다. 공간이 더 필요하면 추가 저장 공간을 구매할 수 있습니다.",
+    plan_add_storage_link: "저장 공간 추가",
+    plan_current_title: "{{plan}} 요금제를 사용 중입니다",
+    plan_current_note:
+      "저장 공간의 {{percent}}%를 사용했으며, 아직 여유가 넉넉합니다.",
+    plan_storage_tight_note:
+      "저장 공간의 {{percent}}%를 사용했습니다. {{plan}}에서는 공간이 더 넉넉합니다.",
+    money_back_guarantee: "30일 환불 보장",
+    plan_every_plan_includes:
+      "모든 요금제에 Aster Calendar, 종단간 암호화, 제로 액세스 저장소가 포함됩니다.",
+    cancel_anytime: "언제든지 해지 가능",
+    billed_annually: "연간 청구",
+    save_annually_hint: "연간 결제로 20% 절약",
+    per_year_short: "/년",
+    save_yearly: "{{amount}} 절약",
+    billing_monthly: "월간",
+    billing_yearly: "연간",
+    subscribe: "구독",
+    free_plan_includes: "별칭 3개 · 사용자 정의 도메인 1개",
+    upgrade_for_more: "업그레이드하여 저장 공간과 기능 늘리기",
+    free_upgrade_title: "{{plan}}(으)로 더 많은 기능 사용",
+    free_upgrade_price_note: "요금제는 월 {{price}}부터 시작합니다.",
+    upgrade_for_more_short: "잠금 해제하여 더 많은 기능",
+    plans_coming_soon: "플랜 구독이 곧 제공됩니다!",
+    free_plan_description:
+      "현재 무료 플랜을 사용 중입니다. 아래에서 더 많은 저장 공간, 별칭 및 기능을 위한 유료 플랜을 살펴보세요.",
+    free_plan_banner_title: "무료 플랜을 사용 중입니다",
+    plan_f_storage: "{{value}} 암호화된 저장 공간",
+    plan_f_attachments: "최대 {{value}} 첨부 파일",
+    plan_f_aliases: "{{value}}개 이메일 별칭",
+    plan_f_domains: "{{value}}개 사용자 정의 도메인",
+    plan_f_send_limit: "일일 {{value}}개 이메일",
+    plan_f_templates: "{{value}}개 이메일 템플릿",
+    plan_f_read_receipts: "읽음 확인",
+    plan_tip_attachments:
+      "메일 한 통의 총 첨부 파일 크기입니다. 파일 하나는 최대 50MB입니다.",
+    plan_tip_signed_in_accounts:
+      "동일한 기기에서 동시에 로그인을 유지할 수 있는 Aster 계정 수. 각 계정은 자체 구독으로 유지되며, 전환할 때 해당 계정의 비밀번호를 요청합니다.",
+    plan_tip_send_limit:
+      "Aster 외부 주소를 기준으로 세며, 매일 00:00 UTC에 초기화됩니다. 새 계정은 더 낮은 한도로 시작해 첫 주 동안 전체 한도까지 올라갑니다.",
+    plan_tip_ghost_aliases:
+      "무작위 주소에서 이메일을 보내 수신자가 귀하의 실제 신원으로 추적할 수 없도록 하십시오.",
+    plan_tip_smart_folders:
+      "정의한 규칙에 따라 이메일을 자동으로 폴더에 정리하십시오.",
+    plan_tip_folder_lock:
+      "민감한 폴더를 별도의 비밀번호로 잠궈 추가 보안 계층을 제공하십시오.",
+    plan_tip_sender_pinning:
+      "별칭을 특정 발신자에게만 허용하세요. 해당 발신자만 이 별칭으로 연락할 수 있습니다.",
+    plan_tip_alias_rules:
+      "별칭별로 발신자나 제목에 따라 이메일을 차단하거나 휴지통으로 보내세요.",
+    plan_tip_reverse_alias:
+      "실제 주소를 드러내지 않고 어떤 이메일에든 답장하세요.",
+    plan_tip_alias_directory:
+      "anything.key@astermail.org로 온 메일은 새 별칭을 자동으로 만듭니다.",
+    plan_tip_instant_alias_delete:
+      "별칭을 삭제하고 고스트 별칭을 바로 만료시키세요. Supernova는 30일 삭제 대기를 건너뜁니다.",
+    plan_tip_zero_knowledge:
+      "강요를 받더라도 저희는 저장된 메일을 읽을 수 없습니다. 키는 저장되기 전에 비밀번호로 암호화되므로 저희는 암호화되지 않은 키를 볼 수 없습니다.",
+    plan_tip_tracker_protection:
+      "보이지 않는 추적 픽셀이 이메일이 받은편지함에 도달하기 전에 제거됩니다.",
+    plan_tip_key_rotation:
+      "강력한 보안을 위해 정기적인 간격으로 암호화 키를 자동 회전하십시오.",
+    plan_tip_imap_smtp:
+      "Apple Mail, Thunderbird, Outlook 또는 모든 IMAP 클라이언트를 연결하세요. 기기에서 실행되는 Aster Bridge 보조 앱으로 작동합니다.",
+    plan_tip_external_accounts:
+      "Gmail이나 Outlook과 같은 외부 제공자의 이메일을 IMAP 또는 POP3를 통해 Aster에 직접 연결하고 동기화하십시오.",
+    plan_tip_carddav:
+      "연락처를 macOS 및 iOS의 연락처, Android의 DAVx5 또는 모든 CardDAV 클라이언트와 동기화하세요. 기기에서 실행되는 Aster Bridge 보조 앱으로 작동합니다.",
+    plan_tip_alias_avatars:
+      "각 별칭 및 맞춤 도메인 주소에 고유한 프로필 사진을 설정하십시오",
+    plan_f_custom_themes: "커스텀 테마",
+    plan_f_smart_folders: "스마트 폴더",
+    plan_f_imap_smtp: "IMAP 및 SMTP 접근",
+    plan_f_imap_smtp_bridge: "Aster Bridge를 통한 메일 앱 접근 (IMAP 및 SMTP)",
+    plan_f_bridge_hint: "기기의 Aster Bridge 동반 앱을 통해 실행됩니다.",
+    plan_f_external_accounts: "외부 계정 (IMAP & POP3)",
+    plan_f_signed_in_accounts: "로그인된 계정",
+    plan_f_caldav: "기기 간 캘린더 동기화",
+    plan_f_encrypted_exports: "암호화된 내보내기",
+    plan_f_hardware_keys: "하드웨어 보안 키",
+    plan_f_api_access: "API 접근",
+    plan_f_support_email: "이메일 지원",
+    plan_f_support_priority: "우선 지원",
+    plan_f_tracker_protection: "추적기 방지",
+    plan_f_support_dedicated: "전담 실시간 지원",
+    plan_f_ghost_aliases: "월 {{value}}개 고스트 별칭",
+    plan_f_signatures: "{{value}}개 HTML 서명",
+    plan_f_mail_rules: "{{value}}개 메일 필터 및 규칙",
+    plan_f_unlimited_folders: "무제한 폴더 및 라벨",
+    plan_f_unlimited_filters: "무제한 사용자 정의 필터",
+    plan_f_vacation_reply: "부재중 자동 응답",
+    plan_f_catch_all: "캐치올 이메일 주소",
+    plan_f_auto_forwarding: "자동 전달",
+    plan_f_subscription_manager: "구독 관리자",
+    plan_f_carddav_import: "CardDAV 연락처 가져오기",
+    plan_f_contact_merge: "연락처 병합 마법사",
+    plan_f_encrypted_export: "암호화된 내보내기",
+    plan_f_password_folders: "비밀번호 보호 폴더",
+    plan_f_custom_key_rotation: "사용자 정의 키 교체 주기",
+    plan_f_multi_accounts: "{{value}}개 멀티 계정",
+    feature_linked_accounts: "연결된 계정",
+    plan_f_receipt_tracking: "영수증 및 배송 추적",
+    plan_f_early_access: "새 기능 조기 접근",
+    plan_desc_ghost_aliases: "신원을 감추는 임의 주소로 보냅니다",
+    plan_desc_advanced_aliases: "아바타, 발신자 고정, 별칭별 규칙",
+    plan_desc_catch_all: "내 도메인의 모든 주소로 온 메일을 받습니다",
+    plan_desc_apps: "Aster Bridge로 원하는 메일 앱을 연결합니다",
+    plan_desc_vanguard: "피싱과 추적기에 대한 추가 방어",
+    plan_desc_smart_folders: "규칙에 따라 스스로 채워지는 폴더",
+    plan_desc_folder_lock: "비공개 폴더를 두 번째 비밀번호로 잠급니다",
+    plan_desc_external_accounts: "다른 메일함을 Aster 안에서 읽습니다",
+    plan_desc_alias_directory: "메일이 도착하면 새 별칭이 만들어집니다",
+    plan_desc_multi_accounts: "여러 계정에 동시에 로그인한 상태를 유지합니다",
+    plan_desc_instant_alias_delete: "30일을 기다리지 않고 별칭을 삭제합니다",
+    plan_desc_encrypted_exports: "메일을 암호화된 보관 파일로 내려받습니다",
+    plan_desc_support_dedicated: "내 계정을 아는 담당자와의 실시간 채팅",
+    plan_desc_early_access: "새 기능을 누구보다 먼저 사용해 보세요",
+    plan_feat_storage_50: "50GB 암호화 저장 공간",
+    plan_feat_storage_500: "500GB 암호화 저장 공간",
+    plan_feat_storage_5tb: "5TB 암호화 저장 공간",
+    plan_feat_aliases_15: "15개 이메일 별칭",
+    plan_feat_aliases_unlimited: "무제한 이메일 별칭",
+    plan_feat_domains_5: "5개 맞춤 도메인",
+    plan_feat_domains_30: "30개 맞춤 도메인",
+    plan_feat_domains_unlimited: "무제한 맞춤 도메인",
+    plan_feat_attachments_50: "50MB 첨부 파일",
+    plan_feat_attachments_100: "100MB 첨부 파일",
+    plan_feat_attachments_250: "250MB 첨부 파일",
+    plan_feat_mail_rules_unlimited: "무제한 메일 규칙",
+    plan_feat_e2ee: "종단간 암호화",
+    plan_feat_zero_knowledge: "제로 액세스 아키텍처",
+    plan_feat_tracker: "추적기 & 원격 이미지 차단",
+    plan_feat_advanced_aliases: "고급 별칭",
+    plan_feat_catch_all: "캐치올 이메일 주소",
+    plan_feat_auto_forward: "자동 전달 & 부재중 회신",
+    plan_feat_priority_support: "우선 지원",
+    plan_feat_imap_smtp: "원하는 메일 앱 사용(Aster Bridge 이용)",
+    plan_feat_folder_lock: "폴더 잠금",
+    plan_feat_smart_folders: "스마트 폴더",
+    plan_feat_vanguard: "Aster Vanguard",
+    plan_feat_read_receipts: "읽음 확인",
+    storage_approaching_title: "저장 공간이 차오르고 있습니다.",
+    storage_approaching_description:
+      "저장 공간의 75%를 넘게 사용했습니다. 오래된 이메일을 일부 정리하거나 요금제를 업그레이드하면 공간이 다 차기 전에 여유가 생깁니다.",
+    storage_warning_title: "저장 공간이 얼마 남지 않았습니다.",
+    storage_warning_description:
+      "저장 공간의 90%를 넘게 사용했습니다. 이메일 일부를 정리하거나 요금제를 업그레이드하면 새 메일이 계속 흐릅니다.",
+    storage_overview_description:
+      "무엇이 저장 공간을 차지하는지 확인하고 필요 없는 항목을 정리하세요.",
+    storage_promo_title: "추가 저장 공간 할인",
+    storage_promo_body:
+      "추가 저장 공간 첫 {{months}}개월을 {{percent}}% 할인받으세요.",
+    storage_promo_body_singular:
+      "추가 저장 공간 첫 달을 {{percent}}% 할인받으세요.",
+    storage_promo_note: "할인은 첫 저장 공간 애드온에만 적용됩니다.",
+    storage_promo_cta: "추가 상품 보기",
+    storage_select_option_first:
+      "저장 공간을 더 구입하려면 먼저 옵션을 선택하세요.",
+    storage_used_of_total: "{{total}} 중 {{used}} 사용",
+    storage_hero_title: "Aster storage",
+    inbox_footer_legal: "법적 고지",
+    inbox_footer_terms: "약관",
+    inbox_footer_privacy: "개인정보",
+    inbox_footer_other_device_activity: "다른 기기의 마지막 활동: {{time}}",
+    inbox_footer_only_this_device: "이 기기에만 로그인되어 있습니다",
+    storage_nudge_almost_title: "저장용량이 거의 찼습니다",
+    storage_nudge_critical_title: "저장용량이 거의 남지 않았습니다",
+    storage_nudge_full_title: "저장용량이 가득 찼습니다",
+    storage_nudge_offer: "월 {{price}}에 {{size}} 추가",
+    storage_nudge_offer_generic: "요금제를 업그레이드하여 저장용량 늘리기",
+    storage_nudge_body:
+      "저장용량이 가득 차면 메일을 보내거나 가져올 수 없습니다.",
+    storage_nudge_full_body:
+      "공간을 확보할 때까지 메일을 보내거나 가져올 수 없습니다. 기존 메일은 안전합니다.",
+    storage_nudge_free_up: "공간 확보",
+    storage_nudge_get_storage: "저장용량 추가",
+    storage_free_space: "{{size}} 남음, 저장 공간의 {{percent}} 사용 중",
+    storage_breakdown_title: "저장 공간 사용 내역",
+    storage_breakdown_empty: "아직 저장 공간을 사용하지 않았습니다.",
+    storage_col_category: "카테고리",
+    storage_col_items: "항목",
+    storage_items_count: "{{count}}개",
+    storage_items_count_one: "{{count}}개",
+    storage_col_size: "크기",
+    storage_col_share: "비율",
+    storage_capacity_title: "용량",
+    storage_included_with_plan: "요금제 제공 용량",
+    storage_from_addons: "추가 상품 용량",
+    storage_family_allocation: "가족 할당량",
+    storage_total_capacity: "총 용량",
+    storage_available: "사용 가능",
+    storage_folders_title: "Largest folders",
+    storage_folders_desc:
+      "Each block is sized by the space its folder uses. Select a block to see the details.",
+    storage_folders_empty: "No folder is using storage yet.",
+    storage_folder_share: "{{percent}} of used storage",
+    storage_folder_emails: "{{count}} emails",
+    storage_folder_emails_one: "{{count}} email",
+    storage_folder_attachments: "{{count}} attachments",
+    storage_folder_attachments_one: "{{count}} attachment",
+    storage_folder_average: "{{size}} average per email",
+    storage_other_folders: "Other folders",
+    storage_insights_title: "At a glance",
+    storage_insight_reclaimable: "Can be cleared",
+    storage_insight_reclaimable_hint: "Trash and spam",
+    storage_insight_largest: "Largest category",
+    storage_insight_average: "Average item size",
+    storage_insight_items: "Total items",
+    storage_status_healthy: "Plenty of space",
+    storage_status_filling: "Getting full",
+    storage_status_critical: "Almost full",
+    storage_status_full: "Storage full",
+    storage_meter_free: "Free",
+    storage_capacity_cell_note: "Each square is 1% of your storage.",
+    storage_cleanup_done: "저장 공간을 확보했습니다",
+    storage_cleanup_failed: "공간을 확보하지 못했습니다. 다시 시도하세요.",
+    storage_cleanup_confirm:
+      "{{count}}개 항목을 영구히 삭제하고 {{size}}를 확보합니다. 되돌릴 수 없습니다.",
+    storage_locked_title: "저장 공간이 가득 찼습니다.",
+    storage_locked_description:
+      "공간을 확보할 때까지 새 메일 수신이 일시 중지됩니다. 기존 메일과 일정은 안전합니다. 메일을 다시 받으려면 일부 메일을 삭제하거나 요금제를 업그레이드하세요.",
+    storage_locked_bounce_warning:
+      "공간이 비지 않으면 수신 메일이 {{days}}일 뒤부터 반송됩니다. 머지않아 이메일을 정리하거나 업그레이드하면 메일이 계속 들어옵니다.",
+    storage_full:
+      "저장 공간이 가득 찼습니다. 공간을 만들려면 요금제를 업그레이드하거나 이메일을 일부 제거하세요.",
+    plan_limit_reached:
+      "현재 요금제의 한도에 도달했습니다. 요금제를 업그레이드하거나 일부 항목을 삭제해 공간을 확보하세요.",
+    upgrade_to_unlock: "업그레이드하여 더 많은 기능 잠금 해제",
+    usage_overview: "사용량 개요",
+    usage_overview_description: "플랜 기능 전반의 현재 사용량을 추적합니다.",
+    usage_aliases: "이메일 별칭",
+    usage_domains: "사용자 정의 도메인",
+    usage_templates: "이메일 템플릿",
+    usage_signatures: "서명",
+    usage_ghost_aliases: "이번 달 고스트 별칭",
+    usage_storage: "저장 공간",
+    usage_of: "{{limit}} 중 {{current}}",
+    usage_unlimited: "무제한",
+    usage_at_limit: "한도에 도달",
+    usage_loading: "사용량 데이터 로드 중...",
+    usage_contacts: "연락처",
+    usage_filters: "맞춤 필터",
+    usage_custom_categories: "맞춤 카테고리",
+    upgrade_headroom_title: "{{resource}} 더 받기",
+    upgrade_headroom_subtitle:
+      "{{plan}}에서 {{resource}} {{max}}개 중 {{current}}개를 사용하고 있습니다. 업그레이드하면 한도가 늘어납니다.",
+    upgrade_modal_title: "계속하려면 업그레이드하세요",
+    upgrade_modal_description_specific:
+      "{{plan}} 요금제의 {{resource}} 한도에 도달했습니다. 업그레이드하면 한도가 늘어나고 캘린더를 계속 동기화할 수 있습니다.",
+    upgrade_modal_description_generic:
+      "현재 요금제의 한도에 도달했습니다. 업그레이드하면 한도가 늘어나고 캘린더를 계속 동기화할 수 있습니다.",
+    usage_linked_accounts: "로그인된 계정",
+    upgrade_linked_accounts_note:
+      "모든 계정은 안전합니다. 이 기기가 동시에 로그인 상태로 유지하는 계정 수입니다.",
+    upgrade_linked_accounts_link: "여러 계정이 작동하는 방식 알아보기",
+    usage_external_accounts: "외부 계정",
+    upgrade_external_accounts_note:
+      "요금제를 업그레이드하면 외부 계정을 더 연결할 수 있습니다.",
+    upgrade_generic_resource: "플랜 한도",
+    upgrade_perk_storage: "일정, 첨부 파일, 메일을 위한 더 많은 저장 공간",
+    upgrade_perk_aliases: "더 많은 별칭과 사용자 도메인",
+    upgrade_perk_domains: "고급 필터, 서명 및 템플릿",
+    upgrade_perk_features: "Aster Calendar는 모든 요금제에 계속 포함됩니다",
+    upgrade_view_plans: "플랜 보기",
+    upgrade_buy_storage: "저장 공간 구매",
+    upgrade_inline_card_title: "플랜 한도에 도달했습니다",
+    upgrade_inline_card_description:
+      "업그레이드하여 더 추가하거나 항목을 제거하여 공간을 확보하세요.",
+    all_star_features: "Star의 모든 기능 포함:",
+    all_nova_features: "Nova의 모든 기능 포함:",
     payment: "결제",
     cancels: "취소",
     renews: "갱신",
@@ -4611,6 +5026,8 @@ export const ko = {
     "connection.cdn_relay": "CDN Relay",
     "connection.cdn_relay_description":
       "요청이 Aster에 도달하기 전에 글로벌 CDN을 거칩니다. IP 주소가 Aster에 노출되지 않으며, 트래픽이 일반 CDN 트래픽과 구분되지 않습니다.",
+    "connection.tor_warning":
+      "모든 트래픽이 Tor 네트워크를 통해 전달됩니다. 성능이 느려질 수 있습니다.",
     "connection.status_connected": "연결됨",
     "connection.status_connecting": "연결 중...",
     "connection.status_error":
@@ -4622,8 +5039,6 @@ export const ko = {
       "Tor가 활성화되지 않았습니다. 익명성 보호를 위해 요청이 차단되었습니다.",
     "connection.tor_blocked_connecting":
       "Tor가 아직 연결 중입니다. 익명성 보호를 위해 요청이 차단되었습니다.",
-    "connection.tor_warning":
-      "모든 트래픽이 Tor 네트워크를 통해 전달됩니다. 성능이 느려질 수 있습니다.",
     "connection.requires_native_app": "데스크톱 및 모바일 앱에서 사용 가능",
     "connection.requires_desktop_app": "데스크톱 앱에서 사용 가능",
     "connection.coming_soon": "출시 예정",
@@ -4648,10 +5063,18 @@ export const ko = {
     gmail_import_description: "Google Takeout의 MBOX",
     outlook_import: "Outlook",
     outlook_import_description: "PST, MBOX 또는 EML 파일",
+    yahoo_import: "Yahoo 메일",
+    yahoo_import_description: "MBOX 또는 EML 내보내기",
+    icloud_import: "iCloud 메일",
+    icloud_import_description: "MBOX 또는 EML 내보내기",
     protonmail_import: "ProtonMail",
     protonmail_import_description: "MBOX 또는 EML 내보내기",
     any_email_import: "모든 이메일",
     any_email_import_description: "MBOX, EML, CSV, PST 파일",
+    manual_import: "수동 가져오기",
+    manual_import_description: "MBOX, EML 또는 PST 파일 업로드",
+    mbox_import: "MBOX",
+    eml_import: "EML",
     search_history: "검색 기록",
     folders_limit: "폴더",
     onboarding_compose_title: "첫 메일 작성하기",
@@ -4689,6 +5112,7 @@ export const ko = {
       "설정을 완료하려면 앱에서 생성된 6자리 코드를 아래에 입력하세요.",
     verify_2fa_setup: "설정을 확인하려면 인증 앱의 6자리 코드를 입력하세요",
     two_factor_auth_enabled: "이중 인증이 활성화되었습니다",
+    two_factor_auth_disabled: "이중 인증이 비활성화되었습니다",
     backup_code_security_note:
       "각 백업 코드는 한 번만 사용할 수 있습니다. 안전하게 보관하세요.",
     delete_alias_confirmation:
@@ -4702,6 +5126,12 @@ export const ko = {
       "새로 만든 고스트 별칭은 30일이 지나야 만료시킬 수 있습니다. 이 별칭은 {{date}}부터 만료시킬 수 있습니다. Supernova로 업그레이드하면 고스트 별칭을 즉시 만료할 수 있습니다.",
     delete_signature_confirmation:
       "이 서명을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    delete_signature_title: "서명 삭제",
+    delete_signature_message:
+      "이 서명을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    delete_template_title: "템플릿 삭제",
+    delete_template_message:
+      "이 템플릿을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
     delete_domain_confirmation:
       "이 도메인을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
     delete_address_confirmation:
@@ -4717,6 +5147,9 @@ export const ko = {
     require_encryption_title: "암호화 필수",
     require_encryption_description:
       "알려진 키가 있는 수신자에게 암호화되지 않은 전송을 방지합니다",
+    obscure_subject_title: "암호화 메일의 제목 숨기기",
+    obscure_subject_description:
+      "메시지가 암호화되면 보이는 제목을 점 세 개로 바꾸고, 실제 제목은 암호화된 부분에 담습니다",
     show_encryption_indicators_title: "암호화 표시기 표시",
     show_encryption_indicators_description:
       "암호화된 메시지에 잠금 아이콘을 표시합니다",
@@ -4756,6 +5189,14 @@ export const ko = {
     keyserver_status_not_published: "게시 안 됨",
     keyserver_status_awaiting: "확인 대기 중",
     keyserver_status_failed: "실패",
+    keyserver_tip_published:
+      "Your public key is listed on keyservers. People who look up your address can find it and encrypt mail to you.",
+    keyserver_tip_not_published:
+      "Your public key is not listed on any keyserver yet. Nobody can find it by searching, so publish it only if you want people to encrypt mail to you with a key lookup.",
+    keyserver_tip_awaiting:
+      "A keyserver sent a confirmation email. Open it and confirm to finish publishing your key.",
+    keyserver_tip_failed:
+      "Publishing your key did not work. Try again in a few minutes.",
     keyserver_awaiting_hint:
       "키가 업로드되었습니다. 받은 편지함에서 keys.openpgp.org의 확인 메일을 찾아 링크를 클릭하여 게시를 완료하세요.",
     keyserver_failed_hint: "키 서버가 키를 거부했습니다. 다시 게시해 보세요.",
@@ -4772,6 +5213,9 @@ export const ko = {
     info_require_encryption_title: "암호화 필수",
     info_require_encryption_description:
       "엔드투엔드로 암호화할 수 있는 이메일만 보냅니다. 수신자에게 PGP 키가 없으면 메시지가 전송되지 않습니다.",
+    info_obscure_subject_title: "암호화 메일의 제목 숨기기",
+    info_obscure_subject_description:
+      "제목은 보통 암호화되지 않은 채 전달되므로 메일을 처리하는 누구나 읽을 수 있습니다. 이 설정을 켜면 암호화된 메시지는 제목 자리에 점 세 개를 넣어 전송되고, 실제 제목은 암호화된 부분에서 보호됩니다. 보호된 헤더를 지원하는 메일 앱을 쓰는 받는 사람은 실제 제목을 봅니다. 그렇지 않은 사람은 목록에서 점 세 개만 보고 메시지 맨 위에서 제목을 확인합니다. 이 절충을 받아들일 때만 켜세요.",
     info_storage_format_title: "저장 형식",
     info_storage_format_description:
       "Aster 서버는 암호화된 이메일을 Aster의 표준 저장소에 보관합니다. 비공개 IPFS는 역시 Aster 서버에서 실행되는 콘텐츠 주소 기반 저장소에 보관합니다. 어느 경우든 사용자의 키로만 복호화할 수 있습니다.",
@@ -4859,6 +5303,12 @@ export const ko = {
     reduce_motion_description: "애니메이션과 전환 효과를 최소화합니다",
     compact_mode: "컴팩트 모드",
     compact_mode_description: "더 적은 간격으로 더 많은 콘텐츠를 표시합니다",
+    minimize_sidebar: "사이드바 최소화",
+    minimize_sidebar_description:
+      "공간을 절약하기 위해 사이드바를 아이콘으로 축소합니다",
+    show_side_panel: "사이드 패널 표시",
+    show_side_panel_description:
+      "연락처와 다른 빠른 도구를 메일 옆 패널에 표시합니다.",
     enable_shortcuts_description: "앱 전체에서 키보드 단축키를 활성화합니다",
     font_size_small: "작게",
     font_size_default: "기본",
@@ -4871,6 +5321,179 @@ export const ko = {
     create_email_alias: "이메일 별칭 만들기",
     email_aliases: "이메일 별칭",
     custom_domains_label: "사용자 정의 도메인",
+    domain_promo_title: "사용자 정의 도메인 사용",
+    domain_promo_subtitle:
+      "도메인을 연결하여 개인화된 주소로 이메일을 보내고 받으세요",
+    domain_promo_cta: "도메인 연결",
+    domain_purchase_banner_title: "나만의 이메일 도메인 만들기",
+    domain_purchase_banner_subtitle:
+      "검색하고 구매하면 몇 초 만에 메일 수신 시작. DNS는 자동으로 설정됩니다.",
+    domain_purchase_banner_cta: "도메인 구매",
+    domain_purchase_title: "도메인 구매",
+    domain_purchase_search_placeholder: "도메인 이름 검색",
+    domain_purchase_per_year: "{{price}}/년",
+    domain_purchase_taken: "사용 불가",
+    domain_purchase_unchecked: "확인 불가",
+    domain_purchase_unchecked_hint:
+      "지금은 이 도메인을 확인할 수 없습니다. 나중에 다시 시도해 주세요.",
+    domain_purchase_no_results: "사용 가능한 도메인이 없습니다",
+    domain_purchase_renews_at: "갱신 요금 {{price}}/년",
+    domain_purchase_years: "등록 기간",
+    domain_purchase_one_year: "1년",
+    domain_purchase_n_years: "{{count}}년",
+    domain_purchase_pay_with: "결제 수단",
+    domain_purchase_pay_card: "카드",
+    domain_purchase_pay_crypto: "암호화폐",
+    domain_purchase_buy: "{{price}}에 구매",
+    domain_purchase_error: "구매에 실패했습니다. 다시 시도해 주세요.",
+    domain_purchase_error_taken:
+      "방금 다른 사용자가 이 도메인을 등록했습니다. 다른 도메인을 선택해 주세요.",
+    domain_purchase_error_limit:
+      "현재 요금제의 도메인 한도에 도달했습니다. 더 추가하려면 업그레이드해 주세요.",
+    domain_purchase_error_slow_down:
+      "지금은 도메인 주문이 너무 많습니다. 진행 중인 주문을 완료하거나 잠시 기다려 주세요.",
+    domain_purchase_progress_title: "{{domain}} 설정 중",
+    domain_purchase_step_payment: "결제 완료",
+    domain_purchase_step_registering: "NameSilo에 등록 중",
+    domain_purchase_step_dns: "DNS 구성 중",
+    domain_purchase_step_activating: "메일함 활성화 중",
+    domain_purchase_step_done: "도메인 활성화됨",
+    domain_purchase_done_note:
+      "도메인이 준비되었습니다. 이제 주소와 별칭을 만들 수 있습니다.",
+    domain_purchase_slow_note:
+      "평소보다 오래 걸리고 있습니다. 백그라운드에서 완료한 후 이메일로 알려드리겠습니다.",
+    domain_purchase_refunded:
+      "등록하기 전에 이 도메인을 사용할 수 없게 되었습니다. 결제가 환불되었습니다.",
+    domain_purchase_try_instead: "대신 이런 이름은 어떠세요",
+    domain_purchase_empty_subtitle:
+      "단어, 이름 또는 전체 도메인을 입력하세요. 판매 중인 모든 확장자를 확인해 사용 가능한 것을 보여드립니다.",
+    domain_purchase_empty_included:
+      "모든 도메인에 WHOIS 비공개, 자동 설정된 DNS, 무제한 주소가 포함됩니다.",
+    domain_purchase_terms_inline:
+      "도메인은 NameSilo를 통해 등록됩니다. 구매하면 {{aster}}, {{registrar}} 및 {{icann}}에 동의하게 됩니다. 도메인이 생성되면 등록은 취소할 수 없습니다.",
+    domain_purchase_empty_title: "무엇이든 입력해 시작하세요",
+    domain_purchase_search_failed: "검색에 실패했습니다. 다시 시도해 주세요.",
+    domain_purchase_search_rate_limited:
+      "검색 횟수가 너무 많습니다. 1분 후에 다시 시도해 주세요.",
+    domain_purchase_not_released:
+      "도메인 구매는 아직 제공되지 않습니다. 다음 업데이트에서 지원할 예정입니다.",
+    domain_purchase_retry: "다시 시도",
+    domain_purchase_step_choose: "이름 선택",
+    domain_purchase_step_checkout: "결제",
+    domain_purchase_step_activate: "사용 시작",
+    domain_purchase_intro_title: "나만의 이메일 도메인을 찾아보세요",
+    domain_purchase_intro_sub:
+      "간단한 두 가지 질문에 답하면 사용 가능한 도메인을 보여드립니다.",
+    domain_purchase_intro_name_q:
+      "어떤 이름을 원하시나요? 비즈니스, 프로젝트 또는 본인 이름도 좋습니다.",
+    domain_purchase_intro_name_ph:
+      "harborcoffee 또는 alexcarter처럼 이름을 입력하세요",
+    domain_purchase_intro_tld_q: "선호하는 확장자가 있나요?",
+    domain_purchase_intro_cta: "사용 가능한 도메인 보기",
+    domain_purchase_intro_skip: "건너뛰고 직접 검색",
+    domain_purchase_intro_replay: "가이드 시작 다시 보기",
+    domain_purchase_intro_examples: "또는 예시로 시작하기",
+    domain_purchase_intro_tld_title: "이제 도메인 확장자를 선택하세요",
+    domain_purchase_intro_tld_sub:
+      "확장자에 따라 가격과 주소의 느낌이 달라집니다. 잘 모르겠다면 전체를 그대로 두세요. 조건에 맞는 것을 모두 보여드립니다.",
+    domain_purchase_results_for: "{{name}} 검색 결과입니다",
+    domain_purchase_results_for_sub:
+      "마음에 드는 것을 선택하세요. 결제는 1분이면 끝나고, 완료하는 순간부터 새 주소로 메일을 받을 수 있습니다.",
+    domain_purchase_change_name: "이름 변경",
+    domain_purchase_purchased_desc:
+      "Aster를 통해 구매한 도메인은 여기에 표시되며 자동으로 커스텀 도메인으로 작동합니다. 이름을 고르고 결제하면 바로 사용할 수 있습니다.",
+    domain_purchase_filter_price: "최대 가격",
+    domain_purchase_filter_price_any: "모든 가격",
+    domain_purchase_more_suggestions: "아이디어 더 생성",
+    domain_purchase_sort_by: "정렬 기준",
+    domain_purchase_order_summary: "주문 요약",
+    domain_purchase_summary_whois: "WHOIS 개인정보 보호",
+    domain_purchase_summary_dns: "자동 DNS 설정",
+    domain_purchase_summary_included: "포함",
+    domain_purchase_total_today: "오늘 결제 금액",
+    domain_purchase_years_line: "{{count}}년 등록",
+    domain_purchase_secure_checkout: "Stripe 보안 결제",
+    domain_purchase_crypto_warning_title: "먼저 암호화폐 잔액을 충전하세요",
+    domain_purchase_crypto_warning_body:
+      "암호화폐 주문은 Aster 암호화폐 잔액에서 결제됩니다. 구매 전에 잔액을 충전하세요. 그렇지 않으면 잔액이 전액을 충당할 때까지 도메인이 보류 상태로 유지됩니다.",
+    domain_purchase_crypto_warning_hint:
+      "결제 페이지에서 충전할 수 있으며, 계정 크레딧과 동일한 잔액입니다.",
+    domain_purchase_included_heading: "도메인에 포함된 모든 기능",
+    domain_purchase_renew: "갱신",
+    domain_purchase_manage: "관리",
+    domain_purchase_manage_description:
+      "이 등록 정보를 확인하고 만료 전에 갱신하세요.",
+    domain_purchase_manage_status: "상태",
+    domain_purchase_manage_status_active: "활성",
+    domain_purchase_manage_status_expiring: "곧 만료",
+    domain_purchase_manage_registered: "등록일",
+    domain_purchase_manage_expires: "만료일",
+    domain_purchase_manage_term: "기간",
+    domain_purchase_manage_paid: "결제 금액",
+    domain_purchase_manage_auto_renew_note:
+      "이 도메인은 자동으로 갱신되지 않습니다. 계속 사용하려면 만료일 전에 갱신하세요.",
+    domain_purchase_manage_dns: "도메인 설정 열기",
+    domain_purchase_manage_support_note:
+      "이 도메인을 다른 등록기관으로 이전하거나 환불을 문의하려면 지원팀에 연락하세요.",
+    domain_purchase_manage_support_subject: "{{domain}} 관련 문의",
+    domain_purchase_filter_all: "전체",
+    domain_purchase_filter_available: "사용 가능",
+    domain_purchase_filter_taken: "사용 중",
+    domain_purchase_sort_label: "정렬",
+    domain_purchase_sort_relevance: "관련성",
+    domain_purchase_sort_price_low: "가격: 낮은 순",
+    domain_purchase_sort_price_high: "가격: 높은 순",
+    domain_purchase_sort_az: "이름: A-Z 순",
+    domain_purchase_sort_discount: "할인율 높은 순",
+    domain_purchase_show_more: "더 많은 결과 보기",
+    domain_purchase_results_count: "결과 {{count}}개",
+    domain_purchase_discount_tooltip:
+      "등록기관의 첫해 할인 가격입니다. 이후에는 연 {{price}}에 갱신됩니다.",
+    domain_purchase_purchased_info:
+      "Aster를 통해 구매한 도메인이 여기에 표시됩니다. WHOIS 개인정보 보호와 함께 등록해 드리고 메일 DNS를 모두 자동으로 설정하므로 바로 주소를 만들 수 있습니다. 각 도메인은 회원님이 승인할 때만 갱신됩니다. 나중에 도메인을 다른 등록기관으로 이전하고 싶다면 지원팀이 이전을 처리해 드립니다. ICANN 규정에 따라 신규 등록은 첫 60일 동안 이전이 잠깁니다.",
+    domain_purchase_dont_have: "도메인이 없으신가요? 여기를 클릭해 구매하세요.",
+    domain_purchase_sort_price: "낮은 가격순",
+    domain_purchase_leave_title: "Aster Mail을 떠나시겠어요?",
+    domain_purchase_leave_message: "이 링크는 새 탭에서 {{host}}을(를) 엽니다.",
+    domain_purchase_purchased_label: "구매한 도메인",
+    domain_purchase_purchased_empty: "구매한 도메인이 아직 없습니다",
+    domain_purchase_renewal_empty_desc:
+      "After you buy a domain, you can turn on automatic renewal here so it never lapses.",
+    domain_purchase_purchased_expires: "{{date}} 만료",
+    domain_purchase_purchased_in_progress: "설정 중...",
+    domain_purchase_purchased_awaiting: "결제 대기 중",
+    domain_purchase_awaiting_note:
+      "아직 결제가 확인되지 않았습니다. 결제를 완료해 주문을 마치거나, 이 창을 닫고 나중에 구매한 도메인에서 결제할 수 있습니다.",
+    domain_purchase_done_warmup:
+      "참고: 도메인의 DNS가 인터넷에 전파되는 데 최대 1시간이 걸릴 수 있으며, Gmail 같은 제공업체는 갓 만들어진 도메인을 처음에는 신중하게 다룹니다. 도메인 이력이 쌓일수록 전달률이 좋아집니다.",
+    domain_purchase_create_first_address: "첫 주소 만들기",
+    domain_purchase_progress_note:
+      "도메인을 등록하고 메일함을 설정하는 동안 잠시 기다려 주세요. 보통 1분 정도 걸립니다.",
+    domain_purchase_complete_cta: "구매 완료하기",
+    domain_purchase_open_checkout: "결제 페이지 다시 열기",
+    domain_purchase_cancel_payment_title: "이 결제를 취소할까요?",
+    domain_purchase_cancel_payment_message:
+      "맞춤 도메인에 대한 이 결제를 정말 취소하시겠어요?",
+    domain_purchase_cancel_payment_confirm: "결제 취소",
+    domain_purchase_cancel_payment_keep: "결제 유지",
+    domain_purchase_purchased_lapsed: "만료됨 - 다시 구매",
+    domain_purchase_error_paused:
+      "도메인 구매가 몇 분 동안 일시 중지되었습니다. 잠시 후 다시 시도해 주세요.",
+    domain_purchase_error_not_allowed:
+      "이 도메인은 현재 회원님 계정에서 구매할 수 없습니다. 다른 이름을 사용하거나 지원팀에 문의해 주세요.",
+    domain_purchase_order_expired:
+      "이 주문은 결제 전에 만료되었습니다. 새로 구매를 시작해 주세요.",
+    domain_purchase_order_lapsed:
+      "이 도메인은 만료일이 지나 더 이상 활성 상태가 아닙니다. 다시 구매하면 되찾을 수 있습니다.",
+    domain_purchase_terms_notice:
+      "Aster는 등록기관 파트너를 통해 회원님 대신 도메인을 등록하며, 갱신 요금은 결제 전에 항상 표시됩니다. 도메인을 만료되도록 두신 경우, 되찾으려면 등록기관의 복구 수수료가 부과될 수 있습니다.",
+    domain_purchase_terms_aster: "Aster 서비스 약관",
+    domain_purchase_terms_registrar: "NameSilo 이용약관",
+    domain_purchase_terms_icann: "ICANN 등록자의 권리와 책임",
+    domain_purchase_detail_privacy_title: "기본적으로 비공개",
+    domain_purchase_detail_setup_title: "설정 불필요",
+    domain_purchase_detail_instant_title: "몇 초 만에 준비 완료",
+    domain_purchase_detail_ownership_title: "온전히 내 것",
     standard_aliases: "표준",
     create_alias: "별칭 만들기",
     alias_address: "별칭 주소",
@@ -4940,13 +5563,13 @@ export const ko = {
       "주소는 변경되었지만 암호화 키 업데이트가 끝나지 않았습니다. 그때까지 새 주소는 키에 포함되지 않습니다.",
     address_change_updating_key: "암호화 키를 업데이트하는 중",
     address_change_failed: "주소 변경이 완료되지 않았습니다. 다시 시도하세요.",
+    address_change_code_invalid: "코드가 올바르지 않습니다.",
     address_change_code_too_many:
       "잘못된 코드를 너무 여러 번 입력했습니다. 새 코드를 받으려면 변경을 다시 시작하세요.",
     address_change_code_expired:
       "코드가 만료되었습니다. 새 코드를 받으려면 변경을 다시 시작하세요.",
     address_change_taken_now:
       "다른 사람이 먼저 그 주소를 가져갔습니다. 다른 주소를 선택하세요.",
-    address_change_code_invalid: "코드가 올바르지 않습니다.",
     address_change_locked_plan: "주소 변경은 Supernova 기능입니다.",
     address_change_locked_cooldown:
       "{{date}}에 주소를 다시 변경할 수 있습니다.",
@@ -4976,19 +5599,41 @@ export const ko = {
     primary_address_reset: "기본 주소로 재설정",
     also_receives_at: "{{email}}에서도 수신합니다",
     alias_grace_days: "{{days}}일 남음",
+    alias_reserved: "예약됨",
+    alias_grace_upgrade_hint: "이 별칭을 유지하려면 업그레이드하세요",
     domain_grace_days: "{{days}}일 남음",
     domain_grace_upgrade_hint: "이 도메인을 유지하려면 업그레이드하세요",
     domain_shared_by: "{{owner}} 님이 공유",
     domain_shared_hint:
       "이 도메인은 가족 요금제의 다른 구성원 소유입니다. 소유자만 설정을 변경할 수 있습니다.",
     domain_shared_label: "공유됨",
-    alias_reserved: "예약됨",
-    alias_grace_upgrade_hint: "이 별칭을 유지하려면 업그레이드하세요",
     alias_reserved_upgrade_hint: "이 별칭을 다시 활성화하려면 업그레이드하세요",
+    create_alias_display_name_label: "표시 이름 (선택 사항)",
+    create_alias_display_name_placeholder: "발신자 이름으로 표시됨",
+    create_alias_note_label: "메모 (선택 사항)",
+    create_alias_note_placeholder: "회원님만 볼 수 있습니다",
+    alias_availability_on_save: "사용 가능 여부는 저장할 때 확인됩니다.",
+    alias_decrypt_failed_title: "이 별칭을 복호화할 수 없습니다",
+    alias_decrypt_failed_hint:
+      "이 기기에서는 세부 정보를 사용할 수 없습니다. 다시 로그인하거나 키를 복원하면 보통 해결됩니다.",
+    alias_orphaned_title: "이 별칭은 계속 메일을 받습니다",
+    alias_orphaned_hint:
+      "라벨이 이전 비밀번호로 암호화되어 있어 이 기기에서는 읽을 수 없습니다. 주소를 기억한다면 라벨을 복원할 수 있습니다. 이 주소로 보낸 메일은 계속 도착하며, 도착한 메시지의 헤더에서 전체 주소를 확인할 수 있습니다.",
+    alias_restore_action: "이 별칭 복원",
+    alias_restore_prompt:
+      "주소를 입력하세요. Aster가 이 별칭과 대조한 다음 라벨을 복원합니다.",
+    alias_restore_placeholder: "주소",
+    alias_restore_confirm: "복원",
+    alias_restore_mismatch:
+      "이 주소는 별칭과 일치하지 않습니다. 도착한 메시지의 헤더를 확인하세요.",
+    alias_restore_failed: "다시 시도하세요.",
+    recently_deleted_load_failed:
+      "최근 삭제한 별칭을 불러오지 못했습니다. 다시 시도하세요.",
     invalid_address: "유효한 이메일 주소를 입력하세요.",
     alias_already_taken: "이 별칭은 이미 사용 중입니다. 다른 별칭이면 됩니다.",
     alias_create_failed:
       "이 별칭을 저장하지 못했습니다. 다시 시도하세요. 다른 별칭은 변경되지 않았습니다.",
+    alias_captcha_required: "별칭을 만들려면 캡차를 완료하세요.",
     alias_generate_failed:
       "지금은 별칭을 생성하지 못했습니다. 다시 시도하세요.",
     alias_invalid:
@@ -5149,6 +5794,7 @@ export const ko = {
     feature_tor_support: "Tor 지원",
     feature_link_tracking: "링크 추적 보호",
     feature_remote_image_blocking: "원격 이미지 차단",
+    feature_tracker_protection: "추적기 방지",
     feature_import_gmail: "Gmail에서 가져오기",
     feature_import_outlook: "Outlook에서 가져오기",
     feature_export_emails: "이메일 내보내기",
@@ -5174,6 +5820,7 @@ export const ko = {
     feature_api_access: "API 접근",
     feature_100_emails: "100개의 이메일",
     feature_200_emails: "200개의 이메일",
+    feature_1000_emails: "메일 1,000통",
     feature_500_emails: "500개의 이메일",
     feature_10_seconds: "10초",
     feature_30_seconds: "30초",
@@ -5247,10 +5894,27 @@ export const ko = {
     delete_confirmation_word: "DELETE",
     type_delete_placeholder: "여기에 {word}를 입력하세요",
     enter_your_password_placeholder: "비밀번호를 입력하세요",
+    all_info_permanently_deleted: "모든 정보가 영구적으로 삭제됩니다.",
+    password_label: "비밀번호",
+    two_factor_code_label: "이중 인증 코드",
+    type_delete_to_confirm: "확인하려면 {word}를 입력하세요",
+    deleting_label: "삭제 중...",
+    delete_account_button: "계정 삭제",
     macos: "macOS",
     windows_linux: "Windows/Linux",
     font_size_description: "인터페이스 전체의 기본 텍스트 크기를 조정합니다",
     font_size_reset: "재설정",
+    font_size_decrease: "텍스트 작게",
+    font_size_increase: "텍스트 크게",
+    font_size_description_desktop:
+      "이메일 텍스트와 앱의 일부 텍스트 크기를 변경합니다. 모든 항목을 크게 보려면 외관에서 인터페이스 크기를 변경하세요.",
+    interface_zoom: "인터페이스 크기",
+    interface_zoom_description:
+      "앱 전체의 텍스트, 아이콘, 간격을 크게 또는 작게 표시합니다.",
+    interface_zoom_shortcut:
+      "키보드로 크기를 변경하려면 Ctrl+더하기 또는 Ctrl+빼기를 누르세요. 원래 크기로 되돌리려면 Ctrl+0을 누르세요.",
+    interface_zoom_shortcut_mac:
+      "키보드로 크기를 변경하려면 Command+더하기 또는 Command+빼기를 누르세요. 원래 크기로 되돌리려면 Command+0을 누르세요.",
     vision_description: "가시성과 대비 개선을 위한 설정",
     color_vision_description:
       "색각 결함에 맞게 인터페이스를 조정하기 위한 색상 필터를 적용합니다",
@@ -5264,11 +5928,13 @@ export const ko = {
     created_date: "{{date}} 생성됨",
     export_public_key_label: "공개 키 내보내기",
     export_private_key_label: "개인 키 내보내기",
+    verify_identity_export: "개인 키를 내보내려면 본인 확인이 필요합니다",
     export_private_key_warning:
       "파일을 안전한 곳에 보관하고 절대 공유하지 마세요. 파일을 가진 사람은 누구나 메일을 읽을 수 있습니다.",
+    export_private_key_confirm:
+      "위험을 이해하며 개인 키를 안전하게 보관하겠습니다.",
     export_two_factor_hint:
       "계정에 2단계 인증이 설정되어 있습니다. 계속하려면 인증 앱의 현재 코드를 입력하세요.",
-    verify_identity_export: "개인 키를 내보내려면 본인 확인이 필요합니다",
     two_fa_code_label: "2FA 코드",
     codes_remaining_count: "{{total}}개 중 {{remaining}}개 남음",
     codes_used_count: "{{used}}개 사용됨",
@@ -5311,6 +5977,9 @@ export const ko = {
       "인증된 사용자 정의 도메인에서도 주소를 만들 수 있습니다.",
     alias_taken_try_different:
       "이 별칭은 이미 사용 중입니다. 다른 이름을 시도하세요.",
+    alias_is_available: "이 별칭은 사용 가능합니다.",
+    alias_not_available: "이 별칭은 사용할 수 없습니다.",
+    checking_availability: "사용 가능 여부 확인 중...",
     upgrade_plan_more_aliases:
       "더 많은 별칭을 만들고 추가 기능을 잠금 해제하려면 플랜을 업그레이드하세요.",
     upgrade_plan_more_domains:
@@ -5321,8 +5990,92 @@ export const ko = {
     no_domains_yet: "아직 사용자 정의 도메인이 없습니다",
     add_first_domain: "첫 번째 사용자 정의 도메인을 추가하여 시작하세요",
     continue_setup: "설정 계속",
+    domain_pending_hint:
+      "설정 계속을 클릭하여 DNS 레코드를 구성하고 도메인을 확인하세요.",
     verified_count: "{{count}}/5 인증됨",
     used_count: "{{current}} / {{max}} 사용됨",
+    domains_usage_tip:
+      "You have used {{current}} of {{max}} domains on your plan.",
+    domains_app_title: "Aster Domains",
+    domains_app_process_heading: "How it works",
+    domains_app_step_choose_title: "Choose a domain",
+    domains_app_step_choose_desc:
+      "Search for a name, transfer one in, or connect your own.",
+    domains_app_step_register_title: "Pay and register",
+    domains_app_step_register_desc:
+      "Aster registers it for you, with no separate registrar account.",
+    domains_app_step_dns_title: "Set up DNS",
+    domains_app_step_dns_desc: "Aster adds and checks your mail records.",
+    domains_app_step_address_title: "Add addresses",
+    domains_app_step_address_desc:
+      "Create addresses on the domain and use them in Aster Mail.",
+    domains_app_step_renew_title: "Renew",
+    domains_app_step_renew_desc:
+      "See the price first, then turn on automatic renewal.",
+    domain_action_hide_records: "Hide DNS records",
+    domain_action_manage_dns: "Edit DNS records",
+    domain_action_registration: "Renewal and registration",
+    domains_app_moved_note:
+      "Your current domains have moved over to Aster Domains automatically. Nothing has changed, and this is a new interface for the same domains.",
+    domains_app_know_heading: "Good to know",
+    domains_app_know_middleman_title: "Aster handles the registrar for you",
+    domains_app_know_middleman_desc:
+      "Aster registers and manages your domain through NameSilo, an ICANN-accredited registrar. You work only with Aster, and you never need a separate registrar account.",
+    domains_app_know_privacy_title: "Your details stay private",
+    domains_app_know_privacy_desc:
+      "Aster keeps your contact details out of public WHOIS where the registry allows. A few extensions require public data, and Aster cannot hide it there.",
+    domains_app_know_accurate_title: "Registration details must be accurate",
+    domains_app_know_accurate_desc:
+      "ICANN rules require accurate contact details for every domain. A domain with false details can be suspended.",
+    domains_app_know_transfer_title: "New domains are locked for 60 days",
+    domains_app_know_transfer_desc:
+      "ICANN rules lock every new registration and transfer for 60 days. You can move the domain to another registrar after that.",
+    domains_app_know_renew_title: "Renewals keep your addresses working",
+    domains_app_know_renew_desc:
+      "You see the renewal price before you pay. If a domain expires, its website and email addresses stop working, so turn on automatic renewal or renew it yourself.",
+    domains_app_know_refund_title: "Registrations are final",
+    domains_app_know_refund_desc:
+      "Check the name before you pay. If the domain becomes unavailable before Aster registers it, you are refunded automatically.",
+    domains_app_info_dns:
+      "DNS records are public settings that tell the internet where to deliver your mail and how to check it came from you. MX records receive mail. SPF, DKIM, and DMARC help other servers trust mail from your domain.",
+    domains_app_info_whois:
+      "WHOIS is a public directory that lists who registered a domain. Aster keeps your details out of it where the registry allows.",
+    domains_app_info_icann:
+      "ICANN is the nonprofit that sets the rules for domain names. Every registrar must follow them.",
+    domains_app_info_lock:
+      "A registrar lock stops a domain from moving to another registrar. ICANN requires it for the first 60 days after a new registration or transfer.",
+    domains_app_terms: "Terms of service",
+    domains_app_what_you_can_do: "What you can do",
+    domains_app_intro:
+      "Register domains, manage your DNS, and run everything through Aster as your DNS provider.",
+    domains_app_register_title: "Register new domains",
+    domains_app_register_desc:
+      "Search for a domain and buy it. Aster sets up your mail DNS records for you.",
+    domains_app_transfer_title: "Transfer domains in",
+    domains_app_transfer_desc:
+      "Move a domain you already own to Aster and manage it in one place.",
+    domains_app_dns_title: "Manage your DNS",
+    domains_app_dns_desc:
+      "Edit records, check your email setup, and control renewals without leaving Aster.",
+    domains_app_connect_title: "Connect a domain you own",
+    domains_app_connect_desc:
+      "Keep your registrar and use the domain with Aster Mail addresses.",
+    domains_app_more_note:
+      "We may add more services to Aster Domains, and some may be free with your Aster account.",
+    domains_app_open: "Open Aster Domains",
+    domains_app_path_heading: "Which one are you?",
+    domains_app_path_own_title: "I already have a domain",
+    domains_app_path_own_desc:
+      "Keep it at your current registrar. Aster shows you the DNS records to add there, then checks them for you.",
+    domains_app_path_own_cta: "Add my domain",
+    domains_app_manage_cta: "Manage my domains",
+    domains_app_path_buy_title: "I need a domain",
+    domains_app_path_buy_desc:
+      "Search for a name and buy it from Aster. We set up all DNS records for you, so there is nothing to copy.",
+    domains_app_path_buy_cta: "Buy a domain",
+    domains_app_learn_more: "Learn more",
+    app_version_tip:
+      "This is your current version number. It tells you which release of {{product}} you are using. Include it when you contact support so we can match your report to the right release, and check Settings to see if an update is available.",
     alias_usage_remaining: "플랜에 별칭 {{count}}개가 남았습니다",
     alias_usage_remaining_other: "플랜에 별칭 {{count}}개가 남았습니다",
     alias_cap_upsell_benefit:
@@ -5331,6 +6084,7 @@ export const ko = {
       "{{plan}}에서는 월 {{price}}에 별칭을 무제한으로 사용할 수 있습니다.",
     alias_cap_upsell_alternative:
       "더 필요하면 {{plan}}이 별칭 제한을 없애 줍니다.",
+    alias_cap_upsell_title: "별칭 더 받기",
     alias_cap_upsell_cta: "{{plan}}으로 업그레이드",
     special_offer_button: "특별 혜택",
     special_offer_title: "비공개 메일과 캘린더를 반값에",
@@ -5347,15 +6101,15 @@ export const ko = {
     special_offer_feature_aliases: "무제한 별칭",
     special_offer_feature_vanguard: "Vanguard로 강화된 보안",
     special_offer_feature_storage: "500GB 암호화 저장공간",
-    special_offer_why_body:
-      "Aster는 작은 팀으로 운영되는 독립 기업이며, 여러분의 지원은 저희에게 큰 의미가 있습니다. 구독은 서비스 운영을 유지하고 저희가 매일 정성껏 Aster를 발전시켜 나갈 수 있게 해 줍니다. 이 혜택으로 더 쉽게 시작할 수 있습니다.",
-    special_offer_why_label: "이 혜택을 드리는 이유",
-    special_offer_feature_vanguard_body: "앱 잠금과 고급 개인정보 보호.",
-    special_offer_feature_domains_body: "내 도메인의 주소로 메일을 보내세요.",
-    special_offer_feature_domains: "최대 30개의 사용자 지정 도메인",
+    special_offer_feature_aliases_body: "사이트마다 별도의 주소를 사용하세요.",
     special_offer_feature_storage_body:
       "수년간의 메일과 파일을 담을 수 있는 공간입니다.",
-    special_offer_feature_aliases_body: "사이트마다 별도의 주소를 사용하세요.",
+    special_offer_feature_domains: "최대 30개의 사용자 지정 도메인",
+    special_offer_feature_domains_body: "내 도메인의 주소로 메일을 보내세요.",
+    special_offer_feature_vanguard_body: "앱 잠금과 고급 개인정보 보호.",
+    special_offer_why_label: "이 혜택을 드리는 이유",
+    special_offer_why_body:
+      "Aster는 작은 팀으로 운영되는 독립 기업이며, 여러분의 지원은 저희에게 큰 의미가 있습니다. 구독은 서비스 운영을 유지하고 저희가 매일 정성껏 Aster를 발전시켜 나갈 수 있게 해 줍니다. 이 혜택으로 더 쉽게 시작할 수 있습니다.",
     special_offer_fine_print:
       "처음 {{months}}개월 동안 월 {{offer_price}}을 결제합니다. 이후에는 설정에서 취소할 때까지 월 {{price}}으로 갱신됩니다.",
     special_offer_dismiss: "이 혜택 다시 보지 않기",
@@ -5370,12 +6124,15 @@ export const ko = {
     special_offer_fine_print_year:
       "첫 1년 동안 {{offer_price}}을 결제합니다. 이후에는 설정에서 취소할 때까지 연 {{price}}으로 갱신됩니다.",
     special_offer_billing_period: "결제 주기",
-    special_offer_black_friday_title: "블랙 프라이데이: {{months}}개월간 {{percent}}% 할인",
-    special_offer_black_friday_body: "모든 연간 요금제 또는 Star를 제외한 모든 월간 요금제를 처음 {{months}}개월 동안 {{percent}}% 할인된 가격에 이용하세요.",
+    special_offer_black_friday_title:
+      "블랙 프라이데이: {{months}}개월간 {{percent}}% 할인",
+    special_offer_black_friday_body:
+      "모든 연간 요금제 또는 Star를 제외한 모든 월간 요금제를 처음 {{months}}개월 동안 {{percent}}% 할인된 가격에 이용하세요.",
     special_offer_ends_in: "{{time}} 후 종료",
     special_offer_not_on_star_monthly: "Star 월간 요금제에는 적용되지 않습니다",
     special_offer_renews_at: "{{months}}개월 후 {{price}}로 갱신됩니다",
-    special_offer_success_title_plan: "감사합니다. 이제 {{plan}}을(를) 이용 중입니다.",
+    special_offer_success_title_plan:
+      "감사합니다. 이제 {{plan}}을(를) 이용 중입니다.",
     special_offer_choose_plan: "요금제 선택",
     plan_billing_terms:
       "구독은 취소할 때까지 표준 요금으로 자동 갱신됩니다. 설정에서 언제든지 취소할 수 있습니다.",
@@ -5399,6 +6156,99 @@ export const ko = {
       "DNS 변경 사항이 전파되는 데 최대 48시간이 걸릴 수 있습니다. 이 마법사를 닫고 나중에 인증할 수 있습니다.",
     configure_dns_description:
       "각 단계를 따라 도메인을 설정하세요. Aster는 DNS를 통해 직접 레코드를 확인합니다.",
+    domain_step_ownership_title: "이 도메인의 소유자임을 증명하세요",
+    domain_step_mx_title: "내 도메인으로 메일 받기",
+    domain_step_spf_title: "Aster가 나를 대신해 메일을 보내도록 허용",
+    domain_step_dkim_title: "보내는 메일에 서명하기",
+    domain_step_dmarc_title: "다른 사람이 나를 사칭하지 못하게 하기",
+    domain_step_tlsrpt_title: "암호화 실패 보고서 받기",
+    domain_health_ok_title: "{{domain}}이(가) 정상 작동합니다",
+    domain_connect_field_type: "유형",
+    domain_connect_host_blank: "비워 두거나 @ 입력",
+    domain_connect_at_hint:
+      "@는 {{domain}} 자체를 뜻합니다. DNS 호스트가 @를 받지 않으면 이 필드를 비워 두세요.",
+    domain_connect_status_found: "찾음",
+    domain_connect_record_found: "레코드를 찾았습니다",
+    domain_connect_moving_next: "다음 단계로 이동합니다",
+    domain_connect_not_found_title: "아직 찾을 수 없음",
+    domain_connect_not_found_body:
+      "DNS 변경 사항이 반영되기까지 몇 분 정도 걸릴 수 있습니다. 잠시 후 다시 확인하세요.",
+    domain_connect_progress: "{{verified}} of {{total}} records verified.",
+    domain_connect_using_domain: "Aster는 {{domain}}을(를) 사용합니다",
+    domain_connect_howto_signin:
+      "도메인의 DNS를 관리하는 곳에 로그인하세요. 보통 도메인을 구입한 회사입니다.",
+    domain_connect_howto_open: "DNS 설정을 열고 새 레코드를 추가하세요.",
+    domain_connect_howto_fill:
+      "레코드 유형으로 {{type}}을(를) 선택한 다음 위의 호스트 이름과 값을 해당 필드에 복사하세요.",
+    domain_connect_howto_fill_mx:
+      "레코드 유형으로 MX를 선택한 다음 위의 호스트 이름, 우선순위, 메일 서버를 해당 필드에 복사하세요.",
+    domain_connect_howto_save: "레코드를 저장한 다음 지금 확인을 클릭하세요.",
+    domain_connect_ownership_description:
+      "Aster가 도메인 소유를 확인할 수 있도록 이 TXT 레코드를 추가하세요. 이 레코드가 확인되면 나머지 레코드를 확인합니다.",
+    domain_connect_status_missing: "아직 찾지 못함",
+    domain_connect_status_checking: "확인 중",
+    domain_connect_status_waiting: "아직 확인 안 됨",
+    domain_connect_how_to: "추가 방법",
+    domain_connect_intro:
+      "보유한 도메인을 이메일 주소에 사용하세요. 다음으로 DNS 레코드 몇 개를 추가하면 Aster가 확인합니다.",
+    domain_connect_no_domain: "도메인이 없으신가요?",
+    domain_connect_buy_link: "Aster에서 구입",
+    domain_connect_title: "{{domain}} 연결",
+    domain_connect_done_title: "{{domain}}이(가) 연결됨",
+    domain_connect_done_body:
+      "도메인이 준비되었습니다. 이제 이 도메인을 사용하는 주소를 만들 수 있습니다.",
+    domain_connect_saved_note: "필수 레코드가 모두 있습니다.",
+    domain_connect_finish_later: "나중에 완료",
+    domain_connect_check_now: "지금 확인",
+    domain_health_ok_body:
+      "이 도메인으로 메일을 주고받을 수 있으며, 메시지가 서명되어 받은편지함에 도착합니다.",
+    domain_health_warning_title:
+      "메일은 작동하지만 스팸으로 분류될 수 있습니다",
+    domain_health_warning_body:
+      "이 도메인으로 메일을 받고 있습니다. 아래 항목을 완료하면 보내는 메일도 신뢰받습니다.",
+    domain_health_critical_title: "메일을 받지 못하고 있습니다",
+    domain_health_critical_body:
+      "이 도메인으로 보낸 메일이 Aster에 도착하지 않습니다. 아래 항목을 고치면 몇 분 안에 수신이 재개됩니다.",
+    domain_health_unknown_title: "DNS를 읽지 못했습니다",
+    domain_health_unknown_body:
+      "보통 레코드를 방금 변경해 아직 전파되지 않았다는 뜻입니다. 계속 확인하겠습니다.",
+    domain_health_recheck: "지금 확인",
+    domain_health_checking: "확인 중",
+    domain_health_last_checked: "마지막 확인: {{when}}",
+    domain_health_auto_checking: "몇 초마다 자동으로 다시 확인합니다",
+    domain_check_mx_label: "메일 수신",
+    domain_check_spf_label: "보내기 권한",
+    domain_check_dkim_label: "메시지 서명",
+    domain_check_dmarc_label: "사칭 방지",
+    domain_check_mx_pass:
+      "이 도메인으로 보낸 메일이 Aster 받은편지함에 도착합니다.",
+    domain_check_spf_pass:
+      "다른 제공업체가 Aster가 대신 보내는 메일을 수락합니다.",
+    domain_check_dkim_pass: "보내는 메일이 서명되어 위조로 간주되지 않습니다.",
+    domain_check_dmarc_pass:
+      "다른 사람이 내 도메인인 척 메일을 보낼 수 없습니다.",
+    domain_check_unknown:
+      "아직 이 레코드를 읽지 못했습니다. 계속 확인 중입니다.",
+    domain_check_generic_failure:
+      "이 레코드가 아직 올바르게 설정되지 않았습니다. 아래 레코드를 추가하면 해결됩니다.",
+    domain_reason_mx_missing:
+      "아직 아무도 메일을 보낼 수 없습니다. 도메인에 메일 경로가 없어 메시지가 보낸 사람에게 반송됩니다.",
+    domain_reason_mx_points_elsewhere:
+      "메일이 Aster가 아니라 이전 제공업체로 갑니다. 기존 MX 레코드를 삭제하면 이 편지함으로 도착합니다.",
+    domain_reason_spf_missing:
+      "Aster가 대신 보낼 수 있다는 표시가 없어, 보내는 메일이 거부되거나 스팸으로 표시될 수 있습니다.",
+    domain_reason_spf_missing_include:
+      "도메인에 SPF 레코드가 있지만 Aster가 포함되어 있지 않습니다. Aster를 추가하지 않으면 보내는 메일이 거부될 수 있습니다.",
+    domain_reason_spf_duplicate_records:
+      "SPF 레코드가 두 개 이상입니다. 제공업체는 모두 무시하므로 하나의 레코드로 합치세요.",
+    domain_reason_dkim_missing_or_stale:
+      "보내는 메일에 서명이 없어 위조처럼 보입니다. 서명 레코드를 추가하면 신뢰받습니다.",
+    domain_reason_dmarc_missing:
+      "누구나 내 도메인인 척 메일을 보낼 수 있습니다. 위 두 항목이 작동하면 이 레코드를 추가하세요.",
+    domain_fix_show_record: "추가할 레코드 보기",
+    domain_fix_hide_record: "레코드 숨기기",
+    domain_provider_detected: "DNS는 {{provider}}에서 관리합니다",
+    domain_provider_open: "{{provider}} 열기",
     domain_input_description:
       "도메인 이름을 입력하세요. 추가한 후 DNS 설정 안내를 받게 됩니다.",
     domain_limit_all_used:
@@ -5592,6 +6442,8 @@ export const ko = {
     smtp_test_failed:
       "발신 서버 시험이 통과하지 않았습니다. 아래의 서버, 포트, 비밀번호가 확인할 부분입니다.",
     deleted_emails_count: "{{count}}개의 이메일이 삭제됨",
+    deleted_emails_count_other: "메일 {{count}}개를 삭제했습니다",
+    deleted_emails_count_one: "메일 {{count}}개를 삭제했습니다",
     edit_external_account_description:
       "외부 계정 설정을 업데이트합니다. 자격 증명을 업데이트하려면 다시 입력하세요.",
     add_external_account_description:
@@ -5633,6 +6485,24 @@ export const ko = {
     sync_failed:
       "동기화가 완료되지 않았습니다. 자동으로 다시 시도합니다. 양쪽의 메일은 안전합니다.",
     not_synced: "동기화되지 않음",
+    protocol_tooltip_imap:
+      "IMAP은 메일을 서버에 보관하고 모든 변경 사항을 모든 기기에 동기화합니다.",
+    protocol_desc_imap: "폴더를 동기화하고 모든 기기를 최신 상태로 유지합니다.",
+    protocol_desc_pop3:
+      "메일을 한 번만 내려받고 이후에는 아무것도 동기화하지 않습니다.",
+    protocol_tooltip_pop3:
+      "POP3는 메일을 기기 한 대로 내려받고 변경 사항을 되돌려 보내지 않습니다.",
+    protocol_tooltip_jmap:
+      "JMAP은 아직 지원하는 제공업체가 적은 최신 동기화 프로토콜입니다.",
+    account_enabled_tooltip: "이 계정은 동기화되고 있습니다.",
+    account_paused_tooltip: "이 계정의 동기화가 일시 정지되었습니다.",
+    account_pause_tooltip: "동기화 일시 정지",
+    account_resume_tooltip: "동기화 재개",
+    last_sync_tooltip: "이 계정을 마지막으로 동기화한 시간",
+    not_synced_tooltip: "이 계정은 아직 동기화되지 않았습니다.",
+    sync_now_tooltip: "지금 동기화",
+    edit_account_tooltip: "계정 편집",
+    remove_account_tooltip: "계정 제거",
     sync_failed_detail:
       "{{time}}의 최근 동기화가 완료되지 않았습니다. 다시 시도하거나 계정 비밀번호를 확인하면 보통 해결됩니다.",
     external_accounts: "외부 계정",
@@ -5644,12 +6514,22 @@ export const ko = {
     no_external_accounts_description:
       "다른 제공업체에서 이메일을 가져오고 보내기 위해 외부 이메일 계정을 연결하세요",
     external_account_count: "{{count}}개의 외부 계정",
+    external_account_count_other: "외부 계정 {{count}}개",
+    external_account_count_one: "외부 계정 {{count}}개",
     email_count: "{{count}}개의 이메일",
+    email_count_other: "메일 {{count}}개",
+    email_count_one: "메일 {{count}}개",
     purge_confirm_message:
       "{{email}}에서 가져온 {{count}}개의 이메일이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.",
+    purge_confirm_message_other:
+      "{{email}}에서 가져온 메일 {{count}}개를 영구 삭제합니다. 이 작업은 취소할 수 없습니다.",
+    purge_confirm_message_one:
+      "{{email}}에서 가져온 메일 {{count}}개를 영구 삭제합니다. 이 작업은 취소할 수 없습니다.",
     this_account: "이 계정",
     storage_limit_reached: "저장 공간 제한에 도달했습니다",
     auto_forward_title: "자동 전달",
+    auto_forward_description:
+      "조건에 따라 수신 이메일을 다른 주소로 자동으로 전달합니다. 전달 규칙은 이메일 내용에 접근하지 않고 이메일 헤더(발신자, 수신자, 제목)를 평가합니다.",
     forwarding_failed_badge: "전달되지 않음",
     forwarding_failed_encryption:
       "암호화 필수가 켜져 있지만 {{ address }}에 PGP 키가 없어 메시지가 전달되지 않습니다. 암호화 설정에서 암호화 필수를 끄거나 수신자의 공개 키를 추가하세요.",
@@ -5668,8 +6548,6 @@ export const ko = {
       "주소를 확인했습니다. 전달이 활성화되었습니다.",
     forwarding_confirmed_failed:
       "이 확인 링크는 유효하지 않거나 만료되었습니다. 규칙에서 새로 보내세요.",
-    auto_forward_description:
-      "조건에 따라 수신 이메일을 다른 주소로 자동으로 전달합니다. 전달 규칙은 이메일 내용에 접근하지 않고 이메일 헤더(발신자, 수신자, 제목)를 평가합니다.",
     add_rule: "규칙 추가",
     edit_forwarding_rule: "전달 규칙 편집",
     create_forwarding_rule: "전달 규칙 만들기",
@@ -5681,6 +6559,8 @@ export const ko = {
     allowlist_description:
       "허용된 발신자의 이메일은 스팸으로 표시되지 않습니다.",
     add_to_allowlist: "허용 목록에 추가",
+    allowlist_popup_description:
+      "이 발신자 또는 도메인의 이메일은 스팸으로 표시되지 않으며 항상 받은 편지함에 도착합니다.",
     entire_domain: "전체 도메인",
     unreadable_entry_title: "읽을 수 없는 항목",
     unreadable_entry_hint:
@@ -5690,9 +6570,15 @@ export const ko = {
     external_accounts_limit_reached:
       "최대 5개의 계정을 연결할 수 있습니다. 다른 계정을 추가하려면 먼저 하나를 제거하세요.",
     no_allowed_senders: "허용된 발신자가 없습니다",
+    failed_to_load_allowlist: "다시 시도하세요.",
+    failed_to_load_blocklist: "다시 시도하세요.",
     add_senders_allowlist_hint:
       "발신자 또는 도메인을 추가하여 이메일이 항상 받은 편지함에 도착하도록 하세요",
+    allow_sender: "발신자 허용",
+    sender_added_to_allowlist: "발신자가 허용 목록에 추가되었습니다",
     allowed_senders_count: "허용된 발신자 {{count}}명",
+    allowed_senders_count_other: "허용된 발신자 {{count}}명",
+    allowed_senders_count_one: "허용된 발신자 {{count}}명",
     added_on_date: "{{date}}에 추가됨",
     enter_domain_placeholder: "도메인 입력 (예: company.com)",
     enter_email_placeholder: "이메일 주소 입력...",
@@ -5703,7 +6589,9 @@ export const ko = {
     drag_drop_files: "파일을 여기로 끌어다 놓으세요",
     supported_import_formats: "MBOX, EML, CSV, PST 파일을 지원합니다",
     browse_files: "파일 찾아보기",
+    browse_folder: "폴더 선택",
     importing_emails_progress: "이메일 가져오는 중...",
+    import_folder_prep_status: "폴더 준비 중... ({{done}}/{{total}})",
     emails_of_total: "{{total}}개 중 {{current}}개 이메일",
     cancel_import: "가져오기 취소",
     emails_imported_count: "{{count}}개 이메일 가져옴",
@@ -5732,7 +6620,11 @@ export const ko = {
     plan_storage_value: "{{value}} 저장 공간",
     plan_aliases_count: "{{count}}개 별칭",
     plan_domains_count: "{{count}}개 도메인",
+    plan_domains_count_other: "도메인 {{count}}개",
+    plan_domains_count_one: "도메인 {{count}}개",
     forwarding_rules_count: "{{count}}개의 전달 규칙",
+    forwarding_rules_count_other: "전달 규칙 {{count}}개",
+    forwarding_rules_count_one: "전달 규칙 {{count}}개",
     keeps_copy: "사본 보관",
     vacation_reply_title: "부재중 자동 응답",
     vacation_reply_description:
@@ -5754,15 +6646,21 @@ export const ko = {
     vacation_reply_empty: "자동 응답이 설정되지 않았습니다",
     vacation_reply_saved: "자동 응답이 저장되었습니다",
     vacation_reply_deleted: "자동 응답이 삭제되었습니다",
+    vacation_reply_edit: "부재중 자동 응답 편집",
+    vacation_reply_setup: "부재중 자동 응답 설정",
     vacation_reply_toggled_on: "자동 응답이 활성화되었습니다",
     vacation_reply_toggled_off: "자동 응답이 비활성화되었습니다",
     blocked_senders_title: "차단된 발신자",
     blocked_senders_description:
       "차단된 발신자의 이메일은 자동으로 받은 편지함에서 필터링됩니다.",
+    block_sender_popup_description:
+      "이 발신자의 이메일은 자동으로 받은 편지함에서 필터링됩니다.",
     no_blocked_senders: "차단된 발신자 없음",
     block_senders_hint:
       "프로필 메뉴에서 발신자를 차단하여 받은 편지함에서 이메일을 필터링하세요",
     blocked_senders_count: "{{count}}명의 차단된 발신자",
+    blocked_senders_count_other: "차단된 발신자 {{count}}명",
+    blocked_senders_count_one: "차단된 발신자 {{count}}명",
     blocked_date: "{{date}} 차단됨",
     snooze_description:
       "원치 않는 구독을 일시 중지하세요. 다시 알림 설정된 발신자는 자동으로 받은 편지함에서 필터링됩니다.",
@@ -5784,6 +6682,16 @@ export const ko = {
     email_signature_title: "이메일 서명",
     email_signature_description:
       "이메일 서명을 만들고 관리하세요. 모든 서명은 종단간 암호화됩니다.",
+    show_badges_in_signature: "이메일에 배지 표시",
+    show_badges_in_signature_description:
+      "발신 이메일의 서명 영역에 배지를 표시합니다.",
+    show_signature_separator: "서명 구분선",
+    show_signature_separator_description:
+      "발신 이메일의 서명 위에 '--' 구분선을 추가합니다.",
+    show_aster_branding: "Aster 브랜딩 표시",
+    show_aster_branding_description:
+      "발신 이메일에 'Secured by Aster Mail' 서명을 포함합니다",
+    show_aster_branding_free_note: "무료 플랜에서는 항상 표시됩니다",
     signature_mode: "서명 모드",
     signature_off: "끄기",
     signature_auto: "자동",
@@ -5853,11 +6761,23 @@ export const ko = {
       "이메일 작성을 빠르게 하기 위해 첫 번째 템플릿을 만드세요.",
     spam_filtering_title: "스팸 필터링",
     spam_filtering_description: "스팸 감지 및 관리 방법을 설정합니다.",
+    spam_filter_enabled: "스팸 필터 활성화",
+    spam_filter_enabled_description:
+      "스팸을 자동으로 감지해 스팸 폴더로 분류합니다. 스팸을 직접 관리하려면 이 기능을 끄세요.",
+    spam_settings_load_failed:
+      "스팸 설정을 불러오지 못했습니다. 표시된 값이 계정 설정과 다를 수 있습니다.",
+    dev_mode_needs_unlock:
+      "개발자 모드를 변경하려면 보관함의 잠금을 해제하세요.",
+    translate_languages_keep_one: "번역에 사용할 언어를 하나 이상 남겨 두세요.",
     spam_sensitivity: "스팸 감도",
+    spam_sensitivity_description:
+      "낮을수록 정상 이메일을 스팸으로 표시할 가능성이 낮아집니다",
     auto_delete_spam_after: "일정 기간 후 스팸 자동 삭제",
     auto_delete_trash_after: "일정 기간 후 휴지통 자동 삭제",
     auto_delete_trash_description:
       "이 기간보다 오래된 휴지통의 이메일은 영구적으로 삭제됩니다.",
+    auto_delete_spam_description:
+      "30일 이상 된 스팸 이메일을 자동으로 삭제합니다",
     spam_delete_hint: "이 기간보다 오래된 스팸 이메일은 영구적으로 삭제됩니다",
     save_changes: "변경 사항 저장",
     spam_low: "낮음",
@@ -5882,11 +6802,180 @@ export const ko = {
     import_emails_description:
       "Gmail, Outlook 또는 다른 이메일 서비스에서 이메일을 가져오세요. 업로드한 파일은 기기에서 암호화되고, 연결된 계정의 메일은 저장되기 전에 Aster 서버에서 암호화됩니다.",
     import_emails_button: "이메일 가져오기",
+    import_how_it_works: "작동 방식",
+    import_oauth_title: "계정 연결",
+    import_oauth_description:
+      "계정을 연결하면 보관처리된 메일, 보낸 메일, 라벨을 포함한 모든 메일을 가져옵니다. Gmail은 앱 비밀번호로, Outlook은 계정 로그인으로 연결합니다. 메일함이 크면 완료까지 며칠이 걸릴 수 있습니다.",
+    import_labels_title: "라벨이 여러 개인 메시지",
+    import_labels_description:
+      "다른 계정에서 라벨을 사용하는 경우 메시지 하나에 라벨이 여러 개 있을 수 있습니다. Aster는 각 메시지를 폴더 하나에 넣고 원래 라벨마다 Aster 라벨을 추가하므로 어느 라벨에서든 메시지를 찾을 수 있습니다.",
+    import_manual_title: "수동 가져오기",
+    import_manual_step_1:
+      "현재 이메일 제공업체에서 MBOX, EML 또는 PST 파일로 이메일을 내보내세요",
+    import_manual_step_2:
+      "Gmail의 경우 Google Takeout을 사용하세요. Outlook의 경우 PST 또는 MBOX로 내보내세요",
+    import_manual_step_3:
+      '위에서 제공업체를 선택하고 "수동"을 클릭하여 파일을 업로드하세요',
+    import_manual_step_4: "이메일은 저장되기 전에 기기에서 암호화됩니다",
+    import_oauth_button: "OAuth",
+    import_manual_button: "수동",
+    gmail_app_password_notice:
+      "이 제공업체는 앱 비밀번호를 요구합니다. 일반 계정 비밀번호는 사용할 수 없습니다.",
+    gmail_sync_setup_button: "단계 보기",
+    gmail_sync_title: "앱 비밀번호 만들기",
+    gmail_sync_intro:
+      "Aster는 보관처리된 메일, 보낸 메일, 라벨을 포함한 모든 메일을 가져옵니다. 연결하려면 앱 비밀번호를 만들어 Aster에 붙여 넣습니다.",
+    gmail_sync_step_1: "2단계 인증이 꺼져 있으면 계정에서 켭니다.",
+    gmail_sync_step_2: "앱 비밀번호를 만들어 복사합니다.",
+    gmail_sync_step_3:
+      "메일 설정에서 전체보관함, 보낸편지함, 각 라벨의 'IMAP에 표시'를 선택하고 폴더 크기 제한을 '제한하지 않음'으로 설정합니다.",
+    gmail_sync_step_4:
+      "이메일 주소를 입력하고 앱 비밀번호를 Aster에 붙여 넣습니다.",
+    gmail_sync_open_google: "계정 설정 열기",
+    gmail_sync_continue: "계속",
+    gmail_sync_note_unavailable:
+      "앱 비밀번호가 보이지 않으면 2단계 인증을 켠 후 다시 확인하세요. 보안 키만 사용하는 계정, 고급 보호 프로그램에 등록된 계정, 일부 직장 또는 학교 계정에서는 앱 비밀번호를 사용할 수 없습니다.",
+    gmail_wizard_title: "메일함 연결하기",
+    gmail_wizard_progress: "{{total}}단계 중 {{current}}단계",
+    gmail_wizard_step_1_title: "2단계 인증을 켭니다",
+    gmail_wizard_step_1_body:
+      "앱 비밀번호를 만들려면 계정에서 2단계 인증이 켜져 있어야 합니다. 이미 켜져 있으면 다음 단계로 이동합니다.",
+    gmail_wizard_step_1_action: "2단계 인증 열기",
+    gmail_wizard_step_2_title: "앱 비밀번호를 만듭니다",
+    gmail_wizard_step_2_body:
+      "'앱 비밀번호' 페이지에서 Aster 같은 이름을 입력하고 '만들기'를 클릭합니다. 표시되는 16자리 비밀번호는 한 번만 표시되므로 복사해 둡니다.",
+    gmail_wizard_step_3_title: "모든 메일을 사용할 수 있게 합니다",
+    gmail_wizard_step_3_body:
+      "Aster가 가져올 수 있는 메일은 메일 설정에 따라 달라집니다. '라벨' 탭에서 전체보관함, 보낸편지함, 각 라벨의 'IMAP에 표시'를 선택합니다. '전달 및 POP/IMAP' 탭에서 폴더 크기 제한을 '제한하지 않음'으로 설정하고 '변경사항 저장'을 클릭합니다.",
+    gmail_wizard_step_4_title: "이메일 주소를 입력합니다",
+    gmail_wizard_step_4_body: "앱 비밀번호를 만든 계정의 주소를 사용합니다.",
+    gmail_wizard_step_3_labels_action: "라벨 설정 열기",
+    gmail_wizard_step_3_imap_action: "IMAP 설정 열기",
+    gmail_wizard_step_5_title: "앱 비밀번호를 붙여 넣습니다",
+    gmail_wizard_step_5_body:
+      "앱 비밀번호를 아래에 붙여 넣습니다. 공백은 있어도 없어도 됩니다. Aster는 비밀번호를 암호화해 저장하고 이 메일함을 동기화할 때만 사용합니다.",
+    gmail_wizard_import_note:
+      "Aster는 보관처리된 메일, 보낸 메일, 라벨을 포함한 모든 메일을 가져옵니다. 메일함이 크면 며칠이 걸릴 수 있으며, 그동안에도 Aster를 계속 사용할 수 있습니다.",
+    gmail_wizard_password_label: "앱 비밀번호",
+    gmail_wizard_reveal_password: "앱 비밀번호 표시",
+    gmail_wizard_app_password_error_body:
+      "일반 계정 비밀번호는 여기서 작동하지 않습니다. 2단계 인증을 켜고 앱 비밀번호를 만든 다음 위에 붙여넣으세요.",
+    gmail_wizard_app_password_error_title: "이 비밀번호는 사용할 수 없습니다",
+    gmail_wizard_connect: "메일함 연결",
+    app_password_required: "앱 비밀번호 필요",
+    app_password_create_link: "앱 비밀번호 만들기",
+    import_oauth_coming_soon: "곧 제공됩니다",
+    connected_accounts_title: "연결된 계정",
+    connected_accounts_fallback_name: "연결된 계정",
+    connected_accounts_none: "연결된 계정 없음",
+    connected_accounts_last_sync: "마지막 동기화: {{ time }}",
+    connected_accounts_never_synced: "동기화된 적 없음",
+    connected_accounts_emails: "{{ count }}개 이메일",
+    connected_accounts_syncing: "동기화 중...",
+    connected_accounts_no_new_emails: "새 이메일 없음",
+    sync_progress_count: "{{processed}} / {{total}} 이메일 가져옴",
+    sync_progress_preparing: "준비 중...",
+    sync_checking_new: "새 메일 확인 중…",
+    sync_result_imported: "새 이메일 {{ count }}개를 가져왔습니다",
+    sync_result_up_to_date: "이미 최신 상태입니다 - 새 이메일 없음",
+    sync_stopped: "동기화가 중지되었습니다",
+    purging_progress: "가져온 이메일 삭제 중… {{ total }}개 중 {{ current }}개",
+    purging_simple: "가져온 이메일 삭제 중…",
+    connected_accounts_sync_now: "지금 동기화",
+    connected_accounts_disconnect: "연결 끊기",
+    disconnect_title: "계정 연결 해제",
+    disconnect_confirm:
+      "이 계정의 연결을 해제하시겠습니까? Aster Mail에서 이 계정의 이메일을 더 이상 볼 수 없습니다.",
+    disconnect_button: "연결 해제",
+    disconnect_delete_messages_label: "가져온 메시지 삭제",
+    disconnect_delete_messages_label_count:
+      "가져온 이메일 {{ count }}개도 삭제",
+    disconnect_success: "계정이 연결 해제되었습니다",
+    disconnect_deleted_success: "계정 연결 해제됨, 이메일 {{ count }}개 삭제됨",
+    stop_sync_title: "동기화 중지",
+    stop_sync_description: "이 계정의 이메일 동기화를 중지하시겠습니까?",
+    connected_accounts_error:
+      "이 연결한 계정의 동기화에 문제가 있어, 자동으로 다시 시도합니다.",
+    connected_accounts_app_password_needed:
+      "로그인하지 못했습니다. 이 계정에는 일반 비밀번호가 아니라 앱 비밀번호가 필요합니다.",
+    connected_accounts_password_reauth_needed:
+      "로그인하지 못했습니다. 계정을 편집해 비밀번호를 업데이트하세요.",
+    connected_accounts_reauth_needed:
+      "다시 인증해야 합니다. 다시 연결을 눌러 해결하세요.",
+    connected_accounts_reconnect: "다시 연결",
+    connected_accounts_enabled: "활성화됨",
+    connected_accounts_disabled: "비활성화됨",
+    oauth_import_success: "{{ provider }} 계정이 성공적으로 연결되었습니다",
+    oauth_import_error:
+      "계정 연결이 작동하지 않았습니다: {{reason}}. 다시 시도하거나 다른 공급자면 됩니다.",
+    connect_modal_title: "{{provider}}를 Aster에 연결",
+    connect_modal_description:
+      "{{ provider }}에 로그인하여 메일을 Aster로 가져옵니다. Aster 서버가 {{ provider }}에서 메시지를 다운로드하고 저장하기 전에 암호화합니다.",
+    connect_modal_privacy_note:
+      "Aster는 받은편지함을 가져오는 데 필요한 메일 접근 권한만 요청하며, 메시지를 검사하거나 판매하지 않습니다.",
+    connect_provider_name_google: "Gmail",
+    connect_provider_name_microsoft: "Outlook",
+    connect_provider_name_yahoo: "Yahoo",
+    connect_sign_in_google: "Google로 로그인",
+    connect_sign_in_microsoft: "Microsoft로 로그인",
+    connect_sign_in_yahoo: "Yahoo로 로그인",
+    oauth_reason_provider_denied:
+      "상대 제공업체가 연결을 수락하지 않았습니다. 다시 연결하거나 해당 제공업체에서 계정을 확인하세요.",
+    oauth_reason_missing_code:
+      "제공업체 측에서 로그인이 완료되지 않았습니다. 다시 시도하세요.",
+    oauth_reason_missing_state:
+      "연결 요청이 예상과 일치하지 않았습니다. 처음부터 다시 시도하면 대부분 해결됩니다.",
+    oauth_reason_internal_error:
+      "서버에 문제가 발생했습니다. 잠시 후 다시 시도하면 대부분 해결됩니다.",
+    oauth_reason_invalid_state:
+      "연결 세션이 더 이상 유효하지 않습니다. 처음부터 다시 연결하세요.",
+    oauth_reason_expired_state:
+      "연결 링크가 만료되었습니다. 처음부터 다시 연결하세요.",
+    oauth_reason_invalid_provider: "유효하지 않은 이메일 제공자입니다.",
+    oauth_reason_provider_not_configured:
+      "이 제공업체는 아직 Aster에 설정되어 있지 않습니다. 도움이 필요하면 hello@astermail.org로 문의하세요.",
+    oauth_reason_token_exchange_failed:
+      "연결이 완료되지 않았습니다. 다시 시도하세요. 다른 계정은 변경되지 않았습니다.",
+    oauth_reason_encryption_error:
+      "연결을 보호할 수 없습니다. 다시 시도하세요. 문제가 계속되면 hello@astermail.org로 문의하세요.",
+    oauth_reason_account_creation_failed:
+      "연결된 계정 설정을 완료하지 못했습니다. 다시 시도하세요.",
+    oauth_reason_email_not_found:
+      "제공업체에서 이메일 주소를 가져오지 못했습니다. 다시 시도하고, 계속 실패하면 수동 IMAP 옵션을 사용하세요.",
+    oauth_reason_session_expired:
+      "로그인 세션이 만료되었습니다. 다시 시도하세요.",
+    oauth_reason_wrong_account:
+      "이 연결은 다른 Aster Mail 계정에서 시작되었습니다. 해당 계정으로 로그인한 후 다시 시도하세요.",
+    oauth_reason_unknown:
+      "예상대로 작동하지 않았습니다. 다시 시도하세요. 원인을 파악하지 못했습니다.",
+    oauth_import_loading: "{{ provider }}에 연결 중...",
+    oauth_setting_up_folders: "폴더 설정 중...",
+    oauth_folders_ready: "폴더가 준비되었습니다",
+    oauth_folders_error: "폴더 설정을 완료하지 못했습니다. 다시 시도하세요.",
+    oauth_folders_partial:
+      "{{count}}개 폴더 설정이 완료되지 않았으며, 나머지는 사용 준비가 됩니다.",
+    import_stage_setting_up_folders: "폴더 설정 중...",
+    import_stage_importing_emails: "이메일 가져오는 중...",
+    import_stage_cancel: "가져오기 취소",
     recent_imports: "최근 가져오기",
     status_pending: "대기 중",
     status_in_progress: "진행 중",
     status_completed: "완료됨",
     status_failed: "실패",
+    status_active_tip:
+      "Your domain is set up and ready to send and receive mail.",
+    status_active_attention_tip:
+      "Aster can't find some of this domain's DNS records. Check that they're still in place, then verify them again.",
+    status_pending_tip:
+      "Pending because Aster hasn't found your DNS records yet. Add them at your DNS provider, then verify.",
+    status_verifying_tip:
+      "Aster is checking your DNS records. This can take a few minutes after you add them.",
+    status_dns_pending_tip:
+      "Pending because some DNS records are missing or haven't spread yet. DNS changes can take up to 48 hours.",
+    status_suspended_tip:
+      "This domain is suspended. Contact support to restore it.",
+    status_failed_tip:
+      "Aster couldn't verify this domain. Check that your DNS records match, then verify again.",
     status_cancelled: "취소됨",
     just_now: "방금",
     source_import: "{{source}} 가져오기",
@@ -5947,349 +7036,69 @@ export const ko = {
     swipe_none: "없음",
     swipe_actions_description:
       "이메일에서 왼쪽 또는 오른쪽으로 스와이프할 때 수행할 작업을 선택하세요.",
-    badges_title: "배지",
-    badges_description: "획득한 배지를 보여주세요.",
-    badges_description_full:
-      "계정에서 획득한 배지가 프로필에 표시되며 선택적으로 이메일에도 표시됩니다.",
-    no_encryption_key: "암호화 키 없음",
-    encryption_key_load_failed:
-      "암호화 키를 불러오지 못했습니다. 연결 상태를 확인하고 다시 시도하세요.",
-    no_encryption_key_description: "암호화 키가 자동으로 생성됩니다",
-    encryption_banner_title: "개인 키는 사용자만 잠금 해제할 수 있습니다",
-    encryption_banner_subtitle:
-      "Aster는 메일을 암호화하여 저장하므로 저희는 메일을 읽을 수 없습니다. Aster 사용자 간의 메일도 전송 전에 기기에서 암호화됩니다.",
-    encryption_banner_you: "나",
-    encryption_banner_recipient: "수신자",
-    storage_format_title: "저장 형식",
-    storage_format_description:
-      "암호화된 파일과 정적 콘텐츠를 저장할 위치를 선택하세요.",
-    storage_format_aster_server: "Aster 서버",
-    storage_format_decentralized_ipfs: "비공개 IPFS",
-    storage_format_ipfs_confirm_title: "IPFS 저장소로 전환",
-    storage_format_ipfs_confirm_description:
-      "종단간 암호화된 IPFS로 전환하시겠습니까?",
-    choose_notification_events: "알림을 트리거할 이벤트를 선택하세요",
-    quiet_hours_schedule: "스케줄",
-    quiet_hours_schedule_description:
-      "방해 금지 시간의 시작 및 종료 시간을 설정하세요",
-    conversation_grouping: "대화 그룹화",
-    conversation_grouping_description: "같은 대화의 이메일을 함께 그룹화합니다",
-    conversation_grouping_confirm_title: "정말로 하시겠습니까?",
-    conversation_grouping_confirm_description:
-      "대화 그룹화를 끄면 답장을 그룹으로 묶는 대신 각 이메일이 받은 편지함에 별도 항목으로 표시됩니다. 이메일 스레드를 따라가기 어려울 수 있습니다.",
-    show_message_size: "메시지 크기 표시",
-    relative_dates: "상대 날짜",
-    relative_dates_description:
-      "최근 메일에 날짜 대신 오늘과 어제를 표시합니다",
-    info_relative_dates_title: "상대 날짜",
-    info_relative_dates_description:
-      "켜면 오늘과 어제에 주고받은 메일이 오늘, 어제로 표시됩니다. 끄면 메일 목록과 메일 본문, 인쇄물에서 메일을 보내거나 받은 날짜와 시간이 항상 표시됩니다.",
-    show_alias_indicators: "별칭 표시 보기",
-    show_alias_indicators_description: "별칭으로 도착한 메시지에 표시합니다",
-    show_message_size_description:
-      "받은 편지함 목록에서 각 이메일의 크기를 표시합니다",
-    auto_save_recipients: "최근 수신자 자동 저장",
-    auto_save_recipients_description:
-      "빠른 작성을 위해 보낸 이메일 주소를 자동으로 기억합니다",
-    disable_recent_recipients_title: "최근 수신자를 비활성화하시겠습니까?",
-    disable_recent_recipients_description:
-      "저장된 모든 최근 수신자 데이터가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.",
-    disable_and_clear: "비활성화 및 데이터 삭제",
-    default_email_app: "기본 이메일 앱",
-    default_email_app_description:
-      "기본 이메일 앱 대신 Aster Mail에서 mailto: 링크를 엽니다",
-    default_email_app_desktop_description:
-      "브라우저와 다른 앱의 이메일 링크를 Aster Mail에서 엽니다",
-    default_email_app_confirm_in_settings:
-      "완료하려면 열린 시스템 설정 창에서 이메일 앱으로 Aster Mail을 선택하세요.",
-    default_email_app_change_in_settings:
-      "이메일 링크를 Aster Mail에서 열지 않으려면 열린 시스템 설정 창에서 다른 이메일 앱을 선택하세요.",
-    change_plan: "플랜 변경",
-    change_plan_description:
-      "결제 포털을 통해 구독을 업그레이드하거나 다운그레이드하세요",
-    checkout_welcome: "Aster에 오신 것을 환영합니다! 구독이 활성화되었습니다.",
-    payment_failed_warning:
-      "결제 수단에 대한 마지막 결제가 통과되지 않았습니다. 설정의 결제에서 업데이트하면 요금제가 계속 유지됩니다. 메일에는 영향이 없습니다.",
-    grace_period_remaining:
-      "요금제가 무료로 전환되기까지 결제 수단을 업데이트할 수 있는 기간이 {{days}}일 남았습니다.",
-    update_payment_method: "결제 수단 업데이트",
+    feature_locked:
+      "이 기능은 {{plan}} 요금제에 포함됩니다. 업그레이드하면 켜집니다.",
+    available_on_plan: "{{plan}} 이상에서 사용 가능",
+    vacation_reply_locked:
+      "부재중 자동 응답으로 자리를 비울 때 자동 답장을 보낼 수 있습니다",
+    catch_all_locked: "캐치올은 도메인의 모든 주소로 보낸 이메일을 수신합니다",
+    auto_forward_locked: "수신 이메일을 다른 주소로 자동 전달합니다",
+    subscription_manager_locked:
+      "뉴스레터 구독을 관리하고 일괄 구독 취소합니다",
+    quiet_hours_locked: "집중을 위해 특정 시간에 알림을 음소거합니다",
+    carddav_locked: "CardDAV 호환 서비스에서 연락처를 가져옵니다",
+    contact_merge_locked: "중복 연락처를 지능적으로 병합합니다",
+    encrypted_export_locked: "종단간 암호화로 데이터를 내보냅니다",
+    folder_lock_locked: "추가 비밀번호로 민감한 폴더를 보호합니다",
+    key_rotation_locked: "자동 암호화 키 교체의 사용자 정의 주기를 설정합니다",
+    receipt_tracking_locked:
+      "영수증 이메일에서 자동으로 구매 세부 정보를 추출합니다",
+    plan_f_unlimited_contacts: "무제한 연락처",
+    plan_f_unlimited_snoozed: "무제한 다시 알림 이메일",
+    plan_f_unlimited_scheduled: "무제한 예약 전송",
+    plan_f_auto_delete_spam: "스팸 및 휴지통 자동 삭제",
+    plan_f_quiet_hours: "방해 금지 시간",
+    plan_f_alias_avatars: "맞춤 별칭 및 도메인 아바타",
+    category_advanced_aliases: "고급 별칭",
+    feature_extra_alias_domains: "추가 별칭 도메인",
+    feature_alias_sender_pinning: "발신자 고정",
+    feature_per_alias_rules: "별칭별 규칙 (차단 및 필터)",
+    feature_alias_stats_restore: "별칭 통계 및 복원",
+    feature_soft_delete_restore: "소프트 삭제 및 복원",
+    feature_alias_directory: "디렉터리 자동 생성",
+    feature_instant_alias_delete: "별칭 즉시 삭제",
+    feature_reverse_alias: "별칭으로 답장",
+    encrypted_storage_suffix: "암호화 저장 공간",
+    email_aliases_suffix: "이메일 별칭",
+    custom_domains_suffix: "사용자 도메인",
+    attachments_suffix: "첨부 파일",
+    mail_rules_suffix: "메일 규칙",
+    f_e2ee: "종단간 암호화",
+    f_zero_knowledge: "무접근 아키텍처",
+    f_tracker_protection_long: "추적기 및 원격 이미지 차단",
+    f_auto_forward: "자동 전달 및 휴가 답장",
+    f_folder_lock: "폴더 잠금",
     currency: "통화",
     select_currency: "통화 선택",
     prices_in_usd_note:
       "가격은 USD로 표시됩니다. 최종 금액은 결제 시 결정됩니다.",
     prices_converted_note:
       "가격은 미국 달러에서 환산한 대략적인 금액입니다. 환전 수수료를 포함한 정확한 금액은 결제 시 표시됩니다.",
-    switch_to_yearly: "연간 결제로 전환",
-    switch_to_monthly: "월간 결제로 전환",
-    switch_billing_confirm: "결제 주기 전환",
-    switch_billing_description:
-      "결제 주기가 즉시 전환됩니다. 비례 배분된 크레딧 또는 청구가 다음 인보이스에 적용됩니다.",
-    switch_billing_savings: "연간 결제로 전환하면 연 {{amount}} 절약됩니다.",
-    plan_change_confirm_title: "플랜 변경 확인",
-    plan_change_confirm_description:
-      "{{plan}}으로 업그레이드합니다. 현재 플랜의 남은 기간이 새 플랜에 크레딧으로 적용됩니다.",
-    plan_change_credit: "현재 플랜 크레딧",
-    plan_change_due_today: "오늘 결제 금액",
-    plan_change_preview_failed:
-      "요금 내역을 불러오지 못했습니다. 다시 시도해 주세요.",
-    plan_change_confirm_button: "확인 및 결제",
-    plan_change_confirming: "처리 중...",
-    promo_error_invalid:
-      "유효하지 않은 프로모션 코드입니다. 코드를 확인한 후 다시 시도하세요.",
-    promo_error_expired:
-      "만료되었거나 더 이상 사용할 수 없는 프로모션 코드입니다.",
-    promo_error_not_for_plan: "이 프로모션 코드는 이 플랜에 적용되지 않습니다.",
-    promo_error_not_for_plan_change:
-      "이 프로모션 코드는 플랜을 변경할 때 사용할 수 없습니다.",
-    promo_error_discount_active:
-      "구독에 이미 할인이 적용되어 있어 다른 프로모션 코드를 추가할 수 없습니다.",
-    promo_error_same_plan:
-      "이미 이 플랜을 사용 중입니다. 프로모션 코드는 다른 플랜으로 변경할 때 적용됩니다.",
-    promo_error_not_upgrade:
-      "프로모션 코드는 상위 플랜으로 업그레이드할 때 적용됩니다.",
-    promo_error_card_only:
-      "이 프로모션 코드는 카드 결제에서만 사용할 수 있습니다.",
-    promo_error_with_credits:
-      "같은 결제에 프로모션 코드와 계정 크레딧을 함께 사용할 수 없습니다.",
-    promo_error_not_for_addon:
-      "프로모션 코드는 부가 기능에 사용할 수 없습니다.",
-    promo_error_generic:
-      "프로모션 코드를 확인할 수 없습니다. 잠시 후 다시 시도하세요.",
-    plan_change_discount_amount: "{{amount}} 할인",
-    plan_change_discount_once: "이번 결제에 {{discount}}",
-    plan_change_discount_forever: "모든 결제에 {{discount}}",
-    plan_change_discount_months: "{{count}}개월 동안 {{discount}}",
-    plan_change_discount_months_one: "{{count}}개월 동안 {{discount}}",
-    plan_change_discount_months_other: "{{count}}개월 동안 {{discount}}",
-    plan_change_discount_label: "프로모션 코드 {{code}}",
-    plan_change_price_before_discount: "할인 전 가격",
-    plan_change_promo_applied:
-      "{{code}} 코드가 적용되었습니다. 오늘 {{amount}}을(를) 절약합니다.",
-    plan_change_promo_remove: "삭제",
-    billing_switched: "결제 주기가 성공적으로 전환되었습니다",
-    failed_switch_billing:
-      "결제 주기를 변경하지 못했습니다. 다시 시도하세요. 현재 주기가 계속 적용됩니다.",
-    current_billing_interval: "{{interval}} 결제",
-    switching_billing: "전환 중...",
-    billing_banner_title: "Aster로 더 많은 기능 잠금 해제",
-    billing_banner_subtitle:
-      "플랜을 업그레이드하거나 추가 저장 공간을 구매하여 개인정보를 보호하세요.",
-    billing_banner_cta: "옵션 살펴보기",
-    storage_addons: "추가 저장 공간",
-    storage_addons_monthly_note:
-      "추가 저장 공간은 매월 갱신되며 요금제와 별도로 청구됩니다. 암호화폐로 결제하면 선결제 기간을 직접 선택할 수 있습니다.",
-    storage_addons_yearly_note:
-      "애드온은 매년 갱신되며 요금제와 별도로 청구됩니다. 암호화폐로 결제하면 선불 기간을 선택할 수 있습니다.",
-    storage_addon_supernova_nudge:
-      "1TB보다 많은 용량이 필요하다면 5TB 저장 공간이 포함된 Supernova를 고려해 보세요.",
-    storage_addon_add_size: "{{size}} 추가",
-    storage_addon_usage_near:
-      "저장 공간이 거의 가득 찼습니다. 메일을 계속 받으려면 공간을 추가하세요.",
-    storage_addon_usage_full:
-      "저장 공간이 가득 찼습니다. 메일을 계속 받으려면 공간을 추가하세요.",
-    bill_addon_summary: "추가 저장 공간 {size}",
-    bill_addon_pick_size: "추가할 용량을 선택하세요",
-    storage_addons_description:
-      "더 많은 공간이 필요하세요? 계정에 추가 암호화된 저장 공간을 구매하세요.",
-    per_month_short: "/월",
-    add_storage: "저장 공간 추가",
-    popular: "인기",
-    best_value: "최고 가치",
-    storage_purchase_coming_soon: "저장 공간 추가 기능이 곧 제공됩니다!",
-    purchase_addon: "추가 기능 구매",
-    addon_purchased: "저장 공간 추가 기능이 성공적으로 구매되었습니다.",
-    cancel_addon: "취소",
-    addon_cancelled: "저장 공간 추가 기능이 성공적으로 취소되었습니다.",
-    active_addons: "활성 추가 기능",
-    no_active_addons: "활성 저장 공간 추가 기능이 없습니다.",
-    confirm_cancel_addon: "저장 공간 추가 기능 취소",
-    confirm_cancel_addon_description:
-      "이 저장 공간 추가 기능을 취소하시겠습니까? 현재 결제 기간이 끝날 때까지 추가 저장 공간을 사용할 수 있습니다.",
-    addon_purchase_failed:
-      "추가 기능 구매를 시작하지 못했습니다. 다시 시도하세요. 결제 정보는 변경되지 않았습니다.",
-    addon_cancel_failed:
-      "저장 공간 추가 기능을 취소하지 못했습니다. 다시 시도하세요. 추가 기능은 계속 활성 상태입니다.",
-    addon_purchase_success: "결제 페이지로 이동 중...",
-    addon_checkout_opened: "새 탭에서 구매를 완료하세요.",
-    plan_recommended: "추천",
-    plan_top_tier_title: "최상위 요금제를 사용 중입니다",
-    plan_top_tier_note:
-      "{{plan}}은 모든 요금제 중 가장 큰 저장 공간을 포함합니다. 공간이 더 필요하면 추가 저장 공간을 구매할 수 있습니다.",
-    plan_add_storage_link: "저장 공간 추가",
-    plan_current_title: "{{plan}} 요금제를 사용 중입니다",
-    plan_current_note:
-      "저장 공간의 {{percent}}%를 사용했으며, 아직 여유가 넉넉합니다.",
-    plan_storage_tight_note:
-      "저장 공간의 {{percent}}%를 사용했습니다. {{plan}}에서는 공간이 더 넉넉합니다.",
-    per_year_short: "/년",
-    save_yearly: "{{amount}} 절약",
-    billing_monthly: "월간",
-    billing_yearly: "연간",
-    subscribe: "구독",
-    free_plan_includes: "별칭 3개 · 사용자 정의 도메인 1개",
-    upgrade_for_more: "업그레이드하여 저장 공간과 기능 늘리기",
-    free_upgrade_title: "{{plan}}(으)로 더 많은 기능 사용",
-    free_upgrade_price_note: "요금제는 월 {{price}}부터 시작합니다.",
-    upgrade_for_more_short: "잠금 해제하여 더 많은 기능",
-    plans_coming_soon: "플랜 구독이 곧 제공됩니다!",
-    free_plan_description:
-      "현재 무료 플랜을 사용 중입니다. 아래에서 더 많은 저장 공간, 별칭 및 기능을 위한 유료 플랜을 살펴보세요.",
-    free_plan_banner_title: "무료 플랜을 사용 중입니다",
-    plan_f_storage: "{{value}} 암호화된 저장 공간",
-    plan_f_attachments: "최대 {{value}} 첨부 파일",
-    plan_f_aliases: "{{value}}개 이메일 별칭",
-    plan_f_domains: "{{value}}개 사용자 정의 도메인",
-    plan_f_send_limit: "일일 {{value}}개 이메일",
-    plan_f_templates: "{{value}}개 이메일 템플릿",
-    plan_f_read_receipts: "읽음 확인",
-    plan_tip_attachments:
-      "메일 한 통의 총 첨부 파일 크기입니다. 파일 하나는 최대 50MB입니다.",
-    plan_tip_signed_in_accounts:
-      "동일한 기기에서 동시에 로그인을 유지할 수 있는 Aster 계정 수. 각 계정은 자체 구독으로 유지되며, 전환할 때 해당 계정의 비밀번호를 요청합니다.",
-    plan_tip_send_limit:
-      "Aster 외부 주소를 기준으로 세며, 매일 00:00 UTC에 초기화됩니다. 새 계정은 더 낮은 한도로 시작해 첫 주 동안 전체 한도까지 올라갑니다.",
-    plan_tip_ghost_aliases:
-      "무작위 주소에서 이메일을 보내 수신자가 귀하의 실제 신원으로 추적할 수 없도록 하십시오.",
-    plan_tip_smart_folders:
-      "정의한 규칙에 따라 이메일을 자동으로 폴더에 정리하십시오.",
-    plan_tip_folder_lock:
-      "민감한 폴더를 별도의 비밀번호로 잠궈 추가 보안 계층을 제공하십시오.",
-    plan_tip_sender_pinning:
-      "별칭을 특정 발신자에게만 허용하세요. 해당 발신자만 이 별칭으로 연락할 수 있습니다.",
-    plan_tip_alias_rules:
-      "별칭별로 발신자나 제목에 따라 이메일을 차단하거나 휴지통으로 보내세요.",
-    plan_tip_reverse_alias:
-      "실제 주소를 드러내지 않고 어떤 이메일에든 답장하세요.",
-    plan_tip_alias_directory:
-      "anything.key@astermail.org로 온 메일은 새 별칭을 자동으로 만듭니다.",
-    plan_tip_instant_alias_delete:
-      "별칭을 삭제하고 고스트 별칭을 바로 만료시키세요. Supernova는 30일 삭제 대기를 건너뜁니다.",
-    plan_tip_zero_knowledge:
-      "강요를 받더라도 저희는 저장된 메일을 읽을 수 없습니다. 키는 저장되기 전에 비밀번호로 암호화되므로 저희는 암호화되지 않은 키를 볼 수 없습니다.",
-    plan_tip_tracker_protection:
-      "보이지 않는 추적 픽셀이 이메일이 받은편지함에 도달하기 전에 제거됩니다.",
-    plan_tip_key_rotation:
-      "강력한 보안을 위해 정기적인 간격으로 암호화 키를 자동 회전하십시오.",
-    plan_tip_imap_smtp:
-      "Apple Mail, Thunderbird, Outlook 또는 모든 IMAP 클라이언트를 연결하세요. 기기에서 실행되는 Aster Bridge 보조 앱으로 작동합니다.",
-    plan_tip_external_accounts:
-      "Gmail이나 Outlook과 같은 외부 제공자의 이메일을 IMAP 또는 POP3를 통해 Aster에 직접 연결하고 동기화하십시오.",
-    plan_tip_carddav:
-      "연락처를 macOS 및 iOS의 연락처, Android의 DAVx5 또는 모든 CardDAV 클라이언트와 동기화하세요. 기기에서 실행되는 Aster Bridge 보조 앱으로 작동합니다.",
-    plan_tip_alias_avatars:
-      "각 별칭 및 맞춤 도메인 주소에 고유한 프로필 사진을 설정하십시오",
-    plan_f_custom_themes: "커스텀 테마",
-    plan_f_smart_folders: "스마트 폴더",
-    plan_f_imap_smtp: "IMAP 및 SMTP 접근",
-    plan_f_imap_smtp_bridge: "Aster Bridge를 통한 메일 앱 접근 (IMAP 및 SMTP)",
-    plan_f_bridge_hint: "기기의 Aster Bridge 동반 앱을 통해 실행됩니다.",
-    plan_f_external_accounts: "외부 계정 (IMAP & POP3)",
-    plan_f_signed_in_accounts: "로그인된 계정",
-    plan_f_caldav: "기기 간 캘린더 동기화",
-    plan_f_encrypted_exports: "암호화된 내보내기",
-    plan_f_hardware_keys: "하드웨어 보안 키",
-    plan_f_api_access: "API 접근",
-    plan_f_support_email: "이메일 지원",
-    plan_f_support_priority: "우선 지원",
-    plan_f_support_dedicated: "전담 실시간 지원",
-    plan_f_ghost_aliases: "월 {{value}}개 고스트 별칭",
-    plan_f_signatures: "{{value}}개 HTML 서명",
-    plan_f_unlimited_folders: "무제한 폴더 및 라벨",
-    plan_f_unlimited_filters: "무제한 사용자 정의 필터",
-    plan_f_vacation_reply: "부재중 자동 응답",
-    plan_f_catch_all: "캐치올 이메일 주소",
-    plan_f_auto_forwarding: "자동 전달",
-    plan_f_subscription_manager: "구독 관리자",
-    plan_f_carddav_import: "CardDAV 연락처 가져오기",
-    plan_f_contact_merge: "연락처 병합 마법사",
-    plan_f_encrypted_export: "암호화된 내보내기",
-    plan_f_password_folders: "비밀번호 보호 폴더",
-    plan_f_custom_key_rotation: "사용자 정의 키 교체 주기",
-    plan_f_multi_accounts: "{{value}}개 멀티 계정",
-    feature_linked_accounts: "연결된 계정",
-    plan_f_receipt_tracking: "영수증 및 배송 추적",
-    plan_f_early_access: "새 기능 조기 접근",
-    plan_f_unlimited_contacts: "무제한 연락처",
-    plan_f_unlimited_snoozed: "무제한 다시 알림 이메일",
-    plan_f_unlimited_scheduled: "무제한 예약 전송",
-    plan_f_auto_delete_spam: "스팸 및 휴지통 자동 삭제",
-    plan_f_quiet_hours: "방해 금지 시간",
-    storage_approaching_title: "저장 공간이 차오르고 있습니다.",
-    storage_approaching_description:
-      "저장 공간의 75%를 넘게 사용했습니다. 오래된 이메일을 일부 정리하거나 요금제를 업그레이드하면 공간이 다 차기 전에 여유가 생깁니다.",
-    storage_warning_title: "저장 공간이 얼마 남지 않았습니다.",
-    storage_warning_description:
-      "저장 공간의 90%를 넘게 사용했습니다. 이메일 일부를 정리하거나 요금제를 업그레이드하면 새 메일이 계속 흐릅니다.",
-    storage_overview_description:
-      "무엇이 저장 공간을 차지하는지 확인하고 필요 없는 항목을 정리하세요.",
-    storage_promo_title: "추가 저장 공간 할인",
-    storage_promo_body:
-      "추가 저장 공간 첫 {{months}}개월을 {{percent}}% 할인받으세요.",
-    storage_promo_body_singular:
-      "추가 저장 공간 첫 달을 {{percent}}% 할인받으세요.",
-    storage_promo_note: "할인은 첫 저장 공간 애드온에만 적용됩니다.",
-    storage_select_option_first:
-      "저장 공간을 더 구입하려면 먼저 옵션을 선택하세요.",
-    storage_promo_cta: "추가 상품 보기",
-    storage_used_of_total: "{{total}} 중 {{used}} 사용",
-    storage_free_space: "{{size}} 남음, 저장 공간의 {{percent}} 사용 중",
-    storage_breakdown_title: "저장 공간 사용 내역",
-    storage_breakdown_empty: "아직 저장 공간을 사용하지 않았습니다.",
-    storage_col_category: "카테고리",
-    storage_col_items: "항목",
-    storage_items_count: "{{count}}개",
-    storage_items_count_one: "{{count}}개",
-    storage_col_size: "크기",
-    storage_col_share: "비율",
-    storage_capacity_title: "용량",
-    storage_included_with_plan: "요금제 제공 용량",
-    storage_from_addons: "추가 상품 용량",
-    storage_family_allocation: "가족 할당량",
-    storage_total_capacity: "총 용량",
-    storage_available: "사용 가능",
-    storage_cleanup_done: "저장 공간을 확보했습니다",
-    storage_cleanup_failed: "공간을 확보하지 못했습니다. 다시 시도하세요.",
-    storage_cleanup_confirm:
-      "{{count}}개 항목을 영구히 삭제하고 {{size}}를 확보합니다. 되돌릴 수 없습니다.",
-    storage_locked_title: "저장 공간이 가득 찼습니다.",
-    storage_locked_description:
-      "공간을 확보할 때까지 새 메일 수신이 일시 중지됩니다. 기존 메일과 일정은 안전합니다. 메일을 다시 받으려면 일부 메일을 삭제하거나 요금제를 업그레이드하세요.",
-    storage_locked_bounce_warning:
-      "공간이 비지 않으면 수신 메일이 {{days}}일 뒤부터 반송됩니다. 머지않아 이메일을 정리하거나 업그레이드하면 메일이 계속 들어옵니다.",
-    storage_full:
-      "저장 공간이 가득 찼습니다. 공간을 만들려면 요금제를 업그레이드하거나 이메일을 일부 제거하세요.",
-    plan_limit_reached:
-      "현재 요금제의 한도에 도달했습니다. 요금제를 업그레이드하거나 일부 항목을 삭제해 공간을 확보하세요.",
-    upgrade_to_unlock: "업그레이드하여 더 많은 기능 잠금 해제",
-    usage_overview: "사용량 개요",
-    usage_overview_description: "플랜 기능 전반의 현재 사용량을 추적합니다.",
-    usage_aliases: "이메일 별칭",
-    usage_domains: "사용자 정의 도메인",
-    usage_templates: "이메일 템플릿",
-    usage_signatures: "서명",
-    usage_ghost_aliases: "이번 달 고스트 별칭",
-    usage_storage: "저장 공간",
-    usage_linked_accounts: "로그인된 계정",
-    upgrade_linked_accounts_note:
-      "모든 계정은 안전합니다. 이 기기가 동시에 로그인 상태로 유지하는 계정 수입니다.",
-    upgrade_linked_accounts_link: "여러 계정이 작동하는 방식 알아보기",
-    usage_of: "{{limit}} 중 {{current}}",
-    usage_unlimited: "무제한",
-    usage_at_limit: "한도에 도달",
-    usage_loading: "사용량 데이터 로드 중...",
     promo_code: "프로모션 코드",
     promo_code_placeholder: "프로모션 코드 입력",
     apply_promo: "적용",
     promo_applied: "프로모션 코드가 성공적으로 적용되었습니다!",
     promo_invalid:
       "이 프로모션 코드는 유효하지 않습니다. 코드를 확인하고 다시 시도하세요.",
-    promo_expired: "이 프로모션 코드는 더 이상 유효하지 않습니다.",
-    promo_already_used: "이 프로모션 코드는 이미 계정에 사용한 코드입니다.",
-    promo_discount_percent: "{{value}}% 할인",
-    promo_discount_fixed: "${{value}} 할인",
     promo_validating: "확인 중...",
     promo_applying: "적용 중...",
     promo_apply: "적용",
+    promo_then_reverts: "{{months}}개월 후 {{price}}{{interval}}로 돌아갑니다",
+    promo_once_reverts:
+      "{{period}}에만 적용되며, 이후 {{price}}{{interval}}로 돌아갑니다",
+    promo_forever: "구독 기간 동안 계속 적용됩니다",
+    discount_first_year: "첫 해",
+    discount_first_month: "첫 달",
     checkout_title: "구매 완료",
     checkout_term_title: "구독 기간",
     checkout_term_save: "{{amount}} 절약",
@@ -6300,11 +7109,11 @@ export const ko = {
     checkout_card_term_unavailable:
       "2년 약정은 암호화폐로 결제할 때 이용할 수 있습니다.",
     checkout_term_total: "총 {{amount}}",
+    checkout_method_title: "결제 수단",
     checkout_method_description: "결제 방법을 선택하세요.",
     checkout_method_card_note: "취소할 때까지 자동으로 갱신됩니다.",
     checkout_method_crypto_note:
       "선택한 기간만큼 한 번만 결제합니다. 자동 갱신은 없습니다.",
-    checkout_method_title: "결제 수단",
     checkout_description: "구독하려면 결제 정보를 입력하세요.",
     autorenew_notice:
       "구독은 해지할 때까지 {amount}으로 자동 갱신됩니다. 다음 결제를 방지하려면 갱신일 전에 설정에서 해지하세요.",
@@ -6312,17 +7121,263 @@ export const ko = {
       "카드로 결제하면 요금제가 자동으로 갱신됩니다. 다음 결제를 방지하려면 갱신일 전에 설정에서 해지하세요.",
     payment_complete: "결제 완료",
     payment_success: "결제 성공!",
+    billing_checkout_cancelled:
+      "결제를 취소했습니다. 계정은 그대로이며 아무것도 청구되지 않았습니다. 설정에서 언제든 다시 시도할 수 있습니다.",
+    upgrade_resume_title: "업그레이드를 완료하세요",
+    upgrade_resume_description:
+      "결제를 완료하기 전에 결제 페이지를 나갔습니다. 중단한 부분부터 이어서 진행할 수 있습니다.",
     payment_failed:
       "결제 수단으로 결제할 수 없습니다. 다시 시도하거나 설정 > 결제에서 결제 수단을 업데이트하세요.",
+    finish_plan_setup_title: "{{plan}} 요금제 설정 마치기",
+    finish_plan_setup_message:
+      "결제를 마치기 전에 결제 화면을 닫았습니다. 설정을 마칠 때까지 계정은 무료 요금제로 유지됩니다.",
+    finish_plan_setup_action: "설정 마치기",
+    offer_modal_badge: "{{percent}}% 할인",
+    offer_modal_title: "요금제를 {{percent}}% 절약하세요",
+    offer_modal_subtitle: "더 낮은 가격으로 {{plan}}(으)로 옮겨 보세요.",
+    offer_modal_price_note: "할인은 결제 시 적용됩니다.",
+    offer_modal_action: "혜택 받기",
+    offer_modal_fine_print:
+      "코드 {{code}}는 결제 시 적용됩니다. 계정당 한 번 사용할 수 있습니다.",
+    new_domain_title: "aster.me에 오신 것을 환영합니다",
+    new_domain_intro:
+      "aster.me는 Aster Mail의 새로운 기본 도메인입니다. mail.aster.me 또는 app.astermail.org에서 로그인하면 같은 메일함이 표시됩니다.",
+    new_domain_keep_title: "기존 주소는 계속 작동합니다",
+    new_domain_keep_body:
+      "{{address}} 주소는 아무것도 바뀌지 않습니다. 계속 이 주소로 메일을 보내고 받을 수 있으며, 연락처에 알리거나 계정을 업데이트할 필요가 없습니다.",
+    new_domain_move_title: "무료로 aster.me로 이동",
+    new_domain_move_body:
+      "사용 중인 이름이 예약되어 있습니다. 모든 요금제에서 기본 주소를 {{address}}(으)로 한 번 변경할 수 있으며 기존 주소도 유지됩니다.",
+    new_domain_move_body_any:
+      "모든 요금제에서 기본 주소를 aster.me의 사용 가능한 이름으로 한 번 변경할 수 있으며 기존 주소도 유지됩니다.",
+    new_domain_move_action: "주소 변경",
+    new_domain_cx_title: "aster.cx는 계속 사용할 수 있습니다",
+    new_domain_cx_body:
+      "이 계정에서는 aster.cx를 제한 없이 계속 사용할 수 있습니다. 새 계정에서 aster.cx 별칭을 사용하려면 유료 요금제가 필요합니다.",
+    new_domain_terms_title: "서비스 이용약관 업데이트",
+    new_domain_terms_body:
+      "새 웹사이트와 함께 서비스 이용약관을 업데이트합니다. 업데이트된 약관은 aster.me를 포함한 모든 Aster 제품과 도메인에 적용됩니다.",
+    new_domain_terms_action: "약관 읽기",
+    new_domain_support_title: "도메인 이전 후원하기",
+    new_domain_support_body:
+      "Aster는 이 도메인에 {{amount}}를 투자했습니다. Aster를 후원하려면 유료 요금제를 선택하세요.",
+    new_domain_support_paid:
+      "Aster는 이 도메인에 {{amount}}를 투자했습니다. 이용 중인 유료 요금제가 이 작업에 도움이 됩니다. 감사합니다.",
+    offer_modal_dismiss: "나중에",
+    offer_upgrade_title: "혜택이 기다리고 있습니다",
+    offer_upgrade_description: "할인을 사용할 요금제를 선택하세요.",
+    card_declined_title: "지난 카드 결제가 완료되지 않았습니다",
+    card_declined_insufficient_funds:
+      "계좌 잔액이 부족해 은행이 결제를 거절했습니다. 다른 카드를 사용하거나 아래에서 암호화폐로 결제하세요.",
+    card_declined_expired_card:
+      "카드 유효기간이 지났습니다. 유효기간이 남은 카드를 사용하거나 아래에서 암호화폐로 결제하세요.",
+    card_declined_card_details:
+      "카드 정보 중 하나가 일치하지 않습니다. 번호, 유효기간, 보안 코드를 확인하거나 아래에서 암호화폐로 결제하세요.",
+    card_declined_card_not_supported:
+      "은행이 이 결제를 지원하지 않습니다. 선불 카드는 대부분 구독에 사용할 수 없습니다. 체크카드나 신용카드를 사용하거나 아래에서 암호화폐로 결제하세요.",
+    card_declined_contact_bank:
+      "은행이 이유를 알려주지 않고 결제를 거절했습니다. 은행에 문의하거나 아래에서 암호화폐로 결제하세요.",
+    yearly_switch_title: "연간 요금제로 바꾸고 매년 {{amount}}을 아끼세요",
+    yearly_switch_body:
+      "지금은 매월 {{monthly}}을 결제합니다. 연간 요금제에서는 월 {{yearly_monthly}} 수준이며, 다음 청구서는 이미 결제한 기간만큼 조정됩니다.",
+    yearly_switch_action: "연간 요금제로 바꾸기",
+    win_back_offer_title: "{{discount}} 혜택이 기다리고 있습니다",
+    win_back_offer_expires_today: "오늘이 사용할 수 있는 마지막 날입니다.",
+    win_back_offer_expires_tomorrow: "내일 종료됩니다.",
+    win_back_offer_expires_in: "{{days}}일 뒤에 종료됩니다.",
+    win_back_offer_auto_applied:
+      "할인이 이미 계정에 적용되어 있어 결제 시 자동으로 반영됩니다. 코드 {{code}}.",
+    win_back_offer_action: "요금제 선택",
     payment_activation_pending:
       "결제는 완료되었지만 요금제가 아직 활성화되지 않았습니다. 잠시 후 페이지를 새로 고침하세요. 그래도 활성화되지 않으면 고객 지원에 문의하세요.",
+    payment_processing_delayed:
+      "결제 처리 중입니다. 활성화되기까지 잠시 시간이 걸릴 수 있습니다.",
     payment_details: "결제 세부 정보",
+    card_number: "카드 번호",
+    card_expiry: "유효기간",
+    card_cvc: "보안 코드",
+    cardholder_name: "카드 소유자 이름",
+    billing_postal: "우편번호",
     processing_payment: "결제 처리 중...",
     subscribe_now: "지금 구독",
     stripe_secure_notice: "Stripe로 보호됩니다. 결제 정보는 암호화됩니다.",
+    stripe_secure_short: "Stripe 보안 결제",
+    plan_cat_general: "일반",
+    plan_cat_mail: "메일",
+    plan_cat_advanced_aliases: "고급 별칭",
+    plan_cat_calendar: "캘린더",
+    plan_f_calendars: "캘린더",
+    plan_f_calendar_events: "종단간 암호화된 일정",
+    plan_f_calendar_invites: "일정 초대",
+    plan_f_calendar_reminders: "일정 알림",
+    plan_f_calendar_subscriptions: "캘린더 구독",
+    plan_f_calendar_import_export: ".ics 파일 가져오기 및 내보내기",
+    cal_plan_feat_calendars: "최대 {{value}}개의 암호화된 캘린더",
+    cal_plan_desc_calendars:
+      "업무, 가정, 공유 일정을 각각 종단 간 암호화된 별도의 캘린더로 관리하세요.",
+    cal_plan_desc_invites:
+      "어떤 일정에든 참석자를 초대하고 일정에서 바로 응답을 확인하세요.",
+    cal_plan_desc_reminders:
+      "Aster Calendar가 열려 있는 동안 일정이 시작되기 전에 알림을 받으세요.",
+    cal_plan_feat_booking: "최대 {{value}}개의 예약 페이지",
+    cal_plan_f_booking_pages: "예약 페이지",
+    cal_plan_desc_booking:
+      "링크를 공유하면 다른 사람이 내 캘린더의 나머지 내용을 보지 않고도 시간을 예약할 수 있습니다.",
+    cal_plan_desc_subscriptions:
+      "URL로 공개 캘린더를 구독하세요. 캘린더를 열 때마다 새로 고쳐집니다.",
+    cal_plan_desc_import_export:
+      "다른 캘린더에서 일정을 가져오거나 언제든지 일정을 내보낼 수 있습니다.",
+    cal_storage_locked_description:
+      "공간을 확보할 때까지 새 일정과 변경 사항을 저장할 수 없습니다. 기존 일정은 안전합니다. 계속하려면 더 이상 필요하지 않은 항목을 삭제하거나 요금제를 업그레이드하세요.",
+    cal_storage_shared_note: "저장 공간은 Aster 계정 전체에서 공유됩니다.",
+    cal_storage_addon_usage_near:
+      "저장 공간이 거의 다 찼습니다. 일정을 계속 저장하려면 공간을 추가하세요.",
+    cal_storage_addon_usage_full:
+      "저장 공간이 가득 찼습니다. 일정을 계속 저장하려면 공간을 추가하세요.",
+    cal_cancel_plan_warning:
+      "이 결제 기간이 끝날 때까지 프리미엄 기능을 유지하며, 이후 요금제는 Free로 전환됩니다. 캘린더, 일정, 설정은 그대로 유지됩니다.",
+    cal_plan_every_plan_includes:
+      "모든 요금제에 종단 간 암호화와 제로 지식 저장소가 포함됩니다.",
+    cal_upgrade_perk_storage: "캘린더와 일정을 위한 더 많은 저장 공간",
+    cal_upgrade_perk_calendars:
+      "초대와 알림을 지원하는 암호화된 캘린더 최대 50개",
+    cal_upgrade_perk_booking: "더 많은 예약 페이지, Aster 배지 없이",
+    cal_upgrade_perk_support: "우선 지원",
+    usage_calendars: "캘린더",
+    usage_booking_pages: "예약 페이지",
+    cal_upgrade_limit_calendars:
+      "{{plan}} 요금제에 포함된 캘린더 {{limit}}개를 모두 사용하고 있습니다. 일정은 안전하게 유지됩니다. 캘린더를 더 추가하려면 요금제를 업그레이드하세요.",
+    cal_upgrade_limit_booking:
+      "{{plan}} 요금제에 포함된 예약 페이지를 모두 사용하고 있습니다. 기존 페이지는 계속 예약을 받습니다. 예약 페이지를 더 추가하려면 요금제를 업그레이드하세요.",
+    cal_plan_feat_no_branding: "Aster 배지 없는 예약 페이지",
+    cal_plan_desc_no_branding:
+      "예약 페이지에 Aster 배지 없이 내 일정만 표시됩니다.",
+    plan_feat_calendar_included: "Aster Calendar 포함",
+    plan_desc_calendar_included:
+      "암호화된 캘린더, 초대, 알림은 모든 요금제에 포함됩니다.",
+    plan_cat_contacts: "연락처",
+    plan_cat_security: "보안",
+    plan_cat_vanguard: "Vanguard",
+    plan_cat_subscriptions: "구독",
+    plan_cat_support: "지원",
+    plan_f_cross_platform: "웹, 데스크탑, Android, iOS 앱",
+    plan_f_folders: "폴더 및 라벨",
+    plan_f_sort_folders: "폴더 이름순 정렬",
+    plan_f_custom_categories: "맞춤 받은편지함 카테고리",
+    plan_f_scheduled_send: "예약 발송",
+    plan_f_snooze: "메일 다시 알림",
+    plan_f_password_emails: "비밀번호로 보호된 메일",
+    plan_f_expiration: "만료되는 메일",
+    plan_f_email_import: "메일 가져오기",
+    plan_f_email_export: "메일 내보내기",
+    plan_f_quick_alias_reply: "별칭으로 빠른 답장",
+    plan_f_folder_auto_clean: "폴더 자동 정리",
+    plan_f_alias_no_cooldown: "별칭 생성 대기 시간 없음",
+    plan_f_alias_pin: "별칭 고정",
+    plan_f_alias_import: "별칭 가져오기",
+    plan_f_alias_csv: "별칭 CSV 내보내기",
+    plan_f_alias_bulk: "별칭 일괄 작업",
+    plan_f_alias_transfer: "별칭 이전",
+    plan_f_contacts: "암호화된 연락처",
+    plan_f_contact_import: "연락처 가져오기",
+    plan_f_contact_sync: "연락처 동기화(CardDAV)",
+    plan_f_pgp: "PGP 암호화",
+    plan_f_key_management: "키 관리",
+    plan_f_wkd: "웹 키 디렉터리",
+    plan_f_phishing: "피싱 보호",
+    plan_f_link_warnings: "의심스러운 링크 경고",
+    plan_f_biometric: "생체 인식 잠금 해제",
+    plan_f_blocked_senders: "차단된 발신자",
+    plan_f_allowlist: "허용 발신자 목록",
+    plan_f_vanguard_app_lock: "앱 잠금",
+    plan_f_vanguard_lockdown_mode: "잠금 모드",
+    plan_f_sub_scanner: "구독 스캐너",
+    plan_f_one_click_unsub: "원클릭 수신 거부",
+    plan_f_sub_categories: "구독 카테고리",
+    plan_tip_custom_categories:
+      "받은편지함 탭을 직접 만들고 각 탭에 어떤 메일이 들어올지 정할 수 있습니다.",
+    plan_tip_expiration:
+      "지정한 날짜가 지나면 받는 사람 화면에서 메일이 삭제됩니다.",
+    plan_tip_email_import:
+      "IMAP으로 다른 제공업체의 메일을 폴더 구조 그대로 가져올 수 있습니다.",
+    plan_tip_email_export:
+      "어디서나 열 수 있는 표준 아카이브로 메일을 내려받을 수 있습니다.",
+    plan_tip_folder_auto_clean:
+      "설정한 기간보다 오래된 메일을 폴더별로 삭제합니다.",
+    plan_tip_extra_alias_domains:
+      "astermail.org 외의 Aster 도메인에서도 별칭을 만들 수 있습니다.",
+    plan_tip_alias_no_cooldown: "기다리지 않고 별칭을 연달아 만들 수 있습니다.",
+    plan_tip_alias_pin:
+      "가장 자주 쓰는 별칭을 목록 맨 위에 고정할 수 있습니다.",
+    plan_tip_alias_import: "다른 제공업체의 별칭을 한 번에 옮겨올 수 있습니다.",
+    plan_tip_alias_csv:
+      "모든 별칭을 규칙과 상태까지 포함해 CSV 파일로 내보낼 수 있습니다.",
+    plan_tip_alias_bulk:
+      "여러 별칭을 한 번에 켜거나 끄거나 삭제할 수 있습니다.",
+    plan_tip_alias_transfer:
+      "별칭을 본인의 다른 Aster 계정으로 옮길 수 있습니다.",
+    plan_tip_contact_sync:
+      "macOS와 iOS의 연락처, Android의 DAVx5, 그 밖의 CardDAV 클라이언트와 연락처를 동기화합니다. 기기에서 실행되는 Aster Bridge 앱을 통해 작동합니다.",
+    plan_tip_wkd:
+      "내 도메인에 공개 키를 게시하면 누구나 키를 찾아 암호화된 메일을 보낼 수 있습니다.",
+    plan_tip_allowlist: "필터가 막을 발신자라도 지정하면 메일이 도착합니다.",
+    plan_tip_vanguard_app_lock:
+      "Aster를 열 때마다 기기 암호나 생체 인식을 요구합니다.",
+    plan_tip_vanguard_lockdown_mode:
+      "직접 끌 때까지 원격 콘텐츠, 외부 링크, 새 발신자를 차단합니다.",
+    plan_tip_sub_scanner:
+      "구독한 뉴스레터와 서비스를 모두 찾아 한곳에서 해지할 수 있습니다.",
+    credits_method_card_note: "결제가 승인되는 즉시 크레딧이 추가됩니다.",
+    credits_method_crypto_note:
+      "암호화폐로 한 번만 결제합니다. 체인에서 결제가 확인되면 크레딧이 추가됩니다.",
+    checkout_abandon_title: "이 결제를 취소할까요?",
+    checkout_abandon_message:
+      "청구서가 취소되고 아무 금액도 청구되지 않습니다. 언제든지 다시 시작할 수 있습니다.",
+    checkout_abandon_confirm: "결제 취소",
+    checkout_abandon_keep: "계속 결제하기",
+    checkout_leave_warning:
+      "진행 중인 결제가 있습니다. 지금 나가면 결제가 완료되지 않습니다.",
+    checkout_full_features_title: "{{plan}} 기능",
     preparing_checkout: "결제 준비 중...",
+    first_addon_discount_applied:
+      "첫 {{months}}개월을 {{percent}}% 할인받습니다",
+    first_addon_discount_applied_singular: "첫 달을 {{percent}}% 할인받습니다",
+    credits_will_be_applied: "결제 시 {{amount}}의 크레딧이 적용됩니다",
+    checkout_review_title: "확인 후 결제",
+    checkout_amount_due: "결제 금액",
+    checkout_offer_switch_term: "{{term}}(으)로 바꾸면 {{percent}}% 할인",
+    checkout_offer_switch_crypto: "암호화폐로 결제하면 {{percent}}% 할인",
+    checkout_offer_switch_card: "카드로 결제하면 {{percent}}% 할인",
+    checkout_offer_renewal:
+      "{{months}}개월 동안 월 {{offer_price}}, 이후 월 {{price}}",
+    checkout_pay_amount: "{{amount}} 결제",
+    checkout_what_you_get: "제공 내용",
+    checkout_add_promo: "프로모션 코드 추가",
+    checkout_card_details: "카드 정보",
+    checkout_method_card: "카드",
+    checkout_method_wallet: "Apple/Google Pay",
+    checkout_method_sepa: "SEPA",
+    checkout_method_cashapp: "Cash App",
+    checkout_method_crypto: "암호화폐",
+    crypto_pay_now: "암호화폐로 결제",
+    crypto_select_term:
+      "기간을 선택하세요. USDC로 한 번 청구되며 기간이 끝날 때까지 플랜이 활성화됩니다. 자동 갱신 없음.",
+    cashapp_redirect_notice:
+      "이 결제를 승인하기 위해 Cash App으로 리디렉션됩니다. 승인 후 여기로 돌아오면 완료됩니다.",
+    checkout_card_number: "카드 번호",
+    checkout_card_expiry: "유효기간",
+    checkout_card_cvc: "CVC",
+    checkout_cardholder_name: "카드 소유자 이름",
+    checkout_iban: "IBAN",
+    checkout_billing_email: "결제 이메일",
+    checkout_billing_postal: "우편번호",
+    checkout_pay_now: "지금 결제",
     stripe_not_configured: "결제 시스템이 설정되지 않았습니다.",
     try_again: "다시 시도",
+    promo_expired: "이 프로모션 코드는 더 이상 유효하지 않습니다.",
+    promo_already_used: "이 프로모션 코드는 이미 계정에 사용한 코드입니다.",
+    promo_discount_percent: "{{value}}% 할인",
+    promo_discount_fixed: "${{value}} 할인",
     view_all_features: "모든 기능 보기",
     plan_everything_in: "{{plan}}의 모든 기능에 더해",
     compare_features_show: "요금제별 기능 비교",
@@ -6365,10 +7420,13 @@ export const ko = {
     cancel_reason_payment_issue: "결제 또는 청구 문제",
     cancel_reason_no_auto_renew: "자동 갱신을 원하지 않음",
     cancel_reason_duplicate_account: "다른 Aster 계정이 있음",
-    cancel_reason_placeholder_delivery_problems: "어떤 메일이 전송되지 않았거나 도착하지 않았나요?",
+    cancel_reason_placeholder_delivery_problems:
+      "어떤 메일이 전송되지 않았거나 도착하지 않았나요?",
     cancel_reason_placeholder_payment_issue: "결제에 어떤 문제가 있었나요?",
-    cancel_reason_placeholder_no_auto_renew: "어떤 방식으로 결제하고 싶으신가요?",
-    cancel_reason_placeholder_duplicate_account: "다른 계정을 계속 쓰시는 이유는 무엇인가요?",
+    cancel_reason_placeholder_no_auto_renew:
+      "어떤 방식으로 결제하고 싶으신가요?",
+    cancel_reason_placeholder_duplicate_account:
+      "다른 계정을 계속 쓰시는 이유는 무엇인가요?",
     cancel_reason_text_placeholder: "덧붙이실 말씀이 있나요? (선택)",
     cancel_reason_placeholder_too_expensive: "어느 정도 가격이면 적당했을까요?",
     cancel_reason_placeholder_not_using: "어떻게 하면 자주 쓰게 되었을까요?",
@@ -6462,170 +7520,63 @@ export const ko = {
     credit_type_renewal_deduction: "갱신",
     credit_type_reversal: "취소",
     credit_type_purchase: "구매",
+    credit_type_install_android: "Android 설치",
+    credit_type_install_desktop: "데스크톱 설치",
+    credit_type_install_ios: "iOS 설치",
+    credit_type_refunded: "환불",
+    credit_type_spent: "사용",
+    credit_type_clawback: "회수",
+    credit_type_admin_removal: "삭제",
+    credit_type_crypto_overpayment: "초과 결제",
+    credit_type_crypto_overpayment_reversal: "초과 결제 취소",
+    credit_type_prepaid_switch_residual: "요금제 변경",
+    credit_type_prepaid_switch_residual_reversal: "요금제 변경 취소",
+    credits_title: "크레딧",
+    credits_subtitle: "다양한 작업 완료로 Aster 크레딧을 적립하세요.",
+    credits_balance_label: "사용 가능한 잔액",
+    credits_balance_note:
+      "크레딧은 유료 플랜 구매 및 갱신 시 자동으로 적용됩니다.",
+    credits_shop_plans: "플랜 구경하기",
+    credit_task_refer_title: "친구를 Aster에 추천하기",
+    credit_task_refer_hint:
+      "친구가 구독하면 친구의 모든 결제에서 일정 비율을 적립합니다.",
+    credit_task_refer_cta: "초대",
+    credit_task_ios_title: "iOS용 Aster 앱 다운로드",
+    credit_task_ios_hint_coming: "곧 출시 예정",
+    credit_task_earned: "적립됨",
     top_up_credits: "충전",
-    checkout_abandon_confirm: "결제 취소",
-    checkout_abandon_keep: "계속 결제하기",
-    checkout_abandon_message:
-      "청구서가 취소되고 아무 금액도 청구되지 않습니다. 언제든지 다시 시작할 수 있습니다.",
-    checkout_abandon_title: "이 결제를 취소할까요?",
-    checkout_add_promo: "프로모션 코드 추가",
-    checkout_amount_due: "결제 금액",
-    checkout_offer_switch_term: "{{term}}(으)로 바꾸면 {{percent}}% 할인",
-    checkout_offer_switch_crypto: "암호화폐로 결제하면 {{percent}}% 할인",
-    checkout_offer_switch_card: "카드로 결제하면 {{percent}}% 할인",
-    checkout_offer_renewal:
-      "{{months}}개월 동안 월 {{offer_price}}, 이후 월 {{price}}",
-    checkout_card_details: "카드 정보",
-    checkout_full_features_title: "{{plan}} 기능",
-    checkout_leave_warning:
-      "진행 중인 결제가 있습니다. 지금 나가면 결제가 완료되지 않습니다.",
-    checkout_pay_amount: "{{amount}} 결제",
-    checkout_review_title: "확인 후 결제",
-    checkout_what_you_get: "제공 내용",
-    credits_method_card_note: "결제가 승인되는 즉시 크레딧이 추가됩니다.",
-    credits_method_crypto_note:
-      "암호화폐로 한 번만 결제합니다. 체인에서 결제가 확인되면 크레딧이 추가됩니다.",
-    offer_modal_action: "혜택 받기",
-    offer_modal_badge: "{{percent}}% 할인",
-    offer_modal_dismiss: "나중에",
-    offer_modal_fine_print:
-      "코드 {{code}}는 결제 시 적용됩니다. 계정당 한 번 사용할 수 있습니다.",
-    offer_modal_price_note: "할인은 결제 시 적용됩니다.",
-    offer_modal_subtitle: "더 낮은 가격으로 {{plan}}(으)로 옮겨 보세요.",
-    offer_modal_title: "요금제를 {{percent}}% 절약하세요",
-    offer_upgrade_description: "할인을 사용할 요금제를 선택하세요.",
-    offer_upgrade_title: "혜택이 기다리고 있습니다",
-    plan_cat_advanced_aliases: "고급 별칭",
-    plan_cat_calendar: "캘린더",
-    plan_f_calendars: "캘린더",
-    plan_f_calendar_events: "종단간 암호화된 일정",
-    plan_f_calendar_invites: "일정 초대",
-    plan_f_calendar_reminders: "일정 알림",
-    plan_f_calendar_subscriptions: "캘린더 구독",
-    plan_f_calendar_import_export: ".ics 파일 가져오기 및 내보내기",
-    cal_plan_feat_calendars: "최대 {{value}}개의 암호화된 캘린더",
-    cal_plan_desc_calendars:
-      "업무, 가정, 공유 일정을 각각 종단 간 암호화된 별도의 캘린더로 관리하세요.",
-    cal_plan_desc_invites:
-      "어떤 일정에든 참석자를 초대하고 일정에서 바로 응답을 확인하세요.",
-    cal_plan_desc_reminders:
-      "Aster Calendar가 열려 있는 동안 일정이 시작되기 전에 알림을 받으세요.",
-    cal_plan_feat_booking: "최대 {{value}}개의 예약 페이지",
-    cal_plan_f_booking_pages: "예약 페이지",
-    cal_plan_desc_booking:
-      "링크를 공유하면 다른 사람이 내 캘린더의 나머지 내용을 보지 않고도 시간을 예약할 수 있습니다.",
-    cal_plan_desc_subscriptions:
-      "URL로 공개 캘린더를 구독하세요. 캘린더를 열 때마다 새로 고쳐집니다.",
-    cal_plan_desc_import_export:
-      "다른 캘린더에서 일정을 가져오거나 언제든지 일정을 내보낼 수 있습니다.",
-    cal_storage_locked_description:
-      "공간을 확보할 때까지 새 일정과 변경 사항을 저장할 수 없습니다. 기존 일정은 안전합니다. 계속하려면 더 이상 필요하지 않은 항목을 삭제하거나 요금제를 업그레이드하세요.",
-    cal_storage_shared_note: "저장 공간은 Aster 계정 전체에서 공유됩니다.",
-    cal_storage_addon_usage_near:
-      "저장 공간이 거의 다 찼습니다. 일정을 계속 저장하려면 공간을 추가하세요.",
-    cal_storage_addon_usage_full:
-      "저장 공간이 가득 찼습니다. 일정을 계속 저장하려면 공간을 추가하세요.",
-    cal_cancel_plan_warning:
-      "이 결제 기간이 끝날 때까지 프리미엄 기능을 유지하며, 이후 요금제는 Free로 전환됩니다. 캘린더, 일정, 설정은 그대로 유지됩니다.",
-    cal_plan_every_plan_includes:
-      "모든 요금제에 종단 간 암호화와 제로 지식 저장소가 포함됩니다.",
-    cal_upgrade_perk_storage: "캘린더와 일정을 위한 더 많은 저장 공간",
-    cal_upgrade_perk_calendars:
-      "초대와 알림을 지원하는 암호화된 캘린더 최대 50개",
-    cal_upgrade_perk_booking: "더 많은 예약 페이지, Aster 배지 없이",
-    cal_upgrade_perk_support: "우선 지원",
-    usage_calendars: "캘린더",
-    usage_booking_pages: "예약 페이지",
-    cal_upgrade_limit_calendars:
-      "{{plan}} 요금제에 포함된 캘린더 {{limit}}개를 모두 사용하고 있습니다. 일정은 안전하게 유지됩니다. 캘린더를 더 추가하려면 요금제를 업그레이드하세요.",
-    cal_upgrade_limit_booking:
-      "{{plan}} 요금제에 포함된 예약 페이지를 모두 사용하고 있습니다. 기존 페이지는 계속 예약을 받습니다. 예약 페이지를 더 추가하려면 요금제를 업그레이드하세요.",
-    cal_plan_feat_no_branding: "Aster 배지 없는 예약 페이지",
-    cal_plan_desc_no_branding:
-      "예약 페이지에 Aster 배지 없이 내 일정만 표시됩니다.",
-    plan_feat_calendar_included: "Aster Calendar 포함",
-    plan_desc_calendar_included:
-      "암호화된 캘린더, 초대, 알림은 모든 요금제에 포함됩니다.",
-    plan_cat_contacts: "연락처",
-    plan_cat_general: "일반",
-    plan_cat_mail: "메일",
-    plan_cat_security: "보안",
-    plan_cat_subscriptions: "구독",
-    plan_cat_support: "지원",
-    plan_cat_vanguard: "Vanguard",
-    plan_f_alias_bulk: "별칭 일괄 작업",
-    plan_f_alias_csv: "별칭 CSV 내보내기",
-    plan_f_alias_import: "별칭 가져오기",
-    plan_f_alias_no_cooldown: "별칭 생성 대기 시간 없음",
-    plan_f_alias_pin: "별칭 고정",
-    plan_f_alias_transfer: "별칭 이전",
-    plan_f_allowlist: "허용 발신자 목록",
-    plan_f_biometric: "생체 인식 잠금 해제",
-    plan_f_blocked_senders: "차단된 발신자",
-    plan_f_contact_import: "연락처 가져오기",
-    plan_f_contact_sync: "연락처 동기화(CardDAV)",
-    plan_f_contacts: "암호화된 연락처",
-    plan_f_cross_platform: "웹, 데스크탑, Android, iOS 앱",
-    plan_f_custom_categories: "맞춤 받은편지함 카테고리",
-    plan_f_email_export: "메일 내보내기",
-    plan_f_email_import: "메일 가져오기",
-    plan_f_expiration: "만료되는 메일",
-    plan_f_folder_auto_clean: "폴더 자동 정리",
-    plan_f_folders: "폴더 및 라벨",
-    plan_f_sort_folders: "폴더 이름순 정렬",
-    plan_f_key_management: "키 관리",
-    plan_f_link_warnings: "의심스러운 링크 경고",
-    plan_f_one_click_unsub: "원클릭 수신 거부",
-    plan_f_password_emails: "비밀번호로 보호된 메일",
-    plan_f_pgp: "PGP 암호화",
-    plan_f_phishing: "피싱 보호",
-    plan_f_quick_alias_reply: "별칭으로 빠른 답장",
-    plan_f_scheduled_send: "예약 발송",
-    plan_f_snooze: "메일 다시 알림",
-    plan_f_sub_categories: "구독 카테고리",
-    plan_f_sub_scanner: "구독 스캐너",
-    plan_f_vanguard_app_lock: "앱 잠금",
-    plan_f_vanguard_lockdown_mode: "잠금 모드",
-    plan_f_wkd: "웹 키 디렉터리",
-    plan_tip_alias_bulk:
-      "여러 별칭을 한 번에 켜거나 끄거나 삭제할 수 있습니다.",
-    plan_tip_alias_csv:
-      "모든 별칭을 규칙과 상태까지 포함해 CSV 파일로 내보낼 수 있습니다.",
-    plan_tip_alias_import: "다른 제공업체의 별칭을 한 번에 옮겨올 수 있습니다.",
-    plan_tip_alias_no_cooldown: "기다리지 않고 별칭을 연달아 만들 수 있습니다.",
-    plan_tip_alias_pin:
-      "가장 자주 쓰는 별칭을 목록 맨 위에 고정할 수 있습니다.",
-    plan_tip_alias_transfer:
-      "별칭을 본인의 다른 Aster 계정으로 옮길 수 있습니다.",
-    plan_tip_allowlist: "필터가 막을 발신자라도 지정하면 메일이 도착합니다.",
-    plan_tip_contact_sync:
-      "macOS와 iOS의 연락처, Android의 DAVx5, 그 밖의 CardDAV 클라이언트와 연락처를 동기화합니다. 기기에서 실행되는 Aster Bridge 앱을 통해 작동합니다.",
-    plan_tip_custom_categories:
-      "받은편지함 탭을 직접 만들고 각 탭에 어떤 메일이 들어올지 정할 수 있습니다.",
-    plan_tip_email_export:
-      "어디서나 열 수 있는 표준 아카이브로 메일을 내려받을 수 있습니다.",
-    plan_tip_email_import:
-      "IMAP으로 다른 제공업체의 메일을 폴더 구조 그대로 가져올 수 있습니다.",
-    plan_tip_expiration:
-      "지정한 날짜가 지나면 받는 사람 화면에서 메일이 삭제됩니다.",
-    plan_tip_extra_alias_domains:
-      "astermail.org 외의 Aster 도메인에서도 별칭을 만들 수 있습니다.",
-    plan_tip_folder_auto_clean:
-      "설정한 기간보다 오래된 메일을 폴더별로 삭제합니다.",
-    plan_tip_sub_scanner:
-      "구독한 뉴스레터와 서비스를 모두 찾아 한곳에서 해지할 수 있습니다.",
-    plan_tip_vanguard_app_lock:
-      "Aster를 열 때마다 기기 암호나 생체 인식을 요구합니다.",
-    plan_tip_vanguard_lockdown_mode:
-      "직접 끌 때까지 원격 콘텐츠, 외부 링크, 새 발신자를 차단합니다.",
-    plan_tip_wkd:
-      "내 도메인에 공개 키를 게시하면 누구나 키를 찾아 암호화된 메일을 보낼 수 있습니다.",
-    stripe_secure_short: "Stripe 보안 결제",
-    upgrade_external_accounts_note:
-      "요금제를 업그레이드하면 외부 계정을 더 연결할 수 있습니다.",
-    usage_external_accounts: "외부 계정",
     top_up_credits_description:
       "계정에 크레딧을 추가하세요. 크레딧은 요금제 갱신에 자동으로 사용됩니다.",
+    academic_discount_title: "학생 및 기자 할인",
+    academic_discount_description: "인증된 학생과 기자는 개인 요금제 30% 할인.",
+    academic_intro:
+      "학교 이메일 주소를 인증하면 Star, Nova, Supernova 요금제에 사용할 수 있는 개인 30% 할인 코드를 받습니다.",
+    academic_email_placeholder: "you@university.edu",
+    academic_send_verification: "인증 메일 보내기",
+    academic_sending: "보내는 중...",
+    academic_verification_sent:
+      "인증 메일을 보냈습니다. 학교 메일함을 확인하세요.",
+    academic_pending_title: "인증 대기 중",
+    academic_pending_description:
+      "학교 이메일로 인증 링크를 보냈습니다. 링크는 24시간 후 만료됩니다.",
+    academic_resend: "메일 다시 보내기",
+    academic_resend_cooldown: "{{ seconds }}초 후 재전송",
+    academic_code_ready_title: "할인 코드",
+    academic_use_at_checkout:
+      "코드는 결제 시 자동 적용되며 직접 입력할 수도 있습니다.",
+    academic_terms: "개인 요금제 12개월간 30% 할인. 90일 이내에 사용하세요.",
+    academic_verified_toast:
+      "학교 이메일이 인증되었습니다. 할인 코드가 준비되었습니다.",
+    academic_failed_toast:
+      "인증에 실패했습니다. 링크가 만료되었을 수 있으니 새 링크를 요청하세요.",
+    academic_invalid_email:
+      "학교 이메일 주소(예: .edu, .ac.kr)를 사용하세요. 다른 도메인을 쓰는 학교라면 지원팀에 문의하세요.",
+    academic_email_in_use: "이 학교 이메일은 이미 할인에 사용되었습니다.",
+    academic_request_failed: "인증 메일을 보낼 수 없었습니다. 다시 시도하세요.",
+    academic_copy_failed: "코드를 복사할 수 없었습니다.",
+    academic_captcha_required: "캡차 인증을 완료해 주세요.",
+    academic_journalist_hint:
+      "기자이신가요? 기자증과 함께 지원팀에 문의하면 코드를 받을 수 있습니다.",
     credit_packages_loading: "패키지를 불러오는 중...",
     credit_packages_failed: "크레딧 패키지를 불러오지 못했습니다.",
     credit_package_bonus: "보너스 +{{ bonus }}",
@@ -6639,6 +7590,7 @@ export const ko = {
     credits_added_to_account: "크레딧이 계정에 추가되었습니다.",
     in_credits: "크레딧",
     credit_transactions: "크레딧 거래",
+    refer_a_friend: "친구 추천",
     referral_program: "추천 프로그램",
     referral_program_description:
       "친구를 Aster Mail에 초대하세요. 친구가 계정을 사용하기 시작하면 두 사람 모두 저장 공간 {{ amount }}을(를) 받습니다.",
@@ -6649,6 +7601,12 @@ export const ko = {
     pending_referrals: "대기 중",
     completed_referrals: "완료됨",
     credits_earned: "적립된 크레딧",
+    referral_how_it_works: "작동 방식",
+    referral_step_share: "초대 링크를 친구, 가족, 동료에게 공유하세요.",
+    referral_step_signup: "친구가 내 링크로 계정을 만들고 사용하기 시작합니다.",
+    referral_step_earn:
+      "두 사람 모두 저장 공간 {{ amount }}을(를) 받으며, 최대 {{ max }}까지 쌓입니다.",
+    referral_rewards: "보상",
     referral_not_eligible: "현재 추천을 사용할 수 없습니다.",
     referral_not_eligible_description: "나중에 다시 시도해 주세요.",
     referral_loading: "추천 정보 로드 중...",
@@ -6663,6 +7621,69 @@ export const ko = {
     referral_max_credits: "최대 수익: 연간 {{ value }}",
     referral_gauge_earned_label: "적립액",
     total_earned: "총 적립액",
+    send_referral_to_contacts: "모든 연락처에 이메일 보내기",
+    referral_email_subject: "Aster을 사용해 보세요",
+    referral_email_body:
+      "안녕하세요.\n\n한동안 Aster Mail을 쓰고 있는데 아주 마음에 듭니다. 메일이 본인만 가진 키로 암호화되어 저장되기 때문에 서비스를 운영하는 쪽도 메일함을 읽을 수 없습니다.\n\n한번 써보고 싶다면 제 초대 링크입니다.\n\n{{ referral_link }}\n\n사용을 시작하면 두 사람 모두 저장 공간 {{ amount }}을(를) 받으니 그쪽에도 이득입니다.\n\n감사합니다",
+    referral_no_contacts: "연락처가 없습니다. 먼저 연락처를 추가하세요!",
+    referral_loading_contacts: "연락처 불러오는 중...",
+    referral_your_discount: "내 할인",
+    referral_discount_active: "사용 가능",
+    referral_discount_redeemed: "사용됨",
+    referral_discount_expired: "만료됨",
+    referral_discount_auto_apply:
+      "결제 시 자동으로 적용되므로 따로 입력할 필요가 없습니다.",
+    referral_discount_expires: "{{ date }}에 만료",
+    invite_friends: "친구 초대",
+    invite_sidebar_earned: "{{ amount }} 획득",
+    referral_storage_headline:
+      "친구가 가입할 때마다 저장 공간 {{ amount }}을(를) 받으세요",
+    referral_storage_subhead:
+      "친구도 {{ amount }}을(를) 받습니다. 친구가 계정을 사용하기 시작하면 지급되며 최대 {{ max }}까지입니다.",
+    referral_storage_earned_badge: "{{ amount }} 획득",
+    referral_active_referrals: "활성",
+    referral_share_button: "초대 공유",
+    referral_show_qr: "QR 코드 보기",
+    referral_hide_qr: "QR 코드 숨기기",
+    referral_qr_hint: "휴대폰 카메라를 이 코드에 비추면 초대가 열립니다.",
+    referral_qr_alt: "Aster 초대 링크 QR 코드",
+    referral_share_title: "Aster에서 함께해요",
+    referral_share_message:
+      "종단간 암호화된 메일과 캘린더로 Aster를 쓰고 있어요. 제 링크로 가입하면 우리 둘 다 {{ amount }}의 추가 저장 공간을 받아요.",
+    referral_shared: "초대를 공유했습니다",
+    referral_message_copied: "초대 메시지를 복사했습니다",
+    referral_bonus_gauge_label: "획득한 저장 공간",
+    referral_bonus_max: "최대: {{ value }}",
+    referral_status_active: "활성",
+    referral_email_all_contacts_hint:
+      "주소록의 모든 연락처에 메시지를 한 통씩 보냅니다.",
+    referral_claim_title: "초대를 받으셨나요?",
+    referral_claim_description:
+      "초대에 있는 코드를 입력하면 두 사람 모두 저장 공간 {{ amount }}을(를) 받습니다. {{ date }}까지 추가할 수 있습니다.",
+    referral_claim_placeholder: "초대 코드",
+    referral_claim_button: "코드 추가",
+    referral_claim_success:
+      "초대를 추가했습니다. Aster을 며칠 사용하면 저장 공간이 지급됩니다.",
+    referral_claim_invalid: "유효하지 않은 초대 코드입니다.",
+    referral_commission_headline: "친구가 결제할 때마다 {{ percent }}% 적립",
+    referral_commission_subhead:
+      "링크를 공유하세요. 친구가 구독하면 구독이 유지되는 동안 결제 금액의 일부를 받습니다.",
+    referral_step_earn_commission:
+      "친구가 구독하면 결제할 때마다 {{ percent }}%를 받습니다.",
+    referral_share_message_plain:
+      "종단간 암호화된 메일과 캘린더로 Aster를 쓰고 있어요. 제 링크로 가입하세요.",
+    referral_email_body_plain:
+      "안녕하세요.\n\n한동안 Aster Mail을 쓰고 있는데 아주 마음에 듭니다. 메일이 본인만 가진 키로 암호화되어 저장되기 때문에 서비스를 운영하는 쪽도 메일함을 읽을 수 없습니다.\n\n한번 써보고 싶다면 제 초대 링크입니다.\n\n{{ referral_link }}\n\n감사합니다",
+    referral_claim_window_closed:
+      "이 계정에 초대 코드를 추가할 수 있는 기간이 끝났습니다.",
+    referral_claim_already: "이 계정에는 이미 초대가 등록되어 있습니다.",
+    referral_claim_self: "자신의 초대 코드는 사용할 수 없습니다.",
+    invite_storage_line: "두 사람 모두 저장 공간 {{ amount }}을(를) 받습니다",
+    invite_storage_note:
+      "이 링크로 무료 계정을 만드세요. 계정을 사용하기 시작하면 두 계정 모두에 저장 공간이 지급됩니다.",
+    invite_discount_note:
+      "나중에 유료 요금제로 바꾸면 {{ percent }}% 할인도 받습니다.",
+    invite_cta_create_account_storage: "무료 계정 만들기",
     affiliate_program: "제휴 프로그램",
     affiliate_status_title: "제휴 파트너 상태",
     affiliate_status_description:
@@ -6759,270 +7780,6 @@ export const ko = {
     export_failed:
       "내보내기를 시작하지 못했습니다. 다시 시도하세요. 메일은 변경되지 않았습니다.",
     biennial: "2년",
-    all_star_features: "Star의 모든 기능 포함:",
-    all_nova_features: "Nova의 모든 기능 포함:",
-    yahoo_import: "Yahoo 메일",
-    yahoo_import_description: "MBOX 또는 EML 내보내기",
-    icloud_import: "iCloud 메일",
-    icloud_import_description: "MBOX 또는 EML 내보내기",
-    manual_import: "수동 가져오기",
-    manual_import_description: "MBOX, EML 또는 PST 파일 업로드",
-    mbox_import: "MBOX",
-    eml_import: "EML",
-    delete_signature_title: "서명 삭제",
-    delete_signature_message:
-      "이 서명을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
-    delete_template_title: "템플릿 삭제",
-    delete_template_message:
-      "이 템플릿을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
-    all_info_permanently_deleted: "모든 정보가 영구적으로 삭제됩니다.",
-    password_label: "비밀번호",
-    two_factor_code_label: "이중 인증 코드",
-    type_delete_to_confirm: "확인하려면 {word}를 입력하세요",
-    deleting_label: "삭제 중...",
-    delete_account_button: "계정 삭제",
-    alias_is_available: "이 별칭은 사용 가능합니다.",
-    alias_not_available: "이 별칭은 사용할 수 없습니다.",
-    checking_availability: "사용 가능 여부 확인 중...",
-    domain_promo_title: "사용자 정의 도메인 사용",
-    domain_promo_subtitle:
-      "도메인을 연결하여 개인화된 주소로 이메일을 보내고 받으세요",
-    domain_purchase_banner_title: "나만의 이메일 도메인 만들기",
-    domain_purchase_banner_subtitle:
-      "검색하고 구매하면 몇 초 만에 메일 수신 시작. DNS는 자동으로 설정됩니다.",
-    domain_purchase_banner_cta: "도메인 구매",
-    domain_purchase_title: "도메인 구매",
-    domain_purchase_search_placeholder: "도메인 이름 검색",
-    domain_purchase_per_year: "{{price}}/년",
-    domain_purchase_taken: "사용 불가",
-    domain_purchase_unchecked: "확인 불가",
-    domain_purchase_unchecked_hint:
-      "지금은 이 도메인을 확인할 수 없습니다. 나중에 다시 시도해 주세요.",
-    domain_purchase_no_results: "사용 가능한 도메인이 없습니다",
-    domain_purchase_renews_at: "갱신 요금 {{price}}/년",
-    domain_purchase_years: "등록 기간",
-    domain_purchase_one_year: "1년",
-    domain_purchase_n_years: "{{count}}년",
-    domain_purchase_pay_with: "결제 수단",
-    domain_purchase_pay_card: "카드",
-    domain_purchase_pay_crypto: "암호화폐",
-    domain_purchase_buy: "{{price}}에 구매",
-    domain_purchase_error: "구매에 실패했습니다. 다시 시도해 주세요.",
-    domain_purchase_error_taken:
-      "방금 다른 사용자가 이 도메인을 등록했습니다. 다른 도메인을 선택해 주세요.",
-    domain_purchase_error_limit:
-      "현재 요금제의 도메인 한도에 도달했습니다. 더 추가하려면 업그레이드해 주세요.",
-    domain_purchase_error_slow_down:
-      "지금은 도메인 주문이 너무 많습니다. 진행 중인 주문을 완료하거나 잠시 기다려 주세요.",
-    domain_purchase_progress_title: "{{domain}} 설정 중",
-    domain_purchase_step_payment: "결제 완료",
-    domain_purchase_step_registering: "NameSilo에 등록 중",
-    domain_purchase_step_dns: "DNS 구성 중",
-    domain_purchase_step_activating: "메일함 활성화 중",
-    domain_purchase_step_done: "도메인 활성화됨",
-    domain_purchase_done_note:
-      "도메인이 준비되었습니다. 이제 주소와 별칭을 만들 수 있습니다.",
-    domain_purchase_slow_note:
-      "평소보다 오래 걸리고 있습니다. 백그라운드에서 완료한 후 이메일로 알려드리겠습니다.",
-    domain_purchase_refunded:
-      "등록하기 전에 이 도메인을 사용할 수 없게 되었습니다. 결제가 환불되었습니다.",
-    domain_purchase_try_instead: "대신 이런 이름은 어떠세요",
-    domain_purchase_empty_subtitle:
-      "단어, 이름 또는 전체 도메인을 입력하세요. 판매 중인 모든 확장자를 확인해 사용 가능한 것을 보여드립니다.",
-    domain_purchase_empty_included:
-      "모든 도메인에 WHOIS 비공개, 자동 설정된 DNS, 무제한 주소가 포함됩니다.",
-    domain_purchase_terms_inline:
-      "도메인은 NameSilo를 통해 등록됩니다. 구매하면 {{aster}}, {{registrar}} 및 {{icann}}에 동의하게 됩니다. 도메인이 생성되면 등록은 취소할 수 없습니다.",
-    domain_purchase_empty_title: "무엇이든 입력해 시작하세요",
-    domain_purchase_search_failed: "검색에 실패했습니다. 다시 시도해 주세요.",
-    domain_purchase_search_rate_limited:
-      "검색 횟수가 너무 많습니다. 1분 후에 다시 시도해 주세요.",
-    domain_purchase_retry: "다시 시도",
-    domain_purchase_step_choose: "이름 선택",
-    domain_purchase_step_checkout: "결제",
-    domain_purchase_step_activate: "사용 시작",
-    domain_purchase_intro_title: "나만의 이메일 도메인을 찾아보세요",
-    domain_purchase_intro_sub:
-      "간단한 두 가지 질문에 답하면 사용 가능한 도메인을 보여드립니다.",
-    domain_purchase_intro_name_q:
-      "어떤 이름을 원하시나요? 비즈니스, 프로젝트 또는 본인 이름도 좋습니다.",
-    domain_purchase_intro_name_ph:
-      "harborcoffee 또는 alexcarter처럼 이름을 입력하세요",
-    domain_purchase_intro_tld_q: "선호하는 확장자가 있나요?",
-    domain_purchase_intro_cta: "사용 가능한 도메인 보기",
-    domain_purchase_intro_skip: "건너뛰고 직접 검색",
-    domain_purchase_intro_replay: "가이드 시작 다시 보기",
-    domain_purchase_intro_examples: "또는 예시로 시작하기",
-    domain_purchase_intro_tld_title: "이제 도메인 확장자를 선택하세요",
-    domain_purchase_intro_tld_sub:
-      "확장자에 따라 가격과 주소의 느낌이 달라집니다. 잘 모르겠다면 전체를 그대로 두세요. 조건에 맞는 것을 모두 보여드립니다.",
-    domain_purchase_results_for: "{{name}} 검색 결과입니다",
-    domain_purchase_results_for_sub:
-      "마음에 드는 것을 선택하세요. 결제는 1분이면 끝나고, 완료하는 순간부터 새 주소로 메일을 받을 수 있습니다.",
-    domain_purchase_change_name: "이름 변경",
-    domain_purchase_purchased_desc:
-      "Aster를 통해 구매한 도메인은 여기에 표시되며 자동으로 커스텀 도메인으로 작동합니다. 이름을 고르고 결제하면 바로 사용할 수 있습니다.",
-    domain_purchase_filter_price: "최대 가격",
-    domain_purchase_filter_price_any: "모든 가격",
-    domain_purchase_more_suggestions: "아이디어 더 생성",
-    domain_purchase_sort_by: "정렬 기준",
-    domain_purchase_order_summary: "주문 요약",
-    domain_purchase_summary_whois: "WHOIS 개인정보 보호",
-    domain_purchase_summary_dns: "자동 DNS 설정",
-    domain_purchase_summary_included: "포함",
-    domain_purchase_total_today: "오늘 결제 금액",
-    domain_purchase_years_line: "{{count}}년 등록",
-    domain_purchase_secure_checkout: "Stripe 보안 결제",
-    domain_purchase_crypto_warning_title: "먼저 암호화폐 잔액을 충전하세요",
-    domain_purchase_crypto_warning_body:
-      "암호화폐 주문은 Aster 암호화폐 잔액에서 결제됩니다. 구매 전에 잔액을 충전하세요. 그렇지 않으면 잔액이 전액을 충당할 때까지 도메인이 보류 상태로 유지됩니다.",
-    domain_purchase_crypto_warning_hint:
-      "결제 페이지에서 충전할 수 있으며, 계정 크레딧과 동일한 잔액입니다.",
-    domain_purchase_included_heading: "도메인에 포함된 모든 기능",
-    domain_purchase_renew: "갱신",
-    domain_purchase_manage: "관리",
-    domain_purchase_manage_description:
-      "이 등록 정보를 확인하고 만료 전에 갱신하세요.",
-    domain_purchase_manage_status: "상태",
-    domain_purchase_manage_status_active: "활성",
-    domain_purchase_manage_status_expiring: "곧 만료",
-    domain_purchase_manage_registered: "등록일",
-    domain_purchase_manage_expires: "만료일",
-    domain_purchase_manage_term: "기간",
-    domain_purchase_manage_paid: "결제 금액",
-    domain_purchase_manage_auto_renew_note:
-      "이 도메인은 자동으로 갱신되지 않습니다. 계속 사용하려면 만료일 전에 갱신하세요.",
-    domain_purchase_manage_dns: "도메인 설정 열기",
-    domain_purchase_manage_support_note:
-      "이 도메인을 다른 등록기관으로 이전하거나 환불을 문의하려면 지원팀에 연락하세요.",
-    domain_purchase_manage_support_subject: "{{domain}} 관련 문의",
-    domain_purchase_filter_all: "전체",
-    domain_purchase_filter_available: "사용 가능",
-    domain_purchase_filter_taken: "사용 중",
-    domain_purchase_sort_label: "정렬",
-    domain_purchase_sort_relevance: "관련성",
-    domain_purchase_sort_price_low: "가격: 낮은 순",
-    domain_purchase_sort_price_high: "가격: 높은 순",
-    domain_purchase_sort_az: "이름: A-Z 순",
-    domain_purchase_sort_discount: "할인율 높은 순",
-    domain_purchase_show_more: "더 많은 결과 보기",
-    domain_purchase_results_count: "결과 {{count}}개",
-    domain_purchase_discount_tooltip:
-      "등록기관의 첫해 할인 가격입니다. 이후에는 연 {{price}}에 갱신됩니다.",
-    domain_purchase_purchased_info:
-      "Aster를 통해 구매한 도메인이 여기에 표시됩니다. WHOIS 개인정보 보호와 함께 등록해 드리고 메일 DNS를 모두 자동으로 설정하므로 바로 주소를 만들 수 있습니다. 각 도메인은 회원님이 승인할 때만 갱신됩니다. 나중에 도메인을 다른 등록기관으로 이전하고 싶다면 지원팀이 이전을 처리해 드립니다. ICANN 규정에 따라 신규 등록은 첫 60일 동안 이전이 잠깁니다.",
-    domain_purchase_dont_have: "도메인이 없으신가요? 여기를 클릭해 구매하세요.",
-    domain_purchase_sort_price: "낮은 가격순",
-    domain_purchase_leave_title: "Aster Mail을 떠나시겠어요?",
-    domain_purchase_leave_message: "이 링크는 새 탭에서 {{host}}을(를) 엽니다.",
-    domain_purchase_purchased_label: "구매한 도메인",
-    domain_purchase_purchased_empty: "구매한 도메인이 아직 없습니다",
-    domain_purchase_purchased_expires: "{{date}} 만료",
-    domain_purchase_purchased_in_progress: "설정 중...",
-    domain_purchase_purchased_awaiting: "결제 대기 중",
-    domain_purchase_awaiting_note:
-      "아직 결제가 확인되지 않았습니다. 결제를 완료해 주문을 마치거나, 이 창을 닫고 나중에 구매한 도메인에서 결제할 수 있습니다.",
-    domain_purchase_done_warmup:
-      "참고: 도메인의 DNS가 인터넷에 전파되는 데 최대 1시간이 걸릴 수 있으며, Gmail 같은 제공업체는 갓 만들어진 도메인을 처음에는 신중하게 다룹니다. 도메인 이력이 쌓일수록 전달률이 좋아집니다.",
-    domain_purchase_create_first_address: "첫 주소 만들기",
-    domain_purchase_progress_note:
-      "도메인을 등록하고 메일함을 설정하는 동안 잠시 기다려 주세요. 보통 1분 정도 걸립니다.",
-    domain_purchase_complete_cta: "구매 완료하기",
-    domain_purchase_open_checkout: "결제 페이지 다시 열기",
-    domain_purchase_cancel_payment_title: "이 결제를 취소할까요?",
-    domain_purchase_cancel_payment_message:
-      "맞춤 도메인에 대한 이 결제를 정말 취소하시겠어요?",
-    domain_purchase_cancel_payment_confirm: "결제 취소",
-    domain_purchase_cancel_payment_keep: "결제 유지",
-    domain_purchase_purchased_lapsed: "만료됨 - 다시 구매",
-    domain_purchase_error_paused:
-      "도메인 구매가 몇 분 동안 일시 중지되었습니다. 잠시 후 다시 시도해 주세요.",
-    domain_purchase_error_not_allowed:
-      "이 도메인은 현재 회원님 계정에서 구매할 수 없습니다. 다른 이름을 사용하거나 지원팀에 문의해 주세요.",
-    domain_purchase_order_expired:
-      "이 주문은 결제 전에 만료되었습니다. 새로 구매를 시작해 주세요.",
-    domain_purchase_order_lapsed:
-      "이 도메인은 만료일이 지나 더 이상 활성 상태가 아닙니다. 다시 구매하면 되찾을 수 있습니다.",
-    domain_purchase_terms_notice:
-      "Aster는 등록기관 파트너를 통해 회원님 대신 도메인을 등록하며, 갱신 요금은 결제 전에 항상 표시됩니다. 도메인을 만료되도록 두신 경우, 되찾으려면 등록기관의 복구 수수료가 부과될 수 있습니다.",
-    domain_purchase_terms_aster: "Aster 서비스 약관",
-    domain_purchase_terms_registrar: "NameSilo 이용약관",
-    domain_purchase_terms_icann: "ICANN 등록자의 권리와 책임",
-    domain_purchase_detail_privacy_title: "기본적으로 비공개",
-    domain_purchase_detail_setup_title: "설정 불필요",
-    domain_purchase_detail_instant_title: "몇 초 만에 준비 완료",
-    domain_purchase_detail_ownership_title: "온전히 내 것",
-    domain_promo_cta: "도메인 연결",
-    allowlist_popup_description:
-      "이 발신자 또는 도메인의 이메일은 스팸으로 표시되지 않으며 항상 받은 편지함에 도착합니다.",
-    allow_sender: "발신자 허용",
-    sender_added_to_allowlist: "발신자가 허용 목록에 추가되었습니다",
-    vacation_reply_edit: "부재중 자동 응답 편집",
-    vacation_reply_setup: "부재중 자동 응답 설정",
-    block_sender_popup_description:
-      "이 발신자의 이메일은 자동으로 받은 편지함에서 필터링됩니다.",
-    show_badges_in_signature: "이메일에 배지 표시",
-    show_badges_in_signature_description:
-      "발신 이메일의 서명 영역에 배지를 표시합니다.",
-    import_how_it_works: "작동 방식",
-    import_oauth_title: "계정 연결",
-    import_oauth_description:
-      "계정을 연결하면 보관처리된 메일, 보낸 메일, 라벨을 포함한 모든 메일을 가져옵니다. Gmail은 앱 비밀번호로, Outlook은 계정 로그인으로 연결합니다. 메일함이 크면 완료까지 며칠이 걸릴 수 있습니다.",
-    import_labels_title: "라벨이 여러 개인 메시지",
-    import_labels_description:
-      "다른 계정에서 라벨을 사용하는 경우 메시지 하나에 라벨이 여러 개 있을 수 있습니다. Aster는 각 메시지를 폴더 하나에 넣고 원래 라벨마다 Aster 라벨을 추가하므로 어느 라벨에서든 메시지를 찾을 수 있습니다.",
-    import_manual_title: "수동 가져오기",
-    import_manual_step_1:
-      "현재 이메일 제공업체에서 MBOX, EML 또는 PST 파일로 이메일을 내보내세요",
-    import_manual_step_2:
-      "Gmail의 경우 Google Takeout을 사용하세요. Outlook의 경우 PST 또는 MBOX로 내보내세요",
-    import_manual_step_3:
-      '위에서 제공업체를 선택하고 "수동"을 클릭하여 파일을 업로드하세요',
-    import_manual_step_4: "이메일은 저장되기 전에 기기에서 암호화됩니다",
-    import_oauth_button: "OAuth",
-    import_manual_button: "수동",
-    import_oauth_coming_soon: "곧 제공됩니다",
-    connected_accounts_title: "연결된 계정",
-    connected_accounts_fallback_name: "연결된 계정",
-    connected_accounts_none: "연결된 계정 없음",
-    connected_accounts_last_sync: "마지막 동기화: {{ time }}",
-    connected_accounts_never_synced: "동기화된 적 없음",
-    connected_accounts_emails: "{{ count }}개 이메일",
-    connected_accounts_syncing: "동기화 중...",
-    connected_accounts_sync_now: "지금 동기화",
-    connected_accounts_disconnect: "연결 끊기",
-    connected_accounts_error:
-      "이 연결한 계정의 동기화에 문제가 있어, 자동으로 다시 시도합니다.",
-    connected_accounts_app_password_needed:
-      "로그인하지 못했습니다. 이 계정에는 일반 비밀번호가 아니라 앱 비밀번호가 필요합니다.",
-    connected_accounts_password_reauth_needed:
-      "로그인하지 못했습니다. 계정을 편집해 비밀번호를 업데이트하세요.",
-    connected_accounts_reauth_needed:
-      "다시 인증해야 합니다. 다시 연결을 눌러 해결하세요.",
-    connected_accounts_reconnect: "다시 연결",
-    connected_accounts_enabled: "활성화됨",
-    connected_accounts_disabled: "비활성화됨",
-    oauth_import_success: "{{ provider }} 계정이 성공적으로 연결되었습니다",
-    oauth_import_error:
-      "계정 연결이 작동하지 않았습니다: {{reason}}. 다시 시도하거나 다른 공급자면 됩니다.",
-    oauth_import_loading: "{{ provider }}에 연결 중...",
-    feature_locked:
-      "이 기능은 {{plan}} 요금제에 포함됩니다. 업그레이드하면 켜집니다.",
-    available_on_plan: "{{plan}} 이상에서 사용 가능",
-    vacation_reply_locked:
-      "부재중 자동 응답으로 자리를 비울 때 자동 답장을 보낼 수 있습니다",
-    catch_all_locked: "캐치올은 도메인의 모든 주소로 보낸 이메일을 수신합니다",
-    auto_forward_locked: "수신 이메일을 다른 주소로 자동 전달합니다",
-    subscription_manager_locked:
-      "뉴스레터 구독을 관리하고 일괄 구독 취소합니다",
-    quiet_hours_locked: "집중을 위해 특정 시간에 알림을 음소거합니다",
-    carddav_locked: "CardDAV 호환 서비스에서 연락처를 가져옵니다",
-    contact_merge_locked: "중복 연락처를 지능적으로 병합합니다",
-    encrypted_export_locked: "종단간 암호화로 데이터를 내보냅니다",
-    folder_lock_locked: "추가 비밀번호로 민감한 폴더를 보호합니다",
-    key_rotation_locked: "자동 암호화 키 교체의 사용자 정의 주기를 설정합니다",
-    receipt_tracking_locked:
-      "영수증 이메일에서 자동으로 구매 세부 정보를 추출합니다",
     mail_section: "메일",
     about: "정보",
     scan_qr_code_description: "원하는 인증 앱으로 QR 코드를 스캔하세요",
@@ -7064,590 +7821,6 @@ export const ko = {
     scanning: "스캔 중...",
     all_clear: "모두 완료",
     no_subscriptions_found: "구독을 찾을 수 없습니다",
-    security_keys: "보안 키",
-    security_keys_description: "로그인에 하드웨어 보안 키 또는 패스키 사용",
-    add_security_key: "보안 키 추가",
-    no_security_keys: "등록된 보안 키 없음",
-    security_keys_desktop_note:
-      "보안 키는 app.astermail.org의 Aster 웹 앱에서 추가할 수 있습니다. 여기에서는 기존 키를 보고 삭제할 수 있습니다.",
-    passkeys_desktop_note:
-      "패스키는 app.astermail.org의 Aster 웹 앱에서 추가할 수 있습니다. 여기에서는 기존 패스키를 보고 삭제할 수 있습니다.",
-    app_lock_pin: "PIN 잠금",
-    app_lock_pin_description: "이 브라우저에서 Aster Calendar를 표시하기 전에 PIN을 요청합니다. 이 기기를 사용하는 다른 사람에게서 일정을 숨기지만, 여기에 저장된 데이터를 암호화하지는 않습니다.",
-    app_lock_choose_digits: "PIN 자릿수 선택",
-    app_lock_digits_4: "4자리",
-    app_lock_digits_6: "6자리",
-    app_lock_digits_8: "8자리",
-    app_lock_set_pin: "PIN 설정",
-    app_lock_confirm_pin: "PIN 확인",
-    app_lock_pin_mismatch: "PIN이 일치하지 않습니다. 다시 시도하세요.",
-    app_lock_enabled_toast: "앱 잠금 활성화됨",
-    app_lock_disabled_toast: "앱 잠금 비활성화됨",
-    app_lock_change_pin: "PIN 변경",
-    app_lock_enter_to_disable: "잠금을 비활성화하려면 PIN을 입력하세요",
-    app_lock_enter_to_change: "계속하려면 현재 PIN을 입력하세요",
-    app_lock_wrong_pin: "PIN이 올바르지 않습니다",
-    app_lock_locked_out_for: "시도 횟수 초과 - {{s}}초 후 재시도",
-    vanguard_title: "Aster Vanguard",
-    vanguard_description:
-      "기자, 활동가 및 고위험 계정을 위한 고급 보호 기능입니다. Nova+ 전용입니다.",
-    vanguard_info:
-      "Aster Vanguard는 기자, 변호사, 위험 노출이 높은 사용자를 위한 정교한 보안 기능을 활성화합니다. PIN 앱 잠금, 향상된 세션 제어 등이 포함됩니다.",
-    vanguard_active: "Vanguard 활성",
-    vanguard_learn_more: "자세히 알아보기",
-    vanguard_enable: "Vanguard 활성화",
-    vanguard_disable: "Vanguard 비활성화",
-    vanguard_requires_nova: "Nova 플랜 이상 필요",
-    vanguard_upgrade_cta: "Nova로 업그레이드",
-    vanguard_what_you_get: "제공되는 기능:",
-    vanguard_feature_app_lock: "PIN 앱 잠금",
-    vanguard_feature_app_lock_desc: "자리를 비울 때 PIN으로 앱 잠금",
-    vanguard_feature_enhanced_monitoring: "강화된 보안 모니터링",
-    vanguard_feature_enhanced_monitoring_desc: "계정에 대한 추가 보호 기능",
-    vanguard_confirm_disable_title: "Aster Vanguard를 비활성화할까요?",
-    vanguard_confirm_disable_desc:
-      "PIN 앱 잠금을 포함한 모든 Vanguard 기능이 비활성화됩니다. 언제든지 다시 활성화할 수 있습니다.",
-    vanguard_enabled_toast: "Aster Vanguard가 활성화되었습니다",
-    vanguard_disabled_toast: "Aster Vanguard가 비활성화되었습니다",
-    lockdown_title: "차단 모드",
-    lockdown_description: "알림에서 일정 세부정보를 숨기고, 실시간 동기화를 끄고, 외부 링크를 차단합니다. 켜져 있는 동안에는 우회할 수 없습니다.",
-    lockdown_active: "차단 모드 사용 중",
-    lockdown_enable: "차단 모드 켜기",
-    lockdown_disable: "차단 모드 끄기",
-    lockdown_enabled_toast: "차단 모드를 켰습니다",
-    lockdown_disabled_toast: "차단 모드를 껐습니다",
-    lockdown_confirm_disable_title: "차단 모드를 끌까요?",
-    lockdown_confirm_disable_desc: "실시간 동기화와 알림의 일정 세부정보가 다시 켜집니다. 잠금 모드는 언제든지 다시 켤 수 있습니다.",
-    lockdown_notification_generic: "새 메시지",
-    lockdown_content_blocked_note: "차단 모드 사용 중",
-    lockdown_link_warning_title: "외부 링크를 여는 중",
-    lockdown_link_warning_body: "다음에게 IP 주소가 노출됩니다:",
-    lockdown_info: "잠금 모드는 세션에서 드러나는 정보를 제한합니다. 알림에 일정 세부정보가 표시되지 않고, 실시간 동기화가 꺼지며, 외부 링크가 열리지 않습니다. 각 링크의 전체 주소는 계속 확인하고 복사할 수 있습니다.",
-    lockdown_badge: "차단",
-    lockdown_must_disable_first:
-      "Vanguard를 끄기 전에 차단 모드를 먼저 끄세요.",
-    security_key_registered: "보안 키가 성공적으로 등록되었습니다",
-    security_key_removed: "보안 키가 제거되었습니다",
-    name_your_key: "보안 키 이름 입력",
-    key_name_placeholder: "예: YubiKey 5, MacBook Touch ID",
-    registered: "등록됨",
-    last_used: "마지막 사용",
-    never_used: "사용된 적 없음",
-    remove_key: "키 제거",
-    confirm_remove_key: "이 보안 키를 제거하시겠습니까?",
-    storage_format_ipfs_hint:
-      "비공개 IPFS는 암호화된 파일을 콘텐츠 해시 기준으로 Aster 자체 서버에 저장합니다. 공개 IPFS 네트워크에 연결되어 있지 않으며, 파일은 사용자의 키로만 복호화할 수 있습니다.",
-    trusted_2fa_title: "신뢰할 수 있는 2FA 기기",
-    trusted_2fa_description:
-      "신뢰할 수 있는 것으로 표시한 기기는 30일간 2FA 입력을 건너뜁니다. 비밀번호를 변경하면 모든 신뢰 기기가 즉시 무효화됩니다.",
-    trusted_2fa_empty: "신뢰할 수 있는 기기가 없습니다.",
-    trusted_2fa_revoke: "취소",
-    trusted_2fa_revoke_all: "모든 신뢰 기기 취소",
-    trusted_2fa_revoke_confirm:
-      "이 기기는 다음 로그인 시 인증 코드를 요구합니다.",
-    trusted_2fa_revoke_all_confirm:
-      "모든 신뢰할 수 있는 기기는 다음 로그인 시 인증 코드를 요구합니다.",
-    trusted_2fa_revoked_toast: "신뢰 기기가 취소되었습니다",
-    trusted_2fa_revoked_all_toast: "모든 신뢰 기기가 취소되었습니다",
-    trusted_2fa_last_used: "{{when}}에 마지막 사용",
-    trusted_2fa_expires: "{{when}}에 만료",
-    reading_and_conversations: "읽기 및 대화",
-    composing_and_replies: "작성 및 답장",
-    conversation_order: "대화 순서",
-    conversation_order_description: "대화 스레드에서 메시지 순서",
-    oldest_first: "오래된 것 먼저",
-    newest_first: "최신 것 먼저",
-    images_section_title: "이미지",
-    block_remote_images_label: "원격 이미지 차단",
-    block_remote_images_description:
-      "외부 서버에 호스팅된 이미지를 이메일에서 불러오지 않습니다",
-    remote_image_loading: "원격 이미지 로드",
-    remote_image_loading_description:
-      "이메일에서 원격 이미지를 불러오는 시기 설정",
-    remote_images_always: "항상 로드",
-    remote_images_ask: "로드 전 확인",
-    remote_images_never: "절대 로드 안 함",
-    tracking_protection_title: "추적 방지",
-    tracking_protection_enabled: "추적 방지 활성화",
-    tracking_protection_enabled_description:
-      "개인정보 보호를 위해 이메일에 포함된 추적 요소를 차단합니다",
-    block_spy_pixels: "스파이 픽셀 차단",
-    block_spy_pixels_description:
-      "이메일을 열면 발신자에게 알리는 보이지 않는 추적 픽셀을 차단합니다",
-    block_tracking_links: "추적 링크 정리",
-    block_tracking_links_description:
-      "이메일 링크에서 추적 매개변수를 제거합니다",
-    block_remote_fonts_label: "원격 글꼴 차단",
-    block_remote_fonts_description:
-      "외부 서버에서 글꼴을 불러오는 이메일을 차단합니다",
-    block_remote_css_label: "원격 CSS 차단",
-    block_remote_css_description:
-      "외부 서버에서 스타일시트를 불러오는 이메일을 차단합니다",
-    strip_exif_on_compose_label: "이미지 메타데이터 제거",
-    strip_exif_on_compose_description:
-      "위치 및 기기 정보 보호를 위해 이미지 전송 전 EXIF 등 메타데이터를 제거합니다",
-    error_reports_title: "오류 보고서",
-    send_error_reports_label: "오류 보고서 보내기",
-    send_error_reports_description:
-      "문제가 발생하면 Aster Mail이 오류 코드, 기능 이름, 사용 중이던 앱 영역, 앱 버전, 플랫폼이 담긴 짧은 보고서를 보냅니다. 보고서에는 메시지, 연락처, 이메일 주소, 비밀번호가 절대 포함되지 않습니다.",
-    account_protection_title: "계정 보호",
-    account_protection_weak: "약함",
-    account_protection_fair: "보통",
-    account_protection_partial: "부분",
-    account_protection_strong: "강함",
-    account_protection_hint_weak:
-      "계정이 위험합니다. 지금 보호 옵션을 활성화하세요.",
-    account_protection_hint_fair: "계정에 더 많은 보호가 필요합니다.",
-    account_protection_hint_partial:
-      "더 강한 보호를 위해 더 많은 옵션을 활성화하세요.",
-    account_protection_hint_strong: "계정이 잘 보호되어 있습니다.",
-    account_security_percent_title: "계정 보안 수준: {{percent}}%",
-    account_security_review_subtitle:
-      "계정 보안 설정을 정기적으로 검토하고 비밀번호를 업데이트하세요.",
-    account_security_dismiss: "닫기",
-    account_security_review_cta: "보안 검토",
-    account_security_dont_show_again: "다시 보지 않기",
-    protection_breakdown_title: "보호 세부 정보",
-    security_center_recommended: "권장 작업",
-    security_center_protected: "보호됨",
-    security_center_all_clear: "모든 보호 기능이 켜져 있습니다.",
-    security_center_protection_score: "보호 점수",
-    security_center_encryption_title: "종단 간 암호화",
-    security_center_encryption_detail:
-      "메일, 연락처, 파일은 Aster에 도달하기 전에 기기에서 암호화됩니다.",
-    security_center_identity_key: "신원 키",
-    criterion_two_factor: "이중 인증",
-    criterion_recovery_email: "인증된 복구 이메일",
-    criterion_auto_lock: "자동 잠금",
-    criterion_login_alerts: "로그인 알림",
-    criterion_forward_secrecy: "순방향 비밀성",
-    action_recommended: "조치 권장",
-    two_step_verification_enabled_description:
-      "계정에 비밀번호 외에 인증 코드가 필요합니다.",
-    two_step_verification_recommendation:
-      "비밀번호가 유출되더라도 계정을 안전하게 유지하려면 2단계 인증을 켜세요.",
-    no_passkeys_recommendation:
-      "기기의 생체 인증 또는 PIN을 사용해 더 빠르고 안전하게 로그인하려면 패스키를 추가하세요.",
-    password_weak_recommendation:
-      "비밀번호가 취약할 수 있습니다. 더 길고 고유한 비밀번호로 변경하는 것을 고려하세요.",
-    login_alerts_off_recommendation:
-      "새 기기가 계정에 로그인할 때 알림을 받으려면 로그인 알림을 켜세요.",
-    or_pay_with_card: "또는 카드로 결제",
-    cardholder_name_placeholder: "성명",
-    billing_postal_placeholder: "12345",
-    card_declined_title: "지난 카드 결제가 완료되지 않았습니다",
-    card_declined_insufficient_funds:
-      "계좌 잔액이 부족해 은행이 결제를 거절했습니다. 다른 카드를 사용하거나 아래에서 암호화폐로 결제하세요.",
-    card_declined_expired_card:
-      "카드 유효기간이 지났습니다. 유효기간이 남은 카드를 사용하거나 아래에서 암호화폐로 결제하세요.",
-    card_declined_card_details:
-      "카드 정보 중 하나가 일치하지 않습니다. 번호, 유효기간, 보안 코드를 확인하거나 아래에서 암호화폐로 결제하세요.",
-    card_declined_card_not_supported:
-      "은행이 이 결제를 지원하지 않습니다. 선불 카드는 대부분 구독에 사용할 수 없습니다. 체크카드나 신용카드를 사용하거나 아래에서 암호화폐로 결제하세요.",
-    card_declined_contact_bank:
-      "은행이 이유를 알려주지 않고 결제를 거절했습니다. 은행에 문의하거나 아래에서 암호화폐로 결제하세요.",
-    crypto_pay_button: "암호화폐로 결제",
-    crypto_summary_plan: "요금제",
-    crypto_summary_addon: "부가 기능",
-    crypto_summary_length: "기간",
-    crypto_modal_title: "암호화폐로 결제",
-    crypto_term_1mo: "1개월",
-    crypto_term_3mo: "3개월",
-    crypto_term_6mo: "6개월",
-    crypto_term_12mo: "1년",
-    crypto_term_24mo: "2년",
-    crypto_modal_price: "{{amount}}",
-    crypto_modal_confirm: "결제로 진행",
-    crypto_price_unavailable:
-      "이 요금제는 암호화폐 가격을 사용할 수 없습니다. 고객 지원에 문의해 주세요.",
-    crypto_charged_in_usd: "USD로 청구됩니다.",
-    crypto_native_continue: "계속",
-    crypto_native_choose_method: "결제 방법 선택",
-    crypto_native_loading_coins: "결제 옵션을 불러오는 중...",
-    crypto_native_on_chain: "{{chain}} 네트워크",
-    crypto_native_recommended: "추천",
-    crypto_native_resume_selected: "선택됨",
-    crypto_native_status_underpaid: "부분 결제됨",
-    crypto_native_what_happens: "결제 진행 상황",
-    crypto_native_stripe_option: "스테이블코인으로 결제",
-    crypto_native_stripe_desc:
-      "결제 대행사를 통해 USDC 등 스테이블코인으로 결제하세요",
-    crypto_native_too_many_open:
-      "완료되지 않은 암호화폐 인보이스가 너무 많습니다. 먼저 하나를 완료하거나 취소하세요.",
-    crypto_native_daily_limit:
-      "오늘 생성한 암호화폐 인보이스가 너무 많습니다. 나중에 다시 시도해 주세요.",
-    crypto_native_invoice_title: "{{coin}}(으)로 결제",
-    crypto_native_awaiting_body:
-      "아래 주소로 정확한 금액을 보내세요. 이 페이지는 자동으로 업데이트됩니다.",
-    crypto_native_received_title: "결제 수신됨",
-    crypto_native_received_body:
-      "전액이 수신되어 처리 중입니다. 추가로 결제하지 않으셔도 됩니다.",
-    crypto_native_send_exactly: "정확히 보낼 금액",
-    crypto_native_send_remaining: "남은 금액 보내기",
-    crypto_native_to_address: "받는 주소",
-    crypto_native_open_wallet: "지갑에서 열기",
-    crypto_native_status_processing: "처리 중",
-    crypto_native_hint_processing:
-      "이 결제는 처리 중입니다. 이 페이지는 자동으로 업데이트되므로 따로 하실 일은 없습니다.",
-    crypto_native_copy_invoice_ref: "청구서 참조 번호 복사",
-    crypto_native_no_wallet_handler:
-      "지갑 앱이 열리지 않았습니다. 주소를 복사해 지갑에 붙여넣으세요.",
-    crypto_native_copied: "클립보드에 복사됨",
-    crypto_native_network_warning:
-      "{{chain}} 네트워크의 {{coin}}만 보내세요. 다른 자산을 보내거나 다른 네트워크를 사용하면 자금을 잃게 됩니다.",
-    crypto_native_usd_value_label: "결제 금액",
-    crypto_native_usd_total_label: "청구 총액",
-    crypto_native_rate_locked: "환율은 이 청구서가 만료될 때까지 고정됩니다.",
-    crypto_native_expires_in: "{{time}} 후 만료",
-    crypto_native_status_awaiting: "결제 대기 중",
-    crypto_native_status_detected: "결제 감지됨",
-    crypto_native_status_confirming: "승인 중 ({{current}}/{{required}})",
-    crypto_native_status_confirming_short: "승인 중",
-    crypto_native_status_credited: "결제 완료",
-    crypto_native_underpaid_body:
-      "{{expected}} {{coin}} 중 {{received}}을(를) 받았습니다. 이 청구서를 완료하려면 남은 {{remaining}} {{coin}}을(를) 같은 주소로 보내세요.",
-    crypto_native_manual_review: "검토 중",
-    crypto_native_manual_review_body:
-      "결제에 대한 간단한 수동 확인이 필요합니다. 곧 계정에 반영해 드리겠습니다.",
-    crypto_native_transaction: "트랜잭션",
-    crypto_native_refund_notice:
-      "청구 금액보다 많이 보내면 초과분은 미국 달러로 Aster 계정 잔액에 적립됩니다.",
-    crypto_native_cancel_invoice: "이 청구서 취소",
-    crypto_native_cancel_failed: "이 청구서를 취소하지 못했습니다.",
-    crypto_native_cancel_has_payment:
-      "이 청구서는 이미 결제가 접수되어 더 이상 취소할 수 없습니다.",
-    crypto_native_paid_title: "모두 완료되었습니다",
-    crypto_native_paid_body: "요금제가 활성화되었습니다. 감사합니다!",
-    crypto_native_paid_body_addon:
-      "스토리지 추가 용량이 활성화되었습니다. 감사합니다!",
-    crypto_native_go_to_inbox: "받은편지함으로 이동",
-    crypto_native_view_billing: "결제 정보로 돌아가기",
-    crypto_native_invoice_cancelled: "청구서가 취소되었습니다",
-    crypto_native_expired_title: "이 청구서는 만료되었습니다",
-    crypto_native_expired_body:
-      "환율이 변동하므로 이 결제 창은 마감되었습니다. 계속하려면 새 결제를 시작하세요.",
-    crypto_native_cancelled_body:
-      "이 결제는 취소되었습니다. 청구된 금액은 없습니다. 언제든지 새 결제를 시작할 수 있습니다.",
-    crypto_native_start_new_payment: "새 결제 시작",
-    crypto_native_check_now: "지금 확인",
-    crypto_native_checking: "확인 중",
-    crypto_native_check_no_change:
-      "아직 결제를 확인하지 못했지만 계속 확인하고 있습니다.",
-    crypto_native_check_updated: "결제 상태가 업데이트되었습니다: {{status}}",
-    crypto_native_check_failed:
-      "네트워크에 연결하지 못했습니다. 결제에는 영향이 없습니다. 잠시 후 다시 시도하세요.",
-    crypto_native_last_checked: "마지막 확인 {{time}}",
-    crypto_native_copy_amount: "금액 복사",
-    crypto_native_copy_address: "주소 복사",
-    crypto_native_verify_address:
-      "보내기 전에 지갑 화면의 주소와 여기 표시된 주소를 대조하세요. 주문에 대해 모니터링하는 주소는 이 주소뿐입니다.",
-    crypto_native_fee_headroom:
-      "지갑이 입력한 금액에서 네트워크 수수료를 차감한다면, 전액이 도착하도록 조금 더 넉넉히 보내세요.",
-    crypto_native_network_only: "{{chain}} 네트워크에서 {{coin}}만 보내세요",
-    crypto_native_tip_unrecoverable:
-      "다른 네트워크로 보낸 자금은 복구할 수 없습니다.",
-    crypto_native_tip_check_address: "보내기 전에 지갑에서 주소를 확인하세요.",
-    crypto_native_tip_fee:
-      "지갑이 금액에서 수수료를 차감한다면 조금 더 보내세요.",
-    crypto_native_expired_do_not_send:
-      "이 청구서의 주소로 보내지 마세요. 지금 보낸 자금은 반영되기 전에 수동 검토가 필요합니다.",
-    crypto_native_not_found: "이 청구서를 찾을 수 없습니다",
-    crypto_native_unavailable: "결제를 불러오지 못했습니다",
-    crypto_native_unavailable_body:
-      "서버에 연결하지 못했습니다. 연결을 확인한 후 다시 시도하세요. 결제에는 영향이 없습니다.",
-    crypto_native_pending_banner: "진행 중인 암호화폐 결제가 있습니다",
-    crypto_native_pending_banner_action: "결제 재개",
-    crypto_native_pending_banner_multi:
-      "진행 중인 암호화폐 결제가 {{count}}건 있습니다",
-    crypto_native_back_hint:
-      "이 청구서는 아직 유효합니다. 결제 정보에서 언제든지 다시 진행할 수 있습니다.",
-    crypto_native_scan_hint: "지갑 앱으로 스캔하세요",
-    crypto_native_scan_hint_address_only:
-      "지갑 앱으로 스캔한 다음 {{amount}}을(를) 직접 입력하세요",
-    crypto_native_network_label: "네트워크",
-    crypto_native_confirmations_label: "승인 수",
-    crypto_native_confirmations_value: "{{required}}회 중 {{current}}회",
-    crypto_native_received_label: "현재까지 받은 금액",
-    crypto_native_invoice_ref_label: "청구서",
-    crypto_native_paying_with_label: "결제 수단",
-    crypto_native_cancel_confirm_title: "이 청구서를 취소할까요?",
-    crypto_native_cancel_confirm_body:
-      "결제 주소 모니터링이 중단됩니다. 취소 후에는 이 주소로 자금을 보내지 마세요. 새 결제는 언제든지 시작할 수 있습니다.",
-    crypto_native_hint_awaiting:
-      "네트워크에서 거래를 자동으로 확인하고 있습니다.",
-    crypto_native_hint_detected:
-      "거래가 네트워크에 도달했으며 블록에 포함되기를 기다리고 있습니다.",
-    crypto_native_hint_confirming:
-      "네트워크 승인을 기다리는 중입니다. 승인이 끝나면 요금제가 활성화됩니다.",
-    crypto_native_hint_confirming_addon:
-      "네트워크 승인을 기다리는 중입니다. 승인이 끝나면 스토리지 추가 용량이 활성화됩니다.",
-    crypto_native_hint_credited: "승인되었습니다. 요금제가 활성화되었습니다.",
-    crypto_native_hint_credited_addon:
-      "승인되었습니다. 스토리지 추가 용량이 활성 상태입니다.",
-    crypto_native_time_remaining: "남은 시간",
-    crypto_native_expiring_soon:
-      "5분 미만 남았습니다. 결제가 도착하기 전에 이 시간이 끝나면 현재 환율로 새 결제를 시작할 수 있습니다.",
-    crypto_native_hint_underpaid:
-      "위에 표시된 잔액을 동일한 주소로 보내 이 결제를 완료하세요.",
-    crypto_native_hint_manual_review:
-      "저희 팀이 이 결제를 검토하고 있습니다. 추가로 하실 일은 없습니다.",
-    crypto_native_connection_lost:
-      "연결이 끊겼습니다. 자동으로 다시 시도하고 있습니다.",
-    crypto_native_coins_unavailable:
-      "암호화폐 결제 수단을 불러오지 못했습니다.",
-    crypto_native_copy_tx_hash: "트랜잭션 해시 복사",
-    crypto_native_expiry_progress: "이 청구서가 만료되기까지 남은 시간",
-    crypto_native_confirmations_progress: "네트워크 승인 수",
-    crypto_paid_until: "{{date}}까지 결제됨 (암호화폐)",
-    crypto_no_renew_notice: "암호화폐 구매는 자동 갱신되지 않습니다.",
-    special_offer_crypto_one_payment:
-      "{{percent}}% 할인은 이번 결제에만 적용되며, 이후 암호화폐 결제는 정상가로 청구됩니다. 1년 내내 할인을 받으려면 12개월을 선택하세요.",
-    crypto_renew_link: "암호화폐로 갱신",
-    crypto_success_toast: "암호화폐 결제 완료. 플랜이 활성화되었습니다.",
-    crypto_cancelled_toast: "암호화폐 결제가 취소되었습니다.",
-    switch_billing_loss:
-      "월간 결제로 전환하면 연간 {{amount}}를 더 지불하게 됩니다.",
-    downgrade_scheduled: "현재 기간 종료 시 다운그레이드 예약됨",
-    subscription_activated: "구독이 활성화되었습니다.",
-    addon_limit_one_active:
-      "이미 활성화된 스토리지 추가 기능이 있습니다. 새 것을 구매하기 전에 취소해 주세요.",
-    plan_f_tracker_protection: "추적기 방지",
-    plan_f_mail_rules: "{{value}}개 메일 필터 및 규칙",
-    plan_f_alias_avatars: "맞춤 별칭 및 도메인 아바타",
-    encrypted_storage_suffix: "암호화 저장 공간",
-    email_aliases_suffix: "이메일 별칭",
-    custom_domains_suffix: "사용자 도메인",
-    attachments_suffix: "첨부 파일",
-    mail_rules_suffix: "메일 규칙",
-    f_e2ee: "종단간 암호화",
-    f_zero_knowledge: "무접근 아키텍처",
-    f_tracker_protection_long: "추적기 및 원격 이미지 차단",
-    f_auto_forward: "자동 전달 및 휴가 답장",
-    f_folder_lock: "폴더 잠금",
-    usage_contacts: "연락처",
-    usage_filters: "맞춤 필터",
-    usage_custom_categories: "맞춤 카테고리",
-    upgrade_modal_title: "계속하려면 업그레이드하세요",
-    upgrade_modal_description_specific:
-      "{{plan}} 요금제의 {{resource}} 한도에 도달했습니다. 업그레이드하면 한도가 늘어나고 캘린더를 계속 동기화할 수 있습니다.",
-    upgrade_modal_description_generic:
-      "현재 요금제의 한도에 도달했습니다. 업그레이드하면 한도가 늘어나고 캘린더를 계속 동기화할 수 있습니다.",
-    upgrade_generic_resource: "플랜 한도",
-    upgrade_perk_storage: "일정, 첨부 파일, 메일을 위한 더 많은 저장 공간",
-    upgrade_perk_aliases: "더 많은 별칭과 사용자 도메인",
-    upgrade_perk_domains: "고급 필터, 서명 및 템플릿",
-    upgrade_perk_features: "Aster Calendar는 모든 요금제에 계속 포함됩니다",
-    upgrade_view_plans: "플랜 보기",
-    upgrade_buy_storage: "저장 공간 구매",
-    upgrade_inline_card_title: "플랜 한도에 도달했습니다",
-    upgrade_inline_card_description:
-      "업그레이드하여 더 추가하거나 항목을 제거하여 공간을 확보하세요.",
-    promo_then_reverts: "{{months}}개월 후 {{price}}{{interval}}로 돌아갑니다",
-    promo_once_reverts:
-      "{{period}}에만 적용되며, 이후 {{price}}{{interval}}로 돌아갑니다",
-    promo_forever: "구독 기간 동안 계속 적용됩니다",
-    discount_first_year: "첫 해",
-    discount_first_month: "첫 달",
-    finish_plan_setup_title: "{{plan}} 요금제 설정 마치기",
-    finish_plan_setup_message:
-      "결제를 마치기 전에 결제 화면을 닫았습니다. 설정을 마칠 때까지 계정은 무료 요금제로 유지됩니다.",
-    finish_plan_setup_action: "설정 마치기",
-    yearly_switch_title: "연간 요금제로 바꾸고 매년 {{amount}}을 아끼세요",
-    yearly_switch_body:
-      "지금은 매월 {{monthly}}을 결제합니다. 연간 요금제에서는 월 {{yearly_monthly}} 수준이며, 다음 청구서는 이미 결제한 기간만큼 조정됩니다.",
-    yearly_switch_action: "연간 요금제로 바꾸기",
-    win_back_offer_title: "{{discount}} 혜택이 기다리고 있습니다",
-    win_back_offer_expires_today: "오늘이 사용할 수 있는 마지막 날입니다.",
-    win_back_offer_expires_tomorrow: "내일 종료됩니다.",
-    win_back_offer_expires_in: "{{days}}일 뒤에 종료됩니다.",
-    win_back_offer_auto_applied:
-      "할인이 이미 계정에 적용되어 있어 결제 시 자동으로 반영됩니다. 코드 {{code}}.",
-    win_back_offer_action: "요금제 선택",
-    payment_processing_delayed:
-      "결제 처리 중입니다. 활성화되기까지 잠시 시간이 걸릴 수 있습니다.",
-    card_number: "카드 번호",
-    card_expiry: "유효기간",
-    card_cvc: "보안 코드",
-    cardholder_name: "카드 소유자 이름",
-    billing_postal: "우편번호",
-    checkout_method_card: "카드",
-    checkout_method_wallet: "Apple/Google Pay",
-    checkout_method_sepa: "SEPA",
-    checkout_method_cashapp: "Cash App",
-    checkout_method_crypto: "암호화폐",
-    crypto_pay_now: "암호화폐로 결제",
-    crypto_select_term:
-      "기간을 선택하세요. USDC로 한 번 청구되며 기간이 끝날 때까지 플랜이 활성화됩니다. 자동 갱신 없음.",
-    cashapp_redirect_notice:
-      "이 결제를 승인하기 위해 Cash App으로 리디렉션됩니다. 승인 후 여기로 돌아오면 완료됩니다.",
-    checkout_card_number: "카드 번호",
-    checkout_card_expiry: "유효기간",
-    checkout_card_cvc: "CVC",
-    checkout_cardholder_name: "카드 소유자 이름",
-    checkout_iban: "IBAN",
-    checkout_billing_email: "결제 이메일",
-    checkout_billing_postal: "우편번호",
-    checkout_pay_now: "지금 결제",
-    credit_type_install_android: "Android 설치",
-    credit_type_install_desktop: "데스크톱 설치",
-    credit_type_install_ios: "iOS 설치",
-    credit_type_refunded: "환불",
-    credit_type_spent: "사용",
-    credit_type_clawback: "회수",
-    credit_type_admin_removal: "삭제",
-    credit_type_crypto_overpayment: "초과 결제",
-    credit_type_crypto_overpayment_reversal: "초과 결제 취소",
-    credit_type_prepaid_switch_residual: "요금제 변경",
-    credit_type_prepaid_switch_residual_reversal: "요금제 변경 취소",
-    academic_discount_title: "학생 및 기자 할인",
-    academic_discount_description: "인증된 학생과 기자는 개인 요금제 30% 할인.",
-    academic_intro:
-      "학교 이메일 주소를 인증하면 Star, Nova, Supernova 요금제에 사용할 수 있는 개인 30% 할인 코드를 받습니다.",
-    academic_email_placeholder: "you@university.edu",
-    academic_send_verification: "인증 메일 보내기",
-    academic_sending: "보내는 중...",
-    academic_verification_sent:
-      "인증 메일을 보냈습니다. 학교 메일함을 확인하세요.",
-    academic_pending_title: "인증 대기 중",
-    academic_pending_description:
-      "학교 이메일로 인증 링크를 보냈습니다. 링크는 24시간 후 만료됩니다.",
-    academic_resend: "메일 다시 보내기",
-    academic_resend_cooldown: "{{ seconds }}초 후 재전송",
-    academic_code_ready_title: "할인 코드",
-    academic_use_at_checkout:
-      "코드는 결제 시 자동 적용되며 직접 입력할 수도 있습니다.",
-    academic_terms: "개인 요금제 12개월간 30% 할인. 90일 이내에 사용하세요.",
-    academic_verified_toast:
-      "학교 이메일이 인증되었습니다. 할인 코드가 준비되었습니다.",
-    academic_failed_toast:
-      "인증에 실패했습니다. 링크가 만료되었을 수 있으니 새 링크를 요청하세요.",
-    academic_invalid_email:
-      "학교 이메일 주소(예: .edu, .ac.kr)를 사용하세요. 다른 도메인을 쓰는 학교라면 지원팀에 문의하세요.",
-    academic_email_in_use: "이 학교 이메일은 이미 할인에 사용되었습니다.",
-    academic_request_failed: "인증 메일을 보낼 수 없었습니다. 다시 시도하세요.",
-    academic_copy_failed: "코드를 복사할 수 없었습니다.",
-    academic_captcha_required: "캡차 인증을 완료해 주세요.",
-    academic_journalist_hint:
-      "기자이신가요? 기자증과 함께 지원팀에 문의하면 코드를 받을 수 있습니다.",
-    refer_a_friend: "친구 추천",
-    referral_how_it_works: "작동 방식",
-    referral_step_share: "초대 링크를 친구, 가족, 동료에게 공유하세요.",
-    referral_step_signup: "친구가 내 링크로 계정을 만들고 사용하기 시작합니다.",
-    referral_step_earn:
-      "두 사람 모두 저장 공간 {{ amount }}을(를) 받으며, 최대 {{ max }}까지 쌓입니다.",
-    referral_rewards: "보상",
-    credits_title: "크레딧",
-    credits_subtitle: "다양한 작업 완료로 Aster 크레딧을 적립하세요.",
-    credits_balance_label: "사용 가능한 잔액",
-    credits_balance_note:
-      "크레딧은 유료 플랜 구매 및 갱신 시 자동으로 적용됩니다.",
-    credits_shop_plans: "플랜 구경하기",
-    credit_task_refer_title: "친구를 Aster에 추천하기",
-    credit_task_refer_hint:
-      "친구가 구독하면 친구의 모든 결제에서 일정 비율을 적립합니다.",
-    credit_task_refer_cta: "초대",
-    credit_task_ios_title: "iOS용 Aster 앱 다운로드",
-    credit_task_ios_hint_coming: "곧 출시 예정",
-    credit_task_earned: "적립됨",
-    send_referral_to_contacts: "모든 연락처에 이메일 보내기",
-    referral_email_subject: "Aster을 사용해 보세요",
-    referral_email_body:
-      "안녕하세요.\n\n한동안 Aster Mail을 쓰고 있는데 아주 마음에 듭니다. 메일이 본인만 가진 키로 암호화되어 저장되기 때문에 서비스를 운영하는 쪽도 메일함을 읽을 수 없습니다.\n\n한번 써보고 싶다면 제 초대 링크입니다.\n\n{{ referral_link }}\n\n사용을 시작하면 두 사람 모두 저장 공간 {{ amount }}을(를) 받으니 그쪽에도 이득입니다.\n\n감사합니다",
-    referral_no_contacts: "연락처가 없습니다. 먼저 연락처를 추가하세요!",
-    referral_loading_contacts: "연락처 불러오는 중...",
-    two_factor_auth_disabled: "이중 인증이 비활성화되었습니다",
-    feature_tracker_protection: "추적기 방지",
-    domain_pending_hint:
-      "설정 계속을 클릭하여 DNS 레코드를 구성하고 도메인을 확인하세요.",
-    failed_to_load_allowlist: "다시 시도하세요.",
-    failed_to_load_blocklist: "다시 시도하세요.",
-    show_signature_separator: "서명 구분선",
-    show_signature_separator_description:
-      "발신 이메일의 서명 위에 '--' 구분선을 추가합니다.",
-    show_aster_branding: "Aster 브랜딩 표시",
-    show_aster_branding_description:
-      "발신 이메일에 'Secured by Aster Mail' 서명을 포함합니다",
-    show_aster_branding_free_note: "무료 플랜에서는 항상 표시됩니다",
-    spam_filter_enabled: "스팸 필터 활성화",
-    spam_filter_enabled_description:
-      "스팸을 자동으로 감지해 스팸 폴더로 분류합니다. 스팸을 직접 관리하려면 이 기능을 끄세요.",
-    spam_settings_load_failed:
-      "스팸 설정을 불러오지 못했습니다. 표시된 값이 계정 설정과 다를 수 있습니다.",
-    dev_mode_needs_unlock:
-      "개발자 모드를 변경하려면 보관함의 잠금을 해제하세요.",
-    translate_languages_keep_one: "번역에 사용할 언어를 하나 이상 남겨 두세요.",
-    spam_sensitivity_description:
-      "낮을수록 정상 이메일을 스팸으로 표시할 가능성이 낮아집니다",
-    auto_delete_spam_description:
-      "30일 이상 된 스팸 이메일을 자동으로 삭제합니다",
-    connected_accounts_no_new_emails: "새 이메일 없음",
-    sync_progress_count: "{{processed}} / {{total}} 이메일 가져옴",
-    sync_progress_preparing: "준비 중...",
-    sync_checking_new: "새 메일 확인 중…",
-    sync_result_imported: "새 이메일 {{ count }}개를 가져왔습니다",
-    sync_result_up_to_date: "이미 최신 상태입니다 - 새 이메일 없음",
-    sync_stopped: "동기화가 중지되었습니다",
-    purging_progress: "가져온 이메일 삭제 중… {{ total }}개 중 {{ current }}개",
-    purging_simple: "가져온 이메일 삭제 중…",
-    disconnect_title: "계정 연결 해제",
-    disconnect_confirm:
-      "이 계정의 연결을 해제하시겠습니까? Aster Mail에서 이 계정의 이메일을 더 이상 볼 수 없습니다.",
-    disconnect_button: "연결 해제",
-    disconnect_delete_messages_label: "가져온 메시지 삭제",
-    disconnect_delete_messages_label_count:
-      "가져온 이메일 {{ count }}개도 삭제",
-    disconnect_success: "계정이 연결 해제되었습니다",
-    disconnect_deleted_success: "계정 연결 해제됨, 이메일 {{ count }}개 삭제됨",
-    stop_sync_title: "동기화 중지",
-    stop_sync_description: "이 계정의 이메일 동기화를 중지하시겠습니까?",
-    connect_modal_title: "{{provider}}를 Aster에 연결",
-    connect_modal_description:
-      "{{ provider }}에 로그인하여 메일을 Aster로 가져옵니다. Aster 서버가 {{ provider }}에서 메시지를 다운로드하고 저장하기 전에 암호화합니다.",
-    connect_modal_privacy_note:
-      "Aster는 받은편지함을 가져오는 데 필요한 메일 접근 권한만 요청하며, 메시지를 검사하거나 판매하지 않습니다.",
-    connect_provider_name_google: "Gmail",
-    connect_provider_name_microsoft: "Outlook",
-    connect_provider_name_yahoo: "Yahoo",
-    connect_sign_in_google: "Google로 로그인",
-    connect_sign_in_microsoft: "Microsoft로 로그인",
-    connect_sign_in_yahoo: "Yahoo로 로그인",
-    oauth_reason_provider_denied:
-      "상대 제공업체가 연결을 수락하지 않았습니다. 다시 연결하거나 해당 제공업체에서 계정을 확인하세요.",
-    oauth_reason_missing_code:
-      "제공업체 측에서 로그인이 완료되지 않았습니다. 다시 시도하세요.",
-    oauth_reason_missing_state:
-      "연결 요청이 예상과 일치하지 않았습니다. 처음부터 다시 시도하면 대부분 해결됩니다.",
-    oauth_reason_internal_error:
-      "서버에 문제가 발생했습니다. 잠시 후 다시 시도하면 대부분 해결됩니다.",
-    oauth_reason_invalid_state:
-      "연결 세션이 더 이상 유효하지 않습니다. 처음부터 다시 연결하세요.",
-    oauth_reason_expired_state:
-      "연결 링크가 만료되었습니다. 처음부터 다시 연결하세요.",
-    oauth_reason_invalid_provider: "유효하지 않은 이메일 제공자입니다.",
-    oauth_reason_provider_not_configured:
-      "이 제공업체는 아직 Aster에 설정되어 있지 않습니다. 도움이 필요하면 hello@astermail.org로 문의하세요.",
-    oauth_reason_token_exchange_failed:
-      "연결이 완료되지 않았습니다. 다시 시도하세요. 다른 계정은 변경되지 않았습니다.",
-    oauth_reason_encryption_error:
-      "연결을 보호할 수 없습니다. 다시 시도하세요. 문제가 계속되면 hello@astermail.org로 문의하세요.",
-    oauth_reason_account_creation_failed:
-      "연결된 계정 설정을 완료하지 못했습니다. 다시 시도하세요.",
-    oauth_reason_email_not_found:
-      "제공업체에서 이메일 주소를 가져오지 못했습니다. 다시 시도하고, 계속 실패하면 수동 IMAP 옵션을 사용하세요.",
-    oauth_reason_session_expired:
-      "로그인 세션이 만료되었습니다. 다시 시도하세요.",
-    oauth_reason_unknown:
-      "예상대로 작동하지 않았습니다. 다시 시도하세요. 원인을 파악하지 못했습니다.",
-    oauth_reason_wrong_account:
-      "이 연결은 다른 Aster Mail 계정에서 시작되었습니다. 해당 계정으로 로그인한 후 다시 시도하세요.",
-    oauth_setting_up_folders: "폴더 설정 중...",
-    oauth_folders_ready: "폴더가 준비되었습니다",
-    oauth_folders_error: "폴더 설정을 완료하지 못했습니다. 다시 시도하세요.",
-    oauth_folders_partial:
-      "{{count}}개 폴더 설정이 완료되지 않았으며, 나머지는 사용 준비가 됩니다.",
-    import_stage_setting_up_folders: "폴더 설정 중...",
-    import_stage_importing_emails: "이메일 가져오는 중...",
-    import_stage_cancel: "가져오기 취소",
     instructions_for_provider: "{{provider}} 안내",
     record_not_detected:
       "아직 이 DNS 레코드를 찾지 못했습니다. 변경 사항이 반영되는 데 몇 분이 걸릴 수 있으니 잠시 후 다시 확인하세요.",
@@ -7741,20 +7914,29 @@ export const ko = {
     select_color: "{{name}} 색상 선택",
     failed_create_import_job:
       "가져오기를 시작하지 못했습니다. 다시 시도하세요. 기존 이메일은 안전합니다.",
-    alias_local_part_placeholder: "별칭",
-    username_placeholder: "사용자 이름",
-    smtp_host_placeholder: "smtp.example.com",
-    domain_placeholder: "example.com",
     ghost_aliases_title: "고스트 별칭",
+    ghost_aliases_info:
+      "고스트 별칭은 임시이며 자동으로 만료됩니다. 일회성 가입이나 영구 주소를 원하지 않는 곳에 사용하세요. 별도의 정리 없이 저절로 사라집니다.",
     ghost_aliases_this_month: "이번 달 {{ count }}개",
+    ghost_aliases_usage_tip: "사용한 고스트 별칭 {{current}}/{{max}}개",
     ghost_aliases_description: "실제 주소를 숨기는 일회용 이메일 별칭입니다.",
+    ghost_aliases_send_explanation:
+      "작성 화면에서 임시 발신 주소를 만들어 기본 주소를 비공개로 유지하세요.",
+    ghost_aliases_receive_explanation:
+      "답장과 계속되는 대화도 가능합니다. 수신 전용 메일에는 일반 별칭을 사용하세요.",
+    ghost_aliases_policy_explanation:
+      "직접 만든 별칭에 대한 책임은 사용자에게 있습니다. Aster는 약관에 따라 악용을 조사하고 계정을 제한할 수 있습니다.",
     ghost_aliases_empty:
       "아직 고스트 별칭이 없습니다. 작성할 때 고스트 모드를 사용하면 만들 수 있습니다.",
-    ghost_aliases_compose_cta: "고스트 모드로 작성",
     ghost_alias_active: "활성",
     ghost_alias_expires_in: "{{ days }}일 후 만료",
     ghost_alias_extend: "연장",
     ghost_alias_expire_now: "지금 만료",
+    ghost_alias_expired_grace: "만료됨 (유예 기간)",
+    ghost_alias_grace_until: "{{date}}까지 이메일 수신",
+    ghost_aliases_compose_cta: "고스트 모드로 작성",
+    ghost_alias_max_extension_toast:
+      "이 고스트 별칭은 이미 최대 수명인 90일에 도달하여 더 이상 연장할 수 없습니다.",
     ghost_alias_expire_confirm_title: "이 고스트 별칭을 만료할까요?",
     ghost_alias_expire_confirm_message_named:
       "{{address}}을(를) 만료하시겠습니까? 복구할 수 없습니다. 유예 기간은 {{date}}까지입니다.",
@@ -7769,10 +7951,294 @@ export const ko = {
       "{{address}} 디렉터리를 삭제하시겠습니까? 이 패턴의 새 주소로 오는 메일은 더 이상 도착하지 않습니다. 이미 만들어진 별칭은 계속 작동합니다.",
     ghost_alias_expire_confirm_message:
       "이 별칭을 만료시키시겠습니까? 복구할 수 없습니다. 유예 기간은 {{date}}까지 계속됩니다.",
-    ghost_alias_max_extension_toast:
-      "이 고스트 별칭은 이미 최대 수명인 90일에 도달하여 더 이상 연장할 수 없습니다.",
-    ghost_alias_expired_grace: "만료됨 (유예 기간)",
-    ghost_alias_grace_until: "{{date}}까지 이메일 수신",
+    recently_deleted_aliases_title: "최근에 삭제됨",
+    recently_deleted_aliases_description:
+      "삭제한 별칭을 복원하세요. 삭제된 별칭은 제한된 기간 동안 보관됩니다.",
+    recently_deleted_aliases_empty: "최근에 삭제된 별칭이 없습니다",
+    alias_deleted_at: "{{ date }}에 삭제됨",
+    restore_alias_action: "복원",
+    alias_restored: "별칭이 복원되었습니다",
+    failed_restore_alias: "다시 시도하세요.",
+    recently_deleted_empty_trash: "휴지통 비우기",
+    delete_alias_permanently_action: "영구 삭제",
+    purge_alias_confirm_title: "별칭을 영구적으로 삭제하시겠습니까?",
+    purge_alias_confirm_message:
+      "{{ address }}을(를) 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다. 주소는 계정에 예약된 상태로 유지되므로 다른 사람이 절대 사용할 수 없습니다.",
+    alias_purged: "별칭이 영구적으로 삭제되었습니다",
+    failed_purge_alias: "이 별칭이 삭제되지 않았습니다. 다시 시도해 주세요.",
+    empty_trash_confirm_title: "최근 삭제된 항목을 비우시겠습니까?",
+    empty_trash_confirm_message:
+      "최근 삭제됨에 있는 {{ count }}개의 별칭을 모두 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다. 주소는 계정에 예약된 상태로 유지되므로 다른 사람이 사용할 수 없습니다.",
+    trash_emptied: "최근 삭제된 항목을 비웠습니다",
+    failed_empty_trash: "최근 삭제됨을 비울 수 없습니다. 다시 시도해 주세요.",
+    recently_deleted_directories_title: "최근 삭제됨",
+    recently_deleted_directories_description:
+      "삭제한 디렉터리를 복원하세요. 삭제된 디렉터리는 복원될 때까지 새 메일을 받지 않습니다.",
+    directory_restored: "디렉터리가 복원되었습니다",
+    failed_restore_directory:
+      "이 디렉터리를 복원하지 못했습니다. 다시 시도하세요.",
+    purge_directory_confirm_title: "디렉터리를 영구 삭제할까요?",
+    purge_directory_confirm_message:
+      "{{ key }}@{{ domain }}을(를) 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다. 디렉터리는 계정에 예약된 상태로 유지되어 다른 사람이 가져갈 수 없습니다.",
+    directory_purged: "디렉터리가 영구 삭제되었습니다",
+    failed_purge_directory:
+      "디렉터리가 삭제되지 않았습니다. 다시 시도해 주세요.",
+    empty_directory_trash_confirm_message:
+      "최근 삭제됨의 디렉터리 {{ count }}개를 모두 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다. 디렉터리는 계정에 예약된 상태로 유지되어 다른 사람이 가져갈 수 없습니다.",
+    alias_stats_title: "통계",
+    alias_stats_received: "{{ count }}건 수신",
+    alias_stats_forwarded: "{{ count }}건 전달",
+    alias_stats_blocked: "{{ count }}건 차단",
+    alias_stats_replied: "{{ count }}건 답장",
+    alias_stats_created: "생성일 {{ date }}",
+    alias_generate_random: "무작위 별칭 생성",
+    alias_pin: "별칭 고정",
+    alias_unpin: "별칭 고정 해제",
+    alias_pinned_toast: "별칭이 고정되었습니다",
+    alias_unpinned_toast: "별칭 고정이 해제되었습니다",
+    alias_advanced: "고급",
+    alias_advanced_hide: "고급 숨기기",
+    alias_advanced_show: "고급 설정",
+    alias_details_title: "세부정보",
+    alias_display_name_label: "표시 이름",
+    alias_note_label: "메모",
+    alias_details_description:
+      "이 별칭에 이름을 붙이고 어디에 쓰는지 메모하세요.",
+    alias_display_name_desc:
+      "이 별칭으로 메일을 보낼 때 보내는 사람 이름으로 표시됩니다.",
+    alias_note_desc: "이 별칭의 용도를 적어 두는 비공개 메모입니다.",
+    alias_websites_desc: "이 별칭으로 가입한 사이트입니다.",
+    alias_stats_description: "이 별칭이 처리한 메일 양입니다.",
+    alias_usage_used_of: "별칭 {{ max }}개 중 {{ used }}개 사용",
+    alias_usage_unlock: "무제한으로 전환",
+    alias_usage_nudge:
+      "유료 플랜에는 무제한 별칭, 사용자 지정 도메인, 별칭 규칙, 발신자 고정이 포함됩니다.",
+    alias_sender_pin_mode_label: "모드",
+    alias_feature_locked_stats:
+      "이 별칭의 활동을 보려면 플랜을 업그레이드하세요.",
+    alias_feature_locked_delivery_log:
+      "차단된 메일을 보려면 플랜을 업그레이드하세요.",
+    alias_paid_badge: "유료",
+    alias_field_display_name_label: "표시 이름",
+    alias_field_note_label: "메모",
+    alias_field_websites_label: "웹사이트",
+    alias_sender_pinning_title: "발신자 고정",
+    alias_sender_pinning_info:
+      "이 별칭으로 메일을 보낼 수 있는 사람을 정하세요. 사용 안 함은 모든 사람이 통과합니다. 첫 발신자로 잠금은 처음 메일을 보낸 사람으로 잠가 일회성 가입에 유용합니다. 허용 목록은 추가한 사람만 회원님에게 연락할 수 있습니다.",
+    alias_sender_pinning_description:
+      "이 별칭에 도달할 수 있는 발신자를 제어합니다.",
+    alias_sender_pin_mode_off: "사용 안 함",
+    alias_sender_pin_mode_off_hint: "누구에게서나 메일을 수신합니다.",
+    alias_sender_pin_mode_lock_first: "첫 발신자로 잠금",
+    alias_sender_pin_mode_lock_first_hint:
+      "이 별칭에 처음 메일을 보낸 발신자만 이후에 수신됩니다.",
+    alias_sender_pin_mode_allowlist: "허용 목록",
+    alias_sender_pin_mode_allowlist_hint: "아래에 추가한 발신자만 수신됩니다.",
+    alias_sender_add: "발신자 추가",
+    alias_sender_email_placeholder: "sender@example.com",
+    alias_sender_list_empty: "아직 고정된 발신자가 없습니다.",
+    alias_sender_unknown: "고정된 발신자",
+    alias_sender_added: "발신자가 추가되었습니다",
+    alias_sender_removed: "발신자가 삭제되었습니다",
+    alias_sender_add_failed:
+      "이 발신자가 추가되지 않았습니다. 다시 시도하세요.",
+    alias_sender_invalid: "유효한 이메일 주소를 입력하세요.",
+    alias_pin_mode_updated: "발신자 고정이 업데이트되었습니다",
+    alias_toggle_failed: "별칭을 업데이트할 수 없습니다. 다시 시도하세요.",
+    alias_enabled_toast: "별칭이 활성화되었습니다",
+    alias_disabled_toast: "별칭이 비활성화되었습니다",
+    alias_delete_failed: "별칭을 삭제할 수 없습니다. 다시 시도하세요.",
+    domain_address_delete_failed: "주소를 삭제할 수 없습니다. 다시 시도하세요.",
+    domain_delete_failed: "도메인을 삭제할 수 없습니다. 다시 시도하세요.",
+    aliases_load_failed: "별칭을 불러올 수 없습니다. 다시 시도하세요.",
+    alias_rules_title: "규칙",
+    alias_rules_info:
+      "메일이 받은편지함에 도착하기 전에 자동으로 처리합니다. 발신자, 또는 제목 줄 내용에 따라 발신자의 이메일을 차단하거나 휴지통으로 옮기거나 라벨을 지정할 수 있습니다.",
+    alias_rules_description:
+      "조건에 일치하는 수신 메일에 대해 작업을 실행합니다.",
+    alias_rules_empty: "아직 규칙이 없습니다.",
+    alias_rule_add: "규칙 추가",
+    alias_rule_save: "규칙 저장",
+    alias_rule_added: "규칙이 추가되었습니다",
+    alias_rule_removed: "규칙이 삭제되었습니다",
+    alias_rule_updated: "규칙이 업데이트되었습니다",
+    alias_rule_save_failed: "이 규칙이 저장되지 않았습니다. 다시 시도하세요.",
+    alias_rule_when: "조건",
+    alias_rule_then: "작업",
+    alias_rule_add_condition: "조건 추가",
+    alias_rule_field_all: "모든 필드",
+    alias_rule_field_from: "보낸 사람",
+    alias_rule_field_to: "받는 사람",
+    alias_rule_field_subject: "제목",
+    alias_rule_op_contains: "포함",
+    alias_rule_op_equals: "일치",
+    alias_rule_op_starts_with: "다음으로 시작",
+    alias_rule_op_ends_with: "다음으로 끝남",
+    alias_rule_op_matches_regex: "정규식 일치",
+    alias_rule_value_placeholder: "값",
+    alias_rule_action_block: "차단",
+    alias_rule_action_to_trash: "휴지통으로 이동",
+    alias_rule_action_label: "라벨 적용",
+    alias_rule_action_banner: "배너 표시",
+    alias_rule_action_subject_mask: "제목 가리기",
+    alias_rule_action_auto_reply: "자동 답장",
+    alias_rule_action_label_placeholder: "라벨",
+    alias_rule_action_banner_placeholder: "배너 텍스트",
+    alias_rule_action_subject_mask_placeholder: "대체 제목",
+    alias_rule_action_auto_reply_placeholder: "자동 답장 메시지",
+    alias_rule_needs_action: "작업을 하나 이상 선택하세요.",
+    alias_contacts_title: "역방향 연락처",
+    alias_contacts_info:
+      "이 별칭에서 누군가에게 이메일을 보내려면 여기에 추가하세요. 상대방에게는 회원님의 별칭이 발신자로 표시되어 실제 주소가 비공개로 유지됩니다. 나머지에 영향을 주지 않고 개별 연락처를 차단할 수 있습니다.",
+    alias_contacts_description:
+      "연락처별 역방향 별칭 뒤의 발신자를 추적하고 개별적으로 차단합니다.",
+    alias_contacts_empty: "아직 연락처가 없습니다.",
+    alias_contact_add: "연락처 추가",
+    alias_contact_email_placeholder: "contact@example.com",
+    alias_contact_unknown: "연락처",
+    alias_contact_added: "연락처가 추가되었습니다",
+    alias_contact_removed: "연락처가 삭제되었습니다",
+    alias_contact_add_failed:
+      "이 연락처가 추가되지 않았습니다. 다시 시도하세요.",
+    alias_contact_block: "차단",
+    alias_contact_unblock: "차단 해제",
+    alias_contact_blocked: "차단됨",
+    alias_delivery_log_title: "차단된 메일 로그",
+    alias_delivery_log_info:
+      "받은편지함에 도달하기 전에 차단된 이메일입니다. 로그는 30일간 보관됩니다.",
+    alias_delivery_log_empty: "지난 30일 동안 차단된 이메일이 없습니다.",
+    alias_delivery_log_reason_sender_pin: "발신자 필터에 의해 차단됨",
+    alias_delivery_log_reason_alias_rule: "규칙에 의해 삭제됨",
+    alias_delivery_log_reason_alias_disabled: "별칭이 사용 중지됨",
+    alias_delivery_log_reason_unknown: "차단됨",
+    alias_delivery_title: "전달",
+    alias_delivery_folder: "받을 위치",
+    alias_delivery_folder_desc:
+      "이 별칭으로 보낸 메일은 선택한 폴더로 이동합니다. 기본값은 받은편지함입니다.",
+    alias_delivery_folder_info:
+      "규칙 없이도 선택한 폴더로 바로 들어옵니다. 일치하는 규칙이 있으면 규칙이 우선합니다.",
+    alias_delivery_folder_error: "다시 시도하세요.",
+    alias_delivery_folder_missing: "삭제된 폴더",
+    alias_delivery_label: "라벨",
+    alias_delivery_label_desc:
+      "이 별칭으로 도착하는 모든 메일에 라벨을 지정합니다.",
+    alias_delivery_label_info:
+      "이 별칭으로 오는 메일에는 규칙 없이 자동으로 라벨이 붙습니다. 라벨은 배달 폴더와 별개로 적용됩니다.",
+    alias_delivery_label_none: "라벨 없음",
+    alias_delivery_label_missing: "삭제된 라벨",
+    alias_delivery_label_error: "다시 시도하세요.",
+    alias_apply_existing: "기존 메일에 적용",
+    alias_apply_existing_desc:
+      "이 별칭이 이미 받은 메일을 선택한 폴더와 라벨로 정리합니다.",
+    alias_apply_existing_info:
+      "위에서 선택한 배달 폴더와 라벨을 계정에 이미 있는 메일에 적용합니다. 백그라운드에서 실행되며 메일 규칙은 다시 실행되지 않습니다.",
+    alias_apply_existing_action: "지금 적용",
+    alias_apply_existing_cancel: "중지",
+    alias_apply_existing_started:
+      "배달 설정을 기존 메일에 적용하고 있습니다. 백그라운드에서 실행됩니다.",
+    alias_apply_existing_failed: "이 설정을 적용할 수 없습니다.",
+    alias_apply_existing_cancel_failed: "이 작업을 중지할 수 없습니다.",
+    alias_apply_existing_queued: "대기 중...",
+    alias_apply_existing_progress:
+      "적용 중: {{scanned}}개 검사, {{applied}}개 업데이트",
+    alias_apply_existing_progress_total:
+      "적용 중: {{total}}개 중 {{scanned}}개 검사, {{applied}}개 업데이트",
+    alias_apply_existing_done:
+      "완료: {{scanned}}개 검사, {{applied}}개 업데이트",
+    alias_apply_existing_canceled: "중지됨: {{applied}}개 업데이트",
+    alias_apply_existing_error:
+      "기존 메일에 적용하지 못했습니다. 다시 시도하세요.",
+    alias_apply_existing_unavailable:
+      "계정에 이미 있는 메일은 스팸으로 옮길 수 없습니다.",
+    alias_delivery_rule_note:
+      '메일 규칙 "{{ rule }}"이(가) 이미 이 별칭의 메일을 {{ target }}(으)로 옮깁니다.',
+    alias_delivery_rule_conflict:
+      '메일 규칙 "{{ rule }}"이(가) 이 별칭의 메일을 {{ rule_target }}(으)로 옮기므로 {{ target }}에 도착하지 않습니다.',
+    alias_delivery_label_rule_note:
+      '메일 규칙 "{{ rule }}"이(가) 이미 이 별칭의 메일에 {{ target }}을(를) 지정합니다.',
+    alias_delivery_label_rule_conflict:
+      '메일 규칙 "{{ rule }}"은(는) 이 별칭의 메일에 {{ target }}이(가) 아닌 {{ rule_target }}을(를) 지정합니다.',
+    alias_relay_title: "전송",
+    alias_relay_description: "이 별칭으로 오는 메일의 전송 방식을 선택하세요.",
+    alias_relay_mode_native: "네이티브",
+    alias_relay_mode_native_hint:
+      "메일이 암호화된 Aster 사서함 내부에 유지됩니다.",
+    alias_relay_mode_relay: "릴레이",
+    alias_relay_mode_relay_hint:
+      "회원님이 관리하는 외부 주소로 메일을 전달합니다.",
+    alias_relay_not_private_warning:
+      "외부 주소로 릴레이하는 것은 종단 간 비공개가 아닙니다. 대상 제공업체가 전달된 메일을 읽을 수 있습니다.",
+    alias_relay_destinations_title: "전달 대상",
+    alias_relay_destination_empty: "아직 대상이 없습니다.",
+    alias_relay_destination_unknown: "대상",
+    alias_relay_destination_placeholder: "you@external.com",
+    alias_relay_destination_add: "대상 추가",
+    alias_relay_destination_added: "대상이 추가되었습니다",
+    alias_relay_destination_removed: "대상이 삭제되었습니다",
+    alias_relay_destination_add_failed:
+      "이 대상이 추가되지 않았습니다. 다시 시도하세요.",
+    alias_relay_pgp_key: "PGP 공개 키 (선택 사항)",
+    alias_relay_pgp_key_placeholder: "-----BEGIN PGP PUBLIC KEY BLOCK-----",
+    alias_relay_strip_trackers: "추적기 제거",
+    alias_relay_keep_copy: "이 사서함에 사본 보관",
+    alias_relay_mode_updated: "전송 모드가 업데이트되었습니다",
+    alias_directories_title: "디렉터리",
+    alias_directories_info:
+      "키워드를 선택하면 anything.keyword@astermail.org로 오는 메일이 그 자리에서 새 별칭을 자동 생성합니다 - 앱이 필요 없습니다. 매번 새 주소를 떠올리지 않고도 무언가에 가입하기에 좋습니다.",
+    alias_directories_description:
+      "anything.<key>@astermail.org로 오는 메일이 자동으로 별칭을 생성합니다.",
+    alias_directories_empty: "아직 디렉터리가 없습니다.",
+    alias_directory_key_label: "디렉터리 키",
+    alias_directory_key_placeholder: "shopping",
+    alias_directory_create: "디렉터리 만들기",
+    alias_directory_created: "디렉터리가 생성되었습니다",
+    alias_directory_available: "이 디렉터리는 사용 가능합니다.",
+    alias_directory_not_available: "이 디렉터리는 이미 사용 중입니다.",
+    alias_directory_removed: "디렉터리가 삭제되었습니다",
+    alias_directory_create_failed:
+      "이 디렉터리가 생성되지 않았습니다. 다시 시도하세요.",
+    alias_directory_separator_hint:
+      "디렉터리 이름 앞에는 마침표, 슬래시, 더하기 기호, 우물 정 기호를 사용할 수 있습니다.",
+    alias_bulk_enabled: "선택한 별칭이 켜져 있습니다.",
+    alias_bulk_disabled: "선택한 별칭이 꺼져 있습니다.",
+    alias_bulk_update_partial_failed:
+      "별칭 {{total}}개 중 {{count}}개를 업데이트하지 못했습니다.",
+    alias_bulk_delete_partial_failed:
+      "별칭 {{total}}개 중 {{count}}개를 삭제하지 못했습니다. 별칭은 만든 지 30일 후에 삭제할 수 있습니다.",
+    alias_directory_auto_create: "별칭 자동 생성",
+    alias_directory_pattern_hint:
+      "anything.{{ key }}@{{ domain }}로 보내 새 별칭을 만드세요.",
+    alias_directory_color: "색상",
+    alias_directory_updated: "디렉터리가 업데이트되었습니다",
+    alias_feature_locked_directories:
+      "별칭 디렉터리를 사용하려면 요금제를 업그레이드하세요.",
+    alias_feature_locked_rules:
+      "별칭 규칙을 사용하려면 요금제를 업그레이드하세요.",
+    alias_feature_locked_relay:
+      "외부 릴레이를 사용하려면 요금제를 업그레이드하세요.",
+    alias_feature_locked_contacts:
+      "역방향 별칭 연락처를 사용하려면 요금제를 업그레이드하세요.",
+    alias_feature_locked_sender_pinning:
+      "발신자 고정을 사용하려면 요금제를 업그레이드하세요.",
+    alias_feature_locked_upgrade_plan: "요금제 업그레이드",
+    alias_feature_locked_upgrade_cta: "업그레이드",
+    feature_requires_upgrade:
+      "이 기능을 사용하려면 플랜을 업그레이드해야 합니다.",
+    requires_plan: "{{plan}} 필요",
+    alias_domain_group_extra: "추가 도메인",
+    alias_domain_requires_plan:
+      "이 도메인은 {{plan}} 플랜 이상에서 사용할 수 있습니다.",
+    alias_feature_locked_view_plans: "요금제 보기",
+    alias_rule_cancel: "취소",
+    alias_rule_close: "규칙 작성기 닫기",
+    alias_rule_field_label: "필드",
+    alias_rule_operator_label: "조건",
+    alias_rule_value_label: "값",
+    alias_rule_new_title: "새 규칙",
+    alias_rule_edit_title: "규칙 편집",
+    alias_rule_save_changes: "변경 사항 저장",
+    alias_rule_needs_condition: "조건을 하나 이상 추가하세요.",
+    alias_rule_match_all_emails: "모든 이메일 일치",
     external_accounts_tab: "외부 계정",
     blocked_tab: "차단됨",
     allowlist_tab: "허용 목록",
@@ -7790,6 +8256,10 @@ export const ko = {
     sync_2_hours: "2시간마다",
     sync_6_hours: "6시간마다",
     n_minutes: "{{count}}분",
+    alias_local_part_placeholder: "별칭",
+    domain_placeholder: "example.com",
+    username_placeholder: "사용자 이름",
+    smtp_host_placeholder: "smtp.example.com",
     email_label: "이메일",
     time_format_12h: "12시간",
     time_format_24h: "24시간",
@@ -7806,16 +8276,16 @@ export const ko = {
     key_source_cached: "캐시됨",
     key_source_unknown: "알 수 없음",
     key_source_aster: "Aster Mail",
-    invoice_status_disputed: "이의 제기됨",
-    invoice_status_draft: "초안",
+    invoice_status_paid: "결제됨",
     invoice_status_failed: "실패",
     invoice_status_open: "열림",
-    invoice_status_paid: "결제됨",
     invoice_status_pending: "대기 중",
+    invoice_status_draft: "초안",
+    invoice_status_void: "무효",
+    invoice_status_uncollectible: "수금 불가",
     invoice_status_refunded: "환불됨",
     invoice_status_reversed: "취소됨",
-    invoice_status_uncollectible: "수금 불가",
-    invoice_status_void: "무효",
+    invoice_status_disputed: "이의 제기됨",
     invoice_status_voided: "무효 처리됨",
     pdf: "PDF",
     import_status_completed: "완료",
@@ -7832,10 +8302,6 @@ export const ko = {
     import_source_pst: "PST",
     import_source_csv: "CSV",
     import_source_eml: "EML",
-    navigation_panel: "탐색 패널",
-    sidebar_width: "사이드바 너비",
-    sidebar_width_description: "사이드바의 너비를 조정합니다",
-    import_folder_prep_status: "폴더 준비 중... ({{done}}/{{total}})",
     export: "내보내기",
     export_title: "데이터 내보내기",
     export_description:
@@ -7859,6 +8325,12 @@ export const ko = {
     export_security_vault_row_help:
       "이는 이 기기의 로컬 보관함 암호이며 계정 비밀번호가 아닙니다. 이 기기에서만 암호화 키의 잠금을 해제합니다.",
     export_security_required_badge: "필수",
+    export_security_password_required_tip:
+      "이 단계는 건너뛸 수 없습니다. 내보낼 때마다 비밀번호를 입력해야 하며, 2FA가 켜져 있으면 인증 코드도 입력해야 합니다.",
+    export_security_vault_required_tip:
+      "이 확인은 건너뛸 수 없습니다. 이 기기에서 비밀번호가 일치할 때까지 내보내기가 잠깁니다.",
+    domain_empty_address_prefix: "you",
+    plan_features_see_other_plans: "다른 요금제의 기능 보기",
     export_warning_title: "내보내기 전 확인",
     export_warning_body:
       "내보낸 파일에는 메시지가 암호화되지 않은 상태로 포함됩니다. 클라우드 동기화(OneDrive, iCloud, Dropbox)를 포함해 이 컴퓨터의 파일을 읽을 수 있는 모든 프로그램이 이 파일을 읽을 수 있습니다. 동기화되지 않는 위치에 저장하세요.",
@@ -7908,6 +8380,8 @@ export const ko = {
       "내보내기 취소됨. 진행 상황이 {{location}}에 저장되었습니다.",
     export_step_complete_title: "내보내기 완료",
     export_step_incomplete_title: "내보내기가 완료되지 않았습니다",
+    export_complete_summary:
+      "{{total}}개 중 {{count}}개 메시지를 내보냈습니다.",
     export_incomplete_summary:
       "내보내기가 중단되기 전까지 메시지 {{ total }}개 중 {{ count }}개를 내보냈습니다.",
     export_progress_messages_unknown_total: "메시지 {{ processed }}개 내보냄",
@@ -7918,15 +8392,23 @@ export const ko = {
     export_incomplete_partial_saved:
       "파일에는 지금까지 내보낸 메시지가 들어 있습니다.",
     export_complete_data_only: "내보내기가 준비되었습니다.",
-    export_complete_summary:
-      "{{total}}개 중 {{count}}개 메시지를 내보냈습니다.",
     export_complete_errors: "오류: {{count}}개",
+    export_complete_errors_other: "메시지 {{count}}개를 내보내지 못했습니다.",
+    export_complete_errors_one: "메시지 {{count}}개를 내보내지 못했습니다.",
     export_complete_bytes: "총 크기: {{bytes}}",
     export_complete_location: "저장 위치: {{location}}",
     export_complete_skipped_undecryptable:
       "메시지 {{ count }}개를 복호화하지 못해 이 아카이브에서 제외되었습니다.",
+    export_complete_skipped_undecryptable_other:
+      "메시지 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
+    export_complete_skipped_undecryptable_one:
+      "메시지 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
     export_complete_skipped_attachments:
       "첨부 파일 {{ count }}개를 복호화하지 못해 이 아카이브에서 제외되었습니다.",
+    export_complete_skipped_attachments_other:
+      "첨부 파일 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
+    export_complete_skipped_attachments_one:
+      "첨부 파일 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
     export_complete_errors_in_mbox_hint:
       "일부 메시지를 내보내지 못했습니다. 다시 시도하면 됩니다.",
     export_error_write_partial:
@@ -7938,359 +8420,203 @@ export const ko = {
     export_error_no_messages_match: "선택한 조건에 맞는 메시지가 없습니다.",
     export_rate_limited_paused:
       "내보내기가 일시 중지되었습니다. 잠시 후 자동으로 재개됩니다.",
-    search_placeholder: "설정 검색...",
-    theme_sync_across_devices: "기기 간 테마 동기화",
-    theme_sync_across_devices_description:
-      "끄면 이 기기에서만 다른 테마를 쓸 수 있습니다.",
-    product_updates: "제품 소식",
-    product_updates_description:
-      "Aster가 주요 업데이트를 출시하면 소식을 받습니다",
-    product_updates_info:
-      "보안 및 정책 공지는 이 설정이 꺼져 있어도 항상 전달됩니다. Aster는 이 메일을 열었는지 클릭했는지 기록하지 않습니다.",
-    product_updates_turned_off:
-      "제품 소식이 꺼져 있습니다. 여기에서 다시 켤 수 있습니다.",
-    product_updates_save_failed:
-      "제품 소식 설정을 저장하지 못했습니다. 다시 시도하세요.",
-    special_offers: "특별 혜택",
-    special_offers_description:
-      "할인된 요금제 혜택을 앱에서 가끔 표시합니다. 끄면 혜택이 표시되지 않으며 혜택 결과에도 포함되지 않습니다.",
-    special_offers_save_failed:
-      "특별 혜택 설정을 저장하지 못했습니다. 다시 시도하세요.",
-    criterion_passkey: "패스키 등록됨",
-    criterion_recovery_codes: "복구 코드 저장됨",
-    criterion_read_receipts_off: "읽음 확인 꺼짐",
-    send_read_receipts_label: "읽음 확인 보내기",
-    send_read_receipts_description:
-      "보낸 사람에게 메시지를 언제 열었는지 알립니다.",
-    alias_captcha_required: "별칭을 만들려면 캡차를 완료하세요.",
-    obscure_subject_title: "암호화 메일의 제목 숨기기",
-    obscure_subject_description:
-      "메시지가 암호화되면 보이는 제목을 점 세 개로 바꾸고, 실제 제목은 암호화된 부분에 담습니다",
-    info_obscure_subject_title: "암호화 메일의 제목 숨기기",
-    info_obscure_subject_description:
-      "제목은 보통 암호화되지 않은 채 전달되므로 메일을 처리하는 누구나 읽을 수 있습니다. 이 설정을 켜면 암호화된 메시지는 제목 자리에 점 세 개를 넣어 전송되고, 실제 제목은 암호화된 부분에서 보호됩니다. 보호된 헤더를 지원하는 메일 앱을 쓰는 받는 사람은 실제 제목을 봅니다. 그렇지 않은 사람은 목록에서 점 세 개만 보고 메시지 맨 위에서 제목을 확인합니다. 이 절충을 받아들일 때만 켜세요.",
-    browse_folder: "폴더 선택",
-    money_back_guarantee: "30일 환불 보장",
-    plan_every_plan_includes:
-      "모든 요금제에 Aster Calendar, 종단간 암호화, 제로 액세스 저장소가 포함됩니다.",
-    cancel_anytime: "언제든지 해지 가능",
-    billed_annually: "연간 청구",
-    save_annually_hint: "연간 결제로 20% 절약",
-    billing_checkout_cancelled:
-      "결제를 취소했습니다. 계정은 그대로이며 아무것도 청구되지 않았습니다. 설정에서 언제든 다시 시도할 수 있습니다.",
-    upgrade_resume_title: "업그레이드를 완료하세요",
-    upgrade_resume_description:
-      "결제를 완료하기 전에 결제 페이지를 나갔습니다. 중단한 부분부터 이어서 진행할 수 있습니다.",
-    referral_your_discount: "내 할인",
-    referral_discount_active: "사용 가능",
-    referral_discount_redeemed: "사용됨",
-    referral_discount_expired: "만료됨",
-    referral_discount_auto_apply:
-      "결제 시 자동으로 적용되므로 따로 입력할 필요가 없습니다.",
-    referral_discount_expires: "{{ date }}에 만료",
-    invite_storage_line: "두 사람 모두 저장 공간 {{ amount }}을(를) 받습니다",
-    invite_storage_note:
-      "이 링크로 무료 계정을 만드세요. 계정을 사용하기 시작하면 두 계정 모두에 저장 공간이 지급됩니다.",
-    invite_discount_note:
-      "나중에 유료 요금제로 바꾸면 {{ percent }}% 할인도 받습니다.",
-    invite_cta_create_account_storage: "무료 계정 만들기",
-    invite_friends: "친구 초대",
-    invite_sidebar_earned: "{{ amount }} 획득",
-    referral_storage_headline:
-      "친구가 가입할 때마다 저장 공간 {{ amount }}을(를) 받으세요",
-    referral_storage_subhead:
-      "친구도 {{ amount }}을(를) 받습니다. 친구가 계정을 사용하기 시작하면 지급되며 최대 {{ max }}까지입니다.",
-    referral_storage_earned_badge: "{{ amount }} 획득",
-    referral_active_referrals: "활성",
-    referral_share_button: "초대 공유",
-    referral_show_qr: "QR 코드 보기",
-    referral_hide_qr: "QR 코드 숨기기",
-    referral_qr_hint: "휴대폰 카메라를 이 코드에 비추면 초대가 열립니다.",
-    referral_qr_alt: "Aster 초대 링크 QR 코드",
-    referral_share_title: "Aster에서 함께해요",
-    referral_share_message:
-      "종단간 암호화된 메일과 캘린더로 Aster를 쓰고 있어요. 제 링크로 가입하면 우리 둘 다 {{ amount }}의 추가 저장 공간을 받아요.",
-    referral_shared: "초대를 공유했습니다",
-    referral_message_copied: "초대 메시지를 복사했습니다",
-    referral_bonus_gauge_label: "획득한 저장 공간",
-    referral_bonus_max: "최대: {{ value }}",
-    referral_status_active: "활성",
-    referral_email_all_contacts_hint:
-      "주소록의 모든 연락처에 메시지를 한 통씩 보냅니다.",
-    referral_claim_title: "초대를 받으셨나요?",
-    referral_claim_description:
-      "초대에 있는 코드를 입력하면 두 사람 모두 저장 공간 {{ amount }}을(를) 받습니다. {{ date }}까지 추가할 수 있습니다.",
-    referral_claim_placeholder: "초대 코드",
-    referral_claim_button: "코드 추가",
-    referral_claim_success:
-      "초대를 추가했습니다. Aster을 며칠 사용하면 저장 공간이 지급됩니다.",
-    referral_claim_invalid: "유효하지 않은 초대 코드입니다.",
-    referral_commission_headline: "친구가 결제할 때마다 {{ percent }}% 적립",
-    referral_commission_subhead:
-      "링크를 공유하세요. 친구가 구독하면 구독이 유지되는 동안 결제 금액의 일부를 받습니다.",
-    referral_step_earn_commission:
-      "친구가 구독하면 결제할 때마다 {{ percent }}%를 받습니다.",
-    referral_share_message_plain:
-      "종단간 암호화된 메일과 캘린더로 Aster를 쓰고 있어요. 제 링크로 가입하세요.",
-    referral_email_body_plain:
-      "안녕하세요.\n\n한동안 Aster Mail을 쓰고 있는데 아주 마음에 듭니다. 메일이 본인만 가진 키로 암호화되어 저장되기 때문에 서비스를 운영하는 쪽도 메일함을 읽을 수 없습니다.\n\n한번 써보고 싶다면 제 초대 링크입니다.\n\n{{ referral_link }}\n\n감사합니다",
-    referral_claim_window_closed:
-      "이 계정에 초대 코드를 추가할 수 있는 기간이 끝났습니다.",
-    referral_claim_already: "이 계정에는 이미 초대가 등록되어 있습니다.",
-    referral_claim_self: "자신의 초대 코드는 사용할 수 없습니다.",
-    domain_purchase_not_released:
-      "도메인 구매는 아직 제공되지 않습니다. 다음 업데이트에서 지원할 예정입니다.",
-    domain_step_ownership_title: "이 도메인의 소유자임을 증명하세요",
-    domain_step_mx_title: "내 도메인으로 메일 받기",
-    domain_step_spf_title: "Aster가 나를 대신해 메일을 보내도록 허용",
-    domain_step_dkim_title: "보내는 메일에 서명하기",
-    domain_step_dmarc_title: "다른 사람이 나를 사칭하지 못하게 하기",
-    domain_step_tlsrpt_title: "암호화 실패 보고서 받기",
-    domain_health_ok_title: "{{domain}}이(가) 정상 작동합니다",
-    domain_health_ok_body:
-      "이 도메인으로 메일을 주고받을 수 있으며, 메시지가 서명되어 받은편지함에 도착합니다.",
-    domain_health_warning_title:
-      "메일은 작동하지만 스팸으로 분류될 수 있습니다",
-    domain_health_warning_body:
-      "이 도메인으로 메일을 받고 있습니다. 아래 항목을 완료하면 보내는 메일도 신뢰받습니다.",
-    domain_health_critical_title: "메일을 받지 못하고 있습니다",
-    domain_health_critical_body:
-      "이 도메인으로 보낸 메일이 Aster에 도착하지 않습니다. 아래 항목을 고치면 몇 분 안에 수신이 재개됩니다.",
-    domain_health_unknown_title: "DNS를 읽지 못했습니다",
-    domain_health_unknown_body:
-      "보통 레코드를 방금 변경해 아직 전파되지 않았다는 뜻입니다. 계속 확인하겠습니다.",
-    domain_health_recheck: "지금 확인",
-    domain_health_checking: "확인 중",
-    domain_health_last_checked: "마지막 확인: {{when}}",
-    domain_health_auto_checking: "몇 초마다 자동으로 다시 확인합니다",
-    domain_check_mx_label: "메일 수신",
-    domain_check_spf_label: "보내기 권한",
-    domain_check_dkim_label: "메시지 서명",
-    domain_check_dmarc_label: "사칭 방지",
-    domain_check_mx_pass:
-      "이 도메인으로 보낸 메일이 Aster 받은편지함에 도착합니다.",
-    domain_check_spf_pass:
-      "다른 제공업체가 Aster가 대신 보내는 메일을 수락합니다.",
-    domain_check_dkim_pass: "보내는 메일이 서명되어 위조로 간주되지 않습니다.",
-    domain_check_dmarc_pass:
-      "다른 사람이 내 도메인인 척 메일을 보낼 수 없습니다.",
-    domain_check_unknown:
-      "아직 이 레코드를 읽지 못했습니다. 계속 확인 중입니다.",
-    domain_check_generic_failure:
-      "이 레코드가 아직 올바르게 설정되지 않았습니다. 아래 레코드를 추가하면 해결됩니다.",
-    domain_reason_mx_missing:
-      "아직 아무도 메일을 보낼 수 없습니다. 도메인에 메일 경로가 없어 메시지가 보낸 사람에게 반송됩니다.",
-    domain_reason_mx_points_elsewhere:
-      "메일이 Aster가 아니라 이전 제공업체로 갑니다. 기존 MX 레코드를 삭제하면 이 편지함으로 도착합니다.",
-    domain_reason_spf_missing:
-      "Aster가 대신 보낼 수 있다는 표시가 없어, 보내는 메일이 거부되거나 스팸으로 표시될 수 있습니다.",
-    domain_reason_spf_missing_include:
-      "도메인에 SPF 레코드가 있지만 Aster가 포함되어 있지 않습니다. Aster를 추가하지 않으면 보내는 메일이 거부될 수 있습니다.",
-    domain_reason_spf_duplicate_records:
-      "SPF 레코드가 두 개 이상입니다. 제공업체는 모두 무시하므로 하나의 레코드로 합치세요.",
-    domain_reason_dkim_missing_or_stale:
-      "보내는 메일에 서명이 없어 위조처럼 보입니다. 서명 레코드를 추가하면 신뢰받습니다.",
-    domain_reason_dmarc_missing:
-      "누구나 내 도메인인 척 메일을 보낼 수 있습니다. 위 두 항목이 작동하면 이 레코드를 추가하세요.",
-    domain_fix_show_record: "추가할 레코드 보기",
-    domain_fix_hide_record: "레코드 숨기기",
-    domain_provider_detected: "DNS는 {{provider}}에서 관리합니다",
-    domain_provider_open: "{{provider}} 열기",
-    crypto_rate_notice:
-      "코인을 선택하면 환율을 고정하고 보내야 할 정확한 금액을 알려드립니다. 환율은 모든 네트워크에서 60분 동안 유지됩니다. 직접 결제를 보내기 전까지는 아무것도 청구되지 않습니다.",
-    crypto_exchange_warning:
-      "직접 관리하는 지갑에서 결제하세요. 거래소나 스왑 서비스에서 자금을 보내면 본인 소유가 아닌 주소에서 결제가 도착하므로 결제 처리업체가 주문과 대조할 수 없습니다. 결제 페이지에 표시된 시간 안에 결제를 완료하세요.",
-    crypto_energy_toggle: "이 네트워크들의 에너지 사용량",
-    crypto_energy_btc:
-      "비트코인: 거래당 약 700~1,400kWh로 추정됩니다. 출처: Cambridge Bitcoin Electricity Consumption Index, 2026.",
-    crypto_energy_eth:
-      "이더리움: 거래당 약 0.01~0.05kWh로 추정되며, Base처럼 이더리움에서 정산하는 네트워크는 이보다 더 적습니다. 출처: Ethereum Foundation, CCRI 인용, 2026.",
-    crypto_energy_l2:
-      "Base처럼 거래를 묶어 이더리움에서 한꺼번에 정산하는 네트워크는 이더리움 메인넷 거래보다 훨씬 적게 소비합니다. 하나의 수치를 제시할 만한 1차 출처가 없어 수치는 공개하지 않습니다.",
-    crypto_energy_xmr:
-      "모네로: 작업 증명 방식이며 범용 프로세서로 채굴합니다. 신뢰할 만한 최신 수치를 찾지 못해 공개하지 않습니다.",
-    crypto_energy_caveat:
-      "모두 제3자의 추정치이며 저희가 측정한 값이 아니고, 거래당 수치에는 이견이 있습니다. 저희는 어떤 결제 수단에 대해서도 환경 관련 주장을 하지 않습니다.",
-    crypto_native_rate_label: "환율",
-    crypto_native_last_checked_label: "마지막 확인",
-    crypto_native_rate_value: "적용 환율: 1 {{coin}} = {{rate}}",
-    crypto_native_commit_notice:
-      "코인을 선택하면 환율이 고정됩니다. 그 다음 본인 지갑에서 직접 결제를 보내세요.",
-    feature_1000_emails: "메일 1,000통",
-    fam_kids_tab: "자녀",
-    fam_kids_title: "자녀용 예약 주소",
-    fam_kids_subtitle:
-      "지금 자녀용 주소를 확보해 두고, 나중에 자녀가 직접 비밀번호를 만들어 설정을 마치게 하세요.",
-    fam_kids_seats_used: "가족 좌석 {{max}}개 중 {{used}}개 사용 중",
-    fam_kids_reserve_btn: "주소 예약하기",
-    fam_kids_seats_full:
-      "가족 그룹이 가득 찼습니다. 다른 주소를 예약하려면 좌석을 비우세요.",
-    fam_kids_empty: "아직 예약된 주소가 없습니다.",
-    fam_kids_username_label: "주소",
-    fam_kids_username_ph: "자녀의 사용자 이름",
-    fam_kids_info_title: "예약한 자녀 주소",
-    fam_kids_info_desc:
-      "주소는 자녀를 위해 확보되며 다른 사람은 사용할 수 없습니다. 나중에 자녀(또는 보호자)가 비공개 비밀번호로 설정을 마치면, 가족에 자동으로 참여하는 실제 제로 액세스 계정이 만들어집니다.",
-    fam_kids_nickname_label: "별명(선택)",
-    fam_kids_nickname_ph: "예: 민준",
-    fam_kids_storage_label: "이 주소의 저장 공간",
-    fam_kids_checking: "사용 가능 여부 확인 중...",
-    fam_kids_available: "사용 가능",
-    fam_kids_taken: "이미 사용 중",
-    fam_kids_reserved_taken: "이미 예약됨",
-    fam_kids_invalid: "올바른 사용자 이름이 아닙니다",
-    fam_kids_consent_label:
-      "저는 이 아동의 부모 또는 법정 대리인이며 계정 생성에 동의합니다.",
-    fam_kids_consent_required: "계속하려면 보호자 동의를 확인하세요.",
-    fam_kids_link_hint:
-      "이 링크가 있으면 누구나 이 주소를 설정할 수 있습니다. 자녀에게만 공유하고, 유출되면 새로 만드세요.",
-    fam_kids_create: "예약",
-    fam_kids_creating: "예약하는 중...",
-    fam_kids_cancel: "취소",
-    fam_kids_created: "주소를 예약했습니다 · 링크를 복사했습니다",
-    fam_kids_address_reserved: "주소를 예약했습니다",
-    fam_kids_create_failed: "해당 주소를 예약하지 못했습니다",
-    fam_kids_copy_link: "설정 링크 복사",
-    fam_kids_link_copied: "설정 링크를 복사했습니다",
-    fam_kids_regenerate: "링크 다시 만들기",
-    fam_kids_regenerated: "새 링크를 만들었습니다",
-    fam_kids_setup_now: "지금 설정",
-    fam_kids_release: "해제",
-    fam_kids_released: "예약을 해제했습니다",
-    fam_kids_release_confirm:
-      "이 예약 주소를 해제할까요? 다시 누구나 사용할 수 있게 됩니다.",
-    fam_kids_status_reserved: "예약됨",
-    fam_kids_status_claimed: "활성",
-    fam_kids_claimed_active: "계정을 설정하고 가족에 참여했습니다",
-    fam_kids_load_failed: "예약을 불러오지 못했습니다",
-    fam_kids_claim_setup_for: "{{address}} 설정 중",
-    fam_kids_claim_intro: "비밀번호를 정해 이 가족 주소 설정을 마치세요.",
-    fam_kids_claim_invalid_title: "이 링크는 더 이상 유효하지 않습니다",
-    fam_kids_claim_invalid_body:
-      "이 링크는 만료되었거나 이미 사용되었거나 취소되었습니다. 가족 관리자에게 새 링크를 요청하세요.",
-    fam_kids_claim_signed_in_title: "다른 계정에 로그인되어 있습니다",
-    fam_kids_claim_signed_in_body:
-      "이 링크는 새 자녀 계정을 설정합니다. 시크릿 창에서 열거나 링크를 복사해 자녀 기기에서 사용하세요.",
-    fam_kids_release_modal_title: "이 주소를 해제할까요?",
-    fam_kids_release_modal_body:
-      "{{address}}는 누구나 등록할 수 있게 됩니다. 되돌릴 수 없습니다.",
-    fam_kids_release_btn: "해제",
-    fam_org_event_address_reserved: "주소 예약됨",
-    fam_org_event_reservation_released: "예약 해제됨",
-    fam_org_event_shared_mailbox_created: "공유 사서함 생성됨",
-    fam_org_event_shared_mailbox_deleted: "공유 사서함 삭제됨",
-    fam_org_event_shared_mailbox_grant_added: "공유 사서함 접근 권한 부여됨",
-    fam_org_event_shared_mailbox_grant_revoked: "공유 사서함 접근 권한 해제됨",
-    fam_org_event_shared_mailbox_rotated: "공유 사서함 키 교체됨",
-    fam_org_event_consent_request_created: "동의 요청됨",
-    fam_org_event_consent_declined: "동의 거절됨",
-    fam_org_event_consent_all_accepted: "동의 완료됨",
-    fam_org_activity_address_reserved:
-      "{{actor}}님이 자녀용 주소를 예약했습니다",
-    fam_org_activity_reservation_released:
-      "{{actor}}님이 예약 주소를 해제했습니다",
-    fam_org_activity_shared_mailbox_created:
-      "{{actor}}님이 공유 사서함을 만들었습니다",
-    fam_org_activity_shared_mailbox_deleted:
-      "{{actor}}님이 공유 사서함을 삭제했습니다",
-    fam_org_activity_shared_mailbox_grant_added:
-      "{{actor}}님이 공유 사서함 접근 권한을 부여했습니다",
-    fam_org_activity_shared_mailbox_grant_revoked:
-      "{{actor}}님이 공유 사서함 접근 권한을 해제했습니다",
-    fam_org_activity_shared_mailbox_rotated:
-      "{{actor}}님이 공유 사서함 키를 교체했습니다",
-    fam_org_activity_group_member_added:
-      "{{actor}}님이 {{target}}님을 그룹에 추가했습니다",
-    fam_org_activity_group_member_added_generic:
-      "{{actor}}님이 그룹에 구성원을 추가했습니다",
-    fam_org_activity_group_member_removed:
-      "{{actor}}님이 {{target}}님을 그룹에서 제외했습니다",
-    fam_org_activity_group_member_removed_generic:
-      "{{actor}}님이 그룹에서 구성원을 제외했습니다",
-    fam_org_activity_consent_request_created:
-      "{{actor}}님이 동의를 요청했습니다",
-    fam_org_activity_consent_declined: "{{actor}}님이 동의 요청을 거절했습니다",
-    fam_org_activity_consent_all_accepted: "모두가 동의 요청을 수락했습니다",
-    color_theme_pink: "핑크",
-    color_theme_emerald: "에메랄드",
-    color_theme_black: "블랙",
-    sign_out_everywhere_success_other:
-      "다른 세션 {{count}}개에서 로그아웃했습니다",
-    deleted_emails_count_other: "메일 {{count}}개를 삭제했습니다",
-    external_account_count_other: "외부 계정 {{count}}개",
-    email_count_other: "메일 {{count}}개",
-    allowed_senders_count_other: "허용된 발신자 {{count}}명",
-    blocked_senders_count_other: "차단된 발신자 {{count}}명",
-    plan_domains_count_other: "도메인 {{count}}개",
-    forwarding_rules_count_other: "전달 규칙 {{count}}개",
-    export_complete_errors_other: "메시지 {{count}}개를 내보내지 못했습니다.",
-    export_complete_skipped_undecryptable_other:
-      "메시지 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
-    export_complete_skipped_attachments_other:
-      "첨부 파일 {{count}}개를 복호화하지 못해 이 보관 파일에서 제외했습니다.",
-    fam_consent_body_other:
-      "이 변경은 모든 가족 구성원의 데이터에 영향을 줍니다. 구성원 {{count}}명에게 동의 요청이 전송됩니다. 모든 구성원이 수락해야 변경이 적용됩니다.",
-    purge_confirm_message_other:
-      "{{email}}에서 가져온 메일 {{count}}개를 영구 삭제합니다. 이 작업은 취소할 수 없습니다.",
+    alias_tab_aliases: "별칭",
+    alias_tab_domains: "도메인",
+    alias_tab_directories: "디렉터리",
+    alias_tab_ghost: "고스트 별칭",
+    alias_tab_sending: "보내기",
+    sending_blocks_title: "보내기",
+    sending_blocks_description:
+      "메일을 보낼 수 있는 주소를 선택하세요. 주소의 보내기를 끄더라도 메일은 계속 받을 수 있습니다.",
+    sending_blocks_search_placeholder: "주소 검색",
+    sending_blocks_empty: "아직 별칭이나 도메인 주소가 없습니다.",
+    sending_blocks_sending_allowed: "보내기 허용됨",
+    sending_blocks_toggle_label: "{{ email }}에서 보내기 허용",
+    sending_blocks_update_failed:
+      "이 주소의 보내기 설정을 업데이트하지 못했습니다. 다시 시도하세요.",
+    sending_blocks_primary_label: "기본 주소",
+    sending_blocks_primary_always_enabled:
+      "기본 주소에서는 항상 보내기가 활성화되어 있습니다.",
+    sending_blocks_all_disabled:
+      "모든 주소에서 보내기가 꺼져 있어 메일을 보낼 수 없습니다. 메일을 보내려면 하나 이상의 주소에서 보내기를 켜세요.",
+    alias_tab_preferences: "환경설정",
+    alias_search_placeholder: "별칭 검색...",
+    alias_filter_all: "전체",
+    alias_filter_enabled: "사용 설정됨",
+    alias_filter_disabled: "사용 중지됨",
+    alias_bulk_edit: "일괄 편집",
+    alias_bulk_selected: "{{count}}개 선택됨",
+    alias_bulk_enable: "사용 설정",
+    alias_bulk_disable: "사용 중지",
+    alias_bulk_delete: "삭제",
+    alias_bulk_select_all: "전체 선택",
+    alias_format_words: "단어",
+    alias_format_uuid: "UUID",
+    alias_directory_separator: "구분자",
+    alias_export_csv: "CSV 내보내기",
+    alias_export_title: "별칭 내보내기",
+    alias_export_description:
+      "포함할 항목을 선택하세요. 파일은 브라우저에서 생성되며 서버로 전송되지 않습니다.",
+    alias_export_format_csv: "CSV(스프레드시트)",
+    alias_export_format_json: "JSON",
+    alias_export_confirm_description: "다운로드할 내용을 확인하세요.",
+    alias_export_source_aliases: "별칭",
+    alias_export_source_domain_addresses: "사용자 도메인 주소",
+    alias_export_source_directories: "디렉터리",
+    alias_export_source_ghost: "고스트 별칭",
+    alias_export_source_count: "{{count}}개 항목",
+    alias_export_choose_columns: "열 선택({{count}}개 선택됨)",
+    alias_export_hide_columns: "열 숨기기",
+    alias_export_format_label: "파일 형식",
+    alias_export_column_address: "주소",
+    alias_export_column_display_name: "표시 이름",
+    alias_export_column_note: "메모",
+    alias_export_column_websites: "웹사이트",
+    alias_export_column_enabled: "사용",
+    alias_export_column_created_at: "생성일",
+    alias_export_column_directory: "디렉터리",
+    alias_export_column_domain: "도메인",
+    alias_export_column_auto_create: "자동 생성",
+    alias_export_column_color: "색상",
+    alias_export_column_expires_at: "만료일",
+    alias_export_warning_title: "이 파일은 암호화되지 않았습니다",
+    alias_export_warning_body:
+      "파일을 여는 사람은 모든 별칭, 메모, 웹사이트를 읽을 수 있습니다. 비밀번호 관리자나 암호화된 드라이브에 보관하세요.",
+    alias_export_summary: "{{files}}에 걸쳐 항목 {{count}}개.",
     alias_export_summary_other: "{{files}}에 걸쳐 항목 {{count}}개.",
+    alias_export_summary_one: "{{files}}에 걸쳐 항목 {{count}}개.",
+    alias_export_download: "다운로드",
+    alias_export_incomplete:
+      "별칭 {{total}}개 중 {{loaded}}개만 불러왔습니다. 별칭을 다시 불러온 뒤 시도하세요.",
+    alias_export_undecryptable:
+      "별칭 {{count}}개를 복호화하지 못해 포함되지 않았습니다.",
+    alias_export_undecryptable_ghost:
+      "고스트 별칭 {{count}}개를 복호화하지 못해 포함되지 않았습니다.",
+    alias_export_load_failed:
+      "디렉터리 또는 고스트 별칭을 불러오지 못했습니다.",
+    alias_export_failed:
+      "내보내기에 실패했습니다. 아무것도 다운로드되지 않았습니다.",
+    alias_import_csv: "별칭 가져오기",
+    alias_import_progress: "{{total}}개 중 {{current}}개 가져오는 중...",
+    alias_import_done: "별칭 {{count}}개를 가져왔습니다.",
+    alias_import_skipped: "{{skipped}}개 건너뜀 (지원되지 않는 도메인).",
+    alias_import_title: "별칭 가져오기",
+    alias_import_drop_hint:
+      "CSV, 텍스트 목록 또는 JSON 내보내기 파일을 여기에 놓거나 파일을 선택하세요",
+    alias_import_choose_file: "파일 선택",
+    alias_import_preview_title: "미리보기",
+    alias_import_will_import: "가져올 항목",
+    alias_import_already_exists: "이미 존재함",
+    alias_import_unsupported_domain: "지원되지 않는 도메인",
+    alias_import_skip_existing: "기존 항목 건너뛰기",
+    alias_import_update_existing: "사용 중지된 경우 다시 사용 설정",
+    alias_import_confirm: "별칭 {{count}}개 가져오기",
+    alias_import_summary_created: "{{count}}개 가져옴",
+    alias_import_summary_re_enabled: "{{count}}개 다시 사용 설정됨",
+    alias_import_summary_skipped: "{{count}}개 이미 존재함",
+    alias_import_summary_invalid: "{{count}}개 유효하지 않음",
+    alias_import_summary_unselected: "{{count}}개 선택 안 됨",
+    alias_import_summary_failed: "{{count}}개 실패",
+    alias_import_failed_hint:
+      "주소가 이미 사용 중이거나(다른 Aster Mail 계정 포함), 이전에 사용된 적이 있거나, 요금제의 별칭 한도에 도달한 경우에는 가져올 수 없습니다.",
+    alias_import_error_no_aliases:
+      "이 파일에서 가져올 수 있는 별칭을 찾을 수 없습니다.",
+    alias_import_protonpass_encrypted_error:
+      "이 Proton Pass 내보내기는 암호화되어 있습니다. Proton Pass에서 '암호화 없이 내보내기'를 사용한 후 다시 가져오세요.",
+    alias_import_target_domain: "가져올 대상",
+    alias_import_invalid: "유효하지 않음",
+    alias_import_col_address: "주소",
+    alias_import_col_status: "상태",
+    alias_pref_section: "환경설정",
+    alias_pref_default_domain: "기본 도메인",
+    alias_pref_default_domain_desc: "새 별칭을 만들 때 사용되는 도메인입니다.",
+    alias_pref_sender_format: "발신자 표시 형식",
+    alias_pref_sender_format_desc:
+      "메일이 별칭으로 전달될 때 발신자 이름이 표시되는 방식입니다.",
+    alias_pref_sender_format_info:
+      "전달된 이메일에서 발신자 이름이 표시되는 방식입니다.",
+    alias_pref_sender_via: "이름 via 이메일",
+    alias_pref_sender_at: "이름 - 이메일 at 도메인",
+    alias_pref_readable_reverse: "역방향 별칭에 발신자 포함",
+    alias_pref_readable_reverse_desc:
+      "새 역방향 별칭은 발신자의 주소를 사용하므로 누가 이메일을 보내는지 한눈에 알 수 있습니다.",
+    alias_pref_readable_reverse_info:
+      "켜면 역방향 별칭 주소에 발신자의 이메일이 포함되어 누가 보냈는지 한눈에 알 수 있습니다.",
+    alias_pref_always_expand: "항상 별칭 세부 정보 표시",
+    alias_pref_always_expand_desc:
+      "톱니바퀴 아이콘 뒤에 숨기는 대신 전체 별칭 설정 패널을 기본으로 표시합니다.",
+    alias_pref_always_expand_info:
+      "각 별칭의 전체 설정 패널을 톱니바퀴 아이콘 뒤에 숨기지 않고 자동으로 표시합니다.",
+    alias_pref_unsubscribe_action: "수신 거부 버튼 동작",
+    alias_pref_unsubscribe_action_desc:
+      "전달된 이메일에서 수신 거부 버튼을 클릭할 때 발생하는 동작입니다.",
+    alias_pref_unsubscribe_action_info:
+      "전달된 이메일에서 구독 취소 버튼을 클릭할 때 일어나는 동작입니다.",
+    alias_pref_unsubscribe_preserve: "원래 정책 사용",
+    alias_pref_unsubscribe_disable_alias: "별칭 사용 중지",
+    alias_pref_unsubscribe_block_contact: "발신자 차단",
+    alias_pref_disabled_response: "차단된 메일에 대한 응답",
+    alias_pref_disabled_response_desc:
+      "메일이 자동으로 삭제될 때 발신자에게 표시되는 내용입니다.",
+    alias_pref_disabled_response_info:
+      "발신자가 비활성화된 별칭이나 차단된 연락처에 메일을 보낼 때 보게 되는 내용입니다.",
+    alias_pref_disabled_ignore: "조용히 무시",
+    alias_pref_disabled_reject: "거부 (반송)",
+    alias_pref_delete_action: "별칭을 삭제할 때",
+    alias_pref_delete_action_desc:
+      "삭제된 별칭을 휴지통으로 보낼지(30일간 복구 가능) 즉시 삭제할지 선택하세요.",
+    alias_pref_delete_action_info:
+      "휴지통으로 이동하면 삭제된 별칭을 30일간 복구할 수 있습니다. 즉시 삭제하면 영구히 제거됩니다.",
+    alias_pref_delete_trash: "휴지통으로 이동",
+    alias_pref_delete_immediate: "즉시 삭제",
+    alias_activity_title: "활동 (지난 14일)",
+    alias_activity_received: "{{count}}건 수신",
+    alias_activity_forwarded: "{{count}}건 전달",
+    alias_activity_blocked: "{{count}}건 차단",
+    alias_activity_empty: "아직 활동 없음",
+    alias_transfer: "별칭 이전",
+    alias_transfer_title: "별칭 이전",
+    alias_transfer_warning: "이전하면 이 별칭에 더 이상 접근할 수 없습니다.",
+    alias_transfer_recipient_label: "받는 사람 이메일",
+    alias_transfer_recipient_placeholder: "user@astermail.org",
+    alias_transfer_confirm: "이전",
+    alias_transfer_success: "별칭이 성공적으로 이전되었습니다.",
+    low_network_mode_section_title: "성능",
+    low_network_mode_label: "저속 네트워크 모드",
+    low_network_mode_description:
+      "프로필 사진, 파비콘, 외부 이미지, 이메일 미리 불러오기를 건너뜁니다. 모든 이메일이 일반 텍스트로 표시됩니다. 느리거나 데이터 제한이 있는 연결에서 유용합니다.",
+    low_network_mode_active_banner: "저속 네트워크 모드 활성화됨",
+    info_low_network_mode_title: "저속 네트워크 모드는 무엇을 하나요?",
+    info_low_network_mode_description:
+      "느리거나 데이터 제한이 있는 연결에서 Aster를 사용할 수 있도록 모든 비필수 네트워크 요청을 차단합니다. 프로필 사진, 발신자 로고, 도메인 파비콘, 이메일 내 외부 이미지, 이메일 미리 불러오기, 사용자 지정 글꼴, 첨부 파일 미리보기, 알림 소리를 비활성화합니다. 모든 이메일이 일반 텍스트로 렌더링됩니다. 이메일 스레드는 메시지 4개로 제한됩니다. 2G 또는 데이터 절약 연결에서 자동으로 활성화됩니다. URL에 ?low_bandwidth=1을 사용하여 활성화할 수도 있습니다.",
+    app_lock_attempts_remaining_one: "{{count}}회 남음",
     app_lock_attempts_remaining_other: "{{count}}회 남음",
     vacation_reply_count: "답장 {{count}}개를 보냈습니다",
+    vacation_n_replies_sent_one: "답장 {{count}}개를 보냈습니다",
     vacation_n_replies_sent_other: "답장 {{count}}개를 보냈습니다",
     dev_databases_count: "데이터베이스 {{count}}개",
+    fam_org_activity_events_one: "이벤트 {{count}}개",
     fam_org_activity_events_other: "이벤트 {{count}}개",
+    family_activity_events_one: "이벤트 {{count}}개",
     family_activity_events_other: "이벤트 {{count}}개",
+    fam_org_2fa_banner_one:
+      "구성원 {{count}}명이 2단계 인증을 사용하지 않습니다",
     fam_org_2fa_banner_other:
+      "구성원 {{count}}명이 2단계 인증을 사용하지 않습니다",
+    family_security_warning_2fa_one:
       "구성원 {{count}}명이 2단계 인증을 사용하지 않습니다",
     family_security_warning_2fa_other:
       "구성원 {{count}}명이 2단계 인증을 사용하지 않습니다",
+    fam_org_sec_session_count_one: "활성 세션 {{count}}개",
     fam_org_sec_session_count_other: "활성 세션 {{count}}개",
+    fam_org_stat_seats_available_one: "사용 가능한 좌석 {{count}}개",
     fam_org_stat_seats_available_other: "사용 가능한 좌석 {{count}}개",
+    fam_org_members_count_one:
+      "좌석 {{max}}개 중 {{used}}개 사용 중 · 사용 가능 {{count}}개",
     fam_org_members_count_other:
       "좌석 {{max}}개 중 {{used}}개 사용 중 · 사용 가능 {{count}}개",
-    account_enabled_tooltip: "이 계정은 동기화되고 있습니다.",
-    account_pause_tooltip: "동기화 일시 정지",
-    account_paused_tooltip: "이 계정의 동기화가 일시 정지되었습니다.",
-    category_info_newsletters: "구독 중인 소식과 메일링 리스트입니다.",
-    category_info_transactions:
-      "스토어와 서비스에서 온 주문, 결제, 영수증입니다.",
-    gmail_app_password_notice:
-      "이 제공업체는 앱 비밀번호를 요구합니다. 일반 계정 비밀번호는 사용할 수 없습니다.",
-    gmail_sync_intro:
-      "Aster는 보관처리된 메일, 보낸 메일, 라벨을 포함한 모든 메일을 가져옵니다. 연결하려면 앱 비밀번호를 만들어 Aster에 붙여 넣습니다.",
-    gmail_sync_note_unavailable:
-      "앱 비밀번호가 보이지 않으면 2단계 인증을 켠 후 다시 확인하세요. 보안 키만 사용하는 계정, 고급 보호 프로그램에 등록된 계정, 일부 직장 또는 학교 계정에서는 앱 비밀번호를 사용할 수 없습니다.",
-    gmail_sync_setup_button: "단계 보기",
-    gmail_sync_step_1: "2단계 인증이 꺼져 있으면 계정에서 켭니다.",
-    gmail_sync_step_2: "앱 비밀번호를 만들어 복사합니다.",
-    gmail_wizard_app_password_error_body:
-      "일반 계정 비밀번호는 여기서 작동하지 않습니다. 2단계 인증을 켜고 앱 비밀번호를 만든 다음 위에 붙여넣으세요.",
-    gmail_wizard_app_password_error_title: "이 비밀번호는 사용할 수 없습니다",
-    gmail_wizard_step_1_body:
-      "앱 비밀번호를 만들려면 계정에서 2단계 인증이 켜져 있어야 합니다. 이미 켜져 있으면 다음 단계로 이동합니다.",
-    gmail_wizard_step_1_title: "2단계 인증을 켭니다",
-    gmail_wizard_step_2_body:
-      "'앱 비밀번호' 페이지에서 Aster 같은 이름을 입력하고 '만들기'를 클릭합니다. 표시되는 16자리 비밀번호는 한 번만 표시되므로 복사해 둡니다.",
-    gmail_wizard_step_4_body: "앱 비밀번호를 만든 계정의 주소를 사용합니다.",
-    gmail_wizard_step_3_labels_action: "라벨 설정 열기",
-    gmail_wizard_step_3_imap_action: "IMAP 설정 열기",
-    gmail_wizard_step_5_title: "앱 비밀번호를 붙여 넣습니다",
-    gmail_wizard_step_5_body:
-      "앱 비밀번호를 아래에 붙여 넣습니다. 공백은 있어도 없어도 됩니다. Aster는 비밀번호를 암호화해 저장하고 이 메일함을 동기화할 때만 사용합니다.",
-    gmail_wizard_import_note:
-      "Aster는 보관처리된 메일, 보낸 메일, 라벨을 포함한 모든 메일을 가져옵니다. 메일함이 크면 며칠이 걸릴 수 있으며, 그동안에도 Aster를 계속 사용할 수 있습니다.",
-    gmail_wizard_title: "메일함 연결하기",
-    last_sync_tooltip: "이 계정을 마지막으로 동기화한 시간",
-    protocol_desc_imap: "폴더를 동기화하고 모든 기기를 최신 상태로 유지합니다.",
-    protocol_desc_pop3:
-      "메일을 한 번만 내려받고 이후에는 아무것도 동기화하지 않습니다.",
-    protocol_tooltip_imap:
-      "IMAP은 메일을 서버에 보관하고 모든 변경 사항을 모든 기기에 동기화합니다.",
-    protocol_tooltip_jmap:
-      "JMAP은 아직 지원하는 제공업체가 적은 최신 동기화 프로토콜입니다.",
-    protocol_tooltip_pop3:
-      "POP3는 메일을 기기 한 대로 내려받고 변경 사항을 되돌려 보내지 않습니다.",
-    show_side_panel_description:
-      "연락처와 다른 빠른 도구를 메일 옆 패널에 표시합니다.",
+    feedback_support_notice:
+      "이 양식은 피드백, 아이디어, 버그 신고용입니다. 질문이 있거나 계정 관련 도움이 필요하면 대신 지원팀({{ email }})으로 이메일을 보내세요.",
   },
   mail: {
     image_size_prompt_title: "이 메시지의 이미지 크기를 줄일까요?",
@@ -8306,16 +8632,6 @@ export const ko = {
     alias_direction_received: "받은 이메일",
     alias_direction_sent: "보낸 이메일",
     alias_sent_indexing: "이전에 보낸 이메일을 아직 색인하고 있습니다.",
-    bulk_archive_title_one: "메일 1개를 보관할까요?",
-    bulk_delete_title_one: "메일 1개를 완전히 삭제할까요?",
-    bulk_spam_title_one: "메일 1개를 스팸으로 신고할까요?",
-    bulk_trash_title_one: "메일 1개를 휴지통으로 옮길까요?",
-    more_folders_count_one: "폴더 {{count}}개 더",
-    move_n_conversations_one: "{{count}}개 대화 이동",
-    param_removed_from_n_links_one:
-      "링크 {{count}}개에서 {{param}}을(를) 제거했습니다",
-    sender_rule_confirm: "규칙 만들기",
-    sender_rule_name: "{{sender}}을(를) {{category}}(으)로",
     sender_identity_rotated:
       "이 발신자의 암호화 ID가 마지막으로 메시지를 주고받은 이후 변경되었습니다. 예상하지 못한 변경이라면 다른 방법으로 상대방에게 확인하세요.",
     sender_identity_downgraded:
@@ -8327,51 +8643,6 @@ export const ko = {
     recipient_identity_untrusted:
       "{{email}}의 암호화 키가 변경되었으며 새 키를 확인할 수 없습니다. 이 주소로 보내려면 다른 방법으로 상대방에게 변경 사항을 확인한 다음 새 키 신뢰를 선택하세요.",
     trust_new_key: "새 키 신뢰",
-    load_all_thread_messages: "모든 메시지 불러오기",
-    move_to_category: "카테고리로 이동",
-    menu_applies_to_selection: "선택한 {count}개에 적용",
-    menu_applies_to_all: "전체 {count}개 메일에 적용",
-    moved_to_category: "카테고리로 이동됨",
-    drop_to_move_here: "여기에 놓아 이동",
-    tab_new_count: "신규",
-    tab_unread_count: "읽지 않음 {{count}}개",
-    tab_counting_unread: "읽지 않은 메일 계산 중",
-    category_empty_primary_title: "받은편지함에 아무것도 없습니다",
-    category_empty_primary_desc: "개인 메시지와 대화가 여기에 표시됩니다.",
-    category_empty_promotions_title: "할인 없음",
-    category_empty_promotions_desc:
-      "할인 및 마케팅 이메일이 나머지 메일과 분리되어 여기에 표시됩니다.",
-    category_empty_social_title: "소셜 업데이트 없음",
-    category_empty_social_desc:
-      "소셜 네트워크와 커뮤니티의 메시지가 여기에 표시됩니다.",
-    category_empty_updates_title: "알림 없음",
-    category_empty_updates_desc: "영수증, 확인, 청구서가 여기에 표시됩니다.",
-    category_empty_forums_title: "토론 없음",
-    category_empty_forums_desc:
-      "메일링 리스트와 토론 그룹의 메시지가 여기에 표시됩니다.",
-    category_empty_finance_title: "금융 메일 없음",
-    category_empty_finance_desc:
-      "은행 및 금융 서비스의 명세서, 청구서, 알림이 여기에 표시됩니다.",
-    category_empty_travel_title: "여행 메일 없음",
-    category_empty_travel_desc: "예약, 일정, 확인 메일이 여기에 표시됩니다.",
-    category_empty_shopping_title: "쇼핑 메일 없음",
-    category_empty_shopping_desc:
-      "주문 확인 및 배송 업데이트가 여기에 표시됩니다.",
-    category_empty_newsletters_title: "뉴스레터 없음",
-    category_empty_newsletters_desc:
-      "구독한 뉴스레터와 메일링 리스트가 여기에 표시됩니다.",
-    category_empty_transactions_title: "구매 내역 없음",
-    category_empty_transactions_desc:
-      "상점과 서비스에서 온 주문, 결제, 영수증이 여기에 표시됩니다.",
-    category_empty_custom_desc:
-      "이 카테고리의 규칙과 일치하는 메일이 여기에 표시됩니다.",
-    block_sender_on_alias: "별칭에서 발신자 차단",
-    block_sender_on_alias_success:
-      "{{alias}}에서 {{sender}}을(를) 차단했습니다",
-    block_sender_on_alias_failed:
-      "발신자를 차단할 수 없습니다. 다시 시도하세요.",
-    block_sender_on_alias_tooltip:
-      "이 발신자가 {{alias}}에 도달하지 못하도록 차단",
     encrypted_message_unavailable:
       "이 메시지를 복호화할 수 없었습니다. 발신자가 오래된 키를 사용했을 수 있습니다.",
     pgp_password_protected_title: "비밀번호로 보호된 메일",
@@ -8382,12 +8653,18 @@ export const ko = {
     pgp_password_decrypting: "복호화 중...",
     pgp_password_incorrect:
       "비밀번호가 일치하지 않습니다. 보낸 사람에게 확인한 뒤 다시 시도하세요.",
+    all_on_page_selected:
+      "이 페이지의 모든 {{ count }}개 대화가 선택되었습니다.",
+    select_all_in_folder: "{{ folder }}의 모든 {{ count }}개 대화 선택",
+    all_in_folder_selected: "모든 {{ count }}개 대화가 선택되었습니다.",
     inbox: "받은 편지함",
     sent: "보낸 편지함",
     drafts: "임시 보관함",
     starred: "별표 표시",
     archive: "보관함",
     archive_action: "보관",
+    archive_conversation_count: "대화 보관({{count}}개)",
+    move_conversation_to_trash_count: "대화를 휴지통으로 이동({{count}}개)",
     spam: "스팸",
     trash: "휴지통",
     scheduled: "예약됨",
@@ -8403,10 +8680,18 @@ export const ko = {
     all: "전체",
     reply: "답장",
     reply_all: "전체 답장",
+    forward: "전달",
     react: "반응하기",
     you_reacted_with: "{{emoji}} 반응을 남겼습니다",
     reacted_with: "{{name}}님이 {{emoji}} 반응을 남겼습니다",
-    forward: "전달",
+    reply_subject_prefix: "Re:",
+    reply_from_mismatch_title: "다른 주소로 답장할까요?",
+    reply_from_mismatch_message:
+      "이 이메일은 {{ received }}에서 수신했지만 답장은 {{ selected }}에서 전송됩니다. 다른 주소로 답장하면 해당 주소가 발신자에게 노출되거나 답장이 거부될 수 있습니다.",
+    reply_from_mismatch_use_received: "수신 주소 사용",
+    reply_from_mismatch_send_anyway: "그대로 보내기",
+    forward_subject_prefix: "Fwd:",
+    reply_quote_header: "{{date}}, {{name}} 작성:",
     to: "받는 사람",
     cc: "참조",
     bcc: "숨은 참조",
@@ -8414,6 +8699,20 @@ export const ko = {
     from: "보낸 사람",
     date: "날짜",
     attachments: "첨부 파일",
+    attachment_chips_more: "+{{count}}개 더",
+    page_of_total: "{{total}} 중 {{current}} 페이지",
+    total_pages_label: "{{count}} 페이지",
+    loading_preview: "미리보기 로드 중…",
+    preview_failed: "미리보기가 불러와지지 않았습니다. 이메일을 열면 보입니다.",
+    pdf_preview_failed:
+      "이 PDF는 여기에 표시할 수 없습니다. 열려면 다운로드하세요.",
+    pdf_password_title: "이 PDF는 암호로 보호되어 있습니다",
+    pdf_password_description:
+      "이 PDF를 보려면 암호를 입력하세요. 암호는 이 기기에만 남습니다.",
+    pdf_password_label: "PDF 암호",
+    pdf_password_incorrect: "암호가 올바르지 않습니다. 다시 시도하세요.",
+    pdf_password_submit: "열기",
+    pdf_password_protected: "암호 보호됨",
     translation_offer: "이 메시지는 {{language}}입니다.",
     translation_translate: "번역",
     translation_offer_download:
@@ -8426,7 +8725,15 @@ export const ko = {
     translation_show_translation: "번역 보기",
     translation_showing_original: "원본 메시지를 표시하고 있습니다.",
     translation_unavailable: "이 메시지를 번역할 수 없습니다.",
-
+    translation_unsupported: "{{language}}은(는) 아직 지원하지 않습니다.",
+    translation_unsupported_info_title: "번역되지 않은 이유",
+    translation_unsupported_info_body:
+      "번역은 전적으로 기기에서 이뤄지므로 Aster가 제공하는 언어 팩에서만 작동합니다. {{language}} 팩은 아직 없으며, 서버로 전송된 내용도 없습니다.",
+    translation_unsupported_info_body_list:
+      "번역은 전적으로 기기에서 이뤄지므로 Aster가 제공하는 언어 팩에서만 작동합니다. {{language}} 팩은 아직 없습니다. 지금 사용할 수 있는 언어: {{languages}}. 서버로 전송된 내용은 없습니다.",
+    translation_unavailable_info_title: "번역되지 않은 이유",
+    translation_unavailable_info_body:
+      "기기 내 번역기가 이 메일을 끝까지 처리하지 못했습니다. 보통은 언어 팩을 아직 내려받는 중이거나, 메일에 여러 언어가 섞여 있거나, 대부분 이름과 숫자, 링크로 이뤄진 경우입니다. 서버로 전송된 내용은 없습니다.",
     no_subject: "(제목 없음)",
     no_messages: "메시지 없음",
     unread: "읽지 않음",
@@ -8434,6 +8741,9 @@ export const ko = {
     mark_as_unread: "읽지 않음으로 표시",
     find_emails_from: "{{sender}}의 이메일 찾기",
     move_to: "이동",
+    move_n_conversations: "{{ count }}개 대화 이동",
+    move_n_conversations_one: "{{count}}개 대화 이동",
+    move_n_conversations_other: "{{count}}개 대화 이동",
     label: "라벨",
     send: "보내기",
     discard: "버리기",
@@ -8449,6 +8759,7 @@ export const ko = {
     sending_in: "전송까지",
     press_to_undo: "취소하려면",
     tap_undo_to_cancel: "취소하려면 실행 취소 버튼을 탭하세요",
+    view_message: "메시지 보기",
     cancel_sending: "이메일 전송 취소",
     send_immediately: "이메일 즉시 전송",
     new_message: "새 메시지",
@@ -8474,6 +8785,10 @@ export const ko = {
     show_plain_text: "일반 텍스트로 보기",
     show_original: "원본 보기",
     share: "공유",
+    download_file_named: "{{filename}} 다운로드",
+    to_recipients_prefix: "{{ recipients }}에게",
+    received_on_prefix: "{{ address }}(으)로 수신",
+    received_via_alias: "별칭 {{ address }}(으)로 전달됨",
     move_to_folder: "폴더로 이동",
     apply_label: "라벨 적용",
     select: "선택",
@@ -8503,8 +8818,28 @@ export const ko = {
     spam_reason_auth_hard_fail: "발신자를 인증할 수 없습니다",
     spam_reason_sender_marked_spam: "이 발신자를 스팸으로 표시했습니다",
     block_sender: "발신자 차단",
+    block_sender_spam_warning:
+      "지금부터 이 보낸 사람의 새 이메일은 곧바로 스팸으로 이동합니다. 차단 목록에서 차단을 해제할 수 있습니다.",
+    block_sender_confirm_message:
+      "{{email}}을(를) 차단하시겠습니까? 더 이상 이메일을 받지 않습니다.",
+    blocking: "차단 중...",
+    block: "차단",
     unblock_sender: "발신자 차단 해제",
     unsubscribe: "구독 취소",
+    load_all_thread_messages: "모든 메시지 불러오기",
+    load_external_content: "외부 콘텐츠 불러오기",
+    image: "이미지",
+    images: "이미지",
+    tracker: "추적기",
+    trackers: "추적기",
+    font: "글꼴",
+    fonts: "글꼴",
+    stylesheet: "스타일시트",
+    unsubscribe_title: "구독 취소",
+    unsubscribe_confirm_message: "이 메일링 리스트의 구독을 취소하시겠습니까?",
+    manual_unsubscribe_link: "수동 구독 취소 링크:",
+    max_composers_warning:
+      "작성기는 최대 세 개까지 동시에 열 수 있습니다. 하나를 닫으면 다른 작성기를 시작할 수 있습니다. 임시 저장 메일은 보관됩니다.",
     edit_draft: "임시 저장 편집",
     schedule: "예약",
     scheduling: "예약 중",
@@ -8523,6 +8858,9 @@ export const ko = {
     read_only: "읽은 것만",
     with_attachments: "첨부 파일 있음",
     filter: "필터",
+    sort_by: "정렬 기준",
+    newest_first: "최신순",
+    oldest_first: "오래된순",
     views: "보기",
     quick_actions: "빠른 작업",
     archive_all_read_emails: "읽은 이메일 모두 보관",
@@ -8550,6 +8888,14 @@ export const ko = {
     archive_subtitle:
       "받은 편지함을 깔끔하게 유지하기 위해 이메일을 보관하세요",
     trash_subtitle: "삭제된 이메일이 여기에 표시됩니다",
+    trash_auto_delete_notice:
+      "휴지통의 이메일은 {{ days }}일 후 자동으로 삭제됩니다.",
+    spam_auto_delete_notice:
+      "스팸의 이메일은 {{ days }}일 후 자동으로 삭제됩니다.",
+    trash_auto_delete_notice_family:
+      "휴지통의 항목은 {{ days }}일 후 자동으로 삭제됩니다(가족 관리자가 설정).",
+    spam_auto_delete_notice_family:
+      "스팸의 항목은 {{ days }}일 후 자동으로 삭제됩니다(가족 관리자가 설정).",
     compose_email: "이메일 작성",
     one_hour_option: "1시간",
     twenty_four_hours_option: "24시간",
@@ -8566,16 +8912,37 @@ export const ko = {
     empty_spam_button: "스팸 비우기",
     archived_label: "보관됨",
     write_reply: "답장을 작성하세요...",
-    trash_messages_confirmation:
-      "선택한 메시지는 휴지통으로 이동하며 거기에서 복원할 수 있습니다.",
     delete_messages_title: "메시지 삭제",
+    bulk_trash_title: "메일 {{count}}개를 휴지통으로 옮길까요?",
+    bulk_trash_title_one: "메일 1개를 휴지통으로 옮길까요?",
+    bulk_trash_title_other: "메일 {{count}}개를 휴지통으로 옮길까요?",
+    bulk_delete_title: "메일 {{count}}개를 완전히 삭제할까요?",
+    bulk_delete_title_one: "메일 1개를 완전히 삭제할까요?",
+    bulk_delete_title_other: "메일 {{count}}개를 완전히 삭제할까요?",
+    bulk_archive_title: "메일 {{count}}개를 보관할까요?",
+    bulk_archive_title_one: "메일 1개를 보관할까요?",
+    bulk_archive_title_other: "메일 {{count}}개를 보관할까요?",
+    bulk_spam_title: "메일 {{count}}개를 스팸으로 신고할까요?",
+    bulk_spam_title_one: "메일 1개를 스팸으로 신고할까요?",
+    bulk_spam_title_other: "메일 {{count}}개를 스팸으로 신고할까요?",
     delete_messages_confirmation:
       "선택한 메시지는 영구히 제거되며 되돌릴 수 없습니다.",
+    trash_messages_confirmation:
+      "선택한 메시지는 휴지통으로 이동하며 거기에서 복원할 수 있습니다.",
+    confirm_bulk_action_title: "일괄 작업 확인",
+    confirm_bulk_action_scope_description:
+      "{{scope}}에 있는 메일 {{count}}개 전체에 적용됩니다.",
     confirm_bulk_action_scope_description_one:
       "{{scope}}에 있는 메일 1개에 적용됩니다.",
+    confirm_bulk_action_scope_description_other:
+      "{{scope}}에 있는 메일 {{count}}개 전체에 적용됩니다.",
+    confirm_bulk_action_count_description:
+      "메일 {{count}}개 전체에 적용됩니다.",
     confirm_bulk_action_count_description_one: "메일 1개에 적용됩니다.",
+    confirm_bulk_action_count_description_other:
+      "메일 {{count}}개 전체에 적용됩니다.",
     remove_from_folder: "폴더에서 제거",
-    confirm_bulk_action_title: "일괄 작업 확인",
+    remove_label: "레이블 제거",
     bulk_action_index_not_ready:
       "이 탭은 아직 색인 중입니다. 잠시 후 다시 시도하세요.",
     bulk_action_index_building:
@@ -8583,8 +8950,6 @@ export const ko = {
     bulk_action_index_capped:
       "이 탭에는 한 번에 업데이트하기에 너무 많은 대화가 있습니다. 대화를 선택한 다음 다시 시도하세요.",
     archive_messages_confirmation: "선택한 메시지를 보관하시겠습니까?",
-    spam_email_sender_message:
-      "이 메시지는 현재 보기에 있는 같은 보낸사람의 다른 메시지와 함께 스팸으로 이동합니다. 이 보낸사람의 새 메시지도 스팸으로 들어갑니다.",
     mark_spam_title: "스팸으로 표시하시겠습니까?",
     mark_spam_confirmation: "선택한 메시지를 스팸으로 표시하시겠습니까?",
     archive_email_title: "이메일을 보관하시겠습니까?",
@@ -8624,12 +8989,18 @@ export const ko = {
     compose_total_size: "전체 크기",
     display_text_placeholder: "표시 텍스트",
     url_placeholder: "https://example.com",
+    insert_link_title: "링크 삽입",
+    add_link_to_selection: '"{{text}}"에 링크 추가',
+    url_label: "URL",
+    link_text_optional: "링크 텍스트 (선택사항)",
     schedule_send: "예약 전송",
     insert_template: "템플릿 삽입",
     insert_signature: "서명 삽입",
     no_signature: "서명 없음",
     self_destruct: "자동 삭제",
     self_destruct_after: "자동 삭제 시간",
+    self_destruct_tooltip:
+      "이 이메일은 타이머가 만료된 후 영구적으로 삭제됩니다",
     search_history: "검색 기록",
     search_error: "다시 시도하세요.",
     delete_draft_confirmation:
@@ -8657,9 +9028,14 @@ export const ko = {
     empty_spam_title: "스팸 없음",
     empty_spam_subtitle: "의심스러운 이메일이 여기에 걸립니다",
     empty_trash_title: "휴지통이 비어 있습니다",
+    empty_snoozed_title: "다시 알림 설정된 이메일 없음",
+    empty_snoozed_subtitle: "다시 알림 설정된 이메일이 여기에 표시됩니다",
     empty_folder_title: "이 폴더는 비어 있습니다",
     empty_folder_subtitle: "이메일을 여기로 이동하여 정리하세요",
     empty_tag_title: "이 라벨이 있는 이메일 없음",
+    empty_folder_named_title: "{{name}} 비어 있음",
+    empty_tag_named_title: "{{name}} 라벨이 있는 이메일 없음",
+    empty_alias_named_title: "{{name}}의 이메일 없음",
     empty_default_subtitle: "아직 표시할 내용이 없습니다",
     add_label: "라벨 추가",
     later_today_snooze: "오늘 나중에 (4시간)",
@@ -8670,6 +9046,49 @@ export const ko = {
     pick_date_time: "날짜 및 시간 선택",
     restore: "복원",
     move_to_inbox: "받은 편지함으로 이동",
+    menu_applies_to_selection: "선택한 {count}개에 적용",
+    menu_applies_to_all: "전체 {count}개 메일에 적용",
+    move_to_category: "카테고리로 이동",
+    moved_to_category: "카테고리로 이동됨",
+    sender_rule_offer:
+      "{{sender}}의 메일을 {{category}}(으)로 자주 옮기고 있습니다. 자동으로 처리할까요?",
+    sender_rule_confirm: "규칙 만들기",
+    sender_rule_created:
+      "이제 이 발신자의 새 메일은 {{category}}(으)로 들어옵니다.",
+    sender_rule_name: "{{sender}}을(를) {{category}}(으)로",
+    drop_to_move_here: "여기에 놓아 이동",
+    tab_new_count: "신규",
+    tab_unread_count: "읽지 않음 {{count}}개",
+    tab_counting_unread: "읽지 않은 메일 계산 중",
+    category_empty_primary_title: "받은편지함에 아무것도 없습니다",
+    category_empty_primary_desc: "개인 메시지와 대화가 여기에 표시됩니다.",
+    category_empty_promotions_title: "할인 없음",
+    category_empty_promotions_desc:
+      "할인 및 마케팅 이메일이 나머지 메일과 분리되어 여기에 표시됩니다.",
+    category_empty_social_title: "소셜 업데이트 없음",
+    category_empty_social_desc:
+      "소셜 네트워크와 커뮤니티의 메시지가 여기에 표시됩니다.",
+    category_empty_updates_title: "알림 없음",
+    category_empty_updates_desc: "영수증, 확인, 청구서가 여기에 표시됩니다.",
+    category_empty_forums_title: "토론 없음",
+    category_empty_forums_desc:
+      "메일링 리스트와 토론 그룹의 메시지가 여기에 표시됩니다.",
+    category_empty_finance_title: "금융 메일 없음",
+    category_empty_finance_desc:
+      "은행 및 금융 서비스의 명세서, 청구서, 알림이 여기에 표시됩니다.",
+    category_empty_travel_title: "여행 메일 없음",
+    category_empty_travel_desc: "예약, 일정, 확인 메일이 여기에 표시됩니다.",
+    category_empty_shopping_title: "쇼핑 메일 없음",
+    category_empty_shopping_desc:
+      "주문 확인 및 배송 업데이트가 여기에 표시됩니다.",
+    category_empty_newsletters_title: "뉴스레터 없음",
+    category_empty_newsletters_desc:
+      "구독한 뉴스레터와 메일링 리스트가 여기에 표시됩니다.",
+    category_empty_transactions_title: "구매 내역 없음",
+    category_empty_transactions_desc:
+      "상점과 서비스에서 온 주문, 결제, 영수증이 여기에 표시됩니다.",
+    category_empty_custom_desc:
+      "이 카테고리의 규칙과 일치하는 메일이 여기에 표시됩니다.",
     report_spam: "스팸 신고",
     clear_selection: "선택 해제",
     archive_email_question: "이메일을 보관하시겠습니까?",
@@ -8677,6 +9096,7 @@ export const ko = {
     archive_email_message: "이 이메일은 보관함으로 이동됩니다.",
     trash_email_message: "이 이메일은 휴지통으로 이동됩니다.",
     toggle_filters: "필터 전환",
+    advanced_search: "고급 검색",
     save_search: "이 검색 저장",
     clear_search_data: "검색 데이터 지우기",
     cancel_scheduled_email: "예약된 이메일 취소",
@@ -8749,7 +9169,6 @@ export const ko = {
     starred_emails_search: "별표 표시된 이메일",
     in_sent_folder: "보낸 편지함에",
     after_date_search: "날짜 이후",
-    search_exact_match: "정확히 일치",
     from_today_search: "오늘부터",
     exclude_sender: "발신자 제외",
     please_enter_name: "이름을 입력하세요",
@@ -8768,14 +9187,127 @@ export const ko = {
     search_in: "검색 대상",
     from_date: "시작 날짜",
     to_date: "종료 날짜",
+    search_scope_label: "검색 범위",
+    search_scope_all: "모든 메일",
+    search_from_placeholder: "보낸 사람...",
+    search_to_placeholder: "받는 사람...",
+    search_has_words: "포함하는 단어",
+    search_section_message: "메일",
+    search_section_filters: "필터",
+    search_does_not_have: "포함하지 않는 단어",
+    search_size_label: "크기",
+    search_size_op: "보다",
+    search_size_unit: "MB",
+    search_size_greater: "크다",
+    search_size_less: "작다",
+    search_date_within: "날짜 범위",
+    search_within_any: "언제든지",
+    search_within_1_day: "1일",
+    search_within_3_days: "3일",
+    search_within_1_week: "1주일",
+    search_within_2_weeks: "2주일",
+    search_within_1_month: "1개월",
+    search_within_3_months: "3개월",
+    search_within_6_months: "6개월",
+    search_within_1_year: "1년",
+    search_message_content: "메시지 내용 검색",
+    create_filter: "필터 만들기",
+    search_placeholder_hint: "검색어 입력...",
     no_results_found: "결과를 찾을 수 없습니다",
+    try_adjusting_filters: "필터를 조정하거나 다른 검색어로 검색해 보세요",
+    no_emails_match_query: '"{{query}}"와 일치하는 이메일이 없습니다',
+    showing_results_for: '"{{corrected}}" 검색 결과를 표시합니다',
+    search_instead_for: '대신 "{{original}}" 검색',
+    more_folders_count: "{{count}}개 폴더 더",
+    more_folders_count_one: "폴더 {{count}}개 더",
+    more_folders_count_other: "폴더 {{count}}개 더",
+    more_messages_count: "메시지 {{count}}개 더",
+    more_messages_count_one: "메시지 {{count}}개 더",
+    more_messages_count_other: "메시지 {{count}}개 더",
+    reply_to_name: "{{name}}님에게 답장",
+    reply_all_to_name: "{{name}}님 및 전체에게 답장",
+    forward_message_heading: "메시지 전달",
+    folder_item_count: "{{count}}개 항목",
+    folder_item_count_singular: "{{count}}개 항목",
     view_all_results: "“{{query}}”에 대한 모든 결과 보기",
     folders: "폴더",
     showing_results: "{{total}}개 중 {{shown}}개 결과 표시",
     indexing: "인덱싱",
+    indexing_messages: "메시지 인덱싱 중...",
+    message_download_status: "메시지 다운로드 상태: {{total}}개 중 {{done}}개",
+    message_download_count: "다운로드한 메시지: {{done}}개",
+    estimated_time_remaining: "예상 남은 시간: {{duration}}",
+    download_paused: "다운로드 일시중지됨",
+    pause_download_action: "일시중지",
+    resume_download_action: "재개",
+    searching_message_content: "메시지 내용 검색",
+    search_taking_too_long: "검색에 시간이 너무 오래 걸립니다",
+    search_refine_terms: "더 구체적인 검색어로 검색 범위를 좁혀 보세요.",
+    refine_your_search_action: "검색어 다듬기",
+    turn_off_indexing_action: "색인 생성 끄기",
+    search_message_content_help: "메시지 내용 검색",
+    search_message_content_help_body:
+      "메시지는 엔드투엔드 암호화되어 있으므로 본문을 검색하려면 먼저 이 기기에 다운로드하고 색인을 만들어야 합니다. 저장 공간을 많이 사용할 수 있습니다. 색인은 이 기기를 벗어나지 않으며 로그아웃하면 삭제됩니다.",
     active_filters: "활성 필터:",
     quick_filters: "빠른 필터:",
     larger_than_search: "5MB 이상",
+    op_search_by_sender: "발신자로 검색",
+    op_search_by_recipient: "수신자로 검색",
+    op_search_in_subject: "제목에서 검색",
+    op_has_attachments: "첨부 파일 있음",
+    op_has_pdf: "PDF 있음",
+    op_has_image: "이미지 있음",
+    op_has_document: "문서 있음",
+    op_has_spreadsheet: "스프레드시트 있음",
+    op_has_video: "동영상 있음",
+    op_has_audio: "오디오 있음",
+    op_has_archive: "압축 파일 있음",
+    op_unread_emails: "읽지 않은 이메일",
+    op_starred_emails: "별표 표시된 이메일",
+    op_read_emails: "읽은 이메일",
+    op_in_inbox: "받은 편지함",
+    op_in_sent: "보낸 편지함",
+    op_in_trash: "휴지통",
+    op_in_drafts: "임시 보관함",
+    chip_any_time: "모든 기간",
+    chip_older_than_week: "1주일 이전",
+    chip_older_than_month: "1개월 이전",
+    chip_older_than_six_months: "6개월 이전",
+    chip_older_than_year: "1년 이전",
+    chip_custom_range: "기간 지정",
+    chip_has_attachment: "첨부파일 있음",
+    chip_attachment_image: "이미지",
+    chip_attachment_document: "문서",
+    chip_attachment_pdf: "PDF",
+    chip_attachment_video: "동영상",
+    chip_is_unread: "읽지 않음",
+    chip_name_or_email: "이름 또는 이메일",
+    chip_no_people: "일치하는 사람이 없습니다",
+    chip_advanced_search: "고급 검색",
+    spam_trash_hidden_notice:
+      "스팸과 휴지통에 검색과 일치하는 메일이 있습니다.",
+    search_index_incomplete:
+      "이 기기에서 검색 색인의 일부를 읽지 못했으므로 이 결과에서 일부 메일이 빠졌을 수 있습니다.",
+    view_spam_trash_messages: "메일 보기",
+    search_scope_anywhere: "메일, 스팸, 휴지통",
+    op_in_anywhere: "스팸과 휴지통을 포함한 전체",
+    op_before_date: "날짜 이전",
+    op_after_date: "날짜 이후",
+    op_from_today: "오늘",
+    op_from_yesterday: "어제",
+    op_from_this_week: "이번 주",
+    op_from_last_week: "지난 주",
+    op_from_this_month: "이번 달",
+    op_from_last_month: "지난 달",
+    op_larger_than: "보다 크다",
+    op_smaller_than: "보다 작다",
+    op_size_range: "크기 범위",
+    op_search_filename: "파일 이름으로 검색",
+    op_search_by_label: "라벨로 검색",
+    op_search_by_folder: "폴더로 검색",
+    op_search_by_message_id: "메시지 ID로 검색",
+    op_exclude_sender: "발신자 제외",
+    op_without_attachments: "첨부 파일 없음",
     navigate: "이동",
     load_more_results: "더 많은 결과 로드 ({{remaining}}개 남음)",
     contacts: "연락처",
@@ -8783,6 +9315,8 @@ export const ko = {
     scheduled_send_failed:
       "이 메시지를 보내지 못했습니다. 새 보내기 시간을 선택해 다시 시도하세요.",
     spam_email_message: "이 이메일은 스팸 폴더로 이동됩니다.",
+    spam_email_sender_message:
+      "이 메시지는 현재 보기에 있는 같은 보낸사람의 다른 메시지와 함께 스팸으로 이동합니다. 이 보낸사람의 새 메시지도 스팸으로 들어갑니다.",
     delete_permanently_question: "영구 삭제하시겠습니까?",
     empty_spam_folder_question: "스팸 폴더를 비우시겠습니까?",
     empty_spam_description:
@@ -8855,6 +9389,16 @@ export const ko = {
     shipment_update: "배송 업데이트",
     track_package: "배송 추적",
     external_content_blocked: "외부 콘텐츠 차단됨 ({{message}})",
+    tracking_protection: "추적 방지",
+    spy_pixels_blocked: "스파이 픽셀 차단됨",
+    links_cleaned: "링크 정리됨",
+    email_is_clean: "이 이메일에는 추적기가 없습니다",
+    param_removed_from_n_links: "{{count}}개 링크에서 {{param}} 제거됨",
+    param_removed_from_n_links_other:
+      "링크 {{count}}개에서 {{param}}을(를) 제거했습니다",
+    param_removed_from_n_links_one:
+      "링크 {{count}}개에서 {{param}}을(를) 제거했습니다",
+    n_blocked: "{{count}}개 차단됨",
     message_deleted: "이 메시지는 삭제되었습니다",
     unknown_recipient: "(알 수 없는 수신자)",
     lines_count: "{{count}}줄",
@@ -8864,6 +9408,9 @@ export const ko = {
     unstar: "별표 해제",
     mark_unread: "읽지 않음으로 표시",
     mark_read: "읽음으로 표시",
+    official_sender: "Aster 공식 주소",
+    official_sender_desc:
+      "이 메시지는 Aster 공식 주소에서 발송되었습니다. Aster는 이메일로 비밀번호나 복구 문구를 요청하지 않습니다.",
     verified_sender: "인증된 발신자",
     verified_sender_desc:
       "이 이메일의 발신자가 {{domain}}을(를) 소유하고 있음을 확인했습니다.",
@@ -8927,198 +9474,6 @@ export const ko = {
     headers_raw: "원본",
     headers_view_label: "헤더 보기",
     copy_message_id: "메시지 ID 복사",
-    hide_source: "소스 숨기기",
-    view_dark_mode: "다크 모드로 보기",
-    exit_dark_mode: "다크 모드 종료",
-    view_all_dark_mode: "모두 다크 모드로 보기",
-    exit_all_dark_mode: "모두 다크 모드 종료",
-    sent_label: "보낸 편지함",
-    scheduled_label: "예약됨",
-    trashed_label: "삭제됨",
-    spam_label: "스팸",
-    attachment_chips_more: "+{{count}}개 더",
-    page_of_total: "{{total}} 중 {{current}} 페이지",
-    total_pages_label: "{{count}} 페이지",
-    loading_preview: "미리보기 로드 중…",
-    preview_failed: "미리보기가 불러와지지 않았습니다. 이메일을 열면 보입니다.",
-    pdf_preview_failed:
-      "이 PDF는 여기에 표시할 수 없습니다. 열려면 다운로드하세요.",
-    pdf_password_title: "이 PDF는 암호로 보호되어 있습니다",
-    pdf_password_description:
-      "이 PDF를 보려면 암호를 입력하세요. 암호는 이 기기에만 남습니다.",
-    pdf_password_label: "PDF 암호",
-    pdf_password_incorrect: "암호가 올바르지 않습니다. 다시 시도하세요.",
-    pdf_password_submit: "열기",
-    pdf_password_protected: "암호 보호됨",
-    move_n_conversations: "{{ count }}개 대화 이동",
-    move_n_conversations_other: "{{count}}개 대화 이동",
-    view_message: "메시지 보기",
-    block_sender_spam_warning:
-      "지금부터 이 보낸 사람의 새 이메일은 곧바로 스팸으로 이동합니다. 차단 목록에서 차단을 해제할 수 있습니다.",
-    block_sender_confirm_message:
-      "{{email}}을(를) 차단하시겠습니까? 더 이상 이메일을 받지 않습니다.",
-    blocking: "차단 중...",
-    block: "차단",
-    unsubscribe_title: "구독 취소",
-    unsubscribe_confirm_message: "이 메일링 리스트의 구독을 취소하시겠습니까?",
-    manual_unsubscribe_link: "수동 구독 취소 링크:",
-    max_composers_warning:
-      "작성기는 최대 세 개까지 동시에 열 수 있습니다. 하나를 닫으면 다른 작성기를 시작할 수 있습니다. 임시 저장 메일은 보관됩니다.",
-    self_destruct_tooltip:
-      "이 이메일은 타이머가 만료된 후 영구적으로 삭제됩니다",
-    empty_snoozed_title: "다시 알림 설정된 이메일 없음",
-    empty_snoozed_subtitle: "다시 알림 설정된 이메일이 여기에 표시됩니다",
-    all_on_page_selected:
-      "이 페이지의 모든 {{ count }}개 대화가 선택되었습니다.",
-    select_all_in_folder: "{{ folder }}의 모든 {{ count }}개 대화 선택",
-    all_in_folder_selected: "모든 {{ count }}개 대화가 선택되었습니다.",
-    reply_subject_prefix: "Re:",
-    reply_from_mismatch_title: "다른 주소로 답장할까요?",
-    reply_from_mismatch_message:
-      "이 이메일은 {{ received }}에서 수신했지만 답장은 {{ selected }}에서 전송됩니다. 다른 주소로 답장하면 해당 주소가 발신자에게 노출되거나 답장이 거부될 수 있습니다.",
-    reply_from_mismatch_use_received: "수신 주소 사용",
-    reply_from_mismatch_send_anyway: "그대로 보내기",
-    forward_subject_prefix: "Fwd:",
-    reply_quote_header: "{{date}}, {{name}} 작성:",
-    download_file_named: "{{filename}} 다운로드",
-    to_recipients_prefix: "{{ recipients }}에게",
-    received_on_prefix: "{{ address }}(으)로 수신",
-    received_via_alias: "별칭 {{ address }}(으)로 전달됨",
-    load_external_content: "외부 콘텐츠 불러오기",
-    image: "이미지",
-    images: "이미지",
-    tracker: "추적기",
-    trackers: "추적기",
-    font: "글꼴",
-    fonts: "글꼴",
-    stylesheet: "스타일시트",
-    trash_auto_delete_notice:
-      "휴지통의 이메일은 {{ days }}일 후 자동으로 삭제됩니다.",
-    spam_auto_delete_notice:
-      "스팸의 이메일은 {{ days }}일 후 자동으로 삭제됩니다.",
-    trash_auto_delete_notice_family:
-      "휴지통의 항목은 {{ days }}일 후 자동으로 삭제됩니다(가족 관리자가 설정).",
-    spam_auto_delete_notice_family:
-      "스팸의 항목은 {{ days }}일 후 자동으로 삭제됩니다(가족 관리자가 설정).",
-    insert_link_title: "링크 삽입",
-    add_link_to_selection: '"{{text}}"에 링크 추가',
-    url_label: "URL",
-    link_text_optional: "링크 텍스트 (선택사항)",
-    advanced_search: "고급 검색",
-    search_scope_label: "검색 범위",
-    search_scope_all: "모든 메일",
-    search_from_placeholder: "보낸 사람...",
-    search_to_placeholder: "받는 사람...",
-    search_has_words: "포함하는 단어",
-    search_section_message: "메일",
-    search_section_filters: "필터",
-    search_does_not_have: "포함하지 않는 단어",
-    search_size_label: "크기",
-    search_size_op: "보다",
-    search_size_unit: "MB",
-    search_size_greater: "크다",
-    search_size_less: "작다",
-    search_date_within: "날짜 범위",
-    search_within_any: "언제든지",
-    search_within_1_day: "1일",
-    search_within_3_days: "3일",
-    search_within_1_week: "1주일",
-    search_within_2_weeks: "2주일",
-    search_within_1_month: "1개월",
-    search_within_3_months: "3개월",
-    search_within_6_months: "6개월",
-    search_within_1_year: "1년",
-    search_message_content: "메시지 내용 검색",
-    create_filter: "필터 만들기",
-    search_placeholder_hint: "검색어 입력...",
-    try_adjusting_filters: "필터를 조정하거나 다른 검색어로 검색해 보세요",
-    no_emails_match_query: '"{{query}}"와 일치하는 이메일이 없습니다',
-    showing_results_for: '"{{corrected}}" 검색 결과를 표시합니다',
-    search_instead_for: '대신 "{{original}}" 검색',
-    more_folders_count: "{{count}}개 폴더 더",
-    folder_item_count: "{{count}}개 항목",
-    folder_item_count_singular: "{{count}}개 항목",
-    indexing_messages: "메시지 인덱싱 중...",
-    message_download_status: "메시지 다운로드 상태: {{total}}개 중 {{done}}개",
-    message_download_count: "다운로드한 메시지: {{done}}개",
-    estimated_time_remaining: "예상 남은 시간: {{duration}}",
-    download_paused: "다운로드 일시중지됨",
-    pause_download_action: "일시중지",
-    resume_download_action: "재개",
-    searching_message_content: "메시지 내용 검색",
-    search_taking_too_long: "검색에 시간이 너무 오래 걸립니다",
-    search_refine_terms: "더 구체적인 검색어로 검색 범위를 좁혀 보세요.",
-    refine_your_search_action: "검색어 다듬기",
-    turn_off_indexing_action: "색인 생성 끄기",
-    search_message_content_help: "메시지 내용 검색",
-    search_message_content_help_body:
-      "메시지는 엔드투엔드 암호화되어 있으므로 본문을 검색하려면 먼저 이 기기에 다운로드하고 색인을 만들어야 합니다. 저장 공간을 많이 사용할 수 있습니다. 색인은 이 기기를 벗어나지 않으며 로그아웃하면 삭제됩니다.",
-    op_search_by_sender: "발신자로 검색",
-    op_search_by_recipient: "수신자로 검색",
-    op_search_in_subject: "제목에서 검색",
-    op_has_attachments: "첨부 파일 있음",
-    op_has_pdf: "PDF 있음",
-    op_has_image: "이미지 있음",
-    op_has_document: "문서 있음",
-    op_has_spreadsheet: "스프레드시트 있음",
-    op_has_video: "동영상 있음",
-    op_has_audio: "오디오 있음",
-    op_has_archive: "압축 파일 있음",
-    op_unread_emails: "읽지 않은 이메일",
-    op_starred_emails: "별표 표시된 이메일",
-    op_read_emails: "읽은 이메일",
-    op_in_inbox: "받은 편지함",
-    op_in_sent: "보낸 편지함",
-    op_in_trash: "휴지통",
-    op_in_drafts: "임시 보관함",
-    chip_any_time: "모든 기간",
-    chip_older_than_week: "1주일 이전",
-    chip_older_than_month: "1개월 이전",
-    chip_older_than_six_months: "6개월 이전",
-    chip_older_than_year: "1년 이전",
-    chip_custom_range: "기간 지정",
-    chip_has_attachment: "첨부파일 있음",
-    chip_attachment_image: "이미지",
-    chip_attachment_document: "문서",
-    chip_attachment_pdf: "PDF",
-    chip_attachment_video: "동영상",
-    chip_is_unread: "읽지 않음",
-    chip_name_or_email: "이름 또는 이메일",
-    chip_no_people: "일치하는 사람이 없습니다",
-    chip_advanced_search: "고급 검색",
-    spam_trash_hidden_notice:
-      "스팸과 휴지통에 검색과 일치하는 메일이 있습니다.",
-    search_index_incomplete:
-      "이 기기에서 검색 색인의 일부를 읽지 못했으므로 이 결과에서 일부 메일이 빠졌을 수 있습니다.",
-    view_spam_trash_messages: "메일 보기",
-    search_scope_anywhere: "메일, 스팸, 휴지통",
-    op_in_anywhere: "스팸과 휴지통을 포함한 전체",
-    op_before_date: "날짜 이전",
-    op_after_date: "날짜 이후",
-    op_from_today: "오늘",
-    op_from_yesterday: "어제",
-    op_from_this_week: "이번 주",
-    op_from_last_week: "지난 주",
-    op_from_this_month: "이번 달",
-    op_from_last_month: "지난 달",
-    op_larger_than: "보다 크다",
-    op_smaller_than: "보다 작다",
-    op_size_range: "크기 범위",
-    op_search_filename: "파일 이름으로 검색",
-    op_search_by_label: "라벨로 검색",
-    op_search_by_folder: "폴더로 검색",
-    op_search_by_message_id: "메시지 ID로 검색",
-    op_exclude_sender: "발신자 제외",
-    op_without_attachments: "첨부 파일 없음",
-    tracking_protection: "추적 방지",
-    spy_pixels_blocked: "스파이 픽셀 차단됨",
-    links_cleaned: "링크 정리됨",
-    email_is_clean: "이 이메일에는 추적기가 없습니다",
-    param_removed_from_n_links: "{{count}}개 링크에서 {{param}} 제거됨",
-    n_blocked: "{{count}}개 차단됨",
-    official_sender: "Aster 공식 주소",
-    official_sender_desc:
-      "이 메시지는 Aster 공식 주소에서 발송되었습니다. Aster는 이메일로 비밀번호나 복구 문구를 요청하지 않습니다.",
     message_details: "메시지 세부 정보",
     message_headers: "메시지 헤더",
     message_id_label: "메시지 ID",
@@ -9136,7 +9491,17 @@ export const ko = {
     no_raw_headers: "원시 헤더를 사용할 수 없습니다",
     show_headers: "헤더 표시",
     hide_headers: "헤더 숨기기",
+    hide_source: "소스 숨기기",
+    view_dark_mode: "다크 모드로 보기",
+    exit_dark_mode: "다크 모드 종료",
+    view_all_dark_mode: "모두 다크 모드로 보기",
+    exit_all_dark_mode: "모두 다크 모드 종료",
+    sent_label: "보낸 편지함",
+    scheduled_label: "예약됨",
+    trashed_label: "삭제됨",
+    spam_label: "스팸",
     show_trimmed_content: "잘린 내용 표시",
+    search_exact_match: "정확히 일치",
     bounced: "반송됨",
     delivered: "전달됨",
     n_messages: "{{count}}개 메시지",
@@ -9176,65 +9541,68 @@ export const ko = {
     filter_larger: "보다 큼: {{ value }}",
     filter_smaller: "보다 작음: {{ value }}",
     filter_size: "크기: {{ value }}",
-    sort_by: "정렬 기준",
-    newest_first: "최신순",
-    oldest_first: "오래된순",
-    archive_conversation_count: "대화 보관({{count}}개)",
-    move_conversation_to_trash_count: "대화를 휴지통으로 이동({{count}}개)",
-    translation_unsupported: "{{language}}은(는) 아직 지원하지 않습니다.",
-    translation_unsupported_info_title: "번역되지 않은 이유",
-    translation_unavailable_info_title: "번역되지 않은 이유",
-    translation_unsupported_info_body:
-      "번역은 전적으로 기기에서 이뤄지므로 Aster가 제공하는 언어 팩에서만 작동합니다. {{language}} 팩은 아직 없으며, 서버로 전송된 내용도 없습니다.",
-    translation_unsupported_info_body_list:
-      "번역은 전적으로 기기에서 이뤄지므로 Aster가 제공하는 언어 팩에서만 작동합니다. {{language}} 팩은 아직 없습니다. 지금 사용할 수 있는 언어: {{languages}}. 서버로 전송된 내용은 없습니다.",
-    translation_unavailable_info_body:
-      "기기 내 번역기가 이 메일을 끝까지 처리하지 못했습니다. 보통은 언어 팩을 아직 내려받는 중이거나, 메일에 여러 언어가 섞여 있거나, 대부분 이름과 숫자, 링크로 이뤄진 경우입니다. 서버로 전송된 내용은 없습니다.",
-    more_folders_count_other: "폴더 {{count}}개 더",
-    more_messages_count: "메시지 {{count}}개 더",
-    more_messages_count_one: "메시지 {{count}}개 더",
-    more_messages_count_other: "메시지 {{count}}개 더",
-    reply_to_name: "{{name}}님에게 답장",
-    reply_all_to_name: "{{name}}님 및 전체에게 답장",
-    forward_message_heading: "메시지 전달",
-    param_removed_from_n_links_other:
-      "링크 {{count}}개에서 {{param}}을(를) 제거했습니다",
-    bulk_archive_title: "메일 {{count}}개를 보관할까요?",
-    bulk_archive_title_other: "메일 {{count}}개를 보관할까요?",
-    bulk_delete_title: "메일 {{count}}개를 완전히 삭제할까요?",
-    bulk_delete_title_other: "메일 {{count}}개를 완전히 삭제할까요?",
-    bulk_spam_title: "메일 {{count}}개를 스팸으로 신고할까요?",
-    bulk_spam_title_other: "메일 {{count}}개를 스팸으로 신고할까요?",
-    bulk_trash_title: "메일 {{count}}개를 휴지통으로 옮길까요?",
-    bulk_trash_title_other: "메일 {{count}}개를 휴지통으로 옮길까요?",
-    confirm_bulk_action_count_description:
-      "메일 {{count}}개 전체에 적용됩니다.",
-    confirm_bulk_action_count_description_other:
-      "메일 {{count}}개 전체에 적용됩니다.",
-    confirm_bulk_action_scope_description:
-      "{{scope}}에 있는 메일 {{count}}개 전체에 적용됩니다.",
-    confirm_bulk_action_scope_description_other:
-      "{{scope}}에 있는 메일 {{count}}개 전체에 적용됩니다.",
-    remove_label: "레이블 제거",
-    sender_rule_created:
-      "이제 이 발신자의 새 메일은 {{category}}(으)로 들어옵니다.",
-    sender_rule_offer:
-      "{{sender}}의 메일을 {{category}}(으)로 자주 옮기고 있습니다. 자동으로 처리할까요?",
+    block_sender_on_alias: "별칭에서 발신자 차단",
+    block_sender_on_alias_success:
+      "{{alias}}에서 {{sender}}을(를) 차단했습니다",
+    block_sender_on_alias_failed:
+      "발신자를 차단할 수 없습니다. 다시 시도하세요.",
+    block_sender_on_alias_tooltip:
+      "이 발신자가 {{alias}}에 도달하지 못하도록 차단",
   },
   auth: {
-    onboarding_address_label: "Aster 주소",
-    onboarding_address_subtitle: "주소를 선택하세요. 하나의 Aster 계정으로 모든 Aster 서비스를 이용할 수 있습니다.",
-    notifications_private_note: "받을 알림은 설정에서 언제든지 선택할 수 있습니다.",
-    turn_on_notifications: "알림 켜기",
-    password_requirements: "비밀번호 요구 사항",
+    storage_of_used: "{{total}} 중 {{used}} 사용",
     bring_calendar_start_empty: "빈 캘린더로 시작",
-    recovery_codes_only_way: "Aster는 비밀번호를 볼 수 없고 캘린더도 읽을 수 없습니다. 비밀번호를 잊으면 이 코드로 계정을 복구해야 합니다.",
-    passkey_verification: "패스키로 인증",
-    use_passkey_or_key: "Windows Hello, Face ID 또는 보안 키를 사용하세요",
-    use_passkey_instead: "대신 패스키 사용",
+    onboarding_address_label: "Aster 주소",
+    onboarding_address_subtitle:
+      "주소를 선택하세요. 하나의 Aster 계정으로 모든 Aster 서비스를 이용할 수 있습니다.",
+    notifications_private_note:
+      "받을 알림은 설정에서 언제든지 선택할 수 있습니다.",
+    password_requirements: "비밀번호 요구 사항",
+    recovery_codes_only_way:
+      "Aster는 비밀번호를 볼 수 없고 캘린더도 읽을 수 없습니다. 비밀번호를 잊으면 이 코드로 계정을 복구해야 합니다.",
+    turn_on_notifications: "알림 켜기",
+    captcha_load_failed:
+      "보안 확인을 불러오지 못했습니다. 연결 상태나 콘텐츠 차단 프로그램을 확인한 뒤 다시 시도하세요.",
     sign_in: "로그인",
     sign_out: "로그아웃",
     sign_up: "가입",
+    recovery_phrase_title: "복구 문구를 저장하세요",
+    recovery_phrase_desc:
+      "이 12개 단어는 비밀번호를 잊었을 때 계정과 모든 암호화된 메일을 완전히 복원할 수 있는 유일한 방법입니다. 순서대로 적어 안전한 오프라인 장소에 보관하세요.",
+    recovery_phrase_copied: "복구 문구가 복사되었습니다",
+    recovery_phrase_reveal: "먼저 눈 아이콘을 클릭하여 문구를 표시하세요",
+    recovery_phrase_saved_checkbox: "복구 문구를 안전한 곳에 저장했습니다",
+    recovery_phrase_skip_warning:
+      "복구 문구가 없으면, 비밀번호를 잊는 순간 암호화된 메일과 별칭을 영영 잃게 됩니다. 저장하지 않고 계속하시겠습니까?",
+    recovery_phrase_confirm_title: "복구 문구 확인",
+    recovery_phrase_confirm_desc:
+      "문구를 저장했는지 확인하기 위해 올바른 단어를 선택하세요.",
+    recovery_phrase_confirm_word_prompt: "단어 #{n}",
+    recovery_phrase_confirm_error:
+      "일치하지 않는 단어가 있습니다. 저장한 문구를 확인하고 다시 시도하세요.",
+    recovery_phrase_skip_check: "저장했습니다. 이 확인 건너뛰기",
+    forgot_method_full_restore: "전체 복원",
+    forgot_method_access_only: "접근만 가능",
+    forgot_method_phrase_title: "복구 문구 사용",
+    forgot_method_phrase_desc:
+      "12개 단어 문구를 입력하세요. 모든 메일, 별칭, 설정이 복원됩니다.",
+    forgot_method_code_title: "복구 코드 사용",
+    forgot_method_code_desc:
+      "ASTER 복구 코드 중 하나를 입력하세요. 모든 메일, 별칭, 설정이 복원됩니다.",
+    forgot_method_email_title: "재설정 링크 이메일로 받기",
+    forgot_method_email_desc:
+      "계정에 다시 접근할 수 있습니다. 재설정 이전의 암호화된 메일은 나중에 문구나 코드를 찾지 못하는 한 다시 읽을 수 없습니다.",
+    phrase_recovery_failed:
+      "이 문구는 이 계정과 일치하지 않습니다. 단어와 이메일 주소를 확인하세요.",
+    reset_second_factor_title: "본인 확인",
+    reset_second_factor_description:
+      "이 계정은 2단계 인증을 사용합니다. 비밀번호를 재설정하기 전에 두 번째 인증 수단을 확인하세요.",
+    reset_second_factor_backup_description:
+      "계속하려면 백업 코드 중 하나를 입력하세요.",
+    reset_second_factor_key_description:
+      "계속하려면 이 계정에 등록된 보안 키 또는 패스키를 사용하세요.",
+    reset_second_factor_use_key: "대신 보안 키 사용",
+    reset_second_factor_use_key_button: "보안 키로 계속",
     your_accounts: "내 계정",
     greeting: "안녕하세요, {{name}}님",
     greeting_morning: "좋은 아침이에요",
@@ -9242,12 +9610,12 @@ export const ko = {
     greeting_evening: "좋은 저녁이에요",
     greeting_comma: ",",
     greeting_night: "늦은 밤이에요",
-    manage_account: "계정 설정",
+    manage_account: "Aster 계정 관리",
     sign_out_all: "모든 계정에서 로그아웃",
     session_expired_tag: "세션 만료됨",
     default_account: "기본",
-    storage_of_used: "{{total}} 중 {{used}} 사용",
     change_photo: "사진 변경",
+    remove_photo: "사진 삭제",
     add_another_account: "다른 계정 추가",
     resubscribe_to_aster: "Aster 다시 구독하기",
     switch_to_account: "이 계정으로 전환",
@@ -9271,7 +9639,37 @@ export const ko = {
     aster_calendar: "Aster Calendar",
     enter_credentials_calendar: "Aster 계정으로 캘린더를 여세요.",
     enter_credentials: "계정에 접근하려면 자격 증명을 입력하세요",
+    academic_verified_signin_note:
+      "학생 인증이 완료되었습니다. 로그인하면 결제 시 30% 할인이 적용됩니다.",
+    academic_failed_signin_note:
+      "이 인증 링크는 만료되었거나 이미 사용되었습니다. 로그인한 뒤 결제 설정에서 새 링크를 요청하세요.",
+    pair_device_cancel: "취소",
+    pair_device_failed: "기기 페어링에 실패했습니다. 다시 시도하면 됩니다.",
     signing_in: "로그인 중...",
+    device_code_title: "기기 코드",
+    device_code_instruction:
+      "브라우저에서 Aster Mail을 열고 설정으로 이동한 뒤 이 코드를 입력하여 기기를 페어링하세요.",
+    device_code_copy: "코드 복사",
+    device_code_open_browser: "브라우저에서 열기",
+    device_code_expired: "코드가 만료되었습니다",
+    device_code_expired_description:
+      "페어링 코드가 만료되었습니다. 새 코드를 생성하세요.",
+    device_code_get_new: "새 코드 받기",
+    device_code_waiting: "페어링 대기 중...",
+    device_code_expires_in: "만료까지",
+    link_device_title: "기기 연결",
+    link_device_cancel: "취소",
+    device_fingerprint: "기기 지문",
+    device_fingerprint_copy: "기기 지문 복사",
+    device_code_fingerprint_required_hint:
+      "기기를 연결하기 전에 브라우저에서 이 기기 지문을 요청합니다.",
+    link_device_choose_account: "계정 선택",
+    hub_accounts_or_password: "또는 비밀번호로 로그인",
+    hub_account_password_required: "비밀번호 필요",
+    hub_account_link_failed: "이 계정으로 계속하려면 비밀번호를 입력하세요.",
+    link_device_failed: "기기 연결에 실패했습니다. 다시 시도하면 됩니다.",
+    link_device_try_again:
+      "작동하지 않았습니다. 처음부터 다시 시작하면 대부분 해결됩니다.",
     keep_signed_in: "로그인 상태 유지",
     secure_devices_only: "보안 기기에서만",
     back_to_inbox: "받은 편지함으로 돌아가기",
@@ -9311,6 +9709,14 @@ export const ko = {
     two_factor_auth_title: "이중 인증",
     enter_2fa_code: "인증 앱의 6자리 코드를 입력하세요",
     use_backup_code_instead: "대신 백업 코드 사용",
+    trust_this_device_30_days: "이 기기를 30일간 신뢰",
+    passkey_verification: "패스키로 인증",
+    use_passkey_or_key: "Windows Hello, Face ID 또는 보안 키를 사용하세요",
+    use_passkey_instead: "대신 패스키 사용",
+    passkey_sign_in: "패스키로 로그인",
+    use_another_method: "다른 방법 사용",
+    webauthn_not_supported:
+      "이 브라우저는 보안 키를 지원하지 않습니다. 다른 브라우저를 사용하거나 비밀번호로 로그인하세요.",
     recovery_codes_warning:
       "복구 코드가 없으면, 비밀번호를 잊었을 때 아무도 이 계정을 다시 열어줄 수 없으며 암호화된 데이터는 영영 되돌릴 수 없습니다. 저장하지 않고 계속하시겠습니까?",
     create_aster_account: "Aster 계정 만들기",
@@ -9329,7 +9735,6 @@ export const ko = {
       "이 코드를 안전하게 보관하세요. 비밀번호를 잊어버린 경우 계정을 복구할 수 있는 유일한 방법입니다.",
     download_key: "키 다운로드",
     download_as_text: "텍스트로 다운로드",
-    recovery_download_failed: "다운로드에 실패했습니다. 다시 시도해 주세요.",
     add_backup_email: "백업 이메일 추가",
     skip_for_now: "지금은 건너뛰기",
     create_your_account: "계정 만들기",
@@ -9339,7 +9744,8 @@ export const ko = {
     switch_domain: "도메인 전환",
     sign_in_domain_hint:
       "주소에 있는 도메인을 선택하세요. 잘 모르겠다면 둘 중 아무거나 선택해도 됩니다.",
-    terms_footer_continue: "계속하면 Aster의 다음 문서를 읽고 동의한 것으로 간주됩니다.",
+    terms_footer_continue:
+      "계속하면 Aster의 다음 문서를 읽고 동의한 것으로 간주됩니다.",
     terms_footer_next:
       "위의 다음을 클릭하면 Aster의 다음 문서를 읽고 동의한 것으로 간주됩니다.",
     create_a_password: "비밀번호 만들기",
@@ -9369,18 +9775,24 @@ export const ko = {
     notification_preview_title: "새 메시지",
     notification_preview_body: "받은편지함에 새 메시지가 있습니다.",
     calendar_notifications_step_title: "일정 알림 받기",
-    calendar_notifications_step_desc: "알림을 켜면 일정이 시작되기 전에 Aster Calendar가 알려 드립니다.",
+    calendar_notifications_step_desc:
+      "알림을 켜면 일정이 시작되기 전에 Aster Calendar가 알려 드립니다.",
     calendar_notification_preview_title: "팀 회의",
     calendar_notification_preview_body: "10분 후 시작",
     calendar_notifications_sample_body: "일정 전에 이와 같은 알림을 받습니다.",
-    calendar_plan_tier_description: "캘린더 최대 {{calendars}}개, 예약 페이지 최대 {{booking_pages}}개, Aster 브랜딩 없음.",
-    calendar_plan_free_limits: "무료 요금제에는 캘린더 {{calendars}}개와 예약 페이지 {{booking_pages}}개가 포함됩니다.",
+    calendar_plan_tier_description:
+      "캘린더 최대 {{calendars}}개, 예약 페이지 최대 {{booking_pages}}개, Aster 브랜딩 없음.",
+    calendar_plan_free_limits:
+      "무료 요금제에는 캘린더 {{calendars}}개와 예약 페이지 {{booking_pages}}개가 포함됩니다.",
     calendar_plan_tier_description_no_booking: "캘린더 최대 {{calendars}}개.",
-    calendar_plan_free_limits_no_booking: "무료 요금제에는 캘린더 {{calendars}}개가 포함됩니다.",
+    calendar_plan_free_limits_no_booking:
+      "무료 요금제에는 캘린더 {{calendars}}개가 포함됩니다.",
     bring_calendar_title: "캘린더 가져오기",
-    bring_calendar_desc: ".ics 파일에서 일정을 가져오거나 빈 캘린더로 시작하세요.",
+    bring_calendar_desc:
+      ".ics 파일에서 일정을 가져오거나 빈 캘린더로 시작하세요.",
     bring_calendar_import_label: ".ics 파일 가져오기",
-    bring_calendar_import_hint: "먼저 현재 사용 중인 캘린더 앱에서 파일을 내보내세요.",
+    bring_calendar_import_hint:
+      "먼저 현재 사용 중인 캘린더 앱에서 파일을 내보내세요.",
     bring_calendar_privacy_note: "일정은 업로드 전에 기기에서 암호화됩니다.",
     turn_on: "켜기",
     addresses_step_title: "용도별 주소 만들기",
@@ -9399,6 +9811,10 @@ export const ko = {
     recovery_email_required_gate_title: "복구 이메일 필요",
     recovery_email_required_gate_desc:
       "추가 계정을 만들려면 복구 이메일이 필요합니다. 이를 통해 모든 계정을 보호할 수 있습니다.",
+    recovery_email_required_notice:
+      "스팸 방지를 위해 복구 이메일이 필요합니다.",
+    account_flagged_notice:
+      "보안 시스템이 이 계정을 표시했습니다. 문의가 필요하면 hello@astermail.org로 연락하세요.",
     username_min_length: "3자 이상 입력하세요.",
     username_max_length: "40자 미만으로 입력하세요.",
     username_alphanumeric:
@@ -9426,9 +9842,26 @@ export const ko = {
       "두 비밀번호가 일치하지 않습니다. 다시 입력하면 해결됩니다.",
     registration_failed:
       "가입이 완료되지 않았습니다. 처음부터 다시 시도하면 보통 해결됩니다. 계정은 생성되지 않았습니다.",
+    abuse_flagged_message:
+      "보안 시스템이 당분간 이 네트워크에서의 신규 가입을 중단했습니다. 잘못된 표시로 보이면 hello@astermail.org에서 도움을 받을 수 있습니다.",
+    abuse_blocked_device:
+      "이 기기에서 만들 수 있는 Aster 계정 수가 이미 최대치에 도달했습니다. 오류라고 생각되면 참조 번호와 함께 hello@astermail.org로 문의하세요.",
+    abuse_blocked_network:
+      "보안 시스템이 이 네트워크에서의 신규 가입을 일시적으로 중지했습니다. 나중에 다시 시도하거나, 다른 네트워크로 전환하거나, VPN을 끄세요. 오류라고 생각되면 hello@astermail.org에서 도움을 받을 수 있습니다.",
+    abuse_blocked_proof:
+      "브라우저가 보안 확인을 완료하지 못했습니다. 앱을 업데이트하거나 페이지를 새로 고친 뒤 다시 시도하세요. 계속 반복되면 hello@astermail.org에서 도움을 받을 수 있습니다.",
+    abuse_blocked_risk:
+      "보안 시스템이 이 가입을 확인하지 못했습니다. 검토를 요청하려면 참조 번호와 함께 hello@astermail.org로 문의하세요.",
+    abuse_block_reference: "참조 번호: {{reference}}",
+    sign_up_temporarily_unavailable:
+      "지금은 가입을 일시적으로 사용할 수 없습니다. 몇 분 후에 다시 시도하세요.",
+    account_created_sign_in_pending:
+      "계정은 준비되었지만 아직 로그인되지 않았습니다. 복구 코드를 저장한 다음 계속해서 로그인하세요.",
+    contact_support: "지원팀에 문의하세요",
     recovery_codes_copied: "복구 코드가 복사되었습니다",
     recovery_code_copied: "복구 코드가 복사되었습니다",
     click_eye_reveal: "먼저 눈 아이콘을 클릭하여 코드를 표시하세요",
+    recovery_download_failed: "다운로드에 실패했습니다. 다시 시도해 주세요.",
     continue_without_download: "다운로드 없이 계속",
     please_enter_recovery_email:
       "복구 이메일은 비밀번호를 잊었을 때 다시 들어올 수 있는 길입니다.",
@@ -9438,43 +9871,6 @@ export const ko = {
       "이 주소는 이미 최대 20개의 Aster 계정에 사용되고 있습니다. 다른 주소를 사용하세요.",
     failed_save_recovery_email:
       "복구 이메일을 저장하지 못했습니다. 다시 시도하세요. 현재 복구 설정은 변경되지 않았습니다.",
-    recovery_phrase_title: "복구 문구를 저장하세요",
-    recovery_phrase_desc:
-      "이 12개 단어는 비밀번호를 잊었을 때 계정과 모든 암호화된 메일을 완전히 복원할 수 있는 유일한 방법입니다. 순서대로 적어 안전한 오프라인 장소에 보관하세요.",
-    recovery_phrase_copied: "복구 문구가 복사되었습니다",
-    recovery_phrase_reveal: "먼저 눈 아이콘을 클릭하여 문구를 표시하세요",
-    recovery_phrase_saved_checkbox: "복구 문구를 안전한 곳에 저장했습니다",
-    recovery_phrase_skip_warning:
-      "복구 문구가 없으면, 비밀번호를 잊는 순간 암호화된 메일과 별칭을 영영 잃게 됩니다. 저장하지 않고 계속하시겠습니까?",
-    recovery_phrase_confirm_title: "복구 문구 확인",
-    recovery_phrase_confirm_desc:
-      "문구를 저장했는지 확인하기 위해 올바른 단어를 선택하세요.",
-    recovery_phrase_confirm_word_prompt: "단어 #{n}",
-    recovery_phrase_confirm_error:
-      "일치하지 않는 단어가 있습니다. 저장한 문구를 확인하고 다시 시도하세요.",
-    recovery_phrase_skip_check: "저장했습니다. 이 확인 건너뛰기",
-    forgot_method_full_restore: "전체 복원",
-    forgot_method_access_only: "접근만 가능",
-    forgot_method_phrase_title: "복구 문구 사용",
-    forgot_method_phrase_desc:
-      "12개 단어 문구를 입력하세요. 모든 메일, 별칭, 설정이 복원됩니다.",
-    forgot_method_code_title: "복구 코드 사용",
-    forgot_method_code_desc:
-      "ASTER 복구 코드 중 하나를 입력하세요. 모든 메일, 별칭, 설정이 복원됩니다.",
-    forgot_method_email_title: "재설정 링크 이메일로 받기",
-    forgot_method_email_desc:
-      "계정에 다시 접근할 수 있습니다. 재설정 이전의 암호화된 메일은 나중에 문구나 코드를 찾지 못하는 한 다시 읽을 수 없습니다.",
-    phrase_recovery_failed:
-      "이 문구는 이 계정과 일치하지 않습니다. 단어와 이메일 주소를 확인하세요.",
-    reset_second_factor_title: "본인 확인",
-    reset_second_factor_description:
-      "이 계정은 2단계 인증을 사용합니다. 비밀번호를 재설정하기 전에 두 번째 인증 수단을 확인하세요.",
-    reset_second_factor_backup_description:
-      "계속하려면 백업 코드 중 하나를 입력하세요.",
-    reset_second_factor_key_description:
-      "계속하려면 이 계정에 등록된 보안 키 또는 패스키를 사용하세요.",
-    reset_second_factor_use_key: "대신 보안 키 사용",
-    reset_second_factor_use_key_button: "보안 키로 계속",
     no_ads_no_tracking: "광고 없음, 추적 없음",
     use_8_characters: "최소 8자를 사용하세요",
     try_12_characters: "보안 강화를 위해 12자 이상을 사용해 보세요",
@@ -9488,8 +9884,6 @@ export const ko = {
     please_enter_recovery_code: "여기에는 복구 코드 중 하나가 필요합니다.",
     invalid_recovery_code:
       "이 코드는 이 계정과 일치하지 않습니다. 저장한 목록과 비교해 다시 입력하세요. 띄어쓰기와 대소문자는 구분하지 않습니다.",
-    recovery_locked_out:
-      "이 계정에서 복구 시도가 너무 많았습니다. {{time}} 후에 다시 시도할 수 있습니다. 코드는 하나도 사용되지 않았으므로 모두 그대로 남아 있습니다.",
     invalid_backup_code:
       "이 백업 코드가 일치하지 않습니다. 코드는 한 번만 사용할 수 있으니 목록에서 사용하지 않은 다음 코드를 사용해 보세요.",
     new_password_placeholder: "새 비밀번호",
@@ -9500,6 +9894,8 @@ export const ko = {
     add_special_characters: "특수 문자를 추가하세요 (!@#$%)",
     recovery_codes_start_with_aster:
       "복구 코드는 ASTER-XXXX-XXXX-XXXX-XXXX 형식입니다. 코드를 확인하고 다시 입력하세요.",
+    recovery_locked_out:
+      "이 계정에서 복구 시도가 너무 많았습니다. {{time}} 후에 다시 시도할 수 있습니다. 코드는 하나도 사용되지 않았으므로 모두 그대로 남아 있습니다.",
     verifying_recovery_code: "복구 코드 확인 중...",
     recovery_session_expired:
       "이 복구 세션은 종료되었습니다. 복구 흐름을 다시 시작하면 이어집니다. 계정은 그대로입니다.",
@@ -9514,9 +9910,9 @@ export const ko = {
     back_to_sign_in: "로그인으로 돌아가기",
     email_me_reset_link: "재설정 링크를 이메일로 보내기",
     reset_link_sent_title: "이메일을 확인하세요",
-    resend_reset_link: "링크 다시 보내기",
     reset_link_sent_desc:
       "이 계정에 인증된 복구 이메일이 있으면 Aster Calendar이 재설정 링크를 보냈습니다. 링크는 30분 후에 만료됩니다. 이메일이 보이지 않으면 스팸 폴더를 확인하세요.",
+    resend_reset_link: "링크 다시 보내기",
     sending_reset_link: "재설정 링크 전송 중...",
     reset_your_password: "비밀번호 재설정",
     reset_choose_new_password: "계정의 새 비밀번호를 선택하세요.",
@@ -9548,8 +9944,8 @@ export const ko = {
     recovery_code_replaced:
       "이 코드는 교체한 이전 세트의 코드입니다. 가장 최근에 저장한 목록에서 코드를 입력하세요.",
     try_another_way: "다른 방법 사용",
-    recovery_email_label: "Aster 주소",
     recovery_domain_hint: "계정에 해당하는 도메인을 선택하세요.",
+    recovery_email_label: "Aster 주소",
     recovery_code_label: "복구 코드",
     recovery_code_hint:
       "각 코드는 한 번만 사용할 수 있습니다. 코드 형식은 ASTER-XXXX-XXXX-XXXX-XXXX입니다.",
@@ -9594,6 +9990,13 @@ export const ko = {
     password_reset_successful: "비밀번호가 재설정되었습니다",
     account_recovered_sign_in:
       "새 비밀번호로 로그인하세요. 로그인한 후 복구 코드나 이전 비밀번호로 이전 메일의 잠금을 해제할 수 있습니다.",
+    recovery_email_verified: "복구 이메일이 인증되었습니다",
+    recovery_email_verified_desc:
+      "복구 이메일이 성공적으로 인증되어 계정에 연결되었습니다.",
+    verification_failed: "인증이 완료되지 않았습니다.",
+    verification_failed_desc:
+      "이 링크는 만료되었거나 더 이상 일치하지 않습니다. 계정 설정에서 새 인증 이메일을 받으면 됩니다.",
+    go_to_inbox: "받은 편지함으로 이동",
     check_your_inbox: "받은 편지함을 확인하세요",
     generating_encryption_keys: "암호화 키 생성 중...",
     creating_identity_keypair: "신원 키 쌍 생성 중...",
@@ -9605,6 +10008,10 @@ export const ko = {
     creating_your_account: "계정 생성 중...",
     setup_taking_longer:
       "평소보다 오래 걸리고 있습니다. 계정 설정이 끝날 때까지 이 페이지를 열어 두세요.",
+    username_in_use:
+      "이 사용자 이름은 이미 사용 중입니다. 다른 이름을 선택하세요.",
+    password_breach_warning:
+      "이 비밀번호는 데이터 유출에서 발견되었습니다. 다른 비밀번호를 사용하는 것이 좋습니다.",
     by_continuing: "계속하면 다음에 동의하게 됩니다",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "표시 이름 (선택사항)",
@@ -9619,81 +10026,14 @@ export const ko = {
     resend_verification_email: "인증 이메일 재전송",
     resend_in_seconds: "{{seconds}}초 후 재전송",
     skip_verification: "인증 건너뛰기",
-    recovery_email_required_notice:
-      "스팸 방지를 위해 복구 이메일이 필요합니다.",
-    abuse_flagged_message:
-      "보안 시스템이 당분간 이 네트워크에서의 신규 가입을 중단했습니다. 잘못된 표시로 보이면 hello@astermail.org에서 도움을 받을 수 있습니다.",
-    abuse_blocked_device:
-      "이 기기에서 만들 수 있는 Aster 계정 수가 이미 최대치에 도달했습니다. 오류라고 생각되면 참조 번호와 함께 hello@astermail.org로 문의하세요.",
-    abuse_blocked_network:
-      "보안 시스템이 이 네트워크에서의 신규 가입을 일시적으로 중지했습니다. 나중에 다시 시도하거나, 다른 네트워크로 전환하거나, VPN을 끄세요. 오류라고 생각되면 hello@astermail.org에서 도움을 받을 수 있습니다.",
-    abuse_blocked_proof:
-      "브라우저가 보안 확인을 완료하지 못했습니다. 앱을 업데이트하거나 페이지를 새로 고친 뒤 다시 시도하세요. 계속 반복되면 hello@astermail.org에서 도움을 받을 수 있습니다.",
-    abuse_blocked_risk:
-      "보안 시스템이 이 가입을 확인하지 못했습니다. 검토를 요청하려면 참조 번호와 함께 hello@astermail.org로 문의하세요.",
-    abuse_block_reference: "참조 번호: {{reference}}",
-    sign_up_temporarily_unavailable:
-      "지금은 가입을 일시적으로 사용할 수 없습니다. 몇 분 후에 다시 시도하세요.",
-    account_created_sign_in_pending:
-      "계정은 준비되었지만 아직 로그인되지 않았습니다. 복구 코드를 저장한 다음 계속해서 로그인하세요.",
-    contact_support: "지원팀에 문의하세요",
-    recovery_email_verified: "복구 이메일이 인증되었습니다",
-    recovery_email_verified_desc:
-      "복구 이메일이 성공적으로 인증되어 계정에 연결되었습니다.",
-    verification_failed: "인증이 완료되지 않았습니다.",
-    verification_failed_desc:
-      "이 링크는 만료되었거나 더 이상 일치하지 않습니다. 계정 설정에서 새 인증 이메일을 받으면 됩니다.",
-    go_to_inbox: "받은 편지함으로 이동",
-    end_to_end_encrypted: "종단간 암호화됨",
-    browser_login_title: "브라우저로 로그인",
-    browser_login_desc:
-      "브라우저에서 Aster Mail을 열고 설정으로 이동한 뒤 이 코드를 입력하여 휴대폰을 연결하세요.",
-    browser_login_expires_in: "만료까지 ",
-    browser_login_generate_new: "새 코드 생성",
-    browser_login_sign_in_password: "비밀번호로 로그인하기",
-    log_in: "로그인",
-    welcome_subtitle:
-      "현대적인 이메일, 나를 위해 암호화되어 다른 누구도 읽을 수 없습니다.",
-    pair_device_cancel: "취소",
-    pair_device_failed: "기기 페어링에 실패했습니다. 다시 시도하면 됩니다.",
-    device_code_title: "기기 코드",
-    device_code_instruction:
-      "브라우저에서 Aster Mail을 열고 설정으로 이동한 뒤 이 코드를 입력하여 기기를 페어링하세요.",
-    device_code_copy: "코드 복사",
-    device_code_open_browser: "브라우저에서 열기",
-    device_code_expired: "코드가 만료되었습니다",
-    device_code_expired_description:
-      "페어링 코드가 만료되었습니다. 새 코드를 생성하세요.",
-    device_code_get_new: "새 코드 받기",
-    device_code_waiting: "페어링 대기 중...",
-    device_code_expires_in: "만료까지",
-    link_device_title: "기기 연결",
-    link_device_cancel: "취소",
-    device_fingerprint: "기기 지문",
-    device_fingerprint_copy: "기기 지문 복사",
-    device_code_fingerprint_required_hint:
-      "기기를 연결하기 전에 브라우저에서 이 기기 지문을 요청합니다.",
-    link_device_choose_account: "계정 선택",
-    hub_accounts_or_password: "또는 비밀번호로 로그인",
-    hub_account_password_required: "비밀번호 필요",
-    hub_account_link_failed: "이 계정으로 계속하려면 비밀번호를 입력하세요.",
-    link_device_failed: "기기 연결에 실패했습니다. 다시 시도하면 됩니다.",
-    link_device_try_again:
-      "작동하지 않았습니다. 처음부터 다시 시작하면 대부분 해결됩니다.",
-    trust_this_device_30_days: "이 기기를 30일간 신뢰",
-    passkey_sign_in: "패스키로 로그인",
-    use_another_method: "다른 방법 사용",
-    webauthn_not_supported:
-      "이 브라우저는 보안 키를 지원하지 않습니다. 다른 브라우저를 사용하거나 비밀번호로 로그인하세요.",
-    account_flagged_notice:
-      "보안 시스템이 이 계정을 표시했습니다. 문의가 필요하면 hello@astermail.org로 연락하세요.",
-    username_in_use:
-      "이 사용자 이름은 이미 사용 중입니다. 다른 이름을 선택하세요.",
-    password_breach_warning:
-      "이 비밀번호는 데이터 유출에서 발견되었습니다. 다른 비밀번호를 사용하는 것이 좋습니다.",
     plan_selection_title: "플랜 선택",
     plan_selection_subtitle:
       "필요에 맞는 플랜을 선택하세요. 언제든지 변경할 수 있습니다.",
+    plan_academic_discount_note:
+      "이메일 인증이 끝나면 결제 시 30% 할인이 자동으로 적용됩니다.",
+    plan_referral_discount_note: "추천 할인은 결제 시 자동으로 적용됩니다.",
+    plan_referral_discount_percent_note:
+      "{{percent}}% 추천 할인이 아래에 이미 적용되어 있습니다.",
     plan_continue_as_free: "무료 플랜으로 계속",
     academic_offer_sent:
       "{{ email }}(으)로 인증 링크를 보냈습니다. 클릭하면 설정의 결제 항목에 할인 코드가 표시됩니다.",
@@ -9705,11 +10045,25 @@ export const ko = {
     academic_offer_journalist_link: "기자입니다",
     academic_offer_student_link: "학생입니다",
     academic_offer_sent_title: "메일함을 확인하세요",
+    academic_verified_title: "인증이 완료되었습니다",
+    academic_verified_body:
+      "30% 학생 할인이 확정되었습니다. 요금제 화면으로 이동합니다...",
+    academic_verified_continue: "요금제 선택",
     academic_offer_continue: "계속",
     academic_offer_j_step1: "계정 만들기를 완료하세요",
     academic_offer_j_step2:
       "기자증, 소속 페이지 또는 기사 링크와 함께 hello@astermail.org 로 메일을 보내세요",
     academic_offer_j_step3: "30% 코드가 설정의 결제 항목에 표시됩니다",
+    academic_offer_sending_title: "인증 링크를 보내는 중",
+    academic_offer_sending_body:
+      "30% 할인 인증 링크를 {{ email }}(으)로 보내는 중입니다.",
+    offer_welcome_badge_student: "학생 30% 할인",
+    offer_welcome_badge_journalist: "기자 30% 할인",
+    offer_welcome_headline: "30% 할인 받기",
+    offer_welcome_subline_student:
+      "무료 계정을 만든 뒤 학교 이메일을 인증하면 12개월 동안 모든 유료 요금제를 30% 할인받습니다.",
+    offer_welcome_subline_journalist:
+      "무료 계정을 만든 뒤 언론인 자격을 인증하면 12개월 동안 모든 유료 요금제를 30% 할인받습니다.",
     plan_star_description:
       "더 많은 저장 공간, 더 많은 별칭, 최대 5개의 사용자 지정 도메인.",
     plan_nova_description: "고급 기능과 우선 지원이 필요한 파워 유저를 위해.",
@@ -9721,102 +10075,41 @@ export const ko = {
     plan_starter_description: "일상적인 개인 사용에 넭넭한 저장 공간과 별칭.",
     plan_pro_description: "고급 사용자를 위한 넭넭한 저장 공간과 별칭.",
     plan_view_full_features: "모든 기능 보기",
-    plan_recommended: "추천",
     plan_footer_reassurance:
       "모든 요금제에는 무접근 암호화가 포함되며 광고가 없고 30일 환불 보장이 제공됩니다. 언제든지 변경하거나 취소할 수 있습니다.",
+    plan_recommended: "추천",
     plan_select: "선택",
     plan_loading: "플랜 불러오는 중...",
     verification_success_title: "이메일이 인증되었습니다",
     verification_success_desc:
       "복구 이메일이 성공적으로 인증되어 계정에 연결되었습니다.",
     close_this_tab: "이 탭 닫기",
+    end_to_end_encrypted: "종단간 암호화됨",
+    browser_login_title: "브라우저로 로그인",
+    browser_login_desc:
+      "브라우저에서 Aster Mail을 열고 설정으로 이동한 뒤 이 코드를 입력하여 휴대폰을 연결하세요.",
+    browser_login_expires_in: "만료까지 ",
+    browser_login_generate_new: "새 코드 생성",
+    browser_login_sign_in_password: "비밀번호로 로그인하기",
+    log_in: "로그인",
+    welcome_subtitle:
+      "현대적인 이메일, 나를 위해 암호화되어 다른 누구도 읽을 수 없습니다.",
     last_updated: "최종 업데이트: {{date}}",
     backup_email_placeholder: "backup@example.com",
-    remove_photo: "사진 삭제",
-    captcha_load_failed:
-      "보안 확인을 불러오지 못했습니다. 연결 상태나 콘텐츠 차단 프로그램을 확인한 뒤 다시 시도하세요.",
-    academic_verified_signin_note:
-      "학생 인증이 완료되었습니다. 로그인하면 결제 시 30% 할인이 적용됩니다.",
-    academic_failed_signin_note:
-      "이 인증 링크는 만료되었거나 이미 사용되었습니다. 로그인한 뒤 결제 설정에서 새 링크를 요청하세요.",
-    plan_academic_discount_note:
-      "이메일 인증이 끝나면 결제 시 30% 할인이 자동으로 적용됩니다.",
-    plan_referral_discount_note: "추천 할인은 결제 시 자동으로 적용됩니다.",
-    plan_referral_discount_percent_note:
-      "{{percent}}% 추천 할인이 아래에 이미 적용되어 있습니다.",
-    academic_verified_title: "인증이 완료되었습니다",
-    academic_verified_body:
-      "30% 학생 할인이 확정되었습니다. 요금제 화면으로 이동합니다...",
-    academic_verified_continue: "요금제 선택",
-    academic_offer_sending_title: "인증 링크를 보내는 중",
-    academic_offer_sending_body:
-      "30% 할인 인증 링크를 {{ email }}(으)로 보내는 중입니다.",
-    offer_welcome_badge_student: "학생 30% 할인",
-    offer_welcome_badge_journalist: "기자 30% 할인",
-    offer_welcome_headline: "30% 할인 받기",
-    offer_welcome_subline_student:
-      "무료 계정을 만든 뒤 학교 이메일을 인증하면 12개월 동안 모든 유료 요금제를 30% 할인받습니다.",
-    offer_welcome_subline_journalist:
-      "무료 계정을 만든 뒤 언론인 자격을 인증하면 12개월 동안 모든 유료 요금제를 30% 할인받습니다.",
-  },
-  passkeys: {
-    passkey_setup_cancelled: "패스키 설정이 취소되었습니다.",
-    security_key_not_found:
-      "인증이 취소되었거나 기기 인증 수단을 사용할 수 없습니다.",
-    no_platform_authenticator:
-      "이 장치에 Windows Hello가 설정되어 있지 않습니다. Windows 설정 > 계정 > 로그인 옵션으로 이동하여 PIN, 지문 또는 얼굴 인식을 추가하세요.",
-    saved_to_password_manager:
-      "패스키가 비밀번호 관리자에 저장되었습니다. 대신 Windows Hello를 사용하려면 비밀번호 관리자 대화 상자가 나타날 때 닫으세요.",
-    passkey_hint:
-      "Windows Hello, Face ID 또는 Touch ID를 사용합니다. 비밀번호 관리자가 열리면 거기에 저장하거나 확장 프로그램을 일시 중지하여 Windows Hello를 직접 사용할 수 있습니다.",
-    security_key_hint:
-      "Windows Hello, YubiKey 또는 비밀번호 관리자를 사용하여 두 번째 인증 요소를 추가합니다.",
-    section_title: "패스키 및 보안 키",
-    section_description:
-      "패스키를 사용하면 기기의 생체 인식이나 PIN으로 빠르고 안전하게 로그인할 수 있습니다. 보안 키는 기기의 인증 도구를 2단계 인증 수단으로 사용합니다.",
-    add_passkey: "패스키 추가",
-    add_security_key: "보안 키 추가",
-    no_passkeys: "등록된 패스키나 보안 키가 없습니다",
-    passkey_badge: "패스키",
-    security_key_badge: "보안 키",
-    registered: "추가됨",
-    last_used: "마지막 사용",
-    never_used: "사용한 적 없음",
-    remove: "제거",
-    delete_passkey_title: "패스키를 삭제할까요?",
-    delete_passkey_description:
-      '"{{name}}"이(가) 계정에서 제거됩니다. 더 이상 이 패스키로 로그인할 수 없습니다.',
-    delete_security_key_title: "보안 키를 삭제할까요?",
-    other_devices_signed_out:
-      "Aster가 다른 기기에서 로그아웃했습니다. 다시 사용하려면 로그인한 다음 보안 키로 확인하십시오.",
-    remove_last_key_step_up_title: "마지막 보안 키를 제거할까요?",
-    remove_last_key_step_up_description:
-      "계정에 남은 마지막 2단계 인증 수단입니다. 제거하려면 비밀번호를 입력하십시오.",
-    delete_security_key_description:
-      '"{{name}}"이(가) 계정에서 제거됩니다. 더 이상 2차 인증 수단으로 사용할 수 없습니다.',
-    removed: "패스키를 제거했습니다",
-    register_success: "패스키를 등록했습니다",
-    registering: "등록 중…",
-    not_supported:
-      "이 브라우저는 패스키를 지원하지 않습니다. Chrome, Safari, Firefox 같은 최신 브라우저를 사용해 보세요.",
-    managed_in_mail:
-      "Aster Calendar에서는 패스키와 보안 키를 사용할 수 없습니다. 키를 추가하려면 Aster Mail을 사용하세요.",
-    sign_in_with_passkey: "패스키로 로그인",
-    authenticating: "인증 중…",
-    vault_needs_password:
-      "처음 한 번은 비밀번호를 입력해 보관함을 복호화해야 합니다.",
-    unnamed_passkey: "패스키",
-    unnamed_security_key: "보안 키",
-    rename: "이름 바꾸기",
-    rename_saved: "이름이 업데이트되었습니다",
+    device_code_verify_toggle: "이 기기 확인",
   },
   errors: {
+    crypto_module_unavailable:
+      "이 기기에서 암호화를 불러오지 못했습니다. 페이지를 새로고침하면 대개 해결됩니다. 계속 발생하면 연결을 확인하세요.",
     auth_salt_collision:
       "서버가 안전하지 않은 값을 보내 로그인이 중단되었으며 아무것도 잠금 해제되지 않았습니다. 다시 시도하기 전에 지원팀에 문의하세요.",
     legacy_login_salt_new_device:
       "계정의 보안 업데이트를 완료하려면 이전에 Aster를 사용한 기기에서 로그인하세요. 그럴 수 없다면 복구 키로 비밀번호를 재설정하세요.",
     upload_too_large:
       "업로드 용량이 너무 큽니다. 계속하려면 파일을 삭제하거나 크기를 줄인 다음 다시 시도하세요.",
+    post_quantum_unavailable:
+      "Aster 계정 간 메일은 양자 내성 암호로 보호되지만 {{recipients}}님은 아직 양자 내성 키를 게시하지 않았습니다. 상대방에게 Aster를 열거나 앱을 업데이트해 달라고 요청한 뒤 다시 시도하세요. 임시보관한 메일은 저장되어 있습니다.",
+    generic: "다시 시도하세요.",
     failed_remove_reaction: "반응을 삭제하지 못했습니다. 다시 시도해 주세요.",
     cannot_react_own_message: "자신의 메시지에는 반응할 수 없습니다.",
     cannot_react_draft: "임시 보관 또는 예약된 메시지에는 반응할 수 없습니다.",
@@ -9833,9 +10126,6 @@ export const ko = {
     cannot_react_no_recipient: "이 메시지에는 반응을 보낼 발신자가 없습니다.",
     failed_send_reaction: "반응을 보내지 못했습니다. 다시 시도하세요.",
     reactions_disabled: "설정에서 반응이 꺼져 있습니다.",
-    pending_email_verification:
-      "이메일을 확인하고 인증 링크를 클릭하여 이 계정을 활성화하세요.",
-    generic: "다시 시도하세요.",
     network:
       "서버에 닿을 수 없었습니다. 연결을 확인하고 다시 시도하면 보통 해결됩니다.",
     unauthorized:
@@ -9848,6 +10138,12 @@ export const ko = {
     timeout:
       "요청이 완료되기까지 시간이 너무 오래 걸렸습니다. 연결을 확인하고 다시 시도하면 보통 해결됩니다.",
     rate_limit: "너무 빠르게 시도했습니다. 잠시 후 다시 시도하세요.",
+    send_limit_reached:
+      "일일 발송 한도에 도달했습니다. {{time}} 뒤에 다시 시도하면 됩니다. 임시 저장 메일은 보관됩니다.",
+    pending_email_verification:
+      "이메일을 확인하고 인증 링크를 클릭하여 이 계정을 활성화하세요.",
+    ip_blocked:
+      "로그인 실패 횟수가 너무 많습니다. {{time}} 기다린 뒤 다시 시도하세요. 계정은 잠기지 않았습니다.",
     invalid_credentials:
       "이메일 또는 비밀번호가 올바르지 않습니다. 다시 시도하거나 astermail.org/reset에서 비밀번호를 재설정하세요.",
     session_expired:
@@ -9865,10 +10161,6 @@ export const ko = {
       "로그인이 완료되지 않았습니다. 다시 시도하세요. 계정은 잠기지 않았습니다.",
     decrypt_failed:
       "이 기기에서 그 비밀번호로 키를 열 수 없었습니다. 다시 시도하면 풀리며, 계속 실패하면 astermail.org/reset의 복구 코드가 대안입니다. 서버의 데이터는 그대로입니다.",
-    send_limit_reached:
-      "일일 발송 한도에 도달했습니다. {{time}} 뒤에 다시 시도하면 됩니다. 임시 저장 메일은 보관됩니다.",
-    ip_blocked:
-      "로그인 실패 횟수가 너무 많습니다. {{time}} 기다린 뒤 다시 시도하세요. 계정은 잠기지 않았습니다.",
     an_error_occurred: "다시 시도하세요.",
     failed_to_block_sender: "이 발신자를 차단하지 못했습니다. 다시 시도하세요.",
     failed_to_snooze:
@@ -9887,44 +10179,6 @@ export const ko = {
     ghost_expiry_update_failed:
       "만료 기간이 업데이트되지 않았습니다. 다시 시도하세요.",
     failed_to_activate_ghost_mode: "다시 시도하세요.",
-    wrong_vault_password:
-      "그 비밀번호로는 이 기기의 키를 잠금 해제할 수 없습니다. 다시 시도하세요. 계속 실패하면 astermail.org/reset에서 복구 코드를 사용하세요. 서버의 데이터는 변경되지 않았습니다.",
-    vault_tampered:
-      "이 기기의 암호화된 데이터가 예상과 다릅니다. 변조의 가능성이 있습니다. 설정의 보안에서 확인할 수 있고, 경고가 계속되면 hello@astermail.org으로 문의하면 됩니다. 서버의 데이터는 그대로입니다.",
-    vault_version_drift:
-      "암호화 저장소가 이전 버전의 Aster에서 만들어졌고, 지금 업그레이드하고 있습니다. 데이터는 안전하며 이 과정은 한 번만 진행됩니다.",
-    vault_missing_key:
-      "이 저장소를 읽는 데 필요한 기기 키를 찾지 못했습니다. 로그아웃 후 다시 로그인하면 이 기기가 다시 연결됩니다. 서버의 데이터는 그대로입니다.",
-    wrong_folder_password:
-      "폴더 비밀번호가 올바르지 않습니다. 다시 시도하세요. 폴더는 잠긴 상태로 유지됩니다.",
-    wrong_external_account_password:
-      "외부 계정 비밀번호가 일치하지 않았습니다. 설정에서 확인한 뒤 다시 시도하면 됩니다. 저장된 연결은 그대로입니다.",
-    decrypt_wrong_key:
-      "이 기기에는 이 이메일을 읽을 올바른 키가 없습니다. 로그아웃 후 다시 로그인하면 해결됩니다. 이메일은 서버에 안전하게 있습니다.",
-    decrypt_corrupt_ciphertext:
-      "이 이메일은 서버에 있지만 전송 중 손상된 것으로 보입니다. 새로 고침 후 다시 시도하면 해결됩니다. 계속 실패한다면 hello@astermail.org이 도와드릴 수 있습니다.",
-    decrypt_sender_error:
-      "발신자가 이 이메일을 읽을 수 없는 방식으로 암호화했습니다. 발신자에게 다시 보내 달라고 요청하세요. 다른 이메일에는 영향이 없습니다.",
-    metadata_undecryptable_change:
-      "이 기기에서는 이 메시지의 세부 정보를 열 수 없어 변경사항이 저장되지 않습니다. 키를 다시 불러오려면 로그아웃한 다음 다시 로그인하세요. 서버의 메시지는 그대로입니다.",
-    no_unsubscribe_method:
-      "이 발신자는 수신거부 헤더를 포함하지 않았습니다. 이메일 본문의 링크를 사용하거나 스팸으로 표시해도 같은 결과를 얻을 수 있습니다.",
-    invalid_unsubscribe_address:
-      "발신자의 수신거부 주소가 잘못된 형식으로 보입니다. 이메일 본문의 링크로 발신자 사이트에서 수신거부할 수 있습니다.",
-    tor_unsupported_platform:
-      "Aster Calendar에서는 Tor를 사용할 수 없습니다. Tor를 사용하려면 Tor Browser에서 Aster Calendar을 여세요.",
-    tor_native_only:
-      "Aster Calendar에서는 Tor를 사용할 수 없습니다. Tor를 사용하려면 Tor Browser에서 Aster Calendar을 여세요.",
-    tor_plugin_missing:
-      "Aster Calendar에서는 Tor를 사용할 수 없습니다. Tor를 사용하려면 Tor Browser에서 Aster Calendar을 여세요.",
-    cdn_relay_misconfigured:
-      "이 빌드에는 CDN 릴레이가 구성되어 있지 않습니다. 설정에서 직접 연결로 전환하세요. 도움이 필요하면 hello@astermail.org로 문의하세요.",
-    device_repair_required:
-      "이 기기의 키가 없습니다. 데스크톱 앱에서 기기를 다시 페어링하세요. 계정과 데이터는 변경되지 않았습니다.",
-    device_challenge_mismatch:
-      "이 기기의 신원 확인이 일치하지 않았습니다. 변조의 가능성이 있습니다. 데스크톱 앱에서 다시 페어링하면 되고, 경고가 계속되면 hello@astermail.org으로 문의하면 됩니다.",
-    metadata_migration_stalled:
-      "여러 차례 시도했지만 로컬 저장소 업그레이드를 마치지 못했습니다. 연결을 확인하고 Aster를 다시 열면 해결됩니다. 서버의 메일은 안전합니다.",
     failed_to_queue_email:
       "이 이메일을 나중에 보내도록 저장하지 못했습니다. 다시 시도하세요. 임시 보관함에 저장되었습니다.",
     failed_to_send_queued:
@@ -9935,6 +10189,7 @@ export const ko = {
       "로그인이 완료되지 않았습니다. 다시 시도하세요. 계정은 잠기지 않았습니다.",
     failed_to_snooze_email:
       "이 이메일에 다시 알림을 설정하지 못했습니다. 다시 시도하세요. 이메일은 아직 받은편지함에 있습니다.",
+    failed_to_snooze_emails: "다시 시도하세요.",
     failed_to_unsnooze_email:
       "이 이메일을 받은편지함으로 되돌리지 못했습니다. 다시 시도하세요.",
     failed_to_list_snoozed:
@@ -9948,14 +10203,13 @@ export const ko = {
     internal_error: "내부 오류가 발생했습니다. 잠시 후 다시 시도하세요.",
     request_timeout:
       "요청 시간이 초과되었습니다. 연결을 확인하고 다시 시도하세요.",
+    unexpected_error: "예상대로 작동하지 않았습니다. 다시 시도하세요.",
     encryption_keys_not_loaded:
       "이 기기에 암호화 키가 불러와져 있지 않습니다. 로그아웃 후 다시 로그인하면 됩니다.",
     session_expired_reenter:
       "세션이 종료되었습니다. 다시 로그인하면 이어서 사용할 수 있습니다.",
     encryption_keys_unavailable:
       "암호화 키를 사용할 수 없습니다. 로그아웃 후 다시 로그인하면 됩니다.",
-    crypto_module_unavailable:
-      "이 기기에서 암호화를 불러오지 못했습니다. 페이지를 새로고침하면 대개 해결됩니다. 계속 발생하면 연결을 확인하세요.",
     session_expired_send:
       "세션이 종료되어 이메일을 보낼 수 없습니다. 다시 로그인하면 됩니다.",
     failed_encrypt_envelope:
@@ -10001,6 +10255,7 @@ export const ko = {
       "이 기기에서 로그인된 계정을 찾을 수 없습니다. 계속하려면 로그인하세요.",
     failed_queue_reply:
       "이 답장을 나중에 보내도록 저장하지 못했습니다. 다시 시도하세요. 임시 보관함에 저장되었습니다.",
+    no_recipients: "보내기 전에 수신자가 한 명 이상 필요합니다.",
     failed_queue_forward:
       "이 전달 메일을 나중에 보내도록 저장하지 못했습니다. 다시 시도하세요. 임시 보관함에 저장되었습니다.",
     failed_send:
@@ -10009,8 +10264,12 @@ export const ko = {
       "Aster에서 이 이메일이 전송되었는지 확인하지 못했습니다. 다시 시도하기 전에 보낸 편지함을 확인하세요. 임시 보관함에 저장되었습니다.",
     scheduled_may_have_sent:
       "이 예약된 이메일은 이미 전송되었을 수 있어 취소되지 않았습니다. 보낸 편지함을 확인하세요.",
+    incorrect_password:
+      "비밀번호가 올바르지 않습니다. 다시 시도하세요. 계정은 잠기지 않았습니다.",
     no_keys_available:
       "암호화 키를 사용할 수 없습니다. 로그아웃 후 다시 로그인하면 됩니다.",
+    session_expired_login:
+      "세션이 종료되었습니다. 계속하려면 다시 로그인하세요. 데이터와 임시 저장 메일은 서버에 저장되어 있습니다.",
     session_sign_in_as:
       "이 캘린더를 계속 사용하려면 {{email}}(으)로 로그인하세요.",
     session_account_switched:
@@ -10023,6 +10282,8 @@ export const ko = {
       "키 자료를 사용할 수 없습니다. 로그아웃 후 다시 로그인하면 됩니다.",
     storage_compromised:
       "저장소가 손상된 것으로 보입니다. 보안 설정에서 확인하거나 hello@astermail.org로 문의하세요.",
+    registration_failed:
+      "회원가입이 완료되지 않았습니다. 처음부터 다시 시도해 보세요. 계정이 생성되지 않았습니다.",
     registration_cancelled: "가입이 취소되었습니다.",
     authentication_failed_webauthn:
       "보안 키 로그인이 완료되지 않았거나 취소되었습니다. 다시 시도하세요.",
@@ -10034,12 +10295,10 @@ export const ko = {
     alias_too_long: "64자 이하로 입력하세요.",
     alias_consecutive_dots: "별칭에 연속된 점(.)이 포함될 수 없습니다.",
     alias_numeric_only: "별칭 이름은 숫자만으로 구성될 수 없습니다.",
-    alias_invalid_chars:
-      "별칭은 영문자, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.",
+    alias_not_available:
+      "이 별칭은 이미 사용 중입니다. 다른 별칭을 사용해 보세요.",
     domain_empty: "도메인 이름을 입력하세요.",
     domain_too_long: "도메인 이름이 너무 깁니다.",
-    domain_reserved:
-      "astermail.org와 aster.cx는 여기에 사용할 수 없습니다. 소유한 다른 도메인을 사용하세요.",
     domain_invalid_format: "유효한 도메인을 입력하세요.",
     domain_invalid_label:
       "이 도메인의 한 부분이 너무 길거나 짧습니다. 도메인을 확인하고 다시 시도하세요.",
@@ -10048,7 +10307,6 @@ export const ko = {
     address_empty: "주소를 입력하세요.",
     address_too_short: "한 글자 이상 입력하세요.",
     address_too_long: "64자 이하로 입력하세요.",
-    address_invalid_chars: "주소에 유효하지 않은 문자가 포함되어 있습니다.",
     address_consecutive_dots: "주소에 연속된 점(.)이 포함될 수 없습니다.",
     address_numeric_only: "주소는 숫자만으로 구성될 수 없습니다.",
     max_accounts:
@@ -10061,6 +10319,15 @@ export const ko = {
       "임시 저장 복호화에 실패했습니다. 다시 시도하면 됩니다.",
     version_conflict:
       "버전 충돌이 발생했습니다. 새로고침 후 다시 시도하면 됩니다.",
+    connection_failed:
+      "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 보세요.",
+    alias_invalid_chars:
+      "별칭은 영문자, 숫자, 점, 밑줄, 하이픈만 사용할 수 있습니다.",
+    address_invalid_chars: "주소에 유효하지 않은 문자가 포함되어 있습니다.",
+    domain_reserved:
+      "astermail.org와 aster.cx는 여기에 사용할 수 없습니다. 소유한 다른 도메인을 사용하세요.",
+    file_too_large:
+      "이 파일의 크기는 {{size}} MB로 {{limit}} MB 제한을 초과합니다. 더 작은 파일을 사용해 보세요.",
     no_emails_in_mbox: "이 MBOX 파일에서 이메일을 찾을 수 없습니다.",
     no_emails_in_pst: "이 PST 파일에서 이메일을 찾을 수 없습니다.",
     no_data_in_csv: "이 CSV 파일에 데이터가 없습니다.",
@@ -10085,29 +10352,50 @@ export const ko = {
     emails_skipped_invalid: "{{count}}개 이메일이 유효하지 않아 건너뜠습니다.",
     unrecognized_format:
       "Aster가 {{name}}을(를) 읽을 수 없습니다. 지원되는 형식은 MBOX, EML, CSV, PST입니다. 이 중 하나로 저장한 후 다시 시도하세요.",
+    unknown_error:
+      "예상대로 작동하지 않았습니다. 다시 시도하세요. 원인을 파악하지 못했습니다.",
+    health_check_failed: "진단이 완료되지 않았습니다. 다시 시도하세요.",
     unexpected_health_check_error: "다시 시도하세요.",
     all_emails_rejected:
       "이 파일의 이메일 {{count}}개가 모두 발신자나 본문이 없어 건너뛰었으므로 아무것도 가져오지 않았습니다. 원본 내보내기 파일을 확인하고 다시 시도하세요.",
-    alias_not_available:
-      "이 별칭은 이미 사용 중입니다. 다른 별칭을 사용해 보세요.",
-    connection_failed:
-      "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 보세요.",
-    failed_to_snooze_emails: "다시 시도하세요.",
-    file_too_large:
-      "이 파일의 크기는 {{size}} MB로 {{limit}} MB 제한을 초과합니다. 더 작은 파일을 사용해 보세요.",
-    health_check_failed: "진단이 완료되지 않았습니다. 다시 시도하세요.",
-    incorrect_password:
-      "비밀번호가 올바르지 않습니다. 다시 시도하세요. 계정은 잠기지 않았습니다.",
-    no_recipients: "보내기 전에 수신자가 한 명 이상 필요합니다.",
-    registration_failed:
-      "회원가입이 완료되지 않았습니다. 처음부터 다시 시도해 보세요. 계정이 생성되지 않았습니다.",
-    session_expired_login:
-      "세션이 종료되었습니다. 계속하려면 다시 로그인하세요. 데이터와 임시 저장 메일은 서버에 저장되어 있습니다.",
-    unexpected_error: "예상대로 작동하지 않았습니다. 다시 시도하세요.",
-    unknown_error:
-      "예상대로 작동하지 않았습니다. 다시 시도하세요. 원인을 파악하지 못했습니다.",
-    post_quantum_unavailable:
-      "Aster 계정 간 메일은 양자 내성 암호로 보호되지만 {{recipients}}님은 아직 양자 내성 키를 게시하지 않았습니다. 상대방에게 Aster를 열거나 앱을 업데이트해 달라고 요청한 뒤 다시 시도하세요. 임시보관한 메일은 저장되어 있습니다.",
+    wrong_vault_password:
+      "그 비밀번호로는 이 기기의 키를 잠금 해제할 수 없습니다. 다시 시도하세요. 계속 실패하면 astermail.org/reset에서 복구 코드를 사용하세요. 서버의 데이터는 변경되지 않았습니다.",
+    vault_tampered:
+      "이 기기의 암호화된 데이터가 예상과 다릅니다. 변조의 가능성이 있습니다. 설정의 보안에서 확인할 수 있고, 경고가 계속되면 hello@astermail.org으로 문의하면 됩니다. 서버의 데이터는 그대로입니다.",
+    vault_version_drift:
+      "암호화 저장소가 이전 버전의 Aster에서 만들어졌고, 지금 업그레이드하고 있습니다. 데이터는 안전하며 이 과정은 한 번만 진행됩니다.",
+    vault_missing_key:
+      "이 저장소를 읽는 데 필요한 기기 키를 찾지 못했습니다. 로그아웃 후 다시 로그인하면 이 기기가 다시 연결됩니다. 서버의 데이터는 그대로입니다.",
+    wrong_folder_password:
+      "폴더 비밀번호가 올바르지 않습니다. 다시 시도하세요. 폴더는 잠긴 상태로 유지됩니다.",
+    wrong_external_account_password:
+      "외부 계정 비밀번호가 일치하지 않았습니다. 설정에서 확인한 뒤 다시 시도하면 됩니다. 저장된 연결은 그대로입니다.",
+    decrypt_wrong_key:
+      "이 기기에는 이 이메일을 읽을 올바른 키가 없습니다. 로그아웃 후 다시 로그인하면 해결됩니다. 이메일은 서버에 안전하게 있습니다.",
+    decrypt_corrupt_ciphertext:
+      "이 이메일은 서버에 있지만 전송 중 손상된 것으로 보입니다. 새로 고침 후 다시 시도하면 해결됩니다. 계속 실패한다면 hello@astermail.org이 도와드릴 수 있습니다.",
+    decrypt_sender_error:
+      "발신자가 이 이메일을 읽을 수 없는 방식으로 암호화했습니다. 발신자에게 다시 보내 달라고 요청하세요. 다른 이메일에는 영향이 없습니다.",
+    metadata_undecryptable_change:
+      "이 기기에서는 이 메시지의 세부 정보를 열 수 없어 변경사항이 저장되지 않습니다. 키를 다시 불러오려면 로그아웃한 다음 다시 로그인하세요. 서버의 메시지는 그대로입니다.",
+    no_unsubscribe_method:
+      "이 발신자는 수신거부 헤더를 포함하지 않았습니다. 이메일 본문의 링크를 사용하거나 스팸으로 표시해도 같은 결과를 얻을 수 있습니다.",
+    invalid_unsubscribe_address:
+      "발신자의 수신거부 주소가 잘못된 형식으로 보입니다. 이메일 본문의 링크로 발신자 사이트에서 수신거부할 수 있습니다.",
+    tor_unsupported_platform:
+      "Aster Calendar에서는 Tor를 사용할 수 없습니다. Tor를 사용하려면 Tor Browser에서 Aster Calendar을 여세요.",
+    tor_native_only:
+      "Aster Calendar에서는 Tor를 사용할 수 없습니다. Tor를 사용하려면 Tor Browser에서 Aster Calendar을 여세요.",
+    tor_plugin_missing:
+      "Aster Calendar에서는 Tor를 사용할 수 없습니다. Tor를 사용하려면 Tor Browser에서 Aster Calendar을 여세요.",
+    cdn_relay_misconfigured:
+      "이 빌드에는 CDN 릴레이가 구성되어 있지 않습니다. 설정에서 직접 연결로 전환하세요. 도움이 필요하면 hello@astermail.org로 문의하세요.",
+    device_repair_required:
+      "이 기기의 키가 없습니다. 데스크톱 앱에서 기기를 다시 페어링하세요. 계정과 데이터는 변경되지 않았습니다.",
+    device_challenge_mismatch:
+      "이 기기의 신원 확인이 일치하지 않았습니다. 변조의 가능성이 있습니다. 데스크톱 앱에서 다시 페어링하면 되고, 경고가 계속되면 hello@astermail.org으로 문의하면 됩니다.",
+    metadata_migration_stalled:
+      "여러 차례 시도했지만 로컬 저장소 업그레이드를 마치지 못했습니다. 연결을 확인하고 Aster를 다시 열면 해결됩니다. 서버의 메일은 안전합니다.",
     load_failed: "불러오지 못했습니다. 다시 시도하세요.",
     data_integrity_failed:
       "이 데이터는 무결성 검사를 통과하지 못해 불러오지 않았습니다.",
@@ -10115,93 +10403,7 @@ export const ko = {
     number_out_of_range: "{{min}}에서 {{max}} 사이의 정수를 입력하세요.",
     invalid_date: "올바른 날짜를 입력하세요.",
   },
-  folder_retention: {
-    title: "폴더 자동 정리",
-    subtitle:
-      "폴더에서 오래된 메일을 자동으로 삭제합니다. 별표 표시하거나 고정한 메일은 항상 유지됩니다.",
-    add: "자동 정리 추가",
-    empty_title: "자동 정리 중인 폴더가 없습니다",
-    empty_description:
-      "폴더와 보관 기간을 선택하면 자동으로 정돈된 상태를 유지합니다.",
-    edit_title: "폴더 자동 정리",
-    folder: "폴더",
-    select_folder: "폴더 선택",
-    no_folders: "자동 정리를 사용하려면 먼저 사용자 폴더를 만드세요.",
-    retention_period: "다음 기간보다 오래된 메일 삭제",
-    days_suffix: "일",
-    mode: "정리할 때",
-    mode_trash: "휴지통으로 이동",
-    mode_trash_hint: "약 30일 동안 복구할 수 있습니다",
-    mode_permanent: "영구 삭제",
-    mode_permanent_hint: "되돌릴 수 없습니다",
-    mode_archive: "보관함으로 이동",
-    mode_archive_hint: "받은편지함에서 사라지지만 보관되고 복구할 수 있습니다",
-    enabled: "활성화됨",
-    preview_some: "다음 실행 때 약 {{count}}개의 메일이 정리됩니다.",
-    preview_none: "현재 이 규칙에 해당하는 메일이 없습니다.",
-    keeps_note: "별표 표시하거나 고정한 메일은 항상 유지됩니다.",
-    save: "저장",
-    cancel: "취소",
-    delete: "삭제",
-    remove: "제거",
-    permanent_confirm:
-      "이 폴더에서 {{days}}일보다 오래된 메일을 영구 삭제할까요? 되돌릴 수 없습니다.",
-    summary_older_than: "{{days}}일보다 오래됨",
-    summary_trash: "휴지통으로",
-    summary_permanent: "영구 삭제",
-    summary_archive: "보관함으로",
-    card_badge: "자동 정리",
-    disabled_badge: "꺼짐",
-    upgrade_title: "폴더 자동 정리는 유료 기능입니다",
-    upgrade_body:
-      "Star 이상으로 업그레이드하면 폴더를 자동으로 정리할 수 있습니다.",
-    save_failed: "자동 정리 규칙을 저장하지 못했습니다.",
-    load_failed: "자동 정리 규칙을 불러오지 못했습니다.",
-    deleted_toast: "자동 정리 규칙을 삭제했습니다.",
-    saved_toast: "자동 정리 규칙을 저장했습니다.",
-  },
   mail_rules: {
-    expr_empty_expression: "저장하기 전에 표현식을 입력하세요.",
-    expr_unterminated_string: "값에 닫는 따옴표가 없습니다.",
-    expr_unexpected_char: '"{{value}}" 문자는 여기에서 사용할 수 없습니다.',
-    expr_unexpected_token:
-      '"{{value}}"은(는) 여기에 올 수 없습니다. 철자, 따옴표, 괄호를 확인하세요.',
-    expr_expected_rparen: "닫는 괄호가 없습니다.",
-    expr_expected_field:
-      "여기에 from.address, subject, has_attachment 같은 필드 이름을 입력하세요.",
-    expr_unknown_field:
-      '"{{value}}"은(는) 사용할 수 있는 필드가 아닙니다. from.address, subject, body, has_attachment, spam_score, date_received를 사용해 보세요.',
-    expr_expected_operator:
-      "여기에 is, contains, ends_with, greater_than 같은 연산자를 입력하세요.",
-    expr_expected_string: '따옴표로 묶은 값을 입력하세요. 예: "example.com"',
-    expr_expected_number: "여기에 숫자를 입력하세요.",
-    expr_invalid_number: "숫자가 올바르지 않습니다.",
-    expr_expected_is: '여기에는 "is"라는 단어가 들어갑니다.',
-    expr_expected_bool_value: "여기에 true 또는 false를 입력하세요.",
-    expr_expected_bool_value_got:
-      '여기에는 "{{value}}"이(가) 아니라 true 또는 false를 입력하세요.',
-    expr_expected_auth_value:
-      "여기에 pass, fail, none 또는 missing을 입력하세요.",
-    expr_expected_auth_value_got:
-      '여기에는 "{{value}}"이(가) 아니라 pass, fail, none 또는 missing을 입력하세요.',
-    expr_expected_numeric_op:
-      "여기에 >, <, = 또는 equals 같은 숫자 비교를 입력하세요.",
-    expr_expected_date_op:
-      "여기에 older_than_days 또는 newer_than_days를 입력하세요.",
-    expr_expected_date_op_got:
-      '여기에는 "{{value}}"이(가) 아니라 older_than_days 또는 newer_than_days를 입력하세요.',
-    expr_bad_address_op:
-      '"{{value}}" 연산자는 주소 필드에서 작동하지 않습니다. is, contains, starts_with, ends_with, matches_domain, matches_regex를 사용해 보세요.',
-    expr_bad_text_op:
-      '"{{value}}" 연산자는 텍스트 필드에서 작동하지 않습니다. is, contains, starts_with, ends_with, is_empty, matches_regex를 사용해 보세요.',
-    expr_bad_attachment_op:
-      '"{{value}}" 연산자는 첨부 파일 이름에서 작동하지 않습니다. contains, ends_with, matches_regex를 사용해 보세요.',
-    expr_unhandled_field: "이 필드는 여기에서 사용할 수 없습니다.",
-    expr_misplaced_case_flag:
-      "case_sensitive는 따옴표로 묶은 텍스트 값 뒤에만 올 수 있습니다.",
-    expr_internal_error:
-      "이 표현식을 읽을 수 없습니다. 구문을 확인한 후 다시 시도하세요.",
-    expr_line_col: "({{line}}행, {{col}}열)",
     editor_description: "규칙에 이름을 붙이고 할 일을 지정하세요.",
     editor_server_notice:
       "규칙은 Aster 서버에서 실행되므로 Aster가 규칙의 조건과 전달 주소를 읽을 수 있습니다.",
@@ -10209,11 +10411,6 @@ export const ko = {
     title: "메일 규칙",
     subtitle: "수신 메일을 자동으로 정리합니다.",
     new_rule: "새 규칙",
-    at_limit_upgrade:
-      "플랜의 메일 규칙 한도에 도달했습니다. 더 추가하려면 업그레이드하세요.",
-    rule_limit_reached: "메일 규칙 한도 도달",
-    rule_limit_body:
-      "플랜의 메일 규칙 한도에 도달했습니다. 더 추가하려면 업그레이드하세요.",
     edit_rule: "규칙 편집",
     create_rule: "규칙 만들기",
     save_rule: "규칙 저장",
@@ -10326,14 +10523,14 @@ export const ko = {
     op_equals: "같다",
     op_older_than_days: "이전 (일)",
     op_newer_than_days: "이후 (일)",
-    regex_backreference:
-      "\\1 같은 역참조는 지원되지 않습니다. 사용하지 않고 패턴을 다시 작성하세요.",
-    regex_lookaround:
-      "전방 탐색과 후방 탐색은 지원되지 않습니다. 사용하지 않고 패턴을 다시 작성하세요.",
     regex_invalid:
       "이 정규식 패턴은 유효하지 않습니다. 구문을 확인하고 다시 시도하세요.",
     regex_empty: "저장하기 전에 정규식 패턴이 필요합니다.",
     regex_too_long: "이 정규식이 너무 깁니다. 줄인 버전이면 됩니다.",
+    regex_backreference:
+      "\\1 같은 역참조는 지원되지 않습니다. 사용하지 않고 패턴을 다시 작성하세요.",
+    regex_lookaround:
+      "전방 탐색과 후방 탐색은 지원되지 않습니다. 사용하지 않고 패턴을 다시 작성하세요.",
     last_condition_required:
       "이 규칙을 저장하기 전에 최소 하나의 조건이 필요합니다.",
     last_action_required:
@@ -10364,6 +10561,11 @@ export const ko = {
     rule_delete_failed:
       "이 규칙을 삭제하지 못했습니다. 다시 시도하세요. 규칙이 계속 적용됩니다.",
     snooze_needs_future: "미래의 날짜와 시간을 선택하세요.",
+    at_limit_upgrade:
+      "플랜의 메일 규칙 한도에 도달했습니다. 더 추가하려면 업그레이드하세요.",
+    rule_limit_reached: "메일 규칙 한도 도달",
+    rule_limit_body:
+      "플랜의 메일 규칙 한도에 도달했습니다. 더 추가하려면 업그레이드하세요.",
     match_case: "대소문자 구분",
     header_name_placeholder: "헤더 이름",
     value_unit_bytes: "B",
@@ -10422,6 +10624,47 @@ export const ko = {
       'from.address is "alice@example.com" and subject contains "영수증"',
     expression_parse_error:
       "이 표현식은 유효하지 않습니다. 구문을 확인하고 다시 시도하세요.",
+    expr_empty_expression: "저장하기 전에 표현식을 입력하세요.",
+    expr_unterminated_string: "값에 닫는 따옴표가 없습니다.",
+    expr_unexpected_char: '"{{value}}" 문자는 여기에서 사용할 수 없습니다.',
+    expr_unexpected_token:
+      '"{{value}}"은(는) 여기에 올 수 없습니다. 철자, 따옴표, 괄호를 확인하세요.',
+    expr_expected_rparen: "닫는 괄호가 없습니다.",
+    expr_expected_field:
+      "여기에 from.address, subject, has_attachment 같은 필드 이름을 입력하세요.",
+    expr_unknown_field:
+      '"{{value}}"은(는) 사용할 수 있는 필드가 아닙니다. from.address, subject, body, has_attachment, spam_score, date_received를 사용해 보세요.',
+    expr_expected_operator:
+      "여기에 is, contains, ends_with, greater_than 같은 연산자를 입력하세요.",
+    expr_expected_string: '따옴표로 묶은 값을 입력하세요. 예: "example.com"',
+    expr_expected_number: "여기에 숫자를 입력하세요.",
+    expr_invalid_number: "숫자가 올바르지 않습니다.",
+    expr_expected_is: '여기에는 "is"라는 단어가 들어갑니다.',
+    expr_expected_bool_value: "여기에 true 또는 false를 입력하세요.",
+    expr_expected_bool_value_got:
+      '여기에는 "{{value}}"이(가) 아니라 true 또는 false를 입력하세요.',
+    expr_expected_auth_value:
+      "여기에 pass, fail, none 또는 missing을 입력하세요.",
+    expr_expected_auth_value_got:
+      '여기에는 "{{value}}"이(가) 아니라 pass, fail, none 또는 missing을 입력하세요.',
+    expr_expected_numeric_op:
+      "여기에 >, <, = 또는 equals 같은 숫자 비교를 입력하세요.",
+    expr_expected_date_op:
+      "여기에 older_than_days 또는 newer_than_days를 입력하세요.",
+    expr_expected_date_op_got:
+      '여기에는 "{{value}}"이(가) 아니라 older_than_days 또는 newer_than_days를 입력하세요.',
+    expr_bad_address_op:
+      '"{{value}}" 연산자는 주소 필드에서 작동하지 않습니다. is, contains, starts_with, ends_with, matches_domain, matches_regex를 사용해 보세요.',
+    expr_bad_text_op:
+      '"{{value}}" 연산자는 텍스트 필드에서 작동하지 않습니다. is, contains, starts_with, ends_with, is_empty, matches_regex를 사용해 보세요.',
+    expr_bad_attachment_op:
+      '"{{value}}" 연산자는 첨부 파일 이름에서 작동하지 않습니다. contains, ends_with, matches_regex를 사용해 보세요.',
+    expr_unhandled_field: "이 필드는 여기에서 사용할 수 없습니다.",
+    expr_misplaced_case_flag:
+      "case_sensitive는 따옴표로 묶은 텍스트 값 뒤에만 올 수 있습니다.",
+    expr_internal_error:
+      "이 표현식을 읽을 수 없습니다. 구문을 확인한 후 다시 시도하세요.",
+    expr_line_col: "({{line}}행, {{col}}열)",
     cannot_render_visual:
       "이 규칙에는 시각적 편집기에서 표시할 수 없는 중첩된 조건이 있습니다. 표현식 보기에서 편집할 수 있습니다.",
     templates_button: "템플릿",
@@ -10470,6 +10713,51 @@ export const ko = {
     tpl_auth_failures_desc:
       "메일이 SPF, DKIM, DMARC 검사를 통과하지 못하면(스푸핑의 흔한 신호) 받은편지함에 넣지 않고 읽음으로 표시합니다.",
   },
+  folder_retention: {
+    title: "폴더 자동 정리",
+    subtitle:
+      "폴더에서 오래된 메일을 자동으로 삭제합니다. 별표 표시하거나 고정한 메일은 항상 유지됩니다.",
+    add: "자동 정리 추가",
+    empty_title: "자동 정리 중인 폴더가 없습니다",
+    empty_description:
+      "폴더와 보관 기간을 선택하면 자동으로 정돈된 상태를 유지합니다.",
+    edit_title: "폴더 자동 정리",
+    folder: "폴더",
+    select_folder: "폴더 선택",
+    no_folders: "자동 정리를 사용하려면 먼저 사용자 폴더를 만드세요.",
+    retention_period: "다음 기간보다 오래된 메일 삭제",
+    days_suffix: "일",
+    mode: "정리할 때",
+    mode_trash: "휴지통으로 이동",
+    mode_trash_hint: "약 30일 동안 복구할 수 있습니다",
+    mode_permanent: "영구 삭제",
+    mode_permanent_hint: "되돌릴 수 없습니다",
+    mode_archive: "보관함으로 이동",
+    mode_archive_hint: "받은편지함에서 사라지지만 보관되고 복구할 수 있습니다",
+    enabled: "활성화됨",
+    preview_some: "다음 실행 때 약 {{count}}개의 메일이 정리됩니다.",
+    preview_none: "현재 이 규칙에 해당하는 메일이 없습니다.",
+    keeps_note: "별표 표시하거나 고정한 메일은 항상 유지됩니다.",
+    save: "저장",
+    cancel: "취소",
+    delete: "삭제",
+    remove: "제거",
+    permanent_confirm:
+      "이 폴더에서 {{days}}일보다 오래된 메일을 영구 삭제할까요? 되돌릴 수 없습니다.",
+    summary_older_than: "{{days}}일보다 오래됨",
+    summary_trash: "휴지통으로",
+    summary_permanent: "영구 삭제",
+    summary_archive: "보관함으로",
+    card_badge: "자동 정리",
+    disabled_badge: "꺼짐",
+    upgrade_title: "폴더 자동 정리는 유료 기능입니다",
+    upgrade_body:
+      "Star 이상으로 업그레이드하면 폴더를 자동으로 정리할 수 있습니다.",
+    save_failed: "자동 정리 규칙을 저장하지 못했습니다.",
+    load_failed: "자동 정리 규칙을 불러오지 못했습니다.",
+    deleted_toast: "자동 정리 규칙을 삭제했습니다.",
+    saved_toast: "자동 정리 규칙을 저장했습니다.",
+  },
   badges: {
     title: "배지",
     description: "당신이 모은 개인적인 디테일.",
@@ -10486,7 +10774,6 @@ export const ko = {
     claim_failed: "다시 시도하세요.",
   },
   secure_view: {
-    powered_by_prefix: "다음을 통해 안전하게 전송됨:",
     title: "보안 메시지",
     from: "보낸 사람",
     expires: "만료",
@@ -10503,6 +10790,7 @@ export const ko = {
     not_found: "이 보안 메시지를 찾을 수 없습니다.",
     attachments: "첨부 파일",
     download: "다운로드",
+    powered_by_prefix: "다음을 통해 안전하게 전송됨:",
     deleted: "이 보안 메시지는 삭제되어 더 이상 사용할 수 없습니다.",
     reply_label: "답장 보내기",
     reply_placeholder: "답장을 입력하세요...",
@@ -10519,6 +10807,57 @@ export const ko = {
     delete_failed: "이 메시지를 삭제할 수 없습니다. 다시 시도하세요.",
   },
   compose: {},
+  passkeys: {
+    section_title: "패스키 및 보안 키",
+    section_description:
+      "패스키를 사용하면 기기의 생체 인식이나 PIN으로 빠르고 안전하게 로그인할 수 있습니다. 보안 키는 기기의 인증 도구를 2단계 인증 수단으로 사용합니다.",
+    add_passkey: "패스키 추가",
+    add_security_key: "보안 키 추가",
+    no_passkeys: "등록된 패스키나 보안 키가 없습니다",
+    passkey_badge: "패스키",
+    security_key_badge: "보안 키",
+    registered: "추가됨",
+    last_used: "마지막 사용",
+    never_used: "사용한 적 없음",
+    remove: "제거",
+    delete_passkey_title: "패스키를 삭제할까요?",
+    delete_passkey_description:
+      '"{{name}}"이(가) 계정에서 제거됩니다. 더 이상 이 패스키로 로그인할 수 없습니다.',
+    delete_security_key_title: "보안 키를 삭제할까요?",
+    other_devices_signed_out:
+      "Aster가 다른 기기에서 로그아웃했습니다. 다시 사용하려면 로그인한 다음 보안 키로 확인하십시오.",
+    remove_last_key_step_up_title: "마지막 보안 키를 제거할까요?",
+    remove_last_key_step_up_description:
+      "계정에 남은 마지막 2단계 인증 수단입니다. 제거하려면 비밀번호를 입력하십시오.",
+    delete_security_key_description:
+      '"{{name}}"이(가) 계정에서 제거됩니다. 더 이상 2차 인증 수단으로 사용할 수 없습니다.',
+    removed: "패스키를 제거했습니다",
+    rename: "이름 바꾸기",
+    rename_saved: "이름이 업데이트되었습니다",
+    register_success: "패스키를 등록했습니다",
+    registering: "등록 중…",
+    not_supported:
+      "이 브라우저는 패스키를 지원하지 않습니다. Chrome, Safari, Firefox 같은 최신 브라우저를 사용해 보세요.",
+    managed_in_mail:
+      "Aster Calendar에서는 패스키와 보안 키를 사용할 수 없습니다. 키를 추가하려면 Aster Mail을 사용하세요.",
+    sign_in_with_passkey: "패스키로 로그인",
+    authenticating: "인증 중…",
+    vault_needs_password:
+      "처음 한 번은 비밀번호를 입력해 보관함을 복호화해야 합니다.",
+    unnamed_passkey: "패스키",
+    unnamed_security_key: "보안 키",
+    passkey_setup_cancelled: "패스키 설정이 취소되었습니다.",
+    security_key_not_found:
+      "인증이 취소되었거나 기기 인증 수단을 사용할 수 없습니다.",
+    no_platform_authenticator:
+      "이 장치에 Windows Hello가 설정되어 있지 않습니다. Windows 설정 > 계정 > 로그인 옵션으로 이동하여 PIN, 지문 또는 얼굴 인식을 추가하세요.",
+    saved_to_password_manager:
+      "패스키가 비밀번호 관리자에 저장되었습니다. 대신 Windows Hello를 사용하려면 비밀번호 관리자 대화 상자가 나타날 때 닫으세요.",
+    passkey_hint:
+      "Windows Hello, Face ID 또는 Touch ID를 사용합니다. 비밀번호 관리자가 열리면 거기에 저장하거나 확장 프로그램을 일시 중지하여 Windows Hello를 직접 사용할 수 있습니다.",
+    security_key_hint:
+      "Windows Hello, YubiKey 또는 비밀번호 관리자를 사용하여 두 번째 인증 요소를 추가합니다.",
+  },
   shared_mailboxes: {
     tab_label: "공유 메일함",
     create: "만들기",
@@ -10720,47 +11059,6 @@ export const ko = {
     no_calendars_body: "캘린더를 만들어 일정을 추가해 보세요.",
     import_empty_title: "가져올 항목이 없습니다",
     decrypt_failed_title: "일부 일정을 열 수 없습니다",
-    new_calendar: "새 캘린더",
-    edit_calendar: "캘린더 편집",
-    calendar_name_placeholder: "업무, 가족, 여행",
-    delete_calendar_message:
-      "“{{name}}” 캘린더와 그 안의 모든 일정이 영구적으로 삭제됩니다. 삭제된 일정은 휴지통으로 이동하지 않습니다.",
-    clear_calendar_events: "모든 일정 삭제",
-    clear_calendar_title: "모든 일정을 삭제할까요?",
-    clear_calendar_message:
-      "“{{name}}”의 일정 {{count}}개가 영구적으로 삭제됩니다. 삭제된 일정은 휴지통으로 이동하지 않으며 되돌릴 수 없습니다.",
-    clear_calendar_counting: "일정 수를 세는 중…",
-    clear_calendar_empty_title: "삭제할 일정이 없음",
-    clear_calendar_empty_message: "“{{name}}”에 일정이 없습니다.",
-    clear_calendar_in_progress: "일정 삭제 중…",
-    clear_calendar_done: "일정 {{count}}개 삭제됨",
-    clear_calendar_failed: "일부 일정을 삭제하지 못했습니다. 다시 시도하세요.",
-    clear_calendar_partial_failed: "일정 {{count}}개를 삭제하지 못했습니다. 다시 시도하세요.",
-    clear_calendar_count_failed: "이 캘린더의 일정 수를 확인하지 못했습니다. 다시 시도하세요.",
-    tour_welcome_title: "Aster Calendar에 오신 것을 환영합니다",
-    tour_welcome_description:
-      "일정은 이 기기를 떠나기 전에 기기에서 암호화됩니다. 이 짧은 둘러보기에서 각 기능의 위치를 확인하세요.",
-    tour_create_title: "일정 만들기",
-    tour_create_description:
-      "만들기를 클릭해 일정이나 할 일을 추가하세요. C 키를 누르거나 시간 격자에서 드래그해 시간을 고를 수도 있습니다.",
-    tour_views_title: "보기 전환",
-    tour_views_description:
-      "일, 주, 월, 연도, 일정 목록 보기를 전환하세요. D, W, M, Y, A 키로도 같은 작업을 할 수 있습니다.",
-    tour_mini_month_title: "날짜로 이동",
-    tour_mini_month_description:
-      "미니 달력에서 날짜를 클릭하면 해당 날짜로 이동합니다. T 키를 누르면 오늘로 돌아갑니다.",
-    tour_calendars_title: "내 캘린더",
-    tour_calendars_description:
-      "더하기 버튼으로 캘린더를 추가하세요. 캘린더 메뉴에서 이름이나 색을 바꾸고, 숨기거나 삭제할 수 있습니다.",
-    tour_search_title: "일정 검색",
-    tour_search_description:
-      "제목, 장소, 참석자로 일정을 찾으세요. 슬래시 키를 누르면 검색이 시작됩니다.",
-    tour_settings_title: "나만의 설정",
-    tour_settings_description:
-      "설정에서 주 시작 요일, 시간대, 기본 알림, 색을 지정하세요.",
-    tour_done_title: "준비 완료",
-    tour_done_description:
-      "언제든 물음표 키를 누르면 모든 키보드 단축키를 볼 수 있습니다.",
     week_number_short: "{{number}}주",
     settings_sync_note:
       "이 설정은 계정에 로그인된 모든 Aster 앱과 동기화됩니다.",
@@ -10806,6 +11104,13 @@ export const ko = {
     trash_delete_forever: "영구 삭제",
     trash_deleted_on: "{{date}}에 삭제됨",
     trash_restored: "일정이 복원되었습니다",
+    day_of_span: "{{total}}일 중 {{current}}일째",
+    continues_from_previous_day: "전날부터 계속",
+    continues_to_next_day: "다음 날로 계속",
+    guests_can_list: "게스트 권한: {{list}}",
+    guest_permission_modify_phrase: "일정 수정",
+    guest_permission_invite_phrase: "다른 사람 초대",
+    guest_permission_see_guests_phrase: "게스트 목록 보기",
     trash_search_placeholder: "휴지통 검색",
     trash_search_label: "삭제된 일정 검색",
     trash_filter_label: "캘린더별로 필터링",
@@ -10873,14 +11178,17 @@ export const ko = {
     settings_birthdays: "생일",
     remove_birthdays_calendar: "캘린더 제거",
     remove_birthdays_calendar_title: "{{name}}을(를) 제거하시겠습니까?",
-    remove_birthdays_calendar_message: "모든 기기의 캘린더에 연락처의 생일이 더 이상 표시되지 않습니다. 연락처는 변경되지 않으며 설정에서 캘린더를 다시 추가할 수 있습니다.",
+    remove_birthdays_calendar_message:
+      "모든 기기의 캘린더에 연락처의 생일이 더 이상 표시되지 않습니다. 연락처는 변경되지 않으며 설정에서 캘린더를 다시 추가할 수 있습니다.",
     birthdays_removed_toast: "캘린더가 제거됨",
     birthdays_restored_toast: "캘린더가 다시 추가됨",
-    birthdays_removed_description: "연락처의 생일이 모든 기기에서 숨겨져 있습니다.",
+    birthdays_removed_description:
+      "연락처의 생일이 모든 기기에서 숨겨져 있습니다.",
     add_birthdays_calendar_back: "다시 추가",
     settings_birthdays_desc: "연락처의 생일 표시",
     busy_feed_section_title: "바쁜 시간 공유",
-    busy_feed_section_desc: "일정 조율 도구에 내가 바쁜 시간을 보여 주는 비공개 링크를 제공하세요. 링크는 시작 시간과 종료 시간만 공유하며 제목, 위치, 게스트, 메모는 절대 공유하지 않습니다.",
+    busy_feed_section_desc:
+      "일정 조율 도구에 내가 바쁜 시간을 보여 주는 비공개 링크를 제공하세요. 링크는 시작 시간과 종료 시간만 공유하며 제목, 위치, 게스트, 메모는 절대 공유하지 않습니다.",
     busy_feed_not_shared: "공유 안 함",
     busy_feed_waiting: "공유 중. 첫 업데이트를 기다리는 중입니다.",
     busy_feed_updated: "공유 중. {{time}}에 업데이트됨",
@@ -10889,21 +11197,30 @@ export const ko = {
     busy_feed_new_link: "새 링크 만들기",
     busy_feed_stop: "공유 중지",
     busy_feed_link_title: "내 바쁜 시간 링크",
-    busy_feed_link_desc: "{{name}}이(가) 바쁜 시간을 공유하려면 이 링크를 일정 조율 도구에 붙여 넣으세요.",
+    busy_feed_link_desc:
+      "{{name}}이(가) 바쁜 시간을 공유하려면 이 링크를 일정 조율 도구에 붙여 넣으세요.",
     busy_feed_copy: "링크 복사",
-    busy_feed_shared_detail: "링크에는 각 바쁜 시간의 시작과 끝만 표시됩니다. 제목, 위치, 게스트, 메모는 비공개로 암호화된 상태로 유지됩니다.",
-    busy_feed_keep_private: "링크가 있는 사람은 누구나 내 바쁜 시간을 볼 수 있으므로 신뢰하는 도구와만 공유하세요. 설정에서 언제든지 새 링크를 만들거나 공유를 중지할 수 있습니다.",
+    busy_feed_shared_detail:
+      "링크에는 각 바쁜 시간의 시작과 끝만 표시됩니다. 제목, 위치, 게스트, 메모는 비공개로 암호화된 상태로 유지됩니다.",
+    busy_feed_keep_private:
+      "링크가 있는 사람은 누구나 내 바쁜 시간을 볼 수 있으므로 신뢰하는 도구와만 공유하세요. 설정에서 언제든지 새 링크를 만들거나 공유를 중지할 수 있습니다.",
     busy_feed_stop_title: "바쁜 시간 공유를 중지할까요?",
-    busy_feed_stop_message: "링크가 즉시 작동을 멈추며, 이 링크를 사용하는 일정 조율 도구는 더 이상 내가 바쁜 시간을 볼 수 없습니다.",
+    busy_feed_stop_message:
+      "링크가 즉시 작동을 멈추며, 이 링크를 사용하는 일정 조율 도구는 더 이상 내가 바쁜 시간을 볼 수 없습니다.",
     busy_feed_new_link_title: "새 링크를 만들까요?",
-    busy_feed_new_link_message: "현재 링크는 즉시 작동을 멈춥니다. 이 링크를 사용하는 일정 조율 도구를 새 링크로 업데이트하세요.",
+    busy_feed_new_link_message:
+      "현재 링크는 즉시 작동을 멈춥니다. 이 링크를 사용하는 일정 조율 도구를 새 링크로 업데이트하세요.",
     busy_feed_stopped: "바쁜 시간을 더 이상 공유하지 않습니다",
     busy_feed_copied: "링크가 복사됨",
-    busy_feed_error: "바쁜 시간 공유를 업데이트하지 못했습니다. 다시 시도하세요.",
-    busy_feed_publish_later: "링크가 준비되었습니다. 다음 업데이트 후에 바쁜 시간이 표시됩니다.",
-    busy_feed_paused: "일시 중지됨. 현재 링크로 계속 공유하려면 이 옵션을 켜세요.",
+    busy_feed_error:
+      "바쁜 시간 공유를 업데이트하지 못했습니다. 다시 시도하세요.",
+    busy_feed_publish_later:
+      "링크가 준비되었습니다. 다음 업데이트 후에 바쁜 시간이 표시됩니다.",
+    busy_feed_paused:
+      "일시 중지됨. 현재 링크로 계속 공유하려면 이 옵션을 켜세요.",
     busy_feed_resumed: "바쁜 시간을 다시 공유합니다",
-    busy_feed_resumed_later: "공유가 켜져 있습니다. 다음 업데이트 후에 바쁜 시간이 표시됩니다.",
+    busy_feed_resumed_later:
+      "공유가 켜져 있습니다. 다음 업데이트 후에 바쁜 시간이 표시됩니다.",
     settings_info_birthdays:
       "각 연락처의 생일을 읽기 전용 종일 항목으로 매년 캘린더에 추가합니다.",
     settings_subscriptions: "구독",
@@ -10925,7 +11242,6 @@ export const ko = {
     booking_confirm: "예약 확정",
     booking_submitting: "예약 중...",
     booking_failed: "해당 시간은 마감되었습니다. 다른 시간을 선택하세요.",
-    booking_details_invalid: "이름과 유효한 이메일을 입력하세요.",
     booking_slot_taken:
       "다른 사람이 그 시간을 예약했습니다. 다른 시간을 선택하세요.",
     booking_limit_reached: "이 호스트와의 예정된 예약이 이미 최대 개수입니다.",
@@ -10939,6 +11255,7 @@ export const ko = {
     booking_time_zone: "시간은 {{time_zone}} 기준입니다.",
     booking_load_failed:
       "예약 페이지를 불러올 수 없습니다. 연결을 확인한 후 다시 시도하세요.",
+    booking_details_invalid: "이름과 유효한 이메일을 입력하세요.",
     booking_received: "새 예약: {{guest}} ({{schedule}})",
     cancel_booking: "예약 취소",
     cancel_booking_confirmation:
@@ -10960,38 +11277,51 @@ export const ko = {
     decrypt_failed_banner:
       "캘린더 항목 {{count}}개를 복호화할 수 없습니다. 다른 일정은 표시됩니다.",
     decrypt_failed_retry: "다시 시도",
-    decrypt_retry_opened: "항목 {{count}}개를 열었습니다",
-    decrypt_retry_opened_one: "항목 {{count}}개를 열었습니다",
-    decrypt_retry_still_failed: "항목 {{count}}개를 아직 열 수 없습니다",
-    decrypt_retry_still_failed_one: "항목 {{count}}개를 아직 열 수 없습니다",
     unreadable_remove_action: "읽을 수 없는 캘린더 제거",
     unreadable_remove_title: "읽을 수 없는 캘린더 {{count}}개를 제거할까요?",
-    unreadable_remove_title_one: "읽을 수 없는 캘린더 {{count}}개를 제거할까요?",
-    unreadable_remove_message: "현재 키로는 이 캘린더와 일정을 열 수 없으므로 제거하면 되돌릴 수 없습니다. 다른 캘린더는 그대로 유지되며, 나중에 일정을 다시 가져올 수 있습니다.",
+    unreadable_remove_title_one:
+      "읽을 수 없는 캘린더 {{count}}개를 제거할까요?",
+    unreadable_remove_message:
+      "현재 키로는 이 캘린더와 일정을 열 수 없으므로 제거하면 되돌릴 수 없습니다. 다른 캘린더는 그대로 유지되며, 나중에 일정을 다시 가져올 수 있습니다.",
     unreadable_remove_recoverable_message:
       "재설정 전의 이전 비밀번호, 복구 코드 또는 키 파일로 이 캘린더를 아직 열 수 있습니다. 대신 제거하면 되돌릴 수 없습니다. 다른 캘린더는 그대로 유지되며, 남은 캘린더가 없으면 새 빈 캘린더가 만들어집니다.",
     unreadable_remove_confirm: "제거",
     unreadable_removed: "읽을 수 없는 캘린더 {{count}}개를 제거했습니다",
     unreadable_removed_one: "읽을 수 없는 캘린더 {{count}}개를 제거했습니다",
-    unreadable_opened_instead: "캘린더가 열렸으므로 아무것도 제거하지 않았습니다.",
-    unreadable_remove_keys_unavailable: "키를 아직 불러오지 못했습니다. 로그아웃했다가 다시 로그인한 후 다시 시도하세요.",
-    unreadable_remove_failed: "일부 캘린더를 제거하지 못했습니다. 다시 시도하세요.",
+    unreadable_opened_instead:
+      "캘린더가 열렸으므로 아무것도 제거하지 않았습니다.",
+    unreadable_remove_keys_unavailable:
+      "키를 아직 불러오지 못했습니다. 로그아웃했다가 다시 로그인한 후 다시 시도하세요.",
+    unreadable_remove_failed:
+      "일부 캘린더를 제거하지 못했습니다. 다시 시도하세요.",
     unreadable_partial_body: "캘린더 {{count}}개를 현재 키로 열 수 없습니다.",
-    unreadable_partial_body_one: "캘린더 {{count}}개를 현재 키로 열 수 없습니다.",
-    unreadable_blocks_new_calendar: "열 수 없는 캘린더도 캘린더 한도에 포함됩니다. 캘린더를 추가하려면 먼저 사이드바에서 제거하세요.",
+    unreadable_partial_body_one:
+      "캘린더 {{count}}개를 현재 키로 열 수 없습니다.",
+    unreadable_blocks_new_calendar:
+      "열 수 없는 캘린더도 캘린더 한도에 포함됩니다. 캘린더를 추가하려면 먼저 사이드바에서 제거하세요.",
+    decrypt_retry_opened: "항목 {{count}}개를 열었습니다",
+    decrypt_retry_opened_one: "항목 {{count}}개를 열었습니다",
+    decrypt_retry_still_failed: "항목 {{count}}개를 아직 열 수 없습니다",
+    decrypt_retry_still_failed_one: "항목 {{count}}개를 아직 열 수 없습니다",
     decrypt_failed_remove: "읽을 수 없는 항목 제거",
     decrypt_removed: "읽을 수 없는 항목 {{count}}개를 제거했습니다",
     decrypt_removed_one: "읽을 수 없는 항목 {{count}}개를 제거했습니다",
     decrypt_remove_title: "읽을 수 없는 항목 {{count}}개를 제거할까요?",
-    decrypt_remove_message: "현재 키로는 이 항목을 열 수 없으므로 제거하면 되돌릴 수 없습니다. 다른 일정은 그대로 유지됩니다.",
+    decrypt_remove_message:
+      "현재 키로는 이 항목을 열 수 없으므로 제거하면 되돌릴 수 없습니다. 다른 일정은 그대로 유지됩니다.",
     decrypt_remove_failed: "일부 항목을 제거하지 못했습니다. 다시 시도하세요.",
-    decrypt_remove_opened_instead: "항목이 열렸으므로 아무것도 제거되지 않았습니다.",
-    decrypt_failed_recoverable_banner: "일부 캘린더 항목은 비밀번호를 재설정하기 전의 키를 사용합니다. 열려면 데이터를 복구하세요.",
+    decrypt_remove_opened_instead:
+      "항목이 열렸으므로 아무것도 제거되지 않았습니다.",
+    decrypt_failed_recoverable_banner:
+      "일부 캘린더 항목은 비밀번호를 재설정하기 전의 키를 사용합니다. 열려면 데이터를 복구하세요.",
     unreadable_recover_action: "데이터 복구",
-    unreadable_recoverable: "이 항목은 아직 복구할 수 있는 키를 사용하므로 아무것도 제거되지 않았습니다. 열려면 데이터를 복구하세요.",
+    unreadable_recoverable:
+      "이 항목은 아직 복구할 수 있는 키를 사용하므로 아무것도 제거되지 않았습니다. 열려면 데이터를 복구하세요.",
     locked_state_title: "캘린더 항목을 아직 열 수 없습니다",
-    locked_state_body: "현재 키로는 이 항목을 열 수 없습니다. 다시 시도하거나, 읽을 수 없는 캘린더를 제거하고 새 캘린더를 시작하세요.",
-    locked_state_recoverable_body: "이 항목은 비밀번호를 재설정하기 전의 키를 사용합니다. 열려면 이전 비밀번호, 복구 코드 또는 키 파일로 데이터를 복구하세요.",
+    locked_state_body:
+      "현재 키로는 이 항목을 열 수 없습니다. 다시 시도하거나, 읽을 수 없는 캘린더를 제거하고 새 캘린더를 시작하세요.",
+    locked_state_recoverable_body:
+      "이 항목은 비밀번호를 재설정하기 전의 키를 사용합니다. 열려면 이전 비밀번호, 복구 코드 또는 키 파일로 데이터를 복구하세요.",
     sync_conflict_title: "이 일정이 다른 기기에서 변경되었습니다",
     sync_conflict_calendar_title: "이 캘린더가 다른 기기에서 변경되었습니다",
     sync_conflict_description: "유지할 버전을 선택하세요.",
@@ -11013,8 +11343,8 @@ export const ko = {
     settings_appointment_create: "예약 페이지 만들기",
     settings_appointment_created: "예약 페이지를 만들었습니다",
     settings_appointment_link_copied: "예약 링크 복사됨",
-    settings_appointment_duration: "약속 길이",
     settings_appointment_days: "요일",
+    settings_appointment_duration: "약속 길이",
     settings_appointment_from: "시작",
     settings_appointment_to: "종료",
     insights_title: "시간 통계",
@@ -11089,6 +11419,49 @@ export const ko = {
       "캘린더를 저장하지 못했습니다. 다시 시도하세요.",
     settings_calendar_delete_failed:
       "캘린더를 삭제하지 못했습니다. 다시 시도하세요.",
+    new_calendar: "새 캘린더",
+    edit_calendar: "캘린더 편집",
+    calendar_name_placeholder: "업무, 가족, 여행",
+    delete_calendar_message:
+      "“{{name}}” 캘린더와 그 안의 모든 일정이 영구적으로 삭제됩니다. 삭제된 일정은 휴지통으로 이동하지 않습니다.",
+    clear_calendar_events: "모든 일정 삭제",
+    clear_calendar_title: "모든 일정을 삭제할까요?",
+    clear_calendar_message:
+      "“{{name}}”의 일정 {{count}}개가 영구적으로 삭제됩니다. 삭제된 일정은 휴지통으로 이동하지 않으며 되돌릴 수 없습니다.",
+    clear_calendar_counting: "일정 수를 세는 중…",
+    clear_calendar_empty_title: "삭제할 일정이 없음",
+    clear_calendar_empty_message: "“{{name}}”에 일정이 없습니다.",
+    clear_calendar_in_progress: "일정 삭제 중…",
+    clear_calendar_done: "일정 {{count}}개 삭제됨",
+    clear_calendar_failed: "일부 일정을 삭제하지 못했습니다. 다시 시도하세요.",
+    clear_calendar_partial_failed:
+      "일정 {{count}}개를 삭제하지 못했습니다. 다시 시도하세요.",
+    clear_calendar_count_failed:
+      "이 캘린더의 일정 수를 확인하지 못했습니다. 다시 시도하세요.",
+    tour_welcome_title: "Aster Calendar에 오신 것을 환영합니다",
+    tour_welcome_description:
+      "일정은 이 기기를 떠나기 전에 기기에서 암호화됩니다. 이 짧은 둘러보기에서 각 기능의 위치를 확인하세요.",
+    tour_create_title: "일정 만들기",
+    tour_create_description:
+      "만들기를 클릭해 일정이나 할 일을 추가하세요. C 키를 누르거나 시간 격자에서 드래그해 시간을 고를 수도 있습니다.",
+    tour_views_title: "보기 전환",
+    tour_views_description:
+      "일, 주, 월, 연도, 일정 목록 보기를 전환하세요. D, W, M, Y, A 키로도 같은 작업을 할 수 있습니다.",
+    tour_mini_month_title: "날짜로 이동",
+    tour_mini_month_description:
+      "미니 달력에서 날짜를 클릭하면 해당 날짜로 이동합니다. T 키를 누르면 오늘로 돌아갑니다.",
+    tour_calendars_title: "내 캘린더",
+    tour_calendars_description:
+      "더하기 버튼으로 캘린더를 추가하세요. 캘린더 메뉴에서 이름이나 색을 바꾸고, 숨기거나 삭제할 수 있습니다.",
+    tour_search_title: "일정 검색",
+    tour_search_description:
+      "제목, 장소, 참석자로 일정을 찾으세요. 슬래시 키를 누르면 검색이 시작됩니다.",
+    tour_settings_title: "나만의 설정",
+    tour_settings_description:
+      "설정에서 주 시작 요일, 시간대, 기본 알림, 색을 지정하세요.",
+    tour_done_title: "준비 완료",
+    tour_done_description:
+      "언제든 물음표 키를 누르면 모든 키보드 단축키를 볼 수 있습니다.",
     settings_group: "캘린더",
     invite_yes: "참석",
     invite_maybe: "미정",
@@ -11258,10 +11631,10 @@ export const ko = {
     change_view: "보기 변경",
     clear_search: "검색 지우기",
     loading_calendar: "캘린더를 불러오는 중",
-    empty_range_title: "일정 없음",
     first_run_title: "캘린더가 비어 있습니다",
     first_run_body: "첫 일정을 만들거나 .ics 파일에서 일정을 가져오세요.",
     first_run_import: ".ics 파일 가져오기",
+    empty_range_title: "일정 없음",
     empty_range_body: "이 기간에 일정이 없습니다.",
     schedule_range_label: "일정 기간",
     schedule_range_upcoming: "다가오는 일정",
@@ -11275,8 +11648,10 @@ export const ko = {
     schedule_range_start: "시작일",
     schedule_range_end: "종료일",
     schedule_range_apply: "적용",
-    schedule_range_cap_hint: "사용자 지정 기간은 최대 2년까지 설정할 수 있습니다.",
-    schedule_range_end_before_start: "시작일과 같거나 이후인 종료일을 선택하세요.",
+    schedule_range_cap_hint:
+      "사용자 지정 기간은 최대 2년까지 설정할 수 있습니다.",
+    schedule_range_end_before_start:
+      "시작일과 같거나 이후인 종료일을 선택하세요.",
     schedule_range_too_long: "시작일로부터 2년 이내의 종료일을 선택하세요.",
     empty_search_title: "일치하는 일정 없음",
     empty_search_body:
@@ -11651,30 +12026,6 @@ export const ko = {
     settings_import_done: "일정 {{count}}개 가져옴",
     settings_import_none: "파일에서 일정을 찾지 못했습니다",
     settings_import_failed: "해당 파일을 가져올 수 없습니다",
-    recurrence_position_first: "첫째",
-    recurrence_position_second: "둘째",
-    recurrence_position_third: "셋째",
-    recurrence_position_fourth: "넷째",
-    recurrence_position_last: "마지막",
-    recurrence_monthly_by_position: "{{rule}} ({{position}} {{weekday}})",
-    recurrence_has_advanced_rules: "{{rule}} (사용자 지정 규칙 포함)",
-    recurrence_ends_before_start:
-      "종료 날짜는 시작 날짜와 같거나 그 이후여야 합니다",
-    settings_export_failed: "캘린더를 내보낼 수 없습니다",
-    settings_import_too_large: "25 MB보다 작은 파일을 선택하세요",
-    import_partial: "중단 전에 {{count}}개의 일정을 가져왔습니다",
-    invite_card_organizer_label: "주최자: {{name}}",
-    invite_card_reply_from: "{{email}}에서 답장합니다.",
-    invite_card_reply_from_label: "답장 보낼 주소",
-    invite_card_choose_reply_address: "주소 선택",
-    invite_card_reply_address_needed: "응답하려면 답장을 보낼 주소를 선택하세요.",
-    invite_card_reply_to: "답장이 {{email}}(으)로 전송됩니다.",
-    invite_card_confirm_organizer: "주최자 {{email}}에게 답장 보내기",
-    invite_card_reply_target_unverified: "Aster에서 주최자의 주소를 확인할 수 없습니다. 답장을 보내려면 이 주소를 신뢰한다고 확인하세요.",
-    invite_reply_needs_address: "응답이 저장되었습니다. 답장을 보내려면 초대장을 열고 답장을 보낼 주소를 선택하세요.",
-    invite_card_remove_canceled: "취소된 일정 삭제",
-    settings_conference_url_invalid: "올바른 https URL을 입력하세요",
-    attendee_limit_reached: "참석자는 최대 100명까지 추가할 수 있습니다",
     invite_send_title: "초대를 보낼까요?",
     invite_send_message: "게스트 {{count}}명에게 초대를 보낼까요?",
     invite_send_message_one: "게스트 {{count}}명에게 초대를 보낼까요?",
@@ -11751,13 +12102,25 @@ export const ko = {
       "이 메시지는 이 일정의 주최자가 보낸 것이 아니므로 일정이 변경되지 않았습니다.",
     invite_not_sent_toast: "일정을 저장했습니다. 초대장은 보내지 않았습니다.",
     invite_cancel_not_sent_toast: "취소 알림은 보내지 않았습니다.",
-    invite_reply_not_sent_toast: "응답을 저장했습니다. 주최자에게는 알리지 않았습니다.",
+    invite_reply_not_sent_toast:
+      "응답을 저장했습니다. 주최자에게는 알리지 않았습니다.",
     invite_card_reply_sent: "주최자에게 응답을 보냈습니다.",
     invite_card_reply_send_failed: "응답은 저장되었지만 보내지 못했습니다.",
     invite_card_guests: "게스트",
     invite_card_you: "나",
     invite_card_loading: "초대를 읽는 중...",
     invite_card_organizer_self: "이 일정의 주최자는 회원님입니다.",
+    invite_card_reply_from: "{{email}}에서 답장합니다.",
+    invite_card_reply_from_label: "답장 보낼 주소",
+    invite_card_choose_reply_address: "주소 선택",
+    invite_card_reply_address_needed:
+      "응답하려면 답장을 보낼 주소를 선택하세요.",
+    invite_card_reply_to: "답장이 {{email}}(으)로 전송됩니다.",
+    invite_card_confirm_organizer: "주최자 {{email}}에게 답장 보내기",
+    invite_card_reply_target_unverified:
+      "Aster에서 주최자의 주소를 확인할 수 없습니다. 답장을 보내려면 이 주소를 신뢰한다고 확인하세요.",
+    invite_reply_needs_address:
+      "응답이 저장되었습니다. 답장을 보내려면 초대장을 열고 답장을 보낼 주소를 선택하세요.",
     invite_your_response: "내 응답",
     import_title: "일정 가져오기",
     import_file: "파일",
@@ -11767,7 +12130,8 @@ export const ko = {
     import_already_present: "{{count}}개는 이미 캘린더에 있음",
     import_already_present_one: "{{count}}개는 이미 캘린더에 있음",
     import_already_present_other: "{{count}}개는 이미 캘린더에 있음",
-    import_unknown_time_zones: "일부 일정에서 인식할 수 없는 시간대({{zones}})를 사용하므로 현지 시간으로 표시됩니다. 가져온 후 시간을 확인하세요.",
+    import_unknown_time_zones:
+      "일부 일정에서 인식할 수 없는 시간대({{zones}})를 사용하므로 현지 시간으로 표시됩니다. 가져온 후 시간을 확인하세요.",
     import_target: "추가할 캘린더",
     import_action: "일정 {{count}}개 가져오기",
     import_action_one: "일정 {{count}}개 가져오기",
@@ -11834,7 +12198,8 @@ export const ko = {
       "Aster creates the file on this device. Once you save it, the file isn't encrypted, so store it somewhere you trust.",
     ie_sub_name_placeholder: "Team holidays",
     ie_sub_url_label: "Calendar URL",
-    ie_sub_url_hint: "Use a public iCal link that starts with https:// or webcal://",
+    ie_sub_url_hint:
+      "Use a public iCal link that starts with https:// or webcal://",
     ie_sub_fetch_note:
       "Aster 서버가 대신 피드를 다운로드하므로 피드 제공자는 사용자의 IP 주소를 볼 수 없습니다. 다운로드하는 동안 Aster 서버는 링크와 피드의 일정을 읽을 수 있습니다.",
     ie_sub_url_error: "Enter a URL that starts with https:// or webcal://",
@@ -11866,13 +12231,22 @@ export const ko = {
     ie_sub_removed: "Unsubscribed from {{ name }}",
     event_save_failed:
       "이 일정이 저장되지 않았습니다. 다시 시도하면 될 거예요.",
-    day_of_span: "{{total}}일 중 {{current}}일째",
-    continues_from_previous_day: "전날부터 계속",
-    continues_to_next_day: "다음 날로 계속",
-    guests_can_list: "게스트 권한: {{list}}",
-    guest_permission_modify_phrase: "일정 수정",
-    guest_permission_invite_phrase: "다른 사람 초대",
-    guest_permission_see_guests_phrase: "게스트 목록 보기",
+    recurrence_position_first: "첫째",
+    recurrence_position_second: "둘째",
+    recurrence_position_third: "셋째",
+    recurrence_position_fourth: "넷째",
+    recurrence_position_last: "마지막",
+    recurrence_monthly_by_position: "{{rule}} ({{position}} {{weekday}})",
+    recurrence_has_advanced_rules: "{{rule}} (사용자 지정 규칙 포함)",
+    recurrence_ends_before_start:
+      "종료 날짜는 시작 날짜와 같거나 그 이후여야 합니다",
+    settings_export_failed: "캘린더를 내보낼 수 없습니다",
+    settings_import_too_large: "25 MB보다 작은 파일을 선택하세요",
+    import_partial: "중단 전에 {{count}}개의 일정을 가져왔습니다",
+    invite_card_organizer_label: "주최자: {{name}}",
+    invite_card_remove_canceled: "취소된 일정 삭제",
+    settings_conference_url_invalid: "올바른 https URL을 입력하세요",
+    attendee_limit_reached: "참석자는 최대 100명까지 추가할 수 있습니다",
   },
   tasks: {
     created_on: "{{date}}에 생성됨",
@@ -12078,72 +12452,111 @@ export const ko = {
   },
   guard: {
     approve_expires_in: "{{time}} 후 만료",
-    rescue_applied_body: "Aster Guard가 꺼졌습니다. 비밀번호로 로그인한 다음, 계정을 보호하려면 Guard를 다시 설정하세요.",
+    rescue_applied_body:
+      "Aster Guard가 꺼졌습니다. 비밀번호로 로그인한 다음, 계정을 보호하려면 Guard를 다시 설정하세요.",
     rescue_applied_title: "복구 완료",
     rescue_sign_in: "로그인",
-    rescue_stopped_body: "계정에 로그인된 기기가 이 복구를 중지했으므로 Aster Guard는 계속 켜져 있습니다.",
+    rescue_stopped_body:
+      "계정에 로그인된 기기가 이 복구를 중지했으므로 Aster Guard는 계속 켜져 있습니다.",
     rescue_stopped_title: "복구가 중지됨",
     rescue_waiting_title: "복구 진행 중",
     sign_in_back: "로그인으로 돌아가기",
-    sign_in_code_hint: "다른 기기에서 설정 > Guard를 열면 5자리 코드를 볼 수 있습니다.",
+    sign_in_code_hint:
+      "다른 기기에서 설정 > Guard를 열면 5자리 코드를 볼 수 있습니다.",
     sign_in_code_label: "Guard 코드",
     sign_in_code_submit: "계속",
-    sign_in_code_wrong: "코드가 맞지 않습니다. 다른 기기를 확인하고 다시 시도하세요.",
+    sign_in_code_wrong:
+      "코드가 맞지 않습니다. 다른 기기를 확인하고 다시 시도하세요.",
     sign_in_completing: "로그인이 승인되어 Aster가 로그인을 진행하고 있습니다…",
     sign_in_denied: "다른 기기에서 이 로그인이 거부되었습니다.",
     sign_in_denied_title: "로그인이 거부됨",
-    sign_in_error: "Aster가 이 요청을 완료하지 못했습니다. 다시 시도하려면 다시 로그인하세요.",
+    sign_in_error:
+      "Aster가 이 요청을 완료하지 못했습니다. 다시 시도하려면 다시 로그인하세요.",
     sign_in_error_title: "로그인을 완료하지 못함",
     sign_in_expired: "다시 로그인하면 기기로 새 요청이 전송됩니다.",
     sign_in_expired_title: "요청이 만료됨",
     sign_in_match_number: "다른 기기에서 요청하면 이 번호를 입력해 승인하세요.",
     sign_in_number_label: "내 번호",
-    sign_in_paused: "시도 횟수가 너무 많아 이 요청이 일시 중지되었습니다. 잠시 후 계속됩니다.",
-    sign_in_rescue_hint: "Guard를 설정할 때 저장한 복구 코드를 입력하세요. 72시간 대기 후 계정이 열리며, 내 기기에서 이를 중지할 수 있습니다.",
-    sign_in_rescue_invalid: "복구 코드가 맞지 않습니다. 확인하고 다시 시도하세요.",
+    sign_in_paused:
+      "시도 횟수가 너무 많아 이 요청이 일시 중지되었습니다. 잠시 후 계속됩니다.",
+    sign_in_rescue_hint:
+      "Guard를 설정할 때 저장한 복구 코드를 입력하세요. 72시간 대기 후 계정이 열리며, 내 기기에서 이를 중지할 수 있습니다.",
+    sign_in_rescue_invalid:
+      "복구 코드가 맞지 않습니다. 확인하고 다시 시도하세요.",
     sign_in_rescue_label: "복구 코드",
-    sign_in_rescue_started: "복구가 시작되었습니다. {{date}} 이후에 로그인할 수 있습니다. 그 전까지는 로그인된 기기 중 어느 기기에서든 중지할 수 있습니다.",
+    sign_in_rescue_started:
+      "복구가 시작되었습니다. {{date}} 이후에 로그인할 수 있습니다. 그 전까지는 로그인된 기기 중 어느 기기에서든 중지할 수 있습니다.",
     sign_in_rescue_submit: "복구 시작",
     sign_in_starting: "요청을 시작하는 중…",
     sign_in_use_code: "대신 Guard 코드 사용",
     sign_in_use_rescue: "복구 코드 사용",
     sign_in_waiting_chip: "승인 대기 중",
-    sign_in_waiting_description: "이미 로그인된 기기에서 Aster Mail을 열고 이 요청을 승인하세요.",
+    sign_in_waiting_description:
+      "이미 로그인된 기기에서 Aster Mail을 열고 이 요청을 승인하세요.",
     sign_in_waiting_title: "이 로그인 승인",
-    approve_number_rejected: "번호가 일치하지 않아 Guard가 이 로그인을 거부했습니다. 로그인하려면 새 기기에서 다시 시작하세요.",
-    error_action_invalid: "Aster Guard가 이 기기의 서명을 확인하지 못했습니다. 페이지를 다시 불러오고 다시 시도하세요.",
-    error_device_keys: "이 기기의 Aster Guard 키가 유효하지 않습니다. 이 기기를 Aster Guard에서 제거한 후 다시 추가하세요.",
+    approve_number_rejected:
+      "번호가 일치하지 않아 Guard가 이 로그인을 거부했습니다. 로그인하려면 새 기기에서 다시 시작하세요.",
+    error_action_invalid:
+      "Aster Guard가 이 기기의 서명을 확인하지 못했습니다. 페이지를 다시 불러오고 다시 시도하세요.",
+    error_device_keys:
+      "이 기기의 Aster Guard 키가 유효하지 않습니다. 이 기기를 Aster Guard에서 제거한 후 다시 추가하세요.",
     error_device_pending: "이 기기는 {{time}}부터 요청을 승인할 수 있습니다.",
-    error_device_pending_soon: "이 기기는 아직 승인되지 않았습니다. 몇 분 후에 요청을 승인할 수 있습니다.",
-    error_device_required: "승인된 기기에서만 할 수 있습니다. Aster Guard에서 승인한 기기를 사용하세요.",
-    error_device_unknown: "Aster Guard가 이 기기를 인식하지 못합니다. Aster Guard 설정에서 다시 추가하세요.",
-    error_disabled: "이 계정에서 Aster Guard가 꺼져 있어 승인할 항목이 없습니다.",
-    error_held: "계정을 보호하기 위해 Aster Guard가 이 변경을 보류하고 있습니다. 취소하지 않으면 {{time}}에 적용됩니다.",
-    error_held_soon: "계정을 보호하기 위해 Aster Guard가 이 변경을 보류하고 있습니다. 취소하지 않으면 곧 적용됩니다.",
-    error_last_device: "Aster Guard에서 승인된 유일한 기기이므로 제거하거나 로그아웃할 수 없습니다. 먼저 다른 기기를 승인하거나 Aster Guard를 끄세요.",
-    error_not_allowed: "이 기기에서는 할 수 없습니다. 다른 승인된 기기를 사용하세요.",
+    error_device_pending_soon:
+      "이 기기는 아직 승인되지 않았습니다. 몇 분 후에 요청을 승인할 수 있습니다.",
+    error_device_required:
+      "승인된 기기에서만 할 수 있습니다. Aster Guard에서 승인한 기기를 사용하세요.",
+    error_device_unknown:
+      "Aster Guard가 이 기기를 인식하지 못합니다. Aster Guard 설정에서 다시 추가하세요.",
+    error_disabled:
+      "이 계정에서 Aster Guard가 꺼져 있어 승인할 항목이 없습니다.",
+    error_held:
+      "계정을 보호하기 위해 Aster Guard가 이 변경을 보류하고 있습니다. 취소하지 않으면 {{time}}에 적용됩니다.",
+    error_held_soon:
+      "계정을 보호하기 위해 Aster Guard가 이 변경을 보류하고 있습니다. 취소하지 않으면 곧 적용됩니다.",
+    error_last_device:
+      "Aster Guard에서 승인된 유일한 기기이므로 제거하거나 로그아웃할 수 없습니다. 먼저 다른 기기를 승인하거나 Aster Guard를 끄세요.",
+    error_not_allowed:
+      "이 기기에서는 할 수 없습니다. 다른 승인된 기기를 사용하세요.",
     error_offline: "오프라인 상태입니다. 연결을 확인하고 다시 시도하세요.",
-    error_paused: "시도 횟수가 너무 많아 Aster Guard가 이 요청을 일시 중지했습니다. {{time}}에 다시 시도할 수 있습니다.",
-    error_paused_soon: "시도 횟수가 너무 많아 Aster Guard가 이 요청을 일시 중지했습니다. 잠시 후 다시 시도하세요.",
-    error_request_conflict: "다른 기기에서 같은 시간에 이 요청을 변경했습니다. 페이지를 새로 고치고 다시 시도하세요.",
-    error_request_gone: "이 요청은 만료되었거나 다른 기기에서 이미 응답했습니다.",
+    error_paused:
+      "시도 횟수가 너무 많아 Aster Guard가 이 요청을 일시 중지했습니다. {{time}}에 다시 시도할 수 있습니다.",
+    error_paused_soon:
+      "시도 횟수가 너무 많아 Aster Guard가 이 요청을 일시 중지했습니다. 잠시 후 다시 시도하세요.",
+    error_request_conflict:
+      "다른 기기에서 같은 시간에 이 요청을 변경했습니다. 페이지를 새로 고치고 다시 시도하세요.",
+    error_request_gone:
+      "이 요청은 만료되었거나 다른 기기에서 이미 응답했습니다.",
     error_step_up: "계속하려면 본인 확인을 다시 하세요.",
-    error_too_many: "지금 이 계정에 로그인 요청이 너무 많습니다. {{time}}에 다시 시도할 수 있습니다.",
-    error_too_many_soon: "지금 이 계정에 요청이 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
-    error_upgrade: "이 버전의 Aster Calendar은 오래되었습니다. 앱을 업데이트한 후 다시 시도하세요.",
-    error_veto_invalid: "이 복구는 이미 완료되었거나 중지되어 더 이상 중지할 수 없습니다.",
+    error_too_many:
+      "지금 이 계정에 로그인 요청이 너무 많습니다. {{time}}에 다시 시도할 수 있습니다.",
+    error_too_many_soon:
+      "지금 이 계정에 요청이 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
+    error_upgrade:
+      "이 버전의 Aster Calendar은 오래되었습니다. 앱을 업데이트한 후 다시 시도하세요.",
+    error_veto_invalid:
+      "이 복구는 이미 완료되었거나 중지되어 더 이상 중지할 수 없습니다.",
     setup_already_on: "이 계정에는 Aster Guard가 이미 켜져 있습니다.",
     sign_in_again: "다시 로그인",
-    sign_in_no_method: "이 로그인을 승인할 수 있는 기기가 없고 계정에 복구 코드도 없습니다. 다시 로그인하려면 복구 키로 비밀번호를 재설정하세요.",
-    sign_in_on_hold: "여러 요청에 응답이 없어 이 계정의 로그인이 일시 중지되었습니다. 약 1시간 후에 다시 시도하세요.",
+    sign_in_no_method:
+      "이 로그인을 승인할 수 있는 기기가 없고 계정에 복구 코드도 없습니다. 다시 로그인하려면 복구 키로 비밀번호를 재설정하세요.",
+    sign_in_on_hold:
+      "여러 요청에 응답이 없어 이 계정의 로그인이 일시 중지되었습니다. 약 1시간 후에 다시 시도하세요.",
     sign_in_on_hold_title: "로그인 일시 중지됨",
-    sign_in_on_hold_until: "여러 요청에 응답이 없어 이 계정의 로그인이 일시 중지되었습니다. {{time}}에 다시 시도할 수 있습니다.",
-    sign_in_paused_until: "시도 횟수가 너무 많아 이 요청은 {{time}}까지 일시 중지됩니다.",
-    sign_in_rescue_failed: "복구를 시작하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
-    sign_in_rescue_in_progress: "이 계정의 복구가 이미 진행 중입니다. 완료 시점은 이메일에서 확인하세요.",
-    sign_in_rescue_not_allowed: "이 로그인에서는 복구를 시작할 수 없습니다. 돌아가서 비밀번호로 로그인한 후 다시 시도하세요.",
-    sign_in_rescue_only: "이 로그인을 승인할 수 있는 기기가 없으므로 복구 코드를 입력해 다시 로그인하세요.",
-    sign_in_rescue_paused: "시도 횟수가 너무 많습니다. 15분 후에 복구 코드를 다시 입력하세요.",
-    sign_in_where_to_approve: "요청은 휴대폰과 같은 승인된 기기의 Aster Mail에 표시됩니다. 그 기기에서 Aster Mail을 열어 승인하세요. 지금 그 휴대폰을 사용 중이라면 Aster Mail로 전환해 승인한 후 여기로 돌아오세요.",
+    sign_in_on_hold_until:
+      "여러 요청에 응답이 없어 이 계정의 로그인이 일시 중지되었습니다. {{time}}에 다시 시도할 수 있습니다.",
+    sign_in_paused_until:
+      "시도 횟수가 너무 많아 이 요청은 {{time}}까지 일시 중지됩니다.",
+    sign_in_rescue_failed:
+      "복구를 시작하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+    sign_in_rescue_in_progress:
+      "이 계정의 복구가 이미 진행 중입니다. 완료 시점은 이메일에서 확인하세요.",
+    sign_in_rescue_not_allowed:
+      "이 로그인에서는 복구를 시작할 수 없습니다. 돌아가서 비밀번호로 로그인한 후 다시 시도하세요.",
+    sign_in_rescue_only:
+      "이 로그인을 승인할 수 있는 기기가 없으므로 복구 코드를 입력해 다시 로그인하세요.",
+    sign_in_rescue_paused:
+      "시도 횟수가 너무 많습니다. 15분 후에 복구 코드를 다시 입력하세요.",
+    sign_in_where_to_approve:
+      "요청은 휴대폰과 같은 승인된 기기의 Aster Mail에 표시됩니다. 그 기기에서 Aster Mail을 열어 승인하세요. 지금 그 휴대폰을 사용 중이라면 Aster Mail로 전환해 승인한 후 여기로 돌아오세요.",
   },
 };

@@ -22,13 +22,13 @@ import type { TranslationKey } from "@/lib/i18n/types";
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { XMarkIcon } from "@heroicons/react/20/solid";
 import {
+  ArrowPathIcon,
   CheckIcon,
   ExclamationTriangleIcon,
   InformationCircleIcon,
-  ArrowPathIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { use_should_reduce_motion } from "@/provider";
 import { use_i18n } from "@/lib/i18n/context";

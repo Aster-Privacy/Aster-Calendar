@@ -20,10 +20,10 @@
 //
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  CheckIcon,
   ChevronDownIcon,
   MagnifyingGlassIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/16/solid";
+import { CheckIcon } from "@heroicons/react/24/solid";
 
 import {
   Popover,
@@ -219,7 +219,7 @@ export function TimeZonePicker({
         {value === id && <CheckIcon className="h-4 w-4 text-brand" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] text-txt-primary">
+        <span className="block text-[13px] text-txt-primary [overflow-wrap:anywhere]">
           {primary}
         </span>
         {secondary && (
@@ -250,7 +250,7 @@ export function TimeZonePicker({
       <PopoverContent
         align="end"
         avoidCollisions={false}
-        className="flex w-[320px] flex-col p-0"
+        className="settings_zone_menu flex w-[340px] flex-col p-0"
         collisionPadding={12}
         side="bottom"
         style={{
@@ -266,7 +266,7 @@ export function TimeZonePicker({
           <MagnifyingGlassIcon className="h-4 w-4 flex-shrink-0 text-txt-muted" />
           <input
             ref={search_ref}
-            className="w-full bg-transparent text-[13px] text-txt-primary placeholder:text-txt-muted focus:outline-none"
+            className="min-w-0 w-full bg-transparent text-[14px] text-txt-primary placeholder:text-txt-muted focus:outline-none"
             placeholder={t("settings.time_zone_search_placeholder")}
             value={query}
             onChange={(event) => set_query(event.target.value)}

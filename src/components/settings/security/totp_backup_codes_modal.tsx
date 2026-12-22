@@ -19,11 +19,11 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import {
-  ClipboardDocumentIcon,
-  ShieldCheckIcon,
-  ExclamationTriangleIcon,
   ArrowDownTrayIcon,
-} from "@heroicons/react/24/outline";
+  ClipboardDocumentIcon,
+  ExclamationTriangleIcon,
+  ShieldCheckIcon,
+} from "@heroicons/react/24/solid";
 import { Button, Island } from "@aster/ui";
 
 import { trigger_download } from "@/utils/download_blob";

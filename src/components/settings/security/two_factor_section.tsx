@@ -23,13 +23,13 @@ import type { IslandRowToggle } from "@aster/ui";
 
 import { useId, useState } from "react";
 import {
-  KeyIcon,
   ArrowPathIcon,
-  FingerPrintIcon,
-  ShieldCheckIcon,
   ComputerDesktopIcon,
+  FingerPrintIcon,
+  KeyIcon,
   LinkIcon,
-} from "@heroicons/react/24/outline";
+  ShieldCheckIcon,
+} from "@heroicons/react/24/solid";
 import { Button, IslandRow, IslandSection } from "@aster/ui";
 
 import { use_i18n } from "@/lib/i18n/context";

@@ -19,8 +19,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { WorkspaceSwitcherView } from "@aster/ui";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Tooltip, WorkspaceSwitcherView } from "@aster/ui";
 
 import { get_zoned_parts } from "@/utils/date_format";
 import { copy_text_or_throw } from "@/utils/copy_text";
@@ -28,7 +28,10 @@ import { show_toast } from "@/components/toast/simple_toast";
 import { ProfileAvatar } from "@/components/ui/profile_avatar";
 import { AccountAvatarButton } from "@/components/ui/account_avatar_button";
 import { use_auth } from "@/contexts/auth_context";
-import { use_storage_usage, prefetch_storage_usage } from "@/hooks/use_storage_usage";
+import {
+  use_storage_usage,
+  prefetch_storage_usage,
+} from "@/hooks/use_storage_usage";
 import { use_plan_limits } from "@/hooks/use_plan_limits";
 import { use_resubscribe } from "@/hooks/use_resubscribe";
 import { PlanBadge } from "@/components/common/plan_badge";
@@ -48,12 +51,31 @@ import { use_primary_identity } from "@/lib/primary_identity";
 import { use_i18n } from "@/lib/i18n/context";
 import { format_bytes, is_official_address } from "@/lib/utils";
 import { ignore_error } from "@/lib/ignore_error";
+import { scroll_to_storage_addons } from "@/components/layout/storage_meter";
 
 interface WorkspaceSwitcherProps {
   align?: "start" | "center" | "end";
   trigger: React.ReactNode;
   is_open: boolean;
   on_open_change: (open: boolean) => void;
+}
+
+declare const __APP_VERSION__: string;
+
+const ACCOUNT_MENU_BRAND = {
+  logo_src: "/text_logo_56.webp",
+  help_href: "https://astermail.org/help",
+};
+
+function get_version_label(pathname: string) {
+  if (typeof __APP_VERSION__ === "undefined") return null;
+  const product =
+    /^\/u\/\d+\/domains(\/|$)/.test(pathname) ||
+    /^\/domains(\/|$)/.test(pathname)
+      ? "Aster Domains"
+      : "Aster Mail";
+
+  return { product, text: `${product} ${__APP_VERSION__}` };
 }
 
 export function WorkspaceSwitcher({
@@ -63,6 +85,8 @@ export function WorkspaceSwitcher({
   on_open_change,
 }: WorkspaceSwitcherProps) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const version_label = get_version_label(pathname);
   const { t } = use_i18n();
   const {
     user,
@@ -202,11 +226,19 @@ export function WorkspaceSwitcher({
   const storage_used_label = useMemo(() => {
     if (!stats_ready || !stats.storage_total_bytes) return null;
 
-    return t("auth.storage_of_used", {
-      used: format_bytes(stats.storage_used_bytes),
-      total: format_bytes(stats.storage_total_bytes),
-    });
+    return `${format_bytes(stats.storage_used_bytes)} ${t("common.of")} ${format_bytes(stats.storage_total_bytes)}`;
   }, [stats_ready, stats.storage_total_bytes, stats.storage_used_bytes, t]);
+
+  const open_plan_settings = useCallback(() => {
+    on_open_change(false);
+    navigate("/settings/billing");
+  }, [navigate, on_open_change]);
+
+  const open_storage_settings = useCallback(() => {
+    on_open_change(false);
+    navigate("/settings/storage");
+    scroll_to_storage_addons();
+  }, [navigate, on_open_change]);
 
   const open_account_settings = useCallback(() => {
     on_open_change(false);
@@ -301,6 +333,10 @@ export function WorkspaceSwitcher({
       add_account: t("auth.add_another_account"),
       sign_out: t("auth.sign_out"),
       sign_out_all: t("auth.sign_out_all"),
+      plan: t("settings.manage_plan"),
+      help: t("common.help"),
+      privacy: t("common.privacy_policy"),
+      terms: t("common.terms_of_service"),
     }),
     [t],
   );
@@ -394,12 +430,31 @@ export function WorkspaceSwitcher({
       is_official={is_official_address(current_user_email)}
       is_open={is_open}
       labels={labels}
+      {...ACCOUNT_MENU_BRAND}
+      version_text={
+        version_label
+          ? ((
+              <Tooltip
+                tip={t("settings.app_version_tip", {
+                  product: version_label.product,
+                })}
+              >
+                <span className="cursor-default">{version_label.text}</span>
+              </Tooltip>
+            ) as unknown as string)
+          : null
+      }
+      {...{
+        on_manage_plan: open_plan_settings,
+        on_storage: open_storage_settings,
+      }}
       plan_badge={<PlanBadge plan_code={limits?.plan_code} />}
       show_resubscribe={can_resubscribe}
       show_sign_out_all={other_accounts.length > 0}
       storage_percent={storage_percent}
       storage_used_text={storage_used_label}
       trigger={trigger}
+      copy_label={t("common.copy")}
       on_add_account={handle_add_account}
       on_copy_email={copy_account_email}
       on_hub_account={handle_hub_account}

@@ -27,21 +27,20 @@ import type { SettingsTarget } from "@/lib/settings_links";
 
 import { useCallback, useMemo, useRef } from "react";
 import {
+  CheckCircleIcon,
   ArrowPathIcon,
+  ExclamationTriangleIcon,
   BellAlertIcon,
-  ChevronRightIcon,
   ClipboardDocumentCheckIcon,
   ComputerDesktopIcon,
   DevicePhoneMobileIcon,
   EnvelopeIcon,
-  ExclamationTriangleIcon,
   KeyIcon,
   ShieldCheckIcon,
   ShieldExclamationIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
-import { CheckCircleIcon } from "@heroicons/react/24/solid";
-import { Badge, Button, Spinner, Tooltip } from "@aster/ui";
+} from "@heroicons/react/24/solid";
+import { ChevronRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import { Badge, Button, Tooltip } from "@aster/ui";
 
 import {
   SECURITY_LOCK_COLOR,
@@ -60,6 +59,7 @@ import {
   open_settings_target,
   SECURITY_CENTER_TARGETS,
 } from "@/lib/settings_links";
+import { QuickPanelSkeleton } from "@/components/layout/quick_panel_skeleton";
 import { use_panel_inset } from "@/hooks/use_panel_inset";
 import { use_panel_transition } from "@/components/layout/use_panel_transition";
 
@@ -189,15 +189,13 @@ export function QuickSecurityPanel({
 
   const criteria = useMemo(
     () =>
-      build_security_criteria(
-        {
-          totp_enabled: overview.totp_enabled,
-          passkey_registered: overview.passkey_registered,
-          recovery_codes_saved: recovery.has_codes,
-          recovery_email_verified: overview.recovery_email_verified,
-          login_alerts_enabled: overview.login_alerts_enabled,
-        },
-      ),
+      build_security_criteria({
+        totp_enabled: overview.totp_enabled,
+        passkey_registered: overview.passkey_registered,
+        recovery_codes_saved: recovery.has_codes,
+        recovery_email_verified: overview.recovery_email_verified,
+        login_alerts_enabled: overview.login_alerts_enabled,
+      }),
     [
       overview.totp_enabled,
       overview.passkey_registered,
@@ -251,9 +249,9 @@ export function QuickSecurityPanel({
         </Tooltip>
       </div>
       {!overview.is_loaded ? (
-        <div className="flex flex-1 items-center justify-center">
-          <Spinner size="md" />
-        </div>
+        is_visible ? (
+          <QuickPanelSkeleton />
+        ) : null
       ) : (
         <div className="aster_scrollbar_thin flex-1 overflow-y-auto overscroll-contain px-3 pb-1">
           {overview.has_failed && (

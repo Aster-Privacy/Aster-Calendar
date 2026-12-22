@@ -24,45 +24,38 @@ import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 
 const root = process.cwd();
-const shell = new DOMParser().parseFromString(
-  readFileSync(join(root, "index.html"), "utf8"),
-  "text/html",
-);
+const html = readFileSync(join(root, "index.html"), "utf8");
+const shell = new DOMParser().parseFromString(html, "text/html");
 const MAX_SPLASH_LOGO_BYTES = 16 * 1024;
 
-function candidates(srcset: string | null): string[] {
-  return (srcset ?? "")
-    .split(",")
-    .map((candidate) => candidate.trim().split(/\s+/)[0])
-    .filter(Boolean);
+function lockup_urls(): string[] {
+  return [
+    ...html.matchAll(/url\("(\/aster_calendar_boot_[a-z]+\.webp)"\)/g),
+  ].map((match) => match[1]);
 }
-
-function bytes(url: string): number {
-  return statSync(join(root, "public", url)).size;
-}
-
-const logo = shell.querySelector("#initial-loader-content img");
-const preload = shell.querySelector('link[rel="preload"][as="image"]');
 
 describe("splash logo", () => {
-  it("downloads a logo sized for the splash at every pixel density", () => {
-    const urls = [
-      logo?.getAttribute("src") ?? "",
-      ...candidates(logo?.getAttribute("srcset") ?? null),
-    ];
-    const oversized = urls.filter((url) => bytes(url) > MAX_SPLASH_LOGO_BYTES);
+  it("renders the product lockup without an image element", () => {
+    const lockup = shell.querySelector("#initial-loader .boot_lockup");
 
-    expect(oversized).toEqual([]);
+    expect(lockup?.getAttribute("role")).toBe("img");
+    expect(lockup?.getAttribute("aria-label")).toBe("Aster Calendar");
+    expect(shell.querySelector('link[rel="preload"][as="image"]')).toBeNull();
+    expect(shell.querySelector("#initial-loader img")).toBeNull();
   });
 
-  it("preloads the same images the splash renders", () => {
-    const preloaded = preload?.getAttribute("imagesrcset")
-      ? candidates(preload.getAttribute("imagesrcset"))
-      : [preload?.getAttribute("href") ?? ""];
+  it("draws a light and a dark lockup sized for the splash", () => {
+    const urls = lockup_urls();
 
-    expect(preloaded).toEqual(candidates(logo?.getAttribute("srcset") ?? null));
+    expect(urls).toEqual([
+      "/aster_calendar_boot_dark.webp",
+      "/aster_calendar_boot_light.webp",
+    ]);
     expect(
-      preloaded.filter((url) => bytes(url) > MAX_SPLASH_LOGO_BYTES),
+      urls.filter(
+        (url) =>
+          statSync(join(root, "public", url)).size > MAX_SPLASH_LOGO_BYTES,
+      ),
     ).toEqual([]);
   });
 });

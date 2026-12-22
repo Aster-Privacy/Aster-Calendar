@@ -23,7 +23,7 @@ import type { HardwareKeysListResponse } from "@/services/api/webauthn";
 
 import { useState } from "react";
 import { Button, IslandRow, IslandSection, IslandSections } from "@aster/ui";
-import { CpuChipIcon } from "@heroicons/react/24/outline";
+import { CpuChipIcon } from "@heroicons/react/24/solid";
 
 import { TotpDisableModal } from "./totp_disable_modal";
 import { RegenerateBackupCodesModal } from "./regenerate_backup_codes_modal";

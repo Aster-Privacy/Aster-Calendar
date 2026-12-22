@@ -20,102 +20,310 @@
 //
 export const ru = {
   common: {
+    add_birthdays_hint:
+      "Добавьте день рождения к контакту, и Aster напомнит вам о нем заранее.",
+    add_birthdays: "Добавить дни рождения",
+    contact_count_many: "{{count}} контактов",
+    contact_count_few: "{{count}} контакта",
+    images_count_many: "{{count}} изображений",
+    images_count_few: "{{count}} изображения",
+    app_lock_attempts_remaining_many: "Осталось {{count}} попыток",
+    app_lock_attempts_remaining_few: "Осталось {{count}} попытки",
+    emails_from_senders_deleted_many: "Удалено {{count}} писем от {{senders}}",
+    emails_from_senders_deleted_few: "Удалено {{count}} письма от {{senders}}",
+    emails_from_senders_archived_many:
+      "Архивировано {{count}} писем от {{senders}}",
+    emails_from_senders_archived_few:
+      "Архивировано {{count}} письма от {{senders}}",
+    file_count_many: "{{count}} файлов",
+    file_count_few: "{{count}} файла",
+    email_count_many: "{{count}} писем",
+    email_count_few: "{{count}} письма",
+    sender_count_many: "{{count}} отправителей",
+    sender_count_few: "{{count}} отправителей",
+    delete_contacts_confirmation_many:
+      "Удалить {{count}} контактов? Это действие нельзя отменить.",
+    delete_contacts_confirmation_few:
+      "Удалить {{count}} контакта? Это действие нельзя отменить.",
+    taps_to_developer_mode_many:
+      "Осталось {{count}} нажатий до режима разработчика",
+    taps_to_developer_mode_few:
+      "Осталось {{count}} нажатия до режима разработчика",
+    contacts_unstarred_many: "Звёздочка снята с {{count}} контактов",
+    contacts_unstarred_few: "Звёздочка снята с {{count}} контактов",
+    contacts_starred_many: "{{count}} контактов отмечены звёздочкой",
+    contacts_starred_few: "{{count}} контакта отмечены звёздочкой",
+    contacts_deleted_many: "{{count}} контактов удалены",
+    contacts_deleted_few: "{{count}} контакта удалены",
+    conversations_added_label_many: "{{count}} бесед: ярлык {{label}} добавлен",
+    conversations_removed_label_many: "{{count}} бесед: ярлык {{label}} удалён",
+    conversations_moved_to_folder_many:
+      "{{count}} бесед перемещены в {{folder}}",
+    conversations_removed_from_folder_many:
+      "{{count}} бесед удалены из {{folder}}",
+    conversations_marked_as_not_spam_bulk_many:
+      "{{count}} бесед помечены как не спам",
+    conversations_moved_to_inbox_bulk_many:
+      "{{count}} бесед перемещены во входящие",
+    conversations_unstarred_bulk_many: "{{count}} бесед без звёздочки",
+    conversations_starred_bulk_many: "{{count}} бесед отмечены звёздочкой",
+    conversations_marked_as_unread_bulk_many:
+      "{{count}} бесед помечены как непрочитанные",
+    conversations_marked_as_read_bulk_many:
+      "{{count}} бесед помечены как прочитанные",
+    conversations_snoozed_bulk_many: "{{count}} бесед отложены",
+    conversations_restored_bulk_many: "{{count}} бесед восстановлены",
+    conversations_marked_as_spam_bulk_many: "{{count}} бесед помечены как спам",
+    conversations_added_label_few: "{{count}} беседы: ярлык {{label}} добавлен",
+    conversations_removed_label_few: "{{count}} беседы: ярлык {{label}} удалён",
+    conversations_moved_to_folder_few:
+      "{{count}} беседы перемещены в {{folder}}",
+    conversations_removed_from_folder_few:
+      "{{count}} беседы удалены из {{folder}}",
+    conversations_marked_as_not_spam_bulk_few:
+      "{{count}} беседы помечены как не спам",
+    conversations_moved_to_inbox_bulk_few:
+      "{{count}} беседы перемещены во входящие",
+    conversations_unstarred_bulk_few: "{{count}} беседы без звёздочки",
+    conversations_starred_bulk_few: "{{count}} беседы отмечены звёздочкой",
+    conversations_marked_as_unread_bulk_few:
+      "{{count}} беседы помечены как непрочитанные",
+    conversations_marked_as_read_bulk_few:
+      "{{count}} беседы помечены как прочитанные",
+    conversations_snoozed_bulk_few: "{{count}} беседы отложены",
+    conversations_restored_bulk_few: "{{count}} беседы восстановлены",
+    conversations_marked_as_spam_bulk_few: "{{count}} беседы помечены как спам",
+    newsletters_archived_many: "{{count}} рассылок архивированы",
+    newsletters_archived_few: "{{count}} рассылки архивированы",
+    spam_emails_permanently_deleted_many:
+      "{{count}} спам-писем удалены навсегда",
+    spam_emails_permanently_deleted_few:
+      "{{count}} спам-письма удалены навсегда",
+    spam_emails_moved_to_trash_many:
+      "{{count}} спам-писем перемещены в корзину",
+    spam_emails_moved_to_trash_few:
+      "{{count}} спам-письма перемещены в корзину",
+    drafts_deleted_many: "{{count}} черновиков удалены навсегда",
+    drafts_deleted_few: "{{count}} черновика удалены навсегда",
+    emails_will_reappear_many: "{{count}} писем появятся снова {{time}}",
+    emails_will_reappear_few: "{{count}} письма появятся снова {{time}}",
+    emails_added_to_folder_many: "{{count}} писем добавлены в {{folder}}",
+    emails_added_to_folder_few: "{{count}} письма добавлены в {{folder}}",
+    emails_snoozed_until_many: "{{count}} писем отложены до {{time}}",
+    emails_snoozed_until_few: "{{count}} письма отложены до {{time}}",
+    emails_permanently_deleted_many: "{{count}} писем удалены навсегда",
+    emails_permanently_deleted_few: "{{count}} письма удалены навсегда",
+    emails_unstarred_many: "{{count}} писем без звёздочки",
+    emails_unstarred_few: "{{count}} письма без звёздочки",
+    emails_starred_many: "{{count}} писем отмечены звёздочкой",
+    emails_starred_few: "{{count}} письма отмечены звёздочкой",
+    emails_moved_to_trash_many: "{{count}} писем перемещены в корзину",
+    emails_moved_to_trash_few: "{{count}} письма перемещены в корзину",
+    emails_archived_many: "{{count}} писем архивированы",
+    emails_archived_few: "{{count}} письма архивированы",
+    emails_marked_as_read_many: "{{count}} писем помечены как прочитанные",
+    emails_marked_as_read_few: "{{count}} письма помечены как прочитанные",
+    months_ago_long_many: "{{count}} месяцев назад",
+    months_ago_long_few: "{{count}} месяца назад",
+    weeks_ago_long_many: "{{count}} недель назад",
+    weeks_ago_long_few: "{{count}} недели назад",
+    days_ago_long_many: "{{count}} дней назад",
+    days_ago_long_few: "{{count}} дня назад",
+    hours_ago_long_many: "{{count}} часов назад",
+    hours_ago_long_few: "{{count}} часа назад",
+    minutes_ago_long_many: "{{count}} минут назад",
+    minutes_ago_long_few: "{{count}} минуты назад",
+    weeks_remaining_many: "Осталось {{count}} недель",
+    weeks_remaining_few: "Осталось {{count}} недели",
+    days_remaining_many: "Осталось {{count}} дней",
+    days_remaining_few: "Осталось {{count}} дня",
+    hours_remaining_many: "Осталось {{count}} часов",
+    hours_remaining_few: "Осталось {{count}} часа",
+    minutes_remaining_many: "Осталось {{count}} минут",
+    minutes_remaining_few: "Осталось {{count}} минуты",
+    in_x_minutes_many: "Через {{count}} минут",
+    in_x_minutes_few: "Через {{count}} минуты",
+    more_aliases_many: "ещё {{count}} псевдонимов",
+    more_aliases_few: "ещё {{count}} псевдонима",
+    more_labels_many: "ещё {{count}} ярлыков",
+    more_labels_few: "ещё {{count}} ярлыка",
+    more_folders_many: "ещё {{count}} папок",
+    more_folders_few: "ещё {{count}} папки",
+    n_contacts_imported_few: "{{ count }} контакта импортированы",
+    n_items_few: "{{ count }} элемента",
+    n_lines_few: "{{ count }} строки",
+    tracking_pixels_count_other: "{{count}} пикселей отслеживания",
+    tracking_pixels_count_many: "{{count}} пикселей отслеживания",
+    tracking_pixels_count_few: "{{count}} пикселя отслеживания",
+    unblocked_count_senders_few: "Разблокировано {{ count }} отправителя",
+    n_conversations_marked_as_spam_few:
+      "{{ count }} разговора отмечены как спам",
+    commands_count_few: "{{count}} команды",
+    birthdays_upcoming_one: "Скоро {{count}} день рождения",
+    birthdays_upcoming: "Скоро дней рождения: {{count}}",
     merge_primary_label: "Основной",
     merge_primary_description:
       "Основной контакт сохраняет свои данные и получает все адреса эл. почты. Остальные контакты попадут в корзину.",
     merge_make_primary: "Сделать основным",
-    add_group: "Добавить группу",
-    add_new_group: "Новая группа",
-    add_to_group: "Добавить в группу",
-    added_to_group: "Добавлено в группу",
-    birthdays_upcoming: "Скоро дней рождения: {{count}}",
-    birthdays_upcoming_one: "Скоро {{count}} день рождения",
-    bulk_create_hint:
-      "Добавляйте по одному контакту в строке. Чтобы сохранить адрес электронной почты вместе с именем, напишите адрес в угловых скобках.",
-    bulk_create_placeholder: "Ada Lovelace <ada@example.com>",
-    bulk_create_ready: "Готово к созданию: {{count}}",
-    change_history: "История изменений",
-    change_photo: "Изменить фото",
-    clear_selection: "Снять выделение",
-    compose_to_selection: "Написать выбранным",
-    contact_change_undone: "Изменение отменено",
-    contact_restored: "Контакт восстановлен",
-    contacts_created: "Создано контактов: {{count}}",
-    contacts_created_one: "Создан {{count}} контакт",
-    contacts_exported: "Контакты экспортированы",
-    contacts_merged: "Контакты объединены",
-    contacts_moved_to_trash: "Контакты перемещены в корзину",
-    contacts_updated_stat: "Обновлено",
-    create_contact: "Создать контакт",
-    create_multiple_contacts: "Создать несколько контактов",
-    delete_contacts: "Удалить контакты",
-    delete_group: "Удалить группу",
-    discard: "Отменить",
-    duplicates_found: "Найдены дубликаты",
-    email_group: "Написать группе",
-    failed_to_add_to_group: "Не удалось добавить контакт в группу.",
-    failed_to_delete_group: "Не удалось удалить группу.",
-    failed_to_load_groups: "Не удалось загрузить ваши группы.",
-    failed_to_move_to_trash: "Не удалось переместить контакт в корзину.",
-    frequent_contacts: "Частые",
-    frequent_contacts_hint:
-      "Контакты, которым вы пишете чаще всего, появляются здесь.",
-    group_contact_count: "Контактов: {{count}}",
-    group_contact_count_one: "{{count}} контакт",
-    group_created: "Группа создана",
-    group_deleted: "Группа удалена",
-    group_empty_title: "В этой группе нет контактов",
-    group_name: "Название группы",
-    groups: "Группы",
-    import_add_to_group: "Добавить импортированные контакты в группу",
-    import_no_group: "Без группы",
-    import_search_placeholder: "Поиск контактов для импорта",
-    import_selected_count: "Выбрано {{selected}} из {{total}}",
-    manage_contacts: "Управление контактами",
-    merge: "Объединить",
-    merge_and_fix: "Объединить и исправить",
-    no_contact_changes: "Изменений пока нет",
-    no_contacts_in_trash: "Корзина пуста",
-    no_duplicates_found: "Дубликатов для исправления нет",
-    no_email: "Нет адреса электронной почты",
-    no_frequent_contacts: "Частых контактов пока нет",
-    no_groups_yet: "Групп пока нет",
-    no_other_contacts: "Других контактов нет",
-    no_published_key: "Опубликованного ключа нет",
-    security_center: "Центр безопасности",
-    other_contacts: "Другие",
-    other_contacts_hint:
-      "Адреса, сохраненные из ваших сообщений и пока без имени, появляются здесь.",
-    print_contacts: "Печать контактов",
-    review_duplicates: "Просмотреть дубликаты",
-    search_groups: "Поиск групп",
-    select_contact: "Выбрать контакт",
-    share_contact: "Поделиться контактом",
-    some_contacts_not_created: "Некоторые контакты создать не удалось.",
-    trash_days_left: "Осталось дней: {{count}}",
-    trash_days_left_one: "Остался {{count}} день",
-    undo_change: "Отменить изменение",
-    delete_folder_account_password: "Пароль учётной записи",
-    delete_folder_step_up_hint:
-      "Эта папка защищена паролем. Введите пароль учётной записи, чтобы удалить её.",
-    delete_folder_totp_code: "Код двухфакторной аутентификации",
-    delete_folder_purge_option: "Безвозвратно уничтожить письма внутри",
-    delete_folder_purge_warning:
-      "Уничтоженные письма удаляются на всех устройствах, восстановить их нельзя.",
-    delete_folder_purge_acknowledge:
-      "Я понимаю, что эти письма восстановить нельзя.",
-    delete_folder_purged_items:
-      "Папка удалена, безвозвратно уничтожено писем: {count}.",
-    delete_folder_purged_items_one:
-      "Папка удалена, безвозвратно уничтожено {count} письмо.",
-    delete_folder_deleted_no_purge:
-      "Папка удалена. Письма внутри остаются в учётной записи.",
-    delete_folder_password_required: "Введите пароль учётной записи.",
-    delete_folder_totp_required: "Введите код двухфакторной аутентификации.",
-    delete_folder_verification_failed:
-      "Проверьте пароль и код, затем повторите попытку.",
+    post_quantum_unavailable_title: "Отправить без постквантового шифрования?",
+    post_quantum_unavailable_message:
+      "{{recipients}} ещё не опубликовал постквантовые ключи, поэтому письмо может использовать только обычное сквозное шифрование. Попросите его открыть Aster или обновить приложение.",
+    post_quantum_send_anyway: "Всё равно отправить",
+    key_trust_change_title: "Ключ шифрования изменился",
+    key_trust_change_message:
+      "Ключ шифрования для {{recipients}} изменился со времени последнего запроса. Перед отправкой сверьте новый отпечаток с получателем по другому каналу.",
+    key_trust_change_detail: "{{email}}: было {{prior}}, стало {{current}}.",
+    key_trust_unconfirmed_title: "Ключ шифрования не подтвержден",
+    key_trust_unconfirmed_message:
+      "На этом устройстве не подтвержден ключ шифрования для {{recipients}}. Прежде чем продолжить, сверьте отпечаток с этим человеком другим способом.",
+    key_trust_unconfirmed_confirm: "Доверять ключу",
+    key_trust_change_confirm: "Доверять новому ключу",
+    post_quantum_downgrade_title:
+      "Отправить без ожидаемых постквантовых ключей?",
+    post_quantum_downgrade_message:
+      "{{recipients}} публикует постквантовые ключи, но в наборе ключей, полученном для этого сообщения, их нет. Причиной может быть сбой сервера или подмена при запросе ключей. Чтобы сохранить постквантовую защиту, отмените отправку и повторите попытку позже.",
+    upgrade_tooltip: "Больше хранилища и функций для аккаунта Aster",
+    help: "Справка",
+    removing: "Удаление...",
     qr_code: "QR-код",
+    app_name: "Aster Mail",
+    loading: "Загрузка...",
+    loading_stuck: "Это занимает больше времени, чем обычно",
+    reload_page: "Перезагрузить",
+    press_enter: "Enter",
+    press_enter_to_view_all: "Нажмите Enter, чтобы увидеть все результаты",
+    save: "Сохранить",
+    cancel: "Отмена",
+    delete: "Удалить",
+    edit: "Редактировать",
+    create: "Создать",
+    search: "Поиск",
+    close: "Закрыть",
+    confirm: "Подтвердить",
+    contact_support: "Связаться с поддержкой",
+    back: "Назад",
+    next: "Далее",
+    previous: "Предыдущий",
+    done: "Готово",
+    yes: "Да",
+    no: "Нет",
+    ok: "ОК",
+    stop: "Стоп",
+    retry: "Повторить",
+    learn_more: "Подробнее",
+    refresh: "Обновить",
+    copy: "Копировать",
+    copied: "Скопировано",
+    download: "Скачать",
+    upload: "Загрузить",
+    unsupported_image_type:
+      "Этот тип файла не поддерживается. Сохраните изображение в формате PNG, JPEG, WebP или GIF и попробуйте снова.",
+    csv_too_large:
+      "В этом CSV больше 10 000 строк. Разделение на меньшие файлы и поочерёдный импорт обычно решает вопрос.",
+    export: "Экспорт",
+    import: "Импорт",
+    select_all: "Выбрать все",
+    deselect_all: "Снять выделение",
+    no_results: "Результаты не найдены",
+    show_more: "Показать больше",
+    show_less: "Показать меньше",
+    contacts: "Контакты",
+    security_center: "Центр безопасности",
+    open_contacts: "Открыть контакты",
+    send_feedback_to_aster: "Отправить отзыв в Aster",
+    folders: "Папки",
+    add_to_folders: "Добавить в папки",
+    more: "Ещё",
+    mail: "Почта",
+    labels: "Метки",
+    no_folders_yet: "Папок пока нет",
+    no_labels_yet: "Меток пока нет",
+    label_unable_to_decrypt: "Не удалось расшифровать",
+    aliases: "Псевдонимы",
+    no_aliases_yet: "Псевдонимов пока нет",
+    storage_used: "Использовано хранилища",
+    storage_under_one_percent: "< 1 %",
+    buy_more_storage: "Купить больше хранилища",
+    upgrade: "Улучшить",
+    of: "из",
+    page: "Страница",
+    aster_mail: "Aster Mail",
+    aster_authenticator: "Aster Authenticator",
+    aster_apps: "Приложения Aster",
+    app_name_mail: "Почта",
+    app_name_calendar: "Календарь",
+    app_you_are_here: "Вы здесь",
+    app_current_tip: "{{app}} (Текущее)",
+    app_description_mail: "Почта со сквозным шифрованием",
+    app_description_calendar: "Календарь со сквозным шифрованием",
+    app_name_authenticator: "Аутентификатор",
+    app_description_domains: "Buy and manage your domains",
+    aster_account: "Мой аккаунт Aster",
+    workspace_title: "Рабочая область {{name}} | Aster Mail",
+    create_folder: "Создать папку",
+    create_label: "Создать метку",
+    more_folders: "Ещё {{count}} папок",
+    more_folders_one: "ещё {{count}} папка",
+    more_folders_other: "ещё {{count}} папки",
+    more_labels: "Ещё {{count}} меток",
+    more_labels_one: "ещё {{count}} ярлык",
+    more_labels_other: "ещё {{count}} ярлыка",
+    more_aliases: "ещё {{count}} псевдонимов",
+    more_aliases_one: "ещё {{count}} псевдоним",
+    more_aliases_other: "ещё {{count}} псевдонима",
+    profile: "Профиль",
+    sending_in_seconds: "Отправка через {{seconds}} сек...",
+    sending_in_one_second: "Отправка через 1 секунду...",
+    message_will_be_sent_shortly:
+      "Ваше сообщение будет отправлено в ближайшее время",
+    saving: "Сохранение...",
+    save_failed:
+      "Изменения не сохранились. Проверка соединения и повторная попытка обычно решает вопрос. Прежняя версия остаётся на месте.",
+    saved: "Сохранено",
+    settings_not_saved: "Не сохранено",
+    searching: "Поиск...",
+    update: "Обновить",
+    add: "Добавить",
+    block: "Заблокировать",
+    resend: "Отправить повторно",
+    verified: "Подтверждён",
+    not_verified: "Не подтверждён",
+    reset_all_settings: "Сбросить все настройки",
+    restore_defaults_description:
+      "Восстановить все настройки до значений по умолчанию",
+    reset_confirm_message:
+      "Вы уверены, что хотите сбросить все настройки? Это восстановит все ваши предпочтения до значений по умолчанию.",
+    all_settings_reset: "Все настройки сброшены до значений по умолчанию",
+    delete_account: "Удалить аккаунт",
+    erase_all_data: "Навсегда удалить все ваши данные и содержимое",
+    display_name_visible:
+      "Имя, которое увидят другие участники вашего пространства",
+    recovery_email: "Адрес электронной почты для восстановления",
+    recovery_email_description:
+      "Этот адрес используется для восстановления вашего аккаунта",
+    recovery_email_modal_description:
+      "Этот адрес будет использован для восстановления вашего аккаунта в случае потери доступа.",
+    enter_recovery_email: "Введите адрес для восстановления",
+    enter_valid_email: "Введите корректный адрес электронной почты",
+    failed_to_save:
+      "Изменения не сохранились. Проверка соединения и повторная попытка обычно решает вопрос. Прежняя версия остаётся на месте.",
+    verification_sent:
+      "Письмо с подтверждением отправлено на {{email}}. Проверьте свою почту и нажмите на ссылку для подтверждения.",
+    verification_email_sent: "Письмо с подтверждением отправлено",
+    failed_verification_email:
+      "Отправить письмо для подтверждения сейчас не получилось. Повторная попытка через мгновение обычно помогает. Учётная запись остаётся без изменений.",
+    remove_recovery_email: "Удалить резервный адрес",
+    step_up_description:
+      "В целях безопасности подтвердите пароль, чтобы продолжить.",
+    step_up_error: "Неверный пароль или код подтверждения. Попробуйте ещё раз.",
+    step_up_security_key_hint:
+      "После ввода пароля вам нужно будет подтвердить личность с помощью ключа безопасности.",
+    recovery_email_removed: "Резервный адрес удалён.",
+    recovery_email_hidden: "Сохранён в этом аккаунте",
+    profile_picture_updated: "Фото профиля обновлено",
     profile_picture_removed: "Фото профиля удалено",
+    failed_save_profile_picture:
+      "Новое фото профиля не сохранилось. Попробуйте снова. Показывается прежнее фото.",
     failed_remove_profile_picture:
       "Не удалось удалить фото профиля. Попробуйте снова.",
     remove_photo: "Удалить фото",
@@ -140,130 +348,51 @@ export const ru = {
     profile_picture_cat_ocean: "Океан",
     profile_picture_cat_desert: "Пустыня",
     profile_picture_credit: "Фото: {{credit}}. Обрезано и масштабировано.",
-    toggle_alias: "Включить или отключить этот псевдоним",
-    enter_passphrase: "Введите кодовую фразу",
-    app_name: "Aster Mail",
-    loading_stuck: "Это занимает больше времени, чем обычно",
-    reload_page: "Перезагрузить",
-    loading: "Загрузка...",
-    save: "Сохранить",
-    cancel: "Отмена",
-    delete: "Удалить",
-    edit: "Редактировать",
-    create: "Создать",
-    search: "Поиск",
-    close: "Закрыть",
-    confirm: "Подтвердить",
-    contact_support: "Связаться с поддержкой",
-    back: "Назад",
-    next: "Далее",
-    previous: "Предыдущий",
-    done: "Готово",
-    yes: "Да",
-    no: "Нет",
-    ok: "ОК",
-    retry: "Повторить",
-    refresh: "Обновить",
-    copy: "Копировать",
-    copied: "Скопировано",
-    inactive: "Неактивен",
-    download: "Скачать",
-    upload: "Загрузить",
-    unsupported_image_type:
-      "Этот тип файла не поддерживается. Сохраните изображение в формате PNG, JPEG, WebP или GIF и попробуйте снова.",
-    csv_too_large:
-      "В этом CSV больше 10 000 строк. Разделение на меньшие файлы и поочерёдный импорт обычно решает вопрос.",
-    export: "Экспорт",
-    import: "Импорт",
-    select_all: "Выбрать все",
-    deselect_all: "Снять выделение",
-    no_results: "Результаты не найдены",
-    show_more: "Показать больше",
-    show_less: "Показать меньше",
-    contacts: "Контакты",
-    send_feedback_to_aster: "Отправить отзыв в Aster",
-    folders: "Папки",
-    add_to_folders: "Добавить в папки",
-    more: "Ещё",
-    mail: "Почта",
-    labels: "Метки",
-    no_folders_yet: "Папок пока нет",
-    no_labels_yet: "Меток пока нет",
-    label_unable_to_decrypt: "Не удалось расшифровать",
-    aliases: "Псевдонимы",
-    no_aliases_yet: "Псевдонимов пока нет",
-    storage_used: "Использовано хранилища",
-    storage_under_one_percent: "< 1 %",
-    upgrade: "Улучшить",
-    of: "из",
-    page: "Страница",
-    aster_mail: "Aster Mail",
-    aster_authenticator: "Aster Authenticator",
-    aster_apps: "Приложения Aster",
-    app_name_mail: "Почта",
-    app_name_calendar: "Календарь",
-    app_you_are_here: "Вы здесь",
-    app_current_tip: "{{app}} (Текущее)",
-    app_description_mail: "Почта со сквозным шифрованием",
-    app_description_calendar: "Календарь со сквозным шифрованием",
-    app_name_authenticator: "Аутентификатор",
-    aster_account: "Мой аккаунт Aster",
-    workspace_title: "Рабочая область {{name}} | Aster Mail",
-    create_folder: "Создать папку",
-    create_label: "Создать метку",
-    more_folders: "Ещё {{count}} папок",
-    more_labels: "Ещё {{count}} меток",
-    saved: "Сохранено",
-    settings_not_saved: "Не сохранено",
-    saving: "Сохранение...",
-    searching: "Поиск...",
-    update: "Обновить",
-    add: "Добавить",
-    resend: "Отправить повторно",
-    verified: "Подтверждён",
-    not_verified: "Не подтверждён",
-    reset_all_settings: "Сбросить все настройки",
-    restore_defaults_description:
-      "Восстановить все настройки до значений по умолчанию",
-    reset_confirm_message:
-      "Вы уверены, что хотите сбросить все настройки? Это восстановит все ваши предпочтения до значений по умолчанию.",
-    all_settings_reset: "Все настройки сброшены до значений по умолчанию",
-    delete_account: "Удалить аккаунт",
-    erase_all_data: "Навсегда удалить все ваши данные и содержимое",
-    display_name_visible:
-      "Имя, которое увидят другие участники вашего пространства",
-    inactivity_window: "Период неактивности",
-    inactivity_window_description:
-      "Бесплатные аккаунты, неактивные столько месяцев, удаляются безвозвратно. Предупреждения приходят во входящие Aster и на резервный адрес.",
-    inactivity_window_info_title: "Как работает правило неактивности",
-    inactivity_window_info_description:
-      "If your account has no activity for the duration you set, it will be permanently deleted. Activity includes signing in from any client - web, desktop, mobile, or the bridge. You will receive warning emails after {{first}}, {{second}}, and {{final}} of inactivity.",
-    inactivity_window_step_up_description:
-      "В целях безопасности подтвердите пароль, чтобы изменить период неактивности.",
-    inactivity_window_months: "{{n}} мес.",
-    inactivity_window_saved: "Период неактивности обновлён",
-    recovery_email: "Адрес электронной почты для восстановления",
-    recovery_email_description:
-      "Этот адрес используется для восстановления вашего аккаунта",
-    recovery_email_modal_description:
-      "Этот адрес будет использован для восстановления вашего аккаунта в случае потери доступа.",
-    enter_recovery_email: "Введите адрес для восстановления",
-    enter_valid_email: "Введите корректный адрес электронной почты",
-    failed_to_save:
-      "Изменения не сохранились. Проверка соединения и повторная попытка обычно решает вопрос. Прежняя версия остаётся на месте.",
-    verification_sent:
-      "Письмо с подтверждением отправлено на {{email}}. Проверьте свою почту и нажмите на ссылку для подтверждения.",
-    verification_email_sent: "Письмо с подтверждением отправлено",
-    failed_verification_email:
-      "Отправить письмо для подтверждения сейчас не получилось. Повторная попытка через мгновение обычно помогает. Учётная запись остаётся без изменений.",
-    profile_picture_updated: "Фото профиля обновлено",
-    failed_save_profile_picture:
-      "Новое фото профиля не сохранилось. Попробуйте снова. Показывается прежнее фото.",
+    failed_save_profile_color:
+      "Выбранный цвет не сохранился. Попробуйте снова.",
     failed_upload_image: "Попробуйте снова.",
+    image_load_failed:
+      "Изображение не загрузилось. Обычно помогает обновление страницы.",
+    image_processing_failed:
+      "Не удалось подготовить изображение. Попробуйте другой файл.",
     valid_image_error:
       "Этот файл не относится к поддерживаемым изображениям. Подойдёт JPEG, PNG или WebP.",
     image_size_error:
       "Это изображение больше 5 МБ. Меньший размер или сжатая версия обычно подходит.",
+    alias_avatar_updated: "Аватар псевдонима обновлён",
+    alias_avatar_removed: "Аватар псевдонима удалён",
+    failed_update_alias_avatar:
+      "Аватар псевдонима не обновился. Попробуйте снова.",
+    alias_display_name_updated: "Отображаемое имя обновлено",
+    failed_update_alias_display_name:
+      "Отображаемое имя не обновилось. Попробуйте снова.",
+    display_name_too_long:
+      "Это отображаемое имя превышает допустимую длину. Более короткое подойдёт.",
+    add_display_name_placeholder: "Добавить отображаемое имя",
+    edit_display_name: "Изменить отображаемое имя",
+    alias_note_updated: "Заметка обновлена",
+    alias_websites_updated: "Сайты обновлены",
+    failed_update_alias_websites:
+      "Не удалось сохранить сайты. Попробуйте ещё раз.",
+    alias_website_invalid:
+      "Это не похоже на действительный адрес сайта. Попробуйте, например, example.com.",
+    alias_websites_limit_reached: "Можно сохранить до 10 сайтов на псевдоним.",
+    add_alias_website: "Добавить сайт",
+    add_alias_website_placeholder:
+      "Добавьте сайт, на котором вы зарегистрировались",
+    alias_add_details: "Добавить детали",
+    alias_websites_count: "{{count}} сайтов",
+    remove_alias_website: "Удалить сайт",
+    failed_update_alias_note: "Попробуйте снова.",
+    alias_note_too_long:
+      "Эта заметка превышает допустимую длину. Более короткая подойдёт.",
+    add_alias_note_placeholder: "Добавить заметку",
+    edit_alias_note: "Изменить заметку",
+    toggle_alias: "Включить или отключить этот псевдоним",
+    change_alias_avatar: "Изменить аватар",
+    remove_alias_avatar: "Удалить аватар",
+    alias_avatars_locked:
+      "Пользовательские аватары доступны в платных тарифах. Обновите тарифный план, чтобы их включить.",
     recovery_conflict:
       "Этот адрес уже защищает максимум 20 аккаунтов Aster. Используйте другой адрес.",
     copied_to_clipboard: "Скопировано в буфер обмена",
@@ -273,6 +402,7 @@ export const ru = {
       "Сейчас нет соединения. Часть функций не работает до восстановления связи.",
     back_online: "Снова в сети",
     dont_ask_again: "Не спрашивать снова",
+    not_now: "Не сейчас",
     enable: "Включить",
     test: "Тест",
     preview: "Предпросмотр",
@@ -285,6 +415,7 @@ export const ru = {
     apply: "Применить",
     manage: "Управление",
     undo: "Отменить",
+    undo_all: "Отменить все ({count})",
     send_now: "Отправить сейчас",
     create_subfolder: "Создать подпапку",
     mute_notifications: "Отключить уведомления",
@@ -337,6 +468,25 @@ export const ru = {
       "Эта папка будет удалена, и отменить это нельзя. Письма внутри останутся в учётной записи, просто не будут относиться к этой папке.",
     delete_folder_subfolders: " Подпапки будут перемещены на верхний уровень.",
     delete_folder_confirm: "Вы уверены, что хотите удалить папку",
+    delete_folder_account_password: "Пароль учётной записи",
+    delete_folder_step_up_hint:
+      "Эта папка защищена паролем. Введите пароль учётной записи, чтобы удалить её.",
+    delete_folder_totp_code: "Код двухфакторной аутентификации",
+    delete_folder_purge_option: "Безвозвратно уничтожить письма внутри",
+    delete_folder_purge_warning:
+      "Уничтоженные письма удаляются на всех устройствах, восстановить их нельзя.",
+    delete_folder_purge_acknowledge:
+      "Я понимаю, что эти письма восстановить нельзя.",
+    delete_folder_purged_items:
+      "Папка удалена, безвозвратно уничтожено писем: {count}.",
+    delete_folder_purged_items_one:
+      "Папка удалена, безвозвратно уничтожено {count} письмо.",
+    delete_folder_deleted_no_purge:
+      "Папка удалена. Письма внутри остаются в учётной записи.",
+    delete_folder_password_required: "Введите пароль учётной записи.",
+    delete_folder_totp_required: "Введите код двухфакторной аутентификации.",
+    delete_folder_verification_failed:
+      "Проверьте пароль и код, затем повторите попытку.",
     collapse_all: "Свернуть все",
     expand_all: "Развернуть все",
     unsubscribed_successfully: "Отписка выполнена",
@@ -413,9 +563,9 @@ export const ru = {
     this_weekend: "В эти выходные",
     next_week: "На следующей неделе",
     next_month: "В следующем месяце",
-    tomorrow_morning: "Завтра утром",
     in_one_hour: "Через час",
     tonight: "Сегодня вечером",
+    tomorrow_morning: "Завтра утром",
     tomorrow_afternoon: "Завтра днём",
     monday_morning: "В понедельник утром",
     search_senders: "Поиск отправителей...",
@@ -451,11 +601,17 @@ export const ru = {
     continue: "Продолжить",
     processing: "Обработка...",
     action_cannot_be_undone: "Отменить это нельзя.",
+    discard: "Отменить",
+    discard_new_contact_message:
+      "Начатый контакт еще не сохранен. Если сейчас открыть другой контакт, он будет потерян.",
     discard_changes_title: "Отменить изменения?",
     discard_changes_message:
       "Изменения не сохранены. Если закрыть сейчас, они будут потеряны.",
     select_placeholder: "Выберите...",
     processing_count: "Обработка {{completed}} из {{total}}...",
+    scanning_mailbox: "Сканирование почтового ящика...",
+    marking_as_read_count:
+      "Отмечается как прочитанное {{completed}} из {{total}}...",
     add_to_contacts: "Добавить в контакты",
     work: "Рабочий",
     personal: "Личный",
@@ -473,6 +629,7 @@ export const ru = {
     email: "Электронная почта",
     job_title: "Должность",
     postal_code: "Почтовый индекс",
+    state_province: "Штат / Область",
     website: "Сайт",
     first_name_placeholder: "Иван",
     last_name_placeholder: "Иванов",
@@ -557,6 +714,10 @@ export const ru = {
       "Вы уверены, что хотите удалить {{name}}? Это действие нельзя отменить.",
     delete_contacts_confirmation:
       "Вы уверены, что хотите удалить {{count}} контакт(ов)? Это действие нельзя отменить.",
+    delete_contacts_confirmation_other:
+      "Удалить {{count}} контакта? Это действие нельзя отменить.",
+    delete_contacts_confirmation_one:
+      "Удалить {{count}} контакт? Это действие нельзя отменить.",
     add_new_field_type: "Добавить новый тип поля",
     field_name_placeholder: "Название поля...",
     skip: "Пропустить",
@@ -564,6 +725,8 @@ export const ru = {
     password_strength_fair: "Средний",
     password_strength_strong: "Надёжный",
     password_strength_very_secure: "Очень надёжный",
+    password_strength_very_secure_tip:
+      "Your password is long and unique enough to resist guessing.",
     selected: "выбрано",
     are_you_sure: "Вы уверены?",
     go_back: "Вернуться",
@@ -679,7 +842,6 @@ export const ru = {
     navigate: "Навигация",
     commands_count: "{{count}} команд",
     commands_count_one: "{{count}} команда",
-    commands_count_few: "{{count}} команды",
     no_commands_found: "Команды не найдены",
     type_command_or_search: "Введите команду или поисковый запрос...",
     failed_to_load_emails:
@@ -712,14 +874,32 @@ export const ru = {
     no_matching_labels: "Подходящих меток нет",
     and: "и",
     emails_marked_as_read: "{{count}} письм(о/а) отмечено как прочитанное",
+    emails_marked_as_read_other: "{{count}} письма помечены как прочитанные",
+    emails_marked_as_read_one: "{{count}} письмо помечено как прочитанное",
     emails_archived: "{{count}} письм(о/а) архивировано",
+    emails_archived_other: "{{count}} письма архивированы",
+    emails_archived_one: "{{count}} письмо архивировано",
     emails_moved_to_trash: "{{count}} письм(о/а) перемещено в корзину",
+    emails_moved_to_trash_other: "{{count}} письма перемещены в корзину",
+    emails_moved_to_trash_one: "{{count}} письмо перемещено в корзину",
     emails_starred: "{{count}} письм(о/а) отмечено звёздочкой",
+    emails_starred_other: "{{count}} письма отмечены звёздочкой",
+    emails_starred_one: "{{count}} письмо отмечено звёздочкой",
     emails_unstarred: "Звёздочка снята с писем: {{count}}",
+    emails_unstarred_other: "{{count}} письма без звёздочки",
+    emails_unstarred_one: "{{count}} письмо без звёздочки",
     emails_permanently_deleted: "{{count}} письм(о/а) удалено навсегда",
+    emails_permanently_deleted_other: "{{count}} письма удалены навсегда",
+    emails_permanently_deleted_one: "{{count}} письмо удалено навсегда",
     drafts_deleted: "{{count}} черновик(ов) удалено навсегда",
+    drafts_deleted_other: "{{count}} черновика удалены навсегда",
+    drafts_deleted_one: "{{count}} черновик удалён навсегда",
     spam_emails_moved_to_trash:
       "{{count}} спам-письм(о/а) перемещено в корзину",
+    spam_emails_moved_to_trash_other:
+      "{{count}} спам-письма перемещены в корзину",
+    spam_emails_moved_to_trash_one:
+      "{{count}} спам-письмо перемещено в корзину",
     trash_already_empty: "Корзина уже пуста",
     remaining: "осталось",
     creating: "Создание...",
@@ -728,12 +908,37 @@ export const ru = {
     host_name: "Имя хоста",
     dns_required: "Обязательно",
     dns_recommended: "Рекомендуется",
+    dns_required_tip:
+      "Your domain needs this record for mail to work. Add it at your DNS provider, then verify.",
+    dns_recommended_tip:
+      "Optional. This record improves delivery and security, but mail works without it.",
+    dns_check_txt_tip:
+      "Proves you own the domain. Aster looks for this record to confirm it.",
+    dns_check_mx_tip:
+      "Sends incoming mail for your domain to Aster. Without it, you can't receive mail.",
+    dns_check_spf_tip:
+      "Lists the servers allowed to send mail for your domain, so it's less likely to land in spam.",
+    dns_check_dkim_tip:
+      "Adds a signature to your outgoing mail so recipients can tell it wasn't altered.",
+    dns_check_dmarc_tip:
+      "Tells recipients what to do with mail that fails SPF or DKIM checks.",
+    dns_status_verified: "Verified",
+    dns_status_warning: "Not set up yet",
+    dns_status_failed: "Record missing",
+    dns_status_verified_note: "Aster found this record and it is correct.",
+    dns_status_warning_note:
+      "Aster hasn't found this record yet. Add it at your DNS provider, then verify.",
+    dns_status_failed_note:
+      "This record worked before, but Aster can't find it now. Add it again at your DNS provider.",
     dns_caveat_mx_replaces_existing:
       "Это заменит существующие записи MX. Удалите записи MX прежнего почтового провайдера, иначе новая почта не дойдёт до Aster.",
     dns_caveat_spf_single_record_other_senders:
       "Публикуйте только одну запись SPF. Если другие сервисы отправляют почту от этого домена, объедините их include: в этой единственной записи.",
     dns_caveat_dmarc_add_after_spf_dkim:
       "Добавьте это последним, после того как SPF и DKIM подтверждены. Слишком ранняя публикация может отправить вашу же почту в спам.",
+    dns_host_leave_blank: "Оставьте пустым",
+    dns_host_provider_hint:
+      "{{provider}} использует такой формат для поля хоста. Скопируйте его точно.",
     dns_propagation_note:
       "Распространение DNS-изменений может занять до 48 часов",
     post: "Опубликовать",
@@ -772,6 +977,8 @@ export const ru = {
     recipient: "Получатель",
     sending_soon: "Скоро будет отправлено...",
     in_x_minutes: "Через {{count}} минут(у/ы)",
+    in_x_minutes_other: "Через {{count}} минуты",
+    in_x_minutes_one: "Через {{count}} минуту",
     never: "Никогда",
     just_now: "Только что",
     today: "Сегодня",
@@ -782,9 +989,17 @@ export const ru = {
     date_at_time: "{{date}} в {{time}}",
     snooze_expired: "Отложение этого письма завершилось.",
     minutes_remaining: "Осталось {{count}} мин.",
+    minutes_remaining_other: "Осталось {{count}} минуты",
+    minutes_remaining_one: "Осталась {{count}} минута",
     hours_remaining: "Осталось {{count}} ч.",
+    hours_remaining_other: "Осталось {{count}} часа",
+    hours_remaining_one: "Осталась {{count}} час",
     days_remaining: "Осталось {{count}} дн.",
+    days_remaining_other: "Осталось {{count}} дня",
+    days_remaining_one: "Осталась {{count}} день",
     weeks_remaining: "Осталось {{count}} нед.",
+    weeks_remaining_other: "Осталось {{count}} недели",
+    weeks_remaining_one: "Осталась {{count}} неделя",
     minutes_ago_short: "{{count}} мин назад",
     hours_ago_short: "{{count}} ч назад",
     days_ago_short: "{{count}} д назад",
@@ -793,11 +1008,22 @@ export const ru = {
     years_ago_short: "{{count}} г назад",
     x_days_ago: "{{count}} дн. назад",
     minutes_ago_long: "{{count}} мин. назад",
+    minutes_ago_long_other: "{{count}} минуты назад",
+    minutes_ago_long_one: "{{count}} минута назад",
     hours_ago_long: "{{count}} ч. назад",
+    hours_ago_long_other: "{{count}} часа назад",
+    hours_ago_long_one: "{{count}} час назад",
     days_ago_long: "{{count}} дн. назад",
+    days_ago_long_other: "{{count}} дня назад",
+    days_ago_long_one: "{{count}} день назад",
     weeks_ago_long: "{{count}} нед. назад",
+    weeks_ago_long_other: "{{count}} недели назад",
+    weeks_ago_long_one: "{{count}} неделя назад",
     months_ago_long: "{{count}} мес. назад",
+    months_ago_long_other: "{{count}} месяца назад",
+    months_ago_long_one: "{{count}} месяц назад",
     active: "Активный",
+    inactive: "Неактивен",
     paused: "Приостановлен",
     unnamed_contact: "Безымянный контакт",
     unnamed: "Без названия",
@@ -819,6 +1045,15 @@ export const ru = {
     failed_to_save_contact:
       "Изменения этого контакта не сохранились. Попробуйте снова. Прежняя версия осталась.",
     failed_to_delete_contacts: "Эти контакты не удалены. Попробуйте снова.",
+    contacts_deleted: "{{ count }} контакт(а/ов) удалено",
+    contacts_deleted_other: "{{count}} контакта удалены",
+    contacts_deleted_one: "{{count}} контакт удалён",
+    contacts_starred: "{{ count }} контакт(а/ов) отмечено звёздочкой",
+    contacts_starred_other: "{{count}} контакта отмечены звёздочкой",
+    contacts_starred_one: "{{count}} контакт отмечен звёздочкой",
+    contacts_unstarred: "Звёздочка снята с контактов: {{ count }}",
+    contacts_unstarred_other: "Звёздочка снята с {{count}} контактов",
+    contacts_unstarred_one: "Звёздочка снята с {{count}} контакта",
     failed_to_update_favorites: "Избранное не обновилось. Попробуйте снова.",
     failed_to_read_file:
       "Этот файл прочитать не удалось. Другой обычно подходит.",
@@ -858,27 +1093,98 @@ export const ru = {
     added_label: "Метка {{label}} добавлена",
     spam_emails_permanently_deleted:
       "{{count}} спам-письм(о/а) удалено навсегда",
+    spam_emails_permanently_deleted_other:
+      "{{count}} спам-письма удалены навсегда",
+    spam_emails_permanently_deleted_one:
+      "{{count}} спам-письмо удалено навсегда",
     trash_emptied: "Корзина успешно очищена",
+    trash_empty_failed:
+      "Не удалось очистить корзину. Обычно помогает повторная попытка через мгновение. Ничего не удалено.",
     spam_empty_failed:
       "Не удалось очистить спам. Обычно повторная попытка через мгновение помогает. Ничего не удалено.",
     conversations_marked_as_spam_bulk:
       "{{count}} разговор(ов) отмечено как спам",
+    conversations_marked_as_spam_bulk_other:
+      "{{count}} беседы помечены как спам",
+    conversations_marked_as_spam_bulk_one: "{{count}} беседа помечена как спам",
     conversations_restored_bulk: "{{count}} разговор(ов) восстановлено",
+    conversations_restored_bulk_other: "{{count}} беседы восстановлены",
+    conversations_restored_bulk_one: "{{count}} беседа восстановлена",
     failed_to_restore_conversations:
       "Не удалось восстановить беседы. Попробуйте снова.",
     conversations_snoozed_bulk: "{{count}} разговор(ов) отложено",
+    conversations_snoozed_bulk_other: "{{count}} беседы отложены",
+    conversations_snoozed_bulk_one: "{{count}} беседа отложена",
     conversations_marked_as_read_bulk:
       "{{count}} разговор(ов) отмечено как прочитанное",
+    conversations_marked_as_read_bulk_other:
+      "{{count}} беседы помечены как прочитанные",
+    conversations_marked_as_read_bulk_one:
+      "{{count}} беседа помечена как прочитанная",
     conversations_marked_as_unread_bulk:
       "{{count}} разговор(ов) отмечено как непрочитанное",
+    conversations_marked_as_unread_bulk_other:
+      "{{count}} беседы помечены как непрочитанные",
+    conversations_marked_as_unread_bulk_one:
+      "{{count}} беседа помечена как непрочитанная",
+    conversations_starred_bulk: "{{count}} беседа(ы) отмечена звёздочкой",
+    conversations_starred_bulk_other: "{{count}} беседы отмечены звёздочкой",
+    conversations_starred_bulk_one: "{{count}} беседа отмечена звёздочкой",
+    conversations_unstarred_bulk: "Звёздочка снята с бесед: {{count}}",
+    conversations_unstarred_bulk_other: "{{count}} беседы без звёздочки",
+    conversations_unstarred_bulk_one: "{{count}} беседа без звёздочки",
+    conversations_moved_to_inbox_bulk:
+      "{{count}} беседа(ы) перемещены во входящие",
+    conversations_moved_to_inbox_bulk_other:
+      "{{count}} беседы перемещены во входящие",
+    conversations_moved_to_inbox_bulk_one:
+      "{{count}} беседа перемещена во входящие",
+    conversations_marked_as_not_spam_bulk:
+      "{{count}} беседа(ы) отмечены как не спам",
+    conversations_marked_as_not_spam_bulk_other:
+      "{{count}} беседы помечены как не спам",
+    conversations_marked_as_not_spam_bulk_one:
+      "{{count}} беседа помечена как не спам",
+    bulk_action_partially_applied:
+      "Обновлено {{count}} из {{total}} бесед. Остальные не изменились.",
+    bulk_action_truncated:
+      "Эта операция охватила первые {{count}} писем. Запустите её снова, чтобы обработать остальные.",
+    bulk_action_continues_in_background:
+      "Остальные письма всё ещё обновляются в фоновом режиме.",
+    select_none: "Нет",
+    select_read: "Прочитанные",
+    select_unread: "Непрочитанные",
+    select_starred: "Отмеченные",
+    select_unstarred: "Без отметки",
+    select_label: "Выбрать",
+    simple_toolbar: "Простой",
+    advanced_toolbar: "Расширенный",
+    switch_to_simple: "Перейти к простому",
+    switch_to_advanced: "Перейти к расширенному",
+    star_selected: "Отметить звёздочкой",
+    all_short: "Все",
     conversations_removed_from_folder:
       "{{count}} разговор(ов) удалено из {{folder}}",
+    conversations_removed_from_folder_other:
+      "{{count}} беседы удалены из {{folder}}",
+    conversations_removed_from_folder_one:
+      "{{count}} беседа удалена из {{folder}}",
     conversations_moved_to_folder:
       "{{count}} разговор(ов) перемещено в {{folder}}",
+    conversations_moved_to_folder_other:
+      "{{count}} беседы перемещены в {{folder}}",
+    conversations_moved_to_folder_one:
+      "{{count}} беседа перемещена в {{folder}}",
     conversations_removed_label:
       "{{count}} разговор(ов): метка {{label}} удалена",
+    conversations_removed_label_other:
+      "{{count}} беседы: ярлык {{label}} удалён",
+    conversations_removed_label_one: "{{count}} беседа: ярлык {{label}} удалён",
     conversations_added_label:
       "{{count}} разговор(ов): метка {{label}} добавлена",
+    conversations_added_label_other:
+      "{{count}} беседы: ярлык {{label}} добавлен",
+    conversations_added_label_one: "{{count}} беседа: ярлык {{label}} добавлен",
     already_in_folder: "Уже в {{folder}}",
     cannot_move_from_view: "Из этого раздела нельзя переместить письма.",
     already_has_label: "Уже с меткой {{label}}",
@@ -898,9 +1204,6 @@ export const ru = {
     imported: "Импортировано",
     skipped: "Пропущено",
     failed: "Не удалось",
-    disable: "Отключить",
-    sync: "Синхронизация",
-    unknown_time: "неизвестное время",
     relationship: "Отношения",
     no_contact_selected: "Контакт не выбран",
     select_contact_hint:
@@ -911,6 +1214,9 @@ export const ru = {
     mass_email_limited: "Добавлены только первые {{count}} адресов.",
     add_contacts_hint: "Добавьте контакты, чтобы начать",
     add_contact: "Добавить контакт",
+    disable: "Отключить",
+    sync: "Синхронизация",
+    unknown_time: "неизвестное время",
     file_too_large:
       "Этот файл занимает {{size}} МБ, что превышает допустимый размер. Меньший обычно подходит.",
     delete_failed: "Попробуйте снова.",
@@ -943,18 +1249,49 @@ export const ru = {
       "Это изображение больше 10 МБ. Меньший размер или сжатая версия обычно подходит.",
     failed_to_upload_photo: "Попробуйте снова.",
     contact_photo: "Фото контакта",
+    change_history: "История изменений",
+    undo_change: "Отменить изменение",
+    no_contact_changes: "Изменений пока нет",
+    contact_change_undone: "Изменение отменено",
+    contact_moved_to_trash: "Контакт перемещен в корзину",
+    contacts_moved_to_trash: "Контакты перемещены в корзину",
+    contact_restored: "Контакт восстановлен",
+    no_contacts_in_trash: "Корзина пуста",
+    contacts_in_trash_notice:
+      "Контакты в корзине удаляются безвозвратно через 30 дней.",
+    trash_days_left: "Осталось дней: {{count}}",
+    trash_days_left_one: "Остался {{count}} день",
+    print_contacts: "Печать контактов",
+    share_contact: "Поделиться контактом",
+    share_contact_via_email: "Вложить в новое письмо",
+    share_contact_device: "Поделиться в другом приложении",
+    failed_to_move_to_trash: "Не удалось переместить контакт в корзину.",
+    change_photo: "Изменить фото",
     failed_to_delete_account:
       "Не удалось удалить аккаунт. Пожалуйста, попробуйте снова.",
     no_emails_older_than_30_days: "Нет писем старше 30 дней",
     no_newsletters_found: "Рассылки для архивирования не найдены",
     newsletters_archived: "{{count}} рассылок(а) архивировано",
+    newsletters_archived_other: "{{count}} рассылки архивированы",
+    newsletters_archived_one: "{{count}} рассылка архивирована",
     reported_as_phishing: "Отмечено как фишинг",
     pinned_to_top: "Закреплено вверху",
     emails_snoozed_until: "{{count}} письм(о/а) отложено до {{time}}",
+    emails_snoozed_until_other: "{{count}} письма отложены до {{time}}",
+    emails_snoozed_until_one: "{{count}} письмо отложено до {{time}}",
     emails_from_senders_archived:
       "Архивировано писем от {{senders}}: {{count}}",
+    emails_from_senders_archived_other:
+      "Архивировано {{count}} письма от {{senders}}",
+    emails_from_senders_archived_one:
+      "Архивировано {{count}} письмо от {{senders}}",
     emails_from_senders_deleted: "Удалено {{count}} письма от {{senders}}",
+    emails_from_senders_deleted_other:
+      "Удалено {{count}} письма от {{senders}}",
+    emails_from_senders_deleted_one: "Удалено {{count}} письмо от {{senders}}",
     emails_added_to_folder: "{{count}} письм(о/а) добавлено в {{folder}}",
+    emails_added_to_folder_other: "{{count}} письма добавлены в {{folder}}",
+    emails_added_to_folder_one: "{{count}} письмо добавлено в {{folder}}",
     failed_to_snooze_emails:
       "Эти письма не отложены. Попробуйте снова. Они по-прежнему во «Входящих».",
     failed_to_copy: "Попробуйте снова.",
@@ -1019,10 +1356,20 @@ export const ru = {
     offline_action_queued:
       "Сейчас нет соединения. Действие поставлено в очередь и выполнится сразу после восстановления связи.",
     failed_to_update: "Попробуйте снова.",
+    search_failed_try_again:
+      "Поиск не завершился. Обычно помогает повторная попытка через мгновение.",
+    search_load_failed_try_again:
+      "Не удалось загрузить письма для поиска. Попробуйте снова. Ваша почта в безопасности.",
     failed_to_fetch_tags: "Попробуйте снова.",
     failed_to_fetch_folders: "Попробуйте снова.",
     failed_to_unlock_folder:
       "Не удалось разблокировать эту папку. Проверьте пароль и попробуйте снова. Содержимое папки в безопасности.",
+    failed_to_set_folder_password:
+      "Пароль папки не сохранился. Попробуйте снова. Содержимое папки не изменилось.",
+    failed_to_change_folder_password:
+      "Пароль папки не изменился. Попробуйте снова. Старый пароль по-прежнему действует.",
+    failed_to_remove_folder_password:
+      "Не удалось удалить пароль папки. Попробуйте снова. Папка по-прежнему заблокирована.",
     incorrect_password:
       "Неверный пароль. Попробуйте снова. Ваш аккаунт не заблокирован.",
     folder_no_password_protection:
@@ -1076,6 +1423,8 @@ export const ru = {
     later: "Позже",
     welcome_to_aster: "Добро пожаловать в Aster Calendar",
     purchase_thank_you: "Спасибо за покупку. Ваша подписка теперь активна.",
+    purchase_congrats_title: "Поздравляем",
+    go_to_inbox: "Перейти во входящие",
     view_billing_settings: "Просмотр настроек оплаты",
     welcome_description:
       "Знакомство займёт около минуты. Оно охватывает четыре вещи, которые упрощают первый день.",
@@ -1091,6 +1440,9 @@ export const ru = {
     get_started: "Начать",
     step: "Шаг",
     protected_in_transit: "Защищено при передаче",
+    recipient_key_outdated: "Ключ получателя устарел",
+    recipient_key_outdated_desc:
+      "Опубликованный ключ этого получателя истёк или недействителен, поэтому сквозное шифрование невозможно. Письмо будет защищено только при передаче.",
     encryption_available: "Шифрование доступно",
     encryption_available_desc:
       "Этот получатель публикует пригодный ключ шифрования. Нажмите на замок, чтобы зашифровать это сообщение сквозным шифрованием.",
@@ -1106,6 +1458,24 @@ export const ru = {
     only_you_and_sender: "Только вы и отправитель можете прочитать это.",
     only_you_can_read_contacts:
       "Только вы можете читать ваши контакты. Aster их не видит.",
+    wkd_encrypted_description:
+      "Зашифровано с использованием опубликованного публичного ключа получателя.",
+    files_end_to_end_encrypted: "Эти файлы зашифрованы сквозным шифрованием.",
+    files_protected_in_transit:
+      "Эти файлы были защищены и зашифрованы при передаче.",
+    sender_verified: "Отправитель подтверждён",
+    sender_verified_desc:
+      "Подпись этого сообщения совпадает с опубликованным ключом отправителя.",
+    sender_invalid: "Подпись отправителя не совпала",
+    sender_invalid_desc:
+      "Это сообщение подписано, но подпись не совпадает с опубликованным ключом отправителя. Оно могло быть изменено или отправлено другим лицом. Для важных вопросов лучше уточнить по другому каналу.",
+    sender_invalid_short: "Подпись не совпадает",
+    sender_no_keys: "Не удалось проверить личность отправителя",
+    sender_no_keys_desc:
+      "Нам не удалось найти данные об отправителе, поэтому мы не можем подтвердить, что сообщение действительно от него. К конфиденциальной информации следует относиться с осторожностью.",
+    sender_unsigned: "Отправитель не подписал это письмо",
+    sender_unsigned_desc:
+      "Это сообщение не подписано, поэтому мы не можем подтвердить, что оно действительно от этого отправителя. К конфиденциальному содержимому следует относиться с осторожностью.",
     failed_to_send_email:
       "Это письмо не отправлено. Попробуйте снова. Черновик сохранён.",
     failed_to_send_external_email:
@@ -1124,6 +1494,12 @@ export const ru = {
       "Не удалось поставить это письмо в очередь на отправку. Попробуйте снова. Черновик сохранён.",
     password_needs_outside_recipients_only:
       "Защита паролем работает, только если все получатели пользуются другим почтовым сервисом. Чтобы добавить пользователей Aster, отключите защиту паролем или отправьте им отдельное письмо.",
+    empty_body_error:
+      "Для отправки нужен заголовок или хотя бы немного текста.",
+    duplicate_send_blocked:
+      "Это письмо только что отправлено. Проверьте папку «Отправленные», прежде чем отправлять его снова.",
+    subject_too_long:
+      "Тема превышает лимит в 998 символов. Более короткий вариант отправится без проблем.",
     failed_to_schedule_email:
       "Расписание не сохранилось. Попробуйте снова. Черновик сохранён.",
     failed_to_restore_draft:
@@ -1137,6 +1513,7 @@ export const ru = {
     message_moved_to_trash: "Сообщение перемещено в корзину",
     message_marked_as_spam: "Сообщение отмечено как спам",
     undo_failed: "Попробуйте снова.",
+    action_undone: "Действие отменено",
     expired: "Истекло",
     expires_in: "Истекает через ",
     report_phishing: "Сообщить о спаме",
@@ -1168,17 +1545,15 @@ export const ru = {
     failed_to_mark_as_unread:
       "Эти письма по-прежнему отмечены как прочитанные. Попробуйте снова.",
     n_conversations_archived: "{{ count }} разговоров архивировано",
-    n_conversations_archived_one: "{{count}} беседа архивирована",
-    n_conversations_archived_other: "{{count}} беседы архивированы",
     n_conversations_moved_to_trash:
       "{{ count }} разговоров перемещено в корзину",
+    n_conversations_marked_as_spam: "{{ count }} разговоров отмечено как спам",
+    n_conversations_marked_as_spam_one: "{{ count }} разговор отмечен как спам",
+    n_conversations_archived_one: "{{count}} беседа архивирована",
+    n_conversations_archived_other: "{{count}} беседы архивированы",
     n_conversations_moved_to_trash_one: "{{count}} беседа перемещена в корзину",
     n_conversations_moved_to_trash_other:
       "{{count}} беседы перемещены в корзину",
-    n_conversations_marked_as_spam: "{{ count }} разговоров отмечено как спам",
-    n_conversations_marked_as_spam_one: "{{ count }} разговор отмечен как спам",
-    n_conversations_marked_as_spam_few:
-      "{{ count }} разговора отмечены как спам",
     external_only: "Только внешние",
     all_accounts: "Все аккаунты",
     failed_to_rotate_keys:
@@ -1208,7 +1583,6 @@ export const ru = {
     no_content: "Нет содержимого",
     unblocked_count_senders: "Разблокировано {{ count }} отправителей",
     unblocked_count_senders_one: "Разблокирован {{ count }} отправитель",
-    unblocked_count_senders_few: "Разблокировано {{ count }} отправителя",
     removed_count_from_allowlist: "Удалено {{ count }} из списка разрешённых",
     failed_to_add_label: "Попробуйте снова.",
     failed_to_remove_label: "Попробуйте снова.",
@@ -1269,20 +1643,25 @@ export const ru = {
     messages_from_sender: "Сообщения от этого отправителя",
     app_lock: "Блокировка приложения",
     app_locked: "Aster Calendar заблокирован",
+    enter_passphrase: "Введите кодовую фразу",
     wrong_pin: "Неверный PIN",
     app_lock_locked_out: "Слишком много неверных попыток",
     app_lock_attempts_remaining: "Осталось {{count}} попытки",
-    app_lock_server_unreachable: "Сейчас Aster Calendar не может проверить ваш PIN-код. Проверьте подключение или разблокируйте с помощью пароля.",
+    app_lock_server_unreachable:
+      "Сейчас Aster Calendar не может проверить ваш PIN-код. Проверьте подключение или разблокируйте с помощью пароля.",
     app_lock_unlock_with_password: "Разблокировать паролем",
     app_lock_use_pin: "Использовать PIN-код",
     app_lock_enter_password: "Введите пароль",
     app_lock_wrong_password: "Неверный пароль. Попробуйте еще раз.",
-    app_lock_try_again_later: "Слишком много попыток. Подождите немного и попробуйте снова.",
-    app_lock_pin_reset: "Блокировка приложения на этом устройстве отключена. Если потребуется войти, используйте пароль, а затем задайте новый PIN-код в настройках.",
+    app_lock_try_again_later:
+      "Слишком много попыток. Подождите немного и попробуйте снова.",
+    app_lock_pin_reset:
+      "Блокировка приложения на этом устройстве отключена. Если потребуется войти, используйте пароль, а затем задайте новый PIN-код в настройках.",
     app_lock_try_again_in: "Повторите через {{s}}с",
     duress_confirm_title: "Вы уверены?",
     duress_confirm_subtitle: "Стереть локальные данные",
-    duress_confirm_desc: "Это удалит события, ключи и данные сеанса, сохранённые на этом устройстве, и выполнит выход.",
+    duress_confirm_desc:
+      "Это удалит события, ключи и данные сеанса, сохранённые на этом устройстве, и выполнит выход.",
     duress_confirm_detail:
       "Ваш аккаунт и зашифрованные данные останутся в сохранности на серверах Aster. Вы сможете войти снова в любой момент.",
     duress_confirm_proceed: "Стереть локальные данные",
@@ -1318,31 +1697,10 @@ export const ru = {
     tracking_pixel_blocked: "Пиксель отслеживания заблокирован",
     tracking_pixels_count: "{{count}} пикселей отслеживания",
     tracking_pixels_count_one: "{{count}} пиксель отслеживания",
-    tracking_pixels_count_few: "{{count}} пикселя отслеживания",
-    tracking_pixels_count_many: "{{count}} пикселей отслеживания",
-    tracking_pixels_count_other: "{{count}} пикселей отслеживания",
     me: "я",
     notification_banner_message:
       "Включите уведомления на рабочем столе, чтобы получать информацию о новых письмах",
     notification_banner_allow: "Разрешить",
-    subscriptions: "Подписки",
-    unsubscribed_count: "Отписки ({{count}})",
-    one_click_unsubscribe: "Поддерживается отписка в один клик",
-    no_unsubscribed_senders: "Нет отписанных отправителей",
-    total: "Итого",
-    learn_more: "Подробнее",
-    buy_more_storage: "Купить больше хранилища",
-    save_failed:
-      "Изменения не сохранились. Проверка соединения и повторная попытка обычно решает вопрос. Прежняя версия остаётся на месте.",
-    block: "Заблокировать",
-    state_province: "Штат / Область",
-    files_end_to_end_encrypted: "Эти файлы зашифрованы сквозным шифрованием.",
-    duplicate_send_blocked:
-      "Это письмо только что отправлено. Проверьте папку «Отправленные», прежде чем отправлять его снова.",
-    empty_body_error:
-      "Для отправки нужен заголовок или хотя бы немного текста.",
-    subject_too_long:
-      "Тема превышает лимит в 998 символов. Более короткий вариант отправится без проблем.",
     notification_banner_no_thanks: "Нет, спасибо",
     locked_data_banner_message:
       "Часть ваших старых зашифрованных данных заблокирована.",
@@ -1385,6 +1743,11 @@ export const ru = {
     payment_past_due_message_days:
       "Последний платеж не прошел. Обновите способ оплаты в течение {{days}} дней, чтобы сохранить тариф.",
     payment_past_due_action: "Обновить оплату",
+    subscriptions: "Подписки",
+    unsubscribed_count: "Отписки ({{count}})",
+    one_click_unsubscribe: "Поддерживается отписка в один клик",
+    no_unsubscribed_senders: "Нет отписанных отправителей",
+    total: "Итого",
     ghost_label: "Призрак",
     ghost_mode_tooltip:
       "Отправлено через режим «Призрак». Ваш настоящий адрес был скрыт.",
@@ -1415,6 +1778,10 @@ export const ru = {
     developer_mode_enabled: "Режим разработчика включён",
     developer_mode_disabled: "Режим разработчика выключен",
     taps_to_developer_mode: "{{count}} нажатий до режима разработчика",
+    taps_to_developer_mode_other:
+      "Осталось {{count}} нажатия до режима разработчика",
+    taps_to_developer_mode_one:
+      "Осталось {{count}} нажатие до режима разработчика",
     service_workers_unregistered: "Service workers удалены",
     disable_developer_mode: "Отключить режим разработчика",
     storage_keys: "Ключи хранилища",
@@ -1491,13 +1858,20 @@ export const ru = {
       "Посмотрите Aster Mail, удобный способ управлять почтой!",
     n_lines: "{{ count }} строк",
     n_lines_one: "{{ count }} строка",
-    n_lines_few: "{{ count }} строки",
     hide_details: "Скрыть детали",
     show_details: "Показать детали",
     not_phishing: "Не фишинг",
     auth_fail_banner_title: "Отправителя не удалось подтвердить.",
     auth_fail_banner_body:
       "Подтвердить, что письмо действительно пришло с указанного адреса, не получилось, и оно может быть подделкой. Подтверждение отправителя другим способом перед открытием ссылок и вложений обычно безопаснее. Учётная запись при этом остаётся нетронутой.",
+    auth_fail_tooltip_intro:
+      "Это сообщение не прошло следующие проверки отправителя:",
+    auth_fail_tooltip_spf:
+      "Сервер, отправивший это сообщение, не является авторизованным отправителем для домена в строке «От».",
+    auth_fail_tooltip_dkim:
+      "Подпись отправителя отсутствует или не совпадает - мы не можем подтвердить, что сообщение не было изменено.",
+    auth_fail_tooltip_dmarc:
+      "Собственная политика этого домена предписывает отклонять подобные сообщения.",
     shipment_update: "Обновление по доставке",
     track_package: "Отследить посылку",
     tracking_number: "Номер отслеживания",
@@ -1507,7 +1881,6 @@ export const ru = {
     n_images: "{{ count }} изображений",
     n_items: "{{ count }} элементов",
     n_items_one: "{{ count }} элемент",
-    n_items_few: "{{ count }} элемента",
     ctrl_click_to_open: "Ctrl+клик, чтобы открыть",
     user_id_label: "ID пользователя",
     platform_label: "Платформа",
@@ -1521,8 +1894,12 @@ export const ru = {
       "Сессия завершилась. Войдите снова, чтобы продолжить. Данные и черновики сохранены на сервере.",
     signed_out_inactivity:
       "Вы вышли из системы после периода бездействия для защиты учётной записи. Войдите снова, чтобы продолжить.",
+    device_revoked:
+      "Это устройство было удалено из вашего аккаунта, и вы вышли из системы. Если это были не вы, немедленно измените пароль на astermail.org/security.",
     emails_snoozed: "Письма отложены",
     emails_will_reappear: "{{count}} письмо(а) снова появятся {{time}}",
+    emails_will_reappear_other: "{{count}} письма появятся снова {{time}}",
+    emails_will_reappear_one: "{{count}} письмо появится снова {{time}}",
     snoozing_emails: "Откладываем письма...",
     no_senders_with_multiple_emails: "Нет отправителей с несколькими письмами",
     count_emails: "{{count}} писем",
@@ -1546,9 +1923,24 @@ export const ru = {
     suspended_start_appeal: "Подать апелляцию",
     settings_disabled_suspended:
       "Настройки отключены, пока учётная запись приостановлена. hello@astermail.org сможет помочь с апелляцией или с подробностями.",
+    pending_deletion_title: "Аккаунт запланирован к удалению",
+    pending_deletion_body:
+      "Ваш аккаунт запланирован к удалению. Отмените удаление, чтобы сохранить аккаунт и восстановить доступ к почте.",
+    pending_deletion_days:
+      "Ваш аккаунт будет удалён через {{days}} дн. Отмените удаление, чтобы сохранить аккаунт и восстановить доступ к почте.",
+    pending_deletion_sign_out: "Выйти",
+    pending_deletion_error:
+      "Не удалось восстановить аккаунт. Попробуйте снова.",
+    pending_deletion_keep: "Сохранить мой аккаунт",
+    pending_deletion_cancelling: "Отмена...",
+    family_2fa_title: "Требуется двухфакторная аутентификация",
+    family_2fa_body:
+      "Ваш семейный тариф требует двухфакторной аутентификации. Включите её, чтобы продолжить пользоваться этой учётной записью.",
+    family_2fa_action: "Включить двухфакторную аутентификацию",
+    family_2fa_sign_out: "Выйти",
     new_email_body: "У вас новое письмо",
-    new_emails_body_one: "У вас {{count}} новое письмо",
     new_emails_body: "У вас {{count}} новых писем",
+    new_emails_body_one: "У вас {{count}} новое письмо",
     new_emails_body_other: "У вас {{count}} новых писем",
     create_ghost_alias: "Создать призрачный псевдоним",
     hide_real_address_expiry: "Скрыть ваш настоящий адрес (срок {{days}}д)",
@@ -1561,6 +1953,8 @@ export const ru = {
     sender_type_domain: "Домен",
     sender_type_external: "Внешний",
     sender_type_ghost: "Призрак",
+    pin_preferred_sender: "Закрепить как предпочтительного отправителя",
+    unpin_preferred_sender: "Открепить предпочтительного отправителя",
     recovery_email_label: "Email для восстановления",
     check_spam_folder_note:
       "Не получили письмо? Проверьте папку «Спам». Ссылка действует 24 часа.",
@@ -1571,6 +1965,86 @@ export const ru = {
     add_contacts_quick_email_hint:
       "Добавьте контакты, чтобы быстро писать людям, с которыми часто общаетесь",
     no_contacts_match: "Нет контактов по запросу «{{ query }}»",
+    merge_contacts_hint:
+      "Выберите, какие данные оставить. Остальные контакты попадут в корзину.",
+    merge_keeps_this: "Оставлено",
+    merged_contact_preview: "Объединенный контакт",
+    preview_contact: "Предпросмотр контакта",
+    merge: "Объединить",
+    contacts_merged: "Контакты объединены",
+    duplicates_found: "Найдены дубликаты",
+    review_duplicates: "Просмотреть дубликаты",
+    no_email: "Нет адреса электронной почты",
+    groups: "Группы",
+    group_name: "Название группы",
+    add_group: "Добавить группу",
+    create_contact: "Создать контакт",
+    create_multiple_contacts: "Создать несколько контактов",
+    bulk_create_hint:
+      "Добавляйте по одному контакту в строке. Чтобы сохранить адрес электронной почты вместе с именем, напишите адрес в угловых скобках.",
+    bulk_create_placeholder: "Ada Lovelace <ada@example.com>",
+    bulk_create_ready: "Готово к созданию: {{count}}",
+    contacts_created: "Создано контактов: {{count}}",
+    contacts_created_one: "Создан {{count}} контакт",
+    some_contacts_not_created: "Некоторые контакты создать не удалось.",
+    manage_contacts: "Управление контактами",
+    merge_and_fix: "Объединить и исправить",
+    no_duplicates_found: "Дубликатов для исправления нет",
+    frequent_contacts: "Частые",
+    other_contacts: "Другие",
+    no_frequent_contacts: "Частых контактов пока нет",
+    frequent_contacts_hint:
+      "Контакты, которым вы пишете чаще всего, появляются здесь.",
+    no_other_contacts: "Других контактов нет",
+    other_contacts_hint:
+      "Адреса, сохраненные из ваших сообщений и пока без имени, появляются здесь.",
+    add_new_group: "Новая группа",
+    contact_encryption_info:
+      "Когда контакт публикует открытый ключ, Aster автоматически шифрует отправляемые ему сообщения.",
+    no_published_key: "Опубликованного ключа нет",
+    checking_for_keys: "Поиск ключей",
+    search_groups: "Поиск групп",
+    group_modal_description:
+      "Создавайте группы, чтобы писать нескольким контактам сразу.",
+    no_groups_yet: "Групп пока нет",
+    no_groups_match: "Ни одна группа не подходит под запрос",
+    delete_group: "Удалить группу",
+    group_created: "Группа создана",
+    group_deleted: "Группа удалена",
+    failed_to_delete_group: "Не удалось удалить группу.",
+    failed_to_load_groups: "Не удалось загрузить ваши группы.",
+    add_to_group: "Добавить в группу",
+    added_to_group: "Добавлено в группу",
+    delete_group_confirmation:
+      "При удалении группы «{{name}}» исчезает сама группа. Контакты из нее остаются в адресной книге.",
+    email_group: "Написать группе",
+    no_contact_details:
+      "У этого контакта пока нет данных. Нажмите «Изменить», чтобы добавить их.",
+    failed_to_remove_from_group: "Не удалось удалить контакт из группы.",
+    group_empty_hint:
+      "Чтобы наполнить эту группу, выберите контакты на вкладке «Контакты» и нажмите «Добавить в группу».",
+    group_empty_title: "В этой группе нет контактов",
+    remove_from_group: "Удалить из группы",
+    removed_from_group: "Удалено из группы",
+    failed_to_add_to_group: "Не удалось добавить контакт в группу.",
+    group_contact_count: "Контактов: {{count}}",
+    group_contact_count_one: "{{count}} контакт",
+    select_contact: "Выбрать контакт",
+    deselect_contact: "Снять выбор с контакта",
+    clear_selection: "Снять выделение",
+    delete_contacts: "Удалить контакты",
+    export_selection_vcf: "Экспортировать в vCard",
+    export_selection_csv: "Экспортировать в CSV",
+    export_selection: "Экспортировать выбранное",
+    contacts_exported: "Контакты экспортированы",
+    compose_to_selection: "Написать выбранным",
+    import_search_placeholder: "Поиск контактов для импорта",
+    import_selected_count: "Выбрано {{selected}} из {{total}}",
+    import_select_all: "Выбрать все",
+    import_clear_all: "Очистить все",
+    import_add_to_group: "Добавить импортированные контакты в группу",
+    import_no_group: "Без группы",
+    contacts_updated_stat: "Обновлено",
     contact_count_one: "{{count}} контакт",
     contact_count_other: "{{count}} контакта",
     n_of_n_contacts: "{{ filtered }} из {{ total }}",
@@ -1618,131 +2092,111 @@ export const ru = {
       "Открыть это сообщение на этом устройстве не получилось, чаще всего это бывает после завершения сессии. Само сообщение и ключи на сервере остаются без изменений.",
     decrypt_try_sign_out:
       "Повторный вход обычно перезагружает ключи. Если сообщение всё равно не открывается, hello@astermail.org сможет помочь.",
-    files_protected_in_transit:
-      "Эти файлы были защищены и зашифрованы при передаче.",
-    allow_sender: "Добавить в список разрешённых",
-    remove_from_allowlist_action: "Убрать из списка разрешённых",
-    failed_to_allow_sender:
-      "Не удалось добавить отправителя в список разрешённых. Попробуйте снова.",
-    account_limit_reached:
-      "Вы достигли лимита аккаунтов для этой сети. Если это ошибка, напишите на hello@astermail.org.",
-    account_suspended: "Ваш аккаунт заблокирован.",
-    action_undone: "Действие отменено",
-    add_display_name_placeholder: "Добавить отображаемое имя",
-    adding_file_would_exceed_limit:
-      "Добавление «{{name}}» превысит лимит вложений в {{size}}. Удалите файл или отправьте его в отдельном письме.",
-    advanced_toolbar: "Расширенный",
-    alias_avatar_removed: "Аватар псевдонима удалён",
-    alias_avatar_updated: "Аватар псевдонима обновлён",
-    alias_avatars_locked:
-      "Пользовательские аватары доступны в платных тарифах. Обновите тарифный план, чтобы их включить.",
-    alias_display_name_updated: "Отображаемое имя обновлено",
-    all_short: "Все",
-    and_n_more: "И ещё {{count}}...",
-    auth_fail_tooltip_dkim:
-      "Подпись отправителя отсутствует или не совпадает - мы не можем подтвердить, что сообщение не было изменено.",
-    auth_fail_tooltip_dmarc:
-      "Собственная политика этого домена предписывает отклонять подобные сообщения.",
-    auth_fail_tooltip_intro:
-      "Это сообщение не прошло следующие проверки отправителя:",
-    auth_fail_tooltip_spf:
-      "Сервер, отправивший это сообщение, не является авторизованным отправителем для домена в строке «От».",
-    back_to_inbox: "Назад к входящим",
-    blocked_items_count: "{{count}} элементов",
-    change_alias_avatar: "Изменить аватар",
-    click_to_add_value: "Нажмите для добавления значения...",
-    contacts_deleted: "{{ count }} контакт(а/ов) удалено",
-    contacts_starred: "{{ count }} контакт(а/ов) отмечено звёздочкой",
-    contacts_unstarred: "Звёздочка снята с контактов: {{ count }}",
-    conversations_starred_bulk: "{{count}} беседа(ы) отмечена звёздочкой",
-    conversations_unstarred_bulk: "Звёздочка снята с бесед: {{count}}",
-    conversations_moved_to_inbox_bulk:
-      "{{count}} беседа(ы) перемещены во входящие",
-    conversations_marked_as_not_spam_bulk:
-      "{{count}} беседа(ы) отмечены как не спам",
-    bulk_action_partially_applied:
-      "Обновлено {{count}} из {{total}} бесед. Остальные не изменились.",
-    bulk_action_truncated:
-      "Эта операция охватила первые {{count}} писем. Запустите её снова, чтобы обработать остальные.",
-    bulk_action_continues_in_background:
-      "Остальные письма всё ещё обновляются в фоновом режиме.",
-    custom_fields: "Пользовательские поля",
-    device_revoked:
-      "Это устройство было удалено из вашего аккаунта, и вы вышли из системы. Если это были не вы, немедленно измените пароль на astermail.org/security.",
-    display_name_too_long:
-      "Это отображаемое имя превышает допустимую длину. Более короткое подойдёт.",
-    draft_category: "Черновик",
-    edit_display_name: "Изменить отображаемое имя",
-    alias_note_updated: "Заметка обновлена",
-    alias_websites_updated: "Сайты обновлены",
-    failed_update_alias_websites:
-      "Не удалось сохранить сайты. Попробуйте ещё раз.",
-    alias_website_invalid:
-      "Это не похоже на действительный адрес сайта. Попробуйте, например, example.com.",
-    alias_websites_limit_reached: "Можно сохранить до 10 сайтов на псевдоним.",
-    add_alias_website: "Добавить сайт",
-    add_alias_website_placeholder:
-      "Добавьте сайт, на котором вы зарегистрировались",
-    alias_add_details: "Добавить детали",
-    alias_websites_count: "{{count}} сайтов",
-    remove_alias_website: "Удалить сайт",
-    failed_update_alias_note: "Попробуйте снова.",
-    alias_note_too_long:
-      "Эта заметка превышает допустимую длину. Более короткая подойдёт.",
-    add_alias_note_placeholder: "Добавить заметку",
-    edit_alias_note: "Изменить заметку",
-    failed_save_profile_color:
-      "Выбранный цвет не сохранился. Попробуйте снова.",
-    failed_to_change_folder_password:
-      "Пароль папки не изменился. Попробуйте снова. Старый пароль по-прежнему действует.",
-    failed_to_read_named_file:
-      "Не удалось прочитать «{{name}}». Попробуйте другой файл.",
-    failed_to_remove_folder_password:
-      "Не удалось удалить пароль папки. Попробуйте снова. Папка по-прежнему заблокирована.",
-    failed_to_set_folder_password:
-      "Пароль папки не сохранился. Попробуйте снова. Содержимое папки не изменилось.",
-    failed_update_alias_avatar:
-      "Аватар псевдонима не обновился. Попробуйте снова.",
-    failed_update_alias_display_name:
-      "Отображаемое имя не обновилось. Попробуйте снова.",
-    file_already_attached:
-      "«{{name}}» уже прикреплён к этому письму. Не нужно прикреплять повторно.",
-    metadata_not_removed:
-      "Не удалось удалить скрытые метаданные из {{names}}. Файл вложен без изменений.",
+    n_more_recipients: "+{{count}} ещё",
     file_exceeds_max_size:
       "«{{name}}» превышает лимит в {{size}} на один файл. Подойдёт меньший файл или ссылка для общего доступа.",
     file_exceeds_max_size_upgradable:
       "«{{name}}» превышает лимит {{size}} на файл в вашем тарифе. Переход на более высокий тариф увеличит его до {{max_size}}.",
-    folder_fallback: "папка",
+    adding_file_would_exceed_limit:
+      "Добавление «{{name}}» превысит лимит вложений в {{size}}. Удалите файл или отправьте его в отдельном письме.",
+    too_many_attachments:
+      "В одно письмо помещается {{count}} вложений. Остальные отправьте отдельным письмом.",
+    file_already_attached:
+      "«{{name}}» уже прикреплён к этому письму. Не нужно прикреплять повторно.",
+    metadata_not_removed:
+      "Не удалось удалить скрытые метаданные из {{names}}. Файл вложен без изменений.",
+    failed_to_read_named_file:
+      "Не удалось прочитать «{{name}}». Попробуйте другой файл.",
+    unknown_error:
+      "Что-то пошло не так. Попробуйте снова. Нам не удалось установить причину.",
+    unsaved_changes_title: "Отменить изменения?",
+    unsaved_changes_body:
+      "Введённые данные не сохранены. Если закрыть форму сейчас, они будут удалены.",
+    unknown_sender: "Неизвестный",
+    unknown_merchant: "Неизвестный продавец",
+    uncategorized: "Без категории",
+    draft_category: "Черновик",
+    scheduled_category: "Запланировано",
+    account_suspended: "Ваш аккаунт заблокирован.",
+    account_limit_reached:
+      "Вы достигли лимита аккаунтов для этой сети. Если это ошибка, напишите на hello@astermail.org.",
     health_check_failed: "Диагностика не завершилась. Попробуйте снова.",
-    image_load_failed:
-      "Изображение не загрузилось. Обычно помогает обновление страницы.",
-    image_processing_failed:
-      "Не удалось подготовить изображение. Попробуйте другой файл.",
+    print_from: "От:",
+    print_to: "Кому:",
+    print_cc: "Копия:",
+    print_bcc: "Скр. копия:",
+    print_date: "Дата:",
+    print_no_subject: "(Без темы)",
+    print_email_title: "Письмо",
+    save_recovery_codes_title: "Коды восстановления Aster Calendar",
+    save_recovery_codes_dialog: "Сохранить коды восстановления",
+    recovery_pdf_title: "Коды восстановления Aster Calendar",
+    recovery_pdf_keep_safe: "ХРАНИТЕ ЭТОТ ДОКУМЕНТ В БЕЗОПАСНОСТИ",
+    recovery_pdf_account: "Аккаунт:",
+    recovery_pdf_generated: "Создано:",
+    recovery_pdf_important_warning: "Важно",
+    recovery_pdf_code_used_once:
+      "Каждый код восстановления можно использовать только ОДИН РАЗ",
+    recovery_pdf_store_secure:
+      "Храните этот документ в безопасном месте (сейф, банковская ячейка)",
+    recovery_pdf_no_digital:
+      "НЕ храните в цифровом виде и не передавайте никому",
+    recovery_pdf_unrecoverable:
+      "Без этих кодов никто не сможет восстановить доступ к вашему аккаунту, если вы забудете пароль, и ваша зашифрованная почта будет безвозвратно утеряна.",
+    recovery_pdf_your_codes: "Ваши коды восстановления",
+    recovery_pdf_used: "Использован",
+    recovery_pdf_footer: "Aster Mail - Сквозное шифрование",
+    recovery_text_title: "КОДЫ ВОССТАНОВЛЕНИЯ ASTERMAIL",
+    recovery_text_keep_safe: "ХРАНИТЕ ЭТОТ ФАЙЛ В БЕЗОПАСНОСТИ",
+    recovery_text_store_secure: "Храните этот файл в безопасном месте",
+    recovery_text_no_share: "НЕ передавайте никому",
+    recovery_text_unrecoverable:
+      "Без этих кодов никто не сможет восстановить доступ к вашему аккаунту, если вы забудете пароль.",
+    recovery_text_your_codes: "ВАШИ КОДЫ ВОССТАНОВЛЕНИЯ:",
+    recovery_text_mark_used: "Отмечайте использованные коды:",
+    recovery_text_code_used_on: "Код {{ number }} использован: ____________",
+    use_biometry_to_unlock: "Для разблокировки используйте: {{name}}",
+    unlock_with_biometry: "Разблокировать: {{name}}",
     images_count: "{{count}} изображения",
+    blocked_items_count: "{{count}} элементов",
+    n_more: "+{{count}} ещё",
+    x_of_y: "{{ current }} из {{ total }}",
+    custom_fields: "Пользовательские поля",
+    no_custom_fields_yet: "Пользовательские поля ещё не определены",
+    click_to_add_value: "Нажмите для добавления значения...",
+    and_n_more: "И ещё {{count}}...",
     import_n_contacts: "Импортировать {{count}} контактов",
     import_one_contact: "Импортировать 1 контакт",
+    one_email: "1 письмо",
+    back_to_inbox: "Назад к входящим",
+    to_recipient: "кому",
+    on_separator: "в",
+    time_days_short: "д",
+    time_hours_short: "ч",
+    time_minutes_short: "м",
+    time_seconds_short: "с",
+    folder_fallback: "папка",
     label_fallback: "метка",
-    label_system_archive: "Архив",
-    label_system_drafts: "Черновики",
-    label_system_inbox: "Входящие",
-    label_system_sent: "Отправленные",
-    label_system_spam: "Спам",
-    label_system_trash: "Корзина",
-    marking_as_read_count:
-      "Отмечается как прочитанное {{completed}} из {{total}}...",
-    message_will_be_sent_shortly:
-      "Ваше сообщение будет отправлено в ближайшее время",
-    more_aliases: "ещё {{count}} псевдонимов",
+    permission_denied:
+      "У вас нет доступа к этому действию. Если это ошибка, обратитесь к администратору.",
     n_contacts_imported: "{{ count }} контактов импортировано",
     n_contacts_imported_one: "{{ count }} контакт импортирован",
-    n_contacts_imported_few: "{{ count }} контакта импортированы",
-    n_more: "+{{count}} ещё",
-    n_more_recipients: "+{{count}} ещё",
-    no_custom_fields_yet: "Пользовательские поля ещё не определены",
-    not_now: "Не сейчас",
-    on_separator: "в",
+    yourname_placeholder: "вашеимя",
+    allow_sender: "Добавить в список разрешённых",
+    remove_from_allowlist_action: "Убрать из списка разрешённых",
+    failed_to_allow_sender:
+      "Не удалось добавить отправителя в список разрешённых. Попробуйте снова.",
+    label_system_inbox: "Входящие",
+    label_system_sent: "Отправленные",
+    label_system_drafts: "Черновики",
+    label_system_trash: "Корзина",
+    label_system_spam: "Спам",
+    label_system_archive: "Архив",
+    onboarding_checklist_title: "Начало работы",
     onboarding_checklist_dismiss: "Скрыть",
+    onboarding_checklist_install_app: "Установите приложение",
+    onboarding_checklist_import_mail: "Импортируйте старую почту",
+    onboarding_checklist_recovery_method: "Добавьте способ восстановления",
     onboarding_checklist_first_email: "Отправьте первое письмо",
     recovery_reminder_title: "Добавьте способ вернуться в аккаунт",
     recovery_reminder_body:
@@ -1769,417 +2223,30 @@ export const ru = {
       "Платные тарифы дают больше места, собственные домены и неограниченные псевдонимы.",
     plan_prompt_action: "Посмотреть тарифы",
     plan_prompt_dismiss: "Скрыть",
-    onboarding_checklist_import_mail: "Импортируйте старую почту",
-    onboarding_checklist_install_app: "Установите приложение",
-    onboarding_checklist_recovery_method: "Добавьте способ восстановления",
-    onboarding_checklist_title: "Начало работы",
-    one_email: "1 письмо",
-    pending_deletion_cancelling: "Отмена...",
-    family_2fa_title: "Требуется двухфакторная аутентификация",
-    family_2fa_body:
-      "Ваш семейный тариф требует двухфакторной аутентификации. Включите её, чтобы продолжить пользоваться этой учётной записью.",
-    family_2fa_action: "Включить двухфакторную аутентификацию",
-    family_2fa_sign_out: "Выйти",
-    pending_deletion_days:
-      "Ваш аккаунт будет удалён через {{days}} дн. Отмените удаление, чтобы сохранить аккаунт и восстановить доступ к почте.",
-    pending_deletion_body:
-      "Ваш аккаунт запланирован к удалению. Отмените удаление, чтобы сохранить аккаунт и восстановить доступ к почте.",
-    pending_deletion_sign_out: "Выйти",
-    pending_deletion_error:
-      "Не удалось восстановить аккаунт. Попробуйте снова.",
-    pending_deletion_keep: "Сохранить мой аккаунт",
-    pending_deletion_title: "Аккаунт запланирован к удалению",
-    permission_denied:
-      "У вас нет доступа к этому действию. Если это ошибка, обратитесь к администратору.",
-    pin_preferred_sender: "Закрепить как предпочтительного отправителя",
-    press_enter: "Enter",
-    press_enter_to_view_all: "Нажмите Enter, чтобы увидеть все результаты",
-    print_bcc: "Скр. копия:",
-    print_cc: "Копия:",
-    print_date: "Дата:",
-    print_email_title: "Письмо",
-    print_from: "От:",
-    print_no_subject: "(Без темы)",
-    print_to: "Кому:",
-    profile: "Профиль",
-    recovery_email_removed: "Резервный адрес удалён.",
-    recovery_email_hidden: "Сохранён в этом аккаунте",
-    recovery_pdf_account: "Аккаунт:",
-    recovery_pdf_code_used_once:
-      "Каждый код восстановления можно использовать только ОДИН РАЗ",
-    recovery_pdf_footer: "Aster Mail - Сквозное шифрование",
-    recovery_pdf_generated: "Создано:",
-    recovery_pdf_important_warning: "Важно",
-    recovery_pdf_keep_safe: "ХРАНИТЕ ЭТОТ ДОКУМЕНТ В БЕЗОПАСНОСТИ",
-    recovery_pdf_no_digital:
-      "НЕ храните в цифровом виде и не передавайте никому",
-    recovery_pdf_store_secure:
-      "Храните этот документ в безопасном месте (сейф, банковская ячейка)",
-    recovery_pdf_title: "Коды восстановления Aster Calendar",
-    recovery_pdf_unrecoverable:
-      "Без этих кодов никто не сможет восстановить доступ к вашему аккаунту, если вы забудете пароль, и ваша зашифрованная почта будет безвозвратно утеряна.",
-    recovery_pdf_used: "Использован",
-    recovery_pdf_your_codes: "Ваши коды восстановления",
-    recovery_text_code_used_on: "Код {{ number }} использован: ____________",
-    recovery_text_keep_safe: "ХРАНИТЕ ЭТОТ ФАЙЛ В БЕЗОПАСНОСТИ",
-    recovery_text_mark_used: "Отмечайте использованные коды:",
-    recovery_text_no_share: "НЕ передавайте никому",
-    recovery_text_store_secure: "Храните этот файл в безопасном месте",
-    recovery_text_title: "КОДЫ ВОССТАНОВЛЕНИЯ ASTERMAIL",
-    recovery_text_unrecoverable:
-      "Без этих кодов никто не сможет восстановить доступ к вашему аккаунту, если вы забудете пароль.",
-    recovery_text_your_codes: "ВАШИ КОДЫ ВОССТАНОВЛЕНИЯ:",
-    remove_alias_avatar: "Удалить аватар",
-    remove_recovery_email: "Удалить резервный адрес",
-    step_up_description:
-      "В целях безопасности подтвердите пароль, чтобы продолжить.",
-    step_up_error: "Неверный пароль или код подтверждения. Попробуйте ещё раз.",
-    step_up_security_key_hint:
-      "После ввода пароля вам нужно будет подтвердить личность с помощью ключа безопасности.",
-    save_recovery_codes_dialog: "Сохранить коды восстановления",
-    save_recovery_codes_title: "Коды восстановления Aster Calendar",
-    scanning_mailbox: "Сканирование почтового ящика...",
-    scheduled_category: "Запланировано",
-    search_failed_try_again:
-      "Поиск не завершился. Обычно помогает повторная попытка через мгновение.",
-    search_load_failed_try_again:
-      "Не удалось загрузить письма для поиска. Попробуйте снова. Ваша почта в безопасности.",
-    select_label: "Выбрать",
-    select_none: "Нет",
-    select_read: "Прочитанные",
-    select_starred: "Отмеченные",
-    select_unread: "Непрочитанные",
-    select_unstarred: "Без отметки",
-    sender_invalid: "Подпись отправителя не совпала",
-    sender_invalid_desc:
-      "Это сообщение подписано, но подпись не совпадает с опубликованным ключом отправителя. Оно могло быть изменено или отправлено другим лицом. Для важных вопросов лучше уточнить по другому каналу.",
-    sender_invalid_short: "Подпись не совпадает",
-    sender_no_keys: "Не удалось проверить личность отправителя",
-    sender_no_keys_desc:
-      "Нам не удалось найти данные об отправителе, поэтому мы не можем подтвердить, что сообщение действительно от него. К конфиденциальной информации следует относиться с осторожностью.",
-    sender_unsigned: "Отправитель не подписал это письмо",
-    sender_unsigned_desc:
-      "Это сообщение не подписано, поэтому мы не можем подтвердить, что оно действительно от этого отправителя. К конфиденциальному содержимому следует относиться с осторожностью.",
-    sender_verified: "Отправитель подтверждён",
-    sender_verified_desc:
-      "Подпись этого сообщения совпадает с опубликованным ключом отправителя.",
-    sending_in_seconds: "Отправка через {{seconds}} сек...",
-    sending_in_one_second: "Отправка через 1 секунду...",
-    simple_toolbar: "Простой",
-    star_selected: "Отметить звёздочкой",
-    stop: "Стоп",
-    switch_to_advanced: "Перейти к расширенному",
-    switch_to_simple: "Перейти к простому",
-    time_days_short: "д",
-    time_hours_short: "ч",
-    time_minutes_short: "м",
-    time_seconds_short: "с",
-    to_recipient: "кому",
-    trash_empty_failed:
-      "Не удалось очистить корзину. Обычно помогает повторная попытка через мгновение. Ничего не удалено.",
-    uncategorized: "Без категории",
-    unknown_error:
-      "Что-то пошло не так. Попробуйте снова. Нам не удалось установить причину.",
-    unknown_merchant: "Неизвестный продавец",
-    unsaved_changes_title: "Отменить изменения?",
-    unsaved_changes_body:
-      "Введённые данные не сохранены. Если закрыть форму сейчас, они будут удалены.",
-    unknown_sender: "Неизвестный",
-    unlock_with_biometry: "Разблокировать: {{name}}",
-    unpin_preferred_sender: "Открепить предпочтительного отправителя",
-    use_biometry_to_unlock: "Для разблокировки используйте: {{name}}",
-    wkd_encrypted_description:
-      "Зашифровано с использованием опубликованного публичного ключа получателя.",
-    x_of_y: "{{ current }} из {{ total }}",
-    yourname_placeholder: "вашеимя",
     or: "или",
-    help: "Справка",
-    go_to_inbox: "Перейти во входящие",
-    removing: "Удаление...",
-    upgrade_tooltip: "Больше хранилища и функций для аккаунта Aster",
-    dns_host_leave_blank: "Оставьте пустым",
-    dns_host_provider_hint:
-      "{{provider}} использует такой формат для поля хоста. Скопируйте его точно.",
-    purchase_congrats_title: "Поздравляем",
-    recipient_key_outdated: "Ключ получателя устарел",
-    recipient_key_outdated_desc:
-      "Опубликованный ключ этого получателя истёк или недействителен, поэтому сквозное шифрование невозможно. Письмо будет защищено только при передаче.",
-    post_quantum_unavailable_title: "Отправить без постквантового шифрования?",
-    post_quantum_send_anyway: "Всё равно отправить",
-    key_trust_change_title: "Ключ шифрования изменился",
-    key_trust_change_message:
-      "Ключ шифрования для {{recipients}} изменился со времени последнего запроса. Перед отправкой сверьте новый отпечаток с получателем по другому каналу.",
-    key_trust_change_detail: "{{email}}: было {{prior}}, стало {{current}}.",
-    key_trust_unconfirmed_title: "Ключ шифрования не подтвержден",
-    key_trust_unconfirmed_message:
-      "На этом устройстве не подтвержден ключ шифрования для {{recipients}}. Прежде чем продолжить, сверьте отпечаток с этим человеком другим способом.",
-    key_trust_unconfirmed_confirm: "Доверять ключу",
-    key_trust_change_confirm: "Доверять новому ключу",
-    post_quantum_downgrade_title:
-      "Отправить без ожидаемых постквантовых ключей?",
-    post_quantum_downgrade_message:
-      "{{recipients}} публикует постквантовые ключи, но в наборе ключей, полученном для этого сообщения, их нет. Причиной может быть сбой сервера или подмена при запросе ключей. Чтобы сохранить постквантовую защиту, отмените отправку и повторите попытку позже.",
-    post_quantum_unavailable_message:
-      "{{recipients}} ещё не опубликовал постквантовые ключи, поэтому письмо может использовать только обычное сквозное шифрование. Попросите его открыть Aster или обновить приложение.",
-    too_many_attachments:
-      "В одно письмо помещается {{count}} вложений. Остальные отправьте отдельным письмом.",
-    more_folders_one: "ещё {{count}} папка",
-    more_folders_few: "ещё {{count}} папки",
-    more_folders_many: "ещё {{count}} папок",
-    more_folders_other: "ещё {{count}} папки",
-    more_labels_one: "ещё {{count}} ярлык",
-    more_labels_few: "ещё {{count}} ярлыка",
-    more_labels_many: "ещё {{count}} ярлыков",
-    more_labels_other: "ещё {{count}} ярлыка",
-    more_aliases_one: "ещё {{count}} псевдоним",
-    more_aliases_few: "ещё {{count}} псевдонима",
-    more_aliases_many: "ещё {{count}} псевдонимов",
-    more_aliases_other: "ещё {{count}} псевдонима",
-    in_x_minutes_one: "Через {{count}} минуту",
-    in_x_minutes_few: "Через {{count}} минуты",
-    in_x_minutes_many: "Через {{count}} минут",
-    in_x_minutes_other: "Через {{count}} минуты",
-    minutes_remaining_one: "Осталась {{count}} минута",
-    minutes_remaining_few: "Осталось {{count}} минуты",
-    minutes_remaining_many: "Осталось {{count}} минут",
-    minutes_remaining_other: "Осталось {{count}} минуты",
-    hours_remaining_one: "Осталась {{count}} час",
-    hours_remaining_few: "Осталось {{count}} часа",
-    hours_remaining_many: "Осталось {{count}} часов",
-    hours_remaining_other: "Осталось {{count}} часа",
-    days_remaining_one: "Осталась {{count}} день",
-    days_remaining_few: "Осталось {{count}} дня",
-    days_remaining_many: "Осталось {{count}} дней",
-    days_remaining_other: "Осталось {{count}} дня",
-    weeks_remaining_one: "Осталась {{count}} неделя",
-    weeks_remaining_few: "Осталось {{count}} недели",
-    weeks_remaining_many: "Осталось {{count}} недель",
-    weeks_remaining_other: "Осталось {{count}} недели",
-    minutes_ago_long_one: "{{count}} минута назад",
-    minutes_ago_long_few: "{{count}} минуты назад",
-    minutes_ago_long_many: "{{count}} минут назад",
-    minutes_ago_long_other: "{{count}} минуты назад",
-    hours_ago_long_one: "{{count}} час назад",
-    hours_ago_long_few: "{{count}} часа назад",
-    hours_ago_long_many: "{{count}} часов назад",
-    hours_ago_long_other: "{{count}} часа назад",
-    days_ago_long_one: "{{count}} день назад",
-    days_ago_long_few: "{{count}} дня назад",
-    days_ago_long_many: "{{count}} дней назад",
-    days_ago_long_other: "{{count}} дня назад",
-    weeks_ago_long_one: "{{count}} неделя назад",
-    weeks_ago_long_few: "{{count}} недели назад",
-    weeks_ago_long_many: "{{count}} недель назад",
-    weeks_ago_long_other: "{{count}} недели назад",
-    months_ago_long_one: "{{count}} месяц назад",
-    months_ago_long_few: "{{count}} месяца назад",
-    months_ago_long_many: "{{count}} месяцев назад",
-    months_ago_long_other: "{{count}} месяца назад",
-    emails_marked_as_read_one: "{{count}} письмо помечено как прочитанное",
-    emails_marked_as_read_few: "{{count}} письма помечены как прочитанные",
-    emails_marked_as_read_many: "{{count}} писем помечены как прочитанные",
-    emails_marked_as_read_other: "{{count}} письма помечены как прочитанные",
-    emails_archived_one: "{{count}} письмо архивировано",
-    emails_archived_few: "{{count}} письма архивированы",
-    emails_archived_many: "{{count}} писем архивированы",
-    emails_archived_other: "{{count}} письма архивированы",
-    emails_moved_to_trash_one: "{{count}} письмо перемещено в корзину",
-    emails_moved_to_trash_few: "{{count}} письма перемещены в корзину",
-    emails_moved_to_trash_many: "{{count}} писем перемещены в корзину",
-    emails_moved_to_trash_other: "{{count}} письма перемещены в корзину",
-    emails_starred_one: "{{count}} письмо отмечено звёздочкой",
-    emails_starred_few: "{{count}} письма отмечены звёздочкой",
-    emails_starred_many: "{{count}} писем отмечены звёздочкой",
-    emails_starred_other: "{{count}} письма отмечены звёздочкой",
-    emails_unstarred_one: "{{count}} письмо без звёздочки",
-    emails_unstarred_few: "{{count}} письма без звёздочки",
-    emails_unstarred_many: "{{count}} писем без звёздочки",
-    emails_unstarred_other: "{{count}} письма без звёздочки",
-    emails_permanently_deleted_one: "{{count}} письмо удалено навсегда",
-    emails_permanently_deleted_few: "{{count}} письма удалены навсегда",
-    emails_permanently_deleted_many: "{{count}} писем удалены навсегда",
-    emails_permanently_deleted_other: "{{count}} письма удалены навсегда",
-    emails_snoozed_until_one: "{{count}} письмо отложено до {{time}}",
-    emails_snoozed_until_few: "{{count}} письма отложены до {{time}}",
-    emails_snoozed_until_many: "{{count}} писем отложены до {{time}}",
-    emails_snoozed_until_other: "{{count}} письма отложены до {{time}}",
-    emails_added_to_folder_one: "{{count}} письмо добавлено в {{folder}}",
-    emails_added_to_folder_few: "{{count}} письма добавлены в {{folder}}",
-    emails_added_to_folder_many: "{{count}} писем добавлены в {{folder}}",
-    emails_added_to_folder_other: "{{count}} письма добавлены в {{folder}}",
-    emails_will_reappear_one: "{{count}} письмо появится снова {{time}}",
-    emails_will_reappear_few: "{{count}} письма появятся снова {{time}}",
-    emails_will_reappear_many: "{{count}} писем появятся снова {{time}}",
-    emails_will_reappear_other: "{{count}} письма появятся снова {{time}}",
-    drafts_deleted_one: "{{count}} черновик удалён навсегда",
-    drafts_deleted_few: "{{count}} черновика удалены навсегда",
-    drafts_deleted_many: "{{count}} черновиков удалены навсегда",
-    drafts_deleted_other: "{{count}} черновика удалены навсегда",
-    spam_emails_moved_to_trash_one:
-      "{{count}} спам-письмо перемещено в корзину",
-    spam_emails_moved_to_trash_few:
-      "{{count}} спам-письма перемещены в корзину",
-    spam_emails_moved_to_trash_many:
-      "{{count}} спам-писем перемещены в корзину",
-    spam_emails_moved_to_trash_other:
-      "{{count}} спам-письма перемещены в корзину",
-    spam_emails_permanently_deleted_one:
-      "{{count}} спам-письмо удалено навсегда",
-    spam_emails_permanently_deleted_few:
-      "{{count}} спам-письма удалены навсегда",
-    spam_emails_permanently_deleted_many:
-      "{{count}} спам-писем удалены навсегда",
-    spam_emails_permanently_deleted_other:
-      "{{count}} спам-письма удалены навсегда",
-    newsletters_archived_one: "{{count}} рассылка архивирована",
-    newsletters_archived_few: "{{count}} рассылки архивированы",
-    newsletters_archived_many: "{{count}} рассылок архивированы",
-    newsletters_archived_other: "{{count}} рассылки архивированы",
-    conversations_marked_as_spam_bulk_one: "{{count}} беседа помечена как спам",
-    conversations_restored_bulk_one: "{{count}} беседа восстановлена",
-    conversations_snoozed_bulk_one: "{{count}} беседа отложена",
-    conversations_marked_as_read_bulk_one:
-      "{{count}} беседа помечена как прочитанная",
-    conversations_marked_as_unread_bulk_one:
-      "{{count}} беседа помечена как непрочитанная",
-    conversations_starred_bulk_one: "{{count}} беседа отмечена звёздочкой",
-    conversations_unstarred_bulk_one: "{{count}} беседа без звёздочки",
-    conversations_moved_to_inbox_bulk_one:
-      "{{count}} беседа перемещена во входящие",
-    conversations_marked_as_not_spam_bulk_one:
-      "{{count}} беседа помечена как не спам",
-    conversations_removed_from_folder_one:
-      "{{count}} беседа удалена из {{folder}}",
-    conversations_moved_to_folder_one:
-      "{{count}} беседа перемещена в {{folder}}",
-    conversations_removed_label_one: "{{count}} беседа: ярлык {{label}} удалён",
-    conversations_added_label_one: "{{count}} беседа: ярлык {{label}} добавлен",
-    conversations_marked_as_spam_bulk_few: "{{count}} беседы помечены как спам",
-    conversations_restored_bulk_few: "{{count}} беседы восстановлены",
-    conversations_snoozed_bulk_few: "{{count}} беседы отложены",
-    conversations_marked_as_read_bulk_few:
-      "{{count}} беседы помечены как прочитанные",
-    conversations_marked_as_unread_bulk_few:
-      "{{count}} беседы помечены как непрочитанные",
-    conversations_starred_bulk_few: "{{count}} беседы отмечены звёздочкой",
-    conversations_unstarred_bulk_few: "{{count}} беседы без звёздочки",
-    conversations_moved_to_inbox_bulk_few:
-      "{{count}} беседы перемещены во входящие",
-    conversations_marked_as_not_spam_bulk_few:
-      "{{count}} беседы помечены как не спам",
-    conversations_removed_from_folder_few:
-      "{{count}} беседы удалены из {{folder}}",
-    conversations_moved_to_folder_few:
-      "{{count}} беседы перемещены в {{folder}}",
-    conversations_removed_label_few: "{{count}} беседы: ярлык {{label}} удалён",
-    conversations_added_label_few: "{{count}} беседы: ярлык {{label}} добавлен",
-    conversations_marked_as_spam_bulk_many: "{{count}} бесед помечены как спам",
-    conversations_restored_bulk_many: "{{count}} бесед восстановлены",
-    conversations_snoozed_bulk_many: "{{count}} бесед отложены",
-    conversations_marked_as_read_bulk_many:
-      "{{count}} бесед помечены как прочитанные",
-    conversations_marked_as_unread_bulk_many:
-      "{{count}} бесед помечены как непрочитанные",
-    conversations_starred_bulk_many: "{{count}} бесед отмечены звёздочкой",
-    conversations_unstarred_bulk_many: "{{count}} бесед без звёздочки",
-    conversations_moved_to_inbox_bulk_many:
-      "{{count}} бесед перемещены во входящие",
-    conversations_marked_as_not_spam_bulk_many:
-      "{{count}} бесед помечены как не спам",
-    conversations_removed_from_folder_many:
-      "{{count}} бесед удалены из {{folder}}",
-    conversations_moved_to_folder_many:
-      "{{count}} бесед перемещены в {{folder}}",
-    conversations_removed_label_many: "{{count}} бесед: ярлык {{label}} удалён",
-    conversations_added_label_many: "{{count}} бесед: ярлык {{label}} добавлен",
-    conversations_marked_as_spam_bulk_other:
-      "{{count}} беседы помечены как спам",
-    conversations_restored_bulk_other: "{{count}} беседы восстановлены",
-    conversations_snoozed_bulk_other: "{{count}} беседы отложены",
-    conversations_marked_as_read_bulk_other:
-      "{{count}} беседы помечены как прочитанные",
-    conversations_marked_as_unread_bulk_other:
-      "{{count}} беседы помечены как непрочитанные",
-    conversations_starred_bulk_other: "{{count}} беседы отмечены звёздочкой",
-    conversations_unstarred_bulk_other: "{{count}} беседы без звёздочки",
-    conversations_moved_to_inbox_bulk_other:
-      "{{count}} беседы перемещены во входящие",
-    conversations_marked_as_not_spam_bulk_other:
-      "{{count}} беседы помечены как не спам",
-    conversations_removed_from_folder_other:
-      "{{count}} беседы удалены из {{folder}}",
-    conversations_moved_to_folder_other:
-      "{{count}} беседы перемещены в {{folder}}",
-    conversations_removed_label_other:
-      "{{count}} беседы: ярлык {{label}} удалён",
-    conversations_added_label_other:
-      "{{count}} беседы: ярлык {{label}} добавлен",
-    contacts_deleted_one: "{{count}} контакт удалён",
-    contacts_deleted_few: "{{count}} контакта удалены",
-    contacts_deleted_many: "{{count}} контактов удалены",
-    contacts_deleted_other: "{{count}} контакта удалены",
-    contacts_starred_one: "{{count}} контакт отмечен звёздочкой",
-    contacts_starred_few: "{{count}} контакта отмечены звёздочкой",
-    contacts_starred_many: "{{count}} контактов отмечены звёздочкой",
-    contacts_starred_other: "{{count}} контакта отмечены звёздочкой",
-    contacts_unstarred_one: "Звёздочка снята с {{count}} контакта",
-    contacts_unstarred_few: "Звёздочка снята с {{count}} контактов",
-    contacts_unstarred_many: "Звёздочка снята с {{count}} контактов",
-    contacts_unstarred_other: "Звёздочка снята с {{count}} контактов",
-    taps_to_developer_mode_one:
-      "Осталось {{count}} нажатие до режима разработчика",
-    taps_to_developer_mode_few:
-      "Осталось {{count}} нажатия до режима разработчика",
-    taps_to_developer_mode_many:
-      "Осталось {{count}} нажатий до режима разработчика",
-    taps_to_developer_mode_other:
-      "Осталось {{count}} нажатия до режима разработчика",
-    delete_contacts_confirmation_one:
-      "Удалить {{count}} контакт? Это действие нельзя отменить.",
-    delete_contacts_confirmation_few:
-      "Удалить {{count}} контакта? Это действие нельзя отменить.",
-    delete_contacts_confirmation_many:
-      "Удалить {{count}} контактов? Это действие нельзя отменить.",
-    delete_contacts_confirmation_other:
-      "Удалить {{count}} контакта? Это действие нельзя отменить.",
+    inactivity_window: "Период неактивности",
+    inactivity_window_description:
+      "Бесплатные аккаунты, неактивные столько месяцев, удаляются безвозвратно. Предупреждения приходят во входящие Aster и на резервный адрес.",
+    inactivity_window_info_title: "Как работает правило неактивности",
+    inactivity_window_info_description:
+      "If your account has no activity for the duration you set, it will be permanently deleted. Activity includes signing in from any client - web, desktop, mobile, or the bridge. You will receive warning emails after {{first}}, {{second}}, and {{final}} of inactivity.",
+    inactivity_window_step_up_description:
+      "В целях безопасности подтвердите пароль, чтобы изменить период неактивности.",
+    inactivity_window_months: "{{n}} мес.",
+    inactivity_window_saved: "Период неактивности обновлён",
     sender_count_one: "{{count}} отправителя",
-    sender_count_few: "{{count}} отправителей",
-    sender_count_many: "{{count}} отправителей",
     sender_count_other: "{{count}} отправителей",
     email_count_one: "{{count}} письмо",
-    email_count_few: "{{count}} письма",
-    email_count_many: "{{count}} писем",
     email_count_other: "{{count}} письма",
     file_count_one: "{{count}} файл",
-    file_count_few: "{{count}} файла",
-    file_count_many: "{{count}} файлов",
     file_count_other: "{{count}} файла",
-    emails_from_senders_archived_one:
-      "Архивировано {{count}} письмо от {{senders}}",
-    emails_from_senders_archived_few:
-      "Архивировано {{count}} письма от {{senders}}",
-    emails_from_senders_archived_many:
-      "Архивировано {{count}} писем от {{senders}}",
-    emails_from_senders_archived_other:
-      "Архивировано {{count}} письма от {{senders}}",
-    emails_from_senders_deleted_one: "Удалено {{count}} письмо от {{senders}}",
-    emails_from_senders_deleted_few: "Удалено {{count}} письма от {{senders}}",
-    emails_from_senders_deleted_many: "Удалено {{count}} писем от {{senders}}",
-    emails_from_senders_deleted_other:
-      "Удалено {{count}} письма от {{senders}}",
     app_lock_attempts_remaining_one: "Осталась {{count}} попытка",
-    app_lock_attempts_remaining_few: "Осталось {{count}} попытки",
-    app_lock_attempts_remaining_many: "Осталось {{count}} попыток",
     app_lock_attempts_remaining_other: "Осталось {{count}} попытки",
     sender_count: "{{count}} отправителей",
     email_count: "{{count}} письма",
     file_count: "{{count}} файла",
     images_count_one: "{{count}} изображение",
-    images_count_few: "{{count}} изображения",
-    images_count_many: "{{count}} изображений",
     images_count_other: "{{count}} изображения",
-    contact_count_few: "{{count}} контакта",
-    contact_count_many: "{{count}} контактов",
     contact_count: "{{count}} контакта",
     tray_show: "Показать Aster Mail",
     tray_quit: "Выйти",
@@ -2194,51 +2261,121 @@ export const ru = {
       "Одно письмо доходит максимум до {{max}} адресов в полях Кому, Копия и Скрытая копия. Разделите список на несколько писем, и отправка пройдет.",
     credit_balance_changed:
       "Баланс кредитов изменился, пока была открыта страница оплаты. Закройте оплату и начните заново, чтобы применить текущий баланс.",
-    add_birthdays: "Добавить дни рождения",
-    add_birthdays_hint:
-      "Добавьте день рождения к контакту, и Aster напомнит вам о нем заранее.",
-    checking_for_keys: "Поиск ключей",
-    contact_encryption_info:
-      "Когда контакт публикует открытый ключ, Aster автоматически шифрует отправляемые ему сообщения.",
-    contact_moved_to_trash: "Контакт перемещен в корзину",
-    contacts_in_trash_notice:
-      "Контакты в корзине удаляются безвозвратно через 30 дней.",
-    delete_group_confirmation:
-      "При удалении группы «{{name}}» исчезает сама группа. Контакты из нее остаются в адресной книге.",
-    deselect_contact: "Снять выбор с контакта",
-    discard_new_contact_message:
-      "Начатый контакт еще не сохранен. Если сейчас открыть другой контакт, он будет потерян.",
-    export_selection_vcf: "Экспортировать в vCard",
-    export_selection_csv: "Экспортировать в CSV",
-    export_selection: "Экспортировать выбранное",
-    failed_to_remove_from_group: "Не удалось удалить контакт из группы.",
-    group_empty_hint:
-      "Чтобы наполнить эту группу, выберите контакты на вкладке «Контакты» и нажмите «Добавить в группу».",
-    group_modal_description:
-      "Создавайте группы, чтобы писать нескольким контактам сразу.",
-    import_clear_all: "Очистить все",
-    import_select_all: "Выбрать все",
-    merge_contacts_hint:
-      "Выберите, какие данные оставить. Остальные контакты попадут в корзину.",
-    merge_keeps_this: "Оставлено",
-    merged_contact_preview: "Объединенный контакт",
-    no_contact_details:
-      "У этого контакта пока нет данных. Нажмите «Изменить», чтобы добавить их.",
-    no_groups_match: "Ни одна группа не подходит под запрос",
-    open_contacts: "Открыть контакты",
-    preview_contact: "Предпросмотр контакта",
-    remove_from_group: "Удалить из группы",
-    removed_from_group: "Удалено из группы",
-    share_contact_via_email: "Вложить в новое письмо",
-    share_contact_device: "Поделиться в другом приложении",
     biometry_fingerprint: "отпечаток пальца",
     biometry_face_recognition: "распознавание лица",
     biometry_iris: "сканирование радужки",
     biometry_generic: "биометрия",
     share_via: "Поделиться через",
     zip_archive: "ZIP-архив",
+    remove_from_favorites: "Удалить из избранного",
+    add_to_favorites: "Добавить в избранное",
+    sender_note_load_failed: "Не удалось загрузить заметку.",
+    sender_note_save_failed: "Не удалось сохранить заметку.",
+    recovery_email_reminder_description:
+      "Показывает напоминание на ваших устройствах, пока вы не добавите резервную почту.",
+    recovery_email_reminder: "Напоминание о резервной почте",
+    boot_failed_title: "Не удалось загрузить Aster Calendar",
+    boot_failed_text: "Проверьте подключение и повторите попытку.",
+    boot_clear_cache: "Очистить кэш и перезагрузить",
   },
   settings: {
+    fam_org_members_count_many:
+      "Занято {{used}} из {{max}} мест · доступно {{count}} мест",
+    fam_org_members_count_few:
+      "Занято {{used}} из {{max}} мест · доступно {{count}} места",
+    fam_org_stat_seats_available_many: "Доступно {{count}} мест",
+    fam_org_stat_seats_available_few: "Доступно {{count}} места",
+    fam_org_sec_session_count_many: "{{count}} активных сеансов",
+    fam_org_sec_session_count_few: "{{count}} активных сеанса",
+    family_security_warning_2fa_many:
+      "{{count}} участников не включили двухфакторную аутентификацию",
+    family_security_warning_2fa_few:
+      "{{count}} участника не включили двухфакторную аутентификацию",
+    fam_org_2fa_banner_many:
+      "{{count}} участников не включили двухфакторную аутентификацию",
+    fam_org_2fa_banner_few:
+      "{{count}} участника не включили двухфакторную аутентификацию",
+    family_activity_events_many: "{{count}} событий",
+    family_activity_events_few: "{{count}} события",
+    fam_org_activity_events_many: "{{count}} событий",
+    fam_org_activity_events_few: "{{count}} события",
+    dev_databases_count_many: "{{count}} баз данных",
+    dev_databases_count_few: "{{count}} базы данных",
+    vacation_n_replies_sent_many: "Отправлено {{count}} ответов",
+    vacation_n_replies_sent_few: "Отправлено {{count}} ответа",
+    vacation_reply_count_many: "Отправлено {{count}} ответов",
+    vacation_reply_count_few: "Отправлено {{count}} ответа",
+    app_lock_attempts_remaining_many: "Осталось {{count}} попыток",
+    app_lock_attempts_remaining_few: "Осталось {{count}} попытки",
+    alias_export_summary_many: "{{count}} записей в {{files}}.",
+    alias_export_summary_few: "{{count}} записи в {{files}}.",
+    purge_confirm_message_many:
+      "Будет навсегда удалено {{count}} писем, импортированных из {{email}}. Это действие нельзя отменить.",
+    purge_confirm_message_few:
+      "Будет навсегда удалено {{count}} письма, импортированных из {{email}}. Это действие нельзя отменить.",
+    fam_consent_body_many:
+      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участникам. Изменение вступит в силу только после того, как его примут все участники.",
+    fam_consent_body_few:
+      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участникам. Изменение вступит в силу только после того, как его примут все участники.",
+    export_complete_skipped_attachments_many:
+      "Не удалось расшифровать {{count}} вложений, они не вошли в этот архив.",
+    export_complete_skipped_attachments_few:
+      "Не удалось расшифровать {{count}} вложения, они не вошли в этот архив.",
+    export_complete_skipped_undecryptable_many:
+      "Не удалось расшифровать {{count}} сообщений, они не вошли в этот архив.",
+    export_complete_skipped_undecryptable_few:
+      "Не удалось расшифровать {{count}} сообщения, они не вошли в этот архив.",
+    export_complete_errors_many:
+      "Не удалось экспортировать {{count}} сообщений.",
+    export_complete_errors_few:
+      "Не удалось экспортировать {{count}} сообщения.",
+    forwarding_rules_count_many: "{{count}} правил пересылки",
+    forwarding_rules_count_few: "{{count}} правила пересылки",
+    plan_domains_count_many: "{{count}} доменов",
+    plan_domains_count_few: "{{count}} домена",
+    blocked_senders_count_many: "{{count}} заблокированных отправителей",
+    blocked_senders_count_few: "{{count}} заблокированных отправителя",
+    allowed_senders_count_many: "{{count}} разрешённых отправителей",
+    allowed_senders_count_few: "{{count}} разрешённых отправителя",
+    email_count_many: "{{count}} писем",
+    email_count_few: "{{count}} письма",
+    external_account_count_many: "{{count}} внешних аккаунтов",
+    external_account_count_few: "{{count}} внешних аккаунта",
+    deleted_emails_count_many: "Удалено {{count}} писем",
+    deleted_emails_count_few: "Удалено {{count}} письма",
+    sign_out_everywhere_success_many:
+      "Выполнен выход из {{count}} других сеансов",
+    sign_out_everywhere_success_few:
+      "Выполнен выход из {{count}} других сеансов",
+    oauth_folders_partial_few:
+      "{{count}} папки не удалось настроить, остальные готовы к использованию.",
+    dev_keys_count_few: "{{count}} ключа",
+    connected_accounts_emails_few: "{{ count }} письма",
+    cancel_impact_features_few: "{{count}} платные функции будут отключены.",
+    cancel_impact_family_addresses_few:
+      "{{count}} зарезервированных семейных адреса будут освобождены.",
+    cancel_impact_family_few:
+      "{{count}} участника семьи перейдут в льготный период на {{days}} дней.",
+    cancel_impact_signatures_few: "{{count}} подписи будут отключены.",
+    cancel_impact_templates_few: "{{count}} шаблона писем будут отключены.",
+    cancel_impact_domains_few:
+      "{{count}} собственных домена будут приостановлены.",
+    cancel_impact_aliases_few:
+      "{{count}} псевдонима перестанут получать почту через {{days}} дней.",
+    removed_forwarding_rules_count_few:
+      "Удалено {{ count }} правила переадресации",
+    import_invalid_skipped_few:
+      "{{count}} письма без отправителя или содержимого пропущены",
+    import_drafts_chats_skipped_few: "{{count}} черновика и чата пропущены",
+    duplicates_skipped_few: "{{count}} дубликата пропущены",
+    emails_imported_count_few: "{{count}} письма импортированы",
+    days_few: "{{count}} дня",
+    hours_few: "{{count}} часа",
+    two_fa_enabled_few: "Включено (осталось {{count}} резервных кода)",
+    load_more_sessions_few: "Загрузить ещё {{count}} сессии",
+    alias_import_confirm_few: "Импортировать {{count}} псевдонима",
+    empty_trash_confirm_message_few:
+      "Удалить навсегда все {{ count }} псевдонима в разделе «Недавно удалённые»? Это действие нельзя отменить. Адреса остаются зарезервированными за вашей учётной записью, поэтому никто другой не сможет их занять.",
     sandbox_off_by_setting_notice:
       "Это окно работает без песочницы, потому что её отключила переменная окружения.",
     sandbox_off_notice:
@@ -2259,25 +2396,6 @@ export const ru = {
       "Поделитесь идеей, сообщите об ошибке или расскажите команде Aster, что вы думаете. Отзыв не создает обращение в поддержку, поэтому, чтобы получить помощь или ответ, свяжитесь с поддержкой.",
     security_center_account: "Ваш аккаунт",
     security_center_met_of_total: "Включено защит: {{met}} из {{total}}",
-    bill_thanks_title: "Спасибо, что поддерживаете Aster",
-    bill_thanks_body:
-      "Ваша поддержка значит для нас очень много. Благодаря ей небольшая команда может каждый день бережно развивать Aster.",
-    bill_thanks_free_title: "Спасибо, что пользуетесь Aster",
-    bill_thanks_free_body:
-      "Небольшая команда бережно создаёт Aster, и каждый, кто доверяет ему свою почту, помогает нам двигаться дальше. Переходите на другой план, когда понадобится больше места, псевдонимов или собственных доменов.",
-    bill_attachments: "Вложения",
-    bill_dedicated_support: "Персональная поддержка",
-    bill_early_access: "Ранний доступ к новым функциям",
-    bill_encrypted_export: "Зашифрованный экспорт",
-    bill_external_accounts: "Внешние аккаунты",
-    bill_key_rotation: "Ротация ключей",
-    bill_members: "Участники",
-    bill_priority_support: "Приоритетная поддержка",
-    bill_protected_folders: "Защищённые папки",
-    bill_receipt_tracking: "Отслеживание чеков",
-    bill_shared_aliases: "Общие псевдонимы",
-    bill_shared_storage: "Общее хранилище",
-    bill_tracker_protection: "Защита от трекеров",
     bill_action_required: "Требуется действие",
     bill_add_funds: "Пополнить баланс",
     bill_add_funds_body:
@@ -2287,6 +2405,7 @@ export const ru = {
     bill_all_good: "Всё в порядке",
     bill_almost_at_limit: "Почти достигнут лимит",
     bill_almost_full: "Почти заполнено",
+    bill_attachments: "Вложения",
     bill_billed_monthly: "Списание каждый месяц. Отмена в любое время.",
     bill_billed_yearly: "{{total}} списывается раз в год",
     bill_bonus: "+{{amount}} бонус",
@@ -2296,11 +2415,17 @@ export const ru = {
     bill_credits: "Баланс",
     bill_current_plan: "Текущий тариф",
     bill_custom_domains: "Собственные домены",
+    bill_dedicated_support: "Персональная поддержка",
+    bill_early_access: "Ранний доступ к новым функциям",
+    bill_encrypted_export: "Зашифрованный экспорт",
+    bill_external_accounts: "Внешние аккаунты",
     bill_family: "Семья",
     bill_history: "История платежей",
     bill_individual: "Личный",
+    bill_key_rotation: "Ротация ключей",
     bill_limit_reached: "Лимит достигнут",
     bill_manage_plan: "Управлять тарифом",
+    bill_members: "Участники",
     bill_of: "{{used}} из {{limit}}",
     bill_paid_until_crypto: "Оплачено до {{date}}",
     bill_pay_monthly: "Платить ежемесячно",
@@ -2310,17 +2435,29 @@ export const ru = {
     bill_payment: "Способ оплаты",
     bill_payment_subtitle: "Карты и платёжные данные",
     bill_plans: "Тарифы",
+    bill_priority_support: "Приоритетная поддержка",
+    bill_protected_folders: "Защищённые папки",
+    bill_receipt_tracking: "Отслеживание чеков",
     bill_recent_transactions: "Последние операции",
     bill_recommended: "Рекомендуем",
     bill_renew_with_crypto: "Продлить криптовалютой",
     bill_renews_on: "Продление {{date}}",
     bill_save_percent: "Экономия {{percent}} %",
+    bill_shared_aliases: "Общие псевдонимы",
+    bill_shared_storage: "Общее хранилище",
     bill_status_active: "Активна",
     bill_status_canceled: "Отменена",
     bill_status_ends: "До {{date}}",
     bill_status_payment_needed: "Требуется оплата",
+    bill_thanks_body:
+      "Ваша поддержка значит для нас очень много. Благодаря ей небольшая команда может каждый день бережно развивать Aster.",
+    bill_thanks_free_body:
+      "Небольшая команда бережно создаёт Aster, и каждый, кто доверяет ему свою почту, помогает нам двигаться дальше. Переходите на другой план, когда понадобится больше места, псевдонимов или собственных доменов.",
+    bill_thanks_free_title: "Спасибо, что пользуетесь Aster",
+    bill_thanks_title: "Спасибо, что поддерживаете Aster",
     bill_top_up: "Пополнить",
     bill_top_ups_unavailable: "Пополнение сейчас недоступно.",
+    bill_tracker_protection: "Защита от трекеров",
     bill_up_to: "До {{count}}",
     bill_update_payment: "Обновить",
     bill_upgrade: "Улучшить",
@@ -2329,50 +2466,20 @@ export const ru = {
       "Баланс списывается раньше, чем ваша карта.",
     alias_sent_mail_label: "Отправленные",
     alias_sent_mail_desc: "Посмотрите письма, отправленные с этого адреса.",
-    account_enabled_tooltip: "Этот аккаунт синхронизируется.",
-    account_pause_tooltip: "Приостановить синхронизацию",
-    account_paused_tooltip: "Синхронизация этого аккаунта приостановлена.",
-    account_resume_tooltip: "Возобновить синхронизацию",
-    app_password_create_link: "Создать пароль приложения",
-    app_password_required: "Нужен пароль приложения",
-    category_newsletters: "Рассылки",
-    edit_account_tooltip: "Изменить аккаунт",
-    gmail_sync_continue: "Продолжить",
-    gmail_sync_open_google: "Открыть настройки аккаунта",
-    gmail_sync_step_1:
-      "Включите двухэтапную аутентификацию для аккаунта, если она еще не включена.",
-    gmail_sync_step_3:
-      "В настройках почты включите «Показывать в IMAP» для папок «Вся почта», «Отправленные» и ваших ярлыков, а для ограничения размера папок выберите «Не ограничивать».",
-    gmail_sync_step_4:
-      "Введите адрес электронной почты и вставьте пароль приложения в Aster.",
-    gmail_sync_title: "Создание пароля приложения",
-    gmail_wizard_password_label: "Пароль приложения",
-    gmail_wizard_progress: "Шаг {{current}} из {{total}}",
-    gmail_wizard_reveal_password: "Показать пароль приложения",
-    gmail_wizard_step_1_action: "Открыть двухэтапную аутентификацию",
-    gmail_wizard_step_2_title: "Создайте пароль приложения",
-    gmail_wizard_step_3_title: "Откройте доступ ко всей почте",
-    gmail_wizard_step_4_title: "Введите адрес электронной почты",
-    last_sync_tooltip: "Когда этот аккаунт синхронизировался в последний раз",
-    remove_account_tooltip: "Удалить аккаунт",
-    show_side_panel: "Показывать боковую панель",
-    sync_now_tooltip: "Синхронизировать сейчас",
-    purge_locked_folder_on_delete: "Уничтожать содержимое защищённых папок",
-    purge_locked_folder_on_delete_description:
-      "Заранее отмечает безвозвратное уничтожение писем при удалении папки, защищённой паролем",
+    quick_settings: "Настройки",
     settings_view_mode: "Вид настроек",
     settings_view_mode_description:
       "Открывать настройки на всю страницу или во всплывающем окне",
-    quick_settings: "Настройки",
     see_all_settings: "Все настройки",
-    quick_inbox_list: "Список входящих",
-    quick_layout: "Макет",
-    quick_more_appearance: "Другие темы",
-    quick_preview_text: "Текст предпросмотра",
     quick_sender_pictures: "Аватары отправителей",
     sender_pictures: "Аватары отправителей",
     sender_pictures_description:
       "Показывает фото или инициалы отправителя рядом с каждым письмом во входящих.",
+    quick_preview_text: "Текст предпросмотра",
+    quick_pane_hidden: "Скрыта",
+    quick_more_appearance: "Другие темы",
+    quick_layout: "Макет",
+    quick_inbox_list: "Список входящих",
     fam_welcome_step1_title: "Добро пожаловать в семейный план",
     fam_welcome_step1_desc:
       "Каждый член вашей семьи получает собственный приватный зашифрованный ящик - полностью отдельный от вашего.",
@@ -2402,6 +2509,8 @@ export const ru = {
     fam_welcome_summary: "{{count}} участников · {{storage}}",
     fam_welcome_setup: "Настроить семью",
     fam_welcome_step_aria: "Шаг {{number}}: {{title}}",
+    title: "Настройки",
+    search_placeholder: "Поиск в настройках...",
     account_recovery_title: "Восстановление аккаунта",
     account_recovery_desc:
       "Способы вернуть доступ к аккаунту и разблокировать ваши зашифрованные данные, если вы забудете пароль.",
@@ -2446,6 +2555,109 @@ export const ru = {
       "Настройки резервного адреса перенесены в раздел Безопасность > Восстановление аккаунта",
     phrase_wrap_save_failed:
       "Вашу фразу восстановления не удалось сохранить на сервере. Попробуйте ещё раз.",
+    general: "Общие",
+    account: "Аккаунт",
+    appearance: "Внешний вид",
+    security: "Безопасность",
+    security_description: "Настройки конфиденциальности и безопасности",
+    trusted_devices: "Доверенные устройства",
+    trusted_devices_description:
+      "Десктопные и мобильные приложения, связанные с вашим аккаунтом. Отзыв устройства выходит из системы и удаляет локальный ключ хранилища.",
+    trusted_devices_empty: "Связанных устройств пока нет.",
+    trusted_devices_revoke: "Отозвать",
+    trusted_devices_never: "Никогда",
+    trusted_devices_created: "Связан",
+    trusted_devices_last_seen: "Последний раз видели",
+    trusted_devices_revoke_confirm: "Отозвать {{ name }}?",
+    trusted_devices_revoke_all: "Отозвать все",
+    trusted_devices_revoke_all_confirm:
+      "Вы уверены, что хотите отозвать все устройства?",
+    trusted_devices_revoked_all_toast: "Все устройства отозваны",
+    bridge: "Bridge",
+    bridge_app_name: "Aster Bridge",
+    bridge_description:
+      "Подключите Aster к любому почтовому клиенту с IMAP или SMTP",
+    bridge_download_windows: "Скачать для Windows",
+    bridge_download_msi: "MSI",
+    bridge_windows_name: "Windows",
+    bridge_windows_desc:
+      "Скачайте установщик и запустите Aster Bridge на компьютере с Windows.",
+    bridge_linux_name: "Linux",
+    bridge_linux_desc:
+      "Пакеты AppImage, .deb и .rpm доступны для всех основных дистрибутивов.",
+    bridge_linux_cta: "Скачать AppImage",
+    bridge_linux_deb_link: ".deb",
+    bridge_linux_rpm_link: ".rpm",
+    bridge_linux_pacman_link: "Arch Linux",
+    bridge_linux_appimage_arm64_link: "AppImage",
+    bridge_linux_deb_arm64_link: ".deb",
+    bridge_linux_rpm_arm64_link: ".rpm",
+    bridge_other_formats: "Другие форматы",
+    bridge_arch_x64: "x86-64",
+    bridge_arch_arm64: "ARM64",
+    bridge_format_msi_desc:
+      "Для управляемых установок через групповые политики",
+    bridge_format_appimage_desc: "Работает в большинстве дистрибутивов",
+    bridge_format_deb_desc: "Debian, Ubuntu и производные",
+    bridge_format_rpm_desc: "Fedora, RHEL и openSUSE",
+    bridge_format_pacman_desc: "Arch Linux и производные",
+    bridge_all_platforms: "Все платформы",
+    bridge_upgrade_headline: "Используйте любимый почтовый клиент с {{ plan }}",
+    bridge_upgrade_benefit_clients:
+      "А также почти любое другое почтовое приложение. Если оно поддерживает IMAP и SMTP, оно работает с Aster Bridge.",
+    bridge_upgrade_benefit_local:
+      "Работает локально, поэтому почта остаётся зашифрованной",
+    bridge_upgrade_benefit_platforms: "Доступно для Windows, macOS и Linux",
+    bridge_upgrade_benefit_cli:
+      "Включает версию для командной строки на серверах",
+    bridge_cli_install_hint_windows:
+      "Скачайте архив, распакуйте его и добавьте папку в PATH.",
+    bridge_download_started: "Загрузка началась",
+    bridge_download_failed: "Загрузка не началась. Попробуйте ещё раз.",
+    bridge_support_help_desc:
+      "Руководства по настройке и ответы на частые вопросы",
+    bridge_support_discord_desc:
+      "Спросите команду и других пользователей Aster",
+    bridge_support_reddit_desc:
+      "Следите за анонсами и участвуйте в обсуждениях",
+    bridge_support_github_desc: "Изучите исходный код и сообщите о проблеме",
+    bridge_cli_name: "Командная строка",
+    bridge_cli_desc: "Запускает те же серверы без окна, на сервере или по SSH.",
+    bridge_cli_download: "Скачать",
+    bridge_cli_install_hint:
+      "Скачайте архив для своей платформы, распакуйте его и переместите исполняемый файл в PATH.",
+    bridge_cli_copy_command: "Скопировать команды установки",
+    bridge_cli_docs_link: "Руководство по командной строке",
+    bridge_cli_windows_link: "Windows",
+    bridge_cli_macos_link: "macOS",
+    bridge_cli_linux_link: "Linux (x86-64)",
+    bridge_cli_linux_arm64_link: "Linux (ARM64)",
+    bridge_macos_name: "macOS",
+    bridge_macos_desc:
+      "Скачайте универсальный DMG для Mac с Apple Silicon и Intel.",
+    bridge_macos_cta: "Скачать для macOS",
+    bridge_coming_soon: "Скоро",
+    bridge_info_link: "Подробнее",
+    bridge_popover_description:
+      "Лёгкий локальный прокси, работающий на вашем компьютере. Расшифровывает почтовый ящик и передаёт его через стандартные IMAP и SMTP, чтобы любой почтовый клиент мог подключиться.",
+    bridge_installations: "Подключённые установки",
+    bridge_installations_description:
+      "Каждая запись - это приложение Bridge, связанное с вашим аккаунтом. Отзыв отключает все почтовые клиенты, использующие эту установку.",
+    bridge_installations_empty: "Нет подключённых установок Bridge.",
+    bridge_revoke_title: "Отозвать установку?",
+    bridge_revoke_message:
+      "Это отключит {{ name }} и все почтовые клиенты, использующие её. Можно восстановить подключение, повторно связав Bridge.",
+    bridge_revoke_all_message:
+      "Это отключит все установки Bridge и все почтовые клиенты, использующие их.",
+    bridge_active_now: "Активен сейчас",
+    bridge_support_title: "Нужна помощь?",
+    bridge_support_description:
+      "Получите помощь в настройке Aster Bridge с вашим почтовым клиентом.",
+    bridge_support_help: "Центр помощи",
+    bridge_support_discord: "Сообщество Discord",
+    bridge_support_x: "Подписаться на X",
+    bridge_support_github: "GitHub",
+    bridge_support_reddit: "Reddit",
     smtp_tokens: "SMTP, IMAP, POP3 и JMAP",
     smtp_tokens_description:
       "Подключите любой почтовый клиент или приложение. Для полного доступа по IMAP, POP3, SMTP и JMAP используйте приложение Aster Bridge выше (почта расшифровывается на вашем устройстве) или создайте ниже учётные данные SMTP только для отправки для приложений и скриптов, которым нужно лишь отправлять письма с ваших подтверждённых адресов на собственном домене.",
@@ -2497,83 +2709,156 @@ export const ru = {
       "Сообщения, отправленные с помощью токенов SMTP, не защищены сквозным шифрованием",
     smtp_token_not_e2e_body:
       "Письма, отправленные через токен SMTP, защищены протоколом TLS при передаче и хранятся на наших серверах с архитектурой нулевого доступа, но они не защищены сквозным шифрованием. Aster не может применить сквозное шифрование к почте, которая создаётся за пределами приложений Aster. Используйте токены SMTP только для автоматизированной или транзакционной почты, где сквозное шифрование не требуется.",
-    fam_org_sec_member_notice:
-      "Эти правила безопасности установлены владельцем плана и применяются к вашей учётной записи.",
-    fam_org_sec_saved: "Настройки безопасности обновлены",
-    fam_org_sec_unsaved: "У вас есть несохранённые изменения",
-    fam_org_sec_discard: "Отменить",
-    fam_org_sec_apply: "Применить изменения",
-    fam_org_sec_confirm_title: "Применить настройки безопасности?",
-    fam_org_sec_confirm_desc:
-      "Эти изменения немедленно вступят в силу для всех участников.",
-    fam_org_sec_confirm_on: "Вкл",
-    fam_org_sec_confirm_off: "Выкл",
-    fam_org_sec_confirm_cancel: "Отмена",
-    fam_org_sec_confirm_apply: "Применить",
-    fam_org_event_group_member_added: "Участник добавлен в группу",
-    fam_org_event_group_member_removed: "Участник удалён из группы",
-    fam_org_captcha_required:
-      "Пройдите проверку captcha, чтобы отправить приглашение.",
-    fam_org_left_title: "Вы покинули семейный план",
-    fam_org_left_desc:
-      "Ваш аккаунт остаётся активным. Вы можете снова присоединиться в любой момент по новому приглашению.",
-    fam_org_invite_summary:
-      "Этот участник получит {{member}}. Из вашего семейного хранилища на {{pool}} останется {{free}} для остальных.",
-    fam_org_invite_summary_over:
-      "{{member}} превышает объём семейного хранилища. Доступно только {{avail}} - выберите меньшее значение.",
-    fam_org_action_failed: "Что-то пошло не так. Попробуйте ещё раз.",
-    fam_org_invite_exists:
-      "Для этого адреса электронной почты уже есть ожидающее приглашение.",
-    plan_desc_ghost_aliases:
-      "Отправляйте со случайного адреса, скрывающего вашу личность",
-    plan_desc_advanced_aliases:
-      "Аватары, закрепление отправителей и правила для псевдонимов",
-    plan_desc_catch_all: "Получайте письма на любой адрес в вашем домене",
-    plan_desc_apps: "Подключите любое почтовое приложение через Aster Bridge",
-    plan_desc_vanguard: "Дополнительная защита от фишинга и трекеров",
-    plan_desc_smart_folders:
-      "Папки, которые сами наполняются по вашим правилам",
-    plan_desc_folder_lock: "Закройте личные папки вторым паролем",
-    plan_desc_external_accounts: "Читайте другие свои ящики прямо в Aster",
-    plan_desc_alias_directory:
-      "Новые псевдонимы создаются при поступлении письма",
-    plan_desc_multi_accounts: "Оставайтесь в нескольких аккаунтах одновременно",
-    plan_desc_instant_alias_delete: "Удаляйте псевдонимы без ожидания 30 дней",
-    plan_desc_encrypted_exports: "Скачайте почту зашифрованным архивом",
-    plan_desc_support_dedicated:
-      "Живой чат со специалистом, который знает ваш аккаунт",
-    plan_desc_early_access: "Пробуйте новые возможности раньше всех",
-    plan_feat_storage_50: "50 ГБ зашифрованного хранилища",
-    plan_feat_storage_500: "500 ГБ зашифрованного хранилища",
-    plan_feat_storage_5tb: "5 ТБ зашифрованного хранилища",
-    plan_feat_aliases_15: "15 псевдонимов эл. почты",
-    plan_feat_aliases_unlimited: "Безлимитные псевдонимы эл. почты",
-    plan_feat_domains_5: "5 собственных доменов",
-    plan_feat_domains_30: "30 собственных доменов",
-    plan_feat_domains_unlimited: "Безлимитные собственные домены",
-    plan_feat_attachments_50: "Вложения до 50 МБ",
-    plan_feat_attachments_100: "Вложения до 100 МБ",
-    plan_feat_attachments_250: "Вложения до 250 МБ",
-    plan_feat_mail_rules_unlimited: "Безлимитные правила почты",
-    plan_feat_e2ee: "Сквозное шифрование",
-    plan_feat_zero_knowledge: "Архитектура нулевого доступа",
-    plan_feat_tracker: "Блокировка трекеров и удалённых изображений",
-    plan_feat_advanced_aliases: "Расширенные псевдонимы",
-    plan_feat_catch_all: "Адрес catch-all",
-    plan_feat_auto_forward: "Автопересылка и автоответ в отпуске",
-    plan_feat_priority_support: "Приоритетная поддержка",
-    plan_feat_imap_smtp:
-      "Используйте любимое приложение почты (через Aster Bridge)",
-    plan_feat_folder_lock: "Блокировка папок",
-    plan_feat_smart_folders: "Умные папки",
-    plan_feat_vanguard: "Aster Vanguard",
-    plan_feat_read_receipts: "Уведомления о прочтении",
-    fam_org_invite_pool_title: "Семейное хранилище",
-    fam_org_invite_alloc: "Выделено",
-    fam_org_invite_this_member: "Этот участник",
-    fam_org_invite_available: "Доступно",
-    fam_org_invite_over: "Превышен лимит пула",
+    desktop_bridge_title: "Десктопный почтовый клиент",
+    desktop_bridge_description:
+      "Используйте Aster с Thunderbird, Apple Mail, Outlook или любым IMAP/JMAP-клиентом. Aster Bridge работает локально и передаёт расшифрованный почтовый ящик вашему клиенту.",
+    desktop_bridge_set_up: "Настроить {{ client }}",
+    desktop_bridge_install_hint:
+      "Aster Bridge должен быть установлен и запущен. Скачайте его в разделе Настройки > Bridge.",
+    desktop_bridge_not_opened:
+      "Aster Bridge не открылся. Убедитесь, что он установлен и запущен, или скачайте его в разделе Настройки > Bridge.",
+    desktop_bridge_opening: "Открытие Aster Bridge...",
+    desktop_bridge_upgrade_title: "Используйте любимый почтовый клиент",
+    desktop_bridge_upgrade_description:
+      "Подключите Apple Mail, Thunderbird или Outlook к Aster с помощью Aster Bridge. Доступно начиная с тарифа Star.",
+    desktop_bridge_upgrade_cta: "Перейти на Star",
+    notifications: "Уведомления",
+    notifications_denied_help:
+      "Браузер блокирует уведомления. Включите их в настройках сайта в браузере.",
+    preferences: "Предпочтения",
+    compose: "Написание",
+    templates: "Шаблоны",
+    feedback: "Отзыв",
+    feedback_description: "Сообщите нам, как мы можем улучшить сервис",
+    language: "Язык",
+    language_description: "Выберите предпочитаемый язык",
+    theme: "Тема",
+    theme_description: "Выберите предпочитаемую цветовую схему",
+    theme_light: "Светлая",
+    theme_dark: "Тёмная",
+    theme_system: "Системная",
+    theme_sync_across_devices: "Синхронизировать тему между устройствами",
+    theme_sync_across_devices_description:
+      "Отключите, чтобы на этом устройстве была своя тема.",
+    color_theme: "Цветовая тема",
+    color_theme_description: "Выберите готовую цветовую палитру для приложения",
+    color_theme_default: "По умолчанию",
+    color_theme_purple: "Фиолетовый",
+    color_theme_green: "Зелёный",
+    color_theme_rose: "Розовый",
+    color_theme_orange: "Оранжевый",
+    color_theme_teal: "Бирюзовый",
+    color_theme_indigo: "Индиго",
+    color_theme_amber: "Янтарный",
+    color_theme_cyan: "Голубой",
+    color_theme_slate: "Сланцевый",
+    color_theme_aster_blue: "Aster Blue",
+    color_theme_lime: "Лайм",
+    color_theme_fuchsia: "Фуксия",
+    color_theme_emerald: "Изумрудный",
+    color_theme_pink: "Розовый",
+    color_theme_black: "Чёрный",
+    custom_theme_title: "Своя тема",
+    custom_theme_description:
+      "Создайте свою цветовую палитру на основе одного цвета, безопасно сгенерированную на вашем устройстве",
+    custom_theme_colors_title: "Цвета темы",
+    custom_theme_color_label: "Базовый цвет",
+    language_format_title: "Язык и формат",
+    custom_theme_active: "Применена сейчас",
+    custom_theme_inactive: "Выберите цвет, чтобы применить свою тему",
+    custom_theme_role_accent: "Акцент",
+    custom_theme_role_accent_hover: "Акцент (при наведении)",
+    custom_theme_role_background: "Фон",
+    custom_theme_role_background_secondary: "Фон (вторичный)",
+    custom_theme_role_text: "Текст",
+    custom_theme_role_text_secondary: "Текст (вторичный)",
+    custom_theme_role_border: "Граница",
+    custom_theme_reset_role: "Сбросить на автоматический",
+    custom_theme_reset_all: "Сбросить всё на автоматический",
+    font_choice_title: "Шрифт",
+    font_choice_description: "Выберите шрифт, используемый во всём приложении",
+    font_option_default: "Стандартный Aster",
+    font_option_system: "Системный шрифт",
+    email_font_choice_title: "Шрифт писем",
+    email_font_choice_description: "Шрифт для чтения писем",
+    email_font_option_match_app: "Как в приложении",
+    email_address: "Адрес электронной почты",
+    email_address_description: "Ваш основной адрес электронной почты",
+    badges_title: "Значки",
+    badges_description: "Покажите заработанные значки.",
+    badges_description_full:
+      "Значки, полученные на вашем аккаунте, отображаются в профиле и, при желании, в письмах.",
+    display_name: "Отображаемое имя",
+    display_name_description: "Имя, отображаемое получателям",
+    signature: "Подпись",
+    signature_description: "Настройки подписи электронной почты",
+    signature_disabled: "Отключена",
+    signature_enabled: "Включена",
+    signature_custom: "Пользовательская",
+    custom_signature: "Пользовательская подпись",
+    time_zone: "Часовой пояс",
+    time_zone_description:
+      "Часовой пояс для отображения времени писем на всех ваших устройствах",
+    time_zone_description_calendar:
+      "Часовой пояс для отображения времени событий на всех ваших устройствах",
+    time_zone_auto: "Автоматически (часовой пояс устройства)",
+    time_zone_search_placeholder: "Поиск города или региона",
+    time_zone_no_results: "Подходящих часовых поясов нет",
+    time_zone_show_all: "Показать все часовые пояса",
+    date_format: "Формат даты",
+    date_format_description: "Как отображаются даты",
+    density: "Плотность",
+    density_description: "Настройте расстояние между элементами",
+    density_comfortable: "Комфортная",
+    density_compact: "Компактная",
+    auto_save_drafts: "Автосохранение черновиков",
+    auto_save_drafts_description:
+      "Автоматически сохранять черновики при написании",
+    desktop_notifications: "Уведомления на рабочем столе",
+    desktop_notifications_description: "Получать уведомления о новых письмах",
+    email_notifications: "Уведомления по почте",
+    email_notifications_description: "Получать сводки по электронной почте",
+    sound: "Звук",
+    sound_description: "Воспроизводить звук при получении новых писем",
+    two_factor_auth: "Двухфакторная аутентификация",
+    two_factor_auth_description: "Добавьте дополнительный уровень безопасности",
+    security_keys: "Ключи безопасности",
+    security_keys_description:
+      "Использовать аппаратные ключи безопасности или пароли для входа",
+    add_security_key: "Добавить ключ безопасности",
+    no_security_keys: "Ключи безопасности не зарегистрированы",
+    security_keys_desktop_note:
+      "Ключи безопасности добавляются в веб-версии Aster на app.astermail.org. Здесь можно просмотреть и удалить существующие.",
+    passkeys_desktop_note:
+      "Ключи доступа добавляются в веб-версии Aster на app.astermail.org. Здесь можно просмотреть и удалить существующие.",
+    security_key_registered: "Ключ безопасности успешно зарегистрирован",
+    security_key_removed: "Ключ безопасности удалён",
+    name_your_key: "Назовите ключ безопасности",
+    key_name_placeholder: "напр., YubiKey 5, MacBook Touch ID",
+    registered: "Зарегистрирован",
+    last_used: "Последнее использование",
+    never_used: "Никогда не использовался",
+    remove_key: "Удалить ключ",
+    confirm_remove_key:
+      "Вы уверены, что хотите удалить этот ключ безопасности?",
+    app_lock_pin: "Блокировка PIN-кодом",
+    app_lock_pin_description:
+      "Запрашивает PIN-код перед открытием Aster Calendar в этом браузере. Ваши события будут скрыты от других людей, которые пользуются этим устройством, но сохранённые здесь данные не шифруются.",
+    app_lock_choose_digits: "Выберите длину PIN-кода",
+    app_lock_digits_4: "4 цифры",
+    app_lock_digits_6: "6 цифр",
+    app_lock_digits_8: "8 цифр",
+    app_lock_set_pin: "Установить PIN",
+    app_lock_confirm_pin: "Подтвердить PIN",
+    app_lock_pin_mismatch: "PIN-коды не совпадают. Попробуйте снова.",
+    app_lock_enabled_toast: "Блокировка приложения включена",
+    app_lock_disabled_toast: "Блокировка приложения отключена",
+    app_lock_change_pin: "Изменить PIN",
+    app_lock_enter_to_disable: "Введите PIN для отключения блокировки",
+    app_lock_enter_to_change: "Введите текущий PIN для продолжения",
+    app_lock_wrong_pin: "Неверный PIN",
     app_lock_attempts_remaining: "Осталось {{count}} попытки",
+    app_lock_locked_out_for: "Слишком много попыток - повторите через {{s}}с",
     app_lock_choose_mode: "Выберите тип блокировки",
     app_lock_mode_numeric: "Цифровой PIN",
     app_lock_mode_numeric_desc: "Использовать числовой код",
@@ -2612,8 +2897,419 @@ export const ru = {
       "Введите PIN-код принуждения, чтобы удалить его",
     duress_pin_invalid_credentials: "Неверный пароль или код аутентификации",
     duress_pin_how_it_works: "Как работает PIN-код принуждения",
-    duress_pin_how_it_works_body: "Если ввести этот PIN-код на экране блокировки, Aster Calendar сразу удалит все данные, сохранённые на этом устройстве, и выполнит выход. Ваш аккаунт не удаляется. Зашифрованные события остаются на серверах Aster, и вы получите их снова после входа.",
+    duress_pin_how_it_works_body:
+      "Если ввести этот PIN-код на экране блокировки, Aster Calendar сразу удалит все данные, сохранённые на этом устройстве, и выполнит выход. Ваш аккаунт не удаляется. Зашифрованные события остаются на серверах Aster, и вы получите их снова после входа.",
     duress_pin_confirm_setup: "Настроить PIN-код принуждения",
+    vanguard_title: "Aster Vanguard",
+    vanguard_description:
+      "Расширенная защита для журналистов, активистов и аккаунтов с высоким риском. Только для Nova+.",
+    vanguard_info:
+      "Aster Vanguard активирует сложные функции безопасности для журналистов, юристов и людей с повышенным уровнем риска. Включает PIN-блокировку, расширенный контроль сессий и другие защиты.",
+    vanguard_active: "Vanguard Активен",
+    vanguard_learn_more: "Узнать больше",
+    vanguard_enable: "Включить Vanguard",
+    vanguard_disable: "Отключить Vanguard",
+    vanguard_requires_nova: "Требуется план Nova или выше",
+    vanguard_upgrade_cta: "Перейти на Nova+",
+    vanguard_what_you_get: "Что вы получите:",
+    vanguard_feature_app_lock: "PIN-блокировка приложения",
+    vanguard_feature_app_lock_desc:
+      "Блокируйте приложение PIN-кодом, когда отходите",
+    vanguard_feature_enhanced_monitoring: "Расширенный мониторинг безопасности",
+    vanguard_feature_enhanced_monitoring_desc:
+      "Дополнительная защита вашего аккаунта",
+    vanguard_confirm_disable_title: "Отключить Aster Vanguard?",
+    vanguard_confirm_disable_desc:
+      "Это отключит все функции Vanguard, включая PIN-блокировку приложения. Вы можете включить его снова в любое время.",
+    vanguard_enabled_toast: "Aster Vanguard включён",
+    vanguard_disabled_toast: "Aster Vanguard отключён",
+    lockdown_title: "Режим блокировки",
+    lockdown_description:
+      "Скрывает сведения о событиях в напоминаниях, отключает синхронизацию в реальном времени и блокирует внешние ссылки. Пока режим включён, обойти его нельзя.",
+    lockdown_active: "Режим блокировки включён",
+    lockdown_enable: "Включить режим блокировки",
+    lockdown_disable: "Выключить режим блокировки",
+    lockdown_enabled_toast: "Режим блокировки включён",
+    lockdown_disabled_toast: "Режим блокировки выключен",
+    lockdown_confirm_disable_title: "Выключить режим блокировки?",
+    lockdown_confirm_disable_desc:
+      "Это снова включит синхронизацию в реальном времени и сведения о событиях в напоминаниях. Режим блокировки можно включить снова в любой момент.",
+    lockdown_notification_generic: "Новое сообщение",
+    lockdown_content_blocked_note: "Режим блокировки включён",
+    lockdown_link_warning_title: "Открытие внешней ссылки",
+    lockdown_link_warning_body: "Ваш IP-адрес станет известен:",
+    lockdown_info:
+      "Режим блокировки ограничивает то, что раскрывает ваш сеанс. Напоминания не показывают сведения о событиях, синхронизация в реальном времени отключена, а внешние ссылки не открываются. Полный адрес каждой ссылки по-прежнему можно посмотреть и скопировать.",
+    lockdown_badge: "Блокировка",
+    lockdown_must_disable_first:
+      "Сначала выключите режим блокировки, затем Vanguard.",
+    encryption_keys: "Ключи шифрования",
+    encryption_keys_description:
+      "Ваши ключи шифрования надёжно хранятся в памяти",
+    no_encryption_key: "Нет ключа шифрования",
+    no_encryption_key_description:
+      "Ваш ключ шифрования будет сгенерирован автоматически",
+    encryption_key_load_failed:
+      "Не удалось загрузить ключ шифрования. Проверьте подключение и повторите попытку.",
+    end_to_end_encryption: "Сквозное шифрование",
+    always_on: "Всегда включено",
+    your_encryption_key: "Ваш ключ OpenPGP",
+    key_fingerprint: "Код подтверждения",
+    info_fingerprint_title: "Что это за код?",
+    info_fingerprint_description:
+      "Короткий код, созданный на основе вашего ключа шифрования. Если собеседник сверит этот код со своим и они совпадут, вы оба можете быть уверены, что переписка приватна и не была подменена.",
+    info_active_key_title: "Активный ключ",
+    info_active_key_description:
+      "Aster использует этот ключ для шифрования и подписи вашей почты. Прежние ключи сохраняются, поэтому старые письма остаются доступными.",
+    copy_fingerprint: "Копировать код подтверждения",
+    copy_public_key: "Копировать открытый ключ",
+    view_public_key: "Показать открытый ключ",
+    failed_download_codes:
+      "Не удалось загрузить коды восстановления. Попробуйте снова.",
+    export_keys: "Экспортировать ключи и коды восстановления",
+    recovery_codes: "Коды восстановления",
+    changes_saved_automatically: "Изменения сохраняются автоматически",
+    reset: "Сбросить",
+    behavior: "Поведение",
+    behavior_description: "Настройте поведение приложения",
+    developer: "Разработчик",
+    developer_description: "Инструменты разработки и отладочная информация",
+    updates: "Обновления",
+    updates_description:
+      "Проверьте обновления приложения и настройте автообновление",
+    updates_check_now: "Проверить обновления",
+    updates_checking: "Проверка обновлений...",
+    updates_up_to_date: "У вас последняя версия",
+    updates_check_failed:
+      "Не удалось проверить обновления. Попробуйте еще раз через минуту.",
+    updates_install_failed:
+      "Обновление не установилось. Попробуйте еще раз или скачайте последнюю версию на astermail.org/download.",
+    updates_available: "Доступно обновление: {{version}}",
+    updates_current_version: "Текущая версия: {{version}}",
+    updates_install_and_restart: "Установить и перезапустить",
+    updates_installing: "Загрузка обновления... {{percent}} %",
+    updates_downloading: "Загрузка обновления...",
+    updates_last_checked: "Последняя проверка: {{when}}",
+    updates_never_checked: "Ещё не проверялось",
+    updates_auto_label: "Автоматически проверять обновления",
+    updates_auto_description:
+      "Aster Calendar ищет новые версии и сообщает, когда обновление готово к установке.",
+    updates_release_notes: "Список изменений",
+    updates_banner_title: "Доступна версия Aster Calendar {{version}}",
+    updates_banner_action: "Установить сейчас",
+    updates_unsupported:
+      "Обновлениями управляет ваша операционная система или браузер",
+    updates_dismiss: "Позже",
+    billing: "Оплата",
+    billing_description: "Управление подпиской и способами оплаты",
+    undo_send: "Отмена отправки",
+    undo_send_description: "Настройте задержку отправки для возможности отмены",
+    blocked: "Заблокированные",
+    blocked_description: "Управление заблокированными отправителями",
+    accessibility: "Доступность",
+    encryption: "Шифрование",
+    aliases_and_domains: "Псевдонимы и домены",
+    ghost_aliases: "Призрачные псевдонимы",
+    snooze: "Откладывание",
+    mail_management: "Управление почтой",
+    change_appearance: "Изменить внешний вид Aster",
+    encryption_banner_title:
+      "Только вы можете разблокировать свои закрытые ключи",
+    encryption_pq_heading: "Постквантовая защита",
+    encryption_pq_detail:
+      "Если у обоих аккаунтов Aster есть совместимые ключи, приложение объединяет классическое согласование ключей с ML-KEM-768 и выводит общий секрет с помощью HKDF-SHA-256. Это помогает защитить сообщения от будущих квантовых атак.",
+    encryption_pq_compatibility:
+      "Стандартный OpenPGP остается доступным для совместимых получателей за пределами Aster. Для постквантовой защиты нужны совместимые ключи получателя.",
+    encryption_banner_subtitle:
+      "Aster хранит вашу почту в зашифрованном виде, поэтому мы не можем её прочитать. Письма между пользователями Aster также шифруются на вашем устройстве перед отправкой.",
+    encryption_banner_you: "Вы",
+    encryption_banner_recipient: "Получатель",
+    security_settings: "Настройки безопасности",
+    login_alerts_sessions_title: "Оповещения о входе и сессии",
+    basics_section_title: "Основные",
+    manage_security_description:
+      "Управляйте безопасностью аккаунта и настройками аутентификации",
+    session_timeout: "Время ожидания сессии",
+    session_timeout_disabled: "Время ожидания сессии отключено",
+    timeout_duration: "Длительность ожидания",
+    timeout_logout_description:
+      "Вы будете автоматически выйдены из системы после указанного периода неактивности. Потребуется повторный вход.",
+    login_alerts: "Оповещения о входе",
+    login_alerts_description:
+      "Получайте уведомления о новых входах в ваш аккаунт",
+    recent_sign_ins: "Последние входы",
+    no_sign_in_history: "История входов пуста",
+    external_link_warnings: "Предупреждения о внешних ссылках",
+    external_link_warning_enabled:
+      "Показывать предупреждение перед открытием внешних ссылок в письмах",
+    external_link_warning_disabled:
+      "Ссылки открываются напрямую без подтверждения",
+    ipfs_attachment_storage: "Хранение вложений в IPFS",
+    ipfs_enabled_description:
+      "Вложения хранятся в частном хранилище IPFS Aster",
+    ipfs_disabled_description:
+      "Храните вложения в частном хранилище IPFS Aster",
+    storage_format_title: "Формат хранения",
+    storage_format_description:
+      "Выберите, где хранить ваши зашифрованные файлы и статический контент.",
+    storage_format_aster_server: "Сервер Aster",
+    storage_format_decentralized_ipfs: "Частный IPFS",
+    storage_format_ipfs_confirm_title: "Переключиться на хранение IPFS",
+    storage_format_ipfs_confirm_description:
+      "Вы уверены, что хотите переключиться на сквозное зашифрованное IPFS?",
+    storage_format_ipfs_hint:
+      "Частный IPFS хранит ваши зашифрованные файлы по хешу их содержимого на собственных серверах Aster. Он не подключен к публичной сети IPFS, и только ваши ключи могут расшифровать ваши файлы.",
+    forward_secrecy: "Прямая секретность",
+    forward_secrecy_disable_title: "Отключить прямую секретность?",
+    forward_secrecy_disable_message:
+      "Новые сообщения перестают использовать сменяемые ключи, поэтому утёкший позже ключ откроет больше вашей почты. Вы можете включить эту функцию снова в любой момент.",
+    login_alerts_disable_title: "Отключить оповещения о входе?",
+    login_alerts_disable_message:
+      "Вы перестанете получать письмо, когда новое устройство входит в вашу учётную запись.",
+    turn_off_action: "Отключить",
+    forward_secrecy_enabled_description: "Ключи обновляются {{frequency}}",
+    forward_secrecy_disabled_description:
+      "Автоматическое обновление ключей шифрования для повышенной безопасности",
+    forward_secrecy_setup_failed:
+      "Не удалось включить прямую секретность. Проверьте соединение и повторите попытку.",
+    current_key_status: "Текущий статус ключа",
+    age: "Возраст",
+    fingerprint: "Отпечаток",
+    pgp_key_checking: "Поиск ключа PGP...",
+    pgp_key_found: "Ключ PGP найден",
+    pgp_key_not_found: "Ключ PGP не найден",
+    pgp_key_discovered_via: "Обнаружен через {source}",
+    key_rotation_interval: "Интервал ротации ключей",
+    key_history_limit: "Лимит истории ключей",
+    key_history_description:
+      "Старые ключи хранятся для расшифровки старых писем. Установите неограниченно для полной истории.",
+    rotate_keys_now: "Обновить ключи сейчас",
+    rotate_keys_description:
+      "Вручную обновить ключи шифрования. Старые письма останутся доступными для чтения.",
+    rotate_keys_button: "Сменить",
+    password: "Пароль",
+    change_password: "Изменить пароль",
+    change_password_description: "Изменить пароль аккаунта",
+    password_last_updated: "Последнее обновление {{date}}.",
+    current_password: "Текущий пароль",
+    new_password: "Новый пароль",
+    confirm_new_password: "Подтвердите новый пароль",
+    enter_current_password: "Введите текущий пароль",
+    enter_new_password: "Введите новый пароль",
+    confirm_new_password_placeholder: "Подтвердите новый пароль",
+    passwords_do_not_match: "Пароли не совпадают",
+    password_min_length: "Пароль должен содержать не менее 8 символов",
+    password_max_length: "Пароль должен содержать менее 128 символов",
+    user_not_found: "Пользователь не найден",
+    session_expired_sign_in:
+      "Сессия завершилась. Повторный вход возвращает на то же место. Данные и черновики сохранены на сервере.",
+    current_password_incorrect: "Текущий пароль неверен",
+    failed_change_password: "Не удалось изменить пароль",
+    plan_badge_star: "Star",
+    plan_badge_nova: "Nova",
+    plan_badge_supernova: "Supernova",
+    plan_badge_aria: "Подписчик {{plan}}",
+    plan_badge_thanks: "Спасибо, что вы подписчик {{plan}}.",
+    alias_reencrypt_failed:
+      "Не удалось безопасно перешифровать один из ваших псевдонимов. Пароль не был изменён. Пожалуйста, обратитесь в поддержку или удалите затронутый псевдоним и попробуйте снова.",
+    contact_reencrypt_failed:
+      "Не удалось безопасно перешифровать один из ваших контактов. Пароль не был изменён. Пожалуйста, обратитесь в поддержку или удалите затронутый контакт и попробуйте снова.",
+    password_change_client_upgrade_required:
+      "Эта версия Aster Calendar не может изменить ваш пароль. Обновите приложение до последней версии и повторите попытку.",
+    password_change_reencryption_incomplete:
+      "Некоторые алиасы не удалось полностью перешифровать, поэтому пароль не был изменён. Повторите попытку, а если это повторяется, обратитесь в службу поддержки.",
+    password_change_fingerprint_mismatch:
+      "Эта сессия началась в другой сети или в другом браузере, поэтому Aster Calendar не изменил ваш пароль. Чтобы изменить его, выйдите из аккаунта, войдите снова и повторите попытку.",
+    password_change_identity_continuity_required:
+      "Aster Calendar не изменил ваш пароль, потому что это удалило бы ключи шифрования, нужные вашим старым сообщениям. Чтобы повторить попытку, выйдите из аккаунта, войдите снова и смените пароль.",
+    password_change_vault_out_of_date:
+      "Ваш пароль был изменён на другом устройстве, поэтому эта сессия устарела. Чтобы сменить пароль, выйдите из аккаунта и войдите снова с текущим паролем.",
+    update_password: "Обновить пароль",
+    updating: "Обновление...",
+    password_change_encrypted_data_warning:
+      "Ваши метки, подписи и шаблоны повторно шифруются при смене пароля. Если соединение прервётся в процессе, эти данные не удастся восстановить.",
+    password_changed_items_unreadable:
+      "Пароль изменён. {{count}} зашифрованных элементов сохранили прежнее шифрование, так как их ключ был недоступен. На доставку почты это не влияет. Чтобы восстановить их, обратитесь в службу поддержки.",
+    password_change_background_reencrypt_failed:
+      "Пароль изменён, но часть отправленных писем и настроек не была перешифрована. Обратитесь в службу поддержки, если письма или настройки отображаются неверно.",
+    previous_password: "Предыдущий пароль",
+    password_change_sent_mail_locked:
+      "Ваш пароль изменен. Отправленные письма ({{count}}) были зашифрованы прежним паролем и не обновились. Чтобы разблокировать их, выберите «Восстановить данные» в баннере в верхней части папки «Входящие».",
+    password_changed_signing_out:
+      "Пароль успешно изменён. Выполняется выход из системы...",
+    password_changed_success: "Пароль изменён",
+    session_security: "Безопасность сессии",
+    browsers_and_devices: "Браузеры и устройства",
+    session_privacy_description:
+      "Для вашей конфиденциальности мы не отслеживаем данные сессии или информацию об устройстве",
+    sign_out_everywhere: "Выйти из всех остальных устройств",
+    signing_out: "Выход из системы...",
+    sign_out_description:
+      "Это завершит сессии на всех других устройствах и браузерах",
+    sign_out_everywhere_confirm:
+      "Вы уверены, что хотите выйти везде? Это завершит все другие активные сессии.",
+    sign_out_everywhere_success: "Завершено {{count}} других сеансов",
+    sign_out_everywhere_success_other:
+      "Выполнен выход из {{count}} других сеансов",
+    sign_out_everywhere_success_one:
+      "Выполнен выход из {{count}} другого сеанса",
+    failed_sign_out: "Не удалось завершить другие сессии",
+    active_now: "Активна сейчас",
+    minutes_ago: "{{count}} мин. назад",
+    minutes_ago_one: "{{count}} мин. назад",
+    hours_ago: "{{count}} ч. назад",
+    hours_ago_one: "{{count}} ч. назад",
+    days_ago: "{{count}} дн. назад",
+    days_ago_one: "{{count}} дн. назад",
+    this_device: "Это устройство",
+    signed_in_date: "Вход выполнен {{date}}",
+    sign_out: "Выйти",
+    sign_out_all_other: "Завершить все остальные сессии",
+    sign_out_session_confirm: "Вы уверены, что хотите завершить эту сессию?",
+    no_active_sessions: "Активные сессии не найдены",
+    trusted_2fa_title: "Доверенные устройства 2FA",
+    trusted_2fa_description:
+      "Устройства, которые вы отметили как доверенные, пропускают запрос 2FA на 30 дней. Смена пароля немедленно аннулирует все доверенные устройства.",
+    trusted_2fa_empty: "Доверенных устройств нет.",
+    trusted_2fa_revoke: "Отозвать",
+    trusted_2fa_revoke_all: "Отозвать все доверенные устройства",
+    trusted_2fa_revoke_confirm:
+      "При следующем входе на этом устройстве потребуется код подтверждения.",
+    trusted_2fa_revoke_all_confirm:
+      "При следующем входе на всех доверенных устройствах потребуется код подтверждения.",
+    trusted_2fa_revoked_toast: "Доверенное устройство отозвано",
+    trusted_2fa_revoked_all_toast: "Все доверенные устройства отозваны",
+    trusted_2fa_last_used: "Последнее использование {{when}}",
+    trusted_2fa_expires: "Истекает {{when}}",
+    failed_load_sessions: "Не удалось загрузить сессии",
+    failed_load_security_status:
+      "Настройки безопасности не загрузились. Попробуйте снова.",
+    load_more_sessions: "Загрузить ещё {{count}} сессий",
+    load_more_sessions_one: "Загрузить ещё {{count}} сессию",
+    two_fa_enabled: "Включено (осталось {{count}} резервных кодов)",
+    two_fa_enabled_one: "Включено (остался {{count}} резервный код)",
+    two_fa_add_security: "Добавьте дополнительный уровень безопасности с 2FA",
+    two_step_verification: "Двухэтапная проверка",
+    two_step_verification_description:
+      "Мы рекомендуем требовать код подтверждения в дополнение к паролю.",
+    authenticator_app: "Приложение для 2FA",
+    enable_2fa: "Включить 2FA",
+    setup_2fa: "Настроить",
+    notifications_configure: "Настройте, как и когда вы получаете уведомления",
+    notifications_enabled: "Уведомления включены",
+    notifications_blocked: "Уведомления заблокированы",
+    notifications_not_supported: "Не поддерживается",
+    permission_required: "Требуется разрешение",
+    notifications_enabled_description:
+      "Вы будете получать уведомления на рабочем столе о новых письмах",
+    notifications_blocked_description:
+      "Включите уведомления в настройках браузера",
+    notifications_unsupported_description:
+      "Ваш браузер не поддерживает уведомления",
+    permission_required_description:
+      "Предоставьте разрешение для получения уведомлений",
+    channels: "Каналы",
+    desktop: "Рабочий стол",
+    show_desktop_notifications: "Показывать уведомления на рабочем столе",
+    blocked_by_browser: "Заблокировано браузером",
+    blocked_by_os: "Включите их в системных настройках уведомлений",
+    open_system_notification_settings: "Открыть настройки",
+    sound_new_notifications: "Воспроизводить звук для новых уведомлений",
+    badge_count_setting: "Значок непрочитанных",
+    badge_count_setting_description:
+      "Показывать число непрочитанных на значке приложения",
+    push: "Push-уведомления",
+    push_notifications_description:
+      "Получать push-уведомления на мобильных устройствах",
+    push_subscribe_failed:
+      "Уведомления включены, но настроить фоновую доставку не удалось. Уведомления приходят только пока Aster Mail открыт.",
+    events: "События",
+    new_emails: "Новые письма",
+    new_email_description: "При получении нового письма",
+    replies: "Ответы",
+    replies_description: "Когда кто-то отвечает на ваше письмо",
+    product_updates: "Новости продукта",
+    product_updates_description:
+      "Получайте письмо, когда Aster выпускает заметное обновление",
+    product_updates_info:
+      "Сообщения о безопасности и правилах приходят всегда, даже когда этот параметр выключен. Aster не фиксирует, открываете ли вы эти письма и переходите ли по ссылкам.",
+    product_updates_turned_off:
+      "Новости продукта отключены. Включить их можно здесь.",
+    product_updates_save_failed:
+      "Настройка новостей продукта не сохранена. Повторите попытку.",
+    special_offers: "Спецпредложения",
+    special_offers_description:
+      "Время от времени показывать в приложении предложения тарифов со скидкой. Когда этот параметр выключен, вы не видите предложений и ваш аккаунт не учитывается в результатах предложений.",
+    special_offers_save_failed:
+      "Настройка спецпредложений не сохранена. Повторите попытку.",
+    toast_position: "Положение уведомлений",
+    toast_position_description:
+      "Где всплывающие уведомления появляются на экране",
+    toast_position_top: "Сверху",
+    toast_position_top_right: "Сверху справа",
+    toast_position_middle: "По центру",
+    toast_position_bottom_right: "Снизу справа",
+    toast_position_top_left: "Сверху слева",
+    toast_position_bottom_left: "Снизу слева",
+    toast_duration: "Длительность уведомлений",
+    toast_duration_description: "Как долго уведомления остаются на экране",
+    toast_duration_default: "По умолчанию (2 с)",
+    toast_duration_long: "Долго (5 с)",
+    toast_duration_longer: "Дольше (10 с)",
+    toast_duration_longest: "Максимально (20 с)",
+    send_test_notification: "Отправить тестовое уведомление",
+    test_notification_blocked:
+      "Включите уведомления на компьютере, чтобы проверить их.",
+    choose_notification_events: "Выберите, какие события вызывают уведомления",
+    quiet_hours: "Тихие часы",
+    enable_quiet_hours: "Включить тихие часы",
+    mute_notifications_description:
+      "Отключить уведомления в установленное время",
+    quiet_hours_schedule: "Расписание",
+    quiet_hours_schedule_description:
+      "Установите время начала и окончания тихих часов",
+    from: "С",
+    to: "До",
+    behavior_shortcuts: "Поведение и горячие клавиши",
+    reading_and_conversations: "Чтение и беседы",
+    composing_and_replies: "Написание и ответы",
+    conversation_order: "Порядок бесед",
+    conversation_order_description: "Порядок сообщений в ветке беседы",
+    oldest_first: "Сначала старые",
+    newest_first: "Сначала новые",
+    mark_as_read: "Отметить как прочитанное",
+    mark_as_read_description: "Когда отмечать письма как прочитанные",
+    emails_per_page: "Писем на странице",
+    emails_per_page_description:
+      "Количество писем, отображаемых на странице во Входящих, Архиве и других папках",
+    immediately: "Сразу",
+    after_1_second: "Через 1 секунду",
+    after_3_seconds: "Через 3 секунды",
+    never_manual: "Никогда (только вручную)",
+    auto_advance: "После архивации или удаления",
+    auto_advance_description:
+      "Какое письмо открывать после архивации или удаления текущего",
+    reactions_enabled: "Реакции",
+    reactions_enabled_description:
+      "Разрешает реагировать на сообщения эмодзи и видеть реакции других",
+    purge_locked_folder_on_delete: "Уничтожать содержимое защищённых папок",
+    purge_locked_folder_on_delete_description:
+      "Заранее отмечает безвозвратное уничтожение писем при удалении папки, защищённой паролем",
+    auto_advance_next: "Перейти к следующему письму",
+    auto_advance_previous: "Перейти к предыдущему письму",
+    auto_advance_back: "Вернуться к списку писем",
+    reading_pane_position: "Расположение панели чтения",
+    reading_pane_description: "Где показывать предпросмотр письма",
+    right_side: "Справа",
+    bottom: "Внизу",
+    hidden_click_to_open: "Скрыто (нажмите для открытия)",
+    default_reply: "Ответ по умолчанию",
+    default_reply_description: "Действие по умолчанию при ответе на письма",
+    reply_to_sender: "Ответить отправителю",
+    reply_to_all: "Ответить всем",
+    conversation_grouping: "Группировка переписок",
+    conversation_grouping_description:
+      "Группировать письма из одной переписки вместе",
     inbox_categories: "Категории входящих",
     inbox_categories_short: "Сортируйте входящие по вкладкам",
     inbox_categories_description:
@@ -2621,6 +3317,8 @@ export const ru = {
     categories_title: "Категории",
     categories_description:
       "Выберите, какие вкладки категорий отображаются во входящих, и создайте собственные. Вся сортировка происходит локально на вашем устройстве.",
+    category_newsletters: "Рассылки",
+    category_transactions: "Покупки",
     category_forums: "Обсуждения",
     category_finance: "Финансы",
     category_travel: "Путешествия",
@@ -2630,6 +3328,10 @@ export const ru = {
     category_info_promotions: "Маркетинговые письма, предложения и акции.",
     category_info_social: "Уведомления из социальных сетей и сообществ.",
     category_info_updates: "Чеки, подтверждения и сервисные уведомления.",
+    category_info_newsletters:
+      "Новости и списки рассылки, на которые вы подписаны.",
+    category_info_transactions:
+      "Заказы, платежи и чеки из магазинов и сервисов.",
     category_info_forums: "Сообщения из рассылок, форумов и групп обсуждений.",
     category_info_finance:
       "Выписки, счета и уведомления от банков и финансовых сервисов.",
@@ -2694,6 +3396,62 @@ export const ru = {
       "Слова через запятую. Если хотя бы одно встречается в теме, письмо попадёт в эту категорию.",
     category_tutorial_text:
       "Совет: пользовательская категория срабатывает, если домен отправителя ИЛИ тема содержит любое из ваших ключевых слов. Пользовательские категории проверяются раньше встроенных, поэтому всегда имеют приоритет.",
+    conversation_grouping_confirm_title: "Вы уверены?",
+    conversation_grouping_confirm_description:
+      "Отключение группировки переписок покажет каждое письмо отдельным элементом во входящих вместо группировки ответов. Это может затруднить отслеживание цепочек писем.",
+    show_message_size: "Показывать размер сообщения",
+    show_message_size_description:
+      "Отображать размер каждого письма в списке входящих",
+    relative_dates: "Относительные даты",
+    relative_dates_description:
+      "Показывать «Сегодня» и «Вчера» у недавних писем вместо даты",
+    info_relative_dates_title: "Относительные даты",
+    info_relative_dates_description:
+      "Когда параметр включён, письма за сегодня и вчера отображаются как «Сегодня» и «Вчера». Отключите его, чтобы всегда видеть дату и время отправки или получения письма: в списке писем, в самом письме и при печати.",
+    show_alias_indicators: "Показывать индикаторы псевдонимов",
+    show_alias_indicators_description:
+      "Отмечать письма, пришедшие на один из ваших псевдонимов",
+    force_dark_mode_emails: "Принудительный тёмный режим для писем",
+    force_dark_mode_emails_description:
+      "Отображать содержимое писем в тёмном режиме, пока в Aster включена тёмная тема, переопределяя оригинальное оформление",
+    translation: "Перевод",
+    translate_incoming: "Переводить входящую почту",
+    translate_incoming_description:
+      "Переводите сообщения на других языках на вашем устройстве.",
+    translate_incoming_info:
+      "Перевод выполняется полностью на вашем устройстве с помощью самостоятельно размещённых моделей. Ничего из прочитанного вами никогда не отправляется в службу перевода.",
+    translate_off: "Выключено",
+    translate_ask: "Спрашивать каждый раз",
+    translate_always: "Всегда переводить",
+    translate_my_languages: "Языки, которые вы читаете",
+    translate_my_languages_description:
+      "Языки, которые вы уже понимаете. В режиме «Спрашивать каждый раз» Aster не будет предлагать их перевод. Чтобы язык оставался нетронутым и в режиме «Всегда переводить», добавьте его в «Никогда не переводить».",
+    translate_never_languages: "Никогда не переводить",
+    translate_never_languages_description:
+      "Никогда не переводить почту на этих языках, ни в одном режиме.",
+    translate_add_language: "Добавить язык",
+    translate_auto_detected: "Определено автоматически на вашем устройстве",
+    translate_confirm_title: "Включить перевод?",
+    translate_confirm_description:
+      "Aster переводит почту на вашем устройстве, поэтому ничего из прочитанного не отправляется в службу перевода. При первом переводе с какого-либо языка Aster загружает языковой пакет размером от 20 до 55 МБ и сохраняет его на этом устройстве. Пакеты можно удалить в любое время.",
+    translate_confirm_enable: "Включить",
+    translation_packs: "Загруженные языковые пакеты",
+    translation_packs_description:
+      "Языковые пакеты хранятся на этом устройстве. Удалите пакет, чтобы освободить место. Aster загрузит его снова при следующем переводе с этого языка.",
+    translation_packs_empty: "Вы ещё не загрузили ни одного языкового пакета.",
+    translation_packs_total: "Занято на этом устройстве: {{size}}",
+    translation_packs_remove: "Удалить",
+    translation_packs_remove_all: "Удалить все",
+    translation_packs_unavailable:
+      "Этот браузер не может хранить языковые пакеты, поэтому Aster загружает их при каждом переводе.",
+    block_external_content: "Блокировать внешнее содержимое",
+    block_external_content_description:
+      "Блокировать внешнее содержимое до тех пор, пока вы не решите его загрузить",
+    blocking_mode: "Режим блокировки",
+    blocking_mode_description: "Выберите, какое внешнее содержимое блокировать",
+    trackers_only: "Только трекеры",
+    images_only: "Только изображения",
+    images_and_trackers: "Изображения и трекеры",
     html_content_section_title: "HTML-содержимое",
     html_rendering_mode_label: "Блокировать отображение HTML",
     html_rendering_mode_description:
@@ -2704,6 +3462,678 @@ export const ru = {
     plain_text_compose_label: "Писать обычным текстом",
     plain_text_compose_description:
       "Новые письма, ответы и пересылки начинаются как обычный текст. Вы по-прежнему можете переключить любое письмо на панели инструментов.",
+    images_section_title: "Изображения",
+    block_remote_images_label: "Блокировать внешние изображения",
+    block_remote_images_description:
+      "Запретить письмам загружать изображения с внешних серверов",
+    remote_image_loading: "Загрузка внешних изображений",
+    remote_image_loading_description:
+      "Управлять загрузкой внешних изображений в письмах",
+    remote_images_always: "Всегда загружать",
+    remote_images_ask: "Спрашивать перед загрузкой",
+    remote_images_never: "Никогда не загружать",
+    tracking_protection_title: "Защита от отслеживания",
+    tracking_protection_enabled: "Включить защиту от отслеживания",
+    tracking_protection_enabled_description:
+      "Блокировать элементы отслеживания в письмах для защиты конфиденциальности",
+    block_spy_pixels: "Блокировать шпионские пиксели",
+    block_spy_pixels_description:
+      "Блокировать невидимые пиксели отслеживания, уведомляющие отправителей об открытии письма",
+    block_tracking_links: "Очищать ссылки от трекеров",
+    block_tracking_links_description:
+      "Удалять параметры отслеживания из ссылок в письмах",
+    block_remote_fonts_label: "Блокировать внешние шрифты",
+    block_remote_fonts_description:
+      "Запретить письмам загружать шрифты с внешних серверов",
+    block_remote_css_label: "Блокировать внешний CSS",
+    block_remote_css_description:
+      "Запретить письмам загружать таблицы стилей с внешних серверов",
+    strip_exif_on_compose_label: "Удалять метаданные изображений",
+    strip_exif_on_compose_description:
+      "Удалять метаданные EXIF и другие из изображений перед отправкой для защиты информации о местоположении и устройстве",
+    error_reports_title: "Отчёты об ошибках",
+    send_error_reports_label: "Отправлять отчёты об ошибках",
+    send_error_reports_description:
+      "Если что-то не работает, Aster Mail отправляет короткий отчёт с кодом ошибки, названием функции, разделом приложения, в котором вы находились, версией приложения и вашей платформой. Отчёты никогда не содержат ваши письма, контакты, адреса электронной почты или пароли.",
+    account_protection_title: "Защита аккаунта",
+    account_protection_weak: "Слабая",
+    account_protection_fair: "Средняя",
+    account_protection_partial: "Частичная",
+    account_protection_strong: "Сильная",
+    account_protection_hint_weak:
+      "Ваш аккаунт под угрозой. Включите дополнительные параметры защиты.",
+    account_protection_hint_fair:
+      "Вашему аккаунту нужна дополнительная защита.",
+    account_protection_hint_partial:
+      "Включите больше параметров для более надёжной защиты.",
+    account_protection_hint_strong: "Ваш аккаунт хорошо защищён.",
+    account_security_percent_title:
+      "Уровень безопасности вашего аккаунта: {{percent}}%",
+    account_security_review_subtitle:
+      "Регулярно проверяйте настройки безопасности вашего аккаунта и обновляйте пароль.",
+    account_security_dismiss: "Скрыть",
+    account_security_review_cta: "Проверить безопасность",
+    account_security_dont_show_again: "Больше не показывать",
+    security_score_hide_title: "Скрыть оценку безопасности?",
+    security_score_hide_message:
+      "Оценка безопасности будет скрыта в настройках безопасности.",
+    protection_breakdown_title: "Детали защиты",
+    security_center_recommended: "Рекомендуемые действия",
+    security_center_protected: "Защищено",
+    security_center_all_clear: "Все средства защиты включены.",
+    security_center_protection_score: "Оценка защиты",
+    security_center_encryption_title: "Сквозное шифрование",
+    security_center_encryption_detail:
+      "Почта, контакты и файлы шифруются на вашем устройстве до отправки в Aster.",
+    security_center_identity_key: "Ключ личности",
+    criterion_two_factor: "Двухфакторная аутентификация",
+    criterion_passkey: "Ключ доступа добавлен",
+    criterion_recovery_codes: "Коды восстановления сохранены",
+    criterion_recovery_email: "Подтверждённый резервный email",
+    criterion_auto_lock: "Автоблокировка",
+    criterion_login_alerts: "Оповещения о входе",
+    criterion_read_receipts_off: "Уведомления о прочтении отключены",
+    send_read_receipts_label: "Отправлять уведомления о прочтении",
+    send_read_receipts_description:
+      "Отправители узнают, когда вы открыли их письма.",
+    criterion_forward_secrecy: "Прямая секретность",
+    action_recommended: "Рекомендуется действие",
+    two_step_verification_enabled_description:
+      "Для вашей учётной записи требуется код подтверждения в дополнение к паролю.",
+    two_step_verification_recommendation:
+      "Включите двухэтапную проверку, чтобы ваш аккаунт оставался защищённым, даже если пароль будет украден.",
+    no_passkeys_recommendation:
+      "Добавьте ключ доступа для более быстрого и безопасного входа с использованием биометрии или PIN-кода устройства.",
+    password_weak_recommendation:
+      "Ваш пароль может быть надёжнее. Рассмотрите возможность смены на более длинный и уникальный пароль.",
+    login_alerts_off_recommendation:
+      "Включите оповещения о входе, чтобы получать уведомления при входе с нового устройства в вашу учётную запись.",
+    enable_undo_send: "Включить отмену отправки",
+    undo_send_delay_description:
+      "Задерживать отправку писем, чтобы можно было отменить при необходимости",
+    cancellation_period: "Период отмены",
+    cancellation_period_description:
+      "Временное окно для отмены отправленного письма ({{min}}-{{max}} секунд)",
+    navigation_panel: "Панель навигации",
+    sidebar_width: "Ширина боковой панели",
+    sidebar_width_description: "Изменить ширину навигационной боковой панели.",
+    protected_folders: "Защищённые папки",
+    protected_folders_description:
+      "Настройте поведение папок, защищённых паролем",
+    folder_lock_mode: "Режим блокировки папок",
+    folder_lock_mode_description:
+      "Выберите, когда защищённые папки должны блокироваться",
+    lock_mode_session: "Разблокировано на время сессии",
+    lock_mode_on_leave: "Блокировать при выходе",
+    auto_save_recipients: "Автосохранение недавних получателей",
+    auto_save_recipients_description:
+      "Автоматически запоминать адреса, на которые вы отправляете письма, для быстрого набора",
+    auto_save_recipients_to_contacts:
+      "Автосохранение недавних получателей в контакты",
+    auto_save_recipients_to_contacts_description:
+      "Автоматически добавлять адреса получателей в контакты",
+    disable_recent_recipients_title: "Отключить недавних получателей?",
+    disable_recent_recipients_description:
+      "Это безвозвратно удалит все сохранённые данные о недавних получателях. Это действие нельзя отменить.",
+    disable_and_clear: "Отключить и удалить данные",
+    confirmations: "Подтверждения",
+    confirm_actions_description:
+      "Запрашивать подтверждение перед этими действиями",
+    confirm_delete: "Подтверждение удаления",
+    confirm_delete_description:
+      "Подтверждать перед окончательным удалением писем",
+    confirm_archive: "Подтверждение архивирования",
+    confirm_archive_description: "Подтверждать перед архивированием писем",
+    confirm_spam: "Подтверждение спама",
+    confirm_spam_description: "Подтверждать перед отметкой писем как спам",
+    advanced: "Расширенные",
+    advanced_description: "Настройки для опытных пользователей",
+    developer_mode: "Режим разработчика",
+    developer_mode_description:
+      "Показывать вкладку «Разработчик» с информацией о сборке, статусом шифрования и инструментами отладки",
+    close_to_tray: "Продолжать работу после закрытия окна",
+    close_to_tray_description:
+      "Aster Mail остаётся в области уведомлений, чтобы новая почта продолжала приходить. Отключите этот параметр, чтобы выходить при закрытии окна.",
+    default_email_app: "Почтовое приложение по умолчанию",
+    default_email_app_description:
+      "Открывать ссылки mailto: в Aster Mail вместо стандартного почтового приложения",
+    default_email_app_desktop_description:
+      "Открывайте в Aster Mail почтовые ссылки из браузера и других приложений",
+    default_email_app_confirm_in_settings:
+      "Чтобы завершить, выберите Aster Mail в качестве почтового приложения в открывшемся окне системных настроек.",
+    default_email_app_change_in_settings:
+      "Чтобы почтовые ссылки больше не открывались в Aster Mail, выберите другое почтовое приложение в открывшемся окне системных настроек.",
+    time_format: "Формат времени",
+    time_format_description: "Выберите формат отображения времени",
+    twelve_hours: "12 часов",
+    twenty_four_hours: "24 часа",
+    email_view_mode: "Режим просмотра писем",
+    email_view_description: "Выберите, как открываются письма при нажатии",
+    popup: "Всплывающее окно",
+    popup_description:
+      "Открывается в перетаскиваемом окне с изменяемым размером",
+    split_view: "Разделённый вид",
+    split_view_description: "Показывает список писем и предпросмотр рядом",
+    full_page: "Полная страница",
+    full_page_description:
+      "Открывает письмо в полноширинном режиме без списка входящих",
+    thread_count_position: "Расположение значка количества цепочек",
+    thread_count_position_description:
+      "Выберите, где отображается значок количества цепочек относительно имени отправителя",
+    thread_count_left: "Слева от отправителя",
+    thread_count_right: "Справа от отправителя",
+    compose_window_mode: "Режим окна написания",
+    compose_window_mode_description:
+      "Выберите, как по умолчанию открывается окно написания",
+    compose_mode_default: "По умолчанию - плавающее окно",
+    compose_mode_fullscreen: "Всегда полноэкранный",
+    compose_mode_minimized: "Открывать свёрнутым",
+    default_sender_group: "Отправка",
+    default_sender_group_description:
+      "Выберите адрес, с которого отправляются новые письма.",
+    default_sender_title: "Отправитель по умолчанию",
+    default_sender_description:
+      "Новые письма отправляются с этого адреса. В ответах используется адрес, на который пришло письмо.",
+    default_sender_summary: "Used when you start a new message.",
+    default_sender_info_title: "How your sender address is chosen",
+    default_sender_info_description:
+      "New messages start from the address you pick here. You can still change it in the From field while you write. When you reply, Aster uses the address the message was sent to, so your reply comes from the address the sender wrote to.",
+    default_sender_no_addresses: "Других адресов нет",
+    compose_defaults_title: "Форматирование по умолчанию",
+    compose_defaults_description:
+      "Выберите, как выглядят новые письма, ответы и пересылки, когда вы начинаете их писать.",
+    compose_default_font_size: "Размер шрифта по умолчанию",
+    compose_default_font_size_description:
+      "Новые письма начинаются с этого размера. Вы можете изменить размер во время написания.",
+    compose_default_font_color: "Цвет текста по умолчанию",
+    compose_default_font_color_description:
+      "Новые письма начинаются с этого цвета. Выберите цвет темы, чтобы следовать теме приложения.",
+    compose_default_font_color_picker_label:
+      "Выберите цвет текста по умолчанию",
+    compose_default_font_color_theme: "Цвет темы",
+    compose_default_font_color_reset: "Использовать цвет темы",
+    reply_defaults_title: "Ответы",
+    reply_defaults_description: "Выберите, с чего начинается новый ответ.",
+    reply_include_quoted: "Включать цитируемый текст",
+    reply_include_quoted_description:
+      "Каждый ответ начинается с исходного письма, процитированного под вашим текстом.",
+    reply_prefix_subject: "Добавлять Re: к теме",
+    reply_prefix_subject_description:
+      "Ставит Re: перед исходной темой, когда вы отвечаете.",
+    build_info: "Информация о сборке",
+    release: "Релиз",
+    build: "Сборка",
+    environment: "Окружение",
+    platform: "Платформа",
+    crypto_status: "Криптографический статус",
+    vault: "Хранилище",
+    loaded: "Загружено",
+    not_loaded: "Не загружено",
+    passphrase: "Кодовая фраза",
+    cached: "В кэше",
+    not_cached: "Не в кэше",
+    key_age: "Возраст ключа",
+    wkd: "WKD",
+    published: "Опубликовано",
+    not_published: "Не опубликовано",
+    keyserver: "Сервер ключей",
+    session_account: "Сессия и аккаунт",
+    user_id: "ID пользователя",
+    session_duration: "Длительность сессии",
+    user_agent: "User-Agent",
+    email_statistics: "Статистика почты",
+    total_emails: "Всего писем",
+    archived: "Архивировано",
+    custom_folders: "Пользовательские папки",
+    storage: "Хранилище",
+    performance: "Производительность",
+    page_load: "Загрузка страницы",
+    dom_ready: "DOM готов",
+    js_heap: "JS-куча",
+    screen: "Экран",
+    viewport: "Область просмотра",
+    network:
+      "Дотянуться до сервера не удалось. Проверка соединения и повторная попытка обычно решает вопрос.",
+    status: "Статус",
+    online: "В сети",
+    connection: "Соединение",
+    speed: "Скорость",
+    latency: "Задержка",
+    service_worker: "Сервис-воркер",
+    local_storage: "LocalStorage",
+    session_storage: "SessionStorage",
+    indexed_db: "IndexedDB",
+    actions: "Действия",
+    export_debug_report: "Экспортировать отладочный отчёт",
+    refresh_crypto_status: "Обновить криптографический статус",
+    force_reload: "Принудительная перезагрузка",
+    unregister_service_workers: "Отключить Service Workers",
+    clear_cache_reload: "Очистить весь кэш и перезагрузить",
+    clear_cache_confirm_message:
+      "Это очистит кэш на этом устройстве и перезагрузит Aster Mail. Возможно, потребуется войти снова.",
+    iconic_sounds: "Iconic Sounds",
+    iconic_sounds_description:
+      "Воспроизводит звуки Aster, когда вы отправляете письмо, отменяете отправку, пишете, прикрепляете файлы и получаете почту.",
+    iconic_sounds_info:
+      "Iconic Sounds добавляет в Aster запоминающиеся звуки. Эти звуки могут измениться.",
+    iconic_sounds_beta: "Бета",
+    iconic_sounds_confirm_title: "Включить Iconic Sounds?",
+    iconic_sounds_confirm_message:
+      "Вы действительно хотите включить эту функцию? Aster Mail воспроизводит звуки при таких действиях, как отправка письма и отмена отправки. Эта настройка синхронизируется с веб-приложением и приложением для компьютера.",
+    iconic_sounds_turn_on: "Включить",
+    current_plan: "Текущий тариф",
+    free: "Бесплатный",
+    or_pay_with_card: "Или оплатить картой",
+    cardholder_name_placeholder: "Полное имя",
+    billing_postal_placeholder: "123456",
+    available_plans: "Доступные тарифы",
+    current: "Текущий",
+    manage_payment: "Управление оплатой",
+    reactivate: "Повторно активировать",
+    manage_plan: "Управление тарифом",
+    manage_plan_description: "Внесите изменения в вашу подписку",
+    change_plan: "Сменить тариф",
+    change_plan_description:
+      "Повысьте или понизьте подписку через портал оплаты",
+    cancel_plan: "Отменить тариф",
+    cancel_plan_warning:
+      "Премиум-функции остаются доступны до конца этого расчётного периода, после чего тариф переходит на Free. Почта, контакты и настройки остаются с вами.",
+    billing_history: "История оплат",
+    billing_addons_subtitle: "Больше места, тот же тариф",
+    billing_support_subtitle: "Написать команде",
+    billing_upsell_title: "Больше возможностей с {{name}}",
+    billing_upsell_price: "От {{price}} в месяц при оплате за год",
+    billing_advantages_title_paid: "Что входит в ваш тариф",
+    billing_advantages_title_free: "Что вы получаете с {{name}}",
+    billing_see_all_features: "Все возможности {{name}}",
+    billing_compare_all_plans_subtitle:
+      "Личные и семейные тарифы, помесячно или на год",
+    billing_usage_upgrade_hint:
+      "Перейдите на тариф выше, чтобы получить больше места",
+    usage_in_use: "Используется: {{current}}",
+    billing_credits_subtitle: "Баланс и пополнения",
+    billing_academic_subtitle: "Скидка по учебной почте",
+    billing_history_empty:
+      "Счетов пока нет. Платежи появятся здесь после первого списания.",
+    billing_invoice_count: "{{count}} счетов",
+    billing_invoice_count_one: "{{count}} счёт",
+    billing_invoice_count_other: "{{count}} счетов",
+    billing_addons_active_count: "{{count}} активно",
+    billing_addons_active_count_one: "{{count}} активен",
+    billing_addons_active_count_other: "{{count}} активно",
+    academic_status_none: "Не запрошена",
+    academic_status_pending: "Ожидает проверки",
+    academic_status_verified: "Подтверждена",
+    billing_plan_heading: "Тариф",
+    billing_status_active: "Активна",
+    billing_status_renews: "Продлевается {{date}}",
+    billing_status_ending: "Заканчивается {{date}}",
+    billing_status_attention: "Платёж требует внимания",
+    billing_member_since: "Участник с {{date}}",
+    billing_keep_title: "Сохранить тариф",
+    billing_payment_method: "Способ оплаты",
+    billing_switch_yearly_subtitle: "{{monthly}}/мес., {{yearly}} в год",
+    billing_save_amount: "Экономия {{amount}}",
+    billing_term_heading: "Период оплаты",
+    billing_pay_yearly: "Платить раз в год",
+    billing_pay_monthly: "Платить ежемесячно",
+    billing_billed_yearly_total: "{{amount}} в год",
+    plan_most_popular: "Самый популярный",
+    plan_billed_monthly: "Оплата ежемесячно",
+    billing_billed_monthly: "Списание каждый месяц",
+    billing_save_percent: "Экономия {{percent}}%",
+    billing_select_plan_hint: "Выберите тариф, чтобы продолжить",
+    billing_addon_active: "Активно",
+    billing_addon_ending: "Заканчивается",
+    billing_addon_ends: "Заканчивается {{date}}",
+    billing_add_storage_summary: "Добавить {{size}} хранилища",
+    billing_storage_status_ok: "Всё в порядке",
+    billing_storage_status_near: "Почти заполнено",
+    billing_storage_status_full: "Требуется действие",
+    billing_storage_status_full_tip:
+      "You have reached the limit for your plan. Upgrade to add more.",
+    billing_storage_status_near_tip:
+      "You are close to the limit for your plan.",
+    billing_upgrade_note: "Отмена в любой момент. Ваша почта остаётся с вами.",
+    billing_thanks_title: "Спасибо за поддержку Aster",
+    billing_thanks_body:
+      "Ваша поддержка значит для нас всё. Благодаря ей небольшая команда каждый день с заботой развивает Aster.",
+    billing_thanks_free_title: "Спасибо, что пользуетесь Aster",
+    billing_thanks_free_body:
+      "Небольшая команда с заботой создаёт Aster, и каждый, кто доверяет ему свою почту, помогает нам двигаться дальше. Переходите на платный тариф, когда понадобится больше места, псевдонимов или собственных доменов.",
+    billing_hide_plans: "Скрыть тарифы",
+    billing_cancel_notice_title: "Ваш тариф будет отменён",
+    billing_cancel_notice_body:
+      "Ваш тариф действует до {{date}}. После этого аккаунт перейдёт на бесплатный тариф.",
+    billing_renewals_heading: "Продления",
+    billing_amount: "Сумма",
+    billing_desc_payment_failed: "Платёж не прошёл",
+    billing_desc_refund_processed: "Возврат обработан",
+    billing_desc_payment_disputed: "Платёж оспорен: {{reason}}",
+    billing_desc_crypto_payment:
+      "{{plan}}, срок {{months}} мес., оплачено в {{currency}} в сети {{chain}}",
+    billing_desc_crypto_credit:
+      "{{plan}}, срок {{months}} мес., зачислено в {{currency}} в сети {{chain}}",
+    billing_desc_crypto_prepaid:
+      "{{plan}}, срок {{months}} мес., предоплачено криптовалютой",
+    credit_desc_applied_invoice: "Зачтено в счёт оплаты",
+    credit_desc_applied_storage: "Зачтено в счёт дополнительного хранилища",
+    credit_desc_applied_subscription_checkout:
+      "Зачтено при оформлении подписки",
+    credit_desc_applied_subscription_payment: "Зачтено в счёт оплаты подписки",
+    credit_desc_returned_checkout_not_started:
+      "Возвращено, так как оформление не удалось начать",
+    credit_desc_returned_checkout_incomplete:
+      "Возвращено, так как оформление не было завершено",
+    credit_desc_returned_payment_failed:
+      "Возвращено, так как отложенный платёж не прошёл",
+    credit_desc_reversed_invoice_voided:
+      "Отменено, так как счёт был аннулирован",
+    credit_desc_reversed_refunded:
+      "Отменено, так как покупка была возвращена или оспорена",
+    credit_desc_referral_commission: "Реферальная комиссия за подписку друга",
+    credit_desc_reversal_crypto_overpayment:
+      "Отмена бонуса за переплату в криптовалюте",
+    credit_desc_reversal_prepaid_residual:
+      "Отмена бонуса за смену предоплаченного плана",
+    credit_desc_unused_prepaid:
+      "Неиспользованное оплаченное время с прошлого плана",
+    credit_desc_purchased: "Куплено бонусов на {{amount}}",
+    credit_desc_referral_reversed: "Реферальная комиссия отменена: {{reason}}",
+    credit_desc_install_bonus: "Бонус за установку приложения для компьютера",
+    credit_desc_crypto_overpayment:
+      "Бонус за переплату в {{currency}} в сети {{chain}}",
+    storage_limit_exceeded: "Хранилище заполнено.",
+    storage_limit_description:
+      "Поступление новых писем приостановлено до освобождения места. Удаление части писем или повышение тарифа возвращает их поток. Существующая почта в безопасности.",
+    cancel_subscription: "Отменить подписку",
+    cancel_subscription_description:
+      "Ваша подписка останется активной до конца текущего расчётного периода. После этого вы будете переведены на бесплатный тариф.",
+    keep_plan: "Оставить тариф",
+    cancelling: "Отмена...",
+    continue_to_checkout: "Перейти к оплате",
+    redirect_payment_description:
+      "Вы будете перенаправлены к нашему безопасному платёжному провайдеру для завершения покупки.",
+    plan_not_available:
+      "Этот тариф сейчас недоступен для покупки. Другой тариф или возвращение позже обычно подходит.",
+    billing_unavailable:
+      "Платежи временно недоступны. Повторите попытку через несколько минут.",
+    checkout_rate_limited:
+      "Слишком много попыток. Подождите минуту и повторите.",
+    checkout_already_active:
+      "У вас уже есть активная подписка. Обновите страницу, чтобы увидеть её.",
+    checkout_session_mismatch:
+      "Ваш сеанс начался в другой сети или в другом браузере. Выйдите, войдите снова и повторите попытку.",
+    checkout_family_group_member:
+      "Вы уже состоите в семейной группе. Выйдите из неё, прежде чем создавать новую.",
+    checkout_family_plan_active:
+      "Ваш семейный тариф уже активен. Обновите страницу, чтобы увидеть его.",
+    checkout_crypto_open_invoice_limit:
+      "У вас слишком много открытых криптосчетов. Завершите или отмените один из них и повторите попытку.",
+    checkout_crypto_active_card:
+      "Отмените подписку с оплатой картой, прежде чем платить криптовалютой.",
+    checkout_unpaid_subscription:
+      "Последний счёт не оплачен. Оплатите его в разделе Настройки, Оплата, и повторите попытку.",
+    checkout_pending_cancellation:
+      "Ваша подписка помечена на отмену. Включите продление снова, прежде чем менять тариф.",
+    checkout_duplicate_subscription:
+      "У вас уже есть эта подписка. Обновите страницу, чтобы увидеть её.",
+    checkout_provider_unreachable:
+      "Наш платёжный провайдер не отвечает. Подождите минуту и повторите попытку. Списаний не было.",
+    checkout_sca_required:
+      "Ваш банк должен подтвердить этот платёж. Следуйте указаниям банка и повторите попытку.",
+    checkout_card_declined:
+      "Банк отклонил карту. Используйте другую карту или обратитесь в банк.",
+    checkout_collection_failed:
+      "Не удалось списать платёж. Обновите способ оплаты в разделе Настройки, Оплата, и повторите попытку.",
+    failed_checkout:
+      "Сейчас не удалось открыть оформление заказа. Попробуйте снова. Ваша оплата не изменилась.",
+    checkout_welcome: "Добро пожаловать в Aster! Ваша подписка активна.",
+    crypto_pay_button: "Оплатить криптовалютой",
+    crypto_summary_plan: "Тариф",
+    crypto_summary_addon: "Дополнение",
+    crypto_summary_length: "Срок",
+    crypto_modal_title: "Оплата криптовалютой",
+    crypto_term_1mo: "1 месяц",
+    crypto_term_3mo: "3 месяца",
+    crypto_term_6mo: "6 месяцев",
+    crypto_term_12mo: "1 год",
+    crypto_term_24mo: "2 года",
+    crypto_modal_price: "{{amount}}",
+    crypto_modal_confirm: "Перейти к оплате",
+    crypto_price_unavailable:
+      "Оплата криптовалютой недоступна для этого тарифа. Обратитесь в службу поддержки.",
+    crypto_charged_in_usd: "Списание в долларах США.",
+    crypto_rate_notice:
+      "Когда вы выбираете монету, мы фиксируем курс и показываем точную сумму к отправке. Курс держится 60 минут во всех сетях. Ничего не списывается, пока вы сами не отправите платёж.",
+    crypto_exchange_warning:
+      "Платите из кошелька, которым управляете вы. Если вы отправите средства с биржи или обменного сервиса, платёж придёт с адреса, который вам не принадлежит, и обработчик не сможет сопоставить его с вашим заказом. Завершите платёж в течение времени, указанного на странице оплаты.",
+    crypto_energy_toggle: "Энергопотребление этих сетей",
+    crypto_energy_btc:
+      "Биткойн: примерно от 700 до 1400 кВт·ч на транзакцию. Источник: Cambridge Bitcoin Electricity Consumption Index, 2026.",
+    crypto_energy_eth:
+      "Ethereum: примерно от 0,01 до 0,05 кВт·ч на транзакцию, а сети, которые рассчитываются в нём, например Base, расходуют ещё меньше. Источник: Ethereum Foundation со ссылкой на CCRI, 2026.",
+    crypto_energy_l2:
+      "Сети, которые объединяют транзакции и рассчитываются пакетом в Ethereum, например Base, потребляют заметно меньше, чем одна транзакция в основной сети Ethereum. У нас нет первичного источника, за который мы бы поручились, поэтому конкретную цифру мы не публикуем.",
+    crypto_energy_xmr:
+      "Monero: proof-of-work, майнится на процессорах общего назначения. Мы не нашли актуальной цифры, за которую бы поручились, поэтому её не публикуем.",
+    crypto_energy_caveat:
+      "Это оценки сторонних источников, а не наши измерения, и показатели на транзакцию оспариваются. Мы не делаем экологических заявлений ни об одном способе оплаты.",
+    crypto_native_continue: "Продолжить",
+    crypto_native_choose_method: "Выберите способ оплаты",
+    crypto_native_loading_coins: "Загрузка способов оплаты...",
+    crypto_native_on_chain: "в сети {{chain}}",
+    crypto_native_recommended: "Рекомендуется",
+    crypto_native_resume_selected: "Выбрано",
+    crypto_native_status_underpaid: "Оплачено частично",
+    crypto_native_what_happens: "Ход оплаты",
+    crypto_native_stripe_option: "Оплатить стейблкоином",
+    crypto_native_stripe_desc:
+      "USDC и другие стейблкоины через нашего платёжного провайдера",
+    crypto_native_too_many_open:
+      "Слишком много незавершённых криптосчетов. Сначала завершите или отмените один.",
+    crypto_native_daily_limit:
+      "Сегодня создано слишком много криптосчетов. Попробуйте позже.",
+    crypto_native_invoice_title: "Оплата в {{coin}}",
+    crypto_native_awaiting_body:
+      "Отправьте точную сумму на адрес ниже. Страница обновится автоматически.",
+    crypto_native_received_title: "Платёж получен",
+    crypto_native_received_body:
+      "Полная сумма получена и обрабатывается. Отправлять что-либо ещё не нужно.",
+    crypto_native_send_exactly: "Отправьте ровно",
+    crypto_native_send_remaining: "Отправьте оставшуюся сумму",
+    crypto_native_to_address: "На этот адрес",
+    crypto_native_open_wallet: "Открыть в кошельке",
+    crypto_native_status_processing: "Обрабатывается",
+    crypto_native_hint_processing:
+      "Этот платёж обрабатывается. Страница обновляется сама, от вас ничего не требуется.",
+    crypto_native_copy_invoice_ref: "Скопировать номер счёта",
+    crypto_native_no_wallet_handler:
+      "Приложение кошелька не открылось. Скопируйте адрес и вставьте его в свой кошелёк.",
+    crypto_native_copied: "Скопировано в буфер обмена",
+    crypto_native_network_warning:
+      "Отправляйте только {{coin}} в сети {{chain}}. Отправка любого другого актива или использование другой сети приведёт к потере средств.",
+    crypto_native_usd_value_label: "Сумма к оплате",
+    crypto_native_usd_total_label: "Итого по счёту",
+    crypto_native_rate_locked:
+      "Ваш курс зафиксирован до истечения срока этого счёта.",
+    crypto_native_rate_label: "Обменный курс",
+    crypto_native_last_checked_label: "Последняя проверка",
+    crypto_native_rate_value: "Применённый курс: 1 {{coin}} = {{rate}}",
+    crypto_native_commit_notice:
+      "Выберите монету, чтобы зафиксировать курс. Платёж вы затем отправляете сами из своего кошелька.",
+    crypto_native_expires_in: "Истекает через {{time}}",
+    crypto_native_status_awaiting: "Ожидание платежа",
+    crypto_native_status_detected: "Платёж обнаружен",
+    crypto_native_status_confirming: "Подтверждение ({{current}}/{{required}})",
+    crypto_native_status_confirming_short: "Подтверждение",
+    crypto_native_status_credited: "Платёж получен",
+    crypto_native_underpaid_body:
+      "Мы получили {{received}} из {{expected}} {{coin}}. Отправьте оставшиеся {{remaining}} {{coin}} на тот же адрес, чтобы завершить оплату счёта.",
+    crypto_native_manual_review: "На проверке",
+    crypto_native_manual_review_body:
+      "Ваш платёж требует быстрой ручной проверки. Мы пополним ваш счёт в ближайшее время.",
+    crypto_native_transaction: "Транзакция",
+    crypto_native_refund_notice:
+      "Если вы отправите больше нужной суммы, излишек зачисляется на баланс вашего аккаунта Aster в долларах США.",
+    crypto_native_cancel_invoice: "Отменить этот счёт",
+    crypto_native_cancel_failed: "Не удалось отменить этот счёт.",
+    crypto_native_cancel_has_payment:
+      "По этому счёту уже получен платёж, поэтому отменить его больше нельзя.",
+    crypto_native_paid_title: "Всё готово",
+    crypto_native_paid_body: "Ваш тариф активен. Спасибо!",
+    crypto_native_paid_body_addon: "Дополнительное хранилище активно. Спасибо!",
+    crypto_native_go_to_inbox: "Перейти во входящие",
+    crypto_native_view_billing: "Назад к оплате",
+    crypto_native_invoice_cancelled: "Счет отменен",
+    crypto_native_expired_title: "Срок действия этого счёта истёк",
+    crypto_native_expired_body:
+      "Курсы меняются, поэтому окно оплаты закрыто. Начните новый платёж, чтобы продолжить.",
+    crypto_native_cancelled_body:
+      "Этот платёж отменён. Списаний не было. Вы можете начать новый платёж в любой момент.",
+    crypto_native_start_new_payment: "Начать новый платёж",
+    crypto_native_check_now: "Проверить сейчас",
+    crypto_native_checking: "Проверяем",
+    crypto_native_check_no_change:
+      "Мы ещё не видим ваш платёж, но продолжаем следить.",
+    crypto_native_check_updated: "Статус платежа обновлён: {{status}}",
+    crypto_native_check_failed:
+      "Не удалось связаться с сетью. На ваш платёж это не влияет. Повторите попытку через минуту.",
+    crypto_native_last_checked: "Последняя проверка в {{time}}",
+    crypto_native_copy_amount: "Скопировать сумму",
+    crypto_native_copy_address: "Скопировать адрес",
+    crypto_native_verify_address:
+      "Перед отправкой сверьте адрес на экране кошелька с адресом, показанным здесь. Для вашего заказа отслеживается только этот адрес.",
+    crypto_native_fee_headroom:
+      "Если ваш кошелёк вычитает комиссию сети из введённой суммы, добавьте немного сверху, чтобы дошла полная сумма.",
+    crypto_native_network_only: "Отправляйте только {{coin}} в сети {{chain}}",
+    crypto_native_tip_unrecoverable:
+      "Средства, отправленные через другую сеть, нельзя вернуть.",
+    crypto_native_tip_check_address:
+      "Перед отправкой проверьте адрес в кошельке.",
+    crypto_native_tip_fee:
+      "Если кошелёк вычитает комиссию из суммы, отправьте немного больше.",
+    crypto_native_expired_do_not_send:
+      "Не отправляйте средства на адрес из этого счёта. Средства, отправленные сейчас, потребуют ручной проверки перед зачислением.",
+    crypto_native_not_found: "Не удалось найти этот счёт",
+    crypto_native_unavailable: "Не удалось загрузить платёж",
+    crypto_native_unavailable_body:
+      "Не удалось связаться с сервером. Проверьте подключение и попробуйте снова. На ваш платёж это не повлияло.",
+    crypto_native_pending_banner: "У вас есть незавершённый криптоплатёж",
+    crypto_native_pending_banner_action: "Продолжить платёж",
+    crypto_native_pending_banner_multi:
+      "У вас {{count}} незавершённых криптоплатежей",
+    crypto_native_back_hint:
+      "Этот счёт ещё активен. Вы можете вернуться к нему в разделе оплаты в любое время.",
+    crypto_native_scan_hint: "Отсканируйте в приложении кошелька",
+    crypto_native_scan_hint_address_only:
+      "Отсканируйте в приложении кошелька, затем введите {{amount}} вручную",
+    crypto_native_network_label: "Сеть",
+    crypto_native_confirmations_label: "Подтверждения",
+    crypto_native_confirmations_value: "{{current}} из {{required}}",
+    crypto_native_received_label: "Получено на данный момент",
+    crypto_native_invoice_ref_label: "Счёт",
+    crypto_native_paying_with_label: "Оплата в",
+    crypto_native_cancel_confirm_title: "Отменить этот счёт?",
+    crypto_native_cancel_confirm_body:
+      "Адрес платежа перестанет отслеживаться. Не отправляйте на него средства после отмены. Вы можете начать новый платёж в любое время.",
+    crypto_native_hint_awaiting:
+      "Мы автоматически проверяем сеть на наличие вашей транзакции.",
+    crypto_native_hint_detected:
+      "Ваша транзакция попала в сеть и ожидает включения в блок.",
+    crypto_native_hint_confirming:
+      "Ожидаем подтверждений сети. План активируется, как только они завершатся.",
+    crypto_native_hint_confirming_addon:
+      "Ожидаем подтверждения сети. Дополнительное хранилище активируется после их завершения.",
+    crypto_native_hint_credited: "Подтверждено. Ваш план активен.",
+    crypto_native_hint_credited_addon:
+      "Подтверждено. Дополнительное хранилище активно.",
+    crypto_native_time_remaining: "Оставшееся время",
+    crypto_native_expiring_soon:
+      "Осталось менее 5 минут. Если это окно закроется до поступления платежа, вы можете начать новый по текущему курсу.",
+    crypto_native_hint_underpaid:
+      "Отправьте оставшуюся сумму, указанную выше, на тот же адрес, чтобы завершить этот платёж.",
+    crypto_native_hint_manual_review:
+      "Наша команда проверяет этот платёж. От вас больше ничего не требуется.",
+    crypto_native_connection_lost:
+      "Соединение потеряно. Выполняется автоматическое переподключение.",
+    crypto_native_coins_unavailable:
+      "Не удалось загрузить способы оплаты криптовалютой.",
+    crypto_native_copy_tx_hash: "Скопировать хеш транзакции",
+    crypto_native_expiry_progress:
+      "Время до истечения срока действия этого счёта",
+    crypto_native_confirmations_progress: "Подтверждения сети",
+    crypto_paid_until: "Оплачено до {{date}} (крипто)",
+    crypto_no_renew_notice: "Крипто-покупки не продлеваются автоматически.",
+    special_offer_crypto_one_payment:
+      "Скидка {{percent}}% действует только для этого платежа. Последующие оплаты криптовалютой проходят по обычной цене. Чтобы получить скидку на целый год, выберите 12 месяцев.",
+    crypto_renew_link: "Продлить криптовалютой",
+    crypto_success_toast: "Крипто-платёж получен. Ваш тарифный план активен.",
+    crypto_cancelled_toast: "Крипто-платёж отменён.",
+    failed_billing_portal:
+      "Не удалось открыть портал оплаты. Попробуйте снова. Ваш тариф не изменился.",
+    subscription_cancelled:
+      "Подписка будет отменена в конце расчётного периода",
+    failed_cancel_subscription:
+      "Отмена не прошла. Попробуйте снова. Ваш тариф по-прежнему активен.",
+    subscription_reactivated: "Подписка повторно активирована",
+    failed_reactivate: "Не удалось возобновить тариф. Попробуйте снова.",
+    payment_failed_warning:
+      "Последнее списание со способа оплаты не прошло. Обновление данных в Настройках, Оплата сохраняет тариф активным. Почта при этом не затрагивается.",
+    grace_period_remaining:
+      "На обновление способа оплаты остаётся {{days}} дн., после чего тариф переходит на Free.",
+    update_payment_method: "Обновить способ оплаты",
+    switch_to_yearly: "Переключиться на годовую",
+    switch_to_monthly: "Переключиться на месячную",
+    switch_billing_confirm: "Переключить период оплаты",
+    switch_billing_description:
+      "Период оплаты будет переключён немедленно. Пропорциональный кредит или доплата будут применены к следующему счёту.",
+    switch_billing_savings:
+      "Переход на годовую оплату экономит вам {{amount}} в год.",
+    switch_billing_loss:
+      "Переход на ежемесячную оплату обойдётся дополнительно {{amount}} в год.",
+    billing_switched: "Период оплаты успешно переключён",
+    failed_switch_billing:
+      "Период оплаты не изменился. Попробуйте снова. Текущий период по-прежнему действует.",
+    plan_change_confirm_title: "Подтвердить смену тарифа",
+    plan_change_confirm_description:
+      "Переход на {{plan}}. Оставшееся время текущего тарифа будет зачтено в новый план.",
+    plan_change_credit: "Кредит с текущего тарифа",
+    plan_change_due_today: "К оплате сегодня",
+    plan_change_preview_failed:
+      "Не удалось загрузить расчет стоимости. Попробуйте еще раз.",
+    plan_change_confirm_button: "Подтвердить и оплатить",
+    plan_change_confirming: "Обработка...",
+    promo_error_invalid:
+      "Этот промокод недействителен. Проверьте код и повторите попытку.",
+    promo_error_expired:
+      "Срок действия этого промокода истек, или он больше недоступен.",
+    promo_error_not_for_plan: "Этот промокод не действует для этого тарифа.",
+    promo_error_not_for_plan_change:
+      "Этот промокод нельзя использовать при смене тарифа.",
+    promo_error_discount_active:
+      "К вашей подписке уже применена скидка, поэтому добавить другой промокод нельзя.",
+    promo_error_same_plan:
+      "У вас уже этот тариф. Промокоды действуют при переходе на другой тариф.",
+    promo_error_not_upgrade:
+      "Промокоды действуют при переходе на более высокий тариф.",
+    promo_error_card_only: "Этот промокод действует только при оплате картой.",
+    promo_error_with_credits:
+      "Нельзя использовать промокод и средства на счёте в одном платеже.",
+    promo_error_not_for_addon: "Промокоды нельзя применять к дополнениям.",
+    promo_error_generic:
+      "Не удалось проверить промокод. Повторите попытку чуть позже.",
+    plan_change_discount_amount: "Скидка {{amount}}",
+    plan_change_discount_once: "{{discount}} на этот платеж",
+    plan_change_discount_forever: "{{discount}} на каждый платеж",
+    plan_change_discount_months: "{{discount}} на {{count}} мес.",
+    plan_change_discount_months_one: "{{discount}} на {{count}} месяц",
+    plan_change_discount_months_other: "{{discount}} на {{count}} мес.",
+    plan_change_discount_label: "Промокод {{code}}",
+    plan_change_price_before_discount: "Цена без скидки",
+    plan_change_promo_applied:
+      "Промокод {{code}} применен. Сегодня вы экономите {{amount}}.",
+    plan_change_promo_remove: "Удалить",
     family_plan_title: "Семейный план",
     family_plan_subtitle: "Управляйте участниками семейной группы и хранилищем",
     family_members: "Участники",
@@ -2723,6 +4153,32 @@ export const ru = {
     family_invite_revoke: "Отозвать",
     family_invite_wrong_recipient:
       "Это приглашение отправлено на другой адрес. Попросите отправителя поделиться ссылкой напрямую.",
+    family_join_inviter: "{{ name }} пригласил(а) вас",
+    family_join_shared_storage: "общее хранилище",
+    family_join_storage_suffix: "{{ size }} хранилища",
+    family_join_benefits_heading: "Что вы получаете",
+    family_join_benefit_private_inbox: "Ваш личный зашифрованный почтовый ящик",
+    family_join_benefit_separate: "Отдельно от других членов семьи",
+    family_join_benefit_e2e: "Сквозное шифрование почты",
+    family_join_benefit_no_tracking: "Без рекламы и отслеживания",
+    family_join_2fa_title: "Требование безопасности",
+    family_join_2fa_body:
+      "Эта семья требует двухфакторной аутентификации. После присоединения вам нужно будет включить 2FA.",
+    family_join_accept: "Принять и присоединиться",
+    family_join_joining: "Присоединение...",
+    family_join_success_title: "Вы в деле!",
+    family_join_success_body:
+      "Вы присоединились к семейному плану с {{ size }} хранилища.",
+    family_join_redirecting: "Перенаправление в почтовый ящик...",
+    family_join_invalid_title: "Недействительное приглашение",
+    family_join_invalid_link: "Недействительная ссылка-приглашение.",
+    family_join_failed:
+      "Не удалось добавить вас в эту семью. Возможно, срок действия приглашения истёк или оно уже использовано.",
+    family_join_sign_in_cta: "Войти в Aster",
+    family_join_terms_prefix: "Присоединяясь, вы соглашаетесь с нашими",
+    family_join_terms_link: "Условиями обслуживания",
+    family_join_terms_and: "и",
+    family_join_privacy_link: "Политикой конфиденциальности",
     family_member_owner: "Владелец",
     family_member_member: "Участник",
     family_member_grace: "Льготный период",
@@ -2778,32 +4234,6 @@ export const ru = {
       "Возможно, срок её действия истёк, либо ссылка неверна. Вы всё равно можете создать бесплатный аккаунт Aster Mail.",
     invite_not_found_cta_register: "Создать аккаунт",
     invite_not_found_cta_sign_in: "Войти",
-    family_join_inviter: "{{ name }} пригласил(а) вас",
-    family_join_shared_storage: "общее хранилище",
-    family_join_storage_suffix: "{{ size }} хранилища",
-    family_join_benefits_heading: "Что вы получаете",
-    family_join_benefit_private_inbox: "Ваш личный зашифрованный почтовый ящик",
-    family_join_benefit_separate: "Отдельно от других членов семьи",
-    family_join_benefit_e2e: "Сквозное шифрование почты",
-    family_join_benefit_no_tracking: "Без рекламы и отслеживания",
-    family_join_2fa_title: "Требование безопасности",
-    family_join_2fa_body:
-      "Эта семья требует двухфакторной аутентификации. После присоединения вам нужно будет включить 2FA.",
-    family_join_accept: "Принять и присоединиться",
-    family_join_joining: "Присоединение...",
-    family_join_success_title: "Вы в деле!",
-    family_join_success_body:
-      "Вы присоединились к семейному плану с {{ size }} хранилища.",
-    family_join_redirecting: "Перенаправление в почтовый ящик...",
-    family_join_invalid_title: "Недействительное приглашение",
-    family_join_invalid_link: "Недействительная ссылка-приглашение.",
-    family_join_failed:
-      "Не удалось добавить вас в эту семью. Возможно, срок действия приглашения истёк или оно уже использовано.",
-    family_join_sign_in_cta: "Войти в Aster",
-    family_join_terms_prefix: "Присоединяясь, вы соглашаетесь с нашими",
-    family_join_terms_link: "Условиями обслуживания",
-    family_join_terms_and: "и",
-    family_join_privacy_link: "Политикой конфиденциальности",
     family_plan_grace:
       "Этот план находится в льготном периоде и завершится {{date}}.",
     family_storage_edit: "Изменить хранилище",
@@ -2931,525 +4361,69 @@ export const ru = {
     family_retention_saved: "Политика хранения сохранена",
     family_retention_save_failed: "Не удалось сохранить политику хранения",
     family_retention_load_failed: "Не удалось загрузить настройки хранения",
-    family_per_member: "На участника",
-    family_seat_upgrade_msg:
-      "Использованы все места ({{count}}). Перейдите на семейный план для размещения до 6 участников.",
-    family_billing_section: "Оплата",
-    family_billing_empty: "История платежей пока пуста.",
-    family_billing_view_all: "Показать все платежи",
-    family_setting_up: "Настройка вашего семейного плана...",
-    family_storage_updated: "Хранилище обновлено",
-    family_plan_billing_notice:
-      "Вы используете план {{plan_name}}. Управляйте участниками, хранилищем и настройками на вкладке «Семья».",
-    go_to_family_settings: "Перейти к настройкам семьи",
-    category_advanced_aliases: "Расширенные псевдонимы",
-    feature_extra_alias_domains: "Дополнительные домены алиасов",
-    feature_alias_sender_pinning: "Закрепление отправителей",
-    feature_per_alias_rules:
-      "Правила для псевдонимов (блокировка и фильтрация)",
-    feature_alias_stats_restore: "Статистика и восстановление псевдонимов",
-    feature_soft_delete_restore: "Мягкое удаление и восстановление",
-    feature_alias_directory: "Автосоздание каталогов",
-    feature_instant_alias_delete: "Мгновенное удаление псевдонимов",
-    feature_reverse_alias: "Ответ от псевдонима",
-    first_addon_discount_applied:
-      "Первые {{months}} месяцев со скидкой {{percent}}%",
-    first_addon_discount_applied_singular:
-      "Первый месяц со скидкой {{percent}}%",
-    credits_will_be_applied:
-      "{{amount}} в виде кредитов будет применено при оформлении",
-    minimize_sidebar: "Свернуть боковую панель",
-    minimize_sidebar_description:
-      "Свернуть боковую панель до значков для экономии места",
-    create_alias_display_name_label: "Отображаемое имя (необязательно)",
-    create_alias_display_name_placeholder: "Показывается как имя отправителя",
-    create_alias_note_label: "Заметка (необязательно)",
-    create_alias_note_placeholder: "Видно только вам",
-    alias_availability_on_save: "Доступность проверяется при сохранении.",
-    alias_decrypt_failed_title: "Не удалось расшифровать этот псевдоним",
-    alias_decrypt_failed_hint:
-      "Его данные недоступны на этом устройстве. Обычно помогает повторный вход или восстановление ключей.",
-    alias_orphaned_title: "Этот псевдоним по-прежнему получает почту",
-    alias_orphaned_hint:
-      "Его название зашифровано вашим прежним паролем, поэтому это устройство не может его прочитать. Если вы помните адрес, название можно восстановить. Письма на этот адрес по-прежнему приходят, а полный адрес виден в заголовке каждого доставленного сообщения.",
-    alias_restore_action: "Восстановить псевдоним",
-    alias_restore_prompt:
-      "Введите адрес. Aster сверит его с этим псевдонимом, прежде чем восстановить название.",
-    alias_restore_placeholder: "Адрес",
-    alias_restore_confirm: "Восстановить",
-    alias_restore_mismatch:
-      "Этот адрес не совпадает с псевдонимом. Проверьте заголовок доставленного сообщения.",
-    alias_restore_failed: "Попробуйте снова.",
-    recently_deleted_load_failed:
-      "Не удалось загрузить недавно удалённые псевдонимы. Попробуйте снова.",
-    ghost_aliases_info:
-      "Призрачные псевдонимы временны и истекают автоматически. Используйте их для одноразовых регистраций или там, где не нужен постоянный адрес. Они исчезают сами - очистка не требуется.",
-    recently_deleted_aliases_title: "Недавно удалённые",
-    recently_deleted_aliases_description:
-      "Восстановите удалённый псевдоним. Удалённые псевдонимы хранятся ограниченное время.",
-    recently_deleted_aliases_empty: "Нет недавно удалённых псевдонимов",
-    alias_deleted_at: "Удалён {{ date }}",
-    restore_alias_action: "Восстановить",
-    alias_restored: "Псевдоним восстановлен",
-    failed_restore_alias: "Попробуйте снова.",
-    recently_deleted_empty_trash: "Очистить корзину",
-    delete_alias_permanently_action: "Удалить навсегда",
-    purge_alias_confirm_title: "Удалить псевдоним навсегда?",
-    purge_alias_confirm_message:
-      "Удалить {{ address }} навсегда? Это действие нельзя отменить. Адрес остаётся зарезервированным за вашей учётной записью, поэтому никто другой не сможет его занять.",
-    alias_purged: "Псевдоним удалён навсегда",
-    failed_purge_alias: "Этот псевдоним не был удалён. Повторите попытку.",
-    empty_trash_confirm_title: "Очистить недавно удалённые?",
-    empty_trash_confirm_message:
-      "Удалить навсегда все {{ count }} псевдонимов в разделе «Недавно удалённые»? Это действие нельзя отменить. Адреса остаются зарезервированными за вашей учётной записью, поэтому никто другой не сможет их занять.",
-    empty_trash_confirm_message_one:
-      "Удалить навсегда {{ count }} псевдоним в разделе «Недавно удалённые»? Это действие нельзя отменить. Адрес остаётся зарезервированным за вашей учётной записью, поэтому никто другой не сможет его занять.",
-    empty_trash_confirm_message_few:
-      "Удалить навсегда все {{ count }} псевдонима в разделе «Недавно удалённые»? Это действие нельзя отменить. Адреса остаются зарезервированными за вашей учётной записью, поэтому никто другой не сможет их занять.",
-    trash_emptied: "Недавно удалённые очищены",
-    failed_empty_trash:
-      "Не удалось очистить «Недавно удалённые». Повторите попытку.",
-    recently_deleted_directories_title: "Недавно удалённые",
-    recently_deleted_directories_description:
-      "Восстановите удалённый каталог. Удалённые каталоги не принимают новую почту, пока не будут восстановлены.",
-    directory_restored: "Каталог восстановлен",
-    failed_restore_directory: "Этот каталог не восстановлен. Попробуйте снова.",
-    purge_directory_confirm_title: "Удалить каталог навсегда?",
-    purge_directory_confirm_message:
-      "Удалить {{ key }}@{{ domain }} навсегда? Это действие нельзя отменить. Каталог останется закреплён за вашей учётной записью, и никто другой не сможет его занять.",
-    directory_purged: "Каталог удалён навсегда",
-    failed_purge_directory: "Каталог не был удалён. Повторите попытку.",
-    empty_directory_trash_confirm_message:
-      "Удалить навсегда все каталоги ({{ count }}) из «Недавно удалённых»? Это действие нельзя отменить. Каталоги останутся закреплены за вашей учётной записью, и никто другой не сможет их занять.",
-    empty_directory_trash_confirm_message_one:
-      "Удалить навсегда каталог ({{ count }}) из «Недавно удалённых»? Это действие нельзя отменить. Каталог останется закреплён за вашей учётной записью, и никто другой не сможет его занять.",
-    alias_stats_title: "Статистика",
-    alias_stats_received: "Получено: {{ count }}",
-    alias_stats_forwarded: "Переслано: {{ count }}",
-    alias_stats_blocked: "Заблокировано: {{ count }}",
-    alias_stats_replied: "Отвечено: {{ count }}",
-    alias_stats_created: "Создан {{ date }}",
-    alias_generate_random: "Сгенерировать случайный псевдоним",
-    alias_pin: "Закрепить псевдоним",
-    alias_unpin: "Открепить псевдоним",
-    alias_pinned_toast: "Псевдоним закреплён",
-    alias_unpinned_toast: "Псевдоним откреплён",
-    alias_advanced: "Дополнительно",
-    alias_advanced_hide: "Скрыть дополнительные",
-    alias_advanced_show: "Дополнительные настройки",
-    alias_details_title: "Подробности",
-    alias_display_name_label: "Отображаемое имя",
-    alias_note_label: "Заметка",
-    alias_details_description:
-      "Назовите этот псевдоним и отметьте, где он нужен.",
-    alias_display_name_desc:
-      "Показывается как имя отправителя, когда вы пишете с этого псевдонима.",
-    alias_note_desc: "Личная заметка о назначении этого псевдонима.",
-    alias_websites_desc: "Сайты, где вы регистрировались с этим псевдонимом.",
-    alias_stats_description: "Сколько почты обработал этот псевдоним.",
-    alias_usage_used_of: "Использовано {{ used }} из {{ max }} псевдонимов",
-    alias_usage_unlock: "Снять ограничение",
-    alias_usage_nudge:
-      "В платные планы входят безлимитные псевдонимы, свои домены, правила псевдонимов и закрепление отправителей.",
-    alias_sender_pin_mode_label: "Режим",
-    alias_feature_locked_stats:
-      "Перейдите на платный план, чтобы видеть активность этого псевдонима.",
-    alias_feature_locked_delivery_log:
-      "Перейдите на платный план, чтобы видеть заблокированные письма.",
-    alias_paid_badge: "Платно",
-    alias_field_display_name_label: "Отображаемое имя",
-    alias_field_note_label: "Заметка",
-    alias_field_websites_label: "Веб-сайты",
-    alias_sender_pinning_title: "Закрепление отправителей",
-    alias_sender_pinning_info:
-      "Решите, кто может отправлять письма на этот псевдоним. «Выкл.» - проходят все. «Закрепить за первым отправителем» - привязка к тому, кто напишет первым, удобно для разовых регистраций. «Белый список» - связаться смогут только добавленные вами.",
-    alias_sender_pinning_description:
-      "Управляйте тем, какие отправители могут достичь этого псевдонима.",
-    alias_sender_pin_mode_off: "Выкл.",
-    alias_sender_pin_mode_off_hint: "Принимать почту от кого угодно.",
-    alias_sender_pin_mode_lock_first: "Закрепить за первым отправителем",
-    alias_sender_pin_mode_lock_first_hint:
-      "После этого принимается только первый отправитель, написавший на этот псевдоним.",
-    alias_sender_pin_mode_allowlist: "Белый список",
-    alias_sender_pin_mode_allowlist_hint:
-      "Принимаются только добавленные вами ниже отправители.",
-    alias_sender_add: "Добавить отправителя",
-    alias_sender_email_placeholder: "sender@example.com",
-    alias_sender_list_empty: "Закреплённых отправителей пока нет.",
-    alias_sender_unknown: "Закреплённый отправитель",
-    alias_sender_added: "Отправитель добавлен",
-    alias_sender_removed: "Отправитель удалён",
-    alias_sender_add_failed:
-      "Этот отправитель не был добавлен. Попробуйте снова.",
-    alias_sender_invalid: "Введите корректный адрес эл. почты.",
-    alias_pin_mode_updated: "Закрепление отправителей обновлено",
-    alias_toggle_failed:
-      "Не удалось обновить псевдоним. Пожалуйста, попробуйте снова.",
-    alias_enabled_toast: "Псевдоним включён",
-    alias_disabled_toast: "Псевдоним отключён",
-    alias_delete_failed:
-      "Не удалось удалить псевдоним. Пожалуйста, попробуйте снова.",
-    domain_address_delete_failed:
-      "Не удалось удалить адрес. Пожалуйста, попробуйте снова.",
-    domain_delete_failed:
-      "Не удалось удалить домен. Пожалуйста, попробуйте снова.",
-    aliases_load_failed:
-      "Не удалось загрузить ваши псевдонимы. Пожалуйста, попробуйте снова.",
-    alias_rules_title: "Правила",
-    alias_rules_info:
-      "Автоматически обрабатывайте почту до её попадания во входящие. Блокируйте письма от отправителя, перемещайте их в корзину или помечайте меткой - всё на основе того, кто отправил и что указано в теме.",
-    alias_rules_description:
-      "Выполнять действия над входящей почтой, соответствующей вашим условиям.",
-    alias_rules_empty: "Правил пока нет.",
-    alias_rule_add: "Добавить правило",
-    alias_rule_save: "Сохранить правило",
-    alias_rule_added: "Правило добавлено",
-    alias_rule_removed: "Правило удалено",
-    alias_rule_updated: "Правило обновлено",
-    alias_rule_save_failed: "Это правило не было сохранено. Попробуйте снова.",
-    alias_rule_when: "Когда",
-    alias_rule_then: "Тогда",
-    alias_rule_add_condition: "Добавить условие",
-    alias_rule_field_all: "Любое поле",
-    alias_rule_field_from: "От кого",
-    alias_rule_field_to: "Кому",
-    alias_rule_field_subject: "Тема",
-    alias_rule_op_contains: "содержит",
-    alias_rule_op_equals: "равно",
-    alias_rule_op_starts_with: "начинается с",
-    alias_rule_op_ends_with: "заканчивается на",
-    alias_rule_op_matches_regex: "соответствует регулярному выражению",
-    alias_rule_value_placeholder: "значение",
-    alias_rule_action_block: "Заблокировать",
-    alias_rule_action_to_trash: "Переместить в корзину",
-    alias_rule_action_label: "Применить метку",
-    alias_rule_action_banner: "Показать баннер",
-    alias_rule_action_subject_mask: "Маскировать тему",
-    alias_rule_action_auto_reply: "Автоответ",
-    alias_rule_action_label_placeholder: "метка",
-    alias_rule_action_banner_placeholder: "текст баннера",
-    alias_rule_action_subject_mask_placeholder: "заменяющая тема",
-    alias_rule_action_auto_reply_placeholder: "сообщение автоответа",
-    alias_rule_needs_action: "Выберите хотя бы одно действие.",
-    alias_contacts_title: "Обратные контакты",
-    alias_contacts_info:
-      "Добавьте кого-либо сюда, если хотите писать ему с этого псевдонима. Он будет видеть ваш псевдоним как отправителя, и ваш настоящий адрес останется скрытым. Отдельных контактов можно блокировать, не затрагивая остальных.",
-    alias_contacts_description:
-      "Отслеживайте отправителей через обратный псевдоним для каждого контакта и блокируйте их по отдельности.",
-    alias_contacts_empty: "Контактов пока нет.",
-    alias_contact_add: "Добавить контакт",
-    alias_contact_email_placeholder: "contact@example.com",
-    alias_contact_unknown: "Контакт",
-    alias_contact_added: "Контакт добавлен",
-    alias_contact_removed: "Контакт удалён",
-    alias_contact_add_failed: "Этот контакт не был добавлен. Попробуйте снова.",
-    alias_contact_block: "Заблокировать",
-    alias_contact_unblock: "Разблокировать",
-    alias_contact_blocked: "Заблокирован",
-    alias_delivery_log_title: "Журнал заблокированной почты",
-    alias_delivery_log_info:
-      "Письма, заблокированные до попадания во входящие. Журнал хранится 30 дней.",
-    alias_delivery_log_empty: "Нет заблокированных писем за последние 30 дней.",
-    alias_delivery_log_reason_sender_pin: "Заблокировано фильтром отправителей",
-    alias_delivery_log_reason_alias_rule: "Отклонено правилом",
-    alias_delivery_log_reason_alias_disabled: "Псевдоним был отключён",
-    alias_delivery_log_reason_unknown: "Заблокировано",
-    alias_delivery_title: "Доставка",
-    alias_delivery_folder: "Доставлять в",
-    alias_delivery_folder_desc:
-      "Письма на этот псевдоним попадают в выбранную вами папку. По умолчанию - «Входящие».",
-    alias_delivery_folder_info:
-      "Почта попадает сразу в выбранную папку без правил. Подходящее правило все равно имеет приоритет.",
-    alias_delivery_folder_error: "Попробуйте снова.",
-    alias_delivery_folder_missing: "Удаленная папка",
-    alias_delivery_label: "Метка",
-    alias_delivery_label_desc:
-      "Назначать метку каждому письму, приходящему на этот алиас.",
-    alias_delivery_label_info:
-      "Письма на этот алиас помечаются автоматически, правило не нужно. Метка добавляется независимо от папки доставки.",
-    alias_delivery_label_none: "Без метки",
-    alias_delivery_label_missing: "Удалённая метка",
-    alias_apply_existing: "Применить к имеющейся почте",
-    alias_apply_existing_desc:
-      "Переместите письма, которые этот алиас уже получил, в выбранную папку и присвойте им выбранную метку.",
-    alias_apply_existing_info:
-      "Папка доставки и метка, указанные выше, будут применены к письмам, которые уже есть в вашем аккаунте. Операция выполняется в фоне, правила почты повторно не применяются.",
-    alias_apply_existing_action: "Применить",
-    alias_apply_existing_cancel: "Остановить",
-    alias_apply_existing_started:
-      "Настройки доставки применяются к имеющейся почте. Операция выполняется в фоне.",
-    alias_apply_existing_failed: "Не удалось применить эти настройки.",
-    alias_apply_existing_cancel_failed: "Не удалось остановить эту операцию.",
-    alias_apply_existing_queued: "В очереди...",
-    alias_apply_existing_progress:
-      "Применение: проверено {{scanned}}, обновлено {{applied}}",
-    alias_apply_existing_progress_total:
-      "Применение: проверено {{scanned}} из {{total}}, обновлено {{applied}}",
-    alias_apply_existing_done:
-      "Готово: проверено {{scanned}}, обновлено {{applied}}",
-    alias_apply_existing_canceled: "Остановлено: обновлено {{applied}}",
-    alias_apply_existing_error:
-      "Не удалось применить к имеющейся почте. Повторите попытку.",
-    alias_apply_existing_unavailable:
-      "Письма, которые уже есть в вашем аккаунте, нельзя переместить в спам.",
-    alias_delivery_label_error: "Попробуйте снова.",
-    alias_delivery_rule_note:
-      'Правило "{{ rule }}" уже перемещает почту этого алиаса в {{ target }}.',
-    alias_delivery_rule_conflict:
-      'Правило "{{ rule }}" перемещает почту этого алиаса в {{ rule_target }}, поэтому она не попадёт в {{ target }}.',
-    alias_delivery_label_rule_note:
-      'Правило "{{ rule }}" уже помечает почту этого алиаса меткой {{ target }}.',
-    alias_delivery_label_rule_conflict:
-      'Правило "{{ rule }}" помечает почту этого алиаса меткой {{ rule_target }}, а не {{ target }}.',
-    alias_relay_title: "Доставка",
-    alias_relay_description:
-      "Выберите, как доставляется почта на этот псевдоним.",
-    alias_relay_mode_native: "Встроенный",
-    alias_relay_mode_native_hint:
-      "Почта остаётся в вашем зашифрованном почтовом ящике Aster.",
-    alias_relay_mode_relay: "Ретрансляция",
-    alias_relay_mode_relay_hint:
-      "Пересылать почту на подконтрольный вам внешний адрес.",
-    alias_relay_not_private_warning:
-      "Ретрансляция на внешний адрес НЕ является сквозной приватностью. Провайдер получателя может читать пересылаемую почту.",
-    alias_relay_destinations_title: "Пересылать на",
-    alias_relay_destination_empty: "Адресатов пока нет.",
-    alias_relay_destination_unknown: "Адресат",
-    alias_relay_destination_placeholder: "you@external.com",
-    alias_relay_destination_add: "Добавить адресата",
-    alias_relay_destination_added: "Адресат добавлен",
-    alias_relay_destination_removed: "Адресат удалён",
-    alias_relay_destination_add_failed:
-      "Этот адресат не был добавлен. Попробуйте снова.",
-    alias_relay_pgp_key: "Открытый ключ PGP (необязательно)",
-    alias_relay_pgp_key_placeholder: "-----BEGIN PGP PUBLIC KEY BLOCK-----",
-    alias_relay_strip_trackers: "Удалять трекеры",
-    alias_relay_keep_copy: "Сохранять копию в этом почтовом ящике",
-    alias_relay_mode_updated: "Режим доставки обновлён",
-    alias_directories_title: "Каталоги",
-    alias_directories_info:
-      "Выберите ключевое слово, и почта на anything.keyword@astermail.org автоматически создаст новый псевдоним на лету - без приложения. Отлично подходит для регистраций без необходимости придумывать новый адрес каждый раз.",
-    alias_directories_description:
-      "Почта на anything.<key>@astermail.org автоматически создаёт для вас псевдоним.",
-    alias_directories_empty: "Каталогов пока нет.",
-    alias_directory_key_label: "Ключ каталога",
-    alias_directory_key_placeholder: "shopping",
-    alias_directory_create: "Создать каталог",
-    alias_directory_created: "Каталог создан",
-    alias_directory_available: "Этот каталог доступен.",
-    alias_directory_not_available: "Этот каталог уже занят.",
-    alias_directory_removed: "Каталог удалён",
-    alias_directory_separator_hint:
-      "Перед именем каталога можно поставить точку, косую черту, плюс или знак номера.",
-    alias_bulk_enabled: "Выбранные псевдонимы включены.",
-    alias_bulk_disabled: "Выбранные псевдонимы выключены.",
-    alias_bulk_update_partial_failed:
-      "Не удалось обновить {{count}} из {{total}} псевдонимов.",
-    alias_bulk_update_partial_failed_one:
-      "Не удалось обновить {{count}} из {{total}} псевдонимов.",
-    alias_bulk_delete_partial_failed:
-      "Не удалось удалить {{count}} из {{total}} псевдонимов. Псевдоним можно удалить через 30 дней после создания.",
-    alias_bulk_delete_partial_failed_one:
-      "Не удалось удалить {{count}} из {{total}} псевдонимов. Псевдоним можно удалить через 30 дней после создания.",
-    alias_directory_create_failed:
-      "Этот каталог не был создан. Попробуйте снова.",
-    alias_directory_auto_create: "Автосоздание псевдонимов",
-    alias_directory_pattern_hint:
-      "Отправьте на anything.{{ key }}@{{ domain }}, чтобы создать новый псевдоним.",
-    alias_directory_color: "Цвет",
-    alias_directory_updated: "Каталог обновлён",
-    alias_feature_locked_directories:
-      "Перейдите на другой план, чтобы использовать каталоги псевдонимов.",
-    alias_feature_locked_rules:
-      "Перейдите на другой план, чтобы использовать правила псевдонимов.",
-    alias_feature_locked_relay:
-      "Перейдите на другой план, чтобы использовать внешнюю ретрансляцию.",
-    alias_feature_locked_contacts:
-      "Перейдите на другой план, чтобы использовать контакты обратных псевдонимов.",
-    alias_feature_locked_sender_pinning:
-      "Перейдите на другой план, чтобы использовать закрепление отправителей.",
-    requires_plan: "Требуется {{plan}}",
-    alias_domain_group_extra: "Дополнительные домены",
-    alias_domain_requires_plan:
-      "Этот домен доступен на тарифе {{plan}} и выше.",
-    alias_feature_locked_view_plans: "Посмотреть планы",
-    alias_feature_locked_upgrade_plan: "Улучшить план",
-    alias_feature_locked_upgrade_cta: "Улучшить",
-    feature_requires_upgrade:
-      "Эта функция требует расширенного тарифного плана.",
-    alias_rule_cancel: "Отмена",
-    alias_rule_close: "Закрыть конструктор правил",
-    alias_rule_field_label: "Поле",
-    alias_rule_operator_label: "Условие",
-    alias_rule_value_label: "Значение",
-    alias_rule_new_title: "Новое правило",
-    alias_rule_edit_title: "Изменить правило",
-    alias_rule_save_changes: "Сохранить изменения",
-    alias_rule_needs_condition: "Добавьте хотя бы одно условие.",
-    alias_rule_match_all_emails: "Сопоставить все письма",
-    alias_tab_aliases: "Псевдонимы",
-    alias_tab_domains: "Домены",
-    alias_tab_directories: "Каталоги",
-    alias_tab_ghost: "Призрачные псевдонимы",
-    alias_tab_preferences: "Настройки",
-    alias_search_placeholder: "Поиск псевдонимов...",
-    alias_filter_all: "Все",
-    alias_filter_enabled: "Включённые",
-    alias_filter_disabled: "Отключённые",
-    alias_bulk_edit: "Массовое редактирование",
-    alias_bulk_selected: "Выбрано: {{count}}",
-    alias_bulk_enable: "Включить",
-    alias_bulk_disable: "Отключить",
-    alias_bulk_delete: "Удалить",
-    alias_bulk_select_all: "Выбрать все",
-    alias_format_words: "Слова",
-    alias_format_uuid: "UUID",
-    alias_directory_separator: "Разделитель",
-    alias_export_csv: "Экспорт в CSV",
-    alias_export_title: "Экспорт алиасов",
-    alias_export_description:
-      "Выберите, что включить. Файл создаётся в вашем браузере и никогда не отправляется на наши серверы.",
-    alias_export_format_csv: "CSV (таблица)",
-    alias_export_format_json: "JSON",
-    alias_export_confirm_description: "Проверьте, что вы собираетесь скачать.",
-    alias_export_source_aliases: "Псевдонимы",
-    alias_export_source_domain_addresses: "Адреса собственного домена",
-    alias_export_source_directories: "Каталоги",
-    alias_export_source_ghost: "Ghost-псевдонимы",
-    alias_export_source_count: "Записей: {{count}}",
-    alias_export_source_count_one: "{{count}} запись",
-    alias_export_choose_columns: "Выбрать столбцы (выбрано: {{count}})",
-    alias_export_hide_columns: "Скрыть столбцы",
-    alias_export_format_label: "Формат файла",
-    alias_export_column_address: "Адрес",
-    alias_export_column_display_name: "Отображаемое имя",
-    alias_export_column_note: "Заметка",
-    alias_export_column_websites: "Сайты",
-    alias_export_column_enabled: "Включён",
-    alias_export_column_created_at: "Создан",
-    alias_export_column_directory: "Каталог",
-    alias_export_column_domain: "Домен",
-    alias_export_column_auto_create: "Автосоздание",
-    alias_export_column_color: "Цвет",
-    alias_export_column_expires_at: "Истекает",
-    alias_export_warning_title: "Этот файл не зашифрован",
-    alias_export_warning_body:
-      "Любой, кто его откроет, увидит все псевдонимы, заметки и сайты. Храните его в менеджере паролей или на зашифрованном диске.",
-    alias_export_summary: "{{count}} записи в {{files}}.",
-    alias_export_download: "Скачать",
-    alias_export_incomplete:
-      "Загружено только {{loaded}} из {{total}} псевдонимов. Обновите список псевдонимов и повторите попытку, чтобы резервная копия была полной.",
-    alias_export_undecryptable:
-      "Не удалось расшифровать псевдонимов: {{count}}. Они не включены.",
-    alias_export_undecryptable_one:
-      "Не удалось расшифровать {{count}} псевдоним. Он не включён.",
-    alias_export_undecryptable_ghost:
-      "Не удалось расшифровать ghost-псевдонимов: {{count}}. Они не включены.",
-    alias_export_undecryptable_ghost_one:
-      "Не удалось расшифровать {{count}} ghost-псевдоним. Он не включён.",
-    alias_export_load_failed:
-      "Не удалось загрузить каталоги или ghost-псевдонимы.",
-    alias_export_failed: "Экспорт не выполнен. Ничего не скачано.",
-    alias_import_csv: "Импорт псевдонимов",
-    alias_import_progress: "Импорт {{current}} из {{total}}...",
-    alias_import_done: "Импортировано псевдонимов: {{count}}.",
-    alias_import_done_one: "Импортировано псевдонимов: {{count}}.",
-    alias_import_skipped: "Пропущено: {{skipped}} (неподдерживаемый домен).",
-    alias_import_title: "Импорт псевдонимов",
-    alias_import_drop_hint:
-      "Перетащите сюда CSV, текстовый список или экспорт JSON, либо выберите файл",
-    alias_import_choose_file: "Выбрать файл",
-    alias_import_preview_title: "Предпросмотр",
-    alias_import_will_import: "Будет импортировано",
-    alias_import_already_exists: "Уже существует",
-    alias_import_unsupported_domain: "Неподдерживаемый домен",
-    alias_import_skip_existing: "Пропустить существующие",
-    alias_import_update_existing: "Снова включить, если отключён",
-    alias_import_confirm: "Импортировать {{count}} псевдонимов",
-    alias_import_confirm_one: "Импортировать {{count}} псевдоним",
-    alias_import_confirm_few: "Импортировать {{count}} псевдонима",
-    alias_import_summary_created: "Импортировано: {{count}}",
-    alias_import_summary_re_enabled: "Снова включено: {{count}}",
-    alias_import_summary_skipped: "Уже существовало: {{count}}",
-    alias_import_summary_invalid: "Недействительно: {{count}}",
-    alias_import_summary_unselected: "Не выбрано: {{count}}",
-    alias_import_summary_failed: "Не удалось: {{count}}",
-    alias_import_failed_hint:
-      "Адрес нельзя импортировать, если он уже используется, в том числе в другом аккаунте Aster Mail, если он использовался ранее или если достигнут лимит псевдонимов вашего тарифа.",
-    alias_import_error_no_aliases:
-      "В этом файле не найдено псевдонимов для импорта.",
-    alias_import_protonpass_encrypted_error:
-      "Этот экспорт Proton Pass зашифрован. Используйте «Экспорт без шифрования» в Proton Pass, затем повторите импорт.",
-    alias_import_target_domain: "Импортировать в",
-    alias_import_invalid: "Недействительно",
-    alias_import_col_address: "Адрес",
-    alias_import_col_status: "Статус",
-    alias_pref_section: "Настройки",
-    alias_pref_default_domain: "Домен по умолчанию",
-    alias_pref_default_domain_desc:
-      "Домен, используемый при создании новых псевдонимов.",
-    alias_pref_sender_format: "Формат отображения отправителя",
-    alias_pref_sender_format_desc:
-      "Как отображаются имена отправителей при пересылке почты на ваш псевдоним.",
-    alias_pref_sender_via: "Имя через email",
-    alias_pref_sender_at: "Имя - email на домене",
-    alias_pref_readable_reverse: "Включать отправителя в обратные псевдонимы",
-    alias_pref_readable_reverse_desc:
-      "Новые обратные псевдонимы будут использовать адрес отправителя, чтобы вы сразу видели, кто пишет.",
-    alias_pref_always_expand: "Всегда показывать детали псевдонима",
-    alias_pref_always_expand_desc:
-      "Показывать полную панель настроек псевдонима по умолчанию вместо того, чтобы скрывать её за значком шестерёнки.",
-    alias_pref_unsubscribe_action: "Действие кнопки отписки",
-    alias_pref_unsubscribe_action_desc:
-      "Что происходит при нажатии кнопки отписки в пересланном письме.",
-    alias_pref_unsubscribe_preserve: "Использовать исходную политику",
-    alias_pref_unsubscribe_disable_alias: "Отключить псевдоним",
-    alias_pref_unsubscribe_block_contact: "Заблокировать отправителя",
-    alias_pref_disabled_response: "Ответ на заблокированную почту",
-    alias_pref_disabled_response_desc:
-      "Что видит отправитель, когда его почта молча отклоняется.",
-    alias_pref_disabled_ignore: "Молча игнорировать",
-    alias_pref_disabled_reject: "Отклонять (с возвратом)",
-    alias_pref_delete_action: "При удалении псевдонима",
-    alias_pref_delete_action_desc:
-      "Выберите, отправлять ли удалённые псевдонимы в корзину (восстановимы 30 дней) или удалять сразу.",
-    alias_pref_sender_format_info:
-      "Как имя отправителя отображается в пересылаемых письмах.",
-    alias_pref_readable_reverse_info:
-      "Когда включено, обратные адреса псевдонимов содержат e-mail отправителя, чтобы вы сразу видели, кто пишет.",
-    alias_pref_always_expand_info:
-      "Автоматически показывает полную панель настроек каждого псевдонима вместо того, чтобы прятать её за значком шестерёнки.",
-    alias_pref_unsubscribe_action_info:
-      "Что происходит при нажатии кнопки отписки в пересланном письме.",
-    alias_pref_disabled_response_info:
-      "Что видит отправитель, когда пишет на отключённый псевдоним или заблокированному контакту.",
-    alias_pref_delete_action_info:
-      "Перемещение в корзину сохраняет удалённые псевдонимы восстановимыми 30 дней. Удаление сразу убирает их безвозвратно.",
-    alias_pref_delete_trash: "Переместить в корзину",
-    alias_pref_delete_immediate: "Удалить сразу",
-    alias_activity_title: "Активность (за последние 14 дней)",
-    alias_activity_received: "Получено: {{count}}",
-    alias_activity_forwarded: "Переслано: {{count}}",
-    alias_activity_blocked: "Заблокировано: {{count}}",
-    alias_activity_empty: "Пока нет активности",
-    alias_transfer: "Передать псевдоним",
-    alias_transfer_title: "Передача псевдонима",
-    alias_transfer_warning:
-      "После передачи у вас больше не будет доступа к этому псевдониму.",
-    alias_transfer_recipient_label: "Эл. почта получателя",
-    alias_transfer_recipient_placeholder: "user@astermail.org",
-    alias_transfer_confirm: "Передать",
-    alias_transfer_success: "Псевдоним успешно передан.",
-    low_network_mode_section_title: "Производительность",
-    low_network_mode_label: "Режим низкого трафика",
-    low_network_mode_description:
-      "Пропускает фото профиля, фавиконки, внешние изображения и предзагрузку писем. Все письма показываются обычным текстом. Полезно при медленном или лимитированном соединении.",
-    low_network_mode_active_banner: "Режим низкого трафика активен",
-    info_low_network_mode_title: "Что делает режим низкого трафика?",
-    info_low_network_mode_description:
-      "Блокирует все несущественные сетевые запросы, чтобы Aster оставался удобным при медленном или лимитированном соединении. Отключает фото профиля, логотипы отправителей, фавиконки доменов, внешние изображения в письмах, предзагрузку писем, пользовательские шрифты, предпросмотр вложений и звуки уведомлений. Все письма отображаются обычным текстом. Цепочки писем ограничены 4 сообщениями. Активируется автоматически при соединениях 2G или Save-Data. Также можно включить через ?low_bandwidth=1 в URL.",
     fam_org_tab_overview: "Обзор",
     fam_org_tab_members: "Участники",
+    fam_kids_tab: "Дети",
+    fam_kids_title: "Зарезервированные адреса для детей",
+    fam_kids_subtitle:
+      "Зарезервируйте адрес для ребёнка сейчас, а настройку он завершит позже со своим паролем.",
+    fam_kids_seats_used: "Использовано {{used}} из {{max}} семейных мест",
+    fam_kids_reserve_btn: "Зарезервировать адрес",
+    fam_kids_seats_full:
+      "Семейная группа заполнена. Освободите место, чтобы зарезервировать ещё один адрес.",
+    fam_kids_empty: "Зарезервированных адресов пока нет.",
+    fam_kids_username_label: "Адрес",
+    fam_kids_username_ph: "имя пользователя ребёнка",
+    fam_kids_info_title: "Зарезервированные детские адреса",
+    fam_kids_info_desc:
+      "Адрес закрепляется за вашим ребёнком и недоступен остальным. Позже ребёнок (или вы) завершает настройку с личным паролем, и создаётся настоящая учётная запись с нулевым доступом, которая автоматически входит в вашу семью.",
+    fam_kids_nickname_label: "Прозвище (необязательно)",
+    fam_kids_nickname_ph: "например, Ваня",
+    fam_kids_storage_label: "Хранилище для этого адреса",
+    fam_kids_checking: "Проверка доступности...",
+    fam_kids_available: "Доступен",
+    fam_kids_taken: "Уже занят",
+    fam_kids_reserved_taken: "Уже зарезервирован",
+    fam_kids_invalid: "Недопустимое имя пользователя",
+    fam_kids_consent_label:
+      "Подтверждаю, что являюсь родителем или законным представителем этого ребёнка и согласен на создание для него учётной записи.",
+    fam_kids_consent_required:
+      "Подтвердите родительское согласие, чтобы продолжить.",
+    fam_kids_link_hint:
+      "Любой, у кого есть ссылка, может настроить этот адрес. Делитесь ею только с ребёнком и создайте новую, если она утекла.",
+    fam_kids_create: "Зарезервировать",
+    fam_kids_creating: "Резервирование...",
+    fam_kids_cancel: "Отмена",
+    fam_kids_created: "Адрес зарезервирован · ссылка скопирована",
+    fam_kids_address_reserved: "Адрес зарезервирован",
+    fam_kids_create_failed: "Не удалось зарезервировать этот адрес",
+    fam_kids_copy_link: "Копировать ссылку для настройки",
+    fam_kids_link_copied: "Ссылка для настройки скопирована",
+    fam_kids_regenerate: "Создать новую ссылку",
+    fam_kids_regenerated: "Создана новая ссылка",
+    fam_kids_setup_now: "Настроить сейчас",
+    fam_kids_release: "Освободить",
+    fam_kids_released: "Резервирование снято",
+    fam_kids_release_confirm:
+      "Освободить этот зарезервированный адрес? Он снова станет доступен всем.",
+    fam_kids_status_reserved: "Зарезервирован",
+    fam_kids_status_claimed: "Активен",
+    fam_kids_claimed_active:
+      "Учётная запись настроена и добавлена в вашу семью",
+    fam_kids_load_failed: "Не удалось загрузить резервирования",
+    fam_kids_claim_setup_for: "Настройка {{address}}",
+    fam_kids_claim_intro:
+      "Задайте пароль, чтобы завершить настройку семейного адреса.",
+    fam_kids_claim_invalid_title: "Ссылка больше недействительна",
+    fam_kids_claim_invalid_body:
+      "Ссылка истекла, уже использована или отозвана. Попросите новую у владельца семьи.",
+    fam_kids_claim_signed_in_title: "Вы вошли в другую учётную запись",
+    fam_kids_claim_signed_in_body:
+      "Эта ссылка создаёт новую детскую учётную запись. Откройте её в приватном окне или скопируйте для устройства ребёнка.",
+    fam_kids_release_modal_title: "Освободить этот адрес?",
+    fam_kids_release_modal_body:
+      "{{address}} снова станет доступен для регистрации кем угодно. Отменить это нельзя.",
+    fam_kids_release_btn: "Освободить",
     fam_org_tab_groups: "Группы",
     fam_org_tab_activity: "Активность",
     fam_org_tab_filters: "Фильтры",
@@ -3458,7 +4432,6 @@ export const ru = {
     fam_org_tab_retention: "Хранение данных",
     fam_org_groups_name_placeholder: "Название группы",
     fam_org_groups_prefix_placeholder: "Префикс",
-    fam_org_groups_domain_placeholder: "Выбрать домен",
     fam_org_groups_create: "Создать",
     fam_org_groups_info_title: "Группы организации",
     fam_org_groups_info_desc:
@@ -3480,6 +4453,7 @@ export const ru = {
     fam_org_groups_add_someone: "Добавить кого-нибудь",
     fam_org_groups_remove: "Удалить",
     fam_org_groups_remove_from_group: "Удалить из группы",
+    fam_org_groups_domain_placeholder: "Выбрать домен",
     fam_org_groups_select_member: "Выберите участника...",
     fam_org_groups_add: "Добавить",
     fam_org_groups_cancel: "Отмена",
@@ -3506,6 +4480,8 @@ export const ru = {
     fam_org_event_admin_transferred: "Права администратора переданы",
     fam_org_event_group_created: "Группа создана",
     fam_org_event_group_deleted: "Группа удалена",
+    fam_org_event_group_member_added: "Участник добавлен в группу",
+    fam_org_event_group_member_removed: "Участник удалён из группы",
     fam_org_event_filter_created: "Фильтр создан",
     fam_org_event_domain_shared: "Домен предоставлен",
     fam_org_event_retention_updated: "Хранение обновлено",
@@ -3514,6 +4490,40 @@ export const ru = {
     fam_org_event_invite_revoked: "Приглашение отозвано",
     fam_org_event_storage_updated: "Хранилище обновлено",
     fam_org_event_security_notify_sent: "Напоминание о 2FA отправлено",
+    fam_org_event_address_reserved: "Адрес зарезервирован",
+    fam_org_event_reservation_released: "Резервирование снято",
+    fam_org_event_shared_mailbox_created: "Общий ящик создан",
+    fam_org_event_shared_mailbox_deleted: "Общий ящик удалён",
+    fam_org_event_shared_mailbox_grant_added:
+      "Доступ к общему ящику предоставлен",
+    fam_org_event_shared_mailbox_grant_revoked: "Доступ к общему ящику отозван",
+    fam_org_event_shared_mailbox_rotated: "Ключи общего ящика обновлены",
+    fam_org_event_consent_request_created: "Запрошено согласие",
+    fam_org_event_consent_declined: "В согласии отказано",
+    fam_org_event_consent_all_accepted: "Согласие получено",
+    fam_org_activity_address_reserved:
+      "{{actor}} зарезервировал(а) адрес для ребёнка",
+    fam_org_activity_reservation_released:
+      "{{actor}} освободил(а) зарезервированный адрес",
+    fam_org_activity_shared_mailbox_created: "{{actor}} создал(а) общий ящик",
+    fam_org_activity_shared_mailbox_deleted: "{{actor}} удалил(а) общий ящик",
+    fam_org_activity_shared_mailbox_grant_added:
+      "{{actor}} предоставил(а) доступ к общему ящику",
+    fam_org_activity_shared_mailbox_grant_revoked:
+      "{{actor}} отозвал(а) доступ к общему ящику",
+    fam_org_activity_shared_mailbox_rotated:
+      "{{actor}} обновил(а) ключи общего ящика",
+    fam_org_activity_group_member_added:
+      "{{actor}} добавил(а) {{target}} в группу",
+    fam_org_activity_group_member_added_generic:
+      "{{actor}} добавил(а) участника в группу",
+    fam_org_activity_group_member_removed:
+      "{{actor}} удалил(а) {{target}} из группы",
+    fam_org_activity_group_member_removed_generic:
+      "{{actor}} удалил(а) участника из группы",
+    fam_org_activity_consent_request_created: "{{actor}} запросил(а) согласие",
+    fam_org_activity_consent_declined: "{{actor}} отклонил(а) запрос согласия",
+    fam_org_activity_consent_all_accepted: "Все приняли запрос согласия",
     fam_org_activity_someone: "Кто-то",
     fam_org_activity_member_joined: "{{target}} присоединился к семье",
     fam_org_activity_member_joined_generic: "Участник присоединился",
@@ -3545,8 +4555,8 @@ export const ru = {
     fam_org_activity_storage_updated_generic: "{{actor}} обновил хранилище",
     fam_org_activity_events: "{{count}} события",
     fam_org_activity_events_plural: "{{count}} событий",
-    fam_org_activity_search_placeholder: "Поиск активности...",
     fam_org_activity_all_events: "Все события",
+    fam_org_activity_search_placeholder: "Поиск активности...",
     fam_org_activity_empty_title: "Активности пока нет",
     fam_org_activity_empty_desc:
       "Здесь будут отображаться присоединения участников, изменения безопасности и административные действия.",
@@ -3684,7 +4694,20 @@ export const ru = {
       "Автоматически выходить участников из системы после указанного числа часов без активности, требуя повторного входа. Оставьте пустым, чтобы никогда не завершать сеанс.",
     fam_org_sec_never: "Никогда",
     fam_org_sec_hours: "часов",
+    fam_org_sec_member_notice:
+      "Эти правила безопасности установлены владельцем плана и применяются к вашей учётной записи.",
     fam_org_sec_saving: "Сохранение...",
+    fam_org_sec_saved: "Настройки безопасности обновлены",
+    fam_org_sec_unsaved: "У вас есть несохранённые изменения",
+    fam_org_sec_discard: "Отменить",
+    fam_org_sec_apply: "Применить изменения",
+    fam_org_sec_confirm_title: "Применить настройки безопасности?",
+    fam_org_sec_confirm_desc:
+      "Эти изменения немедленно вступят в силу для всех участников.",
+    fam_org_sec_confirm_on: "Вкл",
+    fam_org_sec_confirm_off: "Выкл",
+    fam_org_sec_confirm_cancel: "Отмена",
+    fam_org_sec_confirm_apply: "Применить",
     fam_org_sec_loading: "Загрузка...",
     fam_org_sec_compliance: "Соответствие участников",
     fam_org_sec_2fa_badge: "2FA",
@@ -3738,6 +4761,10 @@ export const ru = {
     fam_consent_title: "Требуется согласие участников",
     fam_consent_body:
       "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участнику(-ам). Изменение вступит в силу только после того, как все участники примут его.",
+    fam_consent_body_other:
+      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участникам. Изменение вступит в силу только после того, как его примут все участники.",
+    fam_consent_body_one:
+      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участнику. Изменение вступит в силу только после того, как его примут все участники.",
     fam_consent_cancel: "Отмена",
     fam_consent_send: "Отправить запрос на согласие",
     fam_consent_sent_toast: "Запрос на согласие отправлен всем участникам",
@@ -3765,6 +4792,20 @@ export const ru = {
     fam_org_member_no_2fa: "Без 2FA",
     fam_org_member_last_seen: "Последний раз в сети {{time}}",
     fam_org_member_pool_remaining: "{{count}} ГБ осталось в пуле",
+    fam_org_invite_pool_title: "Семейное хранилище",
+    fam_org_invite_alloc: "Выделено",
+    fam_org_invite_this_member: "Этот участник",
+    fam_org_invite_available: "Доступно",
+    fam_org_invite_over: "Превышен лимит пула",
+    fam_org_action_failed: "Что-то пошло не так. Попробуйте ещё раз.",
+    fam_org_invite_exists:
+      "Для этого адреса электронной почты уже есть ожидающее приглашение.",
+    fam_org_captcha_required:
+      "Пройдите проверку captcha, чтобы отправить приглашение.",
+    fam_org_invite_summary:
+      "Этот участник получит {{member}}. Из вашего семейного хранилища на {{pool}} останется {{free}} для остальных.",
+    fam_org_invite_summary_over:
+      "{{member}} превышает объём семейного хранилища. Доступно только {{avail}} - выберите меньшее значение.",
     fam_org_time_never_seen: "Никогда не был в сети",
     fam_org_time_just_now: "только что",
     fam_org_time_minutes: "{{count}} минут назад",
@@ -3800,6 +4841,9 @@ export const ru = {
       "{{members}} участников, {{invites}} приглашений, {{reserved}} зарезервированных адресов",
     fam_org_setting_up: "Настройка вашего семейного тарифа...",
     fam_org_refresh: "Обновить",
+    fam_org_left_title: "Вы покинули семейный план",
+    fam_org_left_desc:
+      "Ваш аккаунт остаётся активным. Вы можете снова присоединиться в любой момент по новому приглашению.",
     fam_org_checklist_title: "Начните работу с семейным тарифом",
     fam_org_checklist_subscribe: "Оформите подписку на семейный тариф",
     fam_org_checklist_invite: "Пригласите первого участника",
@@ -3934,750 +4978,19 @@ export const ru = {
     fam_org_invite_revoked_toast: "Приглашение отозвано",
     fam_org_member_removed_toast: "Участник удалён",
     fam_org_admin_transferred_toast: "Права администратора переданы",
-    title: "Настройки",
-    general: "Общие",
-    account: "Аккаунт",
-    appearance: "Внешний вид",
-    security: "Безопасность",
-    security_description: "Настройки конфиденциальности и безопасности",
-    notifications: "Уведомления",
-    notifications_denied_help:
-      "Браузер блокирует уведомления. Включите их в настройках сайта в браузере.",
-    preferences: "Предпочтения",
-    compose: "Написание",
-    templates: "Шаблоны",
-    feedback: "Отзыв",
-    feedback_description: "Сообщите нам, как мы можем улучшить сервис",
-    language: "Язык",
-    language_description: "Выберите предпочитаемый язык",
-    theme: "Тема",
-    theme_description: "Выберите предпочитаемую цветовую схему",
-    theme_light: "Светлая",
-    theme_dark: "Тёмная",
-    theme_system: "Системная",
-    color_theme: "Цветовая тема",
-    color_theme_description: "Выберите готовую цветовую палитру для приложения",
-    color_theme_default: "По умолчанию",
-    color_theme_purple: "Фиолетовый",
-    color_theme_green: "Зелёный",
-    color_theme_rose: "Розовый",
-    color_theme_orange: "Оранжевый",
-    color_theme_teal: "Бирюзовый",
-    color_theme_indigo: "Индиго",
-    color_theme_amber: "Янтарный",
-    color_theme_cyan: "Голубой",
-    color_theme_slate: "Сланцевый",
-    color_theme_aster_blue: "Aster Blue",
-    color_theme_lime: "Лайм",
-    color_theme_fuchsia: "Фуксия",
-    custom_theme_title: "Своя тема",
-    custom_theme_description:
-      "Создайте свою цветовую палитру на основе одного цвета, безопасно сгенерированную на вашем устройстве",
-    custom_theme_colors_title: "Цвета темы",
-    custom_theme_color_label: "Базовый цвет",
-    language_format_title: "Язык и формат",
-    custom_theme_active: "Применена сейчас",
-    custom_theme_inactive: "Выберите цвет, чтобы применить свою тему",
-    custom_theme_role_accent: "Акцент",
-    custom_theme_role_accent_hover: "Акцент (при наведении)",
-    custom_theme_role_background: "Фон",
-    custom_theme_role_background_secondary: "Фон (вторичный)",
-    custom_theme_role_text: "Текст",
-    custom_theme_role_text_secondary: "Текст (вторичный)",
-    custom_theme_role_border: "Граница",
-    custom_theme_reset_role: "Сбросить на автоматический",
-    custom_theme_reset_all: "Сбросить всё на автоматический",
-    font_choice_title: "Шрифт",
-    font_choice_description: "Выберите шрифт, используемый во всём приложении",
-    font_option_default: "Стандартный Aster",
-    font_option_system: "Системный шрифт",
-    email_font_choice_title: "Шрифт писем",
-    email_font_choice_description: "Шрифт для чтения писем",
-    email_font_option_match_app: "Как в приложении",
-    email_address: "Адрес электронной почты",
-    email_address_description: "Ваш основной адрес электронной почты",
-    display_name: "Отображаемое имя",
-    display_name_description: "Имя, отображаемое получателям",
-    signature: "Подпись",
-    signature_description: "Настройки подписи электронной почты",
-    signature_disabled: "Отключена",
-    signature_enabled: "Включена",
-    signature_custom: "Пользовательская",
-    custom_signature: "Пользовательская подпись",
-    time_zone: "Часовой пояс",
-    time_zone_description:
-      "Часовой пояс для отображения времени писем на всех ваших устройствах",
-    time_zone_description_calendar:
-      "Часовой пояс для отображения времени событий на всех ваших устройствах",
-    time_zone_auto: "Автоматически (часовой пояс устройства)",
-    time_zone_search_placeholder: "Поиск города или региона",
-    time_zone_no_results: "Подходящих часовых поясов нет",
-    time_zone_show_all: "Показать все часовые пояса",
-    date_format: "Формат даты",
-    date_format_description: "Как отображаются даты",
-    density: "Плотность",
-    density_description: "Настройте расстояние между элементами",
-    density_comfortable: "Комфортная",
-    density_compact: "Компактная",
-    auto_save_drafts: "Автосохранение черновиков",
-    auto_save_drafts_description:
-      "Автоматически сохранять черновики при написании",
-    desktop_notifications: "Уведомления на рабочем столе",
-    desktop_notifications_description: "Получать уведомления о новых письмах",
-    email_notifications: "Уведомления по почте",
-    email_notifications_description: "Получать сводки по электронной почте",
-    sound: "Звук",
-    sound_description: "Воспроизводить звук при получении новых писем",
-    two_factor_auth: "Двухфакторная аутентификация",
-    two_factor_auth_description: "Добавьте дополнительный уровень безопасности",
-    encryption_keys: "Ключи шифрования",
-    encryption_keys_description:
-      "Ваши ключи шифрования надёжно хранятся в памяти",
-    end_to_end_encryption: "Сквозное шифрование",
-    always_on: "Всегда включено",
-    your_encryption_key: "Ваш ключ OpenPGP",
-    key_fingerprint: "Код подтверждения",
-    info_fingerprint_title: "Что это за код?",
-    info_fingerprint_description:
-      "Короткий код, созданный на основе вашего ключа шифрования. Если собеседник сверит этот код со своим и они совпадут, вы оба можете быть уверены, что переписка приватна и не была подменена.",
-    copy_fingerprint: "Копировать код подтверждения",
-    copy_public_key: "Копировать открытый ключ",
-    view_public_key: "Показать открытый ключ",
-    failed_download_codes:
-      "Не удалось загрузить коды восстановления. Попробуйте снова.",
-    export_keys: "Экспортировать ключи и коды восстановления",
-    recovery_codes: "Коды восстановления",
-    changes_saved_automatically: "Изменения сохраняются автоматически",
-    reset: "Сбросить",
-    behavior: "Поведение",
-    behavior_description: "Настройте поведение приложения",
-    developer: "Разработчик",
-    developer_description: "Инструменты разработки и отладочная информация",
-    updates: "Обновления",
-    updates_description:
-      "Проверьте обновления приложения и настройте автообновление",
-    updates_check_now: "Проверить обновления",
-    updates_checking: "Проверка обновлений...",
-    updates_up_to_date: "У вас последняя версия",
-    updates_check_failed:
-      "Не удалось проверить обновления. Попробуйте еще раз через минуту.",
-    updates_install_failed:
-      "Обновление не установилось. Попробуйте еще раз или скачайте последнюю версию на astermail.org/download.",
-    updates_available: "Доступно обновление: {{version}}",
-    updates_current_version: "Текущая версия: {{version}}",
-    updates_install_and_restart: "Установить и перезапустить",
-    updates_installing: "Загрузка обновления... {{percent}} %",
-    updates_downloading: "Загрузка обновления...",
-    updates_last_checked: "Последняя проверка: {{when}}",
-    updates_never_checked: "Ещё не проверялось",
-    updates_auto_label: "Автоматически проверять обновления",
-    updates_auto_description:
-      "Aster Calendar ищет новые версии и сообщает, когда обновление готово к установке.",
-    updates_release_notes: "Список изменений",
-    updates_banner_title: "Доступна версия Aster Calendar {{version}}",
-    updates_banner_action: "Установить сейчас",
-    updates_unsupported:
-      "Обновлениями управляет ваша операционная система или браузер",
-    updates_dismiss: "Позже",
-    billing: "Оплата",
-    billing_description: "Управление подпиской и способами оплаты",
-    undo_send: "Отмена отправки",
-    undo_send_description: "Настройте задержку отправки для возможности отмены",
-    blocked: "Заблокированные",
-    blocked_description: "Управление заблокированными отправителями",
-    accessibility: "Доступность",
-    encryption: "Шифрование",
-    aliases_and_domains: "Псевдонимы и домены",
-    ghost_aliases: "Призрачные псевдонимы",
-    snooze: "Откладывание",
-    mail_management: "Управление почтой",
-    change_appearance: "Изменить внешний вид Aster",
-    security_settings: "Настройки безопасности",
-    login_alerts_sessions_title: "Оповещения о входе и сессии",
-    manage_security_description:
-      "Управляйте безопасностью аккаунта и настройками аутентификации",
-    session_timeout: "Время ожидания сессии",
-    session_timeout_disabled: "Время ожидания сессии отключено",
-    timeout_duration: "Длительность ожидания",
-    timeout_logout_description:
-      "Вы будете автоматически выйдены из системы после указанного периода неактивности. Потребуется повторный вход.",
-    login_alerts: "Оповещения о входе",
-    login_alerts_description:
-      "Получайте уведомления о новых входах в ваш аккаунт",
-    recent_sign_ins: "Последние входы",
-    no_sign_in_history: "История входов пуста",
-    external_link_warnings: "Предупреждения о внешних ссылках",
-    external_link_warning_enabled:
-      "Показывать предупреждение перед открытием внешних ссылок в письмах",
-    external_link_warning_disabled:
-      "Ссылки открываются напрямую без подтверждения",
-    ipfs_attachment_storage: "Хранение вложений в IPFS",
-    ipfs_enabled_description:
-      "Вложения хранятся в частном хранилище IPFS Aster",
-    ipfs_disabled_description:
-      "Храните вложения в частном хранилище IPFS Aster",
-    forward_secrecy: "Прямая секретность",
-    forward_secrecy_disable_title: "Отключить прямую секретность?",
-    forward_secrecy_disable_message:
-      "Новые сообщения перестают использовать сменяемые ключи, поэтому утёкший позже ключ откроет больше вашей почты. Вы можете включить эту функцию снова в любой момент.",
-    login_alerts_disable_title: "Отключить оповещения о входе?",
-    login_alerts_disable_message:
-      "Вы перестанете получать письмо, когда новое устройство входит в вашу учётную запись.",
-    turn_off_action: "Отключить",
-    forward_secrecy_enabled_description: "Ключи обновляются {{frequency}}",
-    forward_secrecy_disabled_description:
-      "Автоматическое обновление ключей шифрования для повышенной безопасности",
-    forward_secrecy_setup_failed:
-      "Не удалось включить прямую секретность. Проверьте соединение и повторите попытку.",
-    current_key_status: "Текущий статус ключа",
-    age: "Возраст",
-    fingerprint: "Отпечаток",
-    pgp_key_checking: "Поиск ключа PGP...",
-    pgp_key_found: "Ключ PGP найден",
-    pgp_key_not_found: "Ключ PGP не найден",
-    pgp_key_discovered_via: "Обнаружен через {source}",
-    key_rotation_interval: "Интервал ротации ключей",
-    key_history_limit: "Лимит истории ключей",
-    key_history_description:
-      "Старые ключи хранятся для расшифровки старых писем. Установите неограниченно для полной истории.",
-    rotate_keys_now: "Обновить ключи сейчас",
-    rotate_keys_description:
-      "Вручную обновить ключи шифрования. Старые письма останутся доступными для чтения.",
-    password: "Пароль",
-    change_password: "Изменить пароль",
-    change_password_description: "Изменить пароль аккаунта",
-    password_last_updated: "Последнее обновление {{date}}.",
-    current_password: "Текущий пароль",
-    new_password: "Новый пароль",
-    confirm_new_password: "Подтвердите новый пароль",
-    enter_current_password: "Введите текущий пароль",
-    enter_new_password: "Введите новый пароль",
-    confirm_new_password_placeholder: "Подтвердите новый пароль",
-    passwords_do_not_match: "Пароли не совпадают",
-    password_min_length: "Пароль должен содержать не менее 8 символов",
-    password_max_length: "Пароль должен содержать менее 128 символов",
-    user_not_found: "Пользователь не найден",
-    session_expired_sign_in:
-      "Сессия завершилась. Повторный вход возвращает на то же место. Данные и черновики сохранены на сервере.",
-    current_password_incorrect: "Текущий пароль неверен",
-    failed_change_password: "Не удалось изменить пароль",
-    plan_badge_star: "Star",
-    plan_badge_nova: "Nova",
-    plan_badge_supernova: "Supernova",
-    plan_badge_aria: "Подписчик {{plan}}",
-    plan_badge_thanks: "Спасибо, что вы подписчик {{plan}}.",
-    alias_reencrypt_failed:
-      "Не удалось безопасно перешифровать один из ваших псевдонимов. Пароль не был изменён. Пожалуйста, обратитесь в поддержку или удалите затронутый псевдоним и попробуйте снова.",
-    contact_reencrypt_failed:
-      "Не удалось безопасно перешифровать один из ваших контактов. Пароль не был изменён. Пожалуйста, обратитесь в поддержку или удалите затронутый контакт и попробуйте снова.",
-    password_change_client_upgrade_required:
-      "Эта версия Aster Calendar не может изменить ваш пароль. Обновите приложение до последней версии и повторите попытку.",
-    password_change_reencryption_incomplete:
-      "Некоторые алиасы не удалось полностью перешифровать, поэтому пароль не был изменён. Повторите попытку, а если это повторяется, обратитесь в службу поддержки.",
-    password_change_fingerprint_mismatch:
-      "Эта сессия началась в другой сети или в другом браузере, поэтому Aster Calendar не изменил ваш пароль. Чтобы изменить его, выйдите из аккаунта, войдите снова и повторите попытку.",
-    password_change_identity_continuity_required:
-      "Aster Calendar не изменил ваш пароль, потому что это удалило бы ключи шифрования, нужные вашим старым сообщениям. Чтобы повторить попытку, выйдите из аккаунта, войдите снова и смените пароль.",
-    password_change_vault_out_of_date:
-      "Ваш пароль был изменён на другом устройстве, поэтому эта сессия устарела. Чтобы сменить пароль, выйдите из аккаунта и войдите снова с текущим паролем.",
-    update_password: "Обновить пароль",
-    updating: "Обновление...",
-    password_change_encrypted_data_warning:
-      "Ваши метки, подписи и шаблоны повторно шифруются при смене пароля. Если соединение прервётся в процессе, эти данные не удастся восстановить.",
-    password_changed_items_unreadable:
-      "Пароль изменён. {{count}} зашифрованных элементов сохранили прежнее шифрование, так как их ключ был недоступен. На доставку почты это не влияет. Чтобы восстановить их, обратитесь в службу поддержки.",
-    password_change_background_reencrypt_failed:
-      "Пароль изменён, но часть отправленных писем и настроек не была перешифрована. Обратитесь в службу поддержки, если письма или настройки отображаются неверно.",
-    previous_password: "Предыдущий пароль",
-    password_change_sent_mail_locked:
-      "Ваш пароль изменен. Отправленные письма ({{count}}) были зашифрованы прежним паролем и не обновились. Чтобы разблокировать их, выберите «Восстановить данные» в баннере в верхней части папки «Входящие».",
-    password_changed_signing_out:
-      "Пароль успешно изменён. Выполняется выход из системы...",
-    password_changed_success: "Пароль изменён",
-    session_security: "Безопасность сессии",
-    browsers_and_devices: "Браузеры и устройства",
-    session_privacy_description:
-      "Для вашей конфиденциальности мы не отслеживаем данные сессии или информацию об устройстве",
-    sign_out_everywhere: "Выйти из всех остальных устройств",
-    signing_out: "Выход из системы...",
-    sign_out_description:
-      "Это завершит сессии на всех других устройствах и браузерах",
-    sign_out_everywhere_confirm:
-      "Вы уверены, что хотите выйти везде? Это завершит все другие активные сессии.",
-    sign_out_everywhere_success: "Завершено {{count}} других сеансов",
-    failed_sign_out: "Не удалось завершить другие сессии",
-    active_now: "Активна сейчас",
-    minutes_ago: "{{count}} мин. назад",
-    minutes_ago_one: "{{count}} мин. назад",
-    hours_ago: "{{count}} ч. назад",
-    hours_ago_one: "{{count}} ч. назад",
-    days_ago: "{{count}} дн. назад",
-    days_ago_one: "{{count}} дн. назад",
-    this_device: "Это устройство",
-    signed_in_date: "Вход выполнен {{date}}",
-    sign_out: "Выйти",
-    sign_out_all_other: "Завершить все остальные сессии",
-    sign_out_session_confirm: "Вы уверены, что хотите завершить эту сессию?",
-    no_active_sessions: "Активные сессии не найдены",
-    failed_load_sessions: "Не удалось загрузить сессии",
-    failed_load_security_status:
-      "Настройки безопасности не загрузились. Попробуйте снова.",
-    load_more_sessions: "Загрузить ещё {{count}} сессий",
-    load_more_sessions_one: "Загрузить ещё {{count}} сессию",
-    load_more_sessions_few: "Загрузить ещё {{count}} сессии",
-    two_fa_enabled: "Включено (осталось {{count}} резервных кодов)",
-    two_fa_enabled_one: "Включено (остался {{count}} резервный код)",
-    two_fa_enabled_few: "Включено (осталось {{count}} резервных кода)",
-    two_fa_add_security: "Добавьте дополнительный уровень безопасности с 2FA",
-    basics_section_title: "Основные",
-    two_step_verification: "Двухэтапная проверка",
-    two_step_verification_description:
-      "Мы рекомендуем требовать код подтверждения в дополнение к паролю.",
-    authenticator_app: "Приложение для 2FA",
-    enable_2fa: "Включить 2FA",
-    setup_2fa: "Настроить",
-    notifications_configure: "Настройте, как и когда вы получаете уведомления",
-    notifications_enabled: "Уведомления включены",
-    notifications_blocked: "Уведомления заблокированы",
-    notifications_not_supported: "Не поддерживается",
-    permission_required: "Требуется разрешение",
-    notifications_enabled_description:
-      "Вы будете получать уведомления на рабочем столе о новых письмах",
-    notifications_blocked_description:
-      "Включите уведомления в настройках браузера",
-    notifications_unsupported_description:
-      "Ваш браузер не поддерживает уведомления",
-    permission_required_description:
-      "Предоставьте разрешение для получения уведомлений",
-    channels: "Каналы",
-    desktop: "Рабочий стол",
-    show_desktop_notifications: "Показывать уведомления на рабочем столе",
-    blocked_by_browser: "Заблокировано браузером",
-    blocked_by_os: "Включите их в системных настройках уведомлений",
-    open_system_notification_settings: "Открыть настройки",
-    sound_new_notifications: "Воспроизводить звук для новых уведомлений",
-    badge_count_setting: "Значок непрочитанных",
-    badge_count_setting_description:
-      "Показывать число непрочитанных на значке приложения",
-    push: "Push-уведомления",
-    push_subscribe_failed:
-      "Уведомления включены, но настроить фоновую доставку не удалось. Уведомления приходят только пока Aster Mail открыт.",
-    push_notifications_description:
-      "Получать push-уведомления на мобильных устройствах",
-    events: "События",
-    new_emails: "Новые письма",
-    new_email_description: "При получении нового письма",
-    replies: "Ответы",
-    replies_description: "Когда кто-то отвечает на ваше письмо",
-    toast_position: "Положение уведомлений",
-    toast_position_description:
-      "Где всплывающие уведомления появляются на экране",
-    toast_position_top: "Сверху",
-    toast_position_top_right: "Сверху справа",
-    toast_position_middle: "По центру",
-    toast_position_bottom_right: "Снизу справа",
-    toast_position_top_left: "Сверху слева",
-    toast_position_bottom_left: "Снизу слева",
-    toast_duration: "Длительность уведомлений",
-    toast_duration_description: "Как долго уведомления остаются на экране",
-    toast_duration_default: "По умолчанию (2 с)",
-    toast_duration_long: "Долго (5 с)",
-    toast_duration_longer: "Дольше (10 с)",
-    toast_duration_longest: "Максимально (20 с)",
-    send_test_notification: "Отправить тестовое уведомление",
-    test_notification_blocked:
-      "Включите уведомления на компьютере, чтобы проверить их.",
-    quiet_hours: "Тихие часы",
-    enable_quiet_hours: "Включить тихие часы",
-    mute_notifications_description:
-      "Отключить уведомления в установленное время",
-    from: "С",
-    to: "До",
-    behavior_shortcuts: "Поведение и горячие клавиши",
-    mark_as_read: "Отметить как прочитанное",
-    mark_as_read_description: "Когда отмечать письма как прочитанные",
-    emails_per_page: "Писем на странице",
-    emails_per_page_description:
-      "Количество писем, отображаемых на странице во Входящих, Архиве и других папках",
-    immediately: "Сразу",
-    after_1_second: "Через 1 секунду",
-    after_3_seconds: "Через 3 секунды",
-    never_manual: "Никогда (только вручную)",
-    auto_advance: "После архивации или удаления",
-    reactions_enabled: "Реакции",
-    reactions_enabled_description:
-      "Разрешает реагировать на сообщения эмодзи и видеть реакции других",
-    auto_advance_description:
-      "Какое письмо открывать после архивации или удаления текущего",
-    auto_advance_next: "Перейти к следующему письму",
-    auto_advance_previous: "Перейти к предыдущему письму",
-    auto_advance_back: "Вернуться к списку писем",
-    reading_pane_position: "Расположение панели чтения",
-    reading_pane_description: "Где показывать предпросмотр письма",
-    right_side: "Справа",
-    bottom: "Внизу",
-    hidden_click_to_open: "Скрыто (нажмите для открытия)",
-    default_reply: "Ответ по умолчанию",
-    default_reply_description: "Действие по умолчанию при ответе на письма",
-    reply_to_sender: "Ответить отправителю",
-    reply_to_all: "Ответить всем",
-    force_dark_mode_emails: "Принудительный тёмный режим для писем",
-    force_dark_mode_emails_description:
-      "Отображать содержимое писем в тёмном режиме, пока в Aster включена тёмная тема, переопределяя оригинальное оформление",
-    translation: "Перевод",
-    translate_incoming: "Переводить входящую почту",
-    translate_incoming_description:
-      "Переводите сообщения на других языках на вашем устройстве.",
-    translate_incoming_info:
-      "Перевод выполняется полностью на вашем устройстве с помощью самостоятельно размещённых моделей. Ничего из прочитанного вами никогда не отправляется в службу перевода.",
-    translate_off: "Выключено",
-    translate_ask: "Спрашивать каждый раз",
-    translate_always: "Всегда переводить",
-    translate_my_languages: "Языки, которые вы читаете",
-    translate_my_languages_description:
-      "Языки, которые вы уже понимаете. В режиме «Спрашивать каждый раз» Aster не будет предлагать их перевод. Чтобы язык оставался нетронутым и в режиме «Всегда переводить», добавьте его в «Никогда не переводить».",
-    translate_never_languages: "Никогда не переводить",
-    translate_never_languages_description:
-      "Никогда не переводить почту на этих языках, ни в одном режиме.",
-    translate_add_language: "Добавить язык",
-    translate_auto_detected: "Определено автоматически на вашем устройстве",
-    translate_confirm_title: "Включить перевод?",
-    translate_confirm_description:
-      "Aster переводит почту на вашем устройстве, поэтому ничего из прочитанного не отправляется в службу перевода. При первом переводе с какого-либо языка Aster загружает языковой пакет размером от 20 до 55 МБ и сохраняет его на этом устройстве. Пакеты можно удалить в любое время.",
-    translate_confirm_enable: "Включить",
-    translation_packs: "Загруженные языковые пакеты",
-    translation_packs_description:
-      "Языковые пакеты хранятся на этом устройстве. Удалите пакет, чтобы освободить место. Aster загрузит его снова при следующем переводе с этого языка.",
-    translation_packs_empty: "Вы ещё не загрузили ни одного языкового пакета.",
-    translation_packs_total: "Занято на этом устройстве: {{size}}",
-    translation_packs_remove: "Удалить",
-    translation_packs_remove_all: "Удалить все",
-    translation_packs_unavailable:
-      "Этот браузер не может хранить языковые пакеты, поэтому Aster загружает их при каждом переводе.",
-
-    block_external_content: "Блокировать внешнее содержимое",
-    block_external_content_description:
-      "Блокировать внешнее содержимое до тех пор, пока вы не решите его загрузить",
-    blocking_mode: "Режим блокировки",
-    blocking_mode_description: "Выберите, какое внешнее содержимое блокировать",
-    trackers_only: "Только трекеры",
-    images_only: "Только изображения",
-    images_and_trackers: "Изображения и трекеры",
-    enable_undo_send: "Включить отмену отправки",
-    undo_send_delay_description:
-      "Задерживать отправку писем, чтобы можно было отменить при необходимости",
-    cancellation_period: "Период отмены",
-    cancellation_period_description:
-      "Временное окно для отмены отправленного письма ({{min}}-{{max}} секунд)",
-    protected_folders: "Защищённые папки",
-    protected_folders_description:
-      "Настройте поведение папок, защищённых паролем",
-    folder_lock_mode: "Режим блокировки папок",
-    folder_lock_mode_description:
-      "Выберите, когда защищённые папки должны блокироваться",
-    lock_mode_session: "Разблокировано на время сессии",
-    lock_mode_on_leave: "Блокировать при выходе",
-    auto_save_recipients_to_contacts:
-      "Автосохранение недавних получателей в контакты",
-    auto_save_recipients_to_contacts_description:
-      "Автоматически добавлять адреса получателей в контакты",
-    confirmations: "Подтверждения",
-    confirm_actions_description:
-      "Запрашивать подтверждение перед этими действиями",
-    confirm_delete: "Подтверждение удаления",
-    confirm_delete_description:
-      "Подтверждать перед окончательным удалением писем",
-    confirm_archive: "Подтверждение архивирования",
-    confirm_archive_description: "Подтверждать перед архивированием писем",
-    confirm_spam: "Подтверждение спама",
-    confirm_spam_description: "Подтверждать перед отметкой писем как спам",
-    advanced: "Расширенные",
-    advanced_description: "Настройки для опытных пользователей",
-    developer_mode: "Режим разработчика",
-    developer_mode_description:
-      "Показывать вкладку «Разработчик» с информацией о сборке, статусом шифрования и инструментами отладки",
-    close_to_tray: "Продолжать работу после закрытия окна",
-    close_to_tray_description:
-      "Aster Mail остаётся в области уведомлений, чтобы новая почта продолжала приходить. Отключите этот параметр, чтобы выходить при закрытии окна.",
-    time_format: "Формат времени",
-    time_format_description: "Выберите формат отображения времени",
-    twelve_hours: "12 часов",
-    twenty_four_hours: "24 часа",
-    email_view_mode: "Режим просмотра писем",
-    email_view_description: "Выберите, как открываются письма при нажатии",
-    popup: "Всплывающее окно",
-    popup_description:
-      "Открывается в перетаскиваемом окне с изменяемым размером",
-    split_view: "Разделённый вид",
-    split_view_description: "Показывает список писем и предпросмотр рядом",
-    full_page: "Полная страница",
-    full_page_description:
-      "Открывает письмо в полноширинном режиме без списка входящих",
-    thread_count_position: "Расположение значка количества цепочек",
-    thread_count_position_description:
-      "Выберите, где отображается значок количества цепочек относительно имени отправителя",
-    thread_count_left: "Слева от отправителя",
-    thread_count_right: "Справа от отправителя",
-    compose_window_mode: "Режим окна написания",
-    compose_window_mode_description:
-      "Выберите, как по умолчанию открывается окно написания",
-    compose_mode_default: "По умолчанию - плавающее окно",
-    compose_mode_fullscreen: "Всегда полноэкранный",
-    compose_mode_minimized: "Открывать свёрнутым",
-    default_sender_group: "Отправка",
-    default_sender_group_description:
-      "Выберите адрес, с которого отправляются новые письма.",
-    default_sender_title: "Отправитель по умолчанию",
-    default_sender_description:
-      "Новые письма отправляются с этого адреса. В ответах используется адрес, на который пришло письмо.",
-    default_sender_no_addresses: "Других адресов нет",
-    compose_defaults_title: "Форматирование по умолчанию",
-    compose_defaults_description:
-      "Выберите, как выглядят новые письма, ответы и пересылки, когда вы начинаете их писать.",
-    compose_default_font_size: "Размер шрифта по умолчанию",
-    compose_default_font_size_description:
-      "Новые письма начинаются с этого размера. Вы можете изменить размер во время написания.",
-    compose_default_font_color: "Цвет текста по умолчанию",
-    compose_default_font_color_description:
-      "Новые письма начинаются с этого цвета. Выберите цвет темы, чтобы следовать теме приложения.",
-    compose_default_font_color_picker_label:
-      "Выберите цвет текста по умолчанию",
-    compose_default_font_color_theme: "Цвет темы",
-    compose_default_font_color_reset: "Использовать цвет темы",
-    reply_defaults_title: "Ответы",
-    reply_defaults_description: "Выберите, с чего начинается новый ответ.",
-    reply_include_quoted: "Включать цитируемый текст",
-    reply_include_quoted_description:
-      "Каждый ответ начинается с исходного письма, процитированного под вашим текстом.",
-    reply_prefix_subject: "Добавлять Re: к теме",
-    reply_prefix_subject_description:
-      "Ставит Re: перед исходной темой, когда вы отвечаете.",
-    build_info: "Информация о сборке",
-    release: "Релиз",
-    build: "Сборка",
-    environment: "Окружение",
-    platform: "Платформа",
-    crypto_status: "Криптографический статус",
-    vault: "Хранилище",
-    loaded: "Загружено",
-    not_loaded: "Не загружено",
-    passphrase: "Кодовая фраза",
-    cached: "В кэше",
-    not_cached: "Не в кэше",
-    key_age: "Возраст ключа",
-    wkd: "WKD",
-    published: "Опубликовано",
-    not_published: "Не опубликовано",
-    keyserver: "Сервер ключей",
-    session_account: "Сессия и аккаунт",
-    user_id: "ID пользователя",
-    session_duration: "Длительность сессии",
-    user_agent: "User-Agent",
-    email_statistics: "Статистика почты",
-    total_emails: "Всего писем",
-    archived: "Архивировано",
-    custom_folders: "Пользовательские папки",
-    storage: "Хранилище",
-    performance: "Производительность",
-    page_load: "Загрузка страницы",
-    dom_ready: "DOM готов",
-    js_heap: "JS-куча",
-    screen: "Экран",
-    viewport: "Область просмотра",
-    network:
-      "Дотянуться до сервера не удалось. Проверка соединения и повторная попытка обычно решает вопрос.",
-    status: "Статус",
-    online: "В сети",
-    connection: "Соединение",
-    speed: "Скорость",
-    latency: "Задержка",
-    service_worker: "Сервис-воркер",
-    local_storage: "LocalStorage",
-    session_storage: "SessionStorage",
-    indexed_db: "IndexedDB",
-    actions: "Действия",
-    export_debug_report: "Экспортировать отладочный отчёт",
-    refresh_crypto_status: "Обновить криптографический статус",
-    force_reload: "Принудительная перезагрузка",
-    unregister_service_workers: "Отключить Service Workers",
-    clear_cache_reload: "Очистить весь кэш и перезагрузить",
-    clear_cache_confirm_message:
-      "Это очистит кэш на этом устройстве и перезагрузит Aster Mail. Возможно, потребуется войти снова.",
-    iconic_sounds: "Iconic Sounds",
-    iconic_sounds_description:
-      "Воспроизводит звуки Aster, когда вы отправляете письмо, отменяете отправку, пишете, прикрепляете файлы и получаете почту.",
-    iconic_sounds_info:
-      "Iconic Sounds добавляет в Aster запоминающиеся звуки. Эти звуки могут измениться.",
-    iconic_sounds_beta: "Бета",
-    iconic_sounds_confirm_title: "Включить Iconic Sounds?",
-    iconic_sounds_confirm_message:
-      "Вы действительно хотите включить эту функцию? Aster Mail воспроизводит звуки при таких действиях, как отправка письма и отмена отправки. Эта настройка синхронизируется с веб-приложением и приложением для компьютера.",
-    iconic_sounds_turn_on: "Включить",
-    current_plan: "Текущий тариф",
-    free: "Бесплатный",
-    available_plans: "Доступные тарифы",
-    current: "Текущий",
-    manage_payment: "Управление оплатой",
-    reactivate: "Повторно активировать",
-    manage_plan: "Управление тарифом",
-    manage_plan_description: "Внесите изменения в вашу подписку",
-    cancel_plan_warning:
-      "Премиум-функции остаются доступны до конца этого расчётного периода, после чего тариф переходит на Free. Почта, контакты и настройки остаются с вами.",
-    cancel_plan: "Отменить тариф",
-    billing_history: "История оплат",
-    billing_status_active: "Активна",
-    billing_status_renews: "Продлевается {{date}}",
-    billing_status_ending: "Заканчивается {{date}}",
-    billing_status_attention: "Платёж требует внимания",
-    billing_member_since: "Участник с {{date}}",
-    billing_keep_title: "Сохранить тариф",
-    billing_payment_method: "Способ оплаты",
-    billing_switch_yearly_subtitle: "{{monthly}}/мес., {{yearly}} в год",
-    billing_save_amount: "Экономия {{amount}}",
-    billing_term_heading: "Период оплаты",
-    billing_pay_yearly: "Платить раз в год",
-    billing_pay_monthly: "Платить ежемесячно",
-    billing_billed_yearly_total: "{{amount}} в год",
-    plan_most_popular: "Самый популярный",
-    plan_billed_monthly: "Оплата ежемесячно",
-    billing_billed_monthly: "Списание каждый месяц",
-    billing_save_percent: "Экономия {{percent}}%",
-    billing_select_plan_hint: "Выберите тариф, чтобы продолжить",
-    billing_addon_active: "Активно",
-    billing_addon_ending: "Заканчивается",
-    billing_addon_ends: "Заканчивается {{date}}",
-    billing_add_storage_summary: "Добавить {{size}} хранилища",
-    billing_storage_status_ok: "Всё в порядке",
-    billing_storage_status_near: "Почти заполнено",
-    billing_storage_status_full: "Требуется действие",
-    billing_upgrade_note: "Отмена в любой момент. Ваша почта остаётся с вами.",
-    billing_thanks_title: "Спасибо за поддержку Aster",
-    billing_thanks_body:
-      "Ваша поддержка значит для нас всё. Благодаря ей небольшая команда каждый день с заботой развивает Aster.",
-    billing_thanks_free_title: "Спасибо, что пользуетесь Aster",
-    billing_thanks_free_body:
-      "Небольшая команда с заботой создаёт Aster, и каждый, кто доверяет ему свою почту, помогает нам двигаться дальше. Переходите на платный тариф, когда понадобится больше места, псевдонимов или собственных доменов.",
-    billing_addons_subtitle: "Больше места, тот же тариф",
-    billing_support_subtitle: "Написать команде",
-    billing_upsell_title: "Больше возможностей с {{name}}",
-    billing_upsell_price: "От {{price}} в месяц при оплате за год",
-    billing_advantages_title_paid: "Что входит в ваш тариф",
-    billing_advantages_title_free: "Что вы получаете с {{name}}",
-    billing_see_all_features: "Все возможности {{name}}",
-    billing_compare_all_plans_subtitle:
-      "Личные и семейные тарифы, помесячно или на год",
-    billing_usage_upgrade_hint:
-      "Перейдите на тариф выше, чтобы получить больше места",
-    usage_in_use: "Используется: {{current}}",
-    billing_credits_subtitle: "Баланс и пополнения",
-    billing_academic_subtitle: "Скидка по учебной почте",
-    billing_history_empty:
-      "Счетов пока нет. Платежи появятся здесь после первого списания.",
-    billing_invoice_count: "{{count}} счетов",
-    billing_invoice_count_one: "{{count}} счёт",
-    billing_invoice_count_other: "{{count}} счетов",
-    billing_addons_active_count: "{{count}} активно",
-    billing_addons_active_count_one: "{{count}} активен",
-    billing_addons_active_count_other: "{{count}} активно",
-    academic_status_none: "Не запрошена",
-    academic_status_pending: "Ожидает проверки",
-    academic_status_verified: "Подтверждена",
-    billing_plan_heading: "Тариф",
-    billing_hide_plans: "Скрыть тарифы",
-    billing_cancel_notice_title: "Ваш тариф будет отменён",
-    billing_cancel_notice_body:
-      "Ваш тариф действует до {{date}}. После этого аккаунт перейдёт на бесплатный тариф.",
-    billing_renewals_heading: "Продления",
-    billing_amount: "Сумма",
-    billing_desc_payment_failed: "Платёж не прошёл",
-    billing_desc_refund_processed: "Возврат обработан",
-    billing_desc_payment_disputed: "Платёж оспорен: {{reason}}",
-    billing_desc_crypto_payment:
-      "{{plan}}, срок {{months}} мес., оплачено в {{currency}} в сети {{chain}}",
-    billing_desc_crypto_credit:
-      "{{plan}}, срок {{months}} мес., зачислено в {{currency}} в сети {{chain}}",
-    billing_desc_crypto_prepaid:
-      "{{plan}}, срок {{months}} мес., предоплачено криптовалютой",
-    credit_desc_applied_invoice: "Зачтено в счёт оплаты",
-    credit_desc_applied_storage: "Зачтено в счёт дополнительного хранилища",
-    credit_desc_applied_subscription_checkout:
-      "Зачтено при оформлении подписки",
-    credit_desc_applied_subscription_payment: "Зачтено в счёт оплаты подписки",
-    credit_desc_returned_checkout_not_started:
-      "Возвращено, так как оформление не удалось начать",
-    credit_desc_returned_checkout_incomplete:
-      "Возвращено, так как оформление не было завершено",
-    credit_desc_returned_payment_failed:
-      "Возвращено, так как отложенный платёж не прошёл",
-    credit_desc_reversed_invoice_voided:
-      "Отменено, так как счёт был аннулирован",
-    credit_desc_reversed_refunded:
-      "Отменено, так как покупка была возвращена или оспорена",
-    credit_desc_referral_commission: "Реферальная комиссия за подписку друга",
-    credit_desc_reversal_crypto_overpayment:
-      "Отмена бонуса за переплату в криптовалюте",
-    credit_desc_reversal_prepaid_residual:
-      "Отмена бонуса за смену предоплаченного плана",
-    credit_desc_unused_prepaid:
-      "Неиспользованное оплаченное время с прошлого плана",
-    credit_desc_purchased: "Куплено бонусов на {{amount}}",
-    credit_desc_referral_reversed: "Реферальная комиссия отменена: {{reason}}",
-    credit_desc_install_bonus: "Бонус за установку приложения для компьютера",
-    credit_desc_crypto_overpayment:
-      "Бонус за переплату в {{currency}} в сети {{chain}}",
-    storage_limit_exceeded: "Хранилище заполнено.",
-    storage_limit_description:
-      "Поступление новых писем приостановлено до освобождения места. Удаление части писем или повышение тарифа возвращает их поток. Существующая почта в безопасности.",
-    cancel_subscription: "Отменить подписку",
-    cancel_subscription_description:
-      "Ваша подписка останется активной до конца текущего расчётного периода. После этого вы будете переведены на бесплатный тариф.",
-    keep_plan: "Оставить тариф",
-    cancelling: "Отмена...",
-    continue_to_checkout: "Перейти к оплате",
-    redirect_payment_description:
-      "Вы будете перенаправлены к нашему безопасному платёжному провайдеру для завершения покупки.",
-    billing_unavailable:
-      "Платежи временно недоступны. Повторите попытку через несколько минут.",
-    checkout_rate_limited:
-      "Слишком много попыток. Подождите минуту и повторите.",
-    checkout_already_active:
-      "У вас уже есть активная подписка. Обновите страницу, чтобы увидеть её.",
-    checkout_session_mismatch:
-      "Ваш сеанс начался в другой сети или в другом браузере. Выйдите, войдите снова и повторите попытку.",
-    checkout_family_group_member:
-      "Вы уже состоите в семейной группе. Выйдите из неё, прежде чем создавать новую.",
-    checkout_family_plan_active:
-      "Ваш семейный тариф уже активен. Обновите страницу, чтобы увидеть его.",
-    checkout_crypto_open_invoice_limit:
-      "У вас слишком много открытых криптосчетов. Завершите или отмените один из них и повторите попытку.",
-    checkout_crypto_active_card:
-      "Отмените подписку с оплатой картой, прежде чем платить криптовалютой.",
-    checkout_unpaid_subscription:
-      "Последний счёт не оплачен. Оплатите его в разделе Настройки, Оплата, и повторите попытку.",
-    checkout_pending_cancellation:
-      "Ваша подписка помечена на отмену. Включите продление снова, прежде чем менять тариф.",
-    checkout_duplicate_subscription:
-      "У вас уже есть эта подписка. Обновите страницу, чтобы увидеть её.",
-    checkout_provider_unreachable:
-      "Наш платёжный провайдер не отвечает. Подождите минуту и повторите попытку. Списаний не было.",
-    checkout_sca_required:
-      "Ваш банк должен подтвердить этот платёж. Следуйте указаниям банка и повторите попытку.",
-    checkout_card_declined:
-      "Банк отклонил карту. Используйте другую карту или обратитесь в банк.",
-    checkout_collection_failed:
-      "Не удалось списать платёж. Обновите способ оплаты в разделе Настройки, Оплата, и повторите попытку.",
-    plan_not_available:
-      "Этот тариф сейчас недоступен для покупки. Другой тариф или возвращение позже обычно подходит.",
-    failed_checkout:
-      "Сейчас не удалось открыть оформление заказа. Попробуйте снова. Ваша оплата не изменилась.",
-    failed_billing_portal:
-      "Не удалось открыть портал оплаты. Попробуйте снова. Ваш тариф не изменился.",
-    subscription_cancelled:
-      "Подписка будет отменена в конце расчётного периода",
-    failed_cancel_subscription:
-      "Отмена не прошла. Попробуйте снова. Ваш тариф по-прежнему активен.",
-    subscription_reactivated: "Подписка повторно активирована",
-    failed_reactivate: "Не удалось возобновить тариф. Попробуйте снова.",
+    family_per_member: "На участника",
+    family_seat_upgrade_msg:
+      "Использованы все места ({{count}}). Перейдите на семейный план для размещения до 6 участников.",
+    family_billing_section: "Оплата",
+    family_billing_empty: "История платежей пока пуста.",
+    family_billing_view_all: "Показать все платежи",
+    family_setting_up: "Настройка вашего семейного плана...",
+    family_storage_updated: "Хранилище обновлено",
+    family_plan_billing_notice:
+      "Вы используете план {{plan_name}}. Управляйте участниками, хранилищем и настройками на вкладке «Семья».",
+    go_to_family_settings: "Перейти к настройкам семьи",
+    current_billing_interval: "Оплата {{interval}}",
+    switching_billing: "Переключение...",
     daily: "Ежедневно",
     weekly: "Еженедельно",
     biweekly: "Раз в две недели",
@@ -4699,17 +5012,349 @@ export const ru = {
       "Автоматическая блокировка через {{duration}} неактивности",
     hours: "{{count}} часов",
     hours_one: "{{count}} час",
-    hours_few: "{{count}} часа",
     days: "{{count}} дней",
     days_one: "{{count}} день",
-    days_few: "{{count}} дня",
     failed_get_auth_data:
       "Не удалось загрузить данные для входа. Попробуйте снова.",
     downgrade: "Понизить",
+    upgrade: "Обновить тариф",
+    downgrade_scheduled:
+      "Переход на более низкий тариф запланирован на конец текущего периода",
     upgrade_to: "Улучшить до {{name}}",
     get_plan: "Выбрать {{name}}",
     save_percent: "ЭКОНОМИЯ {{percent}}%",
     downgrade_to: "Понизить до {{name}}",
+    billing_banner_title: "Откройте больше возможностей с Aster",
+    billing_banner_subtitle:
+      "Повысьте тариф или приобретите дополнительное хранилище для защиты вашей конфиденциальности.",
+    billing_banner_cta: "Изучить варианты",
+    storage_addons: "Дополнительное хранилище",
+    storage_addons_monthly_note:
+      "Дополнения продлеваются каждый месяц и оплачиваются отдельно от тарифа. При оплате криптовалютой вы сами выбираете срок предоплаты.",
+    storage_addons_yearly_note:
+      "Дополнения продлеваются каждый год и оплачиваются отдельно от тарифа. При оплате криптовалютой вы выбираете срок предоплаты.",
+    storage_addon_supernova_nudge:
+      "Если вам нужно больше 1 ТБ, рассмотрите тариф Supernova с 5 ТБ хранилища.",
+    storage_addon_add_size: "Добавить {{size}}",
+    storage_addon_usage_near:
+      "Хранилище почти заполнено. Добавьте место, чтобы продолжать получать почту.",
+    storage_addon_usage_full:
+      "Хранилище заполнено. Добавьте место, чтобы продолжать получать почту.",
+    bill_addon_summary: "{size} дополнительного хранилища",
+    bill_addon_pick_size: "Выберите, сколько добавить",
+    storage_addons_description:
+      "Нужно больше места? Приобретите дополнительное зашифрованное хранилище для вашего аккаунта.",
+    per_month_short: "/мес",
+    add_storage: "Добавить хранилище",
+    popular: "Популярный",
+    best_value: "Лучшая цена",
+    storage_purchase_coming_soon:
+      "Дополнительное хранилище скоро появится. Следите за обновлениями!",
+    purchase_addon: "Купить дополнение",
+    addon_purchased: "Дополнительное хранилище успешно приобретено.",
+    subscription_activated: "Подписка активирована.",
+    cancel_addon: "Отменить",
+    addon_cancelled: "Дополнительное хранилище успешно отменено.",
+    active_addons: "Ваши активные дополнения",
+    no_active_addons: "Нет активных дополнений хранилища.",
+    addon_limit_one_active:
+      "У вас уже есть активное дополнение к хранилищу. Отмените его перед покупкой нового.",
+    confirm_cancel_addon: "Отменить дополнительное хранилище",
+    confirm_cancel_addon_description:
+      "Вы уверены, что хотите отменить это дополнение хранилища? Дополнительное место будет доступно до конца текущего расчётного периода.",
+    addon_purchase_failed:
+      "Не удалось начать покупку дополнения. Попробуйте снова. Ваша оплата не изменилась.",
+    addon_cancel_failed:
+      "Не удалось отменить дополнительное хранилище. Попробуйте снова. Дополнение по-прежнему активно.",
+    addon_purchase_success: "Перенаправление на оплату...",
+    addon_checkout_opened: "Завершите покупку в новой вкладке.",
+    plan_recommended: "Рекомендуемый",
+    plan_top_tier_title: "У вас самый высокий тарифный план",
+    plan_top_tier_note:
+      "{{plan}} включает максимальный объём хранилища среди всех тарифов. Если нужно больше места, можно добавить дополнительное хранилище.",
+    plan_add_storage_link: "Добавить хранилище",
+    plan_current_title: "У вас тариф {{plan}}",
+    plan_current_note:
+      "Использовано {{percent}}% хранилища, свободного места ещё достаточно.",
+    plan_storage_tight_note:
+      "Использовано {{percent}}% хранилища. {{plan}} даёт больше места.",
+    money_back_guarantee: "Возврат денег в течение 30 дней",
+    plan_every_plan_includes:
+      "Каждый тариф включает Aster Calendar, сквозное шифрование и хранилище с нулевым доступом.",
+    cancel_anytime: "Отмена в любой момент",
+    billed_annually: "оплата раз в год",
+    save_annually_hint: "Экономьте 20 % при оплате за год",
+    per_year_short: "/год",
+    save_yearly: "Экономия {{amount}}",
+    billing_monthly: "Ежемесячно",
+    billing_yearly: "Ежегодно",
+    subscribe: "Подписаться",
+    free_plan_includes: "3 псевдонима \\u00b7 1 пользовательский домен",
+    upgrade_for_more:
+      "Перейдите на тариф выше, чтобы получить больше хранилища и функций",
+    free_upgrade_title: "Больше возможностей с {{plan}}",
+    free_upgrade_price_note: "Тарифы начинаются от {{price}} в месяц.",
+    upgrade_for_more_short: "Разблокировать дополнительно",
+    plans_coming_soon:
+      "Подписки на тарифы скоро появятся. Следите за обновлениями!",
+    free_plan_description:
+      "Вы на бесплатном тарифе. Изучите платные тарифы ниже для получения большего хранилища, псевдонимов и функций.",
+    free_plan_banner_title: "Вы используете бесплатный тариф",
+    plan_f_storage: "{{value}} зашифрованного хранилища",
+    plan_f_attachments: "Вложения до {{value}}",
+    plan_f_aliases: "{{value}} почтовых псевдонимов",
+    plan_f_domains: "{{value}} пользовательских доменов",
+    plan_f_send_limit: "{{value}} писем в день",
+    plan_f_templates: "{{value}} шаблонов писем",
+    plan_f_read_receipts: "Уведомления о прочтении",
+    plan_tip_attachments:
+      "Общий размер всех вложений в одном письме. Размер одного файла может достигать 50 МБ.",
+    plan_tip_signed_in_accounts:
+      "Сколько аккаунтов Aster можно одновременно держать авторизованными на одном устройстве. У каждого аккаунта своя подписка, а при переключении запрашивается пароль этого аккаунта.",
+    plan_tip_send_limit:
+      "Учитываются адреса за пределами Aster, счётчик обнуляется ежедневно в 00:00 UTC. У новых аккаунтов лимит ниже и достигает полного значения в течение первой недели.",
+    plan_tip_ghost_aliases:
+      "Отправляйте письма со случайного адреса, чтобы получатели не смогли связать их с вашей настоящей личностью.",
+    plan_tip_smart_folders:
+      "Автоматически раскладывайте письма по папкам по заданным вами правилам.",
+    plan_tip_folder_lock:
+      "Защитите важные папки отдельным паролем для дополнительной безопасности.",
+    plan_tip_sender_pinning:
+      "Привяжите псевдоним к определённым отправителям: только они смогут написать вам на этот адрес.",
+    plan_tip_alias_rules:
+      "Блокируйте или отправляйте в корзину письма для каждого псевдонима по отправителю или теме.",
+    plan_tip_reverse_alias:
+      "Отвечайте на любое письмо, не раскрывая свой настоящий адрес.",
+    plan_tip_alias_directory:
+      "Письмо на что-угодно.ключ@astermail.org автоматически создаёт новый псевдоним.",
+    plan_tip_instant_alias_delete:
+      "Удаляйте псевдонимы и закрывайте скрытые псевдонимы сразу: в Supernova не нужно ждать 30 дней до удаления.",
+    plan_tip_zero_knowledge:
+      "Мы не можем прочитать вашу сохранённую почту, даже по принуждению. Ваши ключи шифруются вашим паролем перед сохранением, поэтому мы никогда не видим их в незашифрованном виде.",
+    plan_tip_tracker_protection:
+      "Невидимые пиксели отслеживания удаляются до того, как письмо попадёт в ваш почтовый ящик.",
+    plan_tip_key_rotation:
+      "Автоматически меняйте ключи шифрования через равные промежутки времени для большей безопасности.",
+    plan_tip_imap_smtp:
+      "Подключите Apple Mail, Thunderbird, Outlook или любой клиент IMAP. Работает через приложение Aster Bridge на вашем устройстве.",
+    plan_tip_external_accounts:
+      "Подключайте и синхронизируйте почту внешних провайдеров, например Gmail или Outlook, прямо в Aster по IMAP или POP3.",
+    plan_tip_carddav:
+      "Синхронизируйте контакты с приложением «Контакты» на macOS и iOS, DAVx5 на Android или любым клиентом CardDAV. Работает через приложение Aster Bridge на вашем устройстве.",
+    plan_tip_alias_avatars:
+      "Задайте отдельные изображения профиля для каждого псевдонима и адреса на своём домене.",
+    plan_f_custom_themes: "Свои темы",
+    plan_f_smart_folders: "Умные папки",
+    plan_f_imap_smtp: "Доступ по IMAP и SMTP",
+    plan_f_imap_smtp_bridge:
+      "Доступ из почтового клиента (IMAP и SMTP) через Aster Bridge",
+    plan_f_bridge_hint:
+      "Работает через приложение-компаньон Aster Bridge на вашем устройстве.",
+    plan_f_external_accounts: "Внешние аккаунты (IMAP & POP3)",
+    plan_f_signed_in_accounts: "Подключённые аккаунты",
+    plan_f_caldav: "Синхронизация календаря между вашими устройствами",
+    plan_f_encrypted_exports: "Зашифрованный экспорт",
+    plan_f_hardware_keys: "Аппаратные ключи безопасности",
+    plan_f_api_access: "Доступ к API",
+    plan_f_support_email: "Поддержка по электронной почте",
+    plan_f_support_priority: "Приоритетная поддержка",
+    plan_f_tracker_protection: "Защита от трекеров",
+    plan_f_support_dedicated: "Выделенная поддержка в реальном времени",
+    plan_f_ghost_aliases: "{{value}} призрачных псевдонимов/мес",
+    plan_f_signatures: "{{value}} HTML-подписей",
+    plan_f_mail_rules: "{{value}} фильтров и правил почты",
+    plan_f_unlimited_folders: "Неограниченные папки и метки",
+    plan_f_unlimited_filters: "Неограниченные пользовательские фильтры",
+    plan_f_vacation_reply: "Автоответ на время отпуска",
+    plan_f_catch_all: "Адрес для приёма всей почты",
+    plan_f_auto_forwarding: "Автоматическая переадресация",
+    plan_f_subscription_manager: "Менеджер подписок",
+    plan_f_carddav_import: "Импорт контактов CardDAV",
+    plan_f_contact_merge: "Мастер объединения контактов",
+    plan_f_encrypted_export: "Зашифрованный экспорт",
+    plan_f_password_folders: "Папки, защищённые паролем",
+    plan_f_custom_key_rotation: "Настраиваемые интервалы ротации ключей",
+    plan_f_multi_accounts: "{{value}} мульти-аккаунтов",
+    feature_linked_accounts: "Связанные аккаунты",
+    plan_f_receipt_tracking: "Отслеживание чеков и доставки",
+    plan_f_early_access: "Ранний доступ к новым функциям",
+    plan_desc_ghost_aliases:
+      "Отправляйте со случайного адреса, скрывающего вашу личность",
+    plan_desc_advanced_aliases:
+      "Аватары, закрепление отправителей и правила для псевдонимов",
+    plan_desc_catch_all: "Получайте письма на любой адрес в вашем домене",
+    plan_desc_apps: "Подключите любое почтовое приложение через Aster Bridge",
+    plan_desc_vanguard: "Дополнительная защита от фишинга и трекеров",
+    plan_desc_smart_folders:
+      "Папки, которые сами наполняются по вашим правилам",
+    plan_desc_folder_lock: "Закройте личные папки вторым паролем",
+    plan_desc_external_accounts: "Читайте другие свои ящики прямо в Aster",
+    plan_desc_alias_directory:
+      "Новые псевдонимы создаются при поступлении письма",
+    plan_desc_multi_accounts: "Оставайтесь в нескольких аккаунтах одновременно",
+    plan_desc_instant_alias_delete: "Удаляйте псевдонимы без ожидания 30 дней",
+    plan_desc_encrypted_exports: "Скачайте почту зашифрованным архивом",
+    plan_desc_support_dedicated:
+      "Живой чат со специалистом, который знает ваш аккаунт",
+    plan_desc_early_access: "Пробуйте новые возможности раньше всех",
+    plan_feat_storage_50: "50 ГБ зашифрованного хранилища",
+    plan_feat_storage_500: "500 ГБ зашифрованного хранилища",
+    plan_feat_storage_5tb: "5 ТБ зашифрованного хранилища",
+    plan_feat_aliases_15: "15 псевдонимов эл. почты",
+    plan_feat_aliases_unlimited: "Безлимитные псевдонимы эл. почты",
+    plan_feat_domains_5: "5 собственных доменов",
+    plan_feat_domains_30: "30 собственных доменов",
+    plan_feat_domains_unlimited: "Безлимитные собственные домены",
+    plan_feat_attachments_50: "Вложения до 50 МБ",
+    plan_feat_attachments_100: "Вложения до 100 МБ",
+    plan_feat_attachments_250: "Вложения до 250 МБ",
+    plan_feat_mail_rules_unlimited: "Безлимитные правила почты",
+    plan_feat_e2ee: "Сквозное шифрование",
+    plan_feat_zero_knowledge: "Архитектура нулевого доступа",
+    plan_feat_tracker: "Блокировка трекеров и удалённых изображений",
+    plan_feat_advanced_aliases: "Расширенные псевдонимы",
+    plan_feat_catch_all: "Адрес catch-all",
+    plan_feat_auto_forward: "Автопересылка и автоответ в отпуске",
+    plan_feat_priority_support: "Приоритетная поддержка",
+    plan_feat_imap_smtp:
+      "Используйте любимое приложение почты (через Aster Bridge)",
+    plan_feat_folder_lock: "Блокировка папок",
+    plan_feat_smart_folders: "Умные папки",
+    plan_feat_vanguard: "Aster Vanguard",
+    plan_feat_read_receipts: "Уведомления о прочтении",
+    storage_approaching_title: "Хранилище заполняется.",
+    storage_approaching_description:
+      "Использовано более 75% хранилища. Удаление части старых писем или повышение тарифа обычно лучший способ остаться под защитой до того, как место закончится.",
+    storage_warning_title: "В хранилище остаётся мало места.",
+    storage_warning_description:
+      "Использовано более 90% хранилища. Удаление части писем или повышение тарифа обычно сохраняет поток новых писем.",
+    storage_overview_description:
+      "Посмотрите, что занимает место, и удалите ненужное.",
+    storage_promo_title: "Выгодное дополнительное хранилище",
+    storage_promo_body:
+      "Получите скидку {{percent}}% на первые {{months}} месяца дополнительного хранилища.",
+    storage_promo_body_singular:
+      "Получите скидку {{percent}}% на первый месяц дополнительного хранилища.",
+    storage_promo_note:
+      "Скидка действует только на первое дополнение хранилища.",
+    storage_promo_cta: "Посмотреть дополнения",
+    storage_select_option_first:
+      "Чтобы купить больше места, сначала выберите вариант.",
+    storage_used_of_total: "Использовано {{used}} из {{total}}",
+    storage_hero_title: "Aster storage",
+    inbox_footer_legal: "Правовая информация",
+    inbox_footer_terms: "Условия",
+    inbox_footer_privacy: "Конфиденциальность",
+    inbox_footer_other_device_activity:
+      "Последняя активность на другом устройстве: {{time}}",
+    inbox_footer_only_this_device: "Вход выполнен только на этом устройстве",
+    storage_nudge_almost_title: "Хранилище почти заполнено",
+    storage_nudge_critical_title: "В хранилище почти не осталось места",
+    storage_nudge_full_title: "Хранилище заполнено",
+    storage_nudge_offer: "Ещё {{size}} за {{price}} в месяц",
+    storage_nudge_offer_generic:
+      "Перейдите на другой тариф, чтобы получить больше места",
+    storage_nudge_body:
+      "Когда хранилище заполнится, вы не сможете отправлять и импортировать письма.",
+    storage_nudge_full_body:
+      "Вы не сможете отправлять и импортировать письма, пока не освободите место. Существующие письма в безопасности.",
+    storage_nudge_free_up: "Освободить место",
+    storage_nudge_get_storage: "Получить место",
+    storage_free_space: "Свободно {{size}}, использовано {{percent}} хранилища",
+    storage_breakdown_title: "Что занимает хранилище",
+    storage_breakdown_empty: "В хранилище пока ничего нет.",
+    storage_col_category: "Категория",
+    storage_col_items: "Элементы",
+    storage_items_count: "{{count}} элементов",
+    storage_items_count_one: "{{count}} элемент",
+    storage_col_size: "Размер",
+    storage_col_share: "Доля",
+    storage_capacity_title: "Объем",
+    storage_included_with_plan: "Включено в тариф",
+    storage_from_addons: "От дополнений",
+    storage_family_allocation: "Семейная квота",
+    storage_total_capacity: "Общий объем",
+    storage_available: "Доступно",
+    storage_folders_title: "Largest folders",
+    storage_folders_desc:
+      "Each block is sized by the space its folder uses. Select a block to see the details.",
+    storage_folders_empty: "No folder is using storage yet.",
+    storage_folder_share: "{{percent}} of used storage",
+    storage_folder_emails: "{{count}} emails",
+    storage_folder_emails_one: "{{count}} email",
+    storage_folder_attachments: "{{count}} attachments",
+    storage_folder_attachments_one: "{{count}} attachment",
+    storage_folder_average: "{{size}} average per email",
+    storage_other_folders: "Other folders",
+    storage_insights_title: "At a glance",
+    storage_insight_reclaimable: "Can be cleared",
+    storage_insight_reclaimable_hint: "Trash and spam",
+    storage_insight_largest: "Largest category",
+    storage_insight_average: "Average item size",
+    storage_insight_items: "Total items",
+    storage_status_healthy: "Plenty of space",
+    storage_status_filling: "Getting full",
+    storage_status_critical: "Almost full",
+    storage_status_full: "Storage full",
+    storage_meter_free: "Free",
+    storage_capacity_cell_note: "Each square is 1% of your storage.",
+    storage_cleanup_done: "Место освобождено",
+    storage_cleanup_failed: "Не удалось освободить место. Повторите попытку.",
+    storage_cleanup_confirm:
+      "Будет безвозвратно удалено элементов: {{count}}, освободится {{size}}. Отменить это нельзя.",
+    storage_locked_title: "Хранилище заполнено.",
+    storage_locked_description:
+      "Новая почта приостановлена, пока вы не освободите место. Ваши письма и события в безопасности. Чтобы снова получать почту, удалите часть писем или перейдите на тариф выше.",
+    storage_locked_bounce_warning:
+      "Входящая почта будет возвращаться отправителям через {{days}} дн., если место не освободится. Удаление части писем или повышение тарифа сохраняет их поступление.",
+    storage_full:
+      "Хранилище заполнено. Чтобы освободить место, повысьте тариф или удалите часть писем.",
+    plan_limit_reached:
+      "Достигнут лимит текущего тарифа. Перейдите на другой тариф или удалите часть элементов, чтобы освободить место.",
+    upgrade_to_unlock: "Повысьте тариф для разблокировки",
+    usage_overview: "Обзор использования",
+    usage_overview_description:
+      "Отслеживайте текущее использование функций вашего тарифа.",
+    usage_aliases: "Почтовые псевдонимы",
+    usage_domains: "Пользовательские домены",
+    usage_templates: "Шаблоны писем",
+    usage_signatures: "Подписи",
+    usage_ghost_aliases: "Призрачные псевдонимы за этот месяц",
+    usage_storage: "Хранилище",
+    usage_of: "{{current}} из {{limit}}",
+    usage_unlimited: "Безлимитно",
+    usage_at_limit: "Достигнут лимит",
+    usage_loading: "Загрузка данных об использовании...",
+    usage_contacts: "Контакты",
+    usage_filters: "Пользовательские фильтры",
+    usage_custom_categories: "Пользовательские категории",
+    upgrade_headroom_title: "Больше: {{resource}}",
+    upgrade_headroom_subtitle:
+      "Вы используете {{current}} из {{max}} ({{resource}}) в тарифе {{plan}}. Перейдите на другой тариф, чтобы увеличить лимит.",
+    upgrade_modal_title: "Обновите тариф для продолжения",
+    upgrade_modal_description_specific:
+      "Вы достигли лимита {{resource}} на тарифе {{plan}}. Перейдите на тариф выше, чтобы получить больше и держать календари синхронизированными.",
+    upgrade_modal_description_generic:
+      "Вы достигли лимита текущего тарифа. Перейдите на тариф выше, чтобы получить больше и держать календари синхронизированными.",
+    usage_linked_accounts: "Аккаунты с выполненным входом",
+    upgrade_linked_accounts_note:
+      "Все ваши аккаунты в безопасности. Это количество аккаунтов, вход в которые устройство сохраняет одновременно.",
+    upgrade_linked_accounts_link: "Узнайте, как работают несколько аккаунтов",
+    usage_external_accounts: "Внешние аккаунты",
+    upgrade_external_accounts_note:
+      "Смените тариф, чтобы подключить больше внешних аккаунтов.",
+    upgrade_generic_resource: "Лимит тарифа",
+    upgrade_perk_storage: "Больше места для событий, вложений и почты",
+    upgrade_perk_aliases: "Больше псевдонимов и пользовательских доменов",
+    upgrade_perk_domains: "Расширенные фильтры, подписи и шаблоны",
+    upgrade_perk_features: "Aster Calendar остается в каждом тарифе",
+    upgrade_view_plans: "Посмотреть тарифы",
+    upgrade_buy_storage: "Купить хранилище",
+    upgrade_inline_card_title: "Вы достигли лимита тарифного плана",
+    upgrade_inline_card_description:
+      "Обновите тариф для добавления новых элементов или удалите существующие.",
+    all_star_features: "Всё из тарифа Star, плюс:",
+    all_nova_features: "Всё из тарифа Nova, плюс:",
     payment: "Оплата",
     cancels: "Отменяется",
     renews: "Продлевается",
@@ -4765,6 +5410,8 @@ export const ru = {
     "connection.cdn_relay": "CDN-релей",
     "connection.cdn_relay_description":
       "Запросы проходят через глобальную CDN, прежде чем попасть в Aster. Ваш IP-адрес скрыт от Aster, а трафик не отличается от обычного трафика CDN.",
+    "connection.tor_warning":
+      "Весь трафик будет направлен через сеть Tor. Ожидайте снижения скорости.",
     "connection.status_connected": "Подключено",
     "connection.status_connecting": "Подключение...",
     "connection.status_error":
@@ -4802,10 +5449,18 @@ export const ru = {
     gmail_import_description: "MBOX из Google Takeout",
     outlook_import: "Outlook",
     outlook_import_description: "Файлы PST, MBOX или EML",
+    yahoo_import: "Почта Yahoo",
+    yahoo_import_description: "Экспорт в формате MBOX или EML",
+    icloud_import: "Почта iCloud",
+    icloud_import_description: "Экспорт в формате MBOX или EML",
     protonmail_import: "ProtonMail",
     protonmail_import_description: "Экспорт MBOX или EML",
     any_email_import: "Любая почта",
     any_email_import_description: "Файлы MBOX, EML, CSV, PST",
+    manual_import: "Ручной импорт",
+    manual_import_description: "Загрузите файлы MBOX, EML или PST",
+    mbox_import: "MBOX",
+    eml_import: "EML",
     search_history: "История поиска",
     folders_limit: "Папки",
     onboarding_compose_title: "Напишите первое письмо",
@@ -4845,6 +5500,7 @@ export const ru = {
     verify_2fa_setup:
       "Введите 6-значный код из приложения-аутентификатора для подтверждения настройки",
     two_factor_auth_enabled: "Двухфакторная аутентификация включена",
+    two_factor_auth_disabled: "Двухфакторная аутентификация отключена",
     backup_code_security_note:
       "Каждый резервный код можно использовать только один раз. Храните их в безопасном месте.",
     delete_alias_confirmation:
@@ -4857,6 +5513,12 @@ export const ru = {
       "Новые ghost-псевдонимы остаются активными 30 дней до возможности отзыва. Этот можно отозвать начиная с {{date}}. Перейдите на Supernova, чтобы отзывать ghost-псевдонимы мгновенно.",
     delete_signature_confirmation:
       "Вы уверены, что хотите удалить эту подпись? Это действие нельзя отменить.",
+    delete_signature_title: "Удалить подпись",
+    delete_signature_message:
+      "Вы уверены, что хотите удалить эту подпись? Это действие нельзя отменить.",
+    delete_template_title: "Удалить шаблон",
+    delete_template_message:
+      "Вы уверены, что хотите удалить этот шаблон? Это действие нельзя отменить.",
     delete_domain_confirmation:
       "Вы уверены, что хотите удалить этот домен? Это действие нельзя отменить.",
     delete_address_confirmation:
@@ -4872,6 +5534,9 @@ export const ru = {
     require_encryption_title: "Требовать шифрование",
     require_encryption_description:
       "Запретить отправку незашифрованных писем получателям с известными ключами",
+    obscure_subject_title: "Скрывать тему в зашифрованных письмах",
+    obscure_subject_description:
+      "Заменяет видимую тему тремя точками, когда письмо зашифровано, а настоящую тему передаёт внутри зашифрованной части",
     show_encryption_indicators_title: "Показывать индикаторы шифрования",
     show_encryption_indicators_description:
       "Отображать значки замка на зашифрованных сообщениях",
@@ -4911,6 +5576,14 @@ export const ru = {
     keyserver_status_not_published: "Не опубликован",
     keyserver_status_awaiting: "Ожидает подтверждения",
     keyserver_status_failed: "Не удалось",
+    keyserver_tip_published:
+      "Your public key is listed on keyservers. People who look up your address can find it and encrypt mail to you.",
+    keyserver_tip_not_published:
+      "Your public key is not listed on any keyserver yet. Nobody can find it by searching, so publish it only if you want people to encrypt mail to you with a key lookup.",
+    keyserver_tip_awaiting:
+      "A keyserver sent a confirmation email. Open it and confirm to finish publishing your key.",
+    keyserver_tip_failed:
+      "Publishing your key did not work. Try again in a few minutes.",
     keyserver_awaiting_hint:
       "Ваш ключ загружен. Проверьте почту: письмо с подтверждением от keys.openpgp.org, перейдите по ссылке, чтобы завершить публикацию.",
     keyserver_failed_hint:
@@ -4928,6 +5601,9 @@ export const ru = {
     info_require_encryption_title: "Требовать шифрование",
     info_require_encryption_description:
       "Отправляет только письма, которые могут быть зашифрованы. Если у получателя нет PGP-ключа, сообщение не будет отправлено.",
+    info_obscure_subject_title: "Скрывать тему в зашифрованных письмах",
+    info_obscure_subject_description:
+      "Темы обычно передаются без шифрования, поэтому их читает любой, через кого проходит письмо. Когда параметр включён, зашифрованное письмо уходит с тремя точками вместо темы, а настоящая тема защищена внутри зашифрованной части. Получатели, чей почтовый клиент поддерживает защищённые заголовки, увидят настоящую тему. Остальные увидят три точки в списке и найдут тему в начале письма, поэтому включайте параметр, только если этот компромисс вас устраивает.",
     info_storage_format_title: "Формат хранения",
     info_storage_format_description:
       "Aster Server хранит ваши зашифрованные письма в стандартном хранилище Aster. Частный IPFS хранит их в хранилище с адресацией по содержимому, которое также работает на серверах Aster. В обоих случаях расшифровать их могут только ваши ключи.",
@@ -5017,6 +5693,12 @@ export const ru = {
     compact_mode: "Компактный режим",
     compact_mode_description:
       "Показывать больше содержимого с меньшими интервалами",
+    minimize_sidebar: "Свернуть боковую панель",
+    minimize_sidebar_description:
+      "Свернуть боковую панель до значков для экономии места",
+    show_side_panel: "Показывать боковую панель",
+    show_side_panel_description:
+      "Держите контакты и другие быстрые инструменты на панели рядом с сообщениями.",
     enable_shortcuts_description:
       "Включить сочетания клавиш во всём приложении",
     font_size_small: "Маленький",
@@ -5030,6 +5712,180 @@ export const ru = {
     create_email_alias: "Создать псевдоним электронной почты",
     email_aliases: "Псевдонимы электронной почты",
     custom_domains_label: "Пользовательские домены",
+    domain_promo_title: "Используйте свой собственный домен",
+    domain_promo_subtitle:
+      "Привяжите свой домен для отправки и получения почты с персональным адресом",
+    domain_promo_cta: "Привязать домен",
+    domain_purchase_banner_title: "Получите собственный почтовый домен",
+    domain_purchase_banner_subtitle:
+      "Найдите, купите и начните получать почту за секунды. DNS настраивается автоматически.",
+    domain_purchase_banner_cta: "Купить домен",
+    domain_purchase_title: "Купить домен",
+    domain_purchase_search_placeholder: "Поиск доменного имени",
+    domain_purchase_per_year: "{{price}}/год",
+    domain_purchase_taken: "Занят",
+    domain_purchase_unchecked: "Не проверен",
+    domain_purchase_unchecked_hint:
+      "Сейчас не удалось проверить этот домен. Попробуйте позже.",
+    domain_purchase_no_results: "Доступных доменов не найдено",
+    domain_purchase_renews_at: "Продление: {{price}}/год",
+    domain_purchase_years: "Срок регистрации",
+    domain_purchase_one_year: "1 год",
+    domain_purchase_n_years: "{{count}} года",
+    domain_purchase_pay_with: "Оплатить",
+    domain_purchase_pay_card: "Картой",
+    domain_purchase_pay_crypto: "Криптовалютой",
+    domain_purchase_buy: "Купить за {{price}}",
+    domain_purchase_error: "Покупка не удалась. Попробуйте ещё раз.",
+    domain_purchase_error_taken:
+      "Этот домен только что заняли. Выберите другой.",
+    domain_purchase_error_limit:
+      "Вы достигли лимита доменов для вашего тарифа. Перейдите на более высокий тариф, чтобы добавить ещё.",
+    domain_purchase_error_slow_down:
+      "Сейчас слишком много заказов доменов. Завершите текущие или дождитесь их обработки.",
+    domain_purchase_progress_title: "Настройка {{domain}}",
+    domain_purchase_step_payment: "Платёж получен",
+    domain_purchase_step_registering: "Регистрация в NameSilo",
+    domain_purchase_step_dns: "Настройка DNS",
+    domain_purchase_step_activating: "Активация почтовых ящиков",
+    domain_purchase_step_done: "Домен активен",
+    domain_purchase_done_note:
+      "Ваш домен готов. Теперь вы можете создавать на нём адреса и псевдонимы.",
+    domain_purchase_slow_note:
+      "Это занимает больше времени, чем обычно. Мы завершим настройку в фоновом режиме и сообщим по почте.",
+    domain_purchase_refunded:
+      "Этот домен стал недоступен до того, как мы успели его зарегистрировать. Платёж возвращён.",
+    domain_purchase_try_instead: "Попробуйте один из этих вариантов",
+    domain_purchase_empty_subtitle:
+      "Введите слово, имя или полный домен. Мы проверим все продаваемые окончания и покажем, что свободно.",
+    domain_purchase_empty_included:
+      "В каждый домен входят приватность WHOIS, настроенный за вас DNS и неограниченные адреса.",
+    domain_purchase_terms_inline:
+      "Домены регистрируются через NameSilo. Совершая покупку, вы принимаете {{aster}}, {{registrar}} и {{icann}}. После создания домена регистрация не отменяется.",
+    domain_purchase_empty_title: "Введите что-нибудь, чтобы начать",
+    domain_purchase_search_failed: "Поиск не удался. Попробуйте ещё раз.",
+    domain_purchase_search_rate_limited:
+      "Слишком много запросов. Попробуйте ещё раз через минуту.",
+    domain_purchase_not_released:
+      "Покупка доменов пока недоступна. Она появится в одном из следующих обновлений.",
+    domain_purchase_retry: "Повторить",
+    domain_purchase_step_choose: "Выберите имя",
+    domain_purchase_step_checkout: "Оплата",
+    domain_purchase_step_activate: "Запуск",
+    domain_purchase_intro_title: "Давайте найдём ваш почтовый домен",
+    domain_purchase_intro_sub:
+      "Ответьте на два коротких вопроса, и мы покажем, что доступно.",
+    domain_purchase_intro_name_q:
+      "Какое имя вы хотите? Ваш бизнес, ваш проект или ваше собственное имя.",
+    domain_purchase_intro_name_ph:
+      "Введите название, например harborcoffee или alexcarter",
+    domain_purchase_intro_tld_q: "Есть любимое окончание?",
+    domain_purchase_intro_cta: "Показать, что доступно",
+    domain_purchase_intro_skip: "Пропустить, я поищу сам",
+    domain_purchase_intro_replay: "Показать пошаговое начало снова",
+    domain_purchase_intro_examples: "Или начните с примера",
+    domain_purchase_intro_tld_title: "Теперь выберите окончание",
+    domain_purchase_intro_tld_sub:
+      "Окончание влияет на цену и характер адреса. Если сомневаетесь, оставьте Все, и мы покажем всё, что подходит.",
+    domain_purchase_results_for: "Вот что мы нашли для {{name}}",
+    domain_purchase_results_for_sub:
+      "Выберите тот, который нравится. Оплата занимает всего минуту, и новый адрес сможет принимать почту сразу после завершения.",
+    domain_purchase_change_name: "Изменить название",
+    domain_purchase_purchased_desc:
+      "Домены, купленные через Aster, появляются здесь и автоматически работают как собственные домены. Выберите имя, оплатите и пользуйтесь сразу.",
+    domain_purchase_filter_price: "Максимальная цена",
+    domain_purchase_filter_price_any: "Любая цена",
+    domain_purchase_more_suggestions: "Предложить ещё варианты",
+    domain_purchase_sort_by: "Сортировать по",
+    domain_purchase_order_summary: "Сводка заказа",
+    domain_purchase_summary_whois: "Приватность WHOIS",
+    domain_purchase_summary_dns: "Автоматическая настройка DNS",
+    domain_purchase_summary_included: "Включено",
+    domain_purchase_total_today: "Итого сегодня",
+    domain_purchase_years_line: "Регистрация на {{count}} г.",
+    domain_purchase_secure_checkout: "Безопасная оплата через Stripe",
+    domain_purchase_crypto_warning_title: "Сначала пополните криптобаланс",
+    domain_purchase_crypto_warning_body:
+      "Криптозаказы оплачиваются с вашего криптобаланса Aster. Пополните счёт до покупки, иначе домен останется в ожидании, пока баланс не покроет всю сумму.",
+    domain_purchase_crypto_warning_hint:
+      "Пополнить можно в разделе оплаты, это тот же баланс, что используется для кредита аккаунта.",
+    domain_purchase_included_heading: "Что входит в стоимость домена",
+    domain_purchase_renew: "Продлить",
+    domain_purchase_manage: "Управление",
+    domain_purchase_manage_description:
+      "Проверьте эту регистрацию и продлите ее до окончания срока.",
+    domain_purchase_manage_status: "Статус",
+    domain_purchase_manage_status_active: "Активен",
+    domain_purchase_manage_status_expiring: "Скоро истекает",
+    domain_purchase_manage_registered: "Зарегистрирован",
+    domain_purchase_manage_expires: "Истекает",
+    domain_purchase_manage_term: "Срок",
+    domain_purchase_manage_paid: "Оплачено",
+    domain_purchase_manage_auto_renew_note:
+      "Этот домен не продлевается автоматически. Чтобы сохранить его, продлите его до даты окончания срока.",
+    domain_purchase_manage_dns: "Открыть настройку домена",
+    domain_purchase_manage_support_note:
+      "Чтобы перенести домен к другому регистратору или спросить о возврате средств, свяжитесь с поддержкой.",
+    domain_purchase_manage_support_subject: "Помощь с {{domain}}",
+    domain_purchase_filter_all: "Все",
+    domain_purchase_filter_available: "Доступные",
+    domain_purchase_filter_taken: "Заняты",
+    domain_purchase_sort_label: "Сортировка",
+    domain_purchase_sort_relevance: "Релевантность",
+    domain_purchase_sort_price_low: "Цена: по возрастанию",
+    domain_purchase_sort_price_high: "Цена: по убыванию",
+    domain_purchase_sort_az: "Имя: от A до Z",
+    domain_purchase_sort_discount: "Максимальная скидка",
+    domain_purchase_show_more: "Показать больше результатов",
+    domain_purchase_results_count: "Результатов: {{count}}",
+    domain_purchase_discount_tooltip:
+      "Акционная цена первого года от нашего регистратора. Далее продление по {{price}} в год.",
+    domain_purchase_purchased_info:
+      "Здесь показаны домены, купленные через Aster. Мы регистрируем их для вас с конфиденциальностью WHOIS, автоматически настраиваем весь почтовый DNS, и вы сразу можете создавать на них адреса. Каждый домен продлевается только с вашего согласия. Если позже вы захотите перенести домен к другому регистратору, наша поддержка выполнит перенос. ICANN блокирует перенос новых регистраций в первые 60 дней.",
+    domain_purchase_dont_have: "Нет домена? Нажмите здесь, чтобы купить.",
+    domain_purchase_sort_price: "Сначала дешёвые",
+    domain_purchase_leave_title: "Покинуть Aster Mail?",
+    domain_purchase_leave_message:
+      "Эта ссылка откроет {{host}} в новой вкладке.",
+    domain_purchase_purchased_label: "Купленные домены",
+    domain_purchase_purchased_empty: "Купленных доменов пока нет",
+    domain_purchase_renewal_empty_desc:
+      "After you buy a domain, you can turn on automatic renewal here so it never lapses.",
+    domain_purchase_purchased_expires: "Истекает {{date}}",
+    domain_purchase_purchased_in_progress: "Настраивается...",
+    domain_purchase_purchased_awaiting: "Ожидает оплаты",
+    domain_purchase_awaiting_note:
+      "Мы ещё не получили ваш платёж. Завершите оплату, чтобы оформить заказ, или закройте это окно и оплатите позже в разделе Купленные домены.",
+    domain_purchase_done_warmup:
+      "Обратите внимание: распространение DNS вашего домена по интернету может занять до часа, а провайдеры вроде Gmail поначалу осторожно относятся к совершенно новым доменам. Доставляемость улучшается по мере накопления истории домена.",
+    domain_purchase_create_first_address: "Создайте свой первый адрес",
+    domain_purchase_progress_note:
+      "Подождите, пока мы регистрируем ваш домен и настраиваем почтовые ящики. Обычно это занимает около минуты.",
+    domain_purchase_complete_cta: "Завершить покупку",
+    domain_purchase_open_checkout: "Открыть оплату снова",
+    domain_purchase_cancel_payment_title: "Отменить этот платёж?",
+    domain_purchase_cancel_payment_message:
+      "Вы действительно хотите отменить этот платёж за пользовательский домен?",
+    domain_purchase_cancel_payment_confirm: "Отменить платёж",
+    domain_purchase_cancel_payment_keep: "Оставить платёж",
+    domain_purchase_purchased_lapsed: "Истёк - купить снова",
+    domain_purchase_error_paused:
+      "Покупка доменов приостановлена на несколько минут. Повторите попытку чуть позже.",
+    domain_purchase_error_not_allowed:
+      "Этот домен сейчас недоступен для вашего аккаунта. Попробуйте другое имя или напишите в поддержку.",
+    domain_purchase_order_expired:
+      "Этот заказ истёк до оплаты. Начните новую покупку, чтобы получить домен.",
+    domain_purchase_order_lapsed:
+      "Срок действия этого домена истёк, он больше не активен. Купите его снова, чтобы вернуть.",
+    domain_purchase_terms_notice:
+      "Aster регистрирует домен от вашего имени через нашего партнёрского регистратора, и цена продления всегда показывается до оплаты. Если вы когда-нибудь дадите домену истечь, регистратор может взять плату за его восстановление.",
+    domain_purchase_terms_aster: "Условия использования Aster",
+    domain_purchase_terms_registrar: "Условия и положения NameSilo",
+    domain_purchase_terms_icann: "Права и обязанности владельцев доменов ICANN",
+    domain_purchase_detail_privacy_title: "Приватность по умолчанию",
+    domain_purchase_detail_setup_title: "Ноль настроек",
+    domain_purchase_detail_instant_title: "Готов за секунды",
+    domain_purchase_detail_ownership_title: "Полностью ваш",
     standard_aliases: "Стандартные",
     create_alias: "Создать псевдоним",
     alias_address: "Адрес псевдонима",
@@ -5103,12 +5959,12 @@ export const ru = {
     address_change_updating_key: "Обновление ключа шифрования",
     address_change_failed:
       "Изменение адреса не завершилось. Попробуйте еще раз.",
+    address_change_code_invalid: "Этот код неверный.",
     address_change_code_too_many:
       "Слишком много неверных кодов. Чтобы получить новый код, начните изменение заново.",
     address_change_code_expired:
       "Срок действия кода истек. Чтобы получить новый, начните изменение заново.",
     address_change_taken_now: "Этот адрес уже занят. Выберите другой.",
-    address_change_code_invalid: "Этот код неверный.",
     address_change_locked_plan: "Изменение адреса доступно в Supernova.",
     address_change_locked_cooldown: "Вы сможете снова изменить адрес {{date}}.",
     address_change_locked_cooldown_unknown:
@@ -5136,6 +5992,9 @@ export const ru = {
     primary_address_reset: "Сбросить на адрес по умолчанию",
     also_receives_at: "Также получает на {{email}}",
     alias_grace_days: "{{days}}д осталось",
+    alias_reserved: "Зарезервировано",
+    alias_grace_upgrade_hint:
+      "Обновите план, чтобы сохранить этот алиас активным",
     domain_grace_days: "{{days}}д осталось",
     domain_grace_upgrade_hint:
       "Перейдите на платный тариф, чтобы сохранить этот домен",
@@ -5143,16 +6002,35 @@ export const ru = {
     domain_shared_hint:
       "Этот домен принадлежит другому участнику вашего семейного тарифа. Изменять его настройки может только владелец.",
     domain_shared_label: "Общий доступ",
-    alias_reserved: "Зарезервировано",
-    alias_grace_upgrade_hint:
-      "Обновите план, чтобы сохранить этот алиас активным",
     alias_reserved_upgrade_hint:
       "Обновите план, чтобы повторно активировать этот алиас",
+    create_alias_display_name_label: "Отображаемое имя (необязательно)",
+    create_alias_display_name_placeholder: "Показывается как имя отправителя",
+    create_alias_note_label: "Заметка (необязательно)",
+    create_alias_note_placeholder: "Видно только вам",
+    alias_availability_on_save: "Доступность проверяется при сохранении.",
+    alias_decrypt_failed_title: "Не удалось расшифровать этот псевдоним",
+    alias_decrypt_failed_hint:
+      "Его данные недоступны на этом устройстве. Обычно помогает повторный вход или восстановление ключей.",
+    alias_orphaned_title: "Этот псевдоним по-прежнему получает почту",
+    alias_orphaned_hint:
+      "Его название зашифровано вашим прежним паролем, поэтому это устройство не может его прочитать. Если вы помните адрес, название можно восстановить. Письма на этот адрес по-прежнему приходят, а полный адрес виден в заголовке каждого доставленного сообщения.",
+    alias_restore_action: "Восстановить псевдоним",
+    alias_restore_prompt:
+      "Введите адрес. Aster сверит его с этим псевдонимом, прежде чем восстановить название.",
+    alias_restore_placeholder: "Адрес",
+    alias_restore_confirm: "Восстановить",
+    alias_restore_mismatch:
+      "Этот адрес не совпадает с псевдонимом. Проверьте заголовок доставленного сообщения.",
+    alias_restore_failed: "Попробуйте снова.",
+    recently_deleted_load_failed:
+      "Не удалось загрузить недавно удалённые псевдонимы. Попробуйте снова.",
     invalid_address: "Введите действительный адрес электронной почты.",
     alias_already_taken:
       "Этот псевдоним уже используется. Другой обычно подходит.",
     alias_create_failed:
       "Этот псевдоним не сохранился. Попробуйте снова. Другие ваши псевдонимы не изменились.",
+    alias_captcha_required: "Пройдите проверку, чтобы создать псевдоним.",
     alias_generate_failed:
       "Сейчас не удалось создать псевдоним. Попробуйте снова.",
     alias_invalid:
@@ -5322,6 +6200,7 @@ export const ru = {
     feature_tor_support: "Поддержка Tor",
     feature_link_tracking: "Защита от отслеживания ссылок",
     feature_remote_image_blocking: "Блокировка удалённых изображений",
+    feature_tracker_protection: "Защита от трекеров",
     feature_import_gmail: "Импорт из Gmail",
     feature_import_outlook: "Импорт из Outlook",
     feature_export_emails: "Экспорт писем",
@@ -5347,6 +6226,7 @@ export const ru = {
     feature_api_access: "Доступ к API",
     feature_100_emails: "100 писем",
     feature_200_emails: "200 писем",
+    feature_1000_emails: "1000 писем",
     feature_500_emails: "500 писем",
     feature_10_seconds: "10 секунд",
     feature_30_seconds: "30 секунд",
@@ -5420,10 +6300,28 @@ export const ru = {
     delete_confirmation_word: "DELETE",
     type_delete_placeholder: "Введите {word} здесь",
     enter_your_password_placeholder: "Введите ваш пароль",
+    all_info_permanently_deleted:
+      "Вся ваша информация будет безвозвратно удалена.",
+    password_label: "Пароль",
+    two_factor_code_label: "Код двухфакторной аутентификации",
+    type_delete_to_confirm: "Введите {word} для подтверждения",
+    deleting_label: "Удаление...",
+    delete_account_button: "Удалить аккаунт",
     macos: "macOS",
     windows_linux: "Windows/Linux",
     font_size_description: "Настроить базовый размер текста во всём интерфейсе",
     font_size_reset: "Сбросить",
+    font_size_decrease: "Мельче",
+    font_size_increase: "Крупнее",
+    font_size_description_desktop:
+      "Меняет размер текста писем и части текста в приложении. Чтобы увеличить всё, измените параметр «Размер интерфейса» в разделе «Внешний вид».",
+    interface_zoom: "Размер интерфейса",
+    interface_zoom_description:
+      "Увеличивает или уменьшает текст, значки и отступы во всём приложении.",
+    interface_zoom_shortcut:
+      "Чтобы изменить размер с клавиатуры, нажмите Ctrl+Плюс или Ctrl+Минус. Чтобы вернуть исходный размер, нажмите Ctrl+0.",
+    interface_zoom_shortcut_mac:
+      "Чтобы изменить размер с клавиатуры, нажмите Command+Плюс или Command+Минус. Чтобы вернуть исходный размер, нажмите Command+0.",
     vision_description: "Настройки для улучшения видимости и контраста",
     color_vision_description:
       "Применить цветовые фильтры для адаптации интерфейса при нарушениях цветового зрения",
@@ -5439,12 +6337,14 @@ export const ru = {
     created_date: "Создано {{date}}",
     export_public_key_label: "Экспортировать открытый ключ",
     export_private_key_label: "Экспортировать закрытый ключ",
-    export_private_key_warning:
-      "Храните файл в надёжном месте и никому его не передавайте. Любой, у кого он есть, сможет читать вашу почту.",
-    export_two_factor_hint:
-      "В вашем аккаунте включена двухфакторная аутентификация. Введите текущий код из приложения-аутентификатора, чтобы продолжить.",
     verify_identity_export:
       "Подтвердите свою личность для экспорта закрытого ключа",
+    export_private_key_warning:
+      "Храните файл в надёжном месте и никому его не передавайте. Любой, у кого он есть, сможет читать вашу почту.",
+    export_private_key_confirm:
+      "Я понимаю риски и буду хранить свой закрытый ключ в безопасности.",
+    export_two_factor_hint:
+      "В вашем аккаунте включена двухфакторная аутентификация. Введите текущий код из приложения-аутентификатора, чтобы продолжить.",
     two_fa_code_label: "Код 2FA",
     codes_remaining_count: "Осталось {{remaining}} из {{total}}",
     codes_used_count: "{{used}} использовано",
@@ -5489,6 +6389,9 @@ export const ru = {
       "Вы также можете создавать адреса на ваших подтверждённых пользовательских доменах.",
     alias_taken_try_different:
       "Этот псевдоним уже занят. Попробуйте другое имя.",
+    alias_is_available: "Этот псевдоним доступен.",
+    alias_not_available: "Этот псевдоним занят. Другой обычно подходит.",
+    checking_availability: "Проверка доступности...",
     upgrade_plan_more_aliases:
       "Обновите тариф, чтобы создать больше псевдонимов и разблокировать дополнительные функции.",
     upgrade_plan_more_domains:
@@ -5500,8 +6403,92 @@ export const ru = {
     add_first_domain:
       "Добавьте ваш первый пользовательский домен, чтобы начать",
     continue_setup: "Продолжить настройку",
+    domain_pending_hint:
+      "Нажмите «Продолжить настройку», чтобы настроить DNS-записи и подтвердить домен.",
     verified_count: "{{count}}/5 проверено",
     used_count: "{{current}} / {{max}} использовано",
+    domains_usage_tip:
+      "You have used {{current}} of {{max}} domains on your plan.",
+    domains_app_title: "Aster Domains",
+    domains_app_process_heading: "How it works",
+    domains_app_step_choose_title: "Choose a domain",
+    domains_app_step_choose_desc:
+      "Search for a name, transfer one in, or connect your own.",
+    domains_app_step_register_title: "Pay and register",
+    domains_app_step_register_desc:
+      "Aster registers it for you, with no separate registrar account.",
+    domains_app_step_dns_title: "Set up DNS",
+    domains_app_step_dns_desc: "Aster adds and checks your mail records.",
+    domains_app_step_address_title: "Add addresses",
+    domains_app_step_address_desc:
+      "Create addresses on the domain and use them in Aster Mail.",
+    domains_app_step_renew_title: "Renew",
+    domains_app_step_renew_desc:
+      "See the price first, then turn on automatic renewal.",
+    domain_action_hide_records: "Hide DNS records",
+    domain_action_manage_dns: "Edit DNS records",
+    domain_action_registration: "Renewal and registration",
+    domains_app_moved_note:
+      "Your current domains have moved over to Aster Domains automatically. Nothing has changed, and this is a new interface for the same domains.",
+    domains_app_know_heading: "Good to know",
+    domains_app_know_middleman_title: "Aster handles the registrar for you",
+    domains_app_know_middleman_desc:
+      "Aster registers and manages your domain through NameSilo, an ICANN-accredited registrar. You work only with Aster, and you never need a separate registrar account.",
+    domains_app_know_privacy_title: "Your details stay private",
+    domains_app_know_privacy_desc:
+      "Aster keeps your contact details out of public WHOIS where the registry allows. A few extensions require public data, and Aster cannot hide it there.",
+    domains_app_know_accurate_title: "Registration details must be accurate",
+    domains_app_know_accurate_desc:
+      "ICANN rules require accurate contact details for every domain. A domain with false details can be suspended.",
+    domains_app_know_transfer_title: "New domains are locked for 60 days",
+    domains_app_know_transfer_desc:
+      "ICANN rules lock every new registration and transfer for 60 days. You can move the domain to another registrar after that.",
+    domains_app_know_renew_title: "Renewals keep your addresses working",
+    domains_app_know_renew_desc:
+      "You see the renewal price before you pay. If a domain expires, its website and email addresses stop working, so turn on automatic renewal or renew it yourself.",
+    domains_app_know_refund_title: "Registrations are final",
+    domains_app_know_refund_desc:
+      "Check the name before you pay. If the domain becomes unavailable before Aster registers it, you are refunded automatically.",
+    domains_app_info_dns:
+      "DNS records are public settings that tell the internet where to deliver your mail and how to check it came from you. MX records receive mail. SPF, DKIM, and DMARC help other servers trust mail from your domain.",
+    domains_app_info_whois:
+      "WHOIS is a public directory that lists who registered a domain. Aster keeps your details out of it where the registry allows.",
+    domains_app_info_icann:
+      "ICANN is the nonprofit that sets the rules for domain names. Every registrar must follow them.",
+    domains_app_info_lock:
+      "A registrar lock stops a domain from moving to another registrar. ICANN requires it for the first 60 days after a new registration or transfer.",
+    domains_app_terms: "Terms of service",
+    domains_app_what_you_can_do: "What you can do",
+    domains_app_intro:
+      "Register domains, manage your DNS, and run everything through Aster as your DNS provider.",
+    domains_app_register_title: "Register new domains",
+    domains_app_register_desc:
+      "Search for a domain and buy it. Aster sets up your mail DNS records for you.",
+    domains_app_transfer_title: "Transfer domains in",
+    domains_app_transfer_desc:
+      "Move a domain you already own to Aster and manage it in one place.",
+    domains_app_dns_title: "Manage your DNS",
+    domains_app_dns_desc:
+      "Edit records, check your email setup, and control renewals without leaving Aster.",
+    domains_app_connect_title: "Connect a domain you own",
+    domains_app_connect_desc:
+      "Keep your registrar and use the domain with Aster Mail addresses.",
+    domains_app_more_note:
+      "We may add more services to Aster Domains, and some may be free with your Aster account.",
+    domains_app_open: "Open Aster Domains",
+    domains_app_path_heading: "Which one are you?",
+    domains_app_path_own_title: "I already have a domain",
+    domains_app_path_own_desc:
+      "Keep it at your current registrar. Aster shows you the DNS records to add there, then checks them for you.",
+    domains_app_path_own_cta: "Add my domain",
+    domains_app_manage_cta: "Manage my domains",
+    domains_app_path_buy_title: "I need a domain",
+    domains_app_path_buy_desc:
+      "Search for a name and buy it from Aster. We set up all DNS records for you, so there is nothing to copy.",
+    domains_app_path_buy_cta: "Buy a domain",
+    domains_app_learn_more: "Learn more",
+    app_version_tip:
+      "This is your current version number. It tells you which release of {{product}} you are using. Include it when you contact support so we can match your report to the right release, and check Settings to see if an update is available.",
     alias_usage_remaining: "В вашем плане осталось {{count}} псевдонимов",
     alias_usage_remaining_one: "В вашем плане остался {{count}} псевдоним",
     alias_usage_remaining_other: "В вашем плане осталось {{count}} псевдонимов",
@@ -5511,6 +6498,7 @@ export const ru = {
       "{{plan}} даёт неограниченные псевдонимы за {{price}} в месяц.",
     alias_cap_upsell_alternative:
       "{{plan}} снимает ограничение на псевдонимы, если нужно больше.",
+    alias_cap_upsell_title: "Получите больше псевдонимов",
     alias_cap_upsell_cta: "Перейти на {{plan}}",
     special_offer_button: "Спецпредложение",
     special_offer_title: "Приватная почта и календарь за полцены",
@@ -5527,16 +6515,16 @@ export const ru = {
     special_offer_feature_aliases: "Неограниченные псевдонимы",
     special_offer_feature_vanguard: "Усиленная защита с Vanguard",
     special_offer_feature_storage: "500 ГБ зашифрованного хранилища",
-    special_offer_why_body:
-      "Aster является независимой компанией с небольшой командой, и ваша поддержка очень много для нас значит. Подписки поддерживают работу сервиса и позволяют нам каждый день бережно развивать Aster, а с этим предложением начать проще.",
-    special_offer_why_label: "Почему это предложение?",
-    special_offer_feature_vanguard_body:
-      "Блокировка приложения и расширенная защита конфиденциальности.",
+    special_offer_feature_aliases_body: "Отдельный адрес для каждого сайта.",
+    special_offer_feature_storage_body: "Места хватит на годы писем и файлов.",
+    special_offer_feature_domains: "До 30 собственных доменов",
     special_offer_feature_domains_body:
       "Отправляйте письма с адресов на своих доменах.",
-    special_offer_feature_domains: "До 30 собственных доменов",
-    special_offer_feature_storage_body: "Места хватит на годы писем и файлов.",
-    special_offer_feature_aliases_body: "Отдельный адрес для каждого сайта.",
+    special_offer_feature_vanguard_body:
+      "Блокировка приложения и расширенная защита конфиденциальности.",
+    special_offer_why_label: "Почему это предложение?",
+    special_offer_why_body:
+      "Aster является независимой компанией с небольшой командой, и ваша поддержка очень много для нас значит. Подписки поддерживают работу сервиса и позволяют нам каждый день бережно развивать Aster, а с этим предложением начать проще.",
     special_offer_fine_print:
       "Первые {{months}} месяцев вы платите {{offer_price}} в месяц. Затем тариф продлевается за {{price}} в месяц, пока вы не отмените его в Настройках.",
     special_offer_dismiss: "Больше не показывать это предложение",
@@ -5550,11 +6538,14 @@ export const ru = {
     special_offer_fine_print_year:
       "За первый год вы платите {{offer_price}}. Затем тариф продлевается за {{price}} в год, пока вы не отмените его в Настройках.",
     special_offer_billing_period: "Период оплаты",
-    special_offer_black_friday_title: "Чёрная пятница: скидка {{percent}}% на {{months}} месяцев",
-    special_offer_black_friday_body: "Выберите любой годовой тариф или любой месячный тариф, кроме Star, со скидкой {{percent}}% на первые {{months}} месяцев.",
+    special_offer_black_friday_title:
+      "Чёрная пятница: скидка {{percent}}% на {{months}} месяцев",
+    special_offer_black_friday_body:
+      "Выберите любой годовой тариф или любой месячный тариф, кроме Star, со скидкой {{percent}}% на первые {{months}} месяцев.",
     special_offer_ends_in: "Заканчивается через {{time}}",
     special_offer_not_on_star_monthly: "Недоступно для месячного тарифа Star",
-    special_offer_renews_at: "Продлевается по цене {{price}} через {{months}} месяцев",
+    special_offer_renews_at:
+      "Продлевается по цене {{price}} через {{months}} месяцев",
     special_offer_success_title_plan: "Спасибо. Теперь у вас {{plan}}.",
     special_offer_choose_plan: "Выберите тариф",
     plan_billing_terms:
@@ -5580,6 +6571,102 @@ export const ru = {
       "Распространение DNS-изменений может занять до 48 часов. Вы можете закрыть этот мастер и проверить позже.",
     configure_dns_description:
       "Следуйте каждому шагу для настройки вашего домена. Aster проверяет записи напрямую через DNS.",
+    domain_step_ownership_title: "Подтвердите, что домен ваш",
+    domain_step_mx_title: "Получайте почту на своём домене",
+    domain_step_spf_title: "Разрешите Aster отправлять почту от вашего имени",
+    domain_step_dkim_title: "Подписывайте исходящую почту",
+    domain_step_dmarc_title: "Не дайте другим выдавать себя за вас",
+    domain_step_tlsrpt_title: "Получайте отчёты об ошибках шифрования",
+    domain_health_ok_title: "{{domain}} работает",
+    domain_connect_field_type: "Тип",
+    domain_connect_host_blank: "Оставьте пустым или введите @",
+    domain_connect_at_hint:
+      "@ означает сам домен {{domain}}. Если ваш DNS-провайдер не принимает @, оставьте это поле пустым.",
+    domain_connect_status_found: "Найдено",
+    domain_connect_record_found: "Запись найдена",
+    domain_connect_moving_next: "Переход к следующему шагу",
+    domain_connect_not_found_title: "Пока не найдено",
+    domain_connect_not_found_body:
+      "Изменения DNS могут появиться через несколько минут. Проверьте ещё раз чуть позже.",
+    domain_connect_progress: "{{verified}} of {{total}} records verified.",
+    domain_connect_using_domain: "Aster будет использовать {{domain}}",
+    domain_connect_howto_signin:
+      "Войдите туда, где вы управляете DNS своего домена. Обычно это компания, у которой вы купили домен.",
+    domain_connect_howto_open:
+      "Откройте настройки DNS и добавьте новую запись.",
+    domain_connect_howto_fill:
+      "Выберите тип записи {{type}}, затем скопируйте имя хоста и значение сверху в соответствующие поля.",
+    domain_connect_howto_fill_mx:
+      "Выберите тип записи MX, затем скопируйте имя хоста, приоритет и почтовый сервер сверху в соответствующие поля.",
+    domain_connect_howto_save: "Сохраните запись и нажмите «Проверить сейчас».",
+    domain_connect_ownership_description:
+      "Добавьте эту запись TXT, чтобы Aster мог подтвердить, что домен принадлежит вам. Остальные записи проверяются после того, как найдена эта.",
+    domain_connect_status_missing: "Пока не найдено",
+    domain_connect_status_checking: "Проверка",
+    domain_connect_status_waiting: "Ещё не проверено",
+    domain_connect_how_to: "Как её добавить",
+    domain_connect_intro:
+      "Используйте свой домен для адресов электронной почты. Затем вы добавите несколько DNS-записей, а Aster проверит их за вас.",
+    domain_connect_no_domain: "Нет домена?",
+    domain_connect_buy_link: "Купите его в Aster",
+    domain_connect_title: "Подключение {{domain}}",
+    domain_connect_done_title: "Домен {{domain}} подключён",
+    domain_connect_done_body:
+      "Ваш домен готов. Теперь можно создавать адреса на нём.",
+    domain_connect_saved_note: "Все обязательные записи на месте.",
+    domain_connect_finish_later: "Завершить позже",
+    domain_connect_check_now: "Проверить сейчас",
+    domain_health_ok_body:
+      "Вы можете отправлять и получать почту на этом домене, а письма подписываются и попадают во «Входящие».",
+    domain_health_warning_title:
+      "Почта работает, но письма могут попадать в спам",
+    domain_health_warning_body:
+      "Вы получаете почту на этом домене. Выполните пункты ниже, чтобы отправляемым письмам тоже доверяли.",
+    domain_health_critical_title: "Вы не получаете письма",
+    domain_health_critical_body:
+      "Письма на этот домен не доходят до Aster. Исправьте пункт ниже, и доставка возобновится за несколько минут.",
+    domain_health_unknown_title: "Не удалось прочитать ваш DNS",
+    domain_health_unknown_body:
+      "Обычно это значит, что записи только что изменены и ещё не распространились. Мы продолжим проверять.",
+    domain_health_recheck: "Проверить сейчас",
+    domain_health_checking: "Проверка",
+    domain_health_last_checked: "Последняя проверка в {{when}}",
+    domain_health_auto_checking:
+      "Автоматическая проверка каждые несколько секунд",
+    domain_check_mx_label: "Получение почты",
+    domain_check_spf_label: "Разрешение на отправку",
+    domain_check_dkim_label: "Подпись сообщений",
+    domain_check_dmarc_label: "Защита от подмены отправителя",
+    domain_check_mx_pass:
+      "Письма на этот домен приходят в ваши «Входящие» в Aster.",
+    domain_check_spf_pass:
+      "Другие провайдеры принимают письма, которые Aster отправляет от вашего имени.",
+    domain_check_dkim_pass:
+      "Исходящая почта подписана, поэтому её не считают поддельной.",
+    domain_check_dmarc_pass:
+      "Никто другой не сможет отправлять письма от имени вашего домена.",
+    domain_check_unknown:
+      "Пока не удалось прочитать эту запись. Проверка продолжается.",
+    domain_check_generic_failure:
+      "Эта запись ещё настроена неверно. Добавьте запись ниже, чтобы исправить.",
+    domain_reason_mx_missing:
+      "Вам пока никто не может написать. У домена нет маршрута почты, поэтому письма возвращаются отправителю.",
+    domain_reason_mx_points_elsewhere:
+      "Почта уходит к прежнему провайдеру, а не в Aster. Удалите старые MX-записи, чтобы письма приходили в этот ящик.",
+    domain_reason_spf_missing:
+      "Ваши письма могут отклоняться или попадать в спам: другим провайдерам ничто не сообщает, что Aster вправе отправлять от вашего имени.",
+    domain_reason_spf_missing_include:
+      "У домена уже есть SPF-запись, но в ней нет Aster. Добавьте Aster, иначе исходящие письма могут отклоняться.",
+    domain_reason_spf_duplicate_records:
+      "У вас несколько SPF-записей. Провайдеры игнорируют их все, поэтому объедините их в одну.",
+    domain_reason_dkim_missing_or_stale:
+      "Исходящая почта не подписана и выглядит поддельной. Добавьте запись подписи, чтобы письмам доверяли.",
+    domain_reason_dmarc_missing:
+      "Кто угодно может отправлять письма от имени вашего домена. Добавьте эту запись, когда заработают два пункта выше.",
+    domain_fix_show_record: "Показать запись для добавления",
+    domain_fix_hide_record: "Скрыть запись",
+    domain_provider_detected: "Вашим DNS управляет {{provider}}",
+    domain_provider_open: "Открыть {{provider}}",
     domain_input_description:
       "Введите имя вашего домена. Вам будет предложена пошаговая настройка DNS после добавления.",
     domain_limit_all_used:
@@ -5775,6 +6862,8 @@ export const ru = {
     smtp_test_failed:
       "Тест исходящего сервера не прошёл. Главные пункты для проверки ниже: сервер, порт и пароль.",
     deleted_emails_count: "Удалено {{count}} письм(о/а)",
+    deleted_emails_count_other: "Удалено {{count}} письма",
+    deleted_emails_count_one: "Удалено {{count}} письмо",
     edit_external_account_description:
       "Обновите настройки внешнего аккаунта. Повторно введите учётные данные для их обновления.",
     add_external_account_description:
@@ -5818,6 +6907,25 @@ export const ru = {
     sync_failed:
       "Синхронизация не завершилась, и повтор будет автоматическим. Почта по обеим сторонам в безопасности.",
     not_synced: "Не синхронизировано",
+    protocol_tooltip_imap:
+      "IMAP хранит сообщения на сервере и синхронизирует каждое изменение на всех ваших устройствах.",
+    protocol_desc_imap:
+      "Синхронизирует папки и поддерживает актуальность на всех ваших устройствах.",
+    protocol_desc_pop3:
+      "Скачивает сообщения один раз и больше ничего не синхронизирует.",
+    protocol_tooltip_pop3:
+      "POP3 скачивает сообщения на одно устройство и не отправляет изменения обратно.",
+    protocol_tooltip_jmap:
+      "JMAP: современный протокол синхронизации, который поддерживают немногие провайдеры.",
+    account_enabled_tooltip: "Этот аккаунт синхронизируется.",
+    account_paused_tooltip: "Синхронизация этого аккаунта приостановлена.",
+    account_pause_tooltip: "Приостановить синхронизацию",
+    account_resume_tooltip: "Возобновить синхронизацию",
+    last_sync_tooltip: "Когда этот аккаунт синхронизировался в последний раз",
+    not_synced_tooltip: "Этот аккаунт еще не синхронизировался.",
+    sync_now_tooltip: "Синхронизировать сейчас",
+    edit_account_tooltip: "Изменить аккаунт",
+    remove_account_tooltip: "Удалить аккаунт",
     sync_failed_detail:
       "Последняя синхронизация в {{time}} не завершилась. Повторная попытка или проверка пароля учётной записи обычно решает вопрос.",
     external_accounts: "Внешние аккаунты",
@@ -5829,12 +6937,22 @@ export const ru = {
     no_external_accounts_description:
       "Подключите внешний почтовый аккаунт для импорта и отправки писем от других провайдеров",
     external_account_count: "{{count}} внешний(-их) аккаунт(ов)",
+    external_account_count_other: "{{count}} внешних аккаунта",
+    external_account_count_one: "{{count}} внешний аккаунт",
     email_count: "{{count}} письм(о/а)",
+    email_count_other: "{{count}} письма",
+    email_count_one: "{{count}} письмо",
     purge_confirm_message:
       "Это навсегда удалит все {{count}} импортированных письм(о/а) из {{email}}. Это действие нельзя отменить.",
+    purge_confirm_message_other:
+      "Будет навсегда удалено {{count}} письма, импортированных из {{email}}. Это действие нельзя отменить.",
+    purge_confirm_message_one:
+      "Будет навсегда удалено {{count}} письмо, импортированное из {{email}}. Это действие нельзя отменить.",
     this_account: "этого аккаунта",
     storage_limit_reached: "Достигнут лимит хранилища",
     auto_forward_title: "Автопереадресация",
+    auto_forward_description:
+      "Автоматически пересылать входящие письма на другие адреса на основе условий. Правила переадресации оценивают заголовки писем (отправитель, получатель, тема) без доступа к содержимому писем.",
     forwarding_failed_badge: "Не доставляется",
     forwarding_failed_encryption:
       "Включена настройка Требовать шифрование, но у {{ address }} нет PGP-ключа, поэтому письма не пересылаются. Отключите Требовать шифрование в настройках шифрования или добавьте открытый ключ получателя.",
@@ -5853,8 +6971,6 @@ export const ru = {
       "Адрес подтверждён. Пересылка теперь активна.",
     forwarding_confirmed_failed:
       "Эта ссылка подтверждения недействительна или устарела. Отправьте новую из правила.",
-    auto_forward_description:
-      "Автоматически пересылать входящие письма на другие адреса на основе условий. Правила переадресации оценивают заголовки писем (отправитель, получатель, тема) без доступа к содержимому писем.",
     add_rule: "Добавить правило",
     edit_forwarding_rule: "Редактировать правило переадресации",
     create_forwarding_rule: "Создать правило переадресации",
@@ -5866,6 +6982,8 @@ export const ru = {
     allowlist_description:
       "Письма от разрешённых отправителей никогда не будут помечены как спам.",
     add_to_allowlist: "Добавить в список разрешённых",
+    allowlist_popup_description:
+      "Письма от этого отправителя или домена никогда не будут отмечены как спам и всегда будут попадать во входящие.",
     entire_domain: "Весь домен",
     unreadable_entry_title: "Нечитаемая запись",
     unreadable_entry_hint:
@@ -5875,9 +6993,16 @@ export const ru = {
     external_accounts_limit_reached:
       "Можно подключить до 5 аккаунтов. Чтобы добавить еще один, сначала удалите один из них.",
     no_allowed_senders: "Нет разрешённых отправителей",
+    failed_to_load_allowlist:
+      "Не удалось загрузить список разрешённых. Попробуйте снова.",
+    failed_to_load_blocklist: "Попробуйте снова.",
     add_senders_allowlist_hint:
       "Добавьте отправителей или домены, чтобы их письма всегда попадали во входящие",
+    allow_sender: "Разрешить отправителя",
+    sender_added_to_allowlist: "Отправитель добавлен в список разрешённых",
     allowed_senders_count: "{{count}} разрешённых отправителей",
+    allowed_senders_count_other: "{{count}} разрешённых отправителя",
+    allowed_senders_count_one: "{{count}} разрешённый отправитель",
     added_on_date: "Добавлено {{date}}",
     enter_domain_placeholder: "Введите домен (например, company.com)",
     enter_email_placeholder: "Введите адрес электронной почты...",
@@ -5888,24 +7013,21 @@ export const ru = {
     drag_drop_files: "Перетащите файлы в эту область",
     supported_import_formats: "Поддерживаются форматы MBOX, EML, CSV и PST",
     browse_files: "Выбрать файлы",
+    browse_folder: "Выбрать папку",
     importing_emails_progress: "Импорт писем...",
+    import_folder_prep_status: "Подготовка папок... ({{ done }}/{{ total }})",
     emails_of_total: "{{current}} из {{total}} писем",
     cancel_import: "Отменить импорт",
     emails_imported_count: "{{count}} писем импортировано",
     emails_imported_count_one: "{{count}} письмо импортировано",
-    emails_imported_count_few: "{{count}} письма импортированы",
     duplicates_skipped: "{{count}} дубликатов пропущено",
     duplicates_skipped_one: "{{count}} дубликат пропущен",
-    duplicates_skipped_few: "{{count}} дубликата пропущены",
     import_drafts_chats_skipped: "{{count}} черновиков и чатов пропущено",
     import_drafts_chats_skipped_one: "{{count}} черновик или чат пропущен",
-    import_drafts_chats_skipped_few: "{{count}} черновика и чата пропущены",
     import_invalid_skipped:
       "{{count}} писем без отправителя или содержимого пропущено",
     import_invalid_skipped_one:
       "{{count}} письмо без отправителя или содержимого пропущено",
-    import_invalid_skipped_few:
-      "{{count}} письма без отправителя или содержимого пропущены",
     import_folder_hint:
       "Не можете найти некоторые письма? Проверьте папки Спам и Отправленные - импортированные письма могут быть отсортированы туда.",
     n_failed_count: "{{count}} не удалось",
@@ -5934,7 +7056,11 @@ export const ru = {
     plan_storage_value: "{{value}} хранилища",
     plan_aliases_count: "{{count}} псевдонимов",
     plan_domains_count: "{{count}} доменов",
+    plan_domains_count_other: "{{count}} домена",
+    plan_domains_count_one: "{{count}} домен",
     forwarding_rules_count: "{{count}} правил(о/а) переадресации",
+    forwarding_rules_count_other: "{{count}} правила пересылки",
+    forwarding_rules_count_one: "{{count}} правило пересылки",
     keeps_copy: "Сохраняет копию",
     vacation_reply_title: "Автоответ на время отпуска",
     vacation_reply_description:
@@ -5956,15 +7082,21 @@ export const ru = {
     vacation_reply_empty: "Автоответ не настроен",
     vacation_reply_saved: "Автоответ сохранён",
     vacation_reply_deleted: "Автоответ удалён",
+    vacation_reply_edit: "Редактировать автоответ",
+    vacation_reply_setup: "Настроить автоответ",
     vacation_reply_toggled_on: "Автоответ включён",
     vacation_reply_toggled_off: "Автоответ отключён",
     blocked_senders_title: "Заблокированные отправители",
     blocked_senders_description:
       "Письма от заблокированных отправителей автоматически отфильтровываются из входящих.",
+    block_sender_popup_description:
+      "Письма от этого отправителя будут автоматически отфильтрованы из входящих.",
     no_blocked_senders: "Нет заблокированных отправителей",
     block_senders_hint:
       "Заблокируйте отправителей из меню профиля, чтобы отфильтровать их письма из входящих",
     blocked_senders_count: "{{count}} заблокированный(-ых) отправитель(ей)",
+    blocked_senders_count_other: "{{count}} заблокированных отправителя",
+    blocked_senders_count_one: "{{count}} заблокированный отправитель",
     blocked_date: "Заблокировано {{date}}",
     snooze_description:
       "Отложите нежелательные подписки. Письма от отложенных отправителей автоматически фильтруются из входящих.",
@@ -5986,6 +7118,17 @@ export const ru = {
     email_signature_title: "Подпись электронной почты",
     email_signature_description:
       "Создавайте и управляйте подписями электронной почты. Все подписи защищены сквозным шифрованием.",
+    show_badges_in_signature: "Показывать значки в письмах",
+    show_badges_in_signature_description:
+      "Показывать ваши значки в области подписи исходящих писем.",
+    show_signature_separator: "Разделитель подписи",
+    show_signature_separator_description:
+      "Добавить строку-разделитель '--' над подписью в исходящих письмах.",
+    show_aster_branding: "Водяной знак Aster Mail",
+    show_aster_branding_description:
+      "Показывать «Защищено Aster Mail» в конце исходящих писем.",
+    show_aster_branding_free_note:
+      "Перейдите на платный тариф, чтобы убрать водяной знак.",
     signature_mode: "Режим подписи",
     signature_off: "Выключена",
     signature_auto: "Авто",
@@ -6056,11 +7199,23 @@ export const ru = {
       "Создайте свой первый шаблон, чтобы ускорить написание писем.",
     spam_filtering_title: "Фильтрация спама",
     spam_filtering_description: "Настройте обнаружение и управление спамом.",
+    spam_filter_enabled: "Включить фильтрацию спама",
+    spam_filter_enabled_description:
+      "Автоматически определять спам и перемещать его в папку спама. Отключите, если хотите управлять спамом вручную.",
+    spam_settings_load_failed:
+      "Настройки спам-фильтра не загрузились, поэтому эти значения могут не соответствовать вашей учетной записи.",
+    dev_mode_needs_unlock:
+      "Разблокируйте хранилище, чтобы изменить режим разработчика.",
+    translate_languages_keep_one: "Оставьте хотя бы один язык для перевода.",
     spam_sensitivity: "Чувствительность к спаму",
+    spam_sensitivity_description:
+      "Управлять агрессивностью спам-фильтра при определении подозрительных писем.",
     auto_delete_spam_after: "Автоматическое удаление спама через",
     auto_delete_trash_after: "Автоматическое удаление корзины через",
     auto_delete_trash_description:
       "Письма в Корзине старше указанного срока удаляются навсегда.",
+    auto_delete_spam_description:
+      "Письма в спаме старше указанного срока будут удалены навсегда.",
     spam_delete_hint:
       "Спам-письма старше этого срока будут безвозвратно удалены",
     save_changes: "Сохранить изменения",
@@ -6086,11 +7241,193 @@ export const ru = {
     import_emails_description:
       "Перенесите письма из Gmail, Outlook или других почтовых сервисов. Загружаемые файлы шифруются на вашем устройстве, а почту из подключенного аккаунта шифруют серверы Aster перед сохранением.",
     import_emails_button: "Импортировать письма",
+    import_how_it_works: "Как это работает",
+    import_oauth_title: "Подключение аккаунта",
+    import_oauth_description:
+      "Подключите аккаунт, чтобы импортировать всю его почту, включая архивные и отправленные письма и ярлыки. Gmail подключается с помощью пароля приложения, а Outlook через вход в аккаунт. Импорт больших ящиков может занять несколько дней.",
+    import_labels_title: "Письма с несколькими ярлыками",
+    import_labels_description:
+      "Если в другом аккаунте используются ярлыки, у одного письма их может быть несколько. Aster помещает каждое письмо в одну папку и добавляет ярлык Aster для каждого его ярлыка, чтобы письмо можно было найти под любым из них.",
+    import_manual_title: "Ручной импорт",
+    import_manual_step_1:
+      "Экспортируйте письма из вашего текущего провайдера в формате MBOX, EML или PST",
+    import_manual_step_2:
+      "Для Gmail используйте Google Takeout. Для Outlook экспортируйте как PST или MBOX",
+    import_manual_step_3:
+      "Выберите провайдера выше и нажмите «Вручную», чтобы загрузить файлы",
+    import_manual_step_4:
+      "Ваши письма шифруются на вашем устройстве перед сохранением",
+    import_oauth_button: "OAuth",
+    import_manual_button: "Вручную",
+    gmail_app_password_notice:
+      "Этот провайдер требует пароль приложения. Обычный пароль аккаунта не подойдет.",
+    gmail_sync_setup_button: "Показать шаги",
+    gmail_sync_title: "Создание пароля приложения",
+    gmail_sync_intro:
+      "Aster импортирует всю вашу почту, включая архивные и отправленные письма и ярлыки. Чтобы подключиться, создайте пароль приложения и вставьте его в Aster.",
+    gmail_sync_step_1:
+      "Включите двухэтапную аутентификацию для аккаунта, если она еще не включена.",
+    gmail_sync_step_2: "Создайте пароль приложения и скопируйте его.",
+    gmail_sync_step_3:
+      "В настройках почты включите «Показывать в IMAP» для папок «Вся почта», «Отправленные» и ваших ярлыков, а для ограничения размера папок выберите «Не ограничивать».",
+    gmail_sync_step_4:
+      "Введите адрес электронной почты и вставьте пароль приложения в Aster.",
+    gmail_sync_open_google: "Открыть настройки аккаунта",
+    gmail_sync_continue: "Продолжить",
+    gmail_sync_note_unavailable:
+      "Если паролей приложений нет, включите двухэтапную аутентификацию и проверьте снова. Пароли приложений недоступны для аккаунтов, которые используют только электронные ключи, аккаунтов в программе расширенной защиты и некоторых рабочих или учебных аккаунтов.",
+    gmail_wizard_title: "Подключите свой почтовый ящик",
+    gmail_wizard_progress: "Шаг {{current}} из {{total}}",
+    gmail_wizard_step_1_title: "Включите двухэтапную аутентификацию",
+    gmail_wizard_step_1_body:
+      "Чтобы создавать пароли приложений, в аккаунте должна быть включена двухэтапная аутентификация. Если она уже включена, перейдите к следующему шагу.",
+    gmail_wizard_step_1_action: "Открыть двухэтапную аутентификацию",
+    gmail_wizard_step_2_title: "Создайте пароль приложения",
+    gmail_wizard_step_2_body:
+      "На странице «Пароли приложений» введите название, например Aster, и нажмите «Создать». Скопируйте появившийся пароль из 16 символов: он показывается только один раз.",
+    gmail_wizard_step_3_title: "Откройте доступ ко всей почте",
+    gmail_wizard_step_3_body:
+      "От настроек почты зависит, какие письма сможет импортировать Aster. На вкладке «Ярлыки» включите «Показывать в IMAP» для папок «Вся почта», «Отправленные» и всех ваших ярлыков. На вкладке «Пересылка и POP/IMAP» выберите «Не ограничивать» для размера папок и нажмите «Сохранить изменения».",
+    gmail_wizard_step_4_title: "Введите адрес электронной почты",
+    gmail_wizard_step_4_body:
+      "Укажите адрес аккаунта, для которого вы создали пароль приложения.",
+    gmail_wizard_step_3_labels_action: "Открыть настройки ярлыков",
+    gmail_wizard_step_3_imap_action: "Открыть настройки IMAP",
+    gmail_wizard_step_5_title: "Вставьте пароль приложения",
+    gmail_wizard_step_5_body:
+      "Вставьте пароль приложения ниже, с пробелами или без. Aster хранит его в зашифрованном виде и использует только для синхронизации этого ящика.",
+    gmail_wizard_import_note:
+      "Aster импортирует всю вашу почту, включая архивные и отправленные письма и ярлыки. Импорт больших ящиков может занять несколько дней, и все это время вы можете пользоваться Aster.",
+    gmail_wizard_password_label: "Пароль приложения",
+    gmail_wizard_reveal_password: "Показать пароль приложения",
+    gmail_wizard_app_password_error_body:
+      "Обычный пароль аккаунта здесь не подходит. Включите двухэтапную аутентификацию, создайте пароль приложения и вставьте его выше.",
+    gmail_wizard_app_password_error_title: "Этот пароль не принят",
+    gmail_wizard_connect: "Подключить почтовый ящик",
+    app_password_required: "Нужен пароль приложения",
+    app_password_create_link: "Создать пароль приложения",
+    import_oauth_coming_soon: "Скоро",
+    connected_accounts_title: "Подключённые аккаунты",
+    connected_accounts_fallback_name: "Подключённый аккаунт",
+    connected_accounts_none: "Нет подключённых аккаунтов",
+    connected_accounts_last_sync: "Последняя синхронизация: {{ time }}",
+    connected_accounts_never_synced: "Ни разу не синхронизировано",
+    connected_accounts_emails: "{{ count }} писем",
+    connected_accounts_emails_one: "{{ count }} письмо",
+    connected_accounts_syncing: "Синхронизация...",
+    connected_accounts_no_new_emails: "Нет новых писем для синхронизации",
+    sync_progress_count: "Импортировано {{ processed }} из {{ total }} писем",
+    sync_progress_preparing: "Подготовка импорта...",
+    sync_checking_new: "Проверка новой почты…",
+    sync_result_imported: "Импортировано новых писем: {{ count }}",
+    sync_result_imported_one: "Импортировано {{ count }} новое письмо",
+    sync_result_up_to_date: "Уже актуально - новых писем нет",
+    sync_stopped: "Синхронизация остановлена",
+    purging_progress:
+      "Удаление импортированных писем… {{ current }} из {{ total }}",
+    purging_simple: "Удаление импортированных писем…",
+    connected_accounts_sync_now: "Синхронизировать",
+    connected_accounts_disconnect: "Отключить",
+    disconnect_title: "Отключить аккаунт",
+    disconnect_confirm:
+      "Вы уверены, что хотите отключить этот аккаунт? Все синхронизированные письма останутся во входящих, если вы не удалите их.",
+    disconnect_button: "Отключить",
+    disconnect_delete_messages_label: "Также удалить импортированные сообщения",
+    disconnect_delete_messages_label_count:
+      "Также удалить импортированные письма ({{ count }})",
+    disconnect_delete_messages_label_count_one:
+      "Также удалить импортированное письмо ({{ count }})",
+    disconnect_success: "Аккаунт отключён",
+    disconnect_deleted_success: "Аккаунт отключён, удалено писем: {{ count }}",
+    disconnect_deleted_success_one:
+      "Аккаунт отключён, удалено {{ count }} письмо",
+    stop_sync_title: "Остановить синхронизацию?",
+    stop_sync_description:
+      "Вы уверены, что хотите остановить синхронизацию? Уже импортированные письма останутся.",
+    connected_accounts_error:
+      "У этой связанной учётной записи возникают трудности с синхронизацией, и повтор будет автоматическим.",
+    connected_accounts_app_password_needed:
+      "Не удалось войти. Для этой учётной записи нужен пароль приложения, а не обычный пароль.",
+    connected_accounts_password_reauth_needed:
+      "Не удалось войти. Измените учётную запись, чтобы обновить пароль.",
+    connected_accounts_reauth_needed:
+      "Требуется повторная авторизация. Нажмите «Переподключить».",
+    connected_accounts_reconnect: "Переподключить",
+    connected_accounts_enabled: "Включено",
+    connected_accounts_disabled: "Отключено",
+    oauth_import_success: "Аккаунт {{ provider }} успешно подключён",
+    oauth_import_error:
+      "Подключить учётную запись не получилось: {{reason}}. Повторная попытка или другой провайдер обычно подходит.",
+    connect_modal_title: "Подключить {{ provider }} к Aster",
+    connect_modal_description:
+      "Войдите в {{ provider }}, чтобы импортировать почту в Aster. Серверы Aster загружают ваши сообщения из {{ provider }} и шифруют их перед сохранением.",
+    connect_modal_privacy_note:
+      "Aster запрашивает только тот доступ к почте, который нужен для импорта входящих, и никогда не сканирует и не продает ваши сообщения.",
+    connect_provider_name_google: "Gmail",
+    connect_provider_name_microsoft: "Outlook",
+    connect_provider_name_yahoo: "Yahoo",
+    connect_sign_in_google: "Войти через Google",
+    connect_sign_in_microsoft: "Войти через Microsoft",
+    connect_sign_in_yahoo: "Войти через Yahoo",
+    oauth_reason_provider_denied:
+      "Другой провайдер не принял подключение. Попробуйте подключиться снова или проверьте учётную запись у этого провайдера.",
+    oauth_reason_missing_code:
+      "Вход на стороне провайдера не завершился. Попробуйте снова.",
+    oauth_reason_missing_state:
+      "Запрос на подключение не совпал с ожидаемым. Попробуйте начать заново.",
+    oauth_reason_internal_error:
+      "На сервере возникла ошибка. Обычно помогает повторная попытка через мгновение.",
+    oauth_reason_invalid_state:
+      "Сессия подключения больше недействительна. Начните заново, чтобы подключиться снова.",
+    oauth_reason_expired_state:
+      "Срок действия ссылки для подключения истёк. Начните заново, чтобы подключиться снова.",
+    oauth_reason_invalid_provider:
+      "Мы не распознаём этого провайдера. Выберите поддерживаемого из списка.",
+    oauth_reason_provider_not_configured:
+      "Этот провайдер ещё не настроен в Aster. При необходимости напишите на hello@astermail.org.",
+    oauth_reason_token_exchange_failed:
+      "Подключение не завершилось. Попробуйте снова. Другие ваши аккаунты не изменились.",
+    oauth_reason_encryption_error:
+      "Не удалось защитить подключение. Попробуйте снова. Если проблема сохраняется, напишите на hello@astermail.org.",
+    oauth_reason_account_creation_failed:
+      "Не удалось завершить настройку связанного аккаунта. Попробуйте снова.",
+    oauth_reason_email_not_found:
+      "Не удалось получить ваш адрес у провайдера. Повторите попытку; если ошибка сохраняется, используйте ручную настройку IMAP.",
+    oauth_reason_session_expired: "Сессия входа истекла. Повторите попытку.",
+    oauth_reason_wrong_account:
+      "Подключение было начато из другой учётной записи Aster Mail. Войдите в эту учётную запись и повторите попытку.",
+    oauth_reason_unknown:
+      "Что-то пошло не так. Попробуйте снова. Нам не удалось установить причину.",
+    oauth_import_loading: "Подключение к {{ provider }}...",
+    oauth_setting_up_folders: "Настройка папок...",
+    oauth_folders_ready: "Папки синхронизированы успешно",
+    oauth_folders_error: "Настройка папок не завершилась. Попробуйте снова.",
+    oauth_folders_partial:
+      "{{count}} папок не удалось настроить, остальные готовы к использованию.",
+    oauth_folders_partial_one:
+      "{{count}} папку не удалось настроить, остальные готовы к использованию.",
+    import_stage_setting_up_folders: "Настройка папок",
+    import_stage_importing_emails: "Импорт писем",
+    import_stage_cancel: "Отмена",
     recent_imports: "Недавние импорты",
     status_pending: "Ожидание",
     status_in_progress: "Выполняется",
     status_completed: "Завершено",
     status_failed: "Ошибка",
+    status_active_tip:
+      "Your domain is set up and ready to send and receive mail.",
+    status_active_attention_tip:
+      "Aster can't find some of this domain's DNS records. Check that they're still in place, then verify them again.",
+    status_pending_tip:
+      "Pending because Aster hasn't found your DNS records yet. Add them at your DNS provider, then verify.",
+    status_verifying_tip:
+      "Aster is checking your DNS records. This can take a few minutes after you add them.",
+    status_dns_pending_tip:
+      "Pending because some DNS records are missing or haven't spread yet. DNS changes can take up to 48 hours.",
+    status_suspended_tip:
+      "This domain is suspended. Contact support to restore it.",
+    status_failed_tip:
+      "Aster couldn't verify this domain. Check that your DNS records match, then verify again.",
     status_cancelled: "Отменено",
     just_now: "Только что",
     source_import: "Импорт из {{source}}",
@@ -6141,8 +7478,6 @@ export const ru = {
     removed_forwarding_rules_count: "Удалено {{ count }} правил переадресации",
     removed_forwarding_rules_count_one:
       "Удалено {{ count }} правило переадресации",
-    removed_forwarding_rules_count_few:
-      "Удалено {{ count }} правила переадресации",
     customize_toolbar: "Настроить панель инструментов",
     customize_toolbar_description:
       "Выберите, какие действия отображаются на нижней панели инструментов.",
@@ -6158,256 +7493,76 @@ export const ru = {
     swipe_none: "Нет",
     swipe_actions_description:
       "Выберите, что происходит при свайпе влево или вправо по письмам.",
-    badges_title: "Значки",
-    badges_description: "Покажите заработанные значки.",
-    badges_description_full:
-      "Значки, полученные на вашем аккаунте, отображаются в профиле и, при желании, в письмах.",
-    no_encryption_key: "Нет ключа шифрования",
-    encryption_key_load_failed:
-      "Не удалось загрузить ключ шифрования. Проверьте подключение и повторите попытку.",
-    encryption_banner_title:
-      "Только вы можете разблокировать свои закрытые ключи",
-    encryption_banner_you: "Вы",
-    encryption_banner_recipient: "Получатель",
-    storage_format_title: "Формат хранения",
-    storage_format_aster_server: "Сервер Aster",
-    storage_format_decentralized_ipfs: "Частный IPFS",
-    storage_format_ipfs_confirm_title: "Переключиться на хранение IPFS",
-    choose_notification_events: "Выберите, какие события вызывают уведомления",
-    quiet_hours_schedule: "Расписание",
-    conversation_grouping: "Группировка переписок",
-    conversation_grouping_confirm_title: "Вы уверены?",
-    show_message_size: "Показывать размер сообщения",
-    relative_dates: "Относительные даты",
-    relative_dates_description:
-      "Показывать «Сегодня» и «Вчера» у недавних писем вместо даты",
-    info_relative_dates_title: "Относительные даты",
-    info_relative_dates_description:
-      "Когда параметр включён, письма за сегодня и вчера отображаются как «Сегодня» и «Вчера». Отключите его, чтобы всегда видеть дату и время отправки или получения письма: в списке писем, в самом письме и при печати.",
-    show_alias_indicators: "Показывать индикаторы псевдонимов",
-    show_alias_indicators_description:
-      "Отмечать письма, пришедшие на один из ваших псевдонимов",
-    auto_save_recipients: "Автосохранение недавних получателей",
-    disable_recent_recipients_title: "Отключить недавних получателей?",
-    disable_and_clear: "Отключить и удалить данные",
-    default_email_app: "Почтовое приложение по умолчанию",
-    change_plan: "Сменить тариф",
-    change_plan_description:
-      "Повысьте или понизьте подписку через портал оплаты",
-    checkout_welcome: "Добро пожаловать в Aster! Ваша подписка активна.",
-    grace_period_remaining:
-      "На обновление способа оплаты остаётся {{days}} дн., после чего тариф переходит на Free.",
-    update_payment_method: "Обновить способ оплаты",
-    currency: "Валюта",
-    select_currency: "Выбрать валюту",
-    switch_to_yearly: "Переключиться на годовую",
-    switch_to_monthly: "Переключиться на месячную",
-    switch_billing_confirm: "Переключить период оплаты",
-    billing_switched: "Период оплаты успешно переключён",
-    failed_switch_billing:
-      "Период оплаты не изменился. Попробуйте снова. Текущий период по-прежнему действует.",
-    current_billing_interval: "Оплата {{interval}}",
-    switching_billing: "Переключение...",
-    billing_banner_title: "Откройте больше возможностей с Aster",
-    billing_banner_cta: "Изучить варианты",
-    storage_addons: "Дополнительное хранилище",
-    per_month_short: "/мес",
-    add_storage: "Добавить хранилище",
-    popular: "Популярный",
-    best_value: "Лучшая цена",
-    purchase_addon: "Купить дополнение",
-    addon_purchased: "Дополнительное хранилище успешно приобретено.",
-    cancel_addon: "Отменить",
-    addon_cancelled: "Дополнительное хранилище успешно отменено.",
-    active_addons: "Ваши активные дополнения",
-    no_active_addons: "Нет активных дополнений хранилища.",
-    confirm_cancel_addon: "Отменить дополнительное хранилище",
-    addon_purchase_failed:
-      "Не удалось начать покупку дополнения. Попробуйте снова. Ваша оплата не изменилась.",
-    addon_cancel_failed:
-      "Не удалось отменить дополнительное хранилище. Попробуйте снова. Дополнение по-прежнему активно.",
-    addon_purchase_success: "Перенаправление на оплату...",
-    addon_checkout_opened: "Завершите покупку в новой вкладке.",
-    plan_recommended: "Рекомендуемый",
-    plan_top_tier_title: "У вас самый высокий тарифный план",
-    plan_top_tier_note:
-      "{{plan}} включает максимальный объём хранилища среди всех тарифов. Если нужно больше места, можно добавить дополнительное хранилище.",
-    plan_add_storage_link: "Добавить хранилище",
-    plan_current_title: "У вас тариф {{plan}}",
-    plan_current_note:
-      "Использовано {{percent}}% хранилища, свободного места ещё достаточно.",
-    plan_storage_tight_note:
-      "Использовано {{percent}}% хранилища. {{plan}} даёт больше места.",
-    per_year_short: "/год",
-    save_yearly: "Экономия {{amount}}",
-    billing_monthly: "Ежемесячно",
-    billing_yearly: "Ежегодно",
-    subscribe: "Подписаться",
-    free_plan_includes: "3 псевдонима \\u00b7 1 пользовательский домен",
-    upgrade_for_more:
-      "Перейдите на тариф выше, чтобы получить больше хранилища и функций",
-    free_upgrade_title: "Больше возможностей с {{plan}}",
-    free_upgrade_price_note: "Тарифы начинаются от {{price}} в месяц.",
-    upgrade_for_more_short: "Разблокировать дополнительно",
-    plans_coming_soon:
-      "Подписки на тарифы скоро появятся. Следите за обновлениями!",
-    plan_f_storage: "{{value}} зашифрованного хранилища",
-    plan_f_attachments: "Вложения до {{value}}",
-    plan_f_aliases: "{{value}} почтовых псевдонимов",
-    plan_f_domains: "{{value}} пользовательских доменов",
-    plan_f_send_limit: "{{value}} писем в день",
-    plan_f_templates: "{{value}} шаблонов писем",
-    plan_f_read_receipts: "Уведомления о прочтении",
-    plan_tip_attachments:
-      "Общий размер всех вложений в одном письме. Размер одного файла может достигать 50 МБ.",
-    plan_tip_signed_in_accounts:
-      "Сколько аккаунтов Aster можно одновременно держать авторизованными на одном устройстве. У каждого аккаунта своя подписка, а при переключении запрашивается пароль этого аккаунта.",
-    plan_tip_send_limit:
-      "Учитываются адреса за пределами Aster, счётчик обнуляется ежедневно в 00:00 UTC. У новых аккаунтов лимит ниже и достигает полного значения в течение первой недели.",
-    plan_tip_ghost_aliases:
-      "Отправляйте письма со случайного адреса, чтобы получатели не смогли связать их с вашей настоящей личностью.",
-    plan_tip_smart_folders:
-      "Автоматически раскладывайте письма по папкам по заданным вами правилам.",
-    plan_tip_folder_lock:
-      "Защитите важные папки отдельным паролем для дополнительной безопасности.",
-    plan_tip_sender_pinning:
-      "Привяжите псевдоним к определённым отправителям: только они смогут написать вам на этот адрес.",
-    plan_tip_alias_rules:
-      "Блокируйте или отправляйте в корзину письма для каждого псевдонима по отправителю или теме.",
-    plan_tip_reverse_alias:
-      "Отвечайте на любое письмо, не раскрывая свой настоящий адрес.",
-    plan_tip_alias_directory:
-      "Письмо на что-угодно.ключ@astermail.org автоматически создаёт новый псевдоним.",
-    plan_tip_instant_alias_delete:
-      "Удаляйте псевдонимы и закрывайте скрытые псевдонимы сразу: в Supernova не нужно ждать 30 дней до удаления.",
-    plan_tip_zero_knowledge:
-      "Мы не можем прочитать вашу сохранённую почту, даже по принуждению. Ваши ключи шифруются вашим паролем перед сохранением, поэтому мы никогда не видим их в незашифрованном виде.",
-    plan_tip_tracker_protection:
-      "Невидимые пиксели отслеживания удаляются до того, как письмо попадёт в ваш почтовый ящик.",
-    plan_tip_key_rotation:
-      "Автоматически меняйте ключи шифрования через равные промежутки времени для большей безопасности.",
-    plan_tip_imap_smtp:
-      "Подключите Apple Mail, Thunderbird, Outlook или любой клиент IMAP. Работает через приложение Aster Bridge на вашем устройстве.",
-    plan_tip_external_accounts:
-      "Подключайте и синхронизируйте почту внешних провайдеров, например Gmail или Outlook, прямо в Aster по IMAP или POP3.",
-    plan_tip_carddav:
-      "Синхронизируйте контакты с приложением «Контакты» на macOS и iOS, DAVx5 на Android или любым клиентом CardDAV. Работает через приложение Aster Bridge на вашем устройстве.",
-    plan_tip_alias_avatars:
-      "Задайте отдельные изображения профиля для каждого псевдонима и адреса на своём домене.",
-    plan_f_custom_themes: "Свои темы",
-    plan_f_smart_folders: "Умные папки",
-    plan_f_imap_smtp: "Доступ по IMAP и SMTP",
-    plan_f_imap_smtp_bridge:
-      "Доступ из почтового клиента (IMAP и SMTP) через Aster Bridge",
-    plan_f_bridge_hint:
-      "Работает через приложение-компаньон Aster Bridge на вашем устройстве.",
-    plan_f_external_accounts: "Внешние аккаунты (IMAP & POP3)",
-    plan_f_signed_in_accounts: "Подключённые аккаунты",
-    plan_f_caldav: "Синхронизация календаря между вашими устройствами",
-    plan_f_encrypted_exports: "Зашифрованный экспорт",
-    plan_f_hardware_keys: "Аппаратные ключи безопасности",
-    plan_f_api_access: "Доступ к API",
-    plan_f_support_email: "Поддержка по электронной почте",
-    plan_f_support_priority: "Приоритетная поддержка",
-    plan_f_support_dedicated: "Выделенная поддержка в реальном времени",
-    plan_f_ghost_aliases: "{{value}} призрачных псевдонимов/мес",
-    plan_f_signatures: "{{value}} HTML-подписей",
-    plan_f_unlimited_folders: "Неограниченные папки и метки",
-    plan_f_unlimited_filters: "Неограниченные пользовательские фильтры",
-    plan_f_vacation_reply: "Автоответ на время отпуска",
-    plan_f_catch_all: "Адрес для приёма всей почты",
-    plan_f_auto_forwarding: "Автоматическая переадресация",
-    plan_f_subscription_manager: "Менеджер подписок",
-    plan_f_carddav_import: "Импорт контактов CardDAV",
-    plan_f_contact_merge: "Мастер объединения контактов",
-    plan_f_encrypted_export: "Зашифрованный экспорт",
-    plan_f_password_folders: "Папки, защищённые паролем",
-    plan_f_custom_key_rotation: "Настраиваемые интервалы ротации ключей",
-    plan_f_multi_accounts: "{{value}} мульти-аккаунтов",
-    feature_linked_accounts: "Связанные аккаунты",
-    plan_f_receipt_tracking: "Отслеживание чеков и доставки",
-    plan_f_early_access: "Ранний доступ к новым функциям",
+    feature_locked:
+      "Это входит в тариф {{plan}}. Повышение тарифа его включает.",
+    available_on_plan: "Доступно на тарифе {{plan}} и выше",
+    vacation_reply_locked:
+      "Автоответы позволяют отправлять автоматические ответы, когда вас нет",
+    catch_all_locked:
+      "Приём всей почты получает письма, отправленные на любой адрес вашего домена",
+    auto_forward_locked:
+      "Автоматическая переадресация входящих писем на другой адрес",
+    subscription_manager_locked:
+      "Управление подписками на рассылки и массовая отписка",
+    quiet_hours_locked:
+      "Отключение уведомлений в определённые часы для сосредоточенной работы",
+    carddav_locked: "Импорт контактов из CardDAV-совместимых сервисов",
+    contact_merge_locked:
+      "Интеллектуальное объединение дублирующихся контактов",
+    encrypted_export_locked: "Экспорт данных со сквозным шифрованием",
+    folder_lock_locked: "Защита конфиденциальных папок дополнительным паролем",
+    key_rotation_locked:
+      "Настройка интервалов автоматической ротации ключей шифрования",
+    receipt_tracking_locked:
+      "Автоматическое извлечение деталей покупок из чеков",
     plan_f_unlimited_contacts: "Неограниченные контакты",
     plan_f_unlimited_snoozed: "Неограниченные отложенные письма",
     plan_f_unlimited_scheduled: "Неограниченные запланированные отправки",
     plan_f_auto_delete_spam: "Автоудаление спама и корзины",
     plan_f_quiet_hours: "Тихие часы",
-    storage_approaching_title: "Хранилище заполняется.",
-    storage_approaching_description:
-      "Использовано более 75% хранилища. Удаление части старых писем или повышение тарифа обычно лучший способ остаться под защитой до того, как место закончится.",
-    storage_warning_title: "В хранилище остаётся мало места.",
-    storage_warning_description:
-      "Использовано более 90% хранилища. Удаление части писем или повышение тарифа обычно сохраняет поток новых писем.",
-    storage_overview_description:
-      "Посмотрите, что занимает место, и удалите ненужное.",
-    storage_promo_title: "Выгодное дополнительное хранилище",
-    storage_promo_body:
-      "Получите скидку {{percent}}% на первые {{months}} месяца дополнительного хранилища.",
-    storage_promo_body_singular:
-      "Получите скидку {{percent}}% на первый месяц дополнительного хранилища.",
-    storage_promo_note:
-      "Скидка действует только на первое дополнение хранилища.",
-    storage_select_option_first:
-      "Чтобы купить больше места, сначала выберите вариант.",
-    storage_promo_cta: "Посмотреть дополнения",
-    storage_used_of_total: "Использовано {{used}} из {{total}}",
-    storage_free_space: "Свободно {{size}}, использовано {{percent}} хранилища",
-    storage_breakdown_title: "Что занимает хранилище",
-    storage_breakdown_empty: "В хранилище пока ничего нет.",
-    storage_col_category: "Категория",
-    storage_col_items: "Элементы",
-    storage_items_count: "{{count}} элементов",
-    storage_items_count_one: "{{count}} элемент",
-    storage_col_size: "Размер",
-    storage_col_share: "Доля",
-    storage_capacity_title: "Объем",
-    storage_included_with_plan: "Включено в тариф",
-    storage_from_addons: "От дополнений",
-    storage_family_allocation: "Семейная квота",
-    storage_total_capacity: "Общий объем",
-    storage_available: "Доступно",
-    storage_cleanup_done: "Место освобождено",
-    storage_cleanup_failed: "Не удалось освободить место. Повторите попытку.",
-    storage_cleanup_confirm:
-      "Будет безвозвратно удалено элементов: {{count}}, освободится {{size}}. Отменить это нельзя.",
-    storage_locked_title: "Хранилище заполнено.",
-    storage_locked_description:
-      "Новая почта приостановлена, пока вы не освободите место. Ваши письма и события в безопасности. Чтобы снова получать почту, удалите часть писем или перейдите на тариф выше.",
-    storage_locked_bounce_warning:
-      "Входящая почта будет возвращаться отправителям через {{days}} дн., если место не освободится. Удаление части писем или повышение тарифа сохраняет их поступление.",
-    storage_full:
-      "Хранилище заполнено. Чтобы освободить место, повысьте тариф или удалите часть писем.",
-    plan_limit_reached:
-      "Достигнут лимит текущего тарифа. Перейдите на другой тариф или удалите часть элементов, чтобы освободить место.",
-    upgrade_to_unlock: "Повысьте тариф для разблокировки",
-    usage_overview: "Обзор использования",
-    usage_aliases: "Почтовые псевдонимы",
-    usage_domains: "Пользовательские домены",
-    usage_templates: "Шаблоны писем",
-    usage_signatures: "Подписи",
-    usage_ghost_aliases: "Призрачные псевдонимы за этот месяц",
-    usage_storage: "Хранилище",
-    usage_linked_accounts: "Аккаунты с выполненным входом",
-    upgrade_linked_accounts_note:
-      "Все ваши аккаунты в безопасности. Это количество аккаунтов, вход в которые устройство сохраняет одновременно.",
-    upgrade_linked_accounts_link: "Узнайте, как работают несколько аккаунтов",
-    usage_of: "{{current}} из {{limit}}",
-    usage_unlimited: "Безлимитно",
-    usage_at_limit: "Достигнут лимит",
-    usage_loading: "Загрузка данных об использовании...",
+    plan_f_alias_avatars: "Пользовательские аватары псевдонимов и доменов",
+    category_advanced_aliases: "Расширенные псевдонимы",
+    feature_extra_alias_domains: "Дополнительные домены алиасов",
+    feature_alias_sender_pinning: "Закрепление отправителей",
+    feature_per_alias_rules:
+      "Правила для псевдонимов (блокировка и фильтрация)",
+    feature_alias_stats_restore: "Статистика и восстановление псевдонимов",
+    feature_soft_delete_restore: "Мягкое удаление и восстановление",
+    feature_alias_directory: "Автосоздание каталогов",
+    feature_instant_alias_delete: "Мгновенное удаление псевдонимов",
+    feature_reverse_alias: "Ответ от псевдонима",
+    encrypted_storage_suffix: "зашифрованного хранилища",
+    email_aliases_suffix: "псевдонимов email",
+    custom_domains_suffix: "пользовательских доменов",
+    attachments_suffix: "вложений",
+    mail_rules_suffix: "правил почты",
+    f_e2ee: "Сквозное шифрование",
+    f_zero_knowledge: "Архитектура нулевого доступа",
+    f_tracker_protection_long: "Блокировка трекеров и внешних изображений",
+    f_auto_forward: "Автопересылка и ответ об отсутствии",
+    f_folder_lock: "Блокировка папок",
+    currency: "Валюта",
+    select_currency: "Выбрать валюту",
+    prices_in_usd_note:
+      "Цены указаны в долларах США. Итоговая сумма определяется при оплате.",
+    prices_converted_note:
+      "Цены пересчитаны из долларов США и являются приблизительными. Точную сумму, включая комиссию за конвертацию, вы увидите при оформлении заказа.",
     promo_code: "Промокод",
     promo_code_placeholder: "Введите промокод",
     apply_promo: "Применить",
     promo_applied: "Промокод успешно применён!",
     promo_invalid:
       "Этот промокод недействителен. Проверьте код и попробуйте снова.",
-    promo_expired: "Этот промокод больше не действует.",
-    promo_already_used: "Этот промокод уже применён на вашей учётной записи.",
-    promo_discount_percent: "Скидка {{value}}%",
-    promo_discount_fixed: "Скидка ${{value}}",
     promo_validating: "Проверка...",
     promo_applying: "Применение...",
     promo_apply: "Применить",
+    promo_then_reverts:
+      "Затем через {{months}} месяцев вернётся к {{price}}{{interval}}",
+    promo_once_reverts:
+      "Применяется только к {{period}}, затем возвращается к {{price}}{{interval}}",
+    promo_forever: "Действует на всё время подписки",
+    discount_first_year: "Первый год",
+    discount_first_month: "Первый месяц",
     checkout_title: "Завершите покупку",
     checkout_term_title: "Срок подписки",
     checkout_term_save: "Экономия {{amount}}",
@@ -6418,12 +7573,12 @@ export const ru = {
     checkout_card_term_unavailable:
       "Срок 2 года доступен при оплате криптовалютой.",
     checkout_term_total: "{{amount}} всего",
+    checkout_method_title: "Способ оплаты",
     checkout_method_description: "Выберите способ оплаты.",
     checkout_method_card_note:
       "Продлевается автоматически, пока вы не отмените подписку.",
     checkout_method_crypto_note:
       "Вы платите один раз за выбранный срок. Автопродления нет.",
-    checkout_method_title: "Способ оплаты",
     checkout_description: "Введите данные оплаты для оформления подписки.",
     autorenew_notice:
       "Подписка продлевается автоматически по цене {amount}, пока вы её не отмените. Чтобы избежать следующего списания, отмените подписку в Настройках до даты продления.",
@@ -6431,212 +7586,91 @@ export const ru = {
       "При оплате картой тариф продлевается автоматически. Чтобы избежать следующего списания, отмените его в Настройках до даты продления.",
     payment_complete: "Оплата завершена",
     payment_success: "Оплата прошла успешно!",
+    billing_checkout_cancelled:
+      "Оплата отменена. С аккаунтом всё в порядке, средства не списаны. Повторить можно в любой момент в настройках.",
+    upgrade_resume_title: "Завершите переход на новый план",
+    upgrade_resume_description:
+      "Вы покинули страницу оплаты, не завершив её. Продолжите с того места, где остановились.",
     payment_failed:
       "Не удалось списать средства с указанного способа оплаты. Попробуйте снова или обновите способ оплаты в разделе Настройки > Оплата.",
+    finish_plan_setup_title: "Завершите настройку тарифа {{plan}}",
+    finish_plan_setup_message:
+      "Вы закрыли оформление заказа до оплаты. Ваша учётная запись остаётся на бесплатном тарифе, пока вы не завершите оплату.",
+    finish_plan_setup_action: "Завершить настройку",
+    offer_modal_badge: "Скидка {{percent}} %",
+    offer_modal_title: "Сэкономьте {{percent}} % на тарифе",
+    offer_modal_subtitle: "Перейдите на тариф {{plan}} по сниженной цене.",
+    offer_modal_price_note: "Скидка применяется при оплате.",
+    offer_modal_action: "Воспользоваться предложением",
+    offer_modal_fine_print:
+      "Код {{code}} применяется при оплате. Одно использование на аккаунт.",
+    new_domain_title: "Добро пожаловать на aster.me",
+    new_domain_intro:
+      "aster.me - новый основной домен Aster Mail. Вы можете войти на mail.aster.me или app.astermail.org и увидеть один и тот же почтовый ящик.",
+    new_domain_keep_title: "Ваш адрес продолжает работать",
+    new_domain_keep_body:
+      "Для {{address}} ничего не меняется. Вы можете и дальше отправлять и получать почту с этим адресом. Сообщать контактам или обновлять аккаунты не нужно.",
+    new_domain_move_title: "Перейдите на aster.me бесплатно",
+    new_domain_move_body:
+      "Ваше имя закреплено за вами. Вы можете один раз, на любом тарифе, сменить основной адрес на {{address}} и сохранить старый.",
+    new_domain_move_body_any:
+      "Вы можете один раз, на любом тарифе, сменить основной адрес на свободное имя в aster.me и сохранить старый.",
+    new_domain_move_action: "Сменить адрес",
+    new_domain_cx_title: "aster.cx остаётся у вас",
+    new_domain_cx_body:
+      "Ваш аккаунт сохраняет полный доступ к aster.cx. В новых аккаунтах для псевдонимов aster.cx нужен платный тариф.",
+    new_domain_terms_title: "Обновлённые Условия использования",
+    new_domain_terms_body:
+      "Вместе с новым сайтом мы обновляем Условия использования. Обновлённые условия распространяются на все продукты и домены Aster, включая aster.me.",
+    new_domain_terms_action: "Прочитать условия",
+    new_domain_support_title: "Поддержите переход",
+    new_domain_support_body:
+      "Aster вложила {{amount}} в этот домен. Если вы хотите поддержать Aster, выберите платный тариф.",
+    new_domain_support_paid:
+      "Aster вложила {{amount}} в этот домен. Ваш платный тариф поддерживает эту работу. Спасибо.",
+    offer_modal_dismiss: "Не сейчас",
+    offer_upgrade_title: "Вас ждёт предложение",
+    offer_upgrade_description: "Выберите тариф, чтобы использовать скидку.",
+    card_declined_title: "Последний платёж картой не прошёл",
+    card_declined_insufficient_funds:
+      "Банк отклонил платёж: на счёте не хватило средств. Попробуйте другую карту или оплатите криптовалютой ниже.",
+    card_declined_expired_card:
+      "Срок действия карты истёк. Используйте карту с действующим сроком или оплатите криптовалютой ниже.",
+    card_declined_card_details:
+      "Одно из данных карты не совпало. Проверьте номер, срок действия и код безопасности или оплатите криптовалютой ниже.",
+    card_declined_card_not_supported:
+      "Банк не поддерживает этот платёж. Многие предоплаченные карты нельзя использовать для подписки. Попробуйте дебетовую или кредитную карту либо оплатите криптовалютой ниже.",
+    card_declined_contact_bank:
+      "Банк отклонил платёж, не назвав причину. Обратитесь в банк или оплатите криптовалютой ниже.",
+    yearly_switch_title:
+      "Перейдите на годовую оплату и сэкономьте {{amount}} в год",
+    yearly_switch_body:
+      "Сейчас вы платите {{monthly}} в месяц. При годовой оплате это {{yearly_monthly}} в месяц, а следующий счет будет скорректирован с учетом уже оплаченного периода.",
+    yearly_switch_action: "Перейти на годовую оплату",
+    win_back_offer_title: "Ваш {{discount}} ждёт",
+    win_back_offer_expires_today:
+      "Сегодня последний день, когда его можно использовать.",
+    win_back_offer_expires_tomorrow: "Он заканчивается завтра.",
+    win_back_offer_expires_in: "Он заканчивается через {{days}} дн.",
+    win_back_offer_auto_applied:
+      "Скидка уже привязана к вашей учётной записи, поэтому она применится при оплате. Код {{code}}.",
+    win_back_offer_action: "Выбрать тариф",
     payment_activation_pending:
       "Оплата прошла, но тариф ещё не активен. Обновите страницу через мгновение. Если тариф остаётся неактивным, обратитесь в службу поддержки.",
+    payment_processing_delayed:
+      "Ваш платёж обрабатывается. Активация может занять немного времени.",
     payment_details: "Платёжные данные",
+    card_number: "Номер карты",
+    card_expiry: "Срок действия",
+    card_cvc: "Код безопасности",
+    cardholder_name: "Имя на карте",
+    billing_postal: "Почтовый индекс",
     processing_payment: "Обработка платежа...",
     subscribe_now: "Подписаться сейчас",
     stripe_secure_notice: "Защищено Stripe. Ваши платёжные данные зашифрованы.",
-    preparing_checkout: "Подготовка к оплате...",
-    stripe_not_configured: "Платёжная система не настроена.",
-    try_again: "Повторить попытку",
-    view_all_features: "Посмотреть все функции",
-    plan_everything_in: "Всё из тарифа {{plan}}, плюс",
-    compare_features_show: "Сравнить возможности по тарифам",
-    compare_features_hide: "Скрыть сравнение",
-    plan_compare_included: "Включено",
-    plan_compare_not_included: "Не включено",
-    compare_plans: "Сравнить все тарифы",
-    feature: "Функция",
-    manage_payment_methods: "Управление способами оплаты",
-    payment_methods_title: "Способы оплаты",
-    payment_methods_description: "Управляйте сохранёнными способами оплаты",
-    add_payment_method: "Добавить способ оплаты",
-    default_card: "По умолчанию",
-    card_expires: "Срок действия",
-    adding_card: "Добавление...",
-    card_added: "Способ оплаты добавлен",
-    payment_retry_succeeded:
-      "Платеж прошел успешно. Ваш тариф остается активным.",
-    payment_retry_failed:
-      "Банк отклонил эту карту. Попробуйте другой способ оплаты.",
-    card_removed: "Способ оплаты удалён",
-    default_updated: "Способ оплаты по умолчанию обновлён",
-    payment_settled:
-      "Способ оплаты по умолчанию обновлён. Задолженность погашена.",
-    payment_still_due:
-      "Карта сохранена, но задолженность не погашена. Попробуйте другую карту, чтобы сохранить тариф.",
-    no_payment_methods: "Нет сохранённых способов оплаты",
-    save_card: "Сохранить карту",
-    cancel_reason_title: "Перед уходом",
-    cancel_reason_description:
-      "Почему вы решили отменить подписку? Это необязательно и помогает нам стать лучше.",
-    cancel_reason_too_expensive: "Слишком дорого",
-    cancel_reason_not_using: "Пользуюсь недостаточно часто",
-    cancel_reason_missing_feature: "Не хватает нужной функции",
-    cancel_reason_switched_provider: "Перешёл к другому провайдеру",
-    cancel_reason_bugs: "Слишком много ошибок или проблем",
-    cancel_reason_privacy_trust: "Сомнения в приватности или доверии",
-    cancel_reason_just_testing: "Просто пробовал",
-    cancel_reason_other: "Другая причина",
-    cancel_reason_delivery_problems: "Проблемы с доставкой писем",
-    cancel_reason_payment_issue: "Проблемы с оплатой или счетами",
-    cancel_reason_no_auto_renew: "Не хочу автоматического продления",
-    cancel_reason_duplicate_account: "У меня есть другой аккаунт Aster",
-    cancel_reason_placeholder_delivery_problems: "Какие письма не отправились или не дошли?",
-    cancel_reason_placeholder_payment_issue: "Что пошло не так с оплатой?",
-    cancel_reason_placeholder_no_auto_renew: "Как вам было бы удобнее платить?",
-    cancel_reason_placeholder_duplicate_account: "Почему вы оставляете другой аккаунт?",
-    cancel_reason_text_placeholder: "Хотите что-то добавить? (необязательно)",
-    cancel_reason_placeholder_too_expensive:
-      "Какая цена показалась бы вам справедливой?",
-    cancel_reason_placeholder_not_using:
-      "Что помогло бы пользоваться этим регулярно?",
-    cancel_reason_placeholder_missing_feature: "Какая функция вам нужна?",
-    cancel_reason_placeholder_switched_provider:
-      "На какой сервис вы перешли и что стало решающим?",
-    cancel_reason_placeholder_bugs: "Какая проблема мешала больше всего?",
-    cancel_reason_placeholder_privacy_trust: "Что вызвало эти сомнения?",
-    cancel_reason_placeholder_just_testing: "Что вы хотели проверить?",
-    cancel_reason_placeholder_other: "Почему вы решили отменить подписку?",
-    cancel_reason_detail_required:
-      "Добавьте короткий ответ, чтобы мы могли что-то исправить.",
-    cancel_not_cancellable:
-      "Эту подписку нельзя отменить в приложении. Обратитесь в поддержку, чтобы отменить её.",
-    cancel_failed: "План не отменён. Оплата не изменилась, попробуйте ещё раз.",
-    cancel_early_title: "Что-то пошло не так?",
-    cancel_early_description:
-      "Вы оформили подписку несколько дней назад, поэтому причиной может быть какая-то проблема.",
-    cancel_early_body:
-      "После отмены план действует до конца расчётного периода, и вы можете продолжить прямо сейчас. Если что-то работало не так, как вы ожидали, в центре помощи описаны частые причины и способ связаться с командой.",
-    cancel_early_help: "Открыть центр помощи",
-    cancel_early_continue: "Продолжить отмену",
-    cancel_reason_continue: "Продолжить",
-    cancel_impact_title: "Что изменится при отмене",
-    cancel_impact_description: "Ваш план активен до {{date}}. После этого:",
-    cancel_impact_description_nodate:
-      "Когда закончится текущий расчётный период:",
-    cancel_impact_loading: "Проверяем, что изменится в вашем аккаунте...",
-    cancel_impact_unavailable:
-      "Не удалось загрузить детали. Вы всё равно можете продолжить.",
-    cancel_impact_storage: "Хранилище уменьшится с {{current}} до {{after}}.",
-    cancel_impact_storage_over:
-      "Вы используете {{used}}, это превышает лимит. Пока лимит превышен, входящая почта отклоняется, а через 7 дней отклоняется навсегда.",
-    cancel_impact_aliases:
-      "{{count}} псевдонимов перестанут получать почту через {{days}} дней.",
-    cancel_impact_aliases_one:
-      "{{count}} псевдоним перестанет получать почту через {{days}} дней.",
-    cancel_impact_aliases_few:
-      "{{count}} псевдонима перестанут получать почту через {{days}} дней.",
-    cancel_impact_domains:
-      "{{count}} собственных доменов будут приостановлены.",
-    cancel_impact_domains_one:
-      "{{count}} собственный домен будет приостановлен.",
-    cancel_impact_domains_few:
-      "{{count}} собственных домена будут приостановлены.",
-    cancel_impact_catch_all: "Адресация catch-all будет отключена.",
-    cancel_impact_templates: "{{count}} шаблонов писем будут отключены.",
-    cancel_impact_templates_one: "{{count}} шаблон писем будет отключён.",
-    cancel_impact_templates_few: "{{count}} шаблона писем будут отключены.",
-    cancel_impact_signatures: "{{count}} подписей будут отключены.",
-    cancel_impact_signatures_one: "{{count}} подпись будет отключена.",
-    cancel_impact_signatures_few: "{{count}} подписи будут отключены.",
-    cancel_impact_family:
-      "{{count}} участников семьи перейдут в льготный период на {{days}} дней.",
-    cancel_impact_family_one:
-      "{{count}} участник семьи перейдёт в льготный период на {{days}} дней.",
-    cancel_impact_family_few:
-      "{{count}} участника семьи перейдут в льготный период на {{days}} дней.",
-    cancel_impact_family_addresses:
-      "{{count}} зарезервированных семейных адресов будут освобождены.",
-    cancel_impact_family_addresses_one:
-      "{{count}} зарезервированный семейный адрес будет освобождён.",
-    cancel_impact_family_addresses_few:
-      "{{count}} зарезервированных семейных адреса будут освобождены.",
-    cancel_impact_features: "{{count}} платных функций будут отключены.",
-    cancel_impact_features_one: "{{count}} платная функция будет отключена.",
-    cancel_impact_features_few: "{{count}} платные функции будут отключены.",
-    cancel_impact_reactivate_hint:
-      "Ничего не удаляется. Повторная подписка восстановит отключённое в пределах лимитов нового плана.",
-    cancel_impact_continue: "Продолжить отмену",
-    cancel_offer_title: "Вместо этого тариф поменьше",
-    cancel_offer_description:
-      "Вы можете перейти на более дешёвый тариф и сохранить учётную запись.",
-    cancel_offer_body:
-      "{{plan}} стоит {{price}} в месяц. Ваша почта, псевдонимы и настройки останутся на месте.",
-    cancel_offer_switch: "Перейти на {{plan}}",
-    cancel_offer_hint:
-      "Всё, что превышает ограничения меньшего тарифа, отключается так же, как при отмене.",
-    cancel_offer_continue: "Продолжить отмену",
-    cancel_final_title: "Подтвердите отмену",
-    cancel_final_description:
-      "Ваш план {{plan}} будет отменён и завершится {{date}}. До этого момента доступ сохраняется полностью.",
-    cancel_final_description_nodate:
-      "Ваш план {{plan}} будет отменён в конце текущего расчётного периода. До этого момента доступ сохраняется полностью.",
-    cancel_final_confirm: "Отменить мой план",
-    cancel_confirm_title: "Отмена подписки",
-    cancel_enter_password: "Введите пароль для подтверждения отмены:",
-    cancel_password_placeholder: "Введите ваш пароль",
-    cancel_confirm_button: "Отменить подписку",
-    cancel_password_required: "Пароль подтверждает желание отменить тариф.",
-    credits: "Кредиты",
-    credit_balance: "Баланс кредитов",
-    use_credits_for_renewals: "Использовать кредиты для продления",
-    credits_toggle_updated: "Настройки кредитов обновлены",
-    credits_toggle_failed:
-      "Эта настройка не сохранилась. Попробуйте снова. Прежнее значение по-прежнему действует.",
-    credits_earn_first:
-      "Сначала заработайте кредиты, чтобы включить эту функцию",
-    recent_transactions: "Последние транзакции",
-    view_all_transactions: "Посмотреть все",
-    no_credits_yet:
-      "Бонусов пока нет. Их можно получить за приглашения друзей или с подарочными картами.",
-    credit_type_referral_reward: "Реферал",
-    credit_type_referral_commission: "Комиссия",
-    credit_type_admin_grant: "Бонус",
-    credit_type_promo: "Промо",
-    credit_type_renewal_deduction: "Продление",
-    credit_type_reversal: "Возврат",
-    credit_type_purchase: "Покупка",
-    top_up_credits: "Пополнить",
-    checkout_abandon_confirm: "Отменить платёж",
-    checkout_abandon_keep: "Продолжить оплату",
-    checkout_abandon_message:
-      "Счёт отменяется, деньги не списываются. Вы можете начать заново в любой момент.",
-    checkout_abandon_title: "Отменить этот платёж?",
-    checkout_add_promo: "Добавить промокод",
-    checkout_amount_due: "К оплате",
-    checkout_offer_switch_term:
-      "Выберите {{term}}, чтобы получить скидку {{percent}}%",
-    checkout_offer_switch_crypto:
-      "Оплатите криптовалютой, чтобы получить скидку {{percent}}%",
-    checkout_offer_switch_card:
-      "Оплатите картой, чтобы получить скидку {{percent}}%",
-    checkout_offer_renewal:
-      "{{offer_price}} в месяц в течение {{months}} мес., затем {{price}} в месяц",
-    checkout_card_details: "Данные карты",
-    checkout_full_features_title: "Возможности тарифа {{plan}}",
-    checkout_leave_warning:
-      "У вас есть незавершённый платёж. Если выйти сейчас, он не будет завершён.",
-    checkout_pay_amount: "Оплатить {{amount}}",
-    checkout_review_title: "Проверьте и оплатите",
-    checkout_what_you_get: "Что входит",
-    credits_method_card_note:
-      "Средства зачисляются сразу после подтверждения платежа.",
-    credits_method_crypto_note:
-      "Оплатите один раз криптовалютой. Средства зачисляются после подтверждения платежа в блокчейне.",
-    offer_modal_action: "Воспользоваться предложением",
-    offer_modal_badge: "Скидка {{percent}} %",
-    offer_modal_dismiss: "Не сейчас",
-    offer_modal_fine_print:
-      "Код {{code}} применяется при оплате. Одно использование на аккаунт.",
-    offer_modal_price_note: "Скидка применяется при оплате.",
-    offer_modal_subtitle: "Перейдите на тариф {{plan}} по сниженной цене.",
-    offer_modal_title: "Сэкономьте {{percent}} % на тарифе",
-    offer_upgrade_description: "Выберите тариф, чтобы использовать скидку.",
-    offer_upgrade_title: "Вас ждёт предложение",
+    stripe_secure_short: "Защищено Stripe",
+    plan_cat_general: "Общие",
+    plan_cat_mail: "Почта",
     plan_cat_advanced_aliases: "Расширенные псевдонимы",
     plan_cat_calendar: "Календарь",
     plan_f_calendars: "Календари",
@@ -6690,86 +7724,354 @@ export const ru = {
     plan_desc_calendar_included:
       "Зашифрованные календари, приглашения и напоминания есть в каждом тарифе.",
     plan_cat_contacts: "Контакты",
-    plan_cat_general: "Общие",
-    plan_cat_mail: "Почта",
     plan_cat_security: "Безопасность",
+    plan_cat_vanguard: "Vanguard",
     plan_cat_subscriptions: "Подписки",
     plan_cat_support: "Поддержка",
-    plan_cat_vanguard: "Vanguard",
-    plan_f_alias_bulk: "Массовые действия с псевдонимами",
-    plan_f_alias_csv: "Экспорт псевдонимов в CSV",
-    plan_f_alias_import: "Импорт псевдонимов",
-    plan_f_alias_no_cooldown: "Без паузы между псевдонимами",
-    plan_f_alias_pin: "Закреплённые псевдонимы",
-    plan_f_alias_transfer: "Перенос псевдонимов",
-    plan_f_allowlist: "Список разрешённых отправителей",
-    plan_f_biometric: "Разблокировка по биометрии",
-    plan_f_blocked_senders: "Заблокированные отправители",
-    plan_f_contact_import: "Импорт контактов",
-    plan_f_contact_sync: "Синхронизация контактов (CardDAV)",
-    plan_f_contacts: "Зашифрованные контакты",
     plan_f_cross_platform: "Приложения для веба, компьютера, Android и iOS",
-    plan_f_custom_categories: "Свои категории входящих",
-    plan_f_email_export: "Экспорт почты",
-    plan_f_email_import: "Импорт почты",
-    plan_f_expiration: "Письма с истечением срока",
-    plan_f_folder_auto_clean: "Автоматическая очистка папок",
     plan_f_folders: "Папки и ярлыки",
     plan_f_sort_folders: "Сортировка папок от А до Я",
-    plan_f_key_management: "Управление ключами",
-    plan_f_link_warnings: "Предупреждения о подозрительных ссылках",
-    plan_f_one_click_unsub: "Отписка в один клик",
-    plan_f_password_emails: "Письма под паролем",
-    plan_f_pgp: "Шифрование PGP",
-    plan_f_phishing: "Защита от фишинга",
-    plan_f_quick_alias_reply: "Быстрый ответ с псевдонима",
+    plan_f_custom_categories: "Свои категории входящих",
     plan_f_scheduled_send: "Отправка по расписанию",
     plan_f_snooze: "Откладывание писем",
-    plan_f_sub_categories: "Категории подписок",
-    plan_f_sub_scanner: "Сканер подписок",
+    plan_f_password_emails: "Письма под паролем",
+    plan_f_expiration: "Письма с истечением срока",
+    plan_f_email_import: "Импорт почты",
+    plan_f_email_export: "Экспорт почты",
+    plan_f_quick_alias_reply: "Быстрый ответ с псевдонима",
+    plan_f_folder_auto_clean: "Автоматическая очистка папок",
+    plan_f_alias_no_cooldown: "Без паузы между псевдонимами",
+    plan_f_alias_pin: "Закреплённые псевдонимы",
+    plan_f_alias_import: "Импорт псевдонимов",
+    plan_f_alias_csv: "Экспорт псевдонимов в CSV",
+    plan_f_alias_bulk: "Массовые действия с псевдонимами",
+    plan_f_alias_transfer: "Перенос псевдонимов",
+    plan_f_contacts: "Зашифрованные контакты",
+    plan_f_contact_import: "Импорт контактов",
+    plan_f_contact_sync: "Синхронизация контактов (CardDAV)",
+    plan_f_pgp: "Шифрование PGP",
+    plan_f_key_management: "Управление ключами",
+    plan_f_wkd: "Веб-каталог ключей",
+    plan_f_phishing: "Защита от фишинга",
+    plan_f_link_warnings: "Предупреждения о подозрительных ссылках",
+    plan_f_biometric: "Разблокировка по биометрии",
+    plan_f_blocked_senders: "Заблокированные отправители",
+    plan_f_allowlist: "Список разрешённых отправителей",
     plan_f_vanguard_app_lock: "Блокировка приложения",
     plan_f_vanguard_lockdown_mode: "Режим изоляции",
-    plan_f_wkd: "Веб-каталог ключей",
-    plan_tip_alias_bulk:
-      "Включайте, отключайте или удаляйте сразу много псевдонимов.",
-    plan_tip_alias_csv:
-      "Экспортируйте все псевдонимы вместе с их правилами и статусом в файл CSV.",
-    plan_tip_alias_import:
-      "Перенесите псевдонимы от другого провайдера за один шаг.",
+    plan_f_sub_scanner: "Сканер подписок",
+    plan_f_one_click_unsub: "Отписка в один клик",
+    plan_f_sub_categories: "Категории подписок",
+    plan_tip_custom_categories:
+      "Создавайте свои вкладки во входящих и решайте, что попадает в каждую.",
+    plan_tip_expiration:
+      "Задайте дату, после которой письмо удаляется из почты получателя.",
+    plan_tip_email_import:
+      "Перенесите почту от другого провайдера по IMAP вместе с папками.",
+    plan_tip_email_export:
+      "Скачайте почту в стандартном архиве, который можно открыть где угодно.",
+    plan_tip_folder_auto_clean:
+      "Удаляйте всё старше заданного срока, папка за папкой.",
+    plan_tip_extra_alias_domains:
+      "Создавайте псевдонимы на других доменах Aster, а не только на astermail.org.",
     plan_tip_alias_no_cooldown:
       "Создавайте псевдонимы подряд, не выжидая между ними.",
     plan_tip_alias_pin: "Держите самые нужные псевдонимы в начале списка.",
+    plan_tip_alias_import:
+      "Перенесите псевдонимы от другого провайдера за один шаг.",
+    plan_tip_alias_csv:
+      "Экспортируйте все псевдонимы вместе с их правилами и статусом в файл CSV.",
+    plan_tip_alias_bulk:
+      "Включайте, отключайте или удаляйте сразу много псевдонимов.",
     plan_tip_alias_transfer: "Перенесите псевдоним в другой ваш аккаунт Aster.",
-    plan_tip_allowlist:
-      "Пропускайте выбранных отправителей, даже если фильтр их остановил бы.",
     plan_tip_contact_sync:
       "Синхронизируйте контакты с приложением «Контакты» в macOS и iOS, с DAVx5 в Android или с любым клиентом CardDAV. Работает через приложение Aster Bridge на вашем устройстве.",
-    plan_tip_custom_categories:
-      "Создавайте свои вкладки во входящих и решайте, что попадает в каждую.",
-    plan_tip_email_export:
-      "Скачайте почту в стандартном архиве, который можно открыть где угодно.",
-    plan_tip_email_import:
-      "Перенесите почту от другого провайдера по IMAP вместе с папками.",
-    plan_tip_expiration:
-      "Задайте дату, после которой письмо удаляется из почты получателя.",
-    plan_tip_extra_alias_domains:
-      "Создавайте псевдонимы на других доменах Aster, а не только на astermail.org.",
-    plan_tip_folder_auto_clean:
-      "Удаляйте всё старше заданного срока, папка за папкой.",
-    plan_tip_sub_scanner:
-      "Найдите все рассылки и сервисы, на которые вы подписаны, и отпишитесь в одном месте.",
+    plan_tip_wkd:
+      "Опубликуйте открытый ключ на своём домене, чтобы каждый мог найти его и написать вам с шифрованием.",
+    plan_tip_allowlist:
+      "Пропускайте выбранных отправителей, даже если фильтр их остановил бы.",
     plan_tip_vanguard_app_lock:
       "Запрашивайте код устройства или биометрию при каждом открытии Aster.",
     plan_tip_vanguard_lockdown_mode:
       "Блокируйте внешнее содержимое, внешние ссылки и новых отправителей, пока не выключите режим.",
-    plan_tip_wkd:
-      "Опубликуйте открытый ключ на своём домене, чтобы каждый мог найти его и написать вам с шифрованием.",
-    stripe_secure_short: "Защищено Stripe",
-    upgrade_external_accounts_note:
-      "Смените тариф, чтобы подключить больше внешних аккаунтов.",
-    usage_external_accounts: "Внешние аккаунты",
+    plan_tip_sub_scanner:
+      "Найдите все рассылки и сервисы, на которые вы подписаны, и отпишитесь в одном месте.",
+    credits_method_card_note:
+      "Средства зачисляются сразу после подтверждения платежа.",
+    credits_method_crypto_note:
+      "Оплатите один раз криптовалютой. Средства зачисляются после подтверждения платежа в блокчейне.",
+    checkout_abandon_title: "Отменить этот платёж?",
+    checkout_abandon_message:
+      "Счёт отменяется, деньги не списываются. Вы можете начать заново в любой момент.",
+    checkout_abandon_confirm: "Отменить платёж",
+    checkout_abandon_keep: "Продолжить оплату",
+    checkout_leave_warning:
+      "У вас есть незавершённый платёж. Если выйти сейчас, он не будет завершён.",
+    checkout_full_features_title: "Возможности тарифа {{plan}}",
+    preparing_checkout: "Подготовка к оплате...",
+    first_addon_discount_applied:
+      "Первые {{months}} месяцев со скидкой {{percent}}%",
+    first_addon_discount_applied_singular:
+      "Первый месяц со скидкой {{percent}}%",
+    credits_will_be_applied:
+      "{{amount}} в виде кредитов будет применено при оформлении",
+    checkout_review_title: "Проверьте и оплатите",
+    checkout_amount_due: "К оплате",
+    checkout_offer_switch_term:
+      "Выберите {{term}}, чтобы получить скидку {{percent}}%",
+    checkout_offer_switch_crypto:
+      "Оплатите криптовалютой, чтобы получить скидку {{percent}}%",
+    checkout_offer_switch_card:
+      "Оплатите картой, чтобы получить скидку {{percent}}%",
+    checkout_offer_renewal:
+      "{{offer_price}} в месяц в течение {{months}} мес., затем {{price}} в месяц",
+    checkout_pay_amount: "Оплатить {{amount}}",
+    checkout_what_you_get: "Что входит",
+    checkout_add_promo: "Добавить промокод",
+    checkout_card_details: "Данные карты",
+    checkout_method_card: "Карта",
+    checkout_method_wallet: "Apple / Google Pay",
+    checkout_method_sepa: "SEPA",
+    checkout_method_cashapp: "Cash App",
+    checkout_method_crypto: "Крипто",
+    crypto_pay_now: "Оплатить криптовалютой",
+    crypto_select_term:
+      "Выберите срок. С вас будет снята однократная плата в USDC, и тарифный план будет активен до конца срока. Не продлевается автоматически.",
+    cashapp_redirect_notice:
+      "Вы будете перенаправлены в Cash App для подтверждения платежа. Вернитесь сюда после подтверждения.",
+    checkout_card_number: "Номер карты",
+    checkout_card_expiry: "Срок действия",
+    checkout_card_cvc: "CVC",
+    checkout_cardholder_name: "Владелец карты",
+    checkout_iban: "IBAN",
+    checkout_billing_email: "Почта для счетов",
+    checkout_billing_postal: "Почтовый индекс",
+    checkout_pay_now: "Оплатить",
+    stripe_not_configured: "Платёжная система не настроена.",
+    try_again: "Повторить попытку",
+    promo_expired: "Этот промокод больше не действует.",
+    promo_already_used: "Этот промокод уже применён на вашей учётной записи.",
+    promo_discount_percent: "Скидка {{value}}%",
+    promo_discount_fixed: "Скидка ${{value}}",
+    view_all_features: "Посмотреть все функции",
+    plan_everything_in: "Всё из тарифа {{plan}}, плюс",
+    compare_features_show: "Сравнить возможности по тарифам",
+    compare_features_hide: "Скрыть сравнение",
+    plan_compare_included: "Включено",
+    plan_compare_not_included: "Не включено",
+    compare_plans: "Сравнить все тарифы",
+    feature: "Функция",
+    manage_payment_methods: "Управление способами оплаты",
+    payment_methods_title: "Способы оплаты",
+    payment_methods_description: "Управляйте сохранёнными способами оплаты",
+    add_payment_method: "Добавить способ оплаты",
+    default_card: "По умолчанию",
+    card_expires: "Срок действия",
+    adding_card: "Добавление...",
+    card_added: "Способ оплаты добавлен",
+    payment_retry_succeeded:
+      "Платеж прошел успешно. Ваш тариф остается активным.",
+    payment_retry_failed:
+      "Банк отклонил эту карту. Попробуйте другой способ оплаты.",
+    card_removed: "Способ оплаты удалён",
+    default_updated: "Способ оплаты по умолчанию обновлён",
+    payment_settled:
+      "Способ оплаты по умолчанию обновлён. Задолженность погашена.",
+    payment_still_due:
+      "Карта сохранена, но задолженность не погашена. Попробуйте другую карту, чтобы сохранить тариф.",
+    no_payment_methods: "Нет сохранённых способов оплаты",
+    save_card: "Сохранить карту",
+    cancel_reason_title: "Перед уходом",
+    cancel_reason_description:
+      "Почему вы решили отменить подписку? Это необязательно и помогает нам стать лучше.",
+    cancel_reason_too_expensive: "Слишком дорого",
+    cancel_reason_not_using: "Пользуюсь недостаточно часто",
+    cancel_reason_missing_feature: "Не хватает нужной функции",
+    cancel_reason_switched_provider: "Перешёл к другому провайдеру",
+    cancel_reason_bugs: "Слишком много ошибок или проблем",
+    cancel_reason_privacy_trust: "Сомнения в приватности или доверии",
+    cancel_reason_just_testing: "Просто пробовал",
+    cancel_reason_other: "Другая причина",
+    cancel_reason_delivery_problems: "Проблемы с доставкой писем",
+    cancel_reason_payment_issue: "Проблемы с оплатой или счетами",
+    cancel_reason_no_auto_renew: "Не хочу автоматического продления",
+    cancel_reason_duplicate_account: "У меня есть другой аккаунт Aster",
+    cancel_reason_placeholder_delivery_problems:
+      "Какие письма не отправились или не дошли?",
+    cancel_reason_placeholder_payment_issue: "Что пошло не так с оплатой?",
+    cancel_reason_placeholder_no_auto_renew: "Как вам было бы удобнее платить?",
+    cancel_reason_placeholder_duplicate_account:
+      "Почему вы оставляете другой аккаунт?",
+    cancel_reason_text_placeholder: "Хотите что-то добавить? (необязательно)",
+    cancel_reason_placeholder_too_expensive:
+      "Какая цена показалась бы вам справедливой?",
+    cancel_reason_placeholder_not_using:
+      "Что помогло бы пользоваться этим регулярно?",
+    cancel_reason_placeholder_missing_feature: "Какая функция вам нужна?",
+    cancel_reason_placeholder_switched_provider:
+      "На какой сервис вы перешли и что стало решающим?",
+    cancel_reason_placeholder_bugs: "Какая проблема мешала больше всего?",
+    cancel_reason_placeholder_privacy_trust: "Что вызвало эти сомнения?",
+    cancel_reason_placeholder_just_testing: "Что вы хотели проверить?",
+    cancel_reason_placeholder_other: "Почему вы решили отменить подписку?",
+    cancel_reason_detail_required:
+      "Добавьте короткий ответ, чтобы мы могли что-то исправить.",
+    cancel_not_cancellable:
+      "Эту подписку нельзя отменить в приложении. Обратитесь в поддержку, чтобы отменить её.",
+    cancel_failed: "План не отменён. Оплата не изменилась, попробуйте ещё раз.",
+    cancel_early_title: "Что-то пошло не так?",
+    cancel_early_description:
+      "Вы оформили подписку несколько дней назад, поэтому причиной может быть какая-то проблема.",
+    cancel_early_body:
+      "После отмены план действует до конца расчётного периода, и вы можете продолжить прямо сейчас. Если что-то работало не так, как вы ожидали, в центре помощи описаны частые причины и способ связаться с командой.",
+    cancel_early_help: "Открыть центр помощи",
+    cancel_early_continue: "Продолжить отмену",
+    cancel_reason_continue: "Продолжить",
+    cancel_impact_title: "Что изменится при отмене",
+    cancel_impact_description: "Ваш план активен до {{date}}. После этого:",
+    cancel_impact_description_nodate:
+      "Когда закончится текущий расчётный период:",
+    cancel_impact_loading: "Проверяем, что изменится в вашем аккаунте...",
+    cancel_impact_unavailable:
+      "Не удалось загрузить детали. Вы всё равно можете продолжить.",
+    cancel_impact_storage: "Хранилище уменьшится с {{current}} до {{after}}.",
+    cancel_impact_storage_over:
+      "Вы используете {{used}}, это превышает лимит. Пока лимит превышен, входящая почта отклоняется, а через 7 дней отклоняется навсегда.",
+    cancel_impact_aliases:
+      "{{count}} псевдонимов перестанут получать почту через {{days}} дней.",
+    cancel_impact_aliases_one:
+      "{{count}} псевдоним перестанет получать почту через {{days}} дней.",
+    cancel_impact_domains:
+      "{{count}} собственных доменов будут приостановлены.",
+    cancel_impact_domains_one:
+      "{{count}} собственный домен будет приостановлен.",
+    cancel_impact_catch_all: "Адресация catch-all будет отключена.",
+    cancel_impact_templates: "{{count}} шаблонов писем будут отключены.",
+    cancel_impact_templates_one: "{{count}} шаблон писем будет отключён.",
+    cancel_impact_signatures: "{{count}} подписей будут отключены.",
+    cancel_impact_signatures_one: "{{count}} подпись будет отключена.",
+    cancel_impact_family:
+      "{{count}} участников семьи перейдут в льготный период на {{days}} дней.",
+    cancel_impact_family_one:
+      "{{count}} участник семьи перейдёт в льготный период на {{days}} дней.",
+    cancel_impact_family_addresses:
+      "{{count}} зарезервированных семейных адресов будут освобождены.",
+    cancel_impact_family_addresses_one:
+      "{{count}} зарезервированный семейный адрес будет освобождён.",
+    cancel_impact_features: "{{count}} платных функций будут отключены.",
+    cancel_impact_features_one: "{{count}} платная функция будет отключена.",
+    cancel_impact_reactivate_hint:
+      "Ничего не удаляется. Повторная подписка восстановит отключённое в пределах лимитов нового плана.",
+    cancel_impact_continue: "Продолжить отмену",
+    cancel_offer_title: "Вместо этого тариф поменьше",
+    cancel_offer_description:
+      "Вы можете перейти на более дешёвый тариф и сохранить учётную запись.",
+    cancel_offer_body:
+      "{{plan}} стоит {{price}} в месяц. Ваша почта, псевдонимы и настройки останутся на месте.",
+    cancel_offer_switch: "Перейти на {{plan}}",
+    cancel_offer_hint:
+      "Всё, что превышает ограничения меньшего тарифа, отключается так же, как при отмене.",
+    cancel_offer_continue: "Продолжить отмену",
+    cancel_final_title: "Подтвердите отмену",
+    cancel_final_description:
+      "Ваш план {{plan}} будет отменён и завершится {{date}}. До этого момента доступ сохраняется полностью.",
+    cancel_final_description_nodate:
+      "Ваш план {{plan}} будет отменён в конце текущего расчётного периода. До этого момента доступ сохраняется полностью.",
+    cancel_final_confirm: "Отменить мой план",
+    cancel_confirm_title: "Отмена подписки",
+    cancel_confirm_description:
+      "Вы уверены, что хотите отменить подписку? Ваш тариф останется активным до конца текущего расчётного периода.",
+    cancel_enter_password: "Введите пароль для подтверждения отмены:",
+    cancel_password_placeholder: "Введите ваш пароль",
+    cancel_confirm_button: "Отменить подписку",
+    cancel_password_required: "Пароль подтверждает желание отменить тариф.",
+    cancel_password_error:
+      "Не удалось отменить тариф. Проверьте пароль и попробуйте снова. Тариф и оплата не изменились.",
+    credits: "Кредиты",
+    credits_description:
+      "Зарабатывайте кредиты через рефералов, промокоды и подарочные карты. Кредиты можно использовать для продления тарифа.",
+    credit_balance: "Баланс кредитов",
+    use_credits_for_renewals: "Использовать кредиты для продления",
+    use_credits_for_renewals_description:
+      "Автоматически применять баланс кредитов для продления тарифа и дополнений. Если баланса недостаточно, остаток будет списан с вашего способа оплаты.",
+    credits_toggle_updated: "Настройки кредитов обновлены",
+    credits_toggle_failed:
+      "Эта настройка не сохранилась. Попробуйте снова. Прежнее значение по-прежнему действует.",
+    credits_earn_first:
+      "Сначала заработайте кредиты, чтобы включить эту функцию",
+    recent_transactions: "Последние транзакции",
+    view_all_transactions: "Посмотреть все",
+    no_credits_yet:
+      "Бонусов пока нет. Их можно получить за приглашения друзей или с подарочными картами.",
+    credit_type_referral_reward: "Реферал",
+    credit_type_referral_commission: "Комиссия",
+    credit_type_admin_grant: "Бонус",
+    credit_type_promo: "Промо",
+    credit_type_renewal_deduction: "Продление",
+    credit_type_reversal: "Возврат",
+    credit_type_purchase: "Покупка",
+    credit_type_install_android: "Установка Android",
+    credit_type_install_desktop: "Установка десктопа",
+    credit_type_install_ios: "Установка iOS",
+    credit_type_refunded: "Возвращено",
+    credit_type_spent: "Потрачено",
+    credit_type_clawback: "Возврат",
+    credit_type_admin_removal: "Удаление",
+    credit_type_crypto_overpayment: "Переплата",
+    credit_type_crypto_overpayment_reversal: "Возврат переплаты",
+    credit_type_prepaid_switch_residual: "Смена плана",
+    credit_type_prepaid_switch_residual_reversal: "Отмена смены плана",
+    credits_title: "Кредиты",
+    credits_subtitle:
+      "Зарабатывайте кредиты Aster, выполняя различные задания.",
+    credits_balance_label: "Доступный баланс",
+    credits_balance_note:
+      "Кредиты автоматически применяются к покупкам и продлениям платных тарифов.",
+    credits_shop_plans: "Посмотреть тарифы",
+    credit_task_refer_title: "Пригласить друга в Aster",
+    credit_task_refer_hint:
+      "Получайте процент с каждого платежа друга после оформления подписки.",
+    credit_task_refer_cta: "Пригласить",
+    credit_task_ios_title: "Скачать приложение Aster для iOS",
+    credit_task_ios_hint_coming: "Скоро",
+    credit_task_earned: "Получено",
+    top_up_credits: "Пополнить",
     top_up_credits_description:
       "Пополните счёт. Средства автоматически идут на продление тарифа.",
+    academic_discount_title: "Скидка для студентов и журналистов",
+    academic_discount_description:
+      "Скидка 30% на индивидуальные тарифы для подтверждённых студентов и журналистов.",
+    academic_intro:
+      "Подтвердите свой академический адрес электронной почты, чтобы получить персональный код скидки 30% на тарифы Star, Nova и Supernova.",
+    academic_email_placeholder: "you@university.edu",
+    academic_send_verification: "Отправить подтверждение",
+    academic_sending: "Отправка...",
+    academic_verification_sent:
+      "Письмо с подтверждением отправлено. Проверьте академическую почту.",
+    academic_pending_title: "Ожидает подтверждения",
+    academic_pending_description:
+      "Мы отправили ссылку для подтверждения на ваш академический адрес. Ссылка действительна 24 часа.",
+    academic_resend: "Отправить ещё раз",
+    academic_resend_cooldown: "Повторная отправка через {{ seconds }} с",
+    academic_code_ready_title: "Ваш код скидки",
+    academic_use_at_checkout:
+      "Код применяется автоматически при оплате, либо введите его вручную.",
+    academic_terms:
+      "Скидка 30% на 12 месяцев для индивидуальных тарифов. Активируйте в течение 90 дней.",
+    academic_verified_toast:
+      "Академическая почта подтверждена. Ваш код скидки готов.",
+    academic_failed_toast:
+      "Подтверждение не удалось. Возможно, ссылка истекла - запросите новую.",
+    academic_invalid_email:
+      "Используйте академический адрес (например, .edu или .ac.uk). Если у вашего университета другой домен, обратитесь в поддержку.",
+    academic_email_in_use:
+      "Этот академический адрес уже используется для скидки.",
+    academic_request_failed:
+      "Не удалось отправить письмо с подтверждением. Попробуйте ещё раз.",
+    academic_copy_failed: "Не удалось скопировать код.",
+    academic_captcha_required: "Пожалуйста, пройдите проверку captcha.",
+    academic_journalist_hint:
+      "Журналист? Обратитесь в поддержку с пресс-картой, чтобы получить код.",
     credit_packages_loading: "Загрузка пакетов...",
     credit_packages_failed: "Пакеты кредитов не загрузились.",
     credit_package_bonus: "+{{ bonus }} бонусом",
@@ -6783,7 +8085,10 @@ export const ru = {
     credits_added_to_account: "Средства зачислены на ваш счёт.",
     in_credits: "на счету",
     credit_transactions: "Транзакции кредитов",
+    refer_a_friend: "Пригласить друга",
     referral_program: "Реферальная программа",
+    referral_program_description:
+      "Пригласите друга в Aster Mail. Вы оба получите {{ amount }} дополнительного хранилища, как только он начнёт пользоваться аккаунтом.",
     your_referral_link: "Ваша реферальная ссылка",
     copy_link: "Копировать ссылку",
     link_copied: "Ссылка скопирована",
@@ -6791,7 +8096,16 @@ export const ru = {
     pending_referrals: "В ожидании",
     completed_referrals: "Завершённые",
     credits_earned: "Заработано кредитов",
+    referral_how_it_works: "Как это работает",
+    referral_step_share:
+      "Поделитесь ссылкой-приглашением с друзьями, семьёй или коллегами.",
+    referral_step_signup:
+      "Они создают аккаунт по вашей ссылке и начинают им пользоваться.",
+    referral_step_earn:
+      "Каждый получает {{ amount }} дополнительного хранилища, до {{ max }}.",
+    referral_rewards: "Вознаграждения",
     referral_not_eligible: "Реферальная программа сейчас недоступна.",
+    referral_not_eligible_description: "Пожалуйста, попробуйте позже.",
     referral_loading: "Загрузка реферальных данных...",
     referral_history: "История рефералов",
     no_referrals_yet: "Приглашений пока нет. Поделитесь ссылкой, чтобы начать.",
@@ -6804,6 +8118,72 @@ export const ru = {
     referral_max_credits: "Максимальный заработок: {{ value }} в год",
     referral_gauge_earned_label: "Заработано",
     total_earned: "Всего заработано",
+    send_referral_to_contacts: "Отправить письмо всем контактам",
+    referral_email_subject: "Попробуйте Aster",
+    referral_email_body:
+      "Привет!\n\nЯ уже некоторое время пользуюсь Aster Mail, и мне очень нравится. Почта хранится зашифрованной ключами, которые есть только у тебя, поэтому те, кто управляет сервисом, не могут прочитать твой ящик.\n\nЕсли хочешь попробовать, вот моя ссылка-приглашение:\n\n{{ referral_link }}\n\nКак только ты начнёшь им пользоваться, мы оба получим {{ amount }} дополнительного хранилища, так что тебе тоже будет польза.\n\nВсего доброго",
+    referral_no_contacts: "Контакты не найдены. Сначала добавьте контакты!",
+    referral_loading_contacts: "Загрузка контактов...",
+    referral_your_discount: "Ваша скидка",
+    referral_discount_active: "Активна",
+    referral_discount_redeemed: "Использована",
+    referral_discount_expired: "Истекла",
+    referral_discount_auto_apply:
+      "Применяется автоматически при оплате, вводить ничего не нужно.",
+    referral_discount_expires: "Действует до {{ date }}",
+    invite_friends: "Пригласить друзей",
+    invite_sidebar_earned: "получено {{ amount }}",
+    referral_storage_headline:
+      "Получайте {{ amount }} хранилища за каждого присоединившегося друга",
+    referral_storage_subhead:
+      "Ваш друг тоже получит {{ amount }}. Хранилище появляется, когда он начинает пользоваться аккаунтом, до {{ max }}.",
+    referral_storage_earned_badge: "получено {{ amount }}",
+    referral_active_referrals: "Активные",
+    referral_share_button: "Поделиться приглашением",
+    referral_show_qr: "Показать QR-код",
+    referral_hide_qr: "Скрыть QR-код",
+    referral_qr_hint:
+      "Наведите камеру телефона на этот код, чтобы открыть приглашение.",
+    referral_qr_alt: "QR-код вашей ссылки-приглашения в Aster",
+    referral_share_title: "Присоединяйтесь ко мне в Aster",
+    referral_share_message:
+      "Я пользуюсь Aster для почты и календаря со сквозным шифрованием. Зарегистрируйтесь по моей ссылке, и мы оба получим {{ amount }} дополнительного хранилища.",
+    referral_shared: "Приглашение отправлено",
+    referral_message_copied: "Текст приглашения скопирован",
+    referral_bonus_gauge_label: "Полученное хранилище",
+    referral_bonus_max: "Максимум: {{ value }}",
+    referral_status_active: "Активно",
+    referral_email_all_contacts_hint:
+      "Отправляет по одному письму каждому контакту из адресной книги.",
+    referral_claim_title: "Вас пригласили?",
+    referral_claim_description:
+      "Введите код из приглашения, и вы оба получите {{ amount }} дополнительного хранилища. Добавить его можно до {{ date }}.",
+    referral_claim_placeholder: "Код приглашения",
+    referral_claim_button: "Добавить код",
+    referral_claim_success:
+      "Приглашение добавлено. Хранилище появится, когда вы попользуетесь Aster пару дней.",
+    referral_claim_invalid: "Этот код приглашения недействителен.",
+    referral_commission_headline:
+      "Получайте {{ percent }}% с каждого платежа ваших друзей",
+    referral_commission_subhead:
+      "Поделитесь ссылкой. Когда друг оформит подписку, вы будете получать долю с каждого его платежа, пока подписка активна.",
+    referral_step_earn_commission:
+      "Когда они оформят подписку, вы получаете {{ percent }}% с каждого их платежа.",
+    referral_share_message_plain:
+      "Я пользуюсь Aster для почты и календаря со сквозным шифрованием. Зарегистрируйтесь по моей ссылке.",
+    referral_email_body_plain:
+      "Привет!\n\nЯ уже некоторое время пользуюсь Aster Mail, и мне очень нравится. Почта хранится зашифрованной ключами, которые есть только у тебя, поэтому те, кто управляет сервисом, не могут прочитать твой ящик.\n\nЕсли хочешь попробовать, вот моя ссылка-приглашение:\n\n{{ referral_link }}\n\nВсего доброго",
+    referral_claim_window_closed:
+      "Срок, в течение которого можно добавить код приглашения к этому аккаунту, истёк.",
+    referral_claim_already: "К этому аккаунту уже привязано приглашение.",
+    referral_claim_self: "Нельзя использовать собственный код приглашения.",
+    invite_storage_line:
+      "Вы оба получите {{ amount }} дополнительного хранилища",
+    invite_storage_note:
+      "Создайте бесплатный аккаунт по этой ссылке. Хранилище появится на обоих аккаунтах, как только вы начнёте пользоваться своим.",
+    invite_discount_note:
+      "А ещё скидка {{ percent }}%, если однажды перейдёте на платный тариф.",
+    invite_cta_create_account_storage: "Создать бесплатный аккаунт",
     affiliate_program: "Партнёрская программа",
     affiliate_status_title: "Статус партнёра по программе",
     affiliate_status_description:
@@ -6873,6 +8253,8 @@ export const ru = {
     affiliate_payout_status_rejected: "Отклонено",
     affiliate_payout_requested_on: "Запрошено {{ date }}",
     billing_address: "Адрес для выставления счетов",
+    billing_address_description:
+      "Добавьте платёжные реквизиты для отображения в счетах.",
     company_name: "Название компании",
     vat_number: "ИНН / НДС",
     address_line1: "Адрес, строка 1",
@@ -6889,6 +8271,8 @@ export const ru = {
     redeem: "Активировать",
     redeeming: "Активация...",
     data_export: "Экспорт данных",
+    data_export_description:
+      "Скачайте копию всех данных, включая письма, контакты и настройки.",
     request_export: "Запросить экспорт",
     requesting_export: "Запрос...",
     export_requested:
@@ -6899,75 +8283,6 @@ export const ru = {
     export_failed:
       "Не удалось начать экспорт. Попробуйте снова. Ваша почта не изменилась.",
     biennial: "2 года",
-    all_star_features: "Всё из тарифа Star, плюс:",
-    all_nova_features: "Всё из тарифа Nova, плюс:",
-    yahoo_import: "Почта Yahoo",
-    yahoo_import_description: "Экспорт в формате MBOX или EML",
-    icloud_import: "Почта iCloud",
-    icloud_import_description: "Экспорт в формате MBOX или EML",
-    manual_import: "Ручной импорт",
-    manual_import_description: "Загрузите файлы MBOX, EML или PST",
-    mbox_import: "MBOX",
-    eml_import: "EML",
-    delete_signature_title: "Удалить подпись",
-    delete_template_title: "Удалить шаблон",
-    password_label: "Пароль",
-    two_factor_code_label: "Код двухфакторной аутентификации",
-    type_delete_to_confirm: "Введите {word} для подтверждения",
-    deleting_label: "Удаление...",
-    delete_account_button: "Удалить аккаунт",
-    alias_is_available: "Этот псевдоним доступен.",
-    alias_not_available: "Этот псевдоним занят. Другой обычно подходит.",
-    checking_availability: "Проверка доступности...",
-    domain_promo_title: "Используйте свой собственный домен",
-    domain_promo_cta: "Привязать домен",
-    allow_sender: "Разрешить отправителя",
-    sender_added_to_allowlist: "Отправитель добавлен в список разрешённых",
-    vacation_reply_edit: "Редактировать автоответ",
-    vacation_reply_setup: "Настроить автоответ",
-    show_badges_in_signature: "Показывать значки в письмах",
-    import_how_it_works: "Как это работает",
-    import_oauth_title: "Подключение аккаунта",
-    import_labels_title: "Письма с несколькими ярлыками",
-    import_labels_description:
-      "Если в другом аккаунте используются ярлыки, у одного письма их может быть несколько. Aster помещает каждое письмо в одну папку и добавляет ярлык Aster для каждого его ярлыка, чтобы письмо можно было найти под любым из них.",
-    import_manual_title: "Ручной импорт",
-    import_oauth_button: "OAuth",
-    import_manual_button: "Вручную",
-    import_oauth_coming_soon: "Скоро",
-    connected_accounts_title: "Подключённые аккаунты",
-    connected_accounts_fallback_name: "Подключённый аккаунт",
-    connected_accounts_none: "Нет подключённых аккаунтов",
-    connected_accounts_last_sync: "Последняя синхронизация: {{ time }}",
-    connected_accounts_never_synced: "Ни разу не синхронизировано",
-    connected_accounts_emails: "{{ count }} писем",
-    connected_accounts_emails_one: "{{ count }} письмо",
-    connected_accounts_emails_few: "{{ count }} письма",
-    connected_accounts_syncing: "Синхронизация...",
-    connected_accounts_sync_now: "Синхронизировать",
-    connected_accounts_disconnect: "Отключить",
-    connected_accounts_error:
-      "У этой связанной учётной записи возникают трудности с синхронизацией, и повтор будет автоматическим.",
-    connected_accounts_app_password_needed:
-      "Не удалось войти. Для этой учётной записи нужен пароль приложения, а не обычный пароль.",
-    connected_accounts_password_reauth_needed:
-      "Не удалось войти. Измените учётную запись, чтобы обновить пароль.",
-    connected_accounts_reauth_needed:
-      "Требуется повторная авторизация. Нажмите «Переподключить».",
-    connected_accounts_reconnect: "Переподключить",
-    connected_accounts_enabled: "Включено",
-    connected_accounts_disabled: "Отключено",
-    oauth_import_success: "Аккаунт {{ provider }} успешно подключён",
-    oauth_import_error:
-      "Подключить учётную запись не получилось: {{reason}}. Повторная попытка или другой провайдер обычно подходит.",
-    oauth_import_loading: "Подключение к {{ provider }}...",
-    feature_locked:
-      "Это входит в тариф {{plan}}. Повышение тарифа его включает.",
-    available_on_plan: "Доступно на тарифе {{plan}} и выше",
-    carddav_locked: "Импорт контактов из CardDAV-совместимых сервисов",
-    contact_merge_locked:
-      "Интеллектуальное объединение дублирующихся контактов",
-    encrypted_export_locked: "Экспорт данных со сквозным шифрованием",
     mail_section: "Почта",
     about: "О приложении",
     scan_qr_code_description:
@@ -7011,931 +8326,128 @@ export const ru = {
     scanning: "Сканирование...",
     all_clear: "Всё чисто",
     no_subscriptions_found: "Подписки не найдены",
-    no_encryption_key_description:
-      "Ваш ключ шифрования будет сгенерирован автоматически",
-    encryption_banner_subtitle:
-      "Aster хранит вашу почту в зашифрованном виде, поэтому мы не можем её прочитать. Письма между пользователями Aster также шифруются на вашем устройстве перед отправкой.",
-    storage_format_description:
-      "Выберите, где хранить ваши зашифрованные файлы и статический контент.",
-    storage_format_ipfs_confirm_description:
-      "Вы уверены, что хотите переключиться на сквозное зашифрованное IPFS?",
-    quiet_hours_schedule_description:
-      "Установите время начала и окончания тихих часов",
-    conversation_grouping_description:
-      "Группировать письма из одной переписки вместе",
-    conversation_grouping_confirm_description:
-      "Отключение группировки переписок покажет каждое письмо отдельным элементом во входящих вместо группировки ответов. Это может затруднить отслеживание цепочек писем.",
-    show_message_size_description:
-      "Отображать размер каждого письма в списке входящих",
-    auto_save_recipients_description:
-      "Автоматически запоминать адреса, на которые вы отправляете письма, для быстрого набора",
-    disable_recent_recipients_description:
-      "Это безвозвратно удалит все сохранённые данные о недавних получателях. Это действие нельзя отменить.",
-    default_email_app_description:
-      "Открывать ссылки mailto: в Aster Mail вместо стандартного почтового приложения",
-    default_email_app_desktop_description:
-      "Открывайте в Aster Mail почтовые ссылки из браузера и других приложений",
-    default_email_app_confirm_in_settings:
-      "Чтобы завершить, выберите Aster Mail в качестве почтового приложения в открывшемся окне системных настроек.",
-    default_email_app_change_in_settings:
-      "Чтобы почтовые ссылки больше не открывались в Aster Mail, выберите другое почтовое приложение в открывшемся окне системных настроек.",
-    payment_failed_warning:
-      "Последнее списание со способа оплаты не прошло. Обновление данных в Настройках, Оплата сохраняет тариф активным. Почта при этом не затрагивается.",
-    prices_in_usd_note:
-      "Цены указаны в долларах США. Итоговая сумма определяется при оплате.",
-    prices_converted_note:
-      "Цены пересчитаны из долларов США и являются приблизительными. Точную сумму, включая комиссию за конвертацию, вы увидите при оформлении заказа.",
-    switch_billing_description:
-      "Период оплаты будет переключён немедленно. Пропорциональный кредит или доплата будут применены к следующему счёту.",
-    switch_billing_savings:
-      "Переход на годовую оплату экономит вам {{amount}} в год.",
-    plan_change_confirm_title: "Подтвердить смену тарифа",
-    plan_change_confirm_description:
-      "Переход на {{plan}}. Оставшееся время текущего тарифа будет зачтено в новый план.",
-    plan_change_credit: "Кредит с текущего тарифа",
-    plan_change_due_today: "К оплате сегодня",
-    plan_change_preview_failed:
-      "Не удалось загрузить расчет стоимости. Попробуйте еще раз.",
-    plan_change_confirm_button: "Подтвердить и оплатить",
-    plan_change_confirming: "Обработка...",
-    promo_error_invalid:
-      "Этот промокод недействителен. Проверьте код и повторите попытку.",
-    promo_error_expired:
-      "Срок действия этого промокода истек, или он больше недоступен.",
-    promo_error_not_for_plan: "Этот промокод не действует для этого тарифа.",
-    promo_error_not_for_plan_change:
-      "Этот промокод нельзя использовать при смене тарифа.",
-    promo_error_discount_active:
-      "К вашей подписке уже применена скидка, поэтому добавить другой промокод нельзя.",
-    promo_error_same_plan:
-      "У вас уже этот тариф. Промокоды действуют при переходе на другой тариф.",
-    promo_error_not_upgrade:
-      "Промокоды действуют при переходе на более высокий тариф.",
-    promo_error_card_only: "Этот промокод действует только при оплате картой.",
-    promo_error_with_credits:
-      "Нельзя использовать промокод и средства на счёте в одном платеже.",
-    promo_error_not_for_addon: "Промокоды нельзя применять к дополнениям.",
-    promo_error_generic:
-      "Не удалось проверить промокод. Повторите попытку чуть позже.",
-    plan_change_discount_amount: "Скидка {{amount}}",
-    plan_change_discount_once: "{{discount}} на этот платеж",
-    plan_change_discount_forever: "{{discount}} на каждый платеж",
-    plan_change_discount_months: "{{discount}} на {{count}} мес.",
-    plan_change_discount_months_one: "{{discount}} на {{count}} месяц",
-    plan_change_discount_months_other: "{{discount}} на {{count}} мес.",
-    plan_change_discount_label: "Промокод {{code}}",
-    plan_change_price_before_discount: "Цена без скидки",
-    plan_change_promo_applied:
-      "Промокод {{code}} применен. Сегодня вы экономите {{amount}}.",
-    plan_change_promo_remove: "Удалить",
-    billing_banner_subtitle:
-      "Повысьте тариф или приобретите дополнительное хранилище для защиты вашей конфиденциальности.",
-    storage_addons_monthly_note:
-      "Дополнения продлеваются каждый месяц и оплачиваются отдельно от тарифа. При оплате криптовалютой вы сами выбираете срок предоплаты.",
-    storage_addons_yearly_note:
-      "Дополнения продлеваются каждый год и оплачиваются отдельно от тарифа. При оплате криптовалютой вы выбираете срок предоплаты.",
-    storage_addon_supernova_nudge:
-      "Если вам нужно больше 1 ТБ, рассмотрите тариф Supernova с 5 ТБ хранилища.",
-    storage_addon_add_size: "Добавить {{size}}",
-    storage_addon_usage_near:
-      "Хранилище почти заполнено. Добавьте место, чтобы продолжать получать почту.",
-    storage_addon_usage_full:
-      "Хранилище заполнено. Добавьте место, чтобы продолжать получать почту.",
-    bill_addon_summary: "{size} дополнительного хранилища",
-    bill_addon_pick_size: "Выберите, сколько добавить",
-    storage_addons_description:
-      "Нужно больше места? Приобретите дополнительное зашифрованное хранилище для вашего аккаунта.",
-    storage_purchase_coming_soon:
-      "Дополнительное хранилище скоро появится. Следите за обновлениями!",
-    confirm_cancel_addon_description:
-      "Вы уверены, что хотите отменить это дополнение хранилища? Дополнительное место будет доступно до конца текущего расчётного периода.",
-    free_plan_description:
-      "Вы на бесплатном тарифе. Изучите платные тарифы ниже для получения большего хранилища, псевдонимов и функций.",
-    free_plan_banner_title: "Вы используете бесплатный тариф",
-    usage_overview_description:
-      "Отслеживайте текущее использование функций вашего тарифа.",
-    cancel_confirm_description:
-      "Вы уверены, что хотите отменить подписку? Ваш тариф останется активным до конца текущего расчётного периода.",
-    cancel_password_error:
-      "Не удалось отменить тариф. Проверьте пароль и попробуйте снова. Тариф и оплата не изменились.",
-    credits_description:
-      "Зарабатывайте кредиты через рефералов, промокоды и подарочные карты. Кредиты можно использовать для продления тарифа.",
-    use_credits_for_renewals_description:
-      "Автоматически применять баланс кредитов для продления тарифа и дополнений. Если баланса недостаточно, остаток будет списан с вашего способа оплаты.",
-    referral_program_description:
-      "Пригласите друга в Aster Mail. Вы оба получите {{ amount }} дополнительного хранилища, как только он начнёт пользоваться аккаунтом.",
-    referral_not_eligible_description: "Пожалуйста, попробуйте позже.",
-    billing_address_description:
-      "Добавьте платёжные реквизиты для отображения в счетах.",
-    data_export_description:
-      "Скачайте копию всех данных, включая письма, контакты и настройки.",
-    delete_signature_message:
-      "Вы уверены, что хотите удалить эту подпись? Это действие нельзя отменить.",
-    delete_template_message:
-      "Вы уверены, что хотите удалить этот шаблон? Это действие нельзя отменить.",
-    all_info_permanently_deleted:
-      "Вся ваша информация будет безвозвратно удалена.",
-    domain_promo_subtitle:
-      "Привяжите свой домен для отправки и получения почты с персональным адресом",
-    domain_purchase_banner_title: "Получите собственный почтовый домен",
-    domain_purchase_banner_subtitle:
-      "Найдите, купите и начните получать почту за секунды. DNS настраивается автоматически.",
-    domain_purchase_banner_cta: "Купить домен",
-    domain_purchase_title: "Купить домен",
-    domain_purchase_search_placeholder: "Поиск доменного имени",
-    domain_purchase_per_year: "{{price}}/год",
-    domain_purchase_taken: "Занят",
-    domain_purchase_unchecked: "Не проверен",
-    domain_purchase_unchecked_hint:
-      "Сейчас не удалось проверить этот домен. Попробуйте позже.",
-    domain_purchase_no_results: "Доступных доменов не найдено",
-    domain_purchase_renews_at: "Продление: {{price}}/год",
-    domain_purchase_years: "Срок регистрации",
-    domain_purchase_one_year: "1 год",
-    domain_purchase_n_years: "{{count}} года",
-    domain_purchase_pay_with: "Оплатить",
-    domain_purchase_pay_card: "Картой",
-    domain_purchase_pay_crypto: "Криптовалютой",
-    domain_purchase_buy: "Купить за {{price}}",
-    domain_purchase_error: "Покупка не удалась. Попробуйте ещё раз.",
-    domain_purchase_error_taken:
-      "Этот домен только что заняли. Выберите другой.",
-    domain_purchase_error_limit:
-      "Вы достигли лимита доменов для вашего тарифа. Перейдите на более высокий тариф, чтобы добавить ещё.",
-    domain_purchase_error_slow_down:
-      "Сейчас слишком много заказов доменов. Завершите текущие или дождитесь их обработки.",
-    domain_purchase_progress_title: "Настройка {{domain}}",
-    domain_purchase_step_payment: "Платёж получен",
-    domain_purchase_step_registering: "Регистрация в NameSilo",
-    domain_purchase_step_dns: "Настройка DNS",
-    domain_purchase_step_activating: "Активация почтовых ящиков",
-    domain_purchase_step_done: "Домен активен",
-    domain_purchase_done_note:
-      "Ваш домен готов. Теперь вы можете создавать на нём адреса и псевдонимы.",
-    domain_purchase_slow_note:
-      "Это занимает больше времени, чем обычно. Мы завершим настройку в фоновом режиме и сообщим по почте.",
-    domain_purchase_refunded:
-      "Этот домен стал недоступен до того, как мы успели его зарегистрировать. Платёж возвращён.",
-    domain_purchase_try_instead: "Попробуйте один из этих вариантов",
-    domain_purchase_empty_subtitle:
-      "Введите слово, имя или полный домен. Мы проверим все продаваемые окончания и покажем, что свободно.",
-    domain_purchase_empty_included:
-      "В каждый домен входят приватность WHOIS, настроенный за вас DNS и неограниченные адреса.",
-    domain_purchase_terms_inline:
-      "Домены регистрируются через NameSilo. Совершая покупку, вы принимаете {{aster}}, {{registrar}} и {{icann}}. После создания домена регистрация не отменяется.",
-    domain_purchase_empty_title: "Введите что-нибудь, чтобы начать",
-    domain_purchase_search_failed: "Поиск не удался. Попробуйте ещё раз.",
-    domain_purchase_search_rate_limited:
-      "Слишком много запросов. Попробуйте ещё раз через минуту.",
-    domain_purchase_retry: "Повторить",
-    domain_purchase_step_choose: "Выберите имя",
-    domain_purchase_step_checkout: "Оплата",
-    domain_purchase_step_activate: "Запуск",
-    domain_purchase_intro_title: "Давайте найдём ваш почтовый домен",
-    domain_purchase_intro_sub:
-      "Ответьте на два коротких вопроса, и мы покажем, что доступно.",
-    domain_purchase_intro_name_q:
-      "Какое имя вы хотите? Ваш бизнес, ваш проект или ваше собственное имя.",
-    domain_purchase_intro_name_ph:
-      "Введите название, например harborcoffee или alexcarter",
-    domain_purchase_intro_tld_q: "Есть любимое окончание?",
-    domain_purchase_intro_cta: "Показать, что доступно",
-    domain_purchase_intro_skip: "Пропустить, я поищу сам",
-    domain_purchase_intro_replay: "Показать пошаговое начало снова",
-    domain_purchase_intro_examples: "Или начните с примера",
-    domain_purchase_intro_tld_title: "Теперь выберите окончание",
-    domain_purchase_intro_tld_sub:
-      "Окончание влияет на цену и характер адреса. Если сомневаетесь, оставьте Все, и мы покажем всё, что подходит.",
-    domain_purchase_results_for: "Вот что мы нашли для {{name}}",
-    domain_purchase_results_for_sub:
-      "Выберите тот, который нравится. Оплата занимает всего минуту, и новый адрес сможет принимать почту сразу после завершения.",
-    domain_purchase_change_name: "Изменить название",
-    domain_purchase_purchased_desc:
-      "Домены, купленные через Aster, появляются здесь и автоматически работают как собственные домены. Выберите имя, оплатите и пользуйтесь сразу.",
-    domain_purchase_filter_price: "Максимальная цена",
-    domain_purchase_filter_price_any: "Любая цена",
-    domain_purchase_more_suggestions: "Предложить ещё варианты",
-    domain_purchase_sort_by: "Сортировать по",
-    domain_purchase_order_summary: "Сводка заказа",
-    domain_purchase_summary_whois: "Приватность WHOIS",
-    domain_purchase_summary_dns: "Автоматическая настройка DNS",
-    domain_purchase_summary_included: "Включено",
-    domain_purchase_total_today: "Итого сегодня",
-    domain_purchase_years_line: "Регистрация на {{count}} г.",
-    domain_purchase_secure_checkout: "Безопасная оплата через Stripe",
-    domain_purchase_crypto_warning_title: "Сначала пополните криптобаланс",
-    domain_purchase_crypto_warning_body:
-      "Криптозаказы оплачиваются с вашего криптобаланса Aster. Пополните счёт до покупки, иначе домен останется в ожидании, пока баланс не покроет всю сумму.",
-    domain_purchase_crypto_warning_hint:
-      "Пополнить можно в разделе оплаты, это тот же баланс, что используется для кредита аккаунта.",
-    domain_purchase_included_heading: "Что входит в стоимость домена",
-    domain_purchase_renew: "Продлить",
-    domain_purchase_manage: "Управление",
-    domain_purchase_manage_description:
-      "Проверьте эту регистрацию и продлите ее до окончания срока.",
-    domain_purchase_manage_status: "Статус",
-    domain_purchase_manage_status_active: "Активен",
-    domain_purchase_manage_status_expiring: "Скоро истекает",
-    domain_purchase_manage_registered: "Зарегистрирован",
-    domain_purchase_manage_expires: "Истекает",
-    domain_purchase_manage_term: "Срок",
-    domain_purchase_manage_paid: "Оплачено",
-    domain_purchase_manage_auto_renew_note:
-      "Этот домен не продлевается автоматически. Чтобы сохранить его, продлите его до даты окончания срока.",
-    domain_purchase_manage_dns: "Открыть настройку домена",
-    domain_purchase_manage_support_note:
-      "Чтобы перенести домен к другому регистратору или спросить о возврате средств, свяжитесь с поддержкой.",
-    domain_purchase_manage_support_subject: "Помощь с {{domain}}",
-    domain_purchase_filter_all: "Все",
-    domain_purchase_filter_available: "Доступные",
-    domain_purchase_filter_taken: "Заняты",
-    domain_purchase_sort_label: "Сортировка",
-    domain_purchase_sort_relevance: "Релевантность",
-    domain_purchase_sort_price_low: "Цена: по возрастанию",
-    domain_purchase_sort_price_high: "Цена: по убыванию",
-    domain_purchase_sort_az: "Имя: от A до Z",
-    domain_purchase_sort_discount: "Максимальная скидка",
-    domain_purchase_show_more: "Показать больше результатов",
-    domain_purchase_results_count: "Результатов: {{count}}",
-    domain_purchase_discount_tooltip:
-      "Акционная цена первого года от нашего регистратора. Далее продление по {{price}} в год.",
-    domain_purchase_purchased_info:
-      "Здесь показаны домены, купленные через Aster. Мы регистрируем их для вас с конфиденциальностью WHOIS, автоматически настраиваем весь почтовый DNS, и вы сразу можете создавать на них адреса. Каждый домен продлевается только с вашего согласия. Если позже вы захотите перенести домен к другому регистратору, наша поддержка выполнит перенос. ICANN блокирует перенос новых регистраций в первые 60 дней.",
-    domain_purchase_dont_have: "Нет домена? Нажмите здесь, чтобы купить.",
-    domain_purchase_sort_price: "Сначала дешёвые",
-    domain_purchase_leave_title: "Покинуть Aster Mail?",
-    domain_purchase_leave_message:
-      "Эта ссылка откроет {{host}} в новой вкладке.",
-    domain_purchase_purchased_label: "Купленные домены",
-    domain_purchase_purchased_empty: "Купленных доменов пока нет",
-    domain_purchase_purchased_expires: "Истекает {{date}}",
-    domain_purchase_purchased_in_progress: "Настраивается...",
-    domain_purchase_purchased_awaiting: "Ожидает оплаты",
-    domain_purchase_awaiting_note:
-      "Мы ещё не получили ваш платёж. Завершите оплату, чтобы оформить заказ, или закройте это окно и оплатите позже в разделе Купленные домены.",
-    domain_purchase_done_warmup:
-      "Обратите внимание: распространение DNS вашего домена по интернету может занять до часа, а провайдеры вроде Gmail поначалу осторожно относятся к совершенно новым доменам. Доставляемость улучшается по мере накопления истории домена.",
-    domain_purchase_create_first_address: "Создайте свой первый адрес",
-    domain_purchase_progress_note:
-      "Подождите, пока мы регистрируем ваш домен и настраиваем почтовые ящики. Обычно это занимает около минуты.",
-    domain_purchase_complete_cta: "Завершить покупку",
-    domain_purchase_open_checkout: "Открыть оплату снова",
-    domain_purchase_cancel_payment_title: "Отменить этот платёж?",
-    domain_purchase_cancel_payment_message:
-      "Вы действительно хотите отменить этот платёж за пользовательский домен?",
-    domain_purchase_cancel_payment_confirm: "Отменить платёж",
-    domain_purchase_cancel_payment_keep: "Оставить платёж",
-    domain_purchase_purchased_lapsed: "Истёк - купить снова",
-    domain_purchase_error_paused:
-      "Покупка доменов приостановлена на несколько минут. Повторите попытку чуть позже.",
-    domain_purchase_error_not_allowed:
-      "Этот домен сейчас недоступен для вашего аккаунта. Попробуйте другое имя или напишите в поддержку.",
-    domain_purchase_order_expired:
-      "Этот заказ истёк до оплаты. Начните новую покупку, чтобы получить домен.",
-    domain_purchase_order_lapsed:
-      "Срок действия этого домена истёк, он больше не активен. Купите его снова, чтобы вернуть.",
-    domain_purchase_terms_notice:
-      "Aster регистрирует домен от вашего имени через нашего партнёрского регистратора, и цена продления всегда показывается до оплаты. Если вы когда-нибудь дадите домену истечь, регистратор может взять плату за его восстановление.",
-    domain_purchase_terms_aster: "Условия использования Aster",
-    domain_purchase_terms_registrar: "Условия и положения NameSilo",
-    domain_purchase_terms_icann: "Права и обязанности владельцев доменов ICANN",
-    domain_purchase_detail_privacy_title: "Приватность по умолчанию",
-    domain_purchase_detail_setup_title: "Ноль настроек",
-    domain_purchase_detail_instant_title: "Готов за секунды",
-    domain_purchase_detail_ownership_title: "Полностью ваш",
-    allowlist_popup_description:
-      "Письма от этого отправителя или домена никогда не будут отмечены как спам и всегда будут попадать во входящие.",
-    block_sender_popup_description:
-      "Письма от этого отправителя будут автоматически отфильтрованы из входящих.",
-    show_badges_in_signature_description:
-      "Показывать ваши значки в области подписи исходящих писем.",
-    import_oauth_description:
-      "Подключите аккаунт, чтобы импортировать всю его почту, включая архивные и отправленные письма и ярлыки. Gmail подключается с помощью пароля приложения, а Outlook через вход в аккаунт. Импорт больших ящиков может занять несколько дней.",
-    import_manual_step_1:
-      "Экспортируйте письма из вашего текущего провайдера в формате MBOX, EML или PST",
-    import_manual_step_2:
-      "Для Gmail используйте Google Takeout. Для Outlook экспортируйте как PST или MBOX",
-    import_manual_step_3:
-      "Выберите провайдера выше и нажмите «Вручную», чтобы загрузить файлы",
-    import_manual_step_4:
-      "Ваши письма шифруются на вашем устройстве перед сохранением",
-    vacation_reply_locked:
-      "Автоответы позволяют отправлять автоматические ответы, когда вас нет",
-    catch_all_locked:
-      "Приём всей почты получает письма, отправленные на любой адрес вашего домена",
-    auto_forward_locked:
-      "Автоматическая переадресация входящих писем на другой адрес",
-    subscription_manager_locked:
-      "Управление подписками на рассылки и массовая отписка",
-    quiet_hours_locked:
-      "Отключение уведомлений в определённые часы для сосредоточенной работы",
-    folder_lock_locked: "Защита конфиденциальных папок дополнительным паролем",
-    key_rotation_locked:
-      "Настройка интервалов автоматической ротации ключей шифрования",
-    receipt_tracking_locked:
-      "Автоматическое извлечение деталей покупок из чеков",
-    add_security_key: "Добавить ключ безопасности",
-    addon_limit_one_active:
-      "У вас уже есть активное дополнение к хранилищу. Отмените его перед покупкой нового.",
-    alias_local_part_placeholder: "мой-псевдоним",
-    allowlist_tab: "Белый список",
-    attachments_suffix: "вложений",
-    auto_delete_spam_description:
-      "Письма в спаме старше указанного срока будут удалены навсегда.",
-    auto_forward_tab_label: "Автопересылка",
-    billing_postal: "Почтовый индекс",
-    billing_postal_placeholder: "123456",
-    block_remote_css_description:
-      "Запретить письмам загружать таблицы стилей с внешних серверов",
-    block_remote_css_label: "Блокировать внешний CSS",
-    strip_exif_on_compose_label: "Удалять метаданные изображений",
-    strip_exif_on_compose_description:
-      "Удалять метаданные EXIF и другие из изображений перед отправкой для защиты информации о местоположении и устройстве",
-    error_reports_title: "Отчёты об ошибках",
-    send_error_reports_label: "Отправлять отчёты об ошибках",
-    send_error_reports_description:
-      "Если что-то не работает, Aster Mail отправляет короткий отчёт с кодом ошибки, названием функции, разделом приложения, в котором вы находились, версией приложения и вашей платформой. Отчёты никогда не содержат ваши письма, контакты, адреса электронной почты или пароли.",
-    account_protection_title: "Защита аккаунта",
-    account_protection_weak: "Слабая",
-    account_protection_fair: "Средняя",
-    account_protection_partial: "Частичная",
-    account_protection_strong: "Сильная",
-    account_protection_hint_weak:
-      "Ваш аккаунт под угрозой. Включите дополнительные параметры защиты.",
-    account_protection_hint_fair:
-      "Вашему аккаунту нужна дополнительная защита.",
-    account_protection_hint_partial:
-      "Включите больше параметров для более надёжной защиты.",
-    account_protection_hint_strong: "Ваш аккаунт хорошо защищён.",
-    account_security_percent_title:
-      "Уровень безопасности вашего аккаунта: {{percent}}%",
-    account_security_review_subtitle:
-      "Регулярно проверяйте настройки безопасности вашего аккаунта и обновляйте пароль.",
-    account_security_dismiss: "Скрыть",
-    account_security_review_cta: "Проверить безопасность",
-    account_security_dont_show_again: "Больше не показывать",
-    protection_breakdown_title: "Детали защиты",
-    security_center_recommended: "Рекомендуемые действия",
-    security_center_protected: "Защищено",
-    security_center_all_clear: "Все средства защиты включены.",
-    security_center_protection_score: "Оценка защиты",
-    security_center_encryption_title: "Сквозное шифрование",
-    security_center_encryption_detail:
-      "Почта, контакты и файлы шифруются на вашем устройстве до отправки в Aster.",
-    security_center_identity_key: "Ключ личности",
-    criterion_two_factor: "Двухфакторная аутентификация",
-    criterion_recovery_email: "Подтверждённый резервный email",
-    criterion_auto_lock: "Автоблокировка",
-    criterion_login_alerts: "Оповещения о входе",
-    criterion_forward_secrecy: "Прямая секретность",
-    action_recommended: "Рекомендуется действие",
-    two_step_verification_enabled_description:
-      "Для вашей учётной записи требуется код подтверждения в дополнение к паролю.",
-    two_step_verification_recommendation:
-      "Включите двухэтапную проверку, чтобы ваш аккаунт оставался защищённым, даже если пароль будет украден.",
-    no_passkeys_recommendation:
-      "Добавьте ключ доступа для более быстрого и безопасного входа с использованием биометрии или PIN-кода устройства.",
-    password_weak_recommendation:
-      "Ваш пароль может быть надёжнее. Рассмотрите возможность смены на более длинный и уникальный пароль.",
-    login_alerts_off_recommendation:
-      "Включите оповещения о входе, чтобы получать уведомления при входе с нового устройства в вашу учётную запись.",
-    block_remote_fonts_description:
-      "Запретить письмам загружать шрифты с внешних серверов",
-    block_remote_fonts_label: "Блокировать внешние шрифты",
-    block_remote_images_description:
-      "Запретить письмам загружать изображения с внешних серверов",
-    block_remote_images_label: "Блокировать внешние изображения",
-    block_spy_pixels: "Блокировать шпионские пиксели",
-    block_spy_pixels_description:
-      "Блокировать невидимые пиксели отслеживания, уведомляющие отправителей об открытии письма",
-    block_tracking_links: "Очищать ссылки от трекеров",
-    block_tracking_links_description:
-      "Удалять параметры отслеживания из ссылок в письмах",
-    blocked_tab: "Заблокированные",
-    browser_on_os: "{{ browser }} на {{ os }}",
-    card_cvc: "Код безопасности",
-    card_expiry: "Срок действия",
-    card_number: "Номер карты",
-    cardholder_name: "Имя на карте",
-    cardholder_name_placeholder: "Полное имя",
-    cashapp_redirect_notice:
-      "Вы будете перенаправлены в Cash App для подтверждения платежа. Вернитесь сюда после подтверждения.",
-    catch_all_disabled: "Catch-all отключён",
-    catch_all_enabled_toast: "Catch-all включён",
-    checkout_billing_email: "Почта для счетов",
-    checkout_billing_postal: "Почтовый индекс",
-    checkout_card_cvc: "CVC",
-    checkout_card_expiry: "Срок действия",
-    checkout_card_number: "Номер карты",
-    checkout_cardholder_name: "Владелец карты",
-    checkout_iban: "IBAN",
-    checkout_method_card: "Карта",
-    checkout_method_cashapp: "Cash App",
-    checkout_method_crypto: "Крипто",
-    checkout_method_sepa: "SEPA",
-    checkout_method_wallet: "Apple / Google Pay",
-    checkout_pay_now: "Оплатить",
-    composing_and_replies: "Написание и ответы",
-    confirm_remove_key:
-      "Вы уверены, что хотите удалить этот ключ безопасности?",
-    connect_modal_description:
-      "Войдите в {{ provider }}, чтобы импортировать почту в Aster. Серверы Aster загружают ваши сообщения из {{ provider }} и шифруют их перед сохранением.",
-    connect_modal_privacy_note:
-      "Aster запрашивает только тот доступ к почте, который нужен для импорта входящих, и никогда не сканирует и не продает ваши сообщения.",
-    connect_modal_title: "Подключить {{ provider }} к Aster",
-    connect_provider_name_google: "Gmail",
-    connect_provider_name_microsoft: "Outlook",
-    connect_provider_name_yahoo: "Yahoo",
-    connect_sign_in_google: "Войти через Google",
-    connect_sign_in_microsoft: "Войти через Microsoft",
-    connect_sign_in_yahoo: "Войти через Yahoo",
-    connected_accounts_no_new_emails: "Нет новых писем для синхронизации",
-    "connection.tor_warning":
-      "Весь трафик будет направлен через сеть Tor. Ожидайте снижения скорости.",
-    conversation_order: "Порядок бесед",
-    conversation_order_description: "Порядок сообщений в ветке беседы",
-    credit_task_earned: "Получено",
-    credit_task_ios_hint_coming: "Скоро",
-    credit_task_ios_title: "Скачать приложение Aster для iOS",
-    credit_task_refer_cta: "Пригласить",
-    credit_task_refer_hint:
-      "Получайте процент с каждого платежа друга после оформления подписки.",
-    credit_task_refer_title: "Пригласить друга в Aster",
-    credit_type_install_android: "Установка Android",
-    credit_type_install_desktop: "Установка десктопа",
-    credit_type_install_ios: "Установка iOS",
-    credit_type_refunded: "Возвращено",
-    credit_type_spent: "Потрачено",
-    credit_type_clawback: "Возврат",
-    credit_type_admin_removal: "Удаление",
-    credit_type_crypto_overpayment: "Переплата",
-    credit_type_crypto_overpayment_reversal: "Возврат переплаты",
-    credit_type_prepaid_switch_residual: "Смена плана",
-    credit_type_prepaid_switch_residual_reversal: "Отмена смены плана",
-    credits_balance_label: "Доступный баланс",
-    credits_balance_note:
-      "Кредиты автоматически применяются к покупкам и продлениям платных тарифов.",
-    credits_shop_plans: "Посмотреть тарифы",
-    credits_subtitle:
-      "Зарабатывайте кредиты Aster, выполняя различные задания.",
-    credits_title: "Кредиты",
-    crypto_cancelled_toast: "Крипто-платёж отменён.",
-    crypto_modal_confirm: "Перейти к оплате",
-    crypto_price_unavailable:
-      "Оплата криптовалютой недоступна для этого тарифа. Обратитесь в службу поддержки.",
-    crypto_charged_in_usd: "Списание в долларах США.",
-    crypto_native_continue: "Продолжить",
-    crypto_native_choose_method: "Выберите способ оплаты",
-    crypto_native_loading_coins: "Загрузка способов оплаты...",
-    crypto_native_on_chain: "в сети {{chain}}",
-    crypto_native_recommended: "Рекомендуется",
-    crypto_native_resume_selected: "Выбрано",
-    crypto_native_status_underpaid: "Оплачено частично",
-    crypto_native_what_happens: "Ход оплаты",
-    crypto_native_stripe_option: "Оплатить стейблкоином",
-    crypto_native_stripe_desc:
-      "USDC и другие стейблкоины через нашего платёжного провайдера",
-    crypto_native_too_many_open:
-      "Слишком много незавершённых криптосчетов. Сначала завершите или отмените один.",
-    crypto_native_daily_limit:
-      "Сегодня создано слишком много криптосчетов. Попробуйте позже.",
-    crypto_native_invoice_title: "Оплата в {{coin}}",
-    crypto_native_awaiting_body:
-      "Отправьте точную сумму на адрес ниже. Страница обновится автоматически.",
-    crypto_native_received_title: "Платёж получен",
-    crypto_native_received_body:
-      "Полная сумма получена и обрабатывается. Отправлять что-либо ещё не нужно.",
-    crypto_native_send_exactly: "Отправьте ровно",
-    crypto_native_send_remaining: "Отправьте оставшуюся сумму",
-    crypto_native_to_address: "На этот адрес",
-    crypto_native_open_wallet: "Открыть в кошельке",
-    crypto_native_status_processing: "Обрабатывается",
-    crypto_native_hint_processing:
-      "Этот платёж обрабатывается. Страница обновляется сама, от вас ничего не требуется.",
-    crypto_native_copy_invoice_ref: "Скопировать номер счёта",
-    crypto_native_no_wallet_handler:
-      "Приложение кошелька не открылось. Скопируйте адрес и вставьте его в свой кошелёк.",
-    crypto_native_copied: "Скопировано в буфер обмена",
-    crypto_native_network_warning:
-      "Отправляйте только {{coin}} в сети {{chain}}. Отправка любого другого актива или использование другой сети приведёт к потере средств.",
-    crypto_native_usd_value_label: "Сумма к оплате",
-    crypto_native_usd_total_label: "Итого по счёту",
-    crypto_native_rate_locked:
-      "Ваш курс зафиксирован до истечения срока этого счёта.",
-    crypto_native_expires_in: "Истекает через {{time}}",
-    crypto_native_status_awaiting: "Ожидание платежа",
-    crypto_native_status_detected: "Платёж обнаружен",
-    crypto_native_status_confirming: "Подтверждение ({{current}}/{{required}})",
-    crypto_native_status_confirming_short: "Подтверждение",
-    crypto_native_status_credited: "Платёж получен",
-    crypto_native_underpaid_body:
-      "Мы получили {{received}} из {{expected}} {{coin}}. Отправьте оставшиеся {{remaining}} {{coin}} на тот же адрес, чтобы завершить оплату счёта.",
-    crypto_native_manual_review: "На проверке",
-    crypto_native_manual_review_body:
-      "Ваш платёж требует быстрой ручной проверки. Мы пополним ваш счёт в ближайшее время.",
-    crypto_native_transaction: "Транзакция",
-    crypto_native_refund_notice:
-      "Если вы отправите больше нужной суммы, излишек зачисляется на баланс вашего аккаунта Aster в долларах США.",
-    crypto_native_cancel_invoice: "Отменить этот счёт",
-    crypto_native_cancel_failed: "Не удалось отменить этот счёт.",
-    crypto_native_cancel_has_payment:
-      "По этому счёту уже получен платёж, поэтому отменить его больше нельзя.",
-    crypto_native_paid_title: "Всё готово",
-    crypto_native_paid_body: "Ваш тариф активен. Спасибо!",
-    crypto_native_paid_body_addon: "Дополнительное хранилище активно. Спасибо!",
-    crypto_native_go_to_inbox: "Перейти во входящие",
-    crypto_native_view_billing: "Назад к оплате",
-    crypto_native_invoice_cancelled: "Счет отменен",
-    crypto_native_expired_title: "Срок действия этого счёта истёк",
-    crypto_native_expired_body:
-      "Курсы меняются, поэтому окно оплаты закрыто. Начните новый платёж, чтобы продолжить.",
-    crypto_native_cancelled_body:
-      "Этот платёж отменён. Списаний не было. Вы можете начать новый платёж в любой момент.",
-    crypto_native_start_new_payment: "Начать новый платёж",
-    crypto_native_check_now: "Проверить сейчас",
-    crypto_native_checking: "Проверяем",
-    crypto_native_check_no_change:
-      "Мы ещё не видим ваш платёж, но продолжаем следить.",
-    crypto_native_check_updated: "Статус платежа обновлён: {{status}}",
-    crypto_native_check_failed:
-      "Не удалось связаться с сетью. На ваш платёж это не влияет. Повторите попытку через минуту.",
-    crypto_native_last_checked: "Последняя проверка в {{time}}",
-    crypto_native_copy_amount: "Скопировать сумму",
-    crypto_native_copy_address: "Скопировать адрес",
-    crypto_native_verify_address:
-      "Перед отправкой сверьте адрес на экране кошелька с адресом, показанным здесь. Для вашего заказа отслеживается только этот адрес.",
-    crypto_native_fee_headroom:
-      "Если ваш кошелёк вычитает комиссию сети из введённой суммы, добавьте немного сверху, чтобы дошла полная сумма.",
-    crypto_native_network_only: "Отправляйте только {{coin}} в сети {{chain}}",
-    crypto_native_tip_unrecoverable:
-      "Средства, отправленные через другую сеть, нельзя вернуть.",
-    crypto_native_tip_check_address:
-      "Перед отправкой проверьте адрес в кошельке.",
-    crypto_native_tip_fee:
-      "Если кошелёк вычитает комиссию из суммы, отправьте немного больше.",
-    crypto_native_expired_do_not_send:
-      "Не отправляйте средства на адрес из этого счёта. Средства, отправленные сейчас, потребуют ручной проверки перед зачислением.",
-    crypto_native_not_found: "Не удалось найти этот счёт",
-    crypto_native_unavailable: "Не удалось загрузить платёж",
-    crypto_native_unavailable_body:
-      "Не удалось связаться с сервером. Проверьте подключение и попробуйте снова. На ваш платёж это не повлияло.",
-    crypto_native_pending_banner: "У вас есть незавершённый криптоплатёж",
-    crypto_native_pending_banner_action: "Продолжить платёж",
-    crypto_native_pending_banner_multi:
-      "У вас {{count}} незавершённых криптоплатежей",
-    crypto_native_back_hint:
-      "Этот счёт ещё активен. Вы можете вернуться к нему в разделе оплаты в любое время.",
-    crypto_native_scan_hint: "Отсканируйте в приложении кошелька",
-    crypto_native_scan_hint_address_only:
-      "Отсканируйте в приложении кошелька, затем введите {{amount}} вручную",
-    crypto_native_network_label: "Сеть",
-    crypto_native_confirmations_label: "Подтверждения",
-    crypto_native_confirmations_value: "{{current}} из {{required}}",
-    crypto_native_received_label: "Получено на данный момент",
-    crypto_native_invoice_ref_label: "Счёт",
-    crypto_native_paying_with_label: "Оплата в",
-    crypto_native_cancel_confirm_title: "Отменить этот счёт?",
-    crypto_native_cancel_confirm_body:
-      "Адрес платежа перестанет отслеживаться. Не отправляйте на него средства после отмены. Вы можете начать новый платёж в любое время.",
-    crypto_native_hint_awaiting:
-      "Мы автоматически проверяем сеть на наличие вашей транзакции.",
-    crypto_native_hint_detected:
-      "Ваша транзакция попала в сеть и ожидает включения в блок.",
-    crypto_native_hint_confirming:
-      "Ожидаем подтверждений сети. План активируется, как только они завершатся.",
-    crypto_native_hint_confirming_addon:
-      "Ожидаем подтверждения сети. Дополнительное хранилище активируется после их завершения.",
-    crypto_native_hint_credited: "Подтверждено. Ваш план активен.",
-    crypto_native_hint_credited_addon:
-      "Подтверждено. Дополнительное хранилище активно.",
-    crypto_native_time_remaining: "Оставшееся время",
-    crypto_native_expiring_soon:
-      "Осталось менее 5 минут. Если это окно закроется до поступления платежа, вы можете начать новый по текущему курсу.",
-    crypto_native_hint_underpaid:
-      "Отправьте оставшуюся сумму, указанную выше, на тот же адрес, чтобы завершить этот платёж.",
-    crypto_native_hint_manual_review:
-      "Наша команда проверяет этот платёж. От вас больше ничего не требуется.",
-    crypto_native_connection_lost:
-      "Соединение потеряно. Выполняется автоматическое переподключение.",
-    crypto_native_coins_unavailable:
-      "Не удалось загрузить способы оплаты криптовалютой.",
-    crypto_native_copy_tx_hash: "Скопировать хеш транзакции",
-    crypto_native_expiry_progress:
-      "Время до истечения срока действия этого счёта",
-    crypto_native_confirmations_progress: "Подтверждения сети",
-    crypto_modal_price: "{{amount}}",
-    crypto_summary_plan: "Тариф",
-    crypto_summary_addon: "Дополнение",
-    crypto_summary_length: "Срок",
-    crypto_modal_title: "Оплата криптовалютой",
-    crypto_no_renew_notice: "Крипто-покупки не продлеваются автоматически.",
-    special_offer_crypto_one_payment:
-      "Скидка {{percent}}% действует только для этого платежа. Последующие оплаты криптовалютой проходят по обычной цене. Чтобы получить скидку на целый год, выберите 12 месяцев.",
-    crypto_paid_until: "Оплачено до {{date}} (крипто)",
-    card_declined_title: "Последний платёж картой не прошёл",
-    card_declined_insufficient_funds:
-      "Банк отклонил платёж: на счёте не хватило средств. Попробуйте другую карту или оплатите криптовалютой ниже.",
-    card_declined_expired_card:
-      "Срок действия карты истёк. Используйте карту с действующим сроком или оплатите криптовалютой ниже.",
-    card_declined_card_details:
-      "Одно из данных карты не совпало. Проверьте номер, срок действия и код безопасности или оплатите криптовалютой ниже.",
-    card_declined_card_not_supported:
-      "Банк не поддерживает этот платёж. Многие предоплаченные карты нельзя использовать для подписки. Попробуйте дебетовую или кредитную карту либо оплатите криптовалютой ниже.",
-    card_declined_contact_bank:
-      "Банк отклонил платёж, не назвав причину. Обратитесь в банк или оплатите криптовалютой ниже.",
-    crypto_pay_button: "Оплатить криптовалютой",
-    crypto_pay_now: "Оплатить криптовалютой",
-    crypto_renew_link: "Продлить криптовалютой",
-    crypto_select_term:
-      "Выберите срок. С вас будет снята однократная плата в USDC, и тарифный план будет активен до конца срока. Не продлевается автоматически.",
-    crypto_success_toast: "Крипто-платёж получен. Ваш тарифный план активен.",
-    crypto_term_12mo: "1 год",
-    crypto_term_1mo: "1 месяц",
-    crypto_term_24mo: "2 года",
-    crypto_term_3mo: "3 месяца",
-    crypto_term_6mo: "6 месяцев",
-    custom_domains_suffix: "пользовательских доменов",
-    delete_domain_cooldown:
-      "После удаления этот домен нельзя будет добавить снова в течение 30 дней.",
-    delete_domain_warning:
-      "Все адреса на этом домене перестанут получать почту сразу после удаления. Это действие нельзя отменить.",
-    desktop_bridge_description:
-      "Используйте Aster с Thunderbird, Apple Mail, Outlook или любым IMAP/JMAP-клиентом. Aster Bridge работает локально и передаёт расшифрованный почтовый ящик вашему клиенту.",
-    desktop_bridge_install_hint:
-      "Aster Bridge должен быть установлен и запущен. Скачайте его в разделе Настройки > Bridge.",
-    desktop_bridge_not_opened:
-      "Aster Bridge не открылся. Убедитесь, что он установлен и запущен, или скачайте его в разделе Настройки > Bridge.",
-    desktop_bridge_opening: "Открытие Aster Bridge...",
-    desktop_bridge_set_up: "Настроить {{ client }}",
-    bridge: "Bridge",
-    bridge_description:
-      "Подключите Aster к любому почтовому клиенту с IMAP или SMTP",
-    bridge_download_windows: "Скачать для Windows",
-    bridge_download_msi: "MSI",
-    bridge_app_name: "Aster Bridge",
-    bridge_windows_name: "Windows",
-    bridge_windows_desc:
-      "Скачайте установщик и запустите Aster Bridge на компьютере с Windows.",
-    bridge_linux_name: "Linux",
-    bridge_linux_desc:
-      "Пакеты AppImage, .deb и .rpm доступны для всех основных дистрибутивов.",
-    bridge_linux_cta: "Скачать AppImage",
-    bridge_linux_deb_link: ".deb",
-    bridge_linux_rpm_link: ".rpm",
-    bridge_linux_pacman_link: "Arch Linux",
-    bridge_linux_appimage_arm64_link: "AppImage",
-    bridge_linux_deb_arm64_link: ".deb",
-    bridge_linux_rpm_arm64_link: ".rpm",
-    bridge_other_formats: "Другие форматы",
-    bridge_arch_x64: "x86-64",
-    bridge_arch_arm64: "ARM64",
-    bridge_format_msi_desc:
-      "Для управляемых установок через групповые политики",
-    bridge_format_appimage_desc: "Работает в большинстве дистрибутивов",
-    bridge_format_deb_desc: "Debian, Ubuntu и производные",
-    bridge_format_rpm_desc: "Fedora, RHEL и openSUSE",
-    bridge_format_pacman_desc: "Arch Linux и производные",
-    bridge_download_started: "Загрузка началась",
-    bridge_download_failed: "Загрузка не началась. Попробуйте ещё раз.",
-    bridge_support_help_desc:
-      "Руководства по настройке и ответы на частые вопросы",
-    bridge_support_discord_desc:
-      "Спросите команду и других пользователей Aster",
-    bridge_support_reddit_desc:
-      "Следите за анонсами и участвуйте в обсуждениях",
-    bridge_support_github_desc: "Изучите исходный код и сообщите о проблеме",
-    bridge_all_platforms: "Все платформы",
-    bridge_upgrade_benefit_clients:
-      "Работает с Apple Mail, Thunderbird и Outlook",
-    bridge_upgrade_benefit_local:
-      "Работает локально, поэтому почта остаётся зашифрованной",
-    bridge_upgrade_benefit_platforms: "Доступно для Windows, macOS и Linux",
-    bridge_upgrade_benefit_cli:
-      "Включает версию для командной строки на серверах",
-    bridge_cli_download: "Скачать",
-    bridge_cli_install_hint:
-      "Скачайте архив для своей платформы, распакуйте его и переместите исполняемый файл в PATH.",
-    bridge_cli_install_hint_windows:
-      "Скачайте архив, распакуйте его и добавьте папку в PATH.",
-    bridge_cli_copy_command: "Скопировать команды установки",
-    bridge_cli_docs_link: "Руководство по командной строке",
-    bridge_cli_name: "Командная строка",
-    bridge_cli_desc: "Запускает те же серверы без окна, на сервере или по SSH.",
-    bridge_cli_windows_link: "Windows",
-    bridge_cli_macos_link: "macOS",
-    bridge_cli_linux_link: "Linux (x86-64)",
-    bridge_cli_linux_arm64_link: "Linux (ARM64)",
-    bridge_macos_name: "macOS",
-    bridge_macos_desc:
-      "Скачайте универсальный DMG для Mac с Apple Silicon и Intel.",
-    bridge_macos_cta: "Скачать для macOS",
-    bridge_coming_soon: "Скоро",
-    bridge_info_link: "Подробнее",
-    bridge_popover_description:
-      "Лёгкий локальный прокси, работающий на вашем компьютере. Расшифровывает почтовый ящик и передаёт его через стандартные IMAP и SMTP, чтобы любой почтовый клиент мог подключиться.",
-    bridge_installations: "Подключённые установки",
-    bridge_installations_description:
-      "Каждая запись - это приложение Bridge, связанное с вашим аккаунтом. Отзыв отключает все почтовые клиенты, использующие эту установку.",
-    bridge_installations_empty: "Нет подключённых установок Bridge.",
-    bridge_revoke_title: "Отозвать установку?",
-    bridge_revoke_message:
-      "Это отключит {{ name }} и все почтовые клиенты, использующие её. Можно восстановить подключение, повторно связав Bridge.",
-    bridge_revoke_all_message:
-      "Это отключит все установки Bridge и все почтовые клиенты, использующие их.",
-    bridge_active_now: "Активен сейчас",
-    bridge_support_title: "Нужна помощь?",
-    bridge_support_description:
-      "Получите помощь в настройке Aster Bridge с вашим почтовым клиентом.",
-    bridge_support_help: "Центр помощи",
-    bridge_support_discord: "Сообщество Discord",
-    bridge_support_x: "Подписаться на X",
-    bridge_support_github: "GitHub",
-    bridge_support_reddit: "Reddit",
-    desktop_bridge_title: "Десктопный почтовый клиент",
-    desktop_bridge_upgrade_cta: "Перейти на Star",
-    desktop_bridge_upgrade_description:
-      "Подключите Apple Mail, Thunderbird или Outlook к Aster с помощью Aster Bridge. Доступно начиная с тарифа Star.",
-    desktop_bridge_upgrade_title: "Используйте любимый почтовый клиент",
-    dev_active_count: "{{count}} активных",
-    dev_checking: "Проверка...",
-    dev_databases_count_one: "{{count}} база данных",
-    dev_databases_count_other: "{{count}} базы данных",
-    dev_days_ago: "{{count}} дн. назад",
-    dev_encryption_label: "Шифрование",
-    dev_hours_ago: "{{count}} ч. назад",
-    dev_key_exchange_label: "Обмен ключами",
-    dev_keys_count: "{{count}} ключей",
-    dev_keys_count_one: "{{count}} ключ",
-    dev_keys_count_few: "{{count}} ключа",
-    dev_less_than_one_hour: "< 1 часа",
-    dev_loaded_ago: "загружено {{time}}",
-    dev_minutes_ago: "{{count}} мин. назад",
-    dev_none: "Нет",
-    dev_none_registered: "Не зарегистрировано",
-    dev_password_kdf_label: "Пароль KDF",
-    dev_seconds_ago: "{{count}} сек. назад",
-    dev_signatures_label: "Подписи",
-    dev_unavailable: "Недоступно",
-    dev_unknown: "Неизвестно",
-    dev_unregistered: "Не зарегистрировано",
-    dev_unsupported: "Не поддерживается",
-    disconnect_button: "Отключить",
-    disconnect_confirm:
-      "Вы уверены, что хотите отключить этот аккаунт? Все синхронизированные письма останутся во входящих, если вы не удалите их.",
-    disconnect_delete_messages_label: "Также удалить импортированные сообщения",
-    disconnect_delete_messages_label_count:
-      "Также удалить импортированные письма ({{ count }})",
-    disconnect_delete_messages_label_count_one:
-      "Также удалить импортированное письмо ({{ count }})",
-    disconnect_success: "Аккаунт отключён",
-    disconnect_deleted_success: "Аккаунт отключён, удалено писем: {{ count }}",
-    disconnect_deleted_success_one:
-      "Аккаунт отключён, удалено {{ count }} письмо",
-    disconnect_title: "Отключить аккаунт",
-    discount_first_month: "Первый месяц",
-    discount_first_year: "Первый год",
-    dkim_rotated:
-      "Ключ DKIM обновлён. Добавьте новую DNS-запись ниже у вашего регистратора.",
-    dkim_rotated_warning_body:
-      "Обновление меняет селектор, поэтому имя хоста ниже отличается от старой записи DKIM. Создайте новую TXT-запись по этому имени хоста. Не редактируйте старую запись. Оставьте старую запись до успешной верификации, затем её можно удалить.",
-    dkim_rotated_warning_title: "Добавить как новую DNS-запись",
-    domain_pending_hint:
-      "Нажмите «Продолжить настройку», чтобы настроить DNS-записи и подтвердить домен.",
-    domain_placeholder: "example.com",
-    downgrade_scheduled:
-      "Переход на более низкий тариф запланирован на конец текущего периода",
-    email_aliases_suffix: "псевдонимов email",
-    email_label: "Эл. почта:",
-    encrypted_storage_suffix: "зашифрованного хранилища",
-    error_tip_dkim:
-      "Запись подписи длинная. Убедитесь, что всё значение вставлено без обрезки.",
-    error_tip_dmarc:
-      "Некоторые DNS-провайдеры автоматически добавляют домен. Укажите в качестве хоста только _dmarc, а не _dmarc.вашдомен.com.",
+    instructions_for_provider: "Инструкции для {{ provider }}",
+    record_not_detected:
+      "Мы ещё не нашли эту DNS-запись. Изменения могут распространяться несколько минут - проверьте позже.",
+    error_tip_txt:
+      "Запись TXT должна содержать точное значение выше. DNS-изменения могут распространяться несколько минут.",
     error_tip_mx:
       "Запись MX должна иметь приоритет 10 и указывать на показанный выше сервер.",
     error_tip_spf:
       "Если запись SPF уже существует, объедините её с указанной выше. Две записи SPF аннулируют друг друга.",
-    error_tip_txt:
-      "Запись TXT должна содержать точное значение выше. DNS-изменения могут распространяться несколько минут.",
-    export: "Экспорт",
-    export_cancel: "Отменить экспорт",
-    export_cancelled_partial_saved:
-      "Экспорт отменён. Частичный файл сохранён: {{ location }}.",
-    export_complete_bytes: "Общий размер: {{ bytes }}",
-    export_complete_errors:
-      "{{ count }} сообщение(й) не удалось экспортировать.",
-    export_complete_skipped_undecryptable:
-      "Не удалось расшифровать сообщений: {{ count }}. Они не вошли в этот архив.",
-    export_complete_skipped_attachments:
-      "Не удалось расшифровать вложений: {{ count }}. Они не вошли в этот архив.",
-    export_complete_errors_in_mbox_hint:
-      "Журнал ошибок добавлен в конец файла почтового ящика.",
-    export_complete_location: "Сохранено: {{ location }}",
-    export_complete_summary:
-      "Экспортировано {{ count }} из {{ total }} сообщений.",
-    export_description:
-      "Скачайте почтовый ящик как стандартный MBOX-файл или папку с отдельными .EML-сообщениями.",
-    export_destination_chosen: "Сохранение: {{ location }}",
-    export_destination_fallback_notice:
-      "Браузер не поддерживает сохранение напрямую на диск. Экспорт будет скачан как один файл по завершении.",
-    export_destination_pick_file: "Выбрать место сохранения",
-    export_destination_pick_folder: "Выбрать папку",
-    export_error_no_messages_match: "Нет сообщений, соответствующих выбору.",
-    export_error_no_vault:
-      "Ваше хранилище заблокировано. Войдите снова для экспорта.",
-    export_error_write_partial:
-      "Экспорт остановился раньше времени. Ваш файл содержит сообщения, экспортированные к этому моменту.",
-    export_error_write_fatal:
-      "Не удалось записать в выбранное место. Экспорт остановлен.",
-    export_format_eml_hint:
-      "Один .eml-файл на сообщение в выбранной папке. Каждый файл - стандартное RFC 5322-сообщение со встроенными вложениями.",
-    export_format_eml_name: "Отдельные .EML-файлы",
-    export_format_mbox_hint:
-      "Один файл почтового ящика, открывается в Thunderbird, mutt, Apple Mail и большинстве десктопных клиентов.",
-    export_format_mbox_name: "MBOX (один файл)",
-    export_progress_bytes_written: "Записано {{ bytes }}",
-    export_progress_working: "Готовим ваш экспорт.",
-    export_progress_current_folder: "Текущая папка: {{ folder }}",
-    export_progress_eta: "Осталось около {{ duration }}",
-    export_progress_messages: "{{ processed }} из {{ total }} сообщений",
-    export_rate_limited_paused:
-      "Кратковременная пауза из-за серверных ограничений.",
-    export_reauth_failed: "Пароль не совпал.",
-    export_step_verify_title: "Подтвердите личность",
-    export_verify_description:
-      "Подтвердите пароль своей учётной записи, прежде чем мы подготовим этот экспорт.",
-    export_verify_submit: "Подтвердить",
-    export_security_section_title: "Требуется подтверждение",
-    export_security_password_row_title: "Пароль аккаунта и 2FA",
-    export_security_password_row_body:
-      "Перед каждым экспортом вам нужно будет подтвердить пароль и код аутентификатора, если включена 2FA.",
-    export_security_vault_row_title: "Пароль хранилища шифрования",
-    export_security_vault_row_body:
-      "Локальный пароль хранилища подтверждает это устройство перед расшифровкой почты для экспорта.",
-    export_security_vault_row_help:
-      "Это пароль локального хранилища этого устройства, а не пароль вашей учётной записи. Он разблокирует ваши ключи шифрования только на этом устройстве.",
-    export_security_required_badge: "Обязательно",
-    export_reauth_prompt: "Введите пароль аккаунта для авторизации экспорта.",
-    export_reauth_submit: "Авторизовать",
-    export_scope_contacts_body:
-      "Адресная книга в формате vCard 4.0 (импортируется в Apple, Google, Thunderbird и др.) плюс полный JSON.",
-    export_scope_mail_help:
-      "MBOX объединяет все сообщения в один файл; .EML сохраняет каждое сообщение отдельно. Оба формата работают с большинством настольных почтовых клиентов.",
-    export_scope_contacts_title: "Контакты",
-    export_scope_date_range: "Диапазон дат",
-    export_scope_date_from: "С",
-    export_scope_date_to: "По",
-    export_scope_empty_warning: "Нет сообщений, соответствующих выбору.",
-    export_scope_folders_label: "Папки",
-    export_scope_labels_label: "Метки",
-    export_scope_mail_body:
-      "Все ваши сообщения и вложения в стандартном формате mbox или .eml.",
-    export_scope_mail_title: "Почта",
-    export_scope_preset_all: "Весь аккаунт",
-    export_scope_preset_custom: "Выборочно",
-    export_scope_settings_body:
-      "Псевдонимы, подписи, шаблоны, правила, чёрный и белый список, папки и другие данные аккаунта.",
-    export_scope_contacts_help:
-      "vCard 4.0 является универсальным форматом контактов, который большинство приложений импортирует напрямую. Дополнительный файл JSON сохраняет поля, которые vCard не поддерживает.",
-    export_scope_settings_title: "Настройки и правила",
-    export_start_button: "Начать экспорт",
-    export_step_complete_title: "Экспорт завершён",
-    export_step_incomplete_title: "Экспорт не завершён",
-    export_incomplete_summary:
-      "Экспортировано {{ count }} из {{ total }} сообщений до остановки экспорта.",
-    export_progress_messages_unknown_total:
-      "Экспортировано сообщений: {{ processed }}",
-    export_complete_summary_unknown_total:
-      "Экспортировано {{ count }} сообщений.",
-    export_incomplete_summary_unknown_total:
-      "Экспортировано {{ count }} сообщений до остановки экспорта.",
-    export_incomplete_partial_saved:
-      "Ваш файл содержит сообщения, экспортированные к этому моменту.",
-    export_complete_data_only: "Ваш экспорт готов.",
-    export_step_destination_title: "Выбрать место",
-    export_step_format_title: "Выбрать формат",
-    export_step_progress_title: "Экспорт",
-    export_step_reauth_title: "Подтвердить пароль",
-    export_step_scope_title: "Что экспортировать",
-    export_title: "Экспорт писем",
-    export_warning_body:
-      "Экспортированный файл содержит сообщения в незашифрованном виде. Любая программа, читающая файлы на этом компьютере, включая облачную синхронизацию (OneDrive, iCloud, Dropbox), может их прочитать. Сохраните в месте без синхронизации.",
-    export_warning_confirm: "Понятно, продолжить",
-    export_warning_title: "Внимание",
-    external_accounts_tab: "Внешние аккаунты",
-    f_auto_forward: "Автопересылка и ответ об отсутствии",
-    f_e2ee: "Сквозное шифрование",
-    f_folder_lock: "Блокировка папок",
-    f_tracker_protection_long: "Блокировка трекеров и внешних изображений",
-    f_zero_knowledge: "Архитектура нулевого доступа",
+    error_tip_dkim:
+      "Запись подписи длинная. Убедитесь, что всё значение вставлено без обрезки.",
+    error_tip_dmarc:
+      "Некоторые DNS-провайдеры автоматически добавляют домен. Укажите в качестве хоста только _dmarc, а не _dmarc.вашдомен.com.",
+    verify_all_records: "Проверить все записи",
+    need_help_link: "Нужна помощь?",
+    catch_all_enabled_toast: "Catch-all включён",
+    catch_all_disabled: "Catch-all отключён",
+    rotate_dkim_key: "Обновить ключ DKIM",
+    rotate_dkim_description:
+      "Создать новый ключ подписи DKIM. Это создаёт новую DNS-запись с новым именем хоста, которую нужно опубликовать у регистратора.",
+    rotate_label: "Обновить",
+    rotate_dkim_description_managed:
+      "Создайте новый ключ подписи DKIM. Aster Mail обновит запись DNS за вас.",
+    rotate_dkim_confirm_title: "Обновить ключ DKIM?",
+    rotate_dkim_confirm_managed:
+      "Aster Mail создаст новый ключ DKIM для {{domain}} и сам обновит его DNS-запись. Вам ничего не нужно менять.",
+    rotate_dkim_confirm_manual:
+      "Aster Mail создаст новый ключ DKIM для {{domain}} и сразу начнёт подписывать им вашу почту. Добавьте новую TXT-запись у вашего DNS-провайдера. Пока она не опубликована, проверки DKIM для отправленных вами писем могут не проходить.",
+    dkim_rotated_auto_published:
+      "Ключ DKIM обновлён. Aster Mail обновил DNS-запись за вас.",
+    dkim_rotated:
+      "Ключ DKIM обновлён. Добавьте новую DNS-запись ниже у вашего регистратора.",
+    dkim_rotated_warning_title: "Добавить как новую DNS-запись",
+    dkim_rotated_warning_body:
+      "Обновление меняет селектор, поэтому имя хоста ниже отличается от старой записи DKIM. Создайте новую TXT-запись по этому имени хоста. Не редактируйте старую запись. Оставьте старую запись до успешной верификации, затем её можно удалить.",
+    view_dns_records: "Просмотреть DNS-записи",
+    delete_domain_warning:
+      "Все адреса на этом домене перестанут получать почту сразу после удаления. Это действие нельзя отменить.",
+    delete_domain_cooldown:
+      "После удаления этот домен нельзя будет добавить снова в течение 30 дней.",
+    provider_cf_login: "Войдите в панель управления Cloudflare",
+    provider_cf_select_domain: "Выберите домен, затем перейдите в DNS > Записи",
+    provider_cf_add_record:
+      "Нажмите «Добавить запись», выберите TXT и вставьте значения ниже",
+    provider_cf_save: "Нажмите «Сохранить»",
+    provider_cf_add_mx:
+      "Нажмите «Добавить запись», выберите MX, установите приоритет и вставьте значения ниже",
+    provider_cf_add_txt_record:
+      "Нажмите «Добавить запись», выберите TXT и вставьте значения ниже",
+    provider_gd_login: "Войдите в аккаунт GoDaddy",
+    provider_gd_manage_dns:
+      "Перейдите в «Мои продукты» > ваш домен > DNS > «Управление»",
+    provider_gd_add_record:
+      "Нажмите «Добавить», выберите TXT и введите значения ниже",
+    provider_gd_save: "Нажмите «Сохранить»",
+    provider_gd_add_mx:
+      "Нажмите «Добавить», выберите MX, установите приоритет и введите значения ниже",
+    provider_gd_add_txt:
+      "Нажмите «Добавить», выберите TXT и введите значения ниже",
+    provider_nc_login: "Войдите в аккаунт Namecheap",
+    provider_nc_advanced_dns:
+      "Перейдите в «Список доменов» > ваш домен > «Расширенный DNS»",
+    provider_nc_add_record:
+      "Нажмите «Добавить новую запись», выберите TXT и введите значения ниже",
+    provider_nc_save: "Нажмите «Сохранить все изменения»",
+    provider_nc_add_mx:
+      "Нажмите «Добавить новую запись», выберите MX, установите приоритет и введите значения ниже",
+    provider_nc_add_txt:
+      "Нажмите «Добавить новую запись», выберите TXT и введите значения ниже",
+    vacation_reply_count_one: "Отправлен {{count}} ответ",
+    vacation_reply_count_other: "Отправлено {{count}} ответа",
+    vacation_reply_last: "Последний: {{date}}",
+    dev_unknown: "Неизвестно",
+    dev_unavailable: "Недоступно",
+    dev_unsupported: "Не поддерживается",
+    dev_none_registered: "Не зарегистрировано",
+    dev_unregistered: "Не зарегистрировано",
+    dev_checking: "Проверка...",
+    dev_none: "Нет",
+    dev_less_than_one_hour: "< 1 часа",
+    dev_loaded_ago: "загружено {{time}}",
+    dev_active_count: "{{count}} активных",
+    dev_databases_count_one: "{{count}} база данных",
+    dev_databases_count_other: "{{count}} базы данных",
+    dev_keys_count: "{{count}} ключей",
+    dev_keys_count_one: "{{count}} ключ",
+    dev_seconds_ago: "{{count}} сек. назад",
+    dev_minutes_ago: "{{count}} мин. назад",
+    dev_hours_ago: "{{count}} ч. назад",
+    dev_days_ago: "{{count}} дн. назад",
+    dev_encryption_label: "Шифрование",
+    dev_key_exchange_label: "Обмен ключами",
+    dev_signatures_label: "Подписи",
+    dev_password_kdf_label: "Пароль KDF",
+    select_color: "Выбрать цвет {{name}}",
     failed_create_import_job:
       "Не удалось начать импорт. Попробуйте снова. Ваши существующие письма в безопасности.",
-    failed_to_load_allowlist:
-      "Не удалось загрузить список разрешённых. Попробуйте снова.",
-    failed_to_load_blocklist: "Попробуйте снова.",
-    feature_tracker_protection: "Защита от трекеров",
+    ghost_aliases_title: "Ghost-псевдонимы",
+    ghost_aliases_info:
+      "Призрачные псевдонимы временны и истекают автоматически. Используйте их для одноразовых регистраций или там, где не нужен постоянный адрес. Они исчезают сами - очистка не требуется.",
+    ghost_aliases_this_month: "{{ count }} в этом месяце",
+    ghost_aliases_usage_tip:
+      "Использовано призрачных псевдонимов: {{current}} из {{max}}",
+    ghost_aliases_description:
+      "Одноразовые псевдонимы, созданные через Ghost-режим. Ваш настоящий адрес остаётся скрытым.",
+    ghost_aliases_send_explanation:
+      "Создайте временный адрес отправки в окне создания письма, чтобы ваш основной адрес оставался скрытым.",
+    ghost_aliases_receive_explanation:
+      "Ответы и продолжающиеся переписки разрешены. Для почты, которую нужно только получать, используйте обычные псевдонимы.",
+    ghost_aliases_policy_explanation:
+      "Вы несете ответственность за созданные вами псевдонимы. Aster может расследовать злоупотребления и ограничивать аккаунты в соответствии со своими условиями.",
+    ghost_aliases_empty:
+      "Пока нет ghost-псевдонимов. Используйте Ghost-режим при написании, чтобы создать один.",
     ghost_alias_active: "Активен",
+    ghost_alias_expires_in: "Истекает через {{ days }} дней",
+    ghost_alias_extend: "Продлить",
     ghost_alias_expire_now: "Деактивировать",
+    ghost_alias_expired_grace: "Истёк (льготный период)",
+    ghost_alias_grace_until: "Льготный период до {{ date }}",
+    ghost_aliases_compose_cta: "Написать в Ghost-режиме",
+    ghost_alias_max_extension_toast:
+      "Этот ghost-псевдоним уже достиг максимального срока действия в 90 дней и не может быть продлён.",
     ghost_alias_expire_confirm_title:
       "Завершить срок действия этого призрачного алиаса?",
     ghost_alias_expire_confirm_message_named:
@@ -7951,883 +8463,713 @@ export const ru = {
       "Вы уверены, что хотите удалить каталог {{address}}? Письма на новые адреса этого шаблона перестанут приходить. Уже созданные алиасы продолжат работать.",
     ghost_alias_expire_confirm_message:
       "Вы уверены, что хотите завершить срок действия этого алиаса? Восстановить его будет невозможно. Льготный период продлится до {{date}}.",
-    ghost_alias_max_extension_toast:
-      "Этот ghost-псевдоним уже достиг максимального срока действия в 90 дней и не может быть продлён.",
-    ghost_alias_expired_grace: "Истёк (льготный период)",
-    ghost_alias_expires_in: "Истекает через {{ days }} дней",
-    ghost_alias_extend: "Продлить",
-    ghost_alias_grace_until: "Льготный период до {{ date }}",
-    ghost_aliases_description:
-      "Одноразовые псевдонимы, созданные через Ghost-режим. Ваш настоящий адрес остаётся скрытым.",
-    ghost_aliases_empty:
-      "Пока нет ghost-псевдонимов. Используйте Ghost-режим при написании, чтобы создать один.",
-    ghost_aliases_compose_cta: "Написать в Ghost-режиме",
-    ghost_aliases_this_month: "{{ count }} в этом месяце",
-    ghost_aliases_title: "Ghost-псевдонимы",
-    images_section_title: "Изображения",
-    import_delete_confirm_description:
-      "Это удалит все письма из этого импорта. Вы сможете импортировать их снова позже. Это действие нельзя отменить.",
-    import_delete_confirm_title: "Удалить этот импорт?",
-    import_folder_prep_status: "Подготовка папок... ({{ done }}/{{ total }})",
-    import_source_csv: "CSV",
-    import_source_eml: "EML",
-    import_source_gmail: "Gmail",
-    import_source_mbox: "MBOX",
-    import_source_outlook: "Outlook",
-    import_source_pst: "PST",
-    import_stage_cancel: "Отмена",
-    import_stage_importing_emails: "Импорт писем",
-    import_stage_setting_up_folders: "Настройка папок",
-    import_status_cancelled: "Отменён",
-    import_status_completed: "Завершён",
-    import_status_failed: "Ошибка",
-    import_status_pending: "Ожидание",
-    import_status_processing: "Обработка",
-    instructions_for_provider: "Инструкции для {{ provider }}",
-    invoice_status_disputed: "Оспорено",
-    invoice_status_draft: "Черновик",
-    invoice_status_failed: "Ошибка",
-    invoice_status_open: "Открыт",
-    invoice_status_paid: "Оплачен",
-    invoice_status_pending: "Ожидание",
-    invoice_status_refunded: "Возвращено",
-    invoice_status_reversed: "Отменено",
-    invoice_status_uncollectible: "Безнадёжный",
-    invoice_status_void: "Аннулирован",
-    invoice_status_voided: "Аннулировано",
-    key_name_placeholder: "напр., YubiKey 5, MacBook Touch ID",
-    key_source_autocrypt: "Autocrypt",
-    key_source_cached: "Кэшировано",
-    key_source_dane: "DANE",
-    key_source_keyserver: "Публичный сервер ключей",
-    key_source_unknown: "Неизвестно",
-    key_source_aster: "Aster Mail",
-    key_source_wkd: "Веб-каталог ключей",
-    last_used: "Последнее использование",
-    mail_rules_suffix: "правил почты",
-    n_minutes: "{{ count }} минут",
-    n_skipped: "{{ count }} пропущено",
-    name_your_key: "Назовите ключ безопасности",
-    navigation_panel: "Панель навигации",
-    need_help_link: "Нужна помощь?",
-    never_used: "Никогда не использовался",
-    newest_first: "Сначала новые",
-    no_security_keys: "Ключи безопасности не зарегистрированы",
-    security_keys_desktop_note:
-      "Ключи безопасности добавляются в веб-версии Aster на app.astermail.org. Здесь можно просмотреть и удалить существующие.",
-    passkeys_desktop_note:
-      "Ключи доступа добавляются в веб-версии Aster на app.astermail.org. Здесь можно просмотреть и удалить существующие.",
-    app_lock_pin: "Блокировка PIN-кодом",
-    app_lock_pin_description: "Запрашивает PIN-код перед открытием Aster Calendar в этом браузере. Ваши события будут скрыты от других людей, которые пользуются этим устройством, но сохранённые здесь данные не шифруются.",
-    app_lock_choose_digits: "Выберите длину PIN-кода",
-    app_lock_digits_4: "4 цифры",
-    app_lock_digits_6: "6 цифр",
-    app_lock_digits_8: "8 цифр",
-    app_lock_set_pin: "Установить PIN",
-    app_lock_confirm_pin: "Подтвердить PIN",
-    app_lock_pin_mismatch: "PIN-коды не совпадают. Попробуйте снова.",
-    app_lock_enabled_toast: "Блокировка приложения включена",
-    app_lock_disabled_toast: "Блокировка приложения отключена",
-    app_lock_change_pin: "Изменить PIN",
-    app_lock_enter_to_disable: "Введите PIN для отключения блокировки",
-    app_lock_enter_to_change: "Введите текущий PIN для продолжения",
-    app_lock_wrong_pin: "Неверный PIN",
-    app_lock_locked_out_for: "Слишком много попыток - повторите через {{s}}с",
-    vanguard_title: "Aster Vanguard",
-    vanguard_description:
-      "Расширенная защита для журналистов, активистов и аккаунтов с высоким риском. Только для Nova+.",
-    vanguard_info:
-      "Aster Vanguard активирует сложные функции безопасности для журналистов, юристов и людей с повышенным уровнем риска. Включает PIN-блокировку, расширенный контроль сессий и другие защиты.",
-    vanguard_active: "Vanguard Активен",
-    vanguard_learn_more: "Узнать больше",
-    vanguard_enable: "Включить Vanguard",
-    vanguard_disable: "Отключить Vanguard",
-    vanguard_requires_nova: "Требуется план Nova или выше",
-    vanguard_upgrade_cta: "Перейти на Nova+",
-    vanguard_what_you_get: "Что вы получите:",
-    vanguard_feature_app_lock: "PIN-блокировка приложения",
-    vanguard_feature_app_lock_desc:
-      "Блокируйте приложение PIN-кодом, когда отходите",
-    vanguard_feature_enhanced_monitoring: "Расширенный мониторинг безопасности",
-    vanguard_feature_enhanced_monitoring_desc:
-      "Дополнительная защита вашего аккаунта",
-    vanguard_confirm_disable_title: "Отключить Aster Vanguard?",
-    vanguard_confirm_disable_desc:
-      "Это отключит все функции Vanguard, включая PIN-блокировку приложения. Вы можете включить его снова в любое время.",
-    vanguard_enabled_toast: "Aster Vanguard включён",
-    vanguard_disabled_toast: "Aster Vanguard отключён",
-    lockdown_title: "Режим блокировки",
-    lockdown_description: "Скрывает сведения о событиях в напоминаниях, отключает синхронизацию в реальном времени и блокирует внешние ссылки. Пока режим включён, обойти его нельзя.",
-    lockdown_active: "Режим блокировки включён",
-    lockdown_enable: "Включить режим блокировки",
-    lockdown_disable: "Выключить режим блокировки",
-    lockdown_enabled_toast: "Режим блокировки включён",
-    lockdown_disabled_toast: "Режим блокировки выключен",
-    lockdown_confirm_disable_title: "Выключить режим блокировки?",
-    lockdown_confirm_disable_desc: "Это снова включит синхронизацию в реальном времени и сведения о событиях в напоминаниях. Режим блокировки можно включить снова в любой момент.",
-    lockdown_notification_generic: "Новое сообщение",
-    lockdown_content_blocked_note: "Режим блокировки включён",
-    lockdown_link_warning_title: "Открытие внешней ссылки",
-    lockdown_link_warning_body: "Ваш IP-адрес станет известен:",
-    lockdown_info: "Режим блокировки ограничивает то, что раскрывает ваш сеанс. Напоминания не показывают сведения о событиях, синхронизация в реальном времени отключена, а внешние ссылки не открываются. Полный адрес каждой ссылки по-прежнему можно посмотреть и скопировать.",
-    lockdown_badge: "Блокировка",
-    lockdown_must_disable_first:
-      "Сначала выключите режим блокировки, затем Vanguard.",
-    oauth_folders_error: "Настройка папок не завершилась. Попробуйте снова.",
-    oauth_folders_partial:
-      "{{count}} папок не удалось настроить, остальные готовы к использованию.",
-    oauth_folders_partial_one:
-      "{{count}} папку не удалось настроить, остальные готовы к использованию.",
-    oauth_folders_partial_few:
-      "{{count}} папки не удалось настроить, остальные готовы к использованию.",
-    oauth_folders_ready: "Папки синхронизированы успешно",
-    oauth_reason_account_creation_failed:
-      "Не удалось завершить настройку связанного аккаунта. Попробуйте снова.",
-    oauth_reason_email_not_found:
-      "Не удалось получить ваш адрес у провайдера. Повторите попытку; если ошибка сохраняется, используйте ручную настройку IMAP.",
-    oauth_reason_session_expired: "Сессия входа истекла. Повторите попытку.",
-    oauth_reason_wrong_account:
-      "Подключение было начато из другой учётной записи Aster Mail. Войдите в эту учётную запись и повторите попытку.",
-    oauth_reason_encryption_error:
-      "Не удалось защитить подключение. Попробуйте снова. Если проблема сохраняется, напишите на hello@astermail.org.",
-    oauth_reason_expired_state:
-      "Срок действия ссылки для подключения истёк. Начните заново, чтобы подключиться снова.",
-    oauth_reason_internal_error:
-      "На сервере возникла ошибка. Обычно помогает повторная попытка через мгновение.",
-    oauth_reason_invalid_provider:
-      "Мы не распознаём этого провайдера. Выберите поддерживаемого из списка.",
-    oauth_reason_invalid_state:
-      "Сессия подключения больше недействительна. Начните заново, чтобы подключиться снова.",
-    oauth_reason_missing_code:
-      "Вход на стороне провайдера не завершился. Попробуйте снова.",
-    oauth_reason_missing_state:
-      "Запрос на подключение не совпал с ожидаемым. Попробуйте начать заново.",
-    oauth_reason_provider_denied:
-      "Другой провайдер не принял подключение. Попробуйте подключиться снова или проверьте учётную запись у этого провайдера.",
-    oauth_reason_provider_not_configured:
-      "Этот провайдер ещё не настроен в Aster. При необходимости напишите на hello@astermail.org.",
-    oauth_reason_token_exchange_failed:
-      "Подключение не завершилось. Попробуйте снова. Другие ваши аккаунты не изменились.",
-    oauth_reason_unknown:
-      "Что-то пошло не так. Попробуйте снова. Нам не удалось установить причину.",
-    oauth_setting_up_folders: "Настройка папок...",
-    oldest_first: "Сначала старые",
-    or_pay_with_card: "Или оплатить картой",
+    recently_deleted_aliases_title: "Недавно удалённые",
+    recently_deleted_aliases_description:
+      "Восстановите удалённый псевдоним. Удалённые псевдонимы хранятся ограниченное время.",
+    recently_deleted_aliases_empty: "Нет недавно удалённых псевдонимов",
+    alias_deleted_at: "Удалён {{ date }}",
+    restore_alias_action: "Восстановить",
+    alias_restored: "Псевдоним восстановлен",
+    failed_restore_alias: "Попробуйте снова.",
+    recently_deleted_empty_trash: "Очистить корзину",
+    delete_alias_permanently_action: "Удалить навсегда",
+    purge_alias_confirm_title: "Удалить псевдоним навсегда?",
+    purge_alias_confirm_message:
+      "Удалить {{ address }} навсегда? Это действие нельзя отменить. Адрес остаётся зарезервированным за вашей учётной записью, поэтому никто другой не сможет его занять.",
+    alias_purged: "Псевдоним удалён навсегда",
+    failed_purge_alias: "Этот псевдоним не был удалён. Повторите попытку.",
+    empty_trash_confirm_title: "Очистить недавно удалённые?",
+    empty_trash_confirm_message:
+      "Удалить навсегда все {{ count }} псевдонимов в разделе «Недавно удалённые»? Это действие нельзя отменить. Адреса остаются зарезервированными за вашей учётной записью, поэтому никто другой не сможет их занять.",
+    empty_trash_confirm_message_one:
+      "Удалить навсегда {{ count }} псевдоним в разделе «Недавно удалённые»? Это действие нельзя отменить. Адрес остаётся зарезервированным за вашей учётной записью, поэтому никто другой не сможет его занять.",
+    trash_emptied: "Недавно удалённые очищены",
+    failed_empty_trash:
+      "Не удалось очистить «Недавно удалённые». Повторите попытку.",
+    recently_deleted_directories_title: "Недавно удалённые",
+    recently_deleted_directories_description:
+      "Восстановите удалённый каталог. Удалённые каталоги не принимают новую почту, пока не будут восстановлены.",
+    directory_restored: "Каталог восстановлен",
+    failed_restore_directory: "Этот каталог не восстановлен. Попробуйте снова.",
+    purge_directory_confirm_title: "Удалить каталог навсегда?",
+    purge_directory_confirm_message:
+      "Удалить {{ key }}@{{ domain }} навсегда? Это действие нельзя отменить. Каталог останется закреплён за вашей учётной записью, и никто другой не сможет его занять.",
+    directory_purged: "Каталог удалён навсегда",
+    failed_purge_directory: "Каталог не был удалён. Повторите попытку.",
+    empty_directory_trash_confirm_message:
+      "Удалить навсегда все каталоги ({{ count }}) из «Недавно удалённых»? Это действие нельзя отменить. Каталоги останутся закреплены за вашей учётной записью, и никто другой не сможет их занять.",
+    empty_directory_trash_confirm_message_one:
+      "Удалить навсегда каталог ({{ count }}) из «Недавно удалённых»? Это действие нельзя отменить. Каталог останется закреплён за вашей учётной записью, и никто другой не сможет его занять.",
+    alias_stats_title: "Статистика",
+    alias_stats_received: "Получено: {{ count }}",
+    alias_stats_forwarded: "Переслано: {{ count }}",
+    alias_stats_blocked: "Заблокировано: {{ count }}",
+    alias_stats_replied: "Отвечено: {{ count }}",
+    alias_stats_created: "Создан {{ date }}",
+    alias_generate_random: "Сгенерировать случайный псевдоним",
+    alias_pin: "Закрепить псевдоним",
+    alias_unpin: "Открепить псевдоним",
+    alias_pinned_toast: "Псевдоним закреплён",
+    alias_unpinned_toast: "Псевдоним откреплён",
+    alias_advanced: "Дополнительно",
+    alias_advanced_hide: "Скрыть дополнительные",
+    alias_advanced_show: "Дополнительные настройки",
+    alias_details_title: "Подробности",
+    alias_display_name_label: "Отображаемое имя",
+    alias_note_label: "Заметка",
+    alias_details_description:
+      "Назовите этот псевдоним и отметьте, где он нужен.",
+    alias_display_name_desc:
+      "Показывается как имя отправителя, когда вы пишете с этого псевдонима.",
+    alias_note_desc: "Личная заметка о назначении этого псевдонима.",
+    alias_websites_desc: "Сайты, где вы регистрировались с этим псевдонимом.",
+    alias_stats_description: "Сколько почты обработал этот псевдоним.",
+    alias_usage_used_of: "Использовано {{ used }} из {{ max }} псевдонимов",
+    alias_usage_unlock: "Снять ограничение",
+    alias_usage_nudge:
+      "В платные планы входят безлимитные псевдонимы, свои домены, правила псевдонимов и закрепление отправителей.",
+    alias_sender_pin_mode_label: "Режим",
+    alias_feature_locked_stats:
+      "Перейдите на платный план, чтобы видеть активность этого псевдонима.",
+    alias_feature_locked_delivery_log:
+      "Перейдите на платный план, чтобы видеть заблокированные письма.",
+    alias_paid_badge: "Платно",
+    alias_field_display_name_label: "Отображаемое имя",
+    alias_field_note_label: "Заметка",
+    alias_field_websites_label: "Веб-сайты",
+    alias_sender_pinning_title: "Закрепление отправителей",
+    alias_sender_pinning_info:
+      "Решите, кто может отправлять письма на этот псевдоним. «Выкл.» - проходят все. «Закрепить за первым отправителем» - привязка к тому, кто напишет первым, удобно для разовых регистраций. «Белый список» - связаться смогут только добавленные вами.",
+    alias_sender_pinning_description:
+      "Управляйте тем, какие отправители могут достичь этого псевдонима.",
+    alias_sender_pin_mode_off: "Выкл.",
+    alias_sender_pin_mode_off_hint: "Принимать почту от кого угодно.",
+    alias_sender_pin_mode_lock_first: "Закрепить за первым отправителем",
+    alias_sender_pin_mode_lock_first_hint:
+      "После этого принимается только первый отправитель, написавший на этот псевдоним.",
+    alias_sender_pin_mode_allowlist: "Белый список",
+    alias_sender_pin_mode_allowlist_hint:
+      "Принимаются только добавленные вами ниже отправители.",
+    alias_sender_add: "Добавить отправителя",
+    alias_sender_email_placeholder: "sender@example.com",
+    alias_sender_list_empty: "Закреплённых отправителей пока нет.",
+    alias_sender_unknown: "Закреплённый отправитель",
+    alias_sender_added: "Отправитель добавлен",
+    alias_sender_removed: "Отправитель удалён",
+    alias_sender_add_failed:
+      "Этот отправитель не был добавлен. Попробуйте снова.",
+    alias_sender_invalid: "Введите корректный адрес эл. почты.",
+    alias_pin_mode_updated: "Закрепление отправителей обновлено",
+    alias_toggle_failed:
+      "Не удалось обновить псевдоним. Пожалуйста, попробуйте снова.",
+    alias_enabled_toast: "Псевдоним включён",
+    alias_disabled_toast: "Псевдоним отключён",
+    alias_delete_failed:
+      "Не удалось удалить псевдоним. Пожалуйста, попробуйте снова.",
+    domain_address_delete_failed:
+      "Не удалось удалить адрес. Пожалуйста, попробуйте снова.",
+    domain_delete_failed:
+      "Не удалось удалить домен. Пожалуйста, попробуйте снова.",
+    aliases_load_failed:
+      "Не удалось загрузить ваши псевдонимы. Пожалуйста, попробуйте снова.",
+    alias_rules_title: "Правила",
+    alias_rules_info:
+      "Автоматически обрабатывайте почту до её попадания во входящие. Блокируйте письма от отправителя, перемещайте их в корзину или помечайте меткой - всё на основе того, кто отправил и что указано в теме.",
+    alias_rules_description:
+      "Выполнять действия над входящей почтой, соответствующей вашим условиям.",
+    alias_rules_empty: "Правил пока нет.",
+    alias_rule_add: "Добавить правило",
+    alias_rule_save: "Сохранить правило",
+    alias_rule_added: "Правило добавлено",
+    alias_rule_removed: "Правило удалено",
+    alias_rule_updated: "Правило обновлено",
+    alias_rule_save_failed: "Это правило не было сохранено. Попробуйте снова.",
+    alias_rule_when: "Когда",
+    alias_rule_then: "Тогда",
+    alias_rule_add_condition: "Добавить условие",
+    alias_rule_field_all: "Любое поле",
+    alias_rule_field_from: "От кого",
+    alias_rule_field_to: "Кому",
+    alias_rule_field_subject: "Тема",
+    alias_rule_op_contains: "содержит",
+    alias_rule_op_equals: "равно",
+    alias_rule_op_starts_with: "начинается с",
+    alias_rule_op_ends_with: "заканчивается на",
+    alias_rule_op_matches_regex: "соответствует регулярному выражению",
+    alias_rule_value_placeholder: "значение",
+    alias_rule_action_block: "Заблокировать",
+    alias_rule_action_to_trash: "Переместить в корзину",
+    alias_rule_action_label: "Применить метку",
+    alias_rule_action_banner: "Показать баннер",
+    alias_rule_action_subject_mask: "Маскировать тему",
+    alias_rule_action_auto_reply: "Автоответ",
+    alias_rule_action_label_placeholder: "метка",
+    alias_rule_action_banner_placeholder: "текст баннера",
+    alias_rule_action_subject_mask_placeholder: "заменяющая тема",
+    alias_rule_action_auto_reply_placeholder: "сообщение автоответа",
+    alias_rule_needs_action: "Выберите хотя бы одно действие.",
+    alias_contacts_title: "Обратные контакты",
+    alias_contacts_info:
+      "Добавьте кого-либо сюда, если хотите писать ему с этого псевдонима. Он будет видеть ваш псевдоним как отправителя, и ваш настоящий адрес останется скрытым. Отдельных контактов можно блокировать, не затрагивая остальных.",
+    alias_contacts_description:
+      "Отслеживайте отправителей через обратный псевдоним для каждого контакта и блокируйте их по отдельности.",
+    alias_contacts_empty: "Контактов пока нет.",
+    alias_contact_add: "Добавить контакт",
+    alias_contact_email_placeholder: "contact@example.com",
+    alias_contact_unknown: "Контакт",
+    alias_contact_added: "Контакт добавлен",
+    alias_contact_removed: "Контакт удалён",
+    alias_contact_add_failed: "Этот контакт не был добавлен. Попробуйте снова.",
+    alias_contact_block: "Заблокировать",
+    alias_contact_unblock: "Разблокировать",
+    alias_contact_blocked: "Заблокирован",
+    alias_delivery_log_title: "Журнал заблокированной почты",
+    alias_delivery_log_info:
+      "Письма, заблокированные до попадания во входящие. Журнал хранится 30 дней.",
+    alias_delivery_log_empty: "Нет заблокированных писем за последние 30 дней.",
+    alias_delivery_log_reason_sender_pin: "Заблокировано фильтром отправителей",
+    alias_delivery_log_reason_alias_rule: "Отклонено правилом",
+    alias_delivery_log_reason_alias_disabled: "Псевдоним был отключён",
+    alias_delivery_log_reason_unknown: "Заблокировано",
+    alias_delivery_title: "Доставка",
+    alias_delivery_folder: "Доставлять в",
+    alias_delivery_folder_desc:
+      "Письма на этот псевдоним попадают в выбранную вами папку. По умолчанию - «Входящие».",
+    alias_delivery_folder_info:
+      "Почта попадает сразу в выбранную папку без правил. Подходящее правило все равно имеет приоритет.",
+    alias_delivery_folder_error: "Попробуйте снова.",
+    alias_delivery_folder_missing: "Удаленная папка",
+    alias_delivery_label: "Метка",
+    alias_delivery_label_desc:
+      "Назначать метку каждому письму, приходящему на этот алиас.",
+    alias_delivery_label_info:
+      "Письма на этот алиас помечаются автоматически, правило не нужно. Метка добавляется независимо от папки доставки.",
+    alias_delivery_label_none: "Без метки",
+    alias_delivery_label_missing: "Удалённая метка",
+    alias_delivery_label_error: "Попробуйте снова.",
+    alias_apply_existing: "Применить к имеющейся почте",
+    alias_apply_existing_desc:
+      "Переместите письма, которые этот алиас уже получил, в выбранную папку и присвойте им выбранную метку.",
+    alias_apply_existing_info:
+      "Папка доставки и метка, указанные выше, будут применены к письмам, которые уже есть в вашем аккаунте. Операция выполняется в фоне, правила почты повторно не применяются.",
+    alias_apply_existing_action: "Применить",
+    alias_apply_existing_cancel: "Остановить",
+    alias_apply_existing_started:
+      "Настройки доставки применяются к имеющейся почте. Операция выполняется в фоне.",
+    alias_apply_existing_failed: "Не удалось применить эти настройки.",
+    alias_apply_existing_cancel_failed: "Не удалось остановить эту операцию.",
+    alias_apply_existing_queued: "В очереди...",
+    alias_apply_existing_progress:
+      "Применение: проверено {{scanned}}, обновлено {{applied}}",
+    alias_apply_existing_progress_total:
+      "Применение: проверено {{scanned}} из {{total}}, обновлено {{applied}}",
+    alias_apply_existing_done:
+      "Готово: проверено {{scanned}}, обновлено {{applied}}",
+    alias_apply_existing_canceled: "Остановлено: обновлено {{applied}}",
+    alias_apply_existing_error:
+      "Не удалось применить к имеющейся почте. Повторите попытку.",
+    alias_apply_existing_unavailable:
+      "Письма, которые уже есть в вашем аккаунте, нельзя переместить в спам.",
+    alias_delivery_rule_note:
+      'Правило "{{ rule }}" уже перемещает почту этого алиаса в {{ target }}.',
+    alias_delivery_rule_conflict:
+      'Правило "{{ rule }}" перемещает почту этого алиаса в {{ rule_target }}, поэтому она не попадёт в {{ target }}.',
+    alias_delivery_label_rule_note:
+      'Правило "{{ rule }}" уже помечает почту этого алиаса меткой {{ target }}.',
+    alias_delivery_label_rule_conflict:
+      'Правило "{{ rule }}" помечает почту этого алиаса меткой {{ rule_target }}, а не {{ target }}.',
+    alias_relay_title: "Доставка",
+    alias_relay_description:
+      "Выберите, как доставляется почта на этот псевдоним.",
+    alias_relay_mode_native: "Встроенный",
+    alias_relay_mode_native_hint:
+      "Почта остаётся в вашем зашифрованном почтовом ящике Aster.",
+    alias_relay_mode_relay: "Ретрансляция",
+    alias_relay_mode_relay_hint:
+      "Пересылать почту на подконтрольный вам внешний адрес.",
+    alias_relay_not_private_warning:
+      "Ретрансляция на внешний адрес НЕ является сквозной приватностью. Провайдер получателя может читать пересылаемую почту.",
+    alias_relay_destinations_title: "Пересылать на",
+    alias_relay_destination_empty: "Адресатов пока нет.",
+    alias_relay_destination_unknown: "Адресат",
+    alias_relay_destination_placeholder: "you@external.com",
+    alias_relay_destination_add: "Добавить адресата",
+    alias_relay_destination_added: "Адресат добавлен",
+    alias_relay_destination_removed: "Адресат удалён",
+    alias_relay_destination_add_failed:
+      "Этот адресат не был добавлен. Попробуйте снова.",
+    alias_relay_pgp_key: "Открытый ключ PGP (необязательно)",
+    alias_relay_pgp_key_placeholder: "-----BEGIN PGP PUBLIC KEY BLOCK-----",
+    alias_relay_strip_trackers: "Удалять трекеры",
+    alias_relay_keep_copy: "Сохранять копию в этом почтовом ящике",
+    alias_relay_mode_updated: "Режим доставки обновлён",
+    alias_directories_title: "Каталоги",
+    alias_directories_info:
+      "Выберите ключевое слово, и почта на anything.keyword@astermail.org автоматически создаст новый псевдоним на лету - без приложения. Отлично подходит для регистраций без необходимости придумывать новый адрес каждый раз.",
+    alias_directories_description:
+      "Почта на anything.<key>@astermail.org автоматически создаёт для вас псевдоним.",
+    alias_directories_empty: "Каталогов пока нет.",
+    alias_directory_key_label: "Ключ каталога",
+    alias_directory_key_placeholder: "shopping",
+    alias_directory_create: "Создать каталог",
+    alias_directory_created: "Каталог создан",
+    alias_directory_available: "Этот каталог доступен.",
+    alias_directory_not_available: "Этот каталог уже занят.",
+    alias_directory_removed: "Каталог удалён",
+    alias_directory_create_failed:
+      "Этот каталог не был создан. Попробуйте снова.",
+    alias_directory_separator_hint:
+      "Перед именем каталога можно поставить точку, косую черту, плюс или знак номера.",
+    alias_bulk_enabled: "Выбранные псевдонимы включены.",
+    alias_bulk_disabled: "Выбранные псевдонимы выключены.",
+    alias_bulk_update_partial_failed:
+      "Не удалось обновить {{count}} из {{total}} псевдонимов.",
+    alias_bulk_update_partial_failed_one:
+      "Не удалось обновить {{count}} из {{total}} псевдонимов.",
+    alias_bulk_delete_partial_failed:
+      "Не удалось удалить {{count}} из {{total}} псевдонимов. Псевдоним можно удалить через 30 дней после создания.",
+    alias_bulk_delete_partial_failed_one:
+      "Не удалось удалить {{count}} из {{total}} псевдонимов. Псевдоним можно удалить через 30 дней после создания.",
+    alias_directory_auto_create: "Автосоздание псевдонимов",
+    alias_directory_pattern_hint:
+      "Отправьте на anything.{{ key }}@{{ domain }}, чтобы создать новый псевдоним.",
+    alias_directory_color: "Цвет",
+    alias_directory_updated: "Каталог обновлён",
+    alias_feature_locked_directories:
+      "Перейдите на другой план, чтобы использовать каталоги псевдонимов.",
+    alias_feature_locked_rules:
+      "Перейдите на другой план, чтобы использовать правила псевдонимов.",
+    alias_feature_locked_relay:
+      "Перейдите на другой план, чтобы использовать внешнюю ретрансляцию.",
+    alias_feature_locked_contacts:
+      "Перейдите на другой план, чтобы использовать контакты обратных псевдонимов.",
+    alias_feature_locked_sender_pinning:
+      "Перейдите на другой план, чтобы использовать закрепление отправителей.",
+    alias_feature_locked_upgrade_plan: "Улучшить план",
+    alias_feature_locked_upgrade_cta: "Улучшить",
+    feature_requires_upgrade:
+      "Эта функция требует расширенного тарифного плана.",
+    requires_plan: "Требуется {{plan}}",
+    alias_domain_group_extra: "Дополнительные домены",
+    alias_domain_requires_plan:
+      "Этот домен доступен на тарифе {{plan}} и выше.",
+    alias_feature_locked_view_plans: "Посмотреть планы",
+    alias_rule_cancel: "Отмена",
+    alias_rule_close: "Закрыть конструктор правил",
+    alias_rule_field_label: "Поле",
+    alias_rule_operator_label: "Условие",
+    alias_rule_value_label: "Значение",
+    alias_rule_new_title: "Новое правило",
+    alias_rule_edit_title: "Изменить правило",
+    alias_rule_save_changes: "Сохранить изменения",
+    alias_rule_needs_condition: "Добавьте хотя бы одно условие.",
+    alias_rule_match_all_emails: "Сопоставить все письма",
+    external_accounts_tab: "Внешние аккаунты",
+    blocked_tab: "Заблокированные",
+    allowlist_tab: "Белый список",
+    auto_forward_tab_label: "Автопересылка",
+    vacation_reply_tab_label: "Ответ об отсутствии",
+    per_two_years: "/2 года",
     password_breach_warning:
       "Этот пароль фигурирует в известных утечках данных. Другой сделает аккаунт безопаснее.",
-    finish_plan_setup_title: "Завершите настройку тарифа {{plan}}",
-    finish_plan_setup_message:
-      "Вы закрыли оформление заказа до оплаты. Ваша учётная запись остаётся на бесплатном тарифе, пока вы не завершите оплату.",
-    finish_plan_setup_action: "Завершить настройку",
-    yearly_switch_title:
-      "Перейдите на годовую оплату и сэкономьте {{amount}} в год",
-    yearly_switch_body:
-      "Сейчас вы платите {{monthly}} в месяц. При годовой оплате это {{yearly_monthly}} в месяц, а следующий счет будет скорректирован с учетом уже оплаченного периода.",
-    yearly_switch_action: "Перейти на годовую оплату",
-    win_back_offer_title: "Ваш {{discount}} ждёт",
-    win_back_offer_expires_today:
-      "Сегодня последний день, когда его можно использовать.",
-    win_back_offer_expires_tomorrow: "Он заканчивается завтра.",
-    win_back_offer_expires_in: "Он заканчивается через {{days}} дн.",
-    win_back_offer_auto_applied:
-      "Скидка уже привязана к вашей учётной записи, поэтому она применится при оплате. Код {{code}}.",
-    win_back_offer_action: "Выбрать тариф",
-    payment_processing_delayed:
-      "Ваш платёж обрабатывается. Активация может занять немного времени.",
-    pdf: "PDF",
-    per_two_years: "/2 года",
-    plan_f_alias_avatars: "Пользовательские аватары псевдонимов и доменов",
-    plan_f_mail_rules: "{{value}} фильтров и правил почты",
-    plan_f_tracker_protection: "Защита от трекеров",
-    promo_forever: "Действует на всё время подписки",
-    promo_once_reverts:
-      "Применяется только к {{period}}, затем возвращается к {{price}}{{interval}}",
-    promo_then_reverts:
-      "Затем через {{months}} месяцев вернётся к {{price}}{{interval}}",
-    provider_cf_add_mx:
-      "Нажмите «Добавить запись», выберите MX, установите приоритет и вставьте значения ниже",
-    provider_cf_add_record:
-      "Нажмите «Добавить запись», выберите TXT и вставьте значения ниже",
-    provider_cf_add_txt_record:
-      "Нажмите «Добавить запись», выберите TXT и вставьте значения ниже",
-    provider_cf_login: "Войдите в панель управления Cloudflare",
-    provider_cf_save: "Нажмите «Сохранить»",
-    provider_cf_select_domain: "Выберите домен, затем перейдите в DNS > Записи",
-    provider_gd_add_mx:
-      "Нажмите «Добавить», выберите MX, установите приоритет и введите значения ниже",
-    provider_gd_add_record:
-      "Нажмите «Добавить», выберите TXT и введите значения ниже",
-    provider_gd_add_txt:
-      "Нажмите «Добавить», выберите TXT и введите значения ниже",
-    provider_gd_login: "Войдите в аккаунт GoDaddy",
-    provider_gd_manage_dns:
-      "Перейдите в «Мои продукты» > ваш домен > DNS > «Управление»",
-    provider_gd_save: "Нажмите «Сохранить»",
-    provider_nc_add_mx:
-      "Нажмите «Добавить новую запись», выберите MX, установите приоритет и введите значения ниже",
-    provider_nc_add_record:
-      "Нажмите «Добавить новую запись», выберите TXT и введите значения ниже",
-    provider_nc_add_txt:
-      "Нажмите «Добавить новую запись», выберите TXT и введите значения ниже",
-    provider_nc_advanced_dns:
-      "Перейдите в «Список доменов» > ваш домен > «Расширенный DNS»",
-    provider_nc_login: "Войдите в аккаунт Namecheap",
-    provider_nc_save: "Нажмите «Сохранить все изменения»",
-    reading_and_conversations: "Чтение и беседы",
-    record_not_detected:
-      "Мы ещё не нашли эту DNS-запись. Изменения могут распространяться несколько минут - проверьте позже.",
-    academic_discount_title: "Скидка для студентов и журналистов",
-    academic_discount_description:
-      "Скидка 30% на индивидуальные тарифы для подтверждённых студентов и журналистов.",
-    academic_intro:
-      "Подтвердите свой академический адрес электронной почты, чтобы получить персональный код скидки 30% на тарифы Star, Nova и Supernova.",
-    academic_email_placeholder: "you@university.edu",
-    academic_send_verification: "Отправить подтверждение",
-    academic_sending: "Отправка...",
-    academic_verification_sent:
-      "Письмо с подтверждением отправлено. Проверьте академическую почту.",
-    academic_pending_title: "Ожидает подтверждения",
-    academic_pending_description:
-      "Мы отправили ссылку для подтверждения на ваш академический адрес. Ссылка действительна 24 часа.",
-    academic_resend: "Отправить ещё раз",
-    academic_resend_cooldown: "Повторная отправка через {{ seconds }} с",
-    academic_code_ready_title: "Ваш код скидки",
-    academic_use_at_checkout:
-      "Код применяется автоматически при оплате, либо введите его вручную.",
-    academic_terms:
-      "Скидка 30% на 12 месяцев для индивидуальных тарифов. Активируйте в течение 90 дней.",
-    academic_verified_toast:
-      "Академическая почта подтверждена. Ваш код скидки готов.",
-    academic_failed_toast:
-      "Подтверждение не удалось. Возможно, ссылка истекла - запросите новую.",
-    academic_invalid_email:
-      "Используйте академический адрес (например, .edu или .ac.uk). Если у вашего университета другой домен, обратитесь в поддержку.",
-    academic_email_in_use:
-      "Этот академический адрес уже используется для скидки.",
-    academic_request_failed:
-      "Не удалось отправить письмо с подтверждением. Попробуйте ещё раз.",
-    academic_copy_failed: "Не удалось скопировать код.",
-    academic_captcha_required: "Пожалуйста, пройдите проверку captcha.",
-    academic_journalist_hint:
-      "Журналист? Обратитесь в поддержку с пресс-картой, чтобы получить код.",
-    refer_a_friend: "Пригласить друга",
-    referral_email_body:
-      "Привет!\n\nЯ уже некоторое время пользуюсь Aster Mail, и мне очень нравится. Почта хранится зашифрованной ключами, которые есть только у тебя, поэтому те, кто управляет сервисом, не могут прочитать твой ящик.\n\nЕсли хочешь попробовать, вот моя ссылка-приглашение:\n\n{{ referral_link }}\n\nКак только ты начнёшь им пользоваться, мы оба получим {{ amount }} дополнительного хранилища, так что тебе тоже будет польза.\n\nВсего доброго",
-    referral_email_subject: "Попробуйте Aster",
-    referral_how_it_works: "Как это работает",
-    referral_loading_contacts: "Загрузка контактов...",
-    referral_no_contacts: "Контакты не найдены. Сначала добавьте контакты!",
-    referral_rewards: "Вознаграждения",
-    referral_step_earn:
-      "Каждый получает {{ amount }} дополнительного хранилища, до {{ max }}.",
-    referral_step_share:
-      "Поделитесь ссылкой-приглашением с друзьями, семьёй или коллегами.",
-    referral_step_signup:
-      "Они создают аккаунт по вашей ссылке и начинают им пользоваться.",
-    registered: "Зарегистрирован",
-    remote_image_loading: "Загрузка внешних изображений",
-    remote_image_loading_description:
-      "Управлять загрузкой внешних изображений в письмах",
-    remote_images_always: "Всегда загружать",
-    remote_images_ask: "Спрашивать перед загрузкой",
-    remote_images_never: "Никогда не загружать",
-    remove_key: "Удалить ключ",
-    rotate_dkim_description:
-      "Создать новый ключ подписи DKIM. Это создаёт новую DNS-запись с новым именем хоста, которую нужно опубликовать у регистратора.",
-    rotate_dkim_key: "Обновить ключ DKIM",
-    rotate_label: "Обновить",
-    rotate_dkim_description_managed:
-      "Создайте новый ключ подписи DKIM. Aster Mail обновит запись DNS за вас.",
-    rotate_dkim_confirm_title: "Обновить ключ DKIM?",
-    rotate_dkim_confirm_managed:
-      "Aster Mail создаст новый ключ DKIM для {{domain}} и сам обновит его DNS-запись. Вам ничего не нужно менять.",
-    rotate_dkim_confirm_manual:
-      "Aster Mail создаст новый ключ DKIM для {{domain}} и сразу начнёт подписывать им вашу почту. Добавьте новую TXT-запись у вашего DNS-провайдера. Пока она не опубликована, проверки DKIM для отправленных вами писем могут не проходить.",
-    dkim_rotated_auto_published:
-      "Ключ DKIM обновлён. Aster Mail обновил DNS-запись за вас.",
-    security_key_registered: "Ключ безопасности успешно зарегистрирован",
-    security_key_removed: "Ключ безопасности удалён",
-    security_keys: "Ключи безопасности",
-    security_keys_description:
-      "Использовать аппаратные ключи безопасности или пароли для входа",
-    select_color: "Выбрать цвет {{name}}",
-    send_referral_to_contacts: "Отправить письмо всем контактам",
-    show_signature_separator: "Разделитель подписи",
-    show_signature_separator_description:
-      "Добавить строку-разделитель '--' над подписью в исходящих письмах.",
-    show_aster_branding: "Водяной знак Aster Mail",
-    show_aster_branding_description:
-      "Показывать «Защищено Aster Mail» в конце исходящих писем.",
-    show_aster_branding_free_note:
-      "Перейдите на платный тариф, чтобы убрать водяной знак.",
-    sidebar_width: "Ширина боковой панели",
-    sidebar_width_description: "Изменить ширину навигационной боковой панели.",
-    smtp_host_placeholder: "smtp.example.com",
-    spam_filter_enabled: "Включить фильтрацию спама",
-    spam_filter_enabled_description:
-      "Автоматически определять спам и перемещать его в папку спама. Отключите, если хотите управлять спамом вручную.",
-    spam_settings_load_failed:
-      "Настройки спам-фильтра не загрузились, поэтому эти значения могут не соответствовать вашей учетной записи.",
-    dev_mode_needs_unlock:
-      "Разблокируйте хранилище, чтобы изменить режим разработчика.",
-    translate_languages_keep_one: "Оставьте хотя бы один язык для перевода.",
-    spam_sensitivity_description:
-      "Управлять агрессивностью спам-фильтра при определении подозрительных писем.",
-    status_active: "Активен",
-    status_dns_pending: "DNS ожидает",
-    status_suspended: "Заблокирован",
-    status_verifying: "Проверка",
-    stop_sync_description:
-      "Вы уверены, что хотите остановить синхронизацию? Уже импортированные письма останутся.",
-    stop_sync_title: "Остановить синхронизацию?",
-    storage_format_ipfs_hint:
-      "Частный IPFS хранит ваши зашифрованные файлы по хешу их содержимого на собственных серверах Aster. Он не подключен к публичной сети IPFS, и только ваши ключи могут расшифровать ваши файлы.",
-    subscription_activated: "Подписка активирована.",
-    switch_billing_loss:
-      "Переход на ежемесячную оплату обойдётся дополнительно {{amount}} в год.",
+    browser_on_os: "{{ browser }} на {{ os }}",
+    n_skipped: "{{ count }} пропущено",
+    sync_5_min: "5 мин",
     sync_15_min: "15 мин",
+    sync_30_min: "30 мин",
     sync_1_hour: "1 час",
     sync_2_hours: "2 часа",
-    sync_30_min: "30 мин",
-    sync_5_min: "5 мин",
     sync_6_hours: "6 часов",
-    sync_progress_count: "Импортировано {{ processed }} из {{ total }} писем",
-    sync_progress_preparing: "Подготовка импорта...",
-    sync_checking_new: "Проверка новой почты…",
-    sync_result_imported: "Импортировано новых писем: {{ count }}",
-    sync_result_imported_one: "Импортировано {{ count }} новое письмо",
-    sync_result_up_to_date: "Уже актуально - новых писем нет",
-    sync_stopped: "Синхронизация остановлена",
-    purging_progress:
-      "Удаление импортированных писем… {{ current }} из {{ total }}",
-    purging_simple: "Удаление импортированных писем…",
+    n_minutes: "{{ count }} минут",
+    alias_local_part_placeholder: "мой-псевдоним",
+    domain_placeholder: "example.com",
+    username_placeholder: "user@example.com",
+    smtp_host_placeholder: "smtp.example.com",
+    email_label: "Эл. почта:",
     time_format_12h: "12-часовой (1:30 PM)",
     time_format_24h: "24-часовой (13:30)",
-    tracking_protection_enabled: "Включить защиту от отслеживания",
-    tracking_protection_enabled_description:
-      "Блокировать элементы отслеживания в письмах для защиты конфиденциальности",
-    tracking_protection_title: "Защита от отслеживания",
-    trusted_2fa_description:
-      "Устройства, которые вы отметили как доверенные, пропускают запрос 2FA на 30 дней. Смена пароля немедленно аннулирует все доверенные устройства.",
-    trusted_2fa_empty: "Доверенных устройств нет.",
-    trusted_2fa_expires: "Истекает {{when}}",
-    trusted_2fa_last_used: "Последнее использование {{when}}",
-    trusted_2fa_revoke: "Отозвать",
-    trusted_2fa_revoke_all: "Отозвать все доверенные устройства",
-    trusted_2fa_revoke_confirm:
-      "При следующем входе на этом устройстве потребуется код подтверждения.",
-    trusted_2fa_revoke_all_confirm:
-      "При следующем входе на всех доверенных устройствах потребуется код подтверждения.",
-    trusted_2fa_revoked_all_toast: "Все доверенные устройства отозваны",
-    trusted_2fa_revoked_toast: "Доверенное устройство отозвано",
-    trusted_2fa_title: "Доверенные устройства 2FA",
-    trusted_devices: "Доверенные устройства",
-    trusted_devices_created: "Связан",
-    trusted_devices_description:
-      "Десктопные и мобильные приложения, связанные с вашим аккаунтом. Отзыв устройства выходит из системы и удаляет локальный ключ хранилища.",
-    trusted_devices_empty: "Связанных устройств пока нет.",
-    trusted_devices_last_seen: "Последний раз видели",
-    trusted_devices_never: "Никогда",
-    trusted_devices_revoke: "Отозвать",
-    trusted_devices_revoke_all: "Отозвать все",
-    trusted_devices_revoke_all_confirm:
-      "Вы уверены, что хотите отозвать все устройства?",
-    trusted_devices_revoked_all_toast: "Все устройства отозваны",
-    trusted_devices_revoke_confirm: "Отозвать {{ name }}?",
-    two_factor_auth_disabled: "Двухфакторная аутентификация отключена",
-    upgrade: "Обновить тариф",
-    upgrade_buy_storage: "Купить хранилище",
-    upgrade_generic_resource: "Лимит тарифа",
-    upgrade_inline_card_description:
-      "Обновите тариф для добавления новых элементов или удалите существующие.",
-    upgrade_inline_card_title: "Вы достигли лимита тарифного плана",
-    upgrade_modal_description_generic:
-      "Вы достигли лимита текущего тарифа. Перейдите на тариф выше, чтобы получить больше и держать календари синхронизированными.",
-    upgrade_modal_description_specific:
-      "Вы достигли лимита {{resource}} на тарифе {{plan}}. Перейдите на тариф выше, чтобы получить больше и держать календари синхронизированными.",
-    upgrade_modal_title: "Обновите тариф для продолжения",
-    upgrade_perk_aliases: "Больше псевдонимов и пользовательских доменов",
-    upgrade_perk_domains: "Расширенные фильтры, подписи и шаблоны",
-    upgrade_perk_features: "Aster Calendar остается в каждом тарифе",
-    upgrade_perk_storage: "Больше места для событий, вложений и почты",
-    upgrade_view_plans: "Посмотреть тарифы",
-    usage_contacts: "Контакты",
-    usage_filters: "Пользовательские фильтры",
-    usage_custom_categories: "Пользовательские категории",
-    username_placeholder: "user@example.com",
     vacation_n_replies_sent: "Отправлено {{count}} ответа",
     vacation_one_reply_sent: "1 ответ отправлен",
-    vacation_reply_count_one: "Отправлен {{count}} ответ",
-    vacation_reply_count_other: "Отправлено {{count}} ответа",
-    vacation_reply_last: "Последний: {{date}}",
-    vacation_reply_tab_label: "Ответ об отсутствии",
-    verify_all_records: "Проверить все записи",
-    view_dns_records: "Просмотреть DNS-записи",
-    search_placeholder: "Поиск в настройках...",
-    theme_sync_across_devices: "Синхронизировать тему между устройствами",
-    theme_sync_across_devices_description:
-      "Отключите, чтобы на этом устройстве была своя тема.",
-    product_updates: "Новости продукта",
-    product_updates_description:
-      "Получайте письмо, когда Aster выпускает заметное обновление",
-    product_updates_info:
-      "Сообщения о безопасности и правилах приходят всегда, даже когда этот параметр выключен. Aster не фиксирует, открываете ли вы эти письма и переходите ли по ссылкам.",
-    product_updates_turned_off:
-      "Новости продукта отключены. Включить их можно здесь.",
-    product_updates_save_failed:
-      "Настройка новостей продукта не сохранена. Повторите попытку.",
-    special_offers: "Спецпредложения",
-    special_offers_description:
-      "Время от времени показывать в приложении предложения тарифов со скидкой. Когда этот параметр выключен, вы не видите предложений и ваш аккаунт не учитывается в результатах предложений.",
-    special_offers_save_failed:
-      "Настройка спецпредложений не сохранена. Повторите попытку.",
-    criterion_passkey: "Ключ доступа добавлен",
-    criterion_recovery_codes: "Коды восстановления сохранены",
-    criterion_read_receipts_off: "Уведомления о прочтении отключены",
-    send_read_receipts_label: "Отправлять уведомления о прочтении",
-    send_read_receipts_description:
-      "Отправители узнают, когда вы открыли их письма.",
-    alias_captcha_required: "Пройдите проверку, чтобы создать псевдоним.",
-    obscure_subject_title: "Скрывать тему в зашифрованных письмах",
-    obscure_subject_description:
-      "Заменяет видимую тему тремя точками, когда письмо зашифровано, а настоящую тему передаёт внутри зашифрованной части",
-    info_obscure_subject_title: "Скрывать тему в зашифрованных письмах",
-    info_obscure_subject_description:
-      "Темы обычно передаются без шифрования, поэтому их читает любой, через кого проходит письмо. Когда параметр включён, зашифрованное письмо уходит с тремя точками вместо темы, а настоящая тема защищена внутри зашифрованной части. Получатели, чей почтовый клиент поддерживает защищённые заголовки, увидят настоящую тему. Остальные увидят три точки в списке и найдут тему в начале письма, поэтому включайте параметр, только если этот компромисс вас устраивает.",
-    browse_folder: "Выбрать папку",
-    money_back_guarantee: "Возврат денег в течение 30 дней",
-    plan_every_plan_includes:
-      "Каждый тариф включает Aster Calendar, сквозное шифрование и хранилище с нулевым доступом.",
-    cancel_anytime: "Отмена в любой момент",
-    billed_annually: "оплата раз в год",
-    save_annually_hint: "Экономьте 20 % при оплате за год",
-    billing_checkout_cancelled:
-      "Оплата отменена. С аккаунтом всё в порядке, средства не списаны. Повторить можно в любой момент в настройках.",
-    upgrade_resume_title: "Завершите переход на новый план",
-    upgrade_resume_description:
-      "Вы покинули страницу оплаты, не завершив её. Продолжите с того места, где остановились.",
-    referral_your_discount: "Ваша скидка",
-    referral_discount_active: "Активна",
-    referral_discount_redeemed: "Использована",
-    referral_discount_expired: "Истекла",
-    referral_discount_auto_apply:
-      "Применяется автоматически при оплате, вводить ничего не нужно.",
-    referral_discount_expires: "Действует до {{ date }}",
-    invite_storage_line:
-      "Вы оба получите {{ amount }} дополнительного хранилища",
-    invite_storage_note:
-      "Создайте бесплатный аккаунт по этой ссылке. Хранилище появится на обоих аккаунтах, как только вы начнёте пользоваться своим.",
-    invite_discount_note:
-      "А ещё скидка {{ percent }}%, если однажды перейдёте на платный тариф.",
-    invite_cta_create_account_storage: "Создать бесплатный аккаунт",
-    invite_friends: "Пригласить друзей",
-    invite_sidebar_earned: "получено {{ amount }}",
-    referral_storage_headline:
-      "Получайте {{ amount }} хранилища за каждого присоединившегося друга",
-    referral_storage_subhead:
-      "Ваш друг тоже получит {{ amount }}. Хранилище появляется, когда он начинает пользоваться аккаунтом, до {{ max }}.",
-    referral_storage_earned_badge: "получено {{ amount }}",
-    referral_active_referrals: "Активные",
-    referral_share_button: "Поделиться приглашением",
-    referral_show_qr: "Показать QR-код",
-    referral_hide_qr: "Скрыть QR-код",
-    referral_qr_hint:
-      "Наведите камеру телефона на этот код, чтобы открыть приглашение.",
-    referral_qr_alt: "QR-код вашей ссылки-приглашения в Aster",
-    referral_share_title: "Присоединяйтесь ко мне в Aster",
-    referral_share_message:
-      "Я пользуюсь Aster для почты и календаря со сквозным шифрованием. Зарегистрируйтесь по моей ссылке, и мы оба получим {{ amount }} дополнительного хранилища.",
-    referral_shared: "Приглашение отправлено",
-    referral_message_copied: "Текст приглашения скопирован",
-    referral_bonus_gauge_label: "Полученное хранилище",
-    referral_bonus_max: "Максимум: {{ value }}",
-    referral_status_active: "Активно",
-    referral_email_all_contacts_hint:
-      "Отправляет по одному письму каждому контакту из адресной книги.",
-    referral_claim_title: "Вас пригласили?",
-    referral_claim_description:
-      "Введите код из приглашения, и вы оба получите {{ amount }} дополнительного хранилища. Добавить его можно до {{ date }}.",
-    referral_claim_placeholder: "Код приглашения",
-    referral_claim_button: "Добавить код",
-    referral_claim_success:
-      "Приглашение добавлено. Хранилище появится, когда вы попользуетесь Aster пару дней.",
-    referral_claim_invalid: "Этот код приглашения недействителен.",
-    referral_commission_headline:
-      "Получайте {{ percent }}% с каждого платежа ваших друзей",
-    referral_commission_subhead:
-      "Поделитесь ссылкой. Когда друг оформит подписку, вы будете получать долю с каждого его платежа, пока подписка активна.",
-    referral_step_earn_commission:
-      "Когда они оформят подписку, вы получаете {{ percent }}% с каждого их платежа.",
-    referral_share_message_plain:
-      "Я пользуюсь Aster для почты и календаря со сквозным шифрованием. Зарегистрируйтесь по моей ссылке.",
-    referral_email_body_plain:
-      "Привет!\n\nЯ уже некоторое время пользуюсь Aster Mail, и мне очень нравится. Почта хранится зашифрованной ключами, которые есть только у тебя, поэтому те, кто управляет сервисом, не могут прочитать твой ящик.\n\nЕсли хочешь попробовать, вот моя ссылка-приглашение:\n\n{{ referral_link }}\n\nВсего доброго",
-    referral_claim_window_closed:
-      "Срок, в течение которого можно добавить код приглашения к этому аккаунту, истёк.",
-    referral_claim_already: "К этому аккаунту уже привязано приглашение.",
-    referral_claim_self: "Нельзя использовать собственный код приглашения.",
-    domain_purchase_not_released:
-      "Покупка доменов пока недоступна. Она появится в одном из следующих обновлений.",
-    domain_step_ownership_title: "Подтвердите, что домен ваш",
-    domain_step_mx_title: "Получайте почту на своём домене",
-    domain_step_spf_title: "Разрешите Aster отправлять почту от вашего имени",
-    domain_step_dkim_title: "Подписывайте исходящую почту",
-    domain_step_dmarc_title: "Не дайте другим выдавать себя за вас",
-    domain_step_tlsrpt_title: "Получайте отчёты об ошибках шифрования",
-    domain_health_ok_title: "{{domain}} работает",
-    domain_health_ok_body:
-      "Вы можете отправлять и получать почту на этом домене, а письма подписываются и попадают во «Входящие».",
-    domain_health_warning_title:
-      "Почта работает, но письма могут попадать в спам",
-    domain_health_warning_body:
-      "Вы получаете почту на этом домене. Выполните пункты ниже, чтобы отправляемым письмам тоже доверяли.",
-    domain_health_critical_title: "Вы не получаете письма",
-    domain_health_critical_body:
-      "Письма на этот домен не доходят до Aster. Исправьте пункт ниже, и доставка возобновится за несколько минут.",
-    domain_health_unknown_title: "Не удалось прочитать ваш DNS",
-    domain_health_unknown_body:
-      "Обычно это значит, что записи только что изменены и ещё не распространились. Мы продолжим проверять.",
-    domain_health_recheck: "Проверить сейчас",
-    domain_health_checking: "Проверка",
-    domain_health_last_checked: "Последняя проверка в {{when}}",
-    domain_health_auto_checking:
-      "Автоматическая проверка каждые несколько секунд",
-    domain_check_mx_label: "Получение почты",
-    domain_check_spf_label: "Разрешение на отправку",
-    domain_check_dkim_label: "Подпись сообщений",
-    domain_check_dmarc_label: "Защита от подмены отправителя",
-    domain_check_mx_pass:
-      "Письма на этот домен приходят в ваши «Входящие» в Aster.",
-    domain_check_spf_pass:
-      "Другие провайдеры принимают письма, которые Aster отправляет от вашего имени.",
-    domain_check_dkim_pass:
-      "Исходящая почта подписана, поэтому её не считают поддельной.",
-    domain_check_dmarc_pass:
-      "Никто другой не сможет отправлять письма от имени вашего домена.",
-    domain_check_unknown:
-      "Пока не удалось прочитать эту запись. Проверка продолжается.",
-    domain_check_generic_failure:
-      "Эта запись ещё настроена неверно. Добавьте запись ниже, чтобы исправить.",
-    domain_reason_mx_missing:
-      "Вам пока никто не может написать. У домена нет маршрута почты, поэтому письма возвращаются отправителю.",
-    domain_reason_mx_points_elsewhere:
-      "Почта уходит к прежнему провайдеру, а не в Aster. Удалите старые MX-записи, чтобы письма приходили в этот ящик.",
-    domain_reason_spf_missing:
-      "Ваши письма могут отклоняться или попадать в спам: другим провайдерам ничто не сообщает, что Aster вправе отправлять от вашего имени.",
-    domain_reason_spf_missing_include:
-      "У домена уже есть SPF-запись, но в ней нет Aster. Добавьте Aster, иначе исходящие письма могут отклоняться.",
-    domain_reason_spf_duplicate_records:
-      "У вас несколько SPF-записей. Провайдеры игнорируют их все, поэтому объедините их в одну.",
-    domain_reason_dkim_missing_or_stale:
-      "Исходящая почта не подписана и выглядит поддельной. Добавьте запись подписи, чтобы письмам доверяли.",
-    domain_reason_dmarc_missing:
-      "Кто угодно может отправлять письма от имени вашего домена. Добавьте эту запись, когда заработают два пункта выше.",
-    domain_fix_show_record: "Показать запись для добавления",
-    domain_fix_hide_record: "Скрыть запись",
-    domain_provider_detected: "Вашим DNS управляет {{provider}}",
-    domain_provider_open: "Открыть {{provider}}",
-    crypto_rate_notice:
-      "Когда вы выбираете монету, мы фиксируем курс и показываем точную сумму к отправке. Курс держится 60 минут во всех сетях. Ничего не списывается, пока вы сами не отправите платёж.",
-    crypto_exchange_warning:
-      "Платите из кошелька, которым управляете вы. Если вы отправите средства с биржи или обменного сервиса, платёж придёт с адреса, который вам не принадлежит, и обработчик не сможет сопоставить его с вашим заказом. Завершите платёж в течение времени, указанного на странице оплаты.",
-    crypto_energy_toggle: "Энергопотребление этих сетей",
-    crypto_energy_btc:
-      "Биткойн: примерно от 700 до 1400 кВт·ч на транзакцию. Источник: Cambridge Bitcoin Electricity Consumption Index, 2026.",
-    crypto_energy_eth:
-      "Ethereum: примерно от 0,01 до 0,05 кВт·ч на транзакцию, а сети, которые рассчитываются в нём, например Base, расходуют ещё меньше. Источник: Ethereum Foundation со ссылкой на CCRI, 2026.",
-    crypto_energy_l2:
-      "Сети, которые объединяют транзакции и рассчитываются пакетом в Ethereum, например Base, потребляют заметно меньше, чем одна транзакция в основной сети Ethereum. У нас нет первичного источника, за который мы бы поручились, поэтому конкретную цифру мы не публикуем.",
-    crypto_energy_xmr:
-      "Monero: proof-of-work, майнится на процессорах общего назначения. Мы не нашли актуальной цифры, за которую бы поручились, поэтому её не публикуем.",
-    crypto_energy_caveat:
-      "Это оценки сторонних источников, а не наши измерения, и показатели на транзакцию оспариваются. Мы не делаем экологических заявлений ни об одном способе оплаты.",
-    crypto_native_rate_label: "Обменный курс",
-    crypto_native_last_checked_label: "Последняя проверка",
-    crypto_native_rate_value: "Применённый курс: 1 {{coin}} = {{rate}}",
-    crypto_native_commit_notice:
-      "Выберите монету, чтобы зафиксировать курс. Платёж вы затем отправляете сами из своего кошелька.",
-    feature_1000_emails: "1000 писем",
-    fam_kids_tab: "Дети",
-    fam_kids_title: "Зарезервированные адреса для детей",
-    fam_kids_subtitle:
-      "Зарезервируйте адрес для ребёнка сейчас, а настройку он завершит позже со своим паролем.",
-    fam_kids_seats_used: "Использовано {{used}} из {{max}} семейных мест",
-    fam_kids_reserve_btn: "Зарезервировать адрес",
-    fam_kids_seats_full:
-      "Семейная группа заполнена. Освободите место, чтобы зарезервировать ещё один адрес.",
-    fam_kids_empty: "Зарезервированных адресов пока нет.",
-    fam_kids_username_label: "Адрес",
-    fam_kids_username_ph: "имя пользователя ребёнка",
-    fam_kids_info_title: "Зарезервированные детские адреса",
-    fam_kids_info_desc:
-      "Адрес закрепляется за вашим ребёнком и недоступен остальным. Позже ребёнок (или вы) завершает настройку с личным паролем, и создаётся настоящая учётная запись с нулевым доступом, которая автоматически входит в вашу семью.",
-    fam_kids_nickname_label: "Прозвище (необязательно)",
-    fam_kids_nickname_ph: "например, Ваня",
-    fam_kids_storage_label: "Хранилище для этого адреса",
-    fam_kids_checking: "Проверка доступности...",
-    fam_kids_available: "Доступен",
-    fam_kids_taken: "Уже занят",
-    fam_kids_reserved_taken: "Уже зарезервирован",
-    fam_kids_invalid: "Недопустимое имя пользователя",
-    fam_kids_consent_label:
-      "Подтверждаю, что являюсь родителем или законным представителем этого ребёнка и согласен на создание для него учётной записи.",
-    fam_kids_consent_required:
-      "Подтвердите родительское согласие, чтобы продолжить.",
-    fam_kids_link_hint:
-      "Любой, у кого есть ссылка, может настроить этот адрес. Делитесь ею только с ребёнком и создайте новую, если она утекла.",
-    fam_kids_create: "Зарезервировать",
-    fam_kids_creating: "Резервирование...",
-    fam_kids_cancel: "Отмена",
-    fam_kids_created: "Адрес зарезервирован · ссылка скопирована",
-    fam_kids_address_reserved: "Адрес зарезервирован",
-    fam_kids_create_failed: "Не удалось зарезервировать этот адрес",
-    fam_kids_copy_link: "Копировать ссылку для настройки",
-    fam_kids_link_copied: "Ссылка для настройки скопирована",
-    fam_kids_regenerate: "Создать новую ссылку",
-    fam_kids_regenerated: "Создана новая ссылка",
-    fam_kids_setup_now: "Настроить сейчас",
-    fam_kids_release: "Освободить",
-    fam_kids_released: "Резервирование снято",
-    fam_kids_release_confirm:
-      "Освободить этот зарезервированный адрес? Он снова станет доступен всем.",
-    fam_kids_status_reserved: "Зарезервирован",
-    fam_kids_status_claimed: "Активен",
-    fam_kids_claimed_active:
-      "Учётная запись настроена и добавлена в вашу семью",
-    fam_kids_load_failed: "Не удалось загрузить резервирования",
-    fam_kids_claim_setup_for: "Настройка {{address}}",
-    fam_kids_claim_intro:
-      "Задайте пароль, чтобы завершить настройку семейного адреса.",
-    fam_kids_claim_invalid_title: "Ссылка больше недействительна",
-    fam_kids_claim_invalid_body:
-      "Ссылка истекла, уже использована или отозвана. Попросите новую у владельца семьи.",
-    fam_kids_claim_signed_in_title: "Вы вошли в другую учётную запись",
-    fam_kids_claim_signed_in_body:
-      "Эта ссылка создаёт новую детскую учётную запись. Откройте её в приватном окне или скопируйте для устройства ребёнка.",
-    fam_kids_release_modal_title: "Освободить этот адрес?",
-    fam_kids_release_modal_body:
-      "{{address}} снова станет доступен для регистрации кем угодно. Отменить это нельзя.",
-    fam_kids_release_btn: "Освободить",
-    fam_org_event_address_reserved: "Адрес зарезервирован",
-    fam_org_event_reservation_released: "Резервирование снято",
-    fam_org_event_shared_mailbox_created: "Общий ящик создан",
-    fam_org_event_shared_mailbox_deleted: "Общий ящик удалён",
-    fam_org_event_shared_mailbox_grant_added:
-      "Доступ к общему ящику предоставлен",
-    fam_org_event_shared_mailbox_grant_revoked: "Доступ к общему ящику отозван",
-    fam_org_event_shared_mailbox_rotated: "Ключи общего ящика обновлены",
-    fam_org_event_consent_request_created: "Запрошено согласие",
-    fam_org_event_consent_declined: "В согласии отказано",
-    fam_org_event_consent_all_accepted: "Согласие получено",
-    fam_org_activity_address_reserved:
-      "{{actor}} зарезервировал(а) адрес для ребёнка",
-    fam_org_activity_reservation_released:
-      "{{actor}} освободил(а) зарезервированный адрес",
-    fam_org_activity_shared_mailbox_created: "{{actor}} создал(а) общий ящик",
-    fam_org_activity_shared_mailbox_deleted: "{{actor}} удалил(а) общий ящик",
-    fam_org_activity_shared_mailbox_grant_added:
-      "{{actor}} предоставил(а) доступ к общему ящику",
-    fam_org_activity_shared_mailbox_grant_revoked:
-      "{{actor}} отозвал(а) доступ к общему ящику",
-    fam_org_activity_shared_mailbox_rotated:
-      "{{actor}} обновил(а) ключи общего ящика",
-    fam_org_activity_group_member_added:
-      "{{actor}} добавил(а) {{target}} в группу",
-    fam_org_activity_group_member_added_generic:
-      "{{actor}} добавил(а) участника в группу",
-    fam_org_activity_group_member_removed:
-      "{{actor}} удалил(а) {{target}} из группы",
-    fam_org_activity_group_member_removed_generic:
-      "{{actor}} удалил(а) участника из группы",
-    fam_org_activity_consent_request_created: "{{actor}} запросил(а) согласие",
-    fam_org_activity_consent_declined: "{{actor}} отклонил(а) запрос согласия",
-    fam_org_activity_consent_all_accepted: "Все приняли запрос согласия",
-    color_theme_pink: "Розовый",
-    color_theme_emerald: "Изумрудный",
-    color_theme_black: "Чёрный",
-    sign_out_everywhere_success_one:
-      "Выполнен выход из {{count}} другого сеанса",
-    sign_out_everywhere_success_few:
-      "Выполнен выход из {{count}} других сеансов",
-    sign_out_everywhere_success_many:
-      "Выполнен выход из {{count}} других сеансов",
-    sign_out_everywhere_success_other:
-      "Выполнен выход из {{count}} других сеансов",
-    deleted_emails_count_one: "Удалено {{count}} письмо",
-    deleted_emails_count_few: "Удалено {{count}} письма",
-    deleted_emails_count_many: "Удалено {{count}} писем",
-    deleted_emails_count_other: "Удалено {{count}} письма",
-    external_account_count_one: "{{count}} внешний аккаунт",
-    external_account_count_few: "{{count}} внешних аккаунта",
-    external_account_count_many: "{{count}} внешних аккаунтов",
-    external_account_count_other: "{{count}} внешних аккаунта",
-    email_count_one: "{{count}} письмо",
-    email_count_few: "{{count}} письма",
-    email_count_many: "{{count}} писем",
-    email_count_other: "{{count}} письма",
-    allowed_senders_count_one: "{{count}} разрешённый отправитель",
-    allowed_senders_count_few: "{{count}} разрешённых отправителя",
-    allowed_senders_count_many: "{{count}} разрешённых отправителей",
-    allowed_senders_count_other: "{{count}} разрешённых отправителя",
-    blocked_senders_count_one: "{{count}} заблокированный отправитель",
-    blocked_senders_count_few: "{{count}} заблокированных отправителя",
-    blocked_senders_count_many: "{{count}} заблокированных отправителей",
-    blocked_senders_count_other: "{{count}} заблокированных отправителя",
-    plan_domains_count_one: "{{count}} домен",
-    plan_domains_count_few: "{{count}} домена",
-    plan_domains_count_many: "{{count}} доменов",
-    plan_domains_count_other: "{{count}} домена",
-    forwarding_rules_count_one: "{{count}} правило пересылки",
-    forwarding_rules_count_few: "{{count}} правила пересылки",
-    forwarding_rules_count_many: "{{count}} правил пересылки",
-    forwarding_rules_count_other: "{{count}} правила пересылки",
-    export_complete_errors_one:
-      "Не удалось экспортировать {{count}} сообщение.",
-    export_complete_errors_few:
-      "Не удалось экспортировать {{count}} сообщения.",
-    export_complete_errors_many:
-      "Не удалось экспортировать {{count}} сообщений.",
+    status_active: "Активен",
+    status_verifying: "Проверка",
+    status_dns_pending: "DNS ожидает",
+    status_suspended: "Заблокирован",
+    key_source_wkd: "Веб-каталог ключей",
+    key_source_keyserver: "Публичный сервер ключей",
+    key_source_autocrypt: "Autocrypt",
+    key_source_dane: "DANE",
+    key_source_cached: "Кэшировано",
+    key_source_unknown: "Неизвестно",
+    key_source_aster: "Aster Mail",
+    invoice_status_paid: "Оплачен",
+    invoice_status_failed: "Ошибка",
+    invoice_status_open: "Открыт",
+    invoice_status_pending: "Ожидание",
+    invoice_status_draft: "Черновик",
+    invoice_status_void: "Аннулирован",
+    invoice_status_uncollectible: "Безнадёжный",
+    invoice_status_refunded: "Возвращено",
+    invoice_status_reversed: "Отменено",
+    invoice_status_disputed: "Оспорено",
+    invoice_status_voided: "Аннулировано",
+    pdf: "PDF",
+    import_status_completed: "Завершён",
+    import_status_failed: "Ошибка",
+    import_status_processing: "Обработка",
+    import_status_pending: "Ожидание",
+    import_status_cancelled: "Отменён",
+    import_delete_confirm_title: "Удалить этот импорт?",
+    import_delete_confirm_description:
+      "Это удалит все письма из этого импорта. Вы сможете импортировать их снова позже. Это действие нельзя отменить.",
+    import_source_gmail: "Gmail",
+    import_source_outlook: "Outlook",
+    import_source_mbox: "MBOX",
+    import_source_pst: "PST",
+    import_source_csv: "CSV",
+    import_source_eml: "EML",
+    export: "Экспорт",
+    export_title: "Экспорт писем",
+    export_description:
+      "Скачайте почтовый ящик как стандартный MBOX-файл или папку с отдельными .EML-сообщениями.",
+    export_start_button: "Начать экспорт",
+    export_step_reauth_title: "Подтвердить пароль",
+    export_reauth_prompt: "Введите пароль аккаунта для авторизации экспорта.",
+    export_reauth_submit: "Авторизовать",
+    export_reauth_failed: "Пароль не совпал.",
+    export_step_verify_title: "Подтвердите личность",
+    export_verify_description:
+      "Подтвердите пароль своей учётной записи, прежде чем мы подготовим этот экспорт.",
+    export_verify_submit: "Подтвердить",
+    export_security_section_title: "Требуется подтверждение",
+    export_security_password_row_title: "Пароль аккаунта и 2FA",
+    export_security_password_row_body:
+      "Перед каждым экспортом вам нужно будет подтвердить пароль и код аутентификатора, если включена 2FA.",
+    export_security_vault_row_title: "Пароль хранилища шифрования",
+    export_security_vault_row_body:
+      "Локальный пароль хранилища подтверждает это устройство перед расшифровкой почты для экспорта.",
+    export_security_vault_row_help:
+      "Это пароль локального хранилища этого устройства, а не пароль вашей учётной записи. Он разблокирует ваши ключи шифрования только на этом устройстве.",
+    export_security_required_badge: "Обязательно",
+    export_security_password_required_tip:
+      "Этот шаг нельзя пропустить. При каждом экспорте нужно ввести пароль, а если включена 2FA, то и код из приложения-аутентификатора.",
+    export_security_vault_required_tip:
+      "Эту проверку нельзя пропустить. Экспорт заблокирован, пока пароль не совпадёт на этом устройстве.",
+    domain_empty_address_prefix: "you",
+    plan_features_see_other_plans: "Посмотреть функции других тарифов",
+    export_warning_title: "Внимание",
+    export_warning_body:
+      "Экспортированный файл содержит сообщения в незашифрованном виде. Любая программа, читающая файлы на этом компьютере, включая облачную синхронизацию (OneDrive, iCloud, Dropbox), может их прочитать. Сохраните в месте без синхронизации.",
+    export_warning_confirm: "Понятно, продолжить",
+    export_step_scope_title: "Что экспортировать",
+    export_scope_mail_title: "Почта",
+    export_scope_mail_body:
+      "Все ваши сообщения и вложения в стандартном формате mbox или .eml.",
+    export_scope_mail_help:
+      "MBOX объединяет все сообщения в один файл; .EML сохраняет каждое сообщение отдельно. Оба формата работают с большинством настольных почтовых клиентов.",
+    export_scope_contacts_title: "Контакты",
+    export_scope_contacts_body:
+      "Адресная книга в формате vCard 4.0 (импортируется в Apple, Google, Thunderbird и др.) плюс полный JSON.",
+    export_scope_contacts_help:
+      "vCard 4.0 является универсальным форматом контактов, который большинство приложений импортирует напрямую. Дополнительный файл JSON сохраняет поля, которые vCard не поддерживает.",
+    export_scope_settings_title: "Настройки и правила",
+    export_scope_settings_body:
+      "Псевдонимы, подписи, шаблоны, правила, чёрный и белый список, папки и другие данные аккаунта.",
+    export_scope_preset_all: "Весь аккаунт",
+    export_scope_preset_custom: "Выборочно",
+    export_scope_folders_label: "Папки",
+    export_scope_labels_label: "Метки",
+    export_scope_date_range: "Диапазон дат",
+    export_scope_date_from: "С",
+    export_scope_date_to: "По",
+    export_scope_empty_warning: "Нет сообщений, соответствующих выбору.",
+    export_step_format_title: "Выбрать формат",
+    export_format_mbox_name: "MBOX (один файл)",
+    export_format_mbox_hint:
+      "Один файл почтового ящика, открывается в Thunderbird, mutt, Apple Mail и большинстве десктопных клиентов.",
+    export_format_eml_name: "Отдельные .EML-файлы",
+    export_format_eml_hint:
+      "Один .eml-файл на сообщение в выбранной папке. Каждый файл - стандартное RFC 5322-сообщение со встроенными вложениями.",
+    export_step_destination_title: "Выбрать место",
+    export_destination_pick_file: "Выбрать место сохранения",
+    export_destination_pick_folder: "Выбрать папку",
+    export_destination_fallback_notice:
+      "Браузер не поддерживает сохранение напрямую на диск. Экспорт будет скачан как один файл по завершении.",
+    export_destination_chosen: "Сохранение: {{ location }}",
+    export_step_progress_title: "Экспорт",
+    export_progress_messages: "{{ processed }} из {{ total }} сообщений",
+    export_progress_current_folder: "Текущая папка: {{ folder }}",
+    export_progress_bytes_written: "Записано {{ bytes }}",
+    export_progress_working: "Готовим ваш экспорт.",
+    export_progress_eta: "Осталось около {{ duration }}",
+    export_cancel: "Отменить экспорт",
+    export_cancelled_partial_saved:
+      "Экспорт отменён. Частичный файл сохранён: {{ location }}.",
+    export_step_complete_title: "Экспорт завершён",
+    export_step_incomplete_title: "Экспорт не завершён",
+    export_complete_summary:
+      "Экспортировано {{ count }} из {{ total }} сообщений.",
+    export_incomplete_summary:
+      "Экспортировано {{ count }} из {{ total }} сообщений до остановки экспорта.",
+    export_progress_messages_unknown_total:
+      "Экспортировано сообщений: {{ processed }}",
+    export_complete_summary_unknown_total:
+      "Экспортировано {{ count }} сообщений.",
+    export_incomplete_summary_unknown_total:
+      "Экспортировано {{ count }} сообщений до остановки экспорта.",
+    export_incomplete_partial_saved:
+      "Ваш файл содержит сообщения, экспортированные к этому моменту.",
+    export_complete_data_only: "Ваш экспорт готов.",
+    export_complete_errors:
+      "{{ count }} сообщение(й) не удалось экспортировать.",
     export_complete_errors_other:
       "Не удалось экспортировать {{count}} сообщения.",
-    export_complete_skipped_undecryptable_one:
-      "Не удалось расшифровать {{count}} сообщение, оно не вошло в этот архив.",
-    export_complete_skipped_undecryptable_few:
-      "Не удалось расшифровать {{count}} сообщения, они не вошли в этот архив.",
-    export_complete_skipped_undecryptable_many:
-      "Не удалось расшифровать {{count}} сообщений, они не вошли в этот архив.",
+    export_complete_errors_one:
+      "Не удалось экспортировать {{count}} сообщение.",
+    export_complete_bytes: "Общий размер: {{ bytes }}",
+    export_complete_location: "Сохранено: {{ location }}",
+    export_complete_skipped_undecryptable:
+      "Не удалось расшифровать сообщений: {{ count }}. Они не вошли в этот архив.",
     export_complete_skipped_undecryptable_other:
       "Не удалось расшифровать {{count}} сообщения, они не вошли в этот архив.",
-    export_complete_skipped_attachments_one:
-      "Не удалось расшифровать {{count}} вложение, оно не вошло в этот архив.",
-    export_complete_skipped_attachments_few:
-      "Не удалось расшифровать {{count}} вложения, они не вошли в этот архив.",
-    export_complete_skipped_attachments_many:
-      "Не удалось расшифровать {{count}} вложений, они не вошли в этот архив.",
+    export_complete_skipped_undecryptable_one:
+      "Не удалось расшифровать {{count}} сообщение, оно не вошло в этот архив.",
+    export_complete_skipped_attachments:
+      "Не удалось расшифровать вложений: {{ count }}. Они не вошли в этот архив.",
     export_complete_skipped_attachments_other:
       "Не удалось расшифровать {{count}} вложения, они не вошли в этот архив.",
-    fam_consent_body_one:
-      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участнику. Изменение вступит в силу только после того, как его примут все участники.",
-    fam_consent_body_few:
-      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участникам. Изменение вступит в силу только после того, как его примут все участники.",
-    fam_consent_body_many:
-      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участникам. Изменение вступит в силу только после того, как его примут все участники.",
-    fam_consent_body_other:
-      "Это изменение затрагивает данные всех членов семьи. Запрос на согласие будет отправлен {{count}} участникам. Изменение вступит в силу только после того, как его примут все участники.",
-    purge_confirm_message_one:
-      "Будет навсегда удалено {{count}} письмо, импортированное из {{email}}. Это действие нельзя отменить.",
-    purge_confirm_message_few:
-      "Будет навсегда удалено {{count}} письма, импортированных из {{email}}. Это действие нельзя отменить.",
-    purge_confirm_message_many:
-      "Будет навсегда удалено {{count}} писем, импортированных из {{email}}. Это действие нельзя отменить.",
-    purge_confirm_message_other:
-      "Будет навсегда удалено {{count}} письма, импортированных из {{email}}. Это действие нельзя отменить.",
-    alias_export_summary_one: "{{count}} запись в {{files}}.",
-    alias_export_summary_few: "{{count}} записи в {{files}}.",
-    alias_export_summary_many: "{{count}} записей в {{files}}.",
+    export_complete_skipped_attachments_one:
+      "Не удалось расшифровать {{count}} вложение, оно не вошло в этот архив.",
+    export_complete_errors_in_mbox_hint:
+      "Журнал ошибок добавлен в конец файла почтового ящика.",
+    export_error_write_partial:
+      "Экспорт остановился раньше времени. Ваш файл содержит сообщения, экспортированные к этому моменту.",
+    export_error_write_fatal:
+      "Не удалось записать в выбранное место. Экспорт остановлен.",
+    export_error_no_vault:
+      "Ваше хранилище заблокировано. Войдите снова для экспорта.",
+    export_error_no_messages_match: "Нет сообщений, соответствующих выбору.",
+    export_rate_limited_paused:
+      "Кратковременная пауза из-за серверных ограничений.",
+    alias_tab_aliases: "Псевдонимы",
+    alias_tab_domains: "Домены",
+    alias_tab_directories: "Каталоги",
+    alias_tab_ghost: "Призрачные псевдонимы",
+    alias_tab_sending: "Отправка",
+    sending_blocks_title: "Отправка",
+    sending_blocks_description:
+      "Выберите, с каких адресов можно отправлять почту. Если отключить отправку для адреса, он продолжит получать почту.",
+    sending_blocks_search_placeholder: "Поиск адресов",
+    sending_blocks_empty: "У вас пока нет псевдонимов или адресов домена.",
+    sending_blocks_sending_allowed: "Отправка разрешена",
+    sending_blocks_toggle_label: "Разрешить отправку с {{ email }}",
+    sending_blocks_update_failed:
+      "Не удалось обновить отправку для этого адреса. Повторите попытку.",
+    sending_blocks_primary_label: "Основной адрес",
+    sending_blocks_primary_always_enabled:
+      "Отправка всегда включена для вашего основного адреса.",
+    sending_blocks_all_disabled:
+      "Отправка отключена для всех адресов, поэтому вы не можете отправлять почту. Чтобы отправлять почту, включите отправку хотя бы для одного адреса.",
+    alias_tab_preferences: "Настройки",
+    alias_search_placeholder: "Поиск псевдонимов...",
+    alias_filter_all: "Все",
+    alias_filter_enabled: "Включённые",
+    alias_filter_disabled: "Отключённые",
+    alias_bulk_edit: "Массовое редактирование",
+    alias_bulk_selected: "Выбрано: {{count}}",
+    alias_bulk_enable: "Включить",
+    alias_bulk_disable: "Отключить",
+    alias_bulk_delete: "Удалить",
+    alias_bulk_select_all: "Выбрать все",
+    alias_format_words: "Слова",
+    alias_format_uuid: "UUID",
+    alias_directory_separator: "Разделитель",
+    alias_export_csv: "Экспорт в CSV",
+    alias_export_title: "Экспорт алиасов",
+    alias_export_description:
+      "Выберите, что включить. Файл создаётся в вашем браузере и никогда не отправляется на наши серверы.",
+    alias_export_format_csv: "CSV (таблица)",
+    alias_export_format_json: "JSON",
+    alias_export_confirm_description: "Проверьте, что вы собираетесь скачать.",
+    alias_export_source_aliases: "Псевдонимы",
+    alias_export_source_domain_addresses: "Адреса собственного домена",
+    alias_export_source_directories: "Каталоги",
+    alias_export_source_ghost: "Ghost-псевдонимы",
+    alias_export_source_count: "Записей: {{count}}",
+    alias_export_source_count_one: "{{count}} запись",
+    alias_export_choose_columns: "Выбрать столбцы (выбрано: {{count}})",
+    alias_export_hide_columns: "Скрыть столбцы",
+    alias_export_format_label: "Формат файла",
+    alias_export_column_address: "Адрес",
+    alias_export_column_display_name: "Отображаемое имя",
+    alias_export_column_note: "Заметка",
+    alias_export_column_websites: "Сайты",
+    alias_export_column_enabled: "Включён",
+    alias_export_column_created_at: "Создан",
+    alias_export_column_directory: "Каталог",
+    alias_export_column_domain: "Домен",
+    alias_export_column_auto_create: "Автосоздание",
+    alias_export_column_color: "Цвет",
+    alias_export_column_expires_at: "Истекает",
+    alias_export_warning_title: "Этот файл не зашифрован",
+    alias_export_warning_body:
+      "Любой, кто его откроет, увидит все псевдонимы, заметки и сайты. Храните его в менеджере паролей или на зашифрованном диске.",
+    alias_export_summary: "{{count}} записи в {{files}}.",
     alias_export_summary_other: "{{count}} записи в {{files}}.",
+    alias_export_summary_one: "{{count}} запись в {{files}}.",
+    alias_export_download: "Скачать",
+    alias_export_incomplete:
+      "Загружено только {{loaded}} из {{total}} псевдонимов. Обновите список псевдонимов и повторите попытку, чтобы резервная копия была полной.",
+    alias_export_undecryptable:
+      "Не удалось расшифровать псевдонимов: {{count}}. Они не включены.",
+    alias_export_undecryptable_one:
+      "Не удалось расшифровать {{count}} псевдоним. Он не включён.",
+    alias_export_undecryptable_ghost:
+      "Не удалось расшифровать ghost-псевдонимов: {{count}}. Они не включены.",
+    alias_export_undecryptable_ghost_one:
+      "Не удалось расшифровать {{count}} ghost-псевдоним. Он не включён.",
+    alias_export_load_failed:
+      "Не удалось загрузить каталоги или ghost-псевдонимы.",
+    alias_export_failed: "Экспорт не выполнен. Ничего не скачано.",
+    alias_import_csv: "Импорт псевдонимов",
+    alias_import_progress: "Импорт {{current}} из {{total}}...",
+    alias_import_done: "Импортировано псевдонимов: {{count}}.",
+    alias_import_done_one: "Импортировано псевдонимов: {{count}}.",
+    alias_import_skipped: "Пропущено: {{skipped}} (неподдерживаемый домен).",
+    alias_import_title: "Импорт псевдонимов",
+    alias_import_drop_hint:
+      "Перетащите сюда CSV, текстовый список или экспорт JSON, либо выберите файл",
+    alias_import_choose_file: "Выбрать файл",
+    alias_import_preview_title: "Предпросмотр",
+    alias_import_will_import: "Будет импортировано",
+    alias_import_already_exists: "Уже существует",
+    alias_import_unsupported_domain: "Неподдерживаемый домен",
+    alias_import_skip_existing: "Пропустить существующие",
+    alias_import_update_existing: "Снова включить, если отключён",
+    alias_import_confirm: "Импортировать {{count}} псевдонимов",
+    alias_import_confirm_one: "Импортировать {{count}} псевдоним",
+    alias_import_summary_created: "Импортировано: {{count}}",
+    alias_import_summary_re_enabled: "Снова включено: {{count}}",
+    alias_import_summary_skipped: "Уже существовало: {{count}}",
+    alias_import_summary_invalid: "Недействительно: {{count}}",
+    alias_import_summary_unselected: "Не выбрано: {{count}}",
+    alias_import_summary_failed: "Не удалось: {{count}}",
+    alias_import_failed_hint:
+      "Адрес нельзя импортировать, если он уже используется, в том числе в другом аккаунте Aster Mail, если он использовался ранее или если достигнут лимит псевдонимов вашего тарифа.",
+    alias_import_error_no_aliases:
+      "В этом файле не найдено псевдонимов для импорта.",
+    alias_import_protonpass_encrypted_error:
+      "Этот экспорт Proton Pass зашифрован. Используйте «Экспорт без шифрования» в Proton Pass, затем повторите импорт.",
+    alias_import_target_domain: "Импортировать в",
+    alias_import_invalid: "Недействительно",
+    alias_import_col_address: "Адрес",
+    alias_import_col_status: "Статус",
+    alias_pref_section: "Настройки",
+    alias_pref_default_domain: "Домен по умолчанию",
+    alias_pref_default_domain_desc:
+      "Домен, используемый при создании новых псевдонимов.",
+    alias_pref_sender_format: "Формат отображения отправителя",
+    alias_pref_sender_format_desc:
+      "Как отображаются имена отправителей при пересылке почты на ваш псевдоним.",
+    alias_pref_sender_format_info:
+      "Как имя отправителя отображается в пересылаемых письмах.",
+    alias_pref_sender_via: "Имя через email",
+    alias_pref_sender_at: "Имя - email на домене",
+    alias_pref_readable_reverse: "Включать отправителя в обратные псевдонимы",
+    alias_pref_readable_reverse_desc:
+      "Новые обратные псевдонимы будут использовать адрес отправителя, чтобы вы сразу видели, кто пишет.",
+    alias_pref_readable_reverse_info:
+      "Когда включено, обратные адреса псевдонимов содержат e-mail отправителя, чтобы вы сразу видели, кто пишет.",
+    alias_pref_always_expand: "Всегда показывать детали псевдонима",
+    alias_pref_always_expand_desc:
+      "Показывать полную панель настроек псевдонима по умолчанию вместо того, чтобы скрывать её за значком шестерёнки.",
+    alias_pref_always_expand_info:
+      "Автоматически показывает полную панель настроек каждого псевдонима вместо того, чтобы прятать её за значком шестерёнки.",
+    alias_pref_unsubscribe_action: "Действие кнопки отписки",
+    alias_pref_unsubscribe_action_desc:
+      "Что происходит при нажатии кнопки отписки в пересланном письме.",
+    alias_pref_unsubscribe_action_info:
+      "Что происходит при нажатии кнопки отписки в пересланном письме.",
+    alias_pref_unsubscribe_preserve: "Использовать исходную политику",
+    alias_pref_unsubscribe_disable_alias: "Отключить псевдоним",
+    alias_pref_unsubscribe_block_contact: "Заблокировать отправителя",
+    alias_pref_disabled_response: "Ответ на заблокированную почту",
+    alias_pref_disabled_response_desc:
+      "Что видит отправитель, когда его почта молча отклоняется.",
+    alias_pref_disabled_response_info:
+      "Что видит отправитель, когда пишет на отключённый псевдоним или заблокированному контакту.",
+    alias_pref_disabled_ignore: "Молча игнорировать",
+    alias_pref_disabled_reject: "Отклонять (с возвратом)",
+    alias_pref_delete_action: "При удалении псевдонима",
+    alias_pref_delete_action_desc:
+      "Выберите, отправлять ли удалённые псевдонимы в корзину (восстановимы 30 дней) или удалять сразу.",
+    alias_pref_delete_action_info:
+      "Перемещение в корзину сохраняет удалённые псевдонимы восстановимыми 30 дней. Удаление сразу убирает их безвозвратно.",
+    alias_pref_delete_trash: "Переместить в корзину",
+    alias_pref_delete_immediate: "Удалить сразу",
+    alias_activity_title: "Активность (за последние 14 дней)",
+    alias_activity_received: "Получено: {{count}}",
+    alias_activity_forwarded: "Переслано: {{count}}",
+    alias_activity_blocked: "Заблокировано: {{count}}",
+    alias_activity_empty: "Пока нет активности",
+    alias_transfer: "Передать псевдоним",
+    alias_transfer_title: "Передача псевдонима",
+    alias_transfer_warning:
+      "После передачи у вас больше не будет доступа к этому псевдониму.",
+    alias_transfer_recipient_label: "Эл. почта получателя",
+    alias_transfer_recipient_placeholder: "user@astermail.org",
+    alias_transfer_confirm: "Передать",
+    alias_transfer_success: "Псевдоним успешно передан.",
+    low_network_mode_section_title: "Производительность",
+    low_network_mode_label: "Режим низкого трафика",
+    low_network_mode_description:
+      "Пропускает фото профиля, фавиконки, внешние изображения и предзагрузку писем. Все письма показываются обычным текстом. Полезно при медленном или лимитированном соединении.",
+    low_network_mode_active_banner: "Режим низкого трафика активен",
+    info_low_network_mode_title: "Что делает режим низкого трафика?",
+    info_low_network_mode_description:
+      "Блокирует все несущественные сетевые запросы, чтобы Aster оставался удобным при медленном или лимитированном соединении. Отключает фото профиля, логотипы отправителей, фавиконки доменов, внешние изображения в письмах, предзагрузку писем, пользовательские шрифты, предпросмотр вложений и звуки уведомлений. Все письма отображаются обычным текстом. Цепочки писем ограничены 4 сообщениями. Активируется автоматически при соединениях 2G или Save-Data. Также можно включить через ?low_bandwidth=1 в URL.",
     app_lock_attempts_remaining_one: "Осталась {{count}} попытка",
-    app_lock_attempts_remaining_few: "Осталось {{count}} попытки",
-    app_lock_attempts_remaining_many: "Осталось {{count}} попыток",
     app_lock_attempts_remaining_other: "Осталось {{count}} попытки",
-    vacation_reply_count_few: "Отправлено {{count}} ответа",
-    vacation_reply_count_many: "Отправлено {{count}} ответов",
     vacation_reply_count: "Отправлено {{count}} ответа",
     vacation_n_replies_sent_one: "Отправлен {{count}} ответ",
-    vacation_n_replies_sent_few: "Отправлено {{count}} ответа",
-    vacation_n_replies_sent_many: "Отправлено {{count}} ответов",
     vacation_n_replies_sent_other: "Отправлено {{count}} ответа",
-    dev_databases_count_few: "{{count}} базы данных",
-    dev_databases_count_many: "{{count}} баз данных",
     dev_databases_count: "{{count}} базы данных",
     fam_org_activity_events_one: "{{count}} событие",
-    fam_org_activity_events_few: "{{count}} события",
-    fam_org_activity_events_many: "{{count}} событий",
     fam_org_activity_events_other: "{{count}} события",
     family_activity_events_one: "{{count}} событие",
-    family_activity_events_few: "{{count}} события",
-    family_activity_events_many: "{{count}} событий",
     family_activity_events_other: "{{count}} события",
     fam_org_2fa_banner_one:
       "{{count}} участник не включил двухфакторную аутентификацию",
-    fam_org_2fa_banner_few:
-      "{{count}} участника не включили двухфакторную аутентификацию",
-    fam_org_2fa_banner_many:
-      "{{count}} участников не включили двухфакторную аутентификацию",
     fam_org_2fa_banner_other:
       "{{count}} участника не включили двухфакторную аутентификацию",
     family_security_warning_2fa_one:
       "{{count}} участник не включил двухфакторную аутентификацию",
-    family_security_warning_2fa_few:
-      "{{count}} участника не включили двухфакторную аутентификацию",
-    family_security_warning_2fa_many:
-      "{{count}} участников не включили двухфакторную аутентификацию",
     family_security_warning_2fa_other:
       "{{count}} участника не включили двухфакторную аутентификацию",
     fam_org_sec_session_count_one: "{{count}} активный сеанс",
-    fam_org_sec_session_count_few: "{{count}} активных сеанса",
-    fam_org_sec_session_count_many: "{{count}} активных сеансов",
     fam_org_sec_session_count_other: "{{count}} активных сеанса",
     fam_org_stat_seats_available_one: "Доступно {{count}} место",
-    fam_org_stat_seats_available_few: "Доступно {{count}} места",
-    fam_org_stat_seats_available_many: "Доступно {{count}} мест",
     fam_org_stat_seats_available_other: "Доступно {{count}} места",
     fam_org_members_count_one:
       "Занято {{used}} из {{max}} мест · доступно {{count}} место",
-    fam_org_members_count_few:
-      "Занято {{used}} из {{max}} мест · доступно {{count}} места",
-    fam_org_members_count_many:
-      "Занято {{used}} из {{max}} мест · доступно {{count}} мест",
     fam_org_members_count_other:
       "Занято {{used}} из {{max}} мест · доступно {{count}} места",
-    category_info_newsletters:
-      "Новости и списки рассылки, на которые вы подписаны.",
-    category_info_transactions:
-      "Заказы, платежи и чеки из магазинов и сервисов.",
-    category_transactions: "Покупки",
-    gmail_app_password_notice:
-      "Этот провайдер требует пароль приложения. Обычный пароль аккаунта не подойдет.",
-    gmail_sync_intro:
-      "Aster импортирует всю вашу почту, включая архивные и отправленные письма и ярлыки. Чтобы подключиться, создайте пароль приложения и вставьте его в Aster.",
-    gmail_sync_note_unavailable:
-      "Если паролей приложений нет, включите двухэтапную аутентификацию и проверьте снова. Пароли приложений недоступны для аккаунтов, которые используют только электронные ключи, аккаунтов в программе расширенной защиты и некоторых рабочих или учебных аккаунтов.",
-    gmail_sync_setup_button: "Показать шаги",
-    gmail_sync_step_2: "Создайте пароль приложения и скопируйте его.",
-    gmail_wizard_app_password_error_body:
-      "Обычный пароль аккаунта здесь не подходит. Включите двухэтапную аутентификацию, создайте пароль приложения и вставьте его выше.",
-    gmail_wizard_app_password_error_title: "Этот пароль не принят",
-    gmail_wizard_connect: "Подключить почтовый ящик",
-    gmail_wizard_step_1_body:
-      "Чтобы создавать пароли приложений, в аккаунте должна быть включена двухэтапная аутентификация. Если она уже включена, перейдите к следующему шагу.",
-    gmail_wizard_step_1_title: "Включите двухэтапную аутентификацию",
-    gmail_wizard_step_2_body:
-      "На странице «Пароли приложений» введите название, например Aster, и нажмите «Создать». Скопируйте появившийся пароль из 16 символов: он показывается только один раз.",
-    gmail_wizard_step_3_body:
-      "От настроек почты зависит, какие письма сможет импортировать Aster. На вкладке «Ярлыки» включите «Показывать в IMAP» для папок «Вся почта», «Отправленные» и всех ваших ярлыков. На вкладке «Пересылка и POP/IMAP» выберите «Не ограничивать» для размера папок и нажмите «Сохранить изменения».",
-    gmail_wizard_step_4_body:
-      "Укажите адрес аккаунта, для которого вы создали пароль приложения.",
-    gmail_wizard_step_3_labels_action: "Открыть настройки ярлыков",
-    gmail_wizard_step_3_imap_action: "Открыть настройки IMAP",
-    gmail_wizard_step_5_title: "Вставьте пароль приложения",
-    gmail_wizard_step_5_body:
-      "Вставьте пароль приложения ниже, с пробелами или без. Aster хранит его в зашифрованном виде и использует только для синхронизации этого ящика.",
-    gmail_wizard_import_note:
-      "Aster импортирует всю вашу почту, включая архивные и отправленные письма и ярлыки. Импорт больших ящиков может занять несколько дней, и все это время вы можете пользоваться Aster.",
-    gmail_wizard_title: "Подключите свой почтовый ящик",
-    not_synced_tooltip: "Этот аккаунт еще не синхронизировался.",
-    protocol_desc_imap:
-      "Синхронизирует папки и поддерживает актуальность на всех ваших устройствах.",
-    protocol_desc_pop3:
-      "Скачивает сообщения один раз и больше ничего не синхронизирует.",
-    protocol_tooltip_imap:
-      "IMAP хранит сообщения на сервере и синхронизирует каждое изменение на всех ваших устройствах.",
-    protocol_tooltip_jmap:
-      "JMAP: современный протокол синхронизации, который поддерживают немногие провайдеры.",
-    protocol_tooltip_pop3:
-      "POP3 скачивает сообщения на одно устройство и не отправляет изменения обратно.",
-    show_side_panel_description:
-      "Держите контакты и другие быстрые инструменты на панели рядом с сообщениями.",
+    feedback_support_notice:
+      "Эта форма предназначена для отзывов, идей и сообщений об ошибках. С вопросами или за помощью с аккаунтом пишите в службу поддержки по адресу {{ email }}.",
   },
   mail: {
+    param_removed_from_n_links_many: "{{param}} удалён из {{count}} ссылок",
+    param_removed_from_n_links_few: "{{param}} удалён из {{count}} ссылок",
+    more_messages_count_many: "ещё {{count}} сообщений",
+    more_messages_count_few: "ещё {{count}} сообщения",
+    more_folders_count_many: "ещё {{count}} папок",
+    more_folders_count_few: "ещё {{count}} папки",
+    select_all_in_folder_few: "Выбрать все {{ count }} беседы в {{ folder }}",
+    all_on_page_selected_few:
+      "Выбраны все {{ count }} беседы на этой странице.",
+    all_in_folder_selected_few: "Выбраны все {{ count }} беседы.",
+    total_pages_label_few: "{{count}} страницы",
+    lines_count_few: "{{count}} строки",
+    more_items_count_few: "+{{count}} ещё товара",
     image_size_prompt_title: "Уменьшить размер изображений в этом письме?",
     image_size_prompt_description:
       "Изображения меньшего размера отправляются быстрее и укладываются в ограничения других почтовых сервисов. Исходный размер сохраняет все детали.",
@@ -8841,11 +9183,6 @@ export const ru = {
     alias_direction_received: "Полученные",
     alias_direction_sent: "Отправленные",
     alias_sent_indexing: "Ранее отправленные письма ещё индексируются.",
-    bulk_archive_title_one: "Архивировать {{count}} письмо?",
-    bulk_delete_title_one: "Удалить {{count}} письмо безвозвратно?",
-    bulk_trash_title_one: "Переместить {{count}} письмо в корзину?",
-    sender_rule_confirm: "Создать правило",
-    sender_rule_name: "{{sender}} в {{category}}",
     sender_identity_rotated:
       "Идентификатор шифрования этого отправителя изменился с момента вашей последней переписки. Если вы этого не ожидали, подтвердите это с ним другим способом.",
     sender_identity_downgraded:
@@ -8857,53 +9194,6 @@ export const ru = {
     recipient_identity_untrusted:
       "Ключ шифрования для {{email}} изменился, и новый ключ невозможно подтвердить. Чтобы писать на этот адрес, подтвердите изменение с этим человеком другим способом, затем выберите «Доверять новому ключу».",
     trust_new_key: "Доверять новому ключу",
-    load_all_thread_messages: "Загрузить все сообщения",
-    move_to_category: "Переместить в категорию",
-    menu_applies_to_selection: "Применяется к {count} выбранным",
-    menu_applies_to_all: "Применяется ко всем {count} сообщениям",
-    menu_applies_to_all_one: "Применяется к {count} сообщению",
-    moved_to_category: "Перемещено в категорию",
-    drop_to_move_here: "Перетащите сюда, чтобы переместить",
-    tab_new_count: "новых",
-    tab_unread_count: "{{count}} непрочитанных",
-    tab_counting_unread: "Подсчет непрочитанных сообщений",
-    category_empty_primary_title: "Во «Входящих» пусто",
-    category_empty_primary_desc:
-      "Здесь будут отображаться ваши личные сообщения и переписки.",
-    category_empty_promotions_title: "Нет скидок",
-    category_empty_promotions_desc:
-      "Скидки, распродажи и рекламные письма появятся здесь, отдельно от остальной почты.",
-    category_empty_social_title: "Нет обновлений из соцсетей",
-    category_empty_social_desc:
-      "Здесь будут появляться сообщения из социальных сетей и сообществ.",
-    category_empty_updates_title: "Нет уведомлений",
-    category_empty_updates_desc: "Чеки, подтверждения и счета появятся здесь.",
-    category_empty_forums_title: "Нет обсуждений",
-    category_empty_forums_desc:
-      "Здесь будут появляться сообщения из рассылок и групп обсуждений.",
-    category_empty_finance_title: "Нет финансовых писем",
-    category_empty_finance_desc:
-      "Здесь будут появляться выписки, счета и уведомления от банков и финансовых сервисов.",
-    category_empty_travel_title: "Нет писем о путешествиях",
-    category_empty_travel_desc:
-      "Здесь будут появляться бронирования, маршруты и подтверждения.",
-    category_empty_shopping_title: "Нет писем о покупках",
-    category_empty_shopping_desc:
-      "Здесь будут появляться подтверждения заказов и обновления доставки.",
-    category_empty_newsletters_title: "Нет рассылок",
-    category_empty_newsletters_desc:
-      "Здесь появляются рассылки и списки рассылки, на которые вы подписаны.",
-    category_empty_transactions_title: "Нет чеков",
-    category_empty_transactions_desc:
-      "Здесь появляются заказы, платежи и чеки от магазинов и сервисов.",
-    category_empty_custom_desc:
-      "Здесь будут появляться письма, соответствующие правилам этой категории.",
-    block_sender_on_alias: "Заблокировать отправителя на псевдониме",
-    block_sender_on_alias_success: "{{sender}} заблокирован на {{alias}}",
-    block_sender_on_alias_failed:
-      "Не удалось заблокировать отправителя. Попробуйте снова.",
-    block_sender_on_alias_tooltip:
-      "Запретить этому отправителю достигать {{alias}}",
     encrypted_message_unavailable:
       "Не удалось расшифровать это письмо. Возможно, отправитель использовал устаревший ключ.",
     pgp_password_protected_title: "Сообщение защищено паролем",
@@ -8914,12 +9204,21 @@ export const ru = {
     pgp_password_decrypting: "Расшифровка...",
     pgp_password_incorrect:
       "Этот пароль не подошёл. Уточните его у отправителя и попробуйте снова.",
+    all_on_page_selected: "Выбраны все {{ count }} бесед на этой странице.",
+    all_on_page_selected_one: "Выбрана {{ count }} беседа на этой странице.",
+    select_all_in_folder: "Выбрать все {{ count }} бесед в {{ folder }}",
+    select_all_in_folder_one: "Выбрать {{ count }} беседу в {{ folder }}",
+    all_in_folder_selected: "Выбраны все {{ count }} бесед.",
+    all_in_folder_selected_one: "Выбрана {{ count }} беседа.",
     inbox: "Входящие",
     sent: "Отправленные",
     drafts: "Черновики",
     starred: "Избранные",
     archive: "Архив",
     archive_action: "Архивировать",
+    archive_conversation_count: "Архивировать переписку ({{count}} сообщений)",
+    move_conversation_to_trash_count:
+      "Переместить переписку в корзину ({{count}} сообщений)",
     spam: "Спам",
     trash: "Корзина",
     scheduled: "Запланированные",
@@ -8935,10 +9234,18 @@ export const ru = {
     all: "Все",
     reply: "Ответить",
     reply_all: "Ответить всем",
+    forward: "Переслать",
     react: "Отреагировать",
     you_reacted_with: "Вы отреагировали {{emoji}}",
     reacted_with: "{{name}} отреагировал(а) {{emoji}}",
-    forward: "Переслать",
+    reply_subject_prefix: "Re:",
+    reply_from_mismatch_title: "Ответить с другого адреса?",
+    reply_from_mismatch_message:
+      "Это письмо получено на {{ received }}, но ответ будет отправлен с {{ selected }}. Ответ с другого адреса может раскрыть его отправителю и быть отклонён.",
+    reply_from_mismatch_use_received: "Использовать адрес получения",
+    reply_from_mismatch_send_anyway: "Всё равно отправить",
+    forward_subject_prefix: "Пер:",
+    reply_quote_header: "{{ date }}, {{ name }} написал(а):",
     to: "Кому",
     cc: "Копия",
     bcc: "Скрытая копия",
@@ -8946,6 +9253,22 @@ export const ru = {
     from: "От",
     date: "Дата",
     attachments: "Вложения",
+    attachment_chips_more: "+{{count}} ещё",
+    page_of_total: "Страница {{current}} из {{total}}",
+    total_pages_label: "{{count}} страниц",
+    total_pages_label_one: "{{count}} страница",
+    loading_preview: "Загрузка предпросмотра…",
+    preview_failed:
+      "Предпросмотр не загрузился. Открытие письма его показывает.",
+    pdf_preview_failed:
+      "Этот PDF нельзя показать здесь. Чтобы открыть его, скачайте файл.",
+    pdf_password_title: "Этот PDF защищен паролем",
+    pdf_password_description:
+      "Чтобы просмотреть этот PDF, введите его пароль. Пароль остается на этом устройстве.",
+    pdf_password_label: "Пароль PDF",
+    pdf_password_incorrect: "Неверный пароль. Попробуйте еще раз.",
+    pdf_password_submit: "Открыть",
+    pdf_password_protected: "Защищен паролем",
     translation_offer: "Это сообщение на {{language}}.",
     translation_translate: "Перевести",
     translation_offer_download:
@@ -8960,7 +9283,15 @@ export const ru = {
     translation_show_translation: "Показать перевод",
     translation_showing_original: "Показано исходное сообщение.",
     translation_unavailable: "Не удалось перевести это сообщение.",
-
+    translation_unsupported: "{{language}} пока не поддерживается.",
+    translation_unsupported_info_title: "Почему это не переведено",
+    translation_unsupported_info_body:
+      "Перевод выполняется полностью на вашем устройстве, поэтому работает только с языковыми пакетами, которые поставляет Aster. Пакета для {{language}} пока нет, и на сервер ничего не отправлялось.",
+    translation_unsupported_info_body_list:
+      "Перевод выполняется полностью на вашем устройстве, поэтому работает только с языковыми пакетами, которые поставляет Aster. Пакета для {{language}} пока нет. Сейчас доступны: {{languages}}. На сервер ничего не отправлялось.",
+    translation_unavailable_info_title: "Почему это не переведено",
+    translation_unavailable_info_body:
+      "Переводчик на устройстве не смог обработать это письмо. Обычно это значит, что языковой пакет ещё загружается, письмо смешивает несколько языков или состоит в основном из имён, чисел и ссылок. На сервер ничего не отправлялось.",
     no_subject: "(Без темы)",
     no_messages: "Нет сообщений",
     unread: "Непрочитанные",
@@ -8968,6 +9299,9 @@ export const ru = {
     mark_as_unread: "Отметить как непрочитанное",
     find_emails_from: "Найти письма от {{sender}}",
     move_to: "Переместить в",
+    move_n_conversations: "Переместить {{ count }} переписок",
+    move_n_conversations_one: "Переместить {{count}} переписку",
+    move_n_conversations_other: "Переместить {{count}} переписок",
     label: "Метка",
     send: "Отправить",
     discard: "Отклонить",
@@ -8983,6 +9317,7 @@ export const ru = {
     sending_in: "Отправка через",
     press_to_undo: "для отмены",
     tap_undo_to_cancel: "Нажмите отменить для отмены",
+    view_message: "Просмотреть сообщение",
     cancel_sending: "Отменить отправку письма",
     send_immediately: "Отправить письмо немедленно",
     new_message: "Новое сообщение",
@@ -9008,6 +9343,10 @@ export const ru = {
     show_plain_text: "Показать как обычный текст",
     show_original: "Показать оригинал",
     share: "Поделиться",
+    download_file_named: "Скачать {{ filename }}",
+    to_recipients_prefix: "кому {{ recipients }}",
+    received_on_prefix: "получено на {{ address }}",
+    received_via_alias: "доставлено на псевдоним {{ address }}",
     move_to_folder: "Переместить в папку",
     apply_label: "Применить метку",
     select: "Выбрать",
@@ -9038,8 +9377,29 @@ export const ru = {
     spam_reason_auth_hard_fail: "Не удалось аутентифицировать отправителя",
     spam_reason_sender_marked_spam: "Вы отметили этого отправителя как спам",
     block_sender: "Заблокировать отправителя",
+    block_sender_spam_warning:
+      "С этого момента новые письма от этого отправителя будут попадать сразу в спам. В списке блокировки есть возможность снять блокировку позже.",
+    block_sender_confirm_message:
+      "Заблокировать {{email}}? Вы больше не будете получать от них письма.",
+    blocking: "Блокировка...",
+    block: "Заблокировать",
     unblock_sender: "Разблокировать отправителя",
     unsubscribe: "Отписаться",
+    load_all_thread_messages: "Загрузить все сообщения",
+    load_external_content: "Загрузить внешний контент",
+    image: "изображение",
+    images: "изображения",
+    tracker: "трекер",
+    trackers: "трекеры",
+    font: "шрифт",
+    fonts: "шрифты",
+    stylesheet: "таблица стилей",
+    unsubscribe_title: "Отписаться",
+    unsubscribe_confirm_message:
+      "Вы уверены, что хотите отписаться от этой рассылки?",
+    manual_unsubscribe_link: "Ссылка для ручной отписки:",
+    max_composers_warning:
+      "Одновременно можно держать открытыми до трёх окон письма. Закрытие одного даёт возможность открыть другое. Черновики сохранены.",
     edit_draft: "Редактировать черновик",
     schedule: "Запланировать",
     scheduling: "Планирование",
@@ -9058,6 +9418,9 @@ export const ru = {
     read_only: "Только прочитанные",
     with_attachments: "С вложениями",
     filter: "Фильтр",
+    sort_by: "Сортировать по",
+    newest_first: "Сначала новые",
+    oldest_first: "Сначала старые",
     views: "Виды",
     quick_actions: "Быстрые действия",
     archive_all_read_emails: "Архивировать все прочитанные письма",
@@ -9085,6 +9448,14 @@ export const ru = {
     archive_subtitle:
       "Архивируйте письма, чтобы поддерживать порядок во входящих",
     trash_subtitle: "Удалённые письма будут отображаться здесь",
+    trash_auto_delete_notice:
+      "Элементы в корзине будут автоматически удалены через {{ days }} дней.",
+    spam_auto_delete_notice:
+      "Элементы в спаме будут автоматически удалены через {{ days }} дней.",
+    trash_auto_delete_notice_family:
+      "Элементы в корзине будут автоматически удалены через {{ days }} дней (задано администратором семьи).",
+    spam_auto_delete_notice_family:
+      "Элементы в папке «Спам» будут автоматически удалены через {{ days }} дней (задано администратором семьи).",
     compose_email: "Написать письмо",
     one_hour_option: "1 час",
     twenty_four_hours_option: "24 часа",
@@ -9101,16 +9472,37 @@ export const ru = {
     empty_spam_button: "Очистить спам",
     archived_label: "Архивировано",
     write_reply: "Напишите ваш ответ...",
-    trash_messages_confirmation:
-      "Выбранные письма перемещаются в папку «Корзина», и вы можете восстановить их оттуда.",
     delete_messages_title: "Удалить сообщения",
+    bulk_trash_title: "Переместить в корзину писем: {{count}}?",
+    bulk_trash_title_one: "Переместить {{count}} письмо в корзину?",
+    bulk_trash_title_other: "Переместить в корзину писем: {{count}}?",
+    bulk_delete_title: "Удалить безвозвратно писем: {{count}}?",
+    bulk_delete_title_one: "Удалить {{count}} письмо безвозвратно?",
+    bulk_delete_title_other: "Удалить безвозвратно писем: {{count}}?",
+    bulk_archive_title: "Архивировать писем: {{count}}?",
+    bulk_archive_title_one: "Архивировать {{count}} письмо?",
+    bulk_archive_title_other: "Архивировать писем: {{count}}?",
+    bulk_spam_title: "Пожаловаться на спам, писем: {{count}}?",
+    bulk_spam_title_one: "Пожаловаться на спам в {{count}} письме?",
+    bulk_spam_title_other: "Пожаловаться на спам, писем: {{count}}?",
     delete_messages_confirmation:
       "Выбранные сообщения будут удалены окончательно, и отменить это нельзя.",
+    trash_messages_confirmation:
+      "Выбранные письма перемещаются в папку «Корзина», и вы можете восстановить их оттуда.",
+    confirm_bulk_action_title: "Подтвердите массовое действие",
+    confirm_bulk_action_scope_description:
+      "Это затронет все письма в {{scope}}: {{count}}.",
     confirm_bulk_action_scope_description_one:
       "Это затронет {{count}} письмо в {{scope}}.",
+    confirm_bulk_action_scope_description_other:
+      "Это затронет все письма в {{scope}}: {{count}}.",
+    confirm_bulk_action_count_description:
+      "Это затронет все письма: {{count}}.",
     confirm_bulk_action_count_description_one: "Это затронет {{count}} письмо.",
+    confirm_bulk_action_count_description_other:
+      "Это затронет все письма: {{count}}.",
     remove_from_folder: "Убрать из папки",
-    confirm_bulk_action_title: "Подтвердите массовое действие",
+    remove_label: "Убрать ярлык",
     bulk_action_index_not_ready:
       "Эта вкладка ещё индексируется. Повторите попытку через мгновение.",
     bulk_action_index_building:
@@ -9119,8 +9511,6 @@ export const ru = {
       "В этой вкладке слишком много переписок, чтобы обновить их сразу. Выберите переписки и попробуйте снова.",
     archive_messages_confirmation:
       "Вы уверены, что хотите архивировать выбранные сообщения?",
-    spam_email_sender_message:
-      "Это письмо перемещается в папку «Спам» вместе с другими письмами этого отправителя в текущем представлении. Новые письма от этого отправителя тоже будут попадать в «Спам».",
     mark_spam_title: "Отметить как спам?",
     mark_spam_confirmation:
       "Вы уверены, что хотите отметить выбранные сообщения как спам?",
@@ -9161,12 +9551,18 @@ export const ru = {
     compose_total_size: "Общий размер",
     display_text_placeholder: "Отображаемый текст",
     url_placeholder: "https://example.com",
+    insert_link_title: "Вставить ссылку",
+    add_link_to_selection: "Добавить ссылку к «{{text}}»",
+    url_label: "URL",
+    link_text_optional: "Текст ссылки (необязательно)",
     schedule_send: "Запланировать отправку",
     insert_template: "Вставить шаблон",
     insert_signature: "Вставить подпись",
     no_signature: "Без подписи",
     self_destruct: "Самоуничтожение",
     self_destruct_after: "Самоуничтожение через",
+    self_destruct_tooltip:
+      "Это письмо будет безвозвратно удалено после истечения таймера",
     search_history: "История поиска",
     search_error: "Попробуйте снова.",
     delete_draft_confirmation:
@@ -9196,9 +9592,14 @@ export const ru = {
     empty_spam_title: "Нет спама",
     empty_spam_subtitle: "Подозрительные письма будут перехвачены здесь",
     empty_trash_title: "Корзина пуста",
+    empty_snoozed_title: "Ничего не отложено",
+    empty_snoozed_subtitle: "Отложенные письма появятся здесь",
     empty_folder_title: "Эта папка пуста",
     empty_folder_subtitle: "Перемещайте сюда письма для их организации",
     empty_tag_title: "Нет писем с этой меткой",
+    empty_folder_named_title: "Папка «{{name}}» пуста",
+    empty_tag_named_title: "Нет писем с меткой «{{name}}»",
+    empty_alias_named_title: "Нет писем для {{name}}",
     empty_default_subtitle: "Здесь пока ничего нет",
     add_label: "Добавить метку",
     later_today_snooze: "Позже сегодня (4 часа)",
@@ -9209,6 +9610,52 @@ export const ru = {
     pick_date_time: "Выбрать дату и время",
     restore: "Восстановить",
     move_to_inbox: "Переместить во входящие",
+    menu_applies_to_selection: "Применяется к {count} выбранным",
+    menu_applies_to_all: "Применяется ко всем {count} сообщениям",
+    menu_applies_to_all_one: "Применяется к {count} сообщению",
+    move_to_category: "Переместить в категорию",
+    moved_to_category: "Перемещено в категорию",
+    sender_rule_offer:
+      "Вы часто переносите сообщения от {{sender}} в {{category}}. Делать это автоматически?",
+    sender_rule_confirm: "Создать правило",
+    sender_rule_created:
+      "Новые сообщения от этого отправителя теперь попадают в {{category}}.",
+    sender_rule_name: "{{sender}} в {{category}}",
+    drop_to_move_here: "Перетащите сюда, чтобы переместить",
+    tab_new_count: "новых",
+    tab_unread_count: "{{count}} непрочитанных",
+    tab_counting_unread: "Подсчет непрочитанных сообщений",
+    category_empty_primary_title: "Во «Входящих» пусто",
+    category_empty_primary_desc:
+      "Здесь будут отображаться ваши личные сообщения и переписки.",
+    category_empty_promotions_title: "Нет скидок",
+    category_empty_promotions_desc:
+      "Скидки, распродажи и рекламные письма появятся здесь, отдельно от остальной почты.",
+    category_empty_social_title: "Нет обновлений из соцсетей",
+    category_empty_social_desc:
+      "Здесь будут появляться сообщения из социальных сетей и сообществ.",
+    category_empty_updates_title: "Нет уведомлений",
+    category_empty_updates_desc: "Чеки, подтверждения и счета появятся здесь.",
+    category_empty_forums_title: "Нет обсуждений",
+    category_empty_forums_desc:
+      "Здесь будут появляться сообщения из рассылок и групп обсуждений.",
+    category_empty_finance_title: "Нет финансовых писем",
+    category_empty_finance_desc:
+      "Здесь будут появляться выписки, счета и уведомления от банков и финансовых сервисов.",
+    category_empty_travel_title: "Нет писем о путешествиях",
+    category_empty_travel_desc:
+      "Здесь будут появляться бронирования, маршруты и подтверждения.",
+    category_empty_shopping_title: "Нет писем о покупках",
+    category_empty_shopping_desc:
+      "Здесь будут появляться подтверждения заказов и обновления доставки.",
+    category_empty_newsletters_title: "Нет рассылок",
+    category_empty_newsletters_desc:
+      "Здесь появляются рассылки и списки рассылки, на которые вы подписаны.",
+    category_empty_transactions_title: "Нет чеков",
+    category_empty_transactions_desc:
+      "Здесь появляются заказы, платежи и чеки от магазинов и сервисов.",
+    category_empty_custom_desc:
+      "Здесь будут появляться письма, соответствующие правилам этой категории.",
     report_spam: "Пожаловаться на спам",
     clear_selection: "Снять выделение",
     archive_email_question: "Архивировать письмо?",
@@ -9216,6 +9663,7 @@ export const ru = {
     archive_email_message: "Это письмо будет перемещено в папку «Архив».",
     trash_email_message: "Это письмо будет перемещено в папку «Корзина».",
     toggle_filters: "Переключить фильтры",
+    advanced_search: "Расширенный",
     save_search: "Сохранить этот поиск",
     clear_search_data: "Очистить данные поиска",
     cancel_scheduled_email: "Отменить запланированное письмо",
@@ -9289,7 +9737,6 @@ export const ru = {
     starred_emails_search: "Избранные письма",
     in_sent_folder: "В папке «Отправленные»",
     after_date_search: "После даты",
-    search_exact_match: "Точное совпадение",
     from_today_search: "За сегодня",
     exclude_sender: "Исключить отправителя",
     please_enter_name: "Введите имя",
@@ -9309,14 +9756,128 @@ export const ru = {
     search_in: "Искать в",
     from_date: "С даты",
     to_date: "По дату",
+    search_scope_label: "Поиск",
+    search_scope_all: "Вся почта",
+    search_from_placeholder: "имя@пример.com",
+    search_to_placeholder: "имя@пример.com",
+    search_has_words: "Содержит слова",
+    search_section_message: "Письмо",
+    search_section_filters: "Фильтры",
+    search_does_not_have: "Не содержит",
+    search_size_label: "Размер",
+    search_size_op: "Сравнение размера",
+    search_size_unit: "Единица размера",
+    search_size_greater: "больше",
+    search_size_less: "меньше",
+    search_date_within: "Дата в пределах",
+    search_within_any: "За всё время",
+    search_within_1_day: "1 день",
+    search_within_3_days: "3 дня",
+    search_within_1_week: "1 неделя",
+    search_within_2_weeks: "2 недели",
+    search_within_1_month: "1 месяц",
+    search_within_3_months: "3 месяца",
+    search_within_6_months: "6 месяцев",
+    search_within_1_year: "1 год",
+    search_message_content: "Поиск в содержимом",
+    create_filter: "Создать фильтр",
+    search_placeholder_hint: "Поиск по письмам, контактам и папкам",
     no_results_found: "Результаты не найдены",
+    try_adjusting_filters: "Попробуйте изменить фильтры или поиск",
+    no_emails_match_query: "По запросу «{{query}}» ничего не найдено",
+    showing_results_for: "Результаты по запросу «{{corrected}}»",
+    search_instead_for: "Искать «{{original}}» вместо этого",
+    more_folders_count: "+{{count}} папок",
+    more_folders_count_one: "ещё {{count}} папка",
+    more_folders_count_other: "ещё {{count}} папки",
+    more_messages_count: "ещё {{count}} сообщений",
+    more_messages_count_one: "ещё {{count}} сообщение",
+    more_messages_count_other: "ещё {{count}} сообщения",
+    reply_to_name: "Ответ для {{name}}",
+    reply_all_to_name: "Ответ для {{name}} и всех",
+    forward_message_heading: "Переслать сообщение",
+    folder_item_count: "{{count}} элементов",
+    folder_item_count_singular: "{{count}} элемент",
     view_all_results: "Просмотреть все результаты для “{{query}}”",
     folders: "Папки",
     showing_results: "Показано {{shown}} из {{total}} результатов",
     indexing: "Индексирование",
+    indexing_messages: "Индексирование сообщений...",
+    message_download_status: "Статус загрузки сообщений: {{done}} из {{total}}",
+    message_download_count: "Загружено сообщений: {{done}}",
+    estimated_time_remaining: "Осталось примерно: {{duration}}",
+    download_paused: "Загрузка приостановлена",
+    pause_download_action: "Приостановить",
+    resume_download_action: "Возобновить",
+    searching_message_content: "Искать в содержимом писем",
+    search_taking_too_long: "Поиск занимает слишком много времени",
+    search_refine_terms:
+      "Попробуйте уточнить поиск, используя более конкретные слова.",
+    refine_your_search_action: "Уточнить запрос",
+    turn_off_indexing_action: "Отключить индексирование",
+    search_message_content_help: "О поиске в содержимом",
+    search_message_content_help_body:
+      "Ваши сообщения зашифрованы, поэтому их нужно скачать и проиндексировать на этом устройстве. Это может занять значительное место. Индекс никогда не покидает устройство и удаляется при выходе.",
     active_filters: "Активные фильтры:",
     quick_filters: "Быстрые фильтры:",
     larger_than_search: "Больше 5 МБ",
+    op_search_by_sender: "Поиск по отправителю",
+    op_search_by_recipient: "Поиск по получателю",
+    op_search_in_subject: "Поиск по теме",
+    op_has_attachments: "Есть вложения",
+    op_has_pdf: "Есть PDF-вложения",
+    op_has_image: "Есть изображения",
+    op_has_document: "Есть документы",
+    op_has_spreadsheet: "Есть таблицы",
+    op_has_video: "Есть видео",
+    op_has_audio: "Есть аудио-вложения",
+    op_has_archive: "Есть архивные вложения",
+    op_unread_emails: "Непрочитанные письма",
+    op_starred_emails: "Отмеченные письма",
+    op_read_emails: "Прочитанные письма",
+    op_in_inbox: "Во входящих",
+    op_in_sent: "В отправленных",
+    op_in_trash: "В корзине",
+    op_in_drafts: "В черновиках",
+    chip_any_time: "Любое время",
+    chip_older_than_week: "Старше недели",
+    chip_older_than_month: "Старше месяца",
+    chip_older_than_six_months: "Старше 6 месяцев",
+    chip_older_than_year: "Старше года",
+    chip_custom_range: "Свой диапазон",
+    chip_has_attachment: "С вложением",
+    chip_attachment_image: "Изображение",
+    chip_attachment_document: "Документ",
+    chip_attachment_pdf: "PDF",
+    chip_attachment_video: "Видео",
+    chip_is_unread: "Непрочитанные",
+    chip_name_or_email: "Имя или адрес",
+    chip_no_people: "Нет подходящих контактов",
+    chip_advanced_search: "Расширенный поиск",
+    spam_trash_hidden_notice:
+      "Некоторые письма в спаме и корзине соответствуют запросу.",
+    search_index_incomplete:
+      "Не удалось прочитать часть поискового индекса на этом устройстве, поэтому в результатах могут отсутствовать некоторые письма.",
+    view_spam_trash_messages: "Показать письма",
+    search_scope_anywhere: "Почта, спам и корзина",
+    op_in_anywhere: "Везде, включая спам и корзину",
+    op_before_date: "До даты (ГГГГ-ММ-ДД)",
+    op_after_date: "После даты (ГГГГ-ММ-ДД)",
+    op_from_today: "За сегодня",
+    op_from_yesterday: "За вчера",
+    op_from_this_week: "За эту неделю",
+    op_from_last_week: "За прошлую неделю",
+    op_from_this_month: "За этот месяц",
+    op_from_last_month: "За прошлый месяц",
+    op_larger_than: "Больше (напр., 5mb)",
+    op_smaller_than: "Меньше (напр., 1mb)",
+    op_size_range: "Диапазон размера (напр., 1mb-10mb)",
+    op_search_filename: "Поиск по имени вложения",
+    op_search_by_label: "Поиск по метке",
+    op_search_by_folder: "Поиск по папке",
+    op_search_by_message_id: "Поиск по ID сообщения",
+    op_exclude_sender: "Исключить отправителя",
+    op_without_attachments: "Без вложений",
     navigate: "Навигация",
     load_more_results: "Загрузить больше результатов (осталось {{remaining}})",
     contacts: "Контакты",
@@ -9324,6 +9885,8 @@ export const ru = {
     scheduled_send_failed:
       "Не удалось отправить это сообщение. Выберите новое время отправки, чтобы повторить попытку.",
     spam_email_message: "Это письмо будет перемещено в папку «Спам».",
+    spam_email_sender_message:
+      "Это письмо перемещается в папку «Спам» вместе с другими письмами этого отправителя в текущем представлении. Новые письма от этого отправителя тоже будут попадать в «Спам».",
     delete_permanently_question: "Удалить навсегда?",
     empty_spam_folder_question: "Очистить папку «Спам»?",
     empty_spam_description:
@@ -9374,13 +9937,13 @@ export const ru = {
       "Отписка не завершилась. Ссылка в письме ведёт на сайт отправителя для отписки вручную.",
     unsubscribe_manual_required:
       "Этот отправитель не поддерживает автоматическую отписку. Ссылка в письме даёт возможность сделать это вручную.",
+    open_unsubscribe_page: "Открыть страницу отписки",
     stop_receiving_from: "Прекратить получение писем от",
     send_email: "Отправить письмо",
     order_number: "Заказ №{{id}}",
     items: "Товары",
     more_items_count: "+{{count}} ещё товаров",
     more_items_count_one: "+{{count}} ещё товар",
-    more_items_count_few: "+{{count}} ещё товара",
     card_ending_in: "Карта, заканчивающаяся на {{last_four}}",
     purchase_extraction_privacy:
       "Извлечено локально из вашего письма, и ничего не отправляется на наши серверы.",
@@ -9403,17 +9966,28 @@ export const ru = {
     shipment_update: "Обновление доставки",
     track_package: "Отследить посылку",
     external_content_blocked: "Внешнее содержимое заблокировано ({{message}})",
+    tracking_protection: "Защита от слежки",
+    spy_pixels_blocked: "Шпионские пиксели заблокированы",
+    links_cleaned: "Ссылки очищены",
+    email_is_clean:
+      "Это письмо выглядит чистым - элементы отслеживания не обнаружены.",
+    param_removed_from_n_links: "{{param}} удалён из {{count}} ссылки(ок)",
+    param_removed_from_n_links_other: "{{param}} удалён из {{count}} ссылок",
+    param_removed_from_n_links_one: "{{param}} удалён из {{count}} ссылки",
+    n_blocked: "{{count}} заблокировано",
     message_deleted: "Это сообщение было удалено",
     unknown_recipient: "(неизвестный получатель)",
     lines_count: "{{count}} строк",
     lines_count_one: "{{count}} строка",
-    lines_count_few: "{{count}} строки",
     message_label: "сообщение",
     messages_label: "сообщений",
     star: "Звёздочка",
     unstar: "Снять звёздочку",
     mark_unread: "Непрочитанное",
     mark_read: "Прочитанное",
+    official_sender: "Официальный адрес Aster",
+    official_sender_desc:
+      "Это сообщение отправлено с официального адреса Aster. Aster никогда не запрашивает пароль или фразу восстановления по электронной почте.",
     verified_sender: "Проверенный отправитель",
     verified_sender_desc:
       "Отправитель этого письма подтвердил, что владеет доменом {{domain}}.",
@@ -9480,6 +10054,23 @@ export const ru = {
     headers_raw: "Исходный",
     headers_view_label: "Вид заголовков",
     copy_message_id: "Копировать ID сообщения",
+    message_details: "Детали сообщения",
+    message_headers: "Заголовки сообщения",
+    message_id_label: "ID сообщения:",
+    size_label: "Размер:",
+    encryption_label: "Шифрование:",
+    format_label: "Формат:",
+    format_html: "HTML",
+    format_plain_text: "Обычный текст",
+    format_html_and_plain_text: "HTML и обычный текст",
+    location_label: "Место:",
+    zero_access_encrypted: "Сквозное шифрование",
+    download_headers: "Скачать",
+    copy_headers: "Копировать",
+    headers_copied: "Заголовки скопированы",
+    no_raw_headers: "Исходные заголовки для этого сообщения недоступны.",
+    show_headers: "Показать полные заголовки",
+    hide_headers: "Скрыть заголовки",
     hide_source: "Скрыть исходный код",
     view_dark_mode: "Просмотр в тёмном режиме",
     exit_dark_mode: "Выйти из тёмного режима",
@@ -9489,329 +10080,112 @@ export const ru = {
     scheduled_label: "Запланировано",
     trashed_label: "В корзине",
     spam_label: "Спам",
-    attachment_chips_more: "+{{count}} ещё",
-    page_of_total: "Страница {{current}} из {{total}}",
-    total_pages_label: "{{count}} страниц",
-    total_pages_label_one: "{{count}} страница",
-    total_pages_label_few: "{{count}} страницы",
-    loading_preview: "Загрузка предпросмотра…",
-    preview_failed:
-      "Предпросмотр не загрузился. Открытие письма его показывает.",
-    pdf_preview_failed:
-      "Этот PDF нельзя показать здесь. Чтобы открыть его, скачайте файл.",
-    pdf_password_title: "Этот PDF защищен паролем",
-    pdf_password_description:
-      "Чтобы просмотреть этот PDF, введите его пароль. Пароль остается на этом устройстве.",
-    pdf_password_label: "Пароль PDF",
-    pdf_password_incorrect: "Неверный пароль. Попробуйте еще раз.",
-    pdf_password_submit: "Открыть",
-    pdf_password_protected: "Защищен паролем",
-    move_n_conversations: "Переместить {{ count }} переписок",
-    move_n_conversations_one: "Переместить {{count}} переписку",
-    move_n_conversations_other: "Переместить {{count}} переписок",
-    view_message: "Просмотреть сообщение",
-    blocking: "Блокировка...",
-    block: "Заблокировать",
-    unsubscribe_title: "Отписаться",
-    manual_unsubscribe_link: "Ссылка для ручной отписки:",
-    empty_snoozed_title: "Ничего не отложено",
-    empty_snoozed_subtitle: "Отложенные письма появятся здесь",
-    block_sender_spam_warning:
-      "С этого момента новые письма от этого отправителя будут попадать сразу в спам. В списке блокировки есть возможность снять блокировку позже.",
-    block_sender_confirm_message:
-      "Заблокировать {{email}}? Вы больше не будете получать от них письма.",
-    unsubscribe_confirm_message:
-      "Вы уверены, что хотите отписаться от этой рассылки?",
-    max_composers_warning:
-      "Одновременно можно держать открытыми до трёх окон письма. Закрытие одного даёт возможность открыть другое. Черновики сохранены.",
-    self_destruct_tooltip:
-      "Это письмо будет безвозвратно удалено после истечения таймера",
-    add_link_to_selection: "Добавить ссылку к «{{text}}»",
-    advanced_search: "Расширенный",
-    all_in_folder_selected: "Выбраны все {{ count }} бесед.",
-    all_in_folder_selected_one: "Выбрана {{ count }} беседа.",
-    all_in_folder_selected_few: "Выбраны все {{ count }} беседы.",
-    all_on_page_selected: "Выбраны все {{ count }} бесед на этой странице.",
-    all_on_page_selected_one: "Выбрана {{ count }} беседа на этой странице.",
-    all_on_page_selected_few:
-      "Выбраны все {{ count }} беседы на этой странице.",
+    show_trimmed_content: "Показать скрытое содержимое",
+    search_exact_match: "Точное совпадение",
+    bounced: "Отклонено",
+    delivered: "Доставлено",
+    n_messages: "{{ count }} сообщений",
     attachment_singular: "Вложение",
     load_attachments: "Загрузить вложения",
-    bounced: "Отклонено",
-    copy_headers: "Копировать",
-    create_filter: "Создать фильтр",
-    delivered: "Доставлено",
-    download_file_named: "Скачать {{ filename }}",
-    download_headers: "Скачать",
-    email_is_clean:
-      "Это письмо выглядит чистым - элементы отслеживания не обнаружены.",
-    encryption_label: "Шифрование:",
-    format_label: "Формат:",
-    format_html: "HTML",
-    format_plain_text: "Обычный текст",
-    format_html_and_plain_text: "HTML и обычный текст",
-    filter_after: "После: {{ value }}",
-    filter_before: "До: {{ value }}",
-    filter_date: "Дата: {{ value }}",
-    filter_filename: "Имя файла: {{ value }}",
-    filter_folder: "Папка: {{ value }}",
-    filter_from: "От: {{ value }}",
-    filter_has_type: "Есть {{ type }}",
-    filter_id: "ID: {{ value }}",
-    filter_in: "В: {{ value }}",
-    filter_label: "Метка: {{ value }}",
-    filter_larger: "Больше: {{ value }}",
-    filter_no_attachments: "Нет вложений",
-    filter_no_type: "Нет {{ type }}",
-    filter_not_prefix: "Не ",
-    filter_not_starred: "Без отметки",
-    filter_read: "Прочитанные",
-    filter_size: "Размер: {{ value }}",
-    filter_smaller: "Меньше: {{ value }}",
-    filter_subject: "Тема: {{ value }}",
-    filter_to: "Кому: {{ value }}",
-    filter_contact: "Контакт: {{ value }}",
-    filter_type_archive: "Архив",
-    filter_type_audio: "Аудио",
-    filter_type_document: "Документ",
-    filter_type_image: "Изображение",
-    filter_type_pdf: "PDF",
-    filter_type_spreadsheet: "Таблица",
-    filter_type_video: "Видео",
-    folder_item_count: "{{count}} элементов",
-    folder_item_count_singular: "{{count}} элемент",
-    font: "шрифт",
-    fonts: "шрифты",
-    forward_subject_prefix: "Пер:",
     forwarded_count: "{{ count }} переслано",
     forwarded_count_k: "{{ count }}k переслано",
-    headers_copied: "Заголовки скопированы",
-    hide_headers: "Скрыть заголовки",
-    image: "изображение",
-    images: "изображения",
-    indexing_messages: "Индексирование сообщений...",
-    message_download_status: "Статус загрузки сообщений: {{done}} из {{total}}",
-    message_download_count: "Загружено сообщений: {{done}}",
-    estimated_time_remaining: "Осталось примерно: {{duration}}",
-    download_paused: "Загрузка приостановлена",
-    pause_download_action: "Приостановить",
-    resume_download_action: "Возобновить",
-    insert_link_title: "Вставить ссылку",
     last_forwarded: "Последний раз: {{ date }}",
-    link_text_optional: "Текст ссылки (необязательно)",
-    links_cleaned: "Ссылки очищены",
-    load_external_content: "Загрузить внешний контент",
-    location_label: "Место:",
-    message_details: "Детали сообщения",
-    message_headers: "Заголовки сообщения",
-    message_id_label: "ID сообщения:",
-    more_folders_count: "+{{count}} папок",
-    n_blocked: "{{count}} заблокировано",
-    n_messages: "{{ count }} сообщений",
-    no_emails_match_query: "По запросу «{{query}}» ничего не найдено",
-    showing_results_for: "Результаты по запросу «{{corrected}}»",
-    search_instead_for: "Искать «{{original}}» вместо этого",
-    no_raw_headers: "Исходные заголовки для этого сообщения недоступны.",
-    notification_mention: "{{ sender }} упомянул вас",
     notification_new_email: "Новое письмо от {{ sender }}",
     notification_reply: "{{ sender }} ответил",
-    op_after_date: "После даты (ГГГГ-ММ-ДД)",
-    op_before_date: "До даты (ГГГГ-ММ-ДД)",
-    op_exclude_sender: "Исключить отправителя",
-    op_from_last_month: "За прошлый месяц",
-    op_from_last_week: "За прошлую неделю",
-    op_from_this_month: "За этот месяц",
-    op_from_this_week: "За эту неделю",
-    op_from_today: "За сегодня",
-    op_from_yesterday: "За вчера",
-    op_has_archive: "Есть архивные вложения",
-    op_has_attachments: "Есть вложения",
-    op_has_audio: "Есть аудио-вложения",
-    op_has_document: "Есть документы",
-    op_has_image: "Есть изображения",
-    op_has_pdf: "Есть PDF-вложения",
-    op_has_spreadsheet: "Есть таблицы",
-    op_has_video: "Есть видео",
-    op_in_drafts: "В черновиках",
-    chip_any_time: "Любое время",
-    chip_older_than_week: "Старше недели",
-    chip_older_than_month: "Старше месяца",
-    chip_older_than_six_months: "Старше 6 месяцев",
-    chip_older_than_year: "Старше года",
-    chip_custom_range: "Свой диапазон",
-    chip_has_attachment: "С вложением",
-    chip_attachment_image: "Изображение",
-    chip_attachment_document: "Документ",
-    chip_attachment_pdf: "PDF",
-    chip_attachment_video: "Видео",
-    chip_is_unread: "Непрочитанные",
-    chip_name_or_email: "Имя или адрес",
-    chip_no_people: "Нет подходящих контактов",
-    chip_advanced_search: "Расширенный поиск",
-    spam_trash_hidden_notice:
-      "Некоторые письма в спаме и корзине соответствуют запросу.",
-    search_index_incomplete:
-      "Не удалось прочитать часть поискового индекса на этом устройстве, поэтому в результатах могут отсутствовать некоторые письма.",
-    view_spam_trash_messages: "Показать письма",
-    search_scope_anywhere: "Почта, спам и корзина",
-    op_in_anywhere: "Везде, включая спам и корзину",
-    op_in_inbox: "Во входящих",
-    op_in_sent: "В отправленных",
-    op_in_trash: "В корзине",
-    op_larger_than: "Больше (напр., 5mb)",
-    op_read_emails: "Прочитанные письма",
-    op_search_by_folder: "Поиск по папке",
-    op_search_by_label: "Поиск по метке",
-    op_search_by_message_id: "Поиск по ID сообщения",
-    op_search_by_recipient: "Поиск по получателю",
-    op_search_by_sender: "Поиск по отправителю",
-    op_search_filename: "Поиск по имени вложения",
-    op_search_in_subject: "Поиск по теме",
-    op_size_range: "Диапазон размера (напр., 1mb-10mb)",
-    op_smaller_than: "Меньше (напр., 1mb)",
-    op_starred_emails: "Отмеченные письма",
-    op_unread_emails: "Непрочитанные письма",
-    op_without_attachments: "Без вложений",
-    open_unsubscribe_page: "Открыть страницу отписки",
-    param_removed_from_n_links: "{{param}} удалён из {{count}} ссылки(ок)",
-    reply_quote_header: "{{ date }}, {{ name }} написал(а):",
-    reply_subject_prefix: "Re:",
-    reply_from_mismatch_title: "Ответить с другого адреса?",
-    reply_from_mismatch_message:
-      "Это письмо получено на {{ received }}, но ответ будет отправлен с {{ selected }}. Ответ с другого адреса может раскрыть его отправителю и быть отклонён.",
-    reply_from_mismatch_use_received: "Использовать адрес получения",
-    reply_from_mismatch_send_anyway: "Всё равно отправить",
-    search_date_within: "Дата в пределах",
-    search_does_not_have: "Не содержит",
-    search_from_placeholder: "имя@пример.com",
-    search_has_words: "Содержит слова",
-    search_section_message: "Письмо",
-    search_section_filters: "Фильтры",
-    search_message_content: "Поиск в содержимом",
-    search_message_content_help: "О поиске в содержимом",
-    search_message_content_help_body:
-      "Ваши сообщения зашифрованы, поэтому их нужно скачать и проиндексировать на этом устройстве. Это может занять значительное место. Индекс никогда не покидает устройство и удаляется при выходе.",
-    search_placeholder_hint: "Поиск по письмам, контактам и папкам",
-    search_scope_all: "Вся почта",
-    search_scope_label: "Поиск",
-    search_size_greater: "больше",
-    search_size_label: "Размер",
-    search_size_less: "меньше",
-    search_size_op: "Сравнение размера",
-    search_size_unit: "Единица размера",
-    search_to_placeholder: "имя@пример.com",
-    search_within_1_day: "1 день",
-    search_within_1_month: "1 месяц",
-    search_within_1_week: "1 неделя",
-    search_within_1_year: "1 год",
-    search_within_2_weeks: "2 недели",
-    search_within_3_days: "3 дня",
-    search_within_3_months: "3 месяца",
-    search_within_6_months: "6 месяцев",
-    search_within_any: "За всё время",
-    searching_message_content: "Искать в содержимом писем",
-    search_taking_too_long: "Поиск занимает слишком много времени",
-    search_refine_terms:
-      "Попробуйте уточнить поиск, используя более конкретные слова.",
-    refine_your_search_action: "Уточнить запрос",
-    turn_off_indexing_action: "Отключить индексирование",
-    select_all_in_folder: "Выбрать все {{ count }} бесед в {{ folder }}",
-    select_all_in_folder_one: "Выбрать {{ count }} беседу в {{ folder }}",
-    select_all_in_folder_few: "Выбрать все {{ count }} беседы в {{ folder }}",
-    show_headers: "Показать полные заголовки",
-    show_trimmed_content: "Показать скрытое содержимое",
-    size_label: "Размер:",
-    spam_auto_delete_notice:
-      "Элементы в спаме будут автоматически удалены через {{ days }} дней.",
-    trash_auto_delete_notice_family:
-      "Элементы в корзине будут автоматически удалены через {{ days }} дней (задано администратором семьи).",
-    spam_auto_delete_notice_family:
-      "Элементы в папке «Спам» будут автоматически удалены через {{ days }} дней (задано администратором семьи).",
-    spy_pixels_blocked: "Шпионские пиксели заблокированы",
-    stylesheet: "таблица стилей",
-    to_recipients_prefix: "кому {{ recipients }}",
-    received_on_prefix: "получено на {{ address }}",
-    received_via_alias: "доставлено на псевдоним {{ address }}",
-    tracker: "трекер",
-    trackers: "трекеры",
-    tracking_protection: "Защита от слежки",
-    trash_auto_delete_notice:
-      "Элементы в корзине будут автоматически удалены через {{ days }} дней.",
-    try_adjusting_filters: "Попробуйте изменить фильтры или поиск",
-    url_label: "URL",
-    official_sender: "Официальный адрес Aster",
-    official_sender_desc:
-      "Это сообщение отправлено с официального адреса Aster. Aster никогда не запрашивает пароль или фразу восстановления по электронной почте.",
-    zero_access_encrypted: "Сквозное шифрование",
-    sort_by: "Сортировать по",
-    newest_first: "Сначала новые",
-    oldest_first: "Сначала старые",
-    archive_conversation_count: "Архивировать переписку ({{count}} сообщений)",
-    move_conversation_to_trash_count:
-      "Переместить переписку в корзину ({{count}} сообщений)",
-    translation_unsupported: "{{language}} пока не поддерживается.",
-    translation_unsupported_info_title: "Почему это не переведено",
-    translation_unavailable_info_title: "Почему это не переведено",
-    translation_unsupported_info_body:
-      "Перевод выполняется полностью на вашем устройстве, поэтому работает только с языковыми пакетами, которые поставляет Aster. Пакета для {{language}} пока нет, и на сервер ничего не отправлялось.",
-    translation_unsupported_info_body_list:
-      "Перевод выполняется полностью на вашем устройстве, поэтому работает только с языковыми пакетами, которые поставляет Aster. Пакета для {{language}} пока нет. Сейчас доступны: {{languages}}. На сервер ничего не отправлялось.",
-    translation_unavailable_info_body:
-      "Переводчик на устройстве не смог обработать это письмо. Обычно это значит, что языковой пакет ещё загружается, письмо смешивает несколько языков или состоит в основном из имён, чисел и ссылок. На сервер ничего не отправлялось.",
-    more_folders_count_one: "ещё {{count}} папка",
-    more_folders_count_few: "ещё {{count}} папки",
-    more_folders_count_many: "ещё {{count}} папок",
-    more_folders_count_other: "ещё {{count}} папки",
-    more_messages_count: "ещё {{count}} сообщений",
-    more_messages_count_one: "ещё {{count}} сообщение",
-    more_messages_count_few: "ещё {{count}} сообщения",
-    more_messages_count_many: "ещё {{count}} сообщений",
-    more_messages_count_other: "ещё {{count}} сообщения",
-    reply_to_name: "Ответ для {{name}}",
-    reply_all_to_name: "Ответ для {{name}} и всех",
-    forward_message_heading: "Переслать сообщение",
-    param_removed_from_n_links_one: "{{param}} удалён из {{count}} ссылки",
-    param_removed_from_n_links_few: "{{param}} удалён из {{count}} ссылок",
-    param_removed_from_n_links_many: "{{param}} удалён из {{count}} ссылок",
-    param_removed_from_n_links_other: "{{param}} удалён из {{count}} ссылок",
-    bulk_archive_title: "Архивировать писем: {{count}}?",
-    bulk_archive_title_other: "Архивировать писем: {{count}}?",
-    bulk_delete_title: "Удалить безвозвратно писем: {{count}}?",
-    bulk_delete_title_other: "Удалить безвозвратно писем: {{count}}?",
-    bulk_spam_title: "Пожаловаться на спам, писем: {{count}}?",
-    bulk_spam_title_one: "Пожаловаться на спам в {{count}} письме?",
-    bulk_spam_title_other: "Пожаловаться на спам, писем: {{count}}?",
-    bulk_trash_title: "Переместить в корзину писем: {{count}}?",
-    bulk_trash_title_other: "Переместить в корзину писем: {{count}}?",
-    confirm_bulk_action_count_description:
-      "Это затронет все письма: {{count}}.",
-    confirm_bulk_action_count_description_other:
-      "Это затронет все письма: {{count}}.",
-    confirm_bulk_action_scope_description:
-      "Это затронет все письма в {{scope}}: {{count}}.",
-    confirm_bulk_action_scope_description_other:
-      "Это затронет все письма в {{scope}}: {{count}}.",
-    remove_label: "Убрать ярлык",
-    sender_rule_created:
-      "Новые сообщения от этого отправителя теперь попадают в {{category}}.",
-    sender_rule_offer:
-      "Вы часто переносите сообщения от {{sender}} в {{category}}. Делать это автоматически?",
+    notification_mention: "{{ sender }} упомянул вас",
+    filter_not_prefix: "Не ",
+    filter_from: "От: {{ value }}",
+    filter_to: "Кому: {{ value }}",
+    filter_contact: "Контакт: {{ value }}",
+    filter_subject: "Тема: {{ value }}",
+    filter_no_attachments: "Нет вложений",
+    filter_has_type: "Есть {{ type }}",
+    filter_no_type: "Нет {{ type }}",
+    filter_type_pdf: "PDF",
+    filter_type_image: "Изображение",
+    filter_type_document: "Документ",
+    filter_type_spreadsheet: "Таблица",
+    filter_type_video: "Видео",
+    filter_type_audio: "Аудио",
+    filter_type_archive: "Архив",
+    filter_read: "Прочитанные",
+    filter_not_starred: "Без отметки",
+    filter_in: "В: {{ value }}",
+    filter_before: "До: {{ value }}",
+    filter_after: "После: {{ value }}",
+    filter_date: "Дата: {{ value }}",
+    filter_label: "Метка: {{ value }}",
+    filter_folder: "Папка: {{ value }}",
+    filter_filename: "Имя файла: {{ value }}",
+    filter_id: "ID: {{ value }}",
+    filter_larger: "Больше: {{ value }}",
+    filter_smaller: "Меньше: {{ value }}",
+    filter_size: "Размер: {{ value }}",
+    block_sender_on_alias: "Заблокировать отправителя на псевдониме",
+    block_sender_on_alias_success: "{{sender}} заблокирован на {{alias}}",
+    block_sender_on_alias_failed:
+      "Не удалось заблокировать отправителя. Попробуйте снова.",
+    block_sender_on_alias_tooltip:
+      "Запретить этому отправителю достигать {{alias}}",
   },
   auth: {
-    onboarding_address_label: "Ваш адрес Aster",
-    onboarding_address_subtitle: "Выберите адрес. Один аккаунт Aster для всех сервисов Aster.",
-    notifications_private_note: "Выбрать, какие уведомления получать, можно в любое время в настройках.",
-    turn_on_notifications: "Включить уведомления",
-    password_requirements: "Требования к паролю",
+    review_codes_left_many: "Осталось {{count}} кодов восстановления.",
+    review_codes_left_few: "Осталось {{count}} кода восстановления.",
+    storage_of_used: "{{used}} из {{total}} использовано",
     bring_calendar_start_empty: "Начать с пустого календаря",
-    recovery_codes_only_way: "Aster не видит ваш пароль и не может читать ваш календарь. Если вы забудете пароль, эти коды понадобятся для восстановления аккаунта.",
-    passkey_verification: "Подтверждение с помощью passkey",
-    use_passkey_or_key:
-      "Используйте Windows Hello, Face ID или ваш ключ безопасности",
-    use_passkey_instead: "Использовать passkey вместо этого",
+    onboarding_address_label: "Ваш адрес Aster",
+    onboarding_address_subtitle:
+      "Выберите адрес. Один аккаунт Aster для всех сервисов Aster.",
+    notifications_private_note:
+      "Выбрать, какие уведомления получать, можно в любое время в настройках.",
+    password_requirements: "Требования к паролю",
+    recovery_codes_only_way:
+      "Aster не видит ваш пароль и не может читать ваш календарь. Если вы забудете пароль, эти коды понадобятся для восстановления аккаунта.",
+    turn_on_notifications: "Включить уведомления",
+    captcha_load_failed:
+      "Не удалось загрузить проверку безопасности. Проверьте подключение или блокировщик контента и повторите попытку.",
     sign_in: "Войти",
     sign_out: "Выйти",
     sign_up: "Зарегистрироваться",
+    recovery_phrase_title: "Сохраните вашу фразу восстановления",
+    recovery_phrase_desc:
+      "Эти 12 слов - единственный способ полностью восстановить ваш аккаунт и всю зашифрованную почту, если вы когда-нибудь забудете пароль. Запишите их по порядку и храните в надёжном месте офлайн.",
+    recovery_phrase_copied: "Фраза восстановления скопирована",
+    recovery_phrase_reveal:
+      "Сначала нажмите на значок глаза, чтобы показать фразу",
+    recovery_phrase_saved_checkbox:
+      "Я сохранил(а) свою фразу восстановления в надёжном месте",
+    recovery_phrase_skip_warning:
+      "Без фразы восстановления забытый пароль означает, что ваша зашифрованная почта и псевдонимы будут потеряны навсегда. Продолжить без сохранения?",
+    recovery_phrase_confirm_title: "Подтвердите вашу фразу восстановления",
+    recovery_phrase_confirm_desc:
+      "Выберите правильные слова, чтобы подтвердить, что вы сохранили фразу.",
+    recovery_phrase_confirm_word_prompt: "Слово №{n}",
+    recovery_phrase_confirm_error:
+      "Одно или несколько слов не совпадают. Сверьтесь с сохранённой фразой и попробуйте ещё раз.",
+    recovery_phrase_skip_check: "Я сохранил(а) фразу, пропустить проверку",
+    forgot_method_full_restore: "Полное восстановление",
+    forgot_method_access_only: "Только доступ",
+    forgot_method_phrase_title: "Использовать фразу восстановления",
+    forgot_method_phrase_desc:
+      "Введите вашу фразу из 12 слов. Вся почта, псевдонимы и настройки будут восстановлены.",
+    forgot_method_code_title: "Использовать код восстановления",
+    forgot_method_code_desc:
+      "Введите один из ваших кодов восстановления ASTER. Вся почта, псевдонимы и настройки будут восстановлены.",
+    forgot_method_email_title: "Отправить мне ссылку для сброса",
+    forgot_method_email_desc:
+      "Вы вернёте доступ к аккаунту. Зашифрованную почту, полученную до сброса, снова прочитать не получится, если только позже вы не найдёте фразу или код.",
+    phrase_recovery_failed:
+      "Эта фраза не подходит к этому аккаунту. Проверьте слова и адрес электронной почты.",
+    reset_second_factor_title: "Подтвердите, что это вы",
+    reset_second_factor_description:
+      "В этом аккаунте включена двухфакторная аутентификация. Подтвердите второй фактор, прежде чем сбрасывать пароль.",
+    reset_second_factor_backup_description:
+      "Введите один из резервных кодов, чтобы продолжить.",
+    reset_second_factor_key_description:
+      "Используйте ключ безопасности или ключ доступа, зарегистрированный в этом аккаунте, чтобы продолжить.",
+    reset_second_factor_use_key: "Использовать ключ безопасности",
+    reset_second_factor_use_key_button: "Продолжить с ключом безопасности",
     your_accounts: "Ваши аккаунты",
     greeting: "Привет, {{name}}",
     greeting_morning: "Доброе утро",
@@ -9819,15 +10193,16 @@ export const ru = {
     greeting_evening: "Добрый вечер",
     greeting_comma: ",",
     greeting_night: "Поздняя ночь",
-    manage_account: "Настройки аккаунта",
+    manage_account: "Управление аккаунтом Aster",
     sign_out_all: "Выйти из всех аккаунтов",
     session_expired_tag: "Сессия истекла",
     default_account: "По умолчанию",
-    storage_of_used: "{{used}} из {{total}} использовано",
     change_photo: "Изменить фото",
+    remove_photo: "Удалить фото",
     add_another_account: "Добавить другой аккаунт",
     resubscribe_to_aster: "Возобновить подписку на Aster",
     switch_to_account: "Переключиться на этот аккаунт",
+    email_copied: "Адрес скопирован",
     remove_account: "Удалить с этого устройства",
     account_limit_for_plan:
       "Ваш тарифный план позволяет до {{max}} активных аккаунтов. Обновитесь, чтобы добавить больше.",
@@ -9845,9 +10220,42 @@ export const ru = {
     username: "Имя пользователя",
     sign_in_to_aster: "Войти в Aster",
     aster_calendar: "Aster Calendar",
-    enter_credentials_calendar: "Войдите в аккаунт Aster, чтобы открыть календарь.",
+    enter_credentials_calendar:
+      "Войдите в аккаунт Aster, чтобы открыть календарь.",
     enter_credentials: "Введите учётные данные для доступа к аккаунту",
+    academic_verified_signin_note:
+      "Статус студента подтверждён. Войдите, и скидка 30 % применится при оплате.",
+    academic_failed_signin_note:
+      "Эта ссылка для подтверждения истекла или уже использована. Войдите и запросите новую в настройках оплаты.",
+    pair_device_cancel: "Отмена",
+    pair_device_failed:
+      "Связывание не завершено. Обычно помогает начать заново из десктопного приложения. Ваш аккаунт не изменился.",
     signing_in: "Вход в систему...",
+    device_code_title: "Привязать это устройство",
+    device_code_instruction:
+      "Введите этот код на app.astermail.org/link-device, чтобы привязать аккаунт.",
+    device_code_copy: "Скопировать код",
+    device_code_open_browser: "Открыть браузер",
+    device_code_expired: "Срок действия этого кода истёк.",
+    device_code_expired_description:
+      "Срок действия этого кода истёк. Свежий код из десктопного приложения подойдёт.",
+    device_code_get_new: "Получить новый код",
+    device_code_waiting: "Ожидание подтверждения",
+    device_code_expires_in: "Истекает через",
+    link_device_title: "Привязать устройство",
+    link_device_cancel: "Отмена",
+    device_fingerprint: "Отпечаток устройства",
+    device_fingerprint_copy: "Скопировать отпечаток устройства",
+    device_code_fingerprint_required_hint:
+      "Браузер запрашивает этот отпечаток устройства, прежде чем привязать устройство.",
+    link_device_choose_account: "Выберите аккаунт",
+    hub_accounts_or_password: "Или войдите с паролем",
+    hub_account_password_required: "Требуется пароль",
+    hub_account_link_failed:
+      "Чтобы продолжить с этим аккаунтом, введите его пароль.",
+    link_device_failed:
+      "Привязка не завершена. Обычно помогает начать заново. Ваш аккаунт не изменился.",
+    link_device_try_again: "Не получилось. Обычно помогает начать заново.",
     keep_signed_in: "Оставаться в системе",
     secure_devices_only: "только на безопасных устройствах",
     back_to_inbox: "Вернуться во входящие",
@@ -9889,6 +10297,15 @@ export const ru = {
     two_factor_auth_title: "Двухфакторная аутентификация",
     enter_2fa_code: "Введите 6-значный код из приложения-аутентификатора",
     use_backup_code_instead: "Использовать резервный код",
+    trust_this_device_30_days: "Доверять этому устройству 30 дней",
+    passkey_verification: "Подтверждение с помощью passkey",
+    use_passkey_or_key:
+      "Используйте Windows Hello, Face ID или ваш ключ безопасности",
+    use_passkey_instead: "Использовать passkey вместо этого",
+    passkey_sign_in: "Войти с ключом доступа",
+    use_another_method: "Использовать другой способ верификации",
+    webauthn_not_supported:
+      "Этот браузер не поддерживает ключи безопасности. Подойдёт другой браузер или вход с паролем.",
     recovery_codes_warning:
       "Без кодов восстановления никто не сможет вернуть доступ к этой учётной записи, если пароль будет забыт, и зашифрованные данные окажутся утрачены безвозвратно. Продолжить без их сохранения?",
     create_aster_account: "Создайте ваш аккаунт Aster",
@@ -9907,7 +10324,6 @@ export const ru = {
       "Храните эти коды в надёжном месте. Это единственный способ восстановить аккаунт, если вы забудете пароль.",
     download_key: "Скачать ключ",
     download_as_text: "Скачать как текст",
-    recovery_download_failed: "Не удалось скачать. Попробуйте еще раз.",
     add_backup_email: "Добавить резервную почту",
     skip_for_now: "Пропустить пока",
     create_your_account: "Создайте аккаунт",
@@ -9917,7 +10333,8 @@ export const ru = {
     switch_domain: "Сменить домен",
     sign_in_domain_hint:
       "Выберите домен вашего адреса. Если не уверены, подойдёт любой из двух.",
-    terms_footer_continue: "Продолжая, вы подтверждаете, что прочитали и принимаете следующие документы Aster:",
+    terms_footer_continue:
+      "Продолжая, вы подтверждаете, что прочитали и принимаете следующие документы Aster:",
     terms_footer_next:
       "Нажимая «Далее», вы подтверждаете, что прочитали и принимаете следующие документы Aster:",
     create_a_password: "Создайте пароль",
@@ -9947,19 +10364,27 @@ export const ru = {
     notification_preview_title: "Новое сообщение",
     notification_preview_body: "У вас новое сообщение во входящих.",
     calendar_notifications_step_title: "Получайте напоминания о событиях",
-    calendar_notifications_step_desc: "Включите уведомления, чтобы Aster Calendar напоминал вам о событиях до их начала.",
+    calendar_notifications_step_desc:
+      "Включите уведомления, чтобы Aster Calendar напоминал вам о событиях до их начала.",
     calendar_notification_preview_title: "Встреча команды",
     calendar_notification_preview_body: "Начнётся через 10 минут",
-    calendar_notifications_sample_body: "Такое напоминание вы получаете перед своими событиями.",
-    calendar_plan_tier_description: "Календарей: до {{calendars}}, страниц бронирования: до {{booking_pages}}, без брендинга Aster.",
-    calendar_plan_free_limits: "Бесплатный план включает календарей: {{calendars}}, страниц бронирования: {{booking_pages}}.",
+    calendar_notifications_sample_body:
+      "Такое напоминание вы получаете перед своими событиями.",
+    calendar_plan_tier_description:
+      "Календарей: до {{calendars}}, страниц бронирования: до {{booking_pages}}, без брендинга Aster.",
+    calendar_plan_free_limits:
+      "Бесплатный план включает календарей: {{calendars}}, страниц бронирования: {{booking_pages}}.",
     calendar_plan_tier_description_no_booking: "Календарей: до {{calendars}}.",
-    calendar_plan_free_limits_no_booking: "Бесплатный план включает календарей: {{calendars}}.",
+    calendar_plan_free_limits_no_booking:
+      "Бесплатный план включает календарей: {{calendars}}.",
     bring_calendar_title: "Перенесите свой календарь",
-    bring_calendar_desc: "Импортируйте события из файла .ics или начните с пустого календаря.",
+    bring_calendar_desc:
+      "Импортируйте события из файла .ics или начните с пустого календаря.",
     bring_calendar_import_label: "Импортировать файл .ics",
-    bring_calendar_import_hint: "Сначала экспортируйте файл из текущего приложения календаря.",
-    bring_calendar_privacy_note: "Ваши события шифруются на устройстве перед загрузкой.",
+    bring_calendar_import_hint:
+      "Сначала экспортируйте файл из текущего приложения календаря.",
+    bring_calendar_privacy_note:
+      "Ваши события шифруются на устройстве перед загрузкой.",
     turn_on: "Включить",
     addresses_step_title: "Создайте адреса для разных целей",
     addresses_step_desc:
@@ -9979,6 +10404,10 @@ export const ru = {
     recovery_email_required_gate_title: "Требуется резервный email",
     recovery_email_required_gate_desc:
       "Для создания дополнительного аккаунта требуется резервный email. Это помогает защитить все ваши аккаунты.",
+    recovery_email_required_notice:
+      "Адрес для восстановления обязателен для защиты от спама.",
+    account_flagged_notice:
+      "Наша автоматическая система безопасности временно ограничила возможности вашего аккаунта - некоторые функции могут быть недоступны. Остальное работает в обычном режиме. Если это ошибка, напишите на hello@astermail.org.",
     username_min_length: "Используйте не менее 3 символов.",
     username_max_length: "Используйте менее 40 символов.",
     username_alphanumeric:
@@ -9992,7 +10421,8 @@ export const ru = {
     password_max_length_register: "Используйте менее 128 символов.",
     password_invalid_chars: "Здесь разрешены стандартные символы клавиатуры.",
     password_error_length: "Используйте не менее 8 символов в пароле.",
-    password_error_length_register: "Используйте не менее 12 символов в пароле.",
+    password_error_length_register:
+      "Используйте не менее 12 символов в пароле.",
     complete_captcha_first: "Пройдите проверку безопасности, чтобы продолжить.",
     password_error_uppercase: "Добавьте хотя бы одну заглавную букву.",
     password_error_lowercase: "Добавьте хотя бы одну строчную букву.",
@@ -10006,9 +10436,26 @@ export const ru = {
       "Эти два пароля не совпали. Повторный ввод обычно решает вопрос.",
     registration_failed:
       "Регистрация не завершилась. Начать сначала и попробовать снова обычно помогает. Учётная запись не создана.",
+    abuse_flagged_message:
+      "Система безопасности пока приостановила новые регистрации из этой сети. Если это похоже на ошибку, hello@astermail.org сможет помочь.",
+    abuse_blocked_device:
+      "С этого устройства уже создано максимальное количество аккаунтов Aster. Если это ошибка, напишите на hello@astermail.org и укажите код обращения.",
+    abuse_blocked_network:
+      "Наша система безопасности временно приостановила новые регистрации из этой сети. Попробуйте позже, переключитесь на другую сеть или отключите VPN. Если это ошибка, hello@astermail.org поможет.",
+    abuse_blocked_proof:
+      "Браузер не завершил проверку безопасности. Обновите приложение или перезагрузите страницу и попробуйте снова. Если это повторяется, hello@astermail.org поможет.",
+    abuse_blocked_risk:
+      "Нашей системе безопасности не удалось проверить эту регистрацию. Чтобы её рассмотрели, напишите на hello@astermail.org и укажите код обращения.",
+    abuse_block_reference: "Код обращения: {{reference}}",
+    sign_up_temporarily_unavailable:
+      "Регистрация временно недоступна. Попробуйте снова через несколько минут.",
+    account_created_sign_in_pending:
+      "Ваш аккаунт готов, но вы ещё не вошли. Сохраните коды восстановления, затем продолжите, чтобы войти.",
+    contact_support: "связаться с поддержкой",
     recovery_codes_copied: "Коды восстановления скопированы",
     recovery_code_copied: "Код восстановления скопирован",
     click_eye_reveal: "Сначала нажмите на значок глаза, чтобы показать коды",
+    recovery_download_failed: "Не удалось скачать. Попробуйте еще раз.",
     continue_without_download: "Продолжить без скачивания",
     please_enter_recovery_email:
       "Резервный адрес помогает вернуть доступ, если пароль будет забыт.",
@@ -10018,45 +10465,6 @@ export const ru = {
       "Этот адрес уже защищает максимум 20 аккаунтов Aster. Используйте другой адрес.",
     failed_save_recovery_email:
       "Адрес для восстановления не сохранился. Попробуйте снова. Текущие настройки восстановления не изменились.",
-    recovery_phrase_title: "Сохраните вашу фразу восстановления",
-    recovery_phrase_desc:
-      "Эти 12 слов - единственный способ полностью восстановить ваш аккаунт и всю зашифрованную почту, если вы когда-нибудь забудете пароль. Запишите их по порядку и храните в надёжном месте офлайн.",
-    recovery_phrase_copied: "Фраза восстановления скопирована",
-    recovery_phrase_reveal:
-      "Сначала нажмите на значок глаза, чтобы показать фразу",
-    recovery_phrase_saved_checkbox:
-      "Я сохранил(а) свою фразу восстановления в надёжном месте",
-    recovery_phrase_skip_warning:
-      "Без фразы восстановления забытый пароль означает, что ваша зашифрованная почта и псевдонимы будут потеряны навсегда. Продолжить без сохранения?",
-    recovery_phrase_confirm_title: "Подтвердите вашу фразу восстановления",
-    recovery_phrase_confirm_desc:
-      "Выберите правильные слова, чтобы подтвердить, что вы сохранили фразу.",
-    recovery_phrase_confirm_word_prompt: "Слово №{n}",
-    recovery_phrase_confirm_error:
-      "Одно или несколько слов не совпадают. Сверьтесь с сохранённой фразой и попробуйте ещё раз.",
-    recovery_phrase_skip_check: "Я сохранил(а) фразу, пропустить проверку",
-    forgot_method_full_restore: "Полное восстановление",
-    forgot_method_access_only: "Только доступ",
-    forgot_method_phrase_title: "Использовать фразу восстановления",
-    forgot_method_phrase_desc:
-      "Введите вашу фразу из 12 слов. Вся почта, псевдонимы и настройки будут восстановлены.",
-    forgot_method_code_title: "Использовать код восстановления",
-    forgot_method_code_desc:
-      "Введите один из ваших кодов восстановления ASTER. Вся почта, псевдонимы и настройки будут восстановлены.",
-    forgot_method_email_title: "Отправить мне ссылку для сброса",
-    forgot_method_email_desc:
-      "Вы вернёте доступ к аккаунту. Зашифрованную почту, полученную до сброса, снова прочитать не получится, если только позже вы не найдёте фразу или код.",
-    phrase_recovery_failed:
-      "Эта фраза не подходит к этому аккаунту. Проверьте слова и адрес электронной почты.",
-    reset_second_factor_title: "Подтвердите, что это вы",
-    reset_second_factor_description:
-      "В этом аккаунте включена двухфакторная аутентификация. Подтвердите второй фактор, прежде чем сбрасывать пароль.",
-    reset_second_factor_backup_description:
-      "Введите один из резервных кодов, чтобы продолжить.",
-    reset_second_factor_key_description:
-      "Используйте ключ безопасности или ключ доступа, зарегистрированный в этом аккаунте, чтобы продолжить.",
-    reset_second_factor_use_key: "Использовать ключ безопасности",
-    reset_second_factor_use_key_button: "Продолжить с ключом безопасности",
     no_ads_no_tracking: "Без рекламы, без отслеживания",
     use_8_characters: "Используйте не менее 8 символов",
     try_12_characters: "Попробуйте 12+ символов для лучшей безопасности",
@@ -10071,8 +10479,6 @@ export const ru = {
       "Здесь нужен один из ваших кодов восстановления.",
     invalid_recovery_code:
       "Этот код не подходит для этого аккаунта. Сверьте его с сохранённым списком и введите снова. Пробелы и регистр букв не важны.",
-    recovery_locked_out:
-      "С этим аккаунтом было слишком много попыток восстановления. Вы сможете повторить попытку через {{time}}. Ни один из ваших кодов не был использован, поэтому все они у вас остались.",
     invalid_backup_code:
       "Этот резервный код не подходит. Каждый код работает только один раз, поэтому попробуйте следующий неиспользованный код из списка.",
     new_password_placeholder: "Новый пароль",
@@ -10083,6 +10489,8 @@ export const ru = {
     add_special_characters: "Добавьте специальные символы (!@#$%)",
     recovery_codes_start_with_aster:
       "Код восстановления выглядит так: ASTER-XXXX-XXXX-XXXX-XXXX. Проверьте код и введите его снова.",
+    recovery_locked_out:
+      "С этим аккаунтом было слишком много попыток восстановления. Вы сможете повторить попытку через {{time}}. Ни один из ваших кодов не был использован, поэтому все они у вас остались.",
     verifying_recovery_code: "Проверка кода восстановления...",
     recovery_session_expired:
       "Эта сессия восстановления завершилась. Повторный запуск процесса восстановления её возвращает. Учётная запись остаётся без изменений.",
@@ -10099,9 +10507,9 @@ export const ru = {
     back_to_sign_in: "Вернуться ко входу",
     email_me_reset_link: "Отправить ссылку для сброса на почту",
     reset_link_sent_title: "Проверьте почту",
-    resend_reset_link: "Отправить ссылку ещё раз",
     reset_link_sent_desc:
       "Если у этого аккаунта есть подтвержденный резервный адрес, Aster Calendar отправил на него ссылку для сброса. Ссылка действует 30 минут. Если письма нет, проверьте папку со спамом.",
+    resend_reset_link: "Отправить ссылку ещё раз",
     sending_reset_link: "Отправка ссылки для сброса...",
     reset_your_password: "Сбросить пароль",
     reset_choose_new_password:
@@ -10135,8 +10543,8 @@ export const ru = {
     recovery_code_replaced:
       "Этот код из старого набора, который вы заменили. Введите код из последнего сохраненного списка.",
     try_another_way: "Другой способ",
-    recovery_email_label: "Адрес Aster",
     recovery_domain_hint: "Выберите домен вашего аккаунта.",
+    recovery_email_label: "Адрес Aster",
     recovery_code_label: "Код восстановления",
     recovery_code_hint:
       "Каждый код работает один раз. Коды выглядят так: ASTER-XXXX-XXXX-XXXX-XXXX.",
@@ -10174,8 +10582,6 @@ export const ru = {
     review_add: "Добавить",
     review_codes_left: "Осталось кодов восстановления: {{count}}.",
     review_codes_left_one: "Остался {{count}} код восстановления.",
-    review_codes_left_few: "Осталось {{count}} кода восстановления.",
-    review_codes_left_many: "Осталось {{count}} кодов восстановления.",
     review_codes_left_other: "Осталось {{count}} кода восстановления.",
     import_mail_step_title: "Возьмите почту с собой",
     import_mail_step_desc:
@@ -10185,6 +10591,13 @@ export const ru = {
     password_reset_successful: "Ваш пароль сброшен",
     account_recovered_sign_in:
       "Войдите с новым паролем. После входа вы можете разблокировать прежнюю почту с помощью кода восстановления или предыдущего пароля.",
+    recovery_email_verified: "Адрес для восстановления подтверждён",
+    recovery_email_verified_desc:
+      "Ваш адрес для восстановления успешно подтверждён и привязан к вашему аккаунту.",
+    verification_failed: "Подтверждение не завершилось.",
+    verification_failed_desc:
+      "Эта ссылка истекла или уже не подходит. Свежее письмо для подтверждения из настроек учётной записи обычно подходит.",
+    go_to_inbox: "Перейти к входящим",
     check_your_inbox: "Проверьте входящие",
     generating_encryption_keys: "Генерация ключей шифрования...",
     creating_identity_keypair: "Создание пары ключей идентификации...",
@@ -10196,6 +10609,9 @@ export const ru = {
     creating_your_account: "Создание вашего аккаунта...",
     setup_taking_longer:
       "Это занимает больше времени, чем обычно. Не закрывайте эту страницу, пока настройка аккаунта не завершится.",
+    username_in_use: "Это имя пользователя уже занято. Другое должно подойти.",
+    password_breach_warning:
+      "Этот пароль был обнаружен в утечке данных. Рекомендуем использовать другой.",
     by_continuing: "Продолжая, вы соглашаетесь с нашими",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Отображаемое имя (необязательно)",
@@ -10210,75 +10626,15 @@ export const ru = {
     resend_verification_email: "Отправить письмо повторно",
     resend_in_seconds: "Отправить повторно через {{seconds}}с",
     skip_verification: "Пропустить подтверждение",
-    recovery_email_required_notice:
-      "Адрес для восстановления обязателен для защиты от спама.",
-    abuse_flagged_message:
-      "Система безопасности пока приостановила новые регистрации из этой сети. Если это похоже на ошибку, hello@astermail.org сможет помочь.",
-    abuse_blocked_device:
-      "С этого устройства уже создано максимальное количество аккаунтов Aster. Если это ошибка, напишите на hello@astermail.org и укажите код обращения.",
-    abuse_blocked_network:
-      "Наша система безопасности временно приостановила новые регистрации из этой сети. Попробуйте позже, переключитесь на другую сеть или отключите VPN. Если это ошибка, hello@astermail.org поможет.",
-    abuse_blocked_proof:
-      "Браузер не завершил проверку безопасности. Обновите приложение или перезагрузите страницу и попробуйте снова. Если это повторяется, hello@astermail.org поможет.",
-    abuse_blocked_risk:
-      "Нашей системе безопасности не удалось проверить эту регистрацию. Чтобы её рассмотрели, напишите на hello@astermail.org и укажите код обращения.",
-    abuse_block_reference: "Код обращения: {{reference}}",
-    sign_up_temporarily_unavailable:
-      "Регистрация временно недоступна. Попробуйте снова через несколько минут.",
-    account_created_sign_in_pending:
-      "Ваш аккаунт готов, но вы ещё не вошли. Сохраните коды восстановления, затем продолжите, чтобы войти.",
-    contact_support: "связаться с поддержкой",
-    recovery_email_verified: "Адрес для восстановления подтверждён",
-    verification_failed: "Подтверждение не завершилось.",
-    go_to_inbox: "Перейти к входящим",
-    end_to_end_encrypted: "Сквозное шифрование",
-    recovery_email_verified_desc:
-      "Ваш адрес для восстановления успешно подтверждён и привязан к вашему аккаунту.",
-    verification_failed_desc:
-      "Эта ссылка истекла или уже не подходит. Свежее письмо для подтверждения из настроек учётной записи обычно подходит.",
-    browser_login_title: "Войти через браузер",
-    browser_login_desc:
-      "Откройте Aster Mail в браузере, перейдите в настройки и введите этот код, чтобы связать телефон.",
-    browser_login_expires_in: "Истекает через ",
-    browser_login_generate_new: "Создать новый код",
-    browser_login_sign_in_password: "Войти с паролем",
-    log_in: "Войти",
-    welcome_subtitle:
-      "Современная почта, зашифрованная для вас и нечитаемая для остальных.",
-    account_flagged_notice:
-      "Наша автоматическая система безопасности временно ограничила возможности вашего аккаунта - некоторые функции могут быть недоступны. Остальное работает в обычном режиме. Если это ошибка, напишите на hello@astermail.org.",
-    backup_email_placeholder: "backup@email.com",
-    close_this_tab: "Закрыть эту вкладку",
-    device_code_copy: "Скопировать код",
-    device_code_expired: "Срок действия этого кода истёк.",
-    device_code_expired_description:
-      "Срок действия этого кода истёк. Свежий код из десктопного приложения подойдёт.",
-    device_code_expires_in: "Истекает через",
-    device_code_get_new: "Получить новый код",
-    device_code_instruction:
-      "Введите этот код на app.astermail.org/link-device, чтобы привязать аккаунт.",
-    device_code_open_browser: "Открыть браузер",
-    device_code_title: "Привязать это устройство",
-    device_code_waiting: "Ожидание подтверждения",
-    email_copied: "Адрес скопирован",
-    last_updated: "Последнее обновление: {{date}}",
-    link_device_cancel: "Отмена",
-    device_fingerprint: "Отпечаток устройства",
-    device_fingerprint_copy: "Скопировать отпечаток устройства",
-    device_code_fingerprint_required_hint:
-      "Браузер запрашивает этот отпечаток устройства, прежде чем привязать устройство.",
-    link_device_choose_account: "Выберите аккаунт",
-    link_device_failed:
-      "Привязка не завершена. Обычно помогает начать заново. Ваш аккаунт не изменился.",
-    hub_accounts_or_password: "Или войдите с паролем",
-    hub_account_password_required: "Требуется пароль",
-    hub_account_link_failed:
-      "Чтобы продолжить с этим аккаунтом, введите его пароль.",
-    link_device_title: "Привязать устройство",
-    link_device_try_again: "Не получилось. Обычно помогает начать заново.",
-    pair_device_cancel: "Отмена",
-    pair_device_failed:
-      "Связывание не завершено. Обычно помогает начать заново из десктопного приложения. Ваш аккаунт не изменился.",
+    plan_selection_title: "Выберите тарифный план",
+    plan_selection_subtitle:
+      "Выберите подходящий тарифный план. Можно изменить или отменить в любое время.",
+    plan_academic_discount_note:
+      "Скидка 30 % применится при оплате автоматически, как только вы подтвердите адрес почты.",
+    plan_referral_discount_note:
+      "Реферальная скидка применяется при оплате автоматически.",
+    plan_referral_discount_percent_note:
+      "Реферальная скидка {{percent}} % уже учтена ниже.",
     plan_continue_as_free: "Продолжить бесплатно",
     academic_offer_sent:
       "Ссылка для подтверждения отправлена на {{ email }}. После перехода код появится в настройках, в разделе оплаты.",
@@ -10290,63 +10646,16 @@ export const ru = {
     academic_offer_journalist_link: "Я журналист",
     academic_offer_student_link: "Я студент",
     academic_offer_sent_title: "Проверьте почту",
+    academic_verified_title: "Вы подтверждены",
+    academic_verified_body:
+      "Студенческая скидка 30 % закреплена. Открываем тарифы...",
+    academic_verified_continue: "Выберите тариф",
     academic_offer_continue: "Продолжить",
     academic_offer_j_step1: "Завершите создание аккаунта",
     academic_offer_j_step2:
       "Напишите на hello@astermail.org, приложив пресс-карту, страницу редакции или ссылки на публикации",
     academic_offer_j_step3:
       "Ваш код на 30% появится в настройках, в разделе оплаты",
-    plan_footer_reassurance:
-      "Все тарифы включают шифрование с нулевым доступом, без рекламы и с 30-дневной гарантией возврата денег. Можно изменить или отменить в любое время.",
-    plan_duo_description:
-      "Общее зашифрованное хранилище и один счёт для двух человек.",
-    plan_family_description:
-      "Общее зашифрованное хранилище и один счёт для шести человек.",
-    plan_starter_description:
-      "Больше хранилища и псевдонимов для повседневных личных задач.",
-    plan_pro_description:
-      "Просторное хранилище и псевдонимы для опытных пользователей.",
-    plan_loading: "Загрузка тарифов...",
-    plan_nova_description:
-      "Больше хранилища, пользовательские домены и неограниченные псевдонимы.",
-    plan_recommended: "Рекомендуется",
-    plan_select: "Выбрать",
-    plan_selection_subtitle:
-      "Выберите подходящий тарифный план. Можно изменить или отменить в любое время.",
-    plan_selection_title: "Выберите тарифный план",
-    plan_star_description:
-      "Больше места, больше псевдонимов и до 5 собственных доменов.",
-    plan_supernova_description:
-      "Максимальное хранилище, безлимитный функционал и персональная поддержка.",
-    plan_view_full_features: "Посмотреть полный список функций",
-    passkey_sign_in: "Войти с ключом доступа",
-    trust_this_device_30_days: "Доверять этому устройству 30 дней",
-    use_another_method: "Использовать другой способ верификации",
-    username_in_use: "Это имя пользователя уже занято. Другое должно подойти.",
-    password_breach_warning:
-      "Этот пароль был обнаружен в утечке данных. Рекомендуем использовать другой.",
-    verification_success_desc:
-      "Ваш резервный адрес электронной почты подтверждён. Можете закрыть эту вкладку и вернуться в другое окно.",
-    verification_success_title: "Почта подтверждена",
-    webauthn_not_supported:
-      "Этот браузер не поддерживает ключи безопасности. Подойдёт другой браузер или вход с паролем.",
-    remove_photo: "Удалить фото",
-    captcha_load_failed:
-      "Не удалось загрузить проверку безопасности. Проверьте подключение или блокировщик контента и повторите попытку.",
-    academic_verified_signin_note:
-      "Статус студента подтверждён. Войдите, и скидка 30 % применится при оплате.",
-    academic_failed_signin_note:
-      "Эта ссылка для подтверждения истекла или уже использована. Войдите и запросите новую в настройках оплаты.",
-    plan_academic_discount_note:
-      "Скидка 30 % применится при оплате автоматически, как только вы подтвердите адрес почты.",
-    plan_referral_discount_note:
-      "Реферальная скидка применяется при оплате автоматически.",
-    plan_referral_discount_percent_note:
-      "Реферальная скидка {{percent}} % уже учтена ниже.",
-    academic_verified_title: "Вы подтверждены",
-    academic_verified_body:
-      "Студенческая скидка 30 % закреплена. Открываем тарифы...",
-    academic_verified_continue: "Выберите тариф",
     academic_offer_sending_title: "Отправляем ссылку для подтверждения",
     academic_offer_sending_body:
       "Отправляем ссылку для подтверждения скидки 30 % на {{ email }}.",
@@ -10357,65 +10666,56 @@ export const ru = {
       "Создайте бесплатный аккаунт и подтвердите студенческую почту, чтобы получить скидку 30 % на любой платный тариф на 12 месяцев.",
     offer_welcome_subline_journalist:
       "Создайте бесплатный аккаунт и подтвердите журналистскую аккредитацию, чтобы получить скидку 30 % на любой платный тариф на 12 месяцев.",
-  },
-  passkeys: {
-    passkey_setup_cancelled: "Настройка passkey отменена.",
-    security_key_not_found:
-      "Аутентификация отменена или аутентификатор устройства недоступен.",
-    no_platform_authenticator:
-      "Windows Hello не настроен на этом устройстве. Перейдите в Параметры Windows > Учетные записи > Параметры входа, чтобы добавить PIN-код, отпечаток пальца или распознавание лица.",
-    saved_to_password_manager:
-      "Passkey сохранён в вашем менеджере паролей. Чтобы вместо этого использовать Windows Hello, закройте диалог менеджера паролей, когда он появится.",
-    passkey_hint:
-      "Использует Windows Hello, Face ID или Touch ID. Если откроется менеджер паролей, можно сохранить его там или приостановить расширение, чтобы использовать Windows Hello напрямую.",
-    security_key_hint:
-      "Добавляет второй фактор с помощью Windows Hello, YubiKey или менеджера паролей.",
-    section_title: "Ключи доступа и ключи безопасности",
-    section_description:
-      "Ключи доступа позволяют входить быстро и безопасно с помощью биометрии или PIN-кода устройства. Ключи безопасности используют аутентификатор устройства как второй фактор.",
-    add_passkey: "Добавить ключ доступа",
-    add_security_key: "Добавить ключ безопасности",
-    no_passkeys: "Ключи доступа и ключи безопасности не зарегистрированы",
-    passkey_badge: "Ключ доступа",
-    security_key_badge: "Ключ безопасности",
-    registered: "Добавлен",
-    last_used: "Последнее использование",
-    never_used: "Ни разу не использовался",
-    remove: "Убрать",
-    delete_passkey_title: "Удалить passkey?",
-    delete_passkey_description:
-      '"{{name}}" будет удалён из вашего аккаунта. Вы больше не сможете входить с его помощью.',
-    delete_security_key_title: "Удалить ключ безопасности?",
-    other_devices_signed_out:
-      "Aster завершил сеансы на других ваших устройствах. Чтобы снова ими пользоваться, войдите и подтвердите вход ключом безопасности.",
-    remove_last_key_step_up_title: "Удалить последний ключ безопасности?",
-    remove_last_key_step_up_description:
-      "Это последний второй фактор в вашей учетной записи. Чтобы удалить его, введите пароль.",
-    delete_security_key_description:
-      '"{{name}}" будет удалён из вашего аккаунта. Он больше не будет работать как второй фактор.',
-    removed: "Ключ доступа удалён",
-    register_success: "Ключ доступа зарегистрирован",
-    registering: "Регистрация…",
-    not_supported:
-      "Ваш браузер не поддерживает ключи доступа. Попробуйте современный браузер, например Chrome, Safari или Firefox.",
-    managed_in_mail:
-      "Ключи доступа и ключи безопасности недоступны в Aster Calendar. Чтобы добавить ключ, используйте Aster Mail.",
-    sign_in_with_passkey: "Войти с ключом доступа",
-    authenticating: "Проверка…",
-    vault_needs_password:
-      "Введите пароль, чтобы расшифровать хранилище в первый раз.",
-    unnamed_passkey: "Ключ доступа",
-    unnamed_security_key: "Ключ безопасности",
-    rename: "Переименовать",
-    rename_saved: "Имя обновлено",
+    plan_star_description:
+      "Больше места, больше псевдонимов и до 5 собственных доменов.",
+    plan_nova_description:
+      "Больше хранилища, пользовательские домены и неограниченные псевдонимы.",
+    plan_supernova_description:
+      "Максимальное хранилище, безлимитный функционал и персональная поддержка.",
+    plan_duo_description:
+      "Общее зашифрованное хранилище и один счёт для двух человек.",
+    plan_family_description:
+      "Общее зашифрованное хранилище и один счёт для шести человек.",
+    plan_starter_description:
+      "Больше хранилища и псевдонимов для повседневных личных задач.",
+    plan_pro_description:
+      "Просторное хранилище и псевдонимы для опытных пользователей.",
+    plan_view_full_features: "Посмотреть полный список функций",
+    plan_footer_reassurance:
+      "Все тарифы включают шифрование с нулевым доступом, без рекламы и с 30-дневной гарантией возврата денег. Можно изменить или отменить в любое время.",
+    plan_recommended: "Рекомендуется",
+    plan_select: "Выбрать",
+    plan_loading: "Загрузка тарифов...",
+    verification_success_title: "Почта подтверждена",
+    verification_success_desc:
+      "Ваш резервный адрес электронной почты подтверждён. Можете закрыть эту вкладку и вернуться в другое окно.",
+    close_this_tab: "Закрыть эту вкладку",
+    end_to_end_encrypted: "Сквозное шифрование",
+    browser_login_title: "Войти через браузер",
+    browser_login_desc:
+      "Откройте Aster Mail в браузере, перейдите в настройки и введите этот код, чтобы связать телефон.",
+    browser_login_expires_in: "Истекает через ",
+    browser_login_generate_new: "Создать новый код",
+    browser_login_sign_in_password: "Войти с паролем",
+    log_in: "Войти",
+    welcome_subtitle:
+      "Современная почта, зашифрованная для вас и нечитаемая для остальных.",
+    last_updated: "Последнее обновление: {{date}}",
+    backup_email_placeholder: "backup@email.com",
+    device_code_verify_toggle: "Проверить это устройство",
   },
   errors: {
+    crypto_module_unavailable:
+      "Не удалось загрузить шифрование на этом устройстве. Обычно помогает перезагрузка страницы. Если это повторяется, проверьте подключение.",
     auth_salt_collision:
       "Вход остановлен, потому что сервер отправил небезопасное значение, поэтому ничего не было разблокировано. Свяжитесь с поддержкой, прежде чем повторить попытку.",
     legacy_login_salt_new_device:
       "Чтобы завершить обновление безопасности аккаунта, войдите на устройстве, на котором вы уже пользовались Aster. Если это невозможно, сбросьте пароль с помощью ключа восстановления.",
     upload_too_large:
       "Загрузка слишком велика. Чтобы продолжить, удалите файл или уменьшите его размер и повторите попытку.",
+    post_quantum_unavailable:
+      "Aster защищает письма между аккаунтами Aster постквантовым шифрованием, а {{recipients}} ещё не опубликовал постквантовые ключи. Попросите его открыть Aster или обновить приложение и повторите попытку. Черновик сохранён.",
+    generic: "Попробуйте снова.",
     failed_remove_reaction: "Не удалось удалить реакцию. Попробуйте ещё раз.",
     cannot_react_own_message: "Нельзя поставить реакцию на своё сообщение.",
     cannot_react_draft:
@@ -10436,9 +10736,6 @@ export const ru = {
       "У этого сообщения нет отправителя, которому можно отправить реакцию.",
     failed_send_reaction: "Не удалось отправить реакцию. Попробуйте снова.",
     reactions_disabled: "Реакции отключены в ваших настройках.",
-    pending_email_verification:
-      "Проверьте почту и перейдите по ссылке подтверждения, чтобы активировать этот аккаунт.",
-    generic: "Попробуйте снова.",
     network:
       "Дотянуться до сервера не удалось. Проверка соединения и повторная попытка обычно решает вопрос.",
     unauthorized:
@@ -10450,6 +10747,12 @@ export const ru = {
     timeout:
       "Запрос выполнялся слишком долго. Проверка соединения и повторная попытка обычно решает вопрос.",
     rate_limit: "Слишком часто. Подождите немного и повторите попытку.",
+    send_limit_reached:
+      "Достигнут дневной лимит на отправку. Повторная попытка через {{time}} обычно помогает. Черновик сохранён.",
+    pending_email_verification:
+      "Проверьте почту и перейдите по ссылке подтверждения, чтобы активировать этот аккаунт.",
+    ip_blocked:
+      "Слишком много неудачных попыток входа. Подождите {{time}} и попробуйте снова. Учётная запись не заблокирована.",
     invalid_credentials:
       "Неверный адрес электронной почты или пароль. Попробуйте снова или сбросьте пароль на astermail.org/reset.",
     session_expired:
@@ -10467,10 +10770,6 @@ export const ru = {
       "Вход не завершился. Попробуйте снова. Ваш аккаунт не заблокирован.",
     decrypt_failed:
       "Этот пароль не открыл ключи на этом устройстве. Повторная попытка обычно помогает, а код восстановления на astermail.org/reset остаётся запасным вариантом, если ошибки продолжатся. Данные на сервере остаются без изменений.",
-    send_limit_reached:
-      "Достигнут дневной лимит на отправку. Повторная попытка через {{time}} обычно помогает. Черновик сохранён.",
-    ip_blocked:
-      "Слишком много неудачных попыток входа. Подождите {{time}} и попробуйте снова. Учётная запись не заблокирована.",
     an_error_occurred: "Попробуйте снова.",
     failed_to_block_sender:
       "Не удалось заблокировать этого отправителя. Попробуйте снова.",
@@ -10490,6 +10789,192 @@ export const ru = {
       "Ghost-адрес можно только продлить, но не сократить.",
     ghost_expiry_update_failed: "Срок действия не обновился. Попробуйте снова.",
     failed_to_activate_ghost_mode: "Попробуйте снова.",
+    failed_to_queue_email:
+      "Не удалось сохранить это письмо для отправки позже. Попробуйте снова. Черновик сохранён.",
+    failed_to_send_queued:
+      "Это письмо не отправлено. Попробуйте снова. Черновик сохранён.",
+    failed_to_send_external_queued:
+      "Это письмо не отправлено через связанный внешний аккаунт. Попробуйте снова. Черновик сохранён.",
+    authentication_failed:
+      "Вход не завершился. Попробуйте снова. Ваш аккаунт не заблокирован.",
+    failed_to_snooze_email:
+      "Это письмо не отложено. Попробуйте снова. Оно по-прежнему во «Входящих».",
+    failed_to_snooze_emails: "Попробуйте снова.",
+    failed_to_unsnooze_email:
+      "Это письмо не вернулось во «Входящие». Попробуйте снова.",
+    failed_to_list_snoozed:
+      "Отложенные письма не загрузились. Попробуйте снова. Они в безопасности на сервере.",
+    auth_required: "Войдите, чтобы продолжить.",
+    no_permission:
+      "У вас нет доступа к этому действию. Если это ошибка, обратитесь к администратору.",
+    invalid_request:
+      "Не удалось обработать этот запрос. Обновите страницу и попробуйте снова.",
+    conflict:
+      "Это уже изменил кто-то или что-то другое. Обновление покажет актуальную версию.",
+    rate_limited: "Слишком часто. Подождите немного и повторите попытку.",
+    internal_error:
+      "На нашей стороне возникла ошибка сервера. Обычно помогает повторная попытка через некоторое время. Мы разбираемся.",
+    request_timeout:
+      "Запрос занял слишком много времени. Проверьте подключение и попробуйте снова.",
+    unexpected_error: "Что-то пошло не так. Попробуйте снова.",
+    encryption_keys_not_loaded:
+      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
+    session_expired_reenter:
+      "Ваша сессия завершена. Пароль восстановит её. Ваша работа сохранена.",
+    encryption_keys_unavailable:
+      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
+    session_expired_send:
+      "Сессия завершилась до того, как письмо было отправлено. Повторный вход отправит его. Черновик сохранён.",
+    failed_encrypt_envelope:
+      "Не удалось защитить это письмо для отправки. Попробуйте снова. Черновик сохранён.",
+    failed_pgp_encrypt:
+      "Не удалось зашифровать это письмо ключом PGP получателя. Попробуйте снова. Черновик сохранён.",
+    no_authenticated_account:
+      "На этом устройстве не найдена учётная запись с выполненным входом. Войдите, чтобы продолжить.",
+    daily_limit_reached:
+      "Вы исчерпали дневной лимит отправки. Попробуйте через {{time}}. Черновик сохранён.",
+    that_provider: "этого провайдера",
+    too_many_recipients:
+      "В этом письме больше получателей, чем можно охватить одним письмом. Ваш аккаунт может отправлять {{max}} получателям за раз, и этот лимит растёт в течение первой недели. Отправка небольшими частями сработает. Черновик сохранён.",
+    recipient_concentration:
+      "Вы отправили столько писем на адреса {{domain}}, сколько мы допускаем за час. Такая массовая отправка одному провайдеру приводит к блокировке наших почтовых серверов. Попытка через {{time}} сработает. Черновик сохранён.",
+    attachments_too_large:
+      "Вложения в сумме превышают {{size}}. Это максимум для одного письма на вашем тарифе. Удалите или уменьшите файл, чтобы отправить. Черновик сохранён.",
+    too_many_attachments:
+      "В письме больше {{max}} вложений. Это максимум для одного письма. Удалите несколько, чтобы отправить. Черновик сохранён.",
+    failed_send_email:
+      "Это письмо не отправлено. Попробуйте снова. Черновик сохранён.",
+    cannot_send_no_keys:
+      "У вас включено обязательное шифрование, но у нас нет ключа для {{recipients}}. Попросите их поделиться ключом или отключите обязательное шифрование в Настройках. Черновик сохранён.",
+    sender_address_refused:
+      "Aster не удалось отправить это сообщение с адреса в поле «От». Чтобы отправить его, выберите другой адрес. Черновик сохранён.",
+    cannot_send_no_recipient_keys:
+      "У вас включено обязательное шифрование, но ни у кого из получателей нет ключа в базе. Попросите их поделиться ключом или отключите обязательное шифрование в Настройках. Черновик сохранён.",
+    cannot_send_no_recovery_key:
+      "Aster пока не может отправить это сообщение: в учётной записи получателя нет ключей для его чтения. Попросите его открыть Aster на любом устройстве или обновить приложение, чтобы обновить ключи, затем повторите попытку. Черновик сохранён.",
+    message_password_too_weak:
+      "Пароль сообщения слишком слабый, поэтому сообщение не было отправлено. Используйте не менее 12 символов, включая цифру, специальный символ или заглавные и строчные буквы.",
+    recipient_key_untrusted:
+      "Ключ шифрования получателя изменился, поэтому сообщение не было отправлено. Чтобы отправить его, подтвердите изменение с этим человеком другим способом, затем выберите «Доверять новому ключу».",
+    key_trust_check_failed:
+      "Не удалось проверить ключи шифрования получателей, поэтому сообщение не было отправлено. Проверьте подключение и повторите попытку.",
+    recipient_classification_unavailable:
+      "Не удалось определить, как доставить сообщение для {{recipients}}. Проверьте подключение и повторите попытку.",
+    failed_send_external:
+      "Это письмо не отправлено через связанный внешний аккаунт. Попробуйте снова. Черновик сохранён.",
+    failed_queue_email:
+      "Не удалось сохранить это письмо для отправки позже. Попробуйте снова. Черновик сохранён.",
+    no_active_account:
+      "На этом устройстве не найдена учётная запись с выполненным входом. Войдите, чтобы продолжить.",
+    failed_queue_reply:
+      "Не удалось сохранить этот ответ для отправки позже. Попробуйте снова. Черновик сохранён.",
+    no_recipients: "Перед отправкой нужен хотя бы один получатель.",
+    failed_queue_forward:
+      "Не удалось сохранить эту пересылку для отправки позже. Попробуйте снова. Черновик сохранён.",
+    failed_send:
+      "Это письмо не отправлено. Попробуйте снова. Черновик сохранён.",
+    send_unconfirmed:
+      "Aster не удалось подтвердить отправку этого письма. Прежде чем пробовать снова, проверьте папку «Отправленные». Черновик сохранён.",
+    scheduled_may_have_sent:
+      "Это запланированное письмо не отменено, так как оно, возможно, уже отправлено. Проверьте папку «Отправленные».",
+    incorrect_password:
+      "Неверный пароль. Попробуйте снова. Ваш аккаунт не заблокирован.",
+    no_keys_available:
+      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
+    session_expired_login:
+      "Сессия завершилась. Войдите снова, чтобы продолжить. Данные и черновики сохранены на сервере.",
+    session_sign_in_as:
+      "Чтобы продолжить пользоваться этим календарем, войдите как {{email}}.",
+    session_account_switched:
+      "Вы сменили аккаунт в другом приложении Aster. Чтобы использовать этот аккаунт здесь, войдите в него.",
+    session_identity_mismatch:
+      "На этом устройстве был выполнен вход в другую учётную запись, поэтому мы завершили сеанс, чтобы разделить учётные записи. Достаточно войти снова. Ваши данные не затронуты.",
+    vault_rolled_back:
+      "На этом устройстве хранится более новая копия ваших ключей шифрования, чем та, которую отправил сервер, поэтому Aster Calendar не использовал старую копию. Войдите снова. Если это повторяется, обратитесь в службу поддержки.",
+    key_material_unavailable:
+      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
+    storage_compromised:
+      "Зашифрованные данные на этом устройстве не соответствуют ожидаемым, что может указывать на вмешательство. Часто помогает выйти и снова войти. Если предупреждение повторится, немедленно свяжитесь с hello@astermail.org. Ваши данные на сервере не изменились.",
+    registration_failed:
+      "Регистрация не завершена. Попробуйте начать заново. Аккаунт не был создан.",
+    registration_cancelled: "Регистрация отменена",
+    authentication_failed_webauthn:
+      "Вход с ключом безопасности не завершился или был отменён. Попробуйте снова.",
+    authentication_cancelled: "Аутентификация отменена",
+    passkey_not_available_here:
+      "Это устройство не может использовать ваш ключ доступа здесь. Используйте приложение-аутентификатор или резервный код.",
+    alias_empty: "Здесь нужно название псевдонима.",
+    alias_too_short: "Используйте не менее 3 символов.",
+    alias_too_long: "Используйте не более 64 символов.",
+    alias_consecutive_dots:
+      "В псевдониме не допускаются последовательные точки.",
+    alias_numeric_only: "Имя псевдонима не может состоять только из цифр.",
+    alias_not_available: "Этот псевдоним занят. Другой должен подойти.",
+    domain_empty: "Здесь нужно доменное имя.",
+    domain_too_long: "Этот домен слишком длинный. Подойдёт более короткий.",
+    domain_invalid_format: "Введите действительный домен.",
+    domain_invalid_label:
+      "Одна из частей этого домена слишком длинная или слишком короткая. Проверьте домен и попробуйте снова.",
+    domain_invalid_chars:
+      "Этот домен содержит недопустимые символы. Проверьте написание и попробуйте снова.",
+    address_empty: "Здесь нужен адрес перед символом @.",
+    address_too_short: "Введите хотя бы один символ.",
+    address_too_long: "Используйте не более 64 символов.",
+    address_consecutive_dots: "В адресе не допускаются последовательные точки.",
+    address_numeric_only: "Адрес не может состоять только из цифр.",
+    max_accounts:
+      "Одновременно активны не более {{max}} аккаунтов. Удаление одного освободит место для другого.",
+    account_already_added:
+      "Этот аккаунт уже вошёл в систему на этом устройстве. Переключитесь на него через меню аккаунтов.",
+    failed_encrypt_draft:
+      "Не удалось надёжно сохранить черновик на этом устройстве. Попробуйте снова. Набранный текст остался в окне письма.",
+    failed_decrypt_draft:
+      "Не удалось открыть черновик на этом устройстве. Обычно помогает выйти и снова войти, затем повторить попытку.",
+    version_conflict:
+      "Это уже изменил кто-то или что-то другое. Обновление покажет актуальную версию.",
+    connection_failed:
+      "Не удалось связаться с сервером. Обычно помогает проверка подключения и повторная попытка.",
+    alias_invalid_chars:
+      "Допустимые символы: буквы, цифры, точки, подчёркивания и дефисы.",
+    address_invalid_chars:
+      "Допустимые символы: буквы, цифры, точки, подчёркивания и дефисы.",
+    domain_reserved:
+      "Домены astermail.org и aster.cx нельзя использовать здесь. Подойдёт другой домен, которым вы владеете.",
+    file_too_large:
+      "Этот файл {{size}} МБ, что превышает лимит {{limit}} МБ. Подойдёт меньший файл.",
+    no_emails_in_mbox:
+      "В этом MBOX-файле нет читаемых писем. Попробуйте другой экспорт.",
+    no_emails_in_pst:
+      "В этом PST-файле нет читаемых писем. Попробуйте другой экспорт.",
+    no_data_in_csv: "В этом CSV нет строк. Попробуйте другой файл.",
+    email_skipped_size:
+      "Письмо {{number}} пропущено, так как превышает лимит в 50 МБ. Импорт продолжается.",
+    failed_parse_email:
+      "Письмо {{number}} не удалось прочитать: {{error}}. Импорт продолжается.",
+    failed_parse_pst:
+      "Не удалось прочитать сообщение в этом PST-файле: {{error}}. Попробуйте экспортировать из Outlook как MBOX.",
+    pst_conversion_required:
+      "Aster не может читать PST-файлы напрямую. Экспортируйте письма из Outlook как MBOX или отдельные EML-файлы.",
+    failed_parse_pst_file:
+      "Этот PST-файл не удалось прочитать: {{error}}. Обычно помогает экспорт из почтового клиента как MBOX.",
+    no_valid_emails_csv:
+      "В этом CSV не найдено пригодных писем. Файлу нужны столбцы вроде from, to, subject, body и date. Проверьте заголовки и попробуйте снова.",
+    failed_parse_csv:
+      "Не удалось прочитать этот CSV: {{error}}. Проверьте файл и попробуйте снова.",
+    failed_parse_eml:
+      "Не удалось прочитать этот EML: {{error}}. Проверьте файл и попробуйте снова.",
+    row_skipped:
+      "Строка {{number}} пропущена из-за отсутствия обязательных полей. Импорт продолжается.",
+    emails_skipped_invalid:
+      "Мы пропустили {{count}} писем без отправителя или текста. Остальные импортированы.",
+    unrecognized_format:
+      "Aster не может прочитать {{name}}. Поддерживаемые форматы: MBOX, EML, CSV и PST. Сохраните файл в одном из них и попробуйте снова.",
+    unknown_error:
+      "Что-то пошло не так. Попробуйте снова. Нам не удалось установить причину.",
+    health_check_failed: "Диагностика не завершилась. Попробуйте снова.",
+    unexpected_health_check_error: "Попробуйте снова.",
+    all_emails_rejected:
+      "Все письма в этом файле ({{count}}) пропущены, потому что в каждом нет отправителя или текста, поэтому ничего не импортировано. Проверьте исходный экспорт и попробуйте снова.",
     wrong_vault_password:
       "Этот пароль не разблокировал ваши ключи на этом устройстве. Попробуйте снова. Если не получается, используйте код восстановления на astermail.org/reset. Ваши данные на сервере не изменились.",
     vault_tampered:
@@ -10528,202 +11013,334 @@ export const ru = {
       "Проверка подлинности этого устройства не совпала, что может указывать на вмешательство. Повторно привяжите его из десктопного приложения, и если предупреждение появится снова, напишите на hello@astermail.org.",
     metadata_migration_stalled:
       "Нам не удалось завершить обновление локального хранилища после нескольких попыток. Проверка соединения и повторный запуск Aster обычно помогают. Ваша почта на сервере в безопасности.",
-    account_already_added:
-      "Этот аккаунт уже вошёл в систему на этом устройстве. Переключитесь на него через меню аккаунтов.",
-    address_consecutive_dots: "В адресе не допускаются последовательные точки.",
-    address_numeric_only: "Адрес не может состоять только из цифр.",
-    address_empty: "Здесь нужен адрес перед символом @.",
-    address_invalid_chars:
-      "Допустимые символы: буквы, цифры, точки, подчёркивания и дефисы.",
-    address_too_long: "Используйте не более 64 символов.",
-    address_too_short: "Введите хотя бы один символ.",
-    alias_consecutive_dots:
-      "В псевдониме не допускаются последовательные точки.",
-    alias_numeric_only: "Имя псевдонима не может состоять только из цифр.",
-    alias_empty: "Здесь нужно название псевдонима.",
-    alias_invalid_chars:
-      "Допустимые символы: буквы, цифры, точки, подчёркивания и дефисы.",
-    alias_not_available: "Этот псевдоним занят. Другой должен подойти.",
-    alias_too_long: "Используйте не более 64 символов.",
-    alias_too_short: "Используйте не менее 3 символов.",
-    all_emails_rejected:
-      "Все письма в этом файле ({{count}}) пропущены, потому что в каждом нет отправителя или текста, поэтому ничего не импортировано. Проверьте исходный экспорт и попробуйте снова.",
-    auth_required: "Войдите, чтобы продолжить.",
-    authentication_cancelled: "Аутентификация отменена",
-    passkey_not_available_here:
-      "Это устройство не может использовать ваш ключ доступа здесь. Используйте приложение-аутентификатор или резервный код.",
-    authentication_failed:
-      "Вход не завершился. Попробуйте снова. Ваш аккаунт не заблокирован.",
-    authentication_failed_webauthn:
-      "Вход с ключом безопасности не завершился или был отменён. Попробуйте снова.",
-    cannot_send_no_keys:
-      "У вас включено обязательное шифрование, но у нас нет ключа для {{recipients}}. Попросите их поделиться ключом или отключите обязательное шифрование в Настройках. Черновик сохранён.",
-    sender_address_refused:
-      "Aster не удалось отправить это сообщение с адреса в поле «От». Чтобы отправить его, выберите другой адрес. Черновик сохранён.",
-    cannot_send_no_recipient_keys:
-      "У вас включено обязательное шифрование, но ни у кого из получателей нет ключа в базе. Попросите их поделиться ключом или отключите обязательное шифрование в Настройках. Черновик сохранён.",
-    cannot_send_no_recovery_key:
-      "Aster пока не может отправить это сообщение: в учётной записи получателя нет ключей для его чтения. Попросите его открыть Aster на любом устройстве или обновить приложение, чтобы обновить ключи, затем повторите попытку. Черновик сохранён.",
-    message_password_too_weak:
-      "Пароль сообщения слишком слабый, поэтому сообщение не было отправлено. Используйте не менее 12 символов, включая цифру, специальный символ или заглавные и строчные буквы.",
-    recipient_key_untrusted:
-      "Ключ шифрования получателя изменился, поэтому сообщение не было отправлено. Чтобы отправить его, подтвердите изменение с этим человеком другим способом, затем выберите «Доверять новому ключу».",
-    key_trust_check_failed:
-      "Не удалось проверить ключи шифрования получателей, поэтому сообщение не было отправлено. Проверьте подключение и повторите попытку.",
-    recipient_classification_unavailable:
-      "Не удалось определить, как доставить сообщение для {{recipients}}. Проверьте подключение и повторите попытку.",
-    conflict:
-      "Это уже изменил кто-то или что-то другое. Обновление покажет актуальную версию.",
-    connection_failed:
-      "Не удалось связаться с сервером. Обычно помогает проверка подключения и повторная попытка.",
-    daily_limit_reached:
-      "Вы исчерпали дневной лимит отправки. Попробуйте через {{time}}. Черновик сохранён.",
-    that_provider: "этого провайдера",
-    too_many_recipients:
-      "В этом письме больше получателей, чем можно охватить одним письмом. Ваш аккаунт может отправлять {{max}} получателям за раз, и этот лимит растёт в течение первой недели. Отправка небольшими частями сработает. Черновик сохранён.",
-    recipient_concentration:
-      "Вы отправили столько писем на адреса {{domain}}, сколько мы допускаем за час. Такая массовая отправка одному провайдеру приводит к блокировке наших почтовых серверов. Попытка через {{time}} сработает. Черновик сохранён.",
-    domain_empty: "Здесь нужно доменное имя.",
-    domain_invalid_chars:
-      "Этот домен содержит недопустимые символы. Проверьте написание и попробуйте снова.",
-    domain_invalid_format: "Введите действительный домен.",
-    domain_invalid_label:
-      "Одна из частей этого домена слишком длинная или слишком короткая. Проверьте домен и попробуйте снова.",
-    domain_reserved:
-      "Домены astermail.org и aster.cx нельзя использовать здесь. Подойдёт другой домен, которым вы владеете.",
-    domain_too_long: "Этот домен слишком длинный. Подойдёт более короткий.",
-    email_skipped_size:
-      "Письмо {{number}} пропущено, так как превышает лимит в 50 МБ. Импорт продолжается.",
-    emails_skipped_invalid:
-      "Мы пропустили {{count}} писем без отправителя или текста. Остальные импортированы.",
-    encryption_keys_not_loaded:
-      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
-    encryption_keys_unavailable:
-      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
-    crypto_module_unavailable:
-      "Не удалось загрузить шифрование на этом устройстве. Обычно помогает перезагрузка страницы. Если это повторяется, проверьте подключение.",
-    failed_decrypt_draft:
-      "Не удалось открыть черновик на этом устройстве. Обычно помогает выйти и снова войти, затем повторить попытку.",
-    failed_encrypt_draft:
-      "Не удалось надёжно сохранить черновик на этом устройстве. Попробуйте снова. Набранный текст остался в окне письма.",
-    failed_encrypt_envelope:
-      "Не удалось защитить это письмо для отправки. Попробуйте снова. Черновик сохранён.",
-    failed_pgp_encrypt:
-      "Не удалось зашифровать это письмо ключом PGP получателя. Попробуйте снова. Черновик сохранён.",
-    failed_parse_csv:
-      "Не удалось прочитать этот CSV: {{error}}. Проверьте файл и попробуйте снова.",
-    failed_parse_email:
-      "Письмо {{number}} не удалось прочитать: {{error}}. Импорт продолжается.",
-    failed_parse_eml:
-      "Не удалось прочитать этот EML: {{error}}. Проверьте файл и попробуйте снова.",
-    failed_parse_pst:
-      "Не удалось прочитать сообщение в этом PST-файле: {{error}}. Попробуйте экспортировать из Outlook как MBOX.",
-    failed_parse_pst_file:
-      "Этот PST-файл не удалось прочитать: {{error}}. Обычно помогает экспорт из почтового клиента как MBOX.",
-    failed_queue_email:
-      "Не удалось сохранить это письмо для отправки позже. Попробуйте снова. Черновик сохранён.",
-    failed_queue_forward:
-      "Не удалось сохранить эту пересылку для отправки позже. Попробуйте снова. Черновик сохранён.",
-    failed_queue_reply:
-      "Не удалось сохранить этот ответ для отправки позже. Попробуйте снова. Черновик сохранён.",
-    failed_send:
-      "Это письмо не отправлено. Попробуйте снова. Черновик сохранён.",
-    send_unconfirmed:
-      "Aster не удалось подтвердить отправку этого письма. Прежде чем пробовать снова, проверьте папку «Отправленные». Черновик сохранён.",
-    scheduled_may_have_sent:
-      "Это запланированное письмо не отменено, так как оно, возможно, уже отправлено. Проверьте папку «Отправленные».",
-    attachments_too_large:
-      "Вложения в сумме превышают {{size}}. Это максимум для одного письма на вашем тарифе. Удалите или уменьшите файл, чтобы отправить. Черновик сохранён.",
-    too_many_attachments:
-      "В письме больше {{max}} вложений. Это максимум для одного письма. Удалите несколько, чтобы отправить. Черновик сохранён.",
-    failed_send_email:
-      "Это письмо не отправлено. Попробуйте снова. Черновик сохранён.",
-    failed_send_external:
-      "Это письмо не отправлено через связанный внешний аккаунт. Попробуйте снова. Черновик сохранён.",
-    failed_to_list_snoozed:
-      "Отложенные письма не загрузились. Попробуйте снова. Они в безопасности на сервере.",
-    failed_to_queue_email:
-      "Не удалось сохранить это письмо для отправки позже. Попробуйте снова. Черновик сохранён.",
-    failed_to_send_external_queued:
-      "Это письмо не отправлено через связанный внешний аккаунт. Попробуйте снова. Черновик сохранён.",
-    failed_to_send_queued:
-      "Это письмо не отправлено. Попробуйте снова. Черновик сохранён.",
-    failed_to_snooze_email:
-      "Это письмо не отложено. Попробуйте снова. Оно по-прежнему во «Входящих».",
-    failed_to_snooze_emails: "Попробуйте снова.",
-    failed_to_unsnooze_email:
-      "Это письмо не вернулось во «Входящие». Попробуйте снова.",
-    file_too_large:
-      "Этот файл {{size}} МБ, что превышает лимит {{limit}} МБ. Подойдёт меньший файл.",
-    health_check_failed: "Диагностика не завершилась. Попробуйте снова.",
-    incorrect_password:
-      "Неверный пароль. Попробуйте снова. Ваш аккаунт не заблокирован.",
-    internal_error:
-      "На нашей стороне возникла ошибка сервера. Обычно помогает повторная попытка через некоторое время. Мы разбираемся.",
-    invalid_request:
-      "Не удалось обработать этот запрос. Обновите страницу и попробуйте снова.",
-    session_sign_in_as:
-      "Чтобы продолжить пользоваться этим календарем, войдите как {{email}}.",
-    session_account_switched:
-      "Вы сменили аккаунт в другом приложении Aster. Чтобы использовать этот аккаунт здесь, войдите в него.",
-    session_identity_mismatch:
-      "На этом устройстве был выполнен вход в другую учётную запись, поэтому мы завершили сеанс, чтобы разделить учётные записи. Достаточно войти снова. Ваши данные не затронуты.",
-    vault_rolled_back:
-      "На этом устройстве хранится более новая копия ваших ключей шифрования, чем та, которую отправил сервер, поэтому Aster Calendar не использовал старую копию. Войдите снова. Если это повторяется, обратитесь в службу поддержки.",
-    key_material_unavailable:
-      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
-    max_accounts:
-      "Одновременно активны не более {{max}} аккаунтов. Удаление одного освободит место для другого.",
-    no_active_account:
-      "На этом устройстве не найдена учётная запись с выполненным входом. Войдите, чтобы продолжить.",
-    no_authenticated_account:
-      "На этом устройстве не найдена учётная запись с выполненным входом. Войдите, чтобы продолжить.",
-    no_data_in_csv: "В этом CSV нет строк. Попробуйте другой файл.",
-    no_emails_in_mbox:
-      "В этом MBOX-файле нет читаемых писем. Попробуйте другой экспорт.",
-    no_emails_in_pst:
-      "В этом PST-файле нет читаемых писем. Попробуйте другой экспорт.",
-    no_keys_available:
-      "Ваши закрытые ключи заблокированы на этом устройстве. Пароль их разблокирует. Ключи на сервере не изменились.",
-    no_permission:
-      "У вас нет доступа к этому действию. Если это ошибка, обратитесь к администратору.",
-    no_recipients: "Перед отправкой нужен хотя бы один получатель.",
-    no_valid_emails_csv:
-      "В этом CSV не найдено пригодных писем. Файлу нужны столбцы вроде from, to, subject, body и date. Проверьте заголовки и попробуйте снова.",
-    pst_conversion_required:
-      "Aster не может читать PST-файлы напрямую. Экспортируйте письма из Outlook как MBOX или отдельные EML-файлы.",
-    rate_limited: "Слишком часто. Подождите немного и повторите попытку.",
-    registration_cancelled: "Регистрация отменена",
-    registration_failed:
-      "Регистрация не завершена. Попробуйте начать заново. Аккаунт не был создан.",
-    request_timeout:
-      "Запрос занял слишком много времени. Проверьте подключение и попробуйте снова.",
-    row_skipped:
-      "Строка {{number}} пропущена из-за отсутствия обязательных полей. Импорт продолжается.",
-    session_expired_login:
-      "Сессия завершилась. Войдите снова, чтобы продолжить. Данные и черновики сохранены на сервере.",
-    session_expired_reenter:
-      "Ваша сессия завершена. Пароль восстановит её. Ваша работа сохранена.",
-    session_expired_send:
-      "Сессия завершилась до того, как письмо было отправлено. Повторный вход отправит его. Черновик сохранён.",
-    storage_compromised:
-      "Зашифрованные данные на этом устройстве не соответствуют ожидаемым, что может указывать на вмешательство. Часто помогает выйти и снова войти. Если предупреждение повторится, немедленно свяжитесь с hello@astermail.org. Ваши данные на сервере не изменились.",
-    unexpected_error: "Что-то пошло не так. Попробуйте снова.",
-    unexpected_health_check_error: "Попробуйте снова.",
-    unknown_error:
-      "Что-то пошло не так. Попробуйте снова. Нам не удалось установить причину.",
-    unrecognized_format:
-      "Aster не может прочитать {{name}}. Поддерживаемые форматы: MBOX, EML, CSV и PST. Сохраните файл в одном из них и попробуйте снова.",
-    version_conflict:
-      "Это уже изменил кто-то или что-то другое. Обновление покажет актуальную версию.",
-    post_quantum_unavailable:
-      "Aster защищает письма между аккаунтами Aster постквантовым шифрованием, а {{recipients}} ещё не опубликовал постквантовые ключи. Попросите его открыть Aster или обновить приложение и повторите попытку. Черновик сохранён.",
     load_failed: "Не удалось загрузить. Попробуйте снова.",
     data_integrity_failed:
       "Эти данные не прошли проверку целостности и не были загружены.",
     note_too_large: "Заметка слишком длинная. Сократите её и попробуйте снова.",
     number_out_of_range: "Введите целое число от {{min}} до {{max}}.",
     invalid_date: "Введите корректную дату.",
+  },
+  mail_rules: {
+    apply_to_existing_canceled_encrypted_many:
+      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
+    apply_to_existing_canceled_encrypted_few:
+      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных письма, так как их может прочитать только ваше устройство.",
+    apply_to_existing_done_encrypted_many:
+      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
+    apply_to_existing_done_encrypted_few:
+      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных письма, так как их может прочитать только ваше устройство.",
+    editor_description: "Назовите правило и укажите, что оно должно делать.",
+    editor_server_notice:
+      "Правила выполняются на серверах Aster, поэтому Aster может читать их условия и адреса пересылки.",
+    drag_handle: "Маркер перетаскивания",
+    title: "Правила почты",
+    subtitle: "Автоматическая организация входящей почты.",
+    new_rule: "Новое правило",
+    edit_rule: "Редактировать правило",
+    create_rule: "Создать правило",
+    save_rule: "Сохранить правило",
+    cancel: "Отмена",
+    delete: "Удалить",
+    rule_name_placeholder: "Название правила",
+    rule_color: "Цвет",
+    when_mail_matches: "Когда письмо соответствует",
+    match_all: "все условия",
+    match_any: "любое условие",
+    do_this: "Выполнить",
+    add_condition: "Добавить условие",
+    apply_to_existing: "Применить к существующей почте сейчас",
+    apply_to_existing_started:
+      "Правило применяется к вашей существующей почте. Обработка идёт в фоновом режиме.",
+    apply_to_existing_failed: "Не удалось запустить применение правила.",
+    apply_to_existing_cancel: "Остановить применение",
+    apply_to_existing_cancel_failed: "Не удалось остановить этот запуск.",
+    apply_to_existing_queued: "В очереди...",
+    apply_to_existing_progress:
+      "Применение: проверено {{scanned}}, обновлено {{applied}}",
+    apply_to_existing_progress_total:
+      "Применение: проверено {{scanned}} из {{total}}, обновлено {{applied}}",
+    apply_to_existing_done:
+      "Готово: проверено {{scanned}}, обновлено {{applied}}",
+    apply_to_existing_done_encrypted:
+      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
+    apply_to_existing_done_encrypted_one:
+      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованное письмо, так как его может прочитать только ваше устройство.",
+    apply_to_existing_done_encrypted_other:
+      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
+    apply_to_existing_canceled: "Остановлено: обновлено {{applied}}",
+    apply_to_existing_canceled_encrypted:
+      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
+    apply_to_existing_canceled_encrypted_one:
+      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованное письмо, так как его может прочитать только ваше устройство.",
+    apply_to_existing_canceled_encrypted_other:
+      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
+    apply_to_existing_error:
+      "Не удалось применить к существующей почте. Попробуйте снова.",
+    local_apply_progress:
+      "Проверка зашифрованных писем на этом устройстве: {{checked}} из {{total}}",
+    local_apply_done:
+      "Зашифрованных писем проверено на этом устройстве: {{checked}}, обновлено: {{applied}}.",
+    local_apply_unreadable:
+      "Писем, которые не удалось расшифровать: {{unreadable}}.",
+    local_apply_capped: "Проверены только {{limit}} самых новых писем.",
+    local_apply_failed:
+      "Не удалось обновить некоторые зашифрованные письма. Попробуйте снова.",
+    local_apply_unsupported:
+      "Это правило использует условия, которые может проверить только сервер, поэтому оно не может сортировать зашифрованные письма.",
+    empty_title: "Правил пока нет",
+    empty_description:
+      "Создайте первое правило для автоматической организации входящей почты.",
+    empty_cta: "Создать правило",
+    applied_count: "Применено к {{count}} сообщениям",
+    applied_count_one: "Применено к {{count}} сообщению",
+    field_from: "От",
+    field_to: "Кому/Копия/Скр. копия",
+    field_subject: "Тема",
+    field_body: "Текст",
+    field_has_attachment: "Есть вложение",
+    op_is: "является",
+    op_contains: "содержит",
+    op_is_not: "не является",
+    op_starts_with: "начинается с",
+    op_yes: "да",
+    op_no: "нет",
+    action_move_to: "Переместить в",
+    action_apply_label: "Применить метку",
+    action_apply_labels: "Применить метки",
+    alias_delivery_conflict:
+      "Алиас {{ alias }} доставляет в {{ alias_target }}, поэтому это правило с {{ rule_target }} окажется главнее.",
+    alias_label_conflict:
+      "Алиас {{ alias }} помечает почту меткой {{ alias_target }}, а это правило добавляет ещё {{ rule_target }}.",
+    action_mark_as: "Пометить как",
+    action_star: "Отметить звёздочкой",
+    action_skip_inbox: "Пропустить входящие",
+    action_delete: "Удалить",
+    action_forward: "Переслать",
+    action_auto_reply: "Автоответ",
+    action_pin: "Закрепить",
+    action_snooze: "Отложить",
+    action_categorize: "Категоризировать",
+    action_notify: "Уведомить",
+    field_reply_to: "Ответить",
+    field_cc: "Копия",
+    field_bcc: "Скр. копия",
+    field_any_recipient: "Любой получатель",
+    field_header: "Заголовок",
+    field_list_id: "List-ID",
+    field_attachment_name: "Имя вложения",
+    field_is_reply: "Ответ",
+    field_is_forward: "Пересылка",
+    field_is_auto_submitted: "Автоотправка",
+    field_has_calendar_invite: "Есть приглашение в календарь",
+    field_has_list_id: "Есть List-ID",
+    field_attachment_size: "Размер вложения",
+    field_total_size: "Общий размер",
+    field_recipient_count: "Количество получателей",
+    field_spam_score: "Оценка спама",
+    field_date_received: "Дата получения",
+    field_dkim_result: "Результат DKIM",
+    field_spf_result: "Результат SPF",
+    field_dmarc_result: "Результат DMARC",
+    op_does_not_contain: "не содержит",
+    op_ends_with: "заканчивается на",
+    op_is_empty: "пусто",
+    op_matches_regex: "совпадает с regex",
+    op_matches_domain: "совпадает с доменом",
+    op_does_not_match_domain: "не совпадает с доменом",
+    op_greater_than: "больше",
+    op_less_than: "меньше",
+    op_equals: "равно",
+    op_older_than_days: "старше (дней)",
+    op_newer_than_days: "новее (дней)",
+    regex_invalid:
+      "Это регулярное выражение недействительно. Проверьте синтаксис и попробуйте снова.",
+    regex_empty: "Перед сохранением нужен шаблон regex.",
+    regex_too_long: "Этот regex слишком длинный. Подойдёт сокращённая версия.",
+    regex_backreference:
+      "Обратные ссылки вида \\1 не поддерживаются. Перепишите шаблон без них.",
+    regex_lookaround:
+      "Опережающая и ретроспективная проверки не поддерживаются. Перепишите шаблон без них.",
+    last_condition_required:
+      "Перед сохранением правила нужно добавить хотя бы одно условие.",
+    last_action_required:
+      "Перед сохранением правила нужно добавить хотя бы одно действие.",
+    read: "Прочитано",
+    unread: "Непрочитанное",
+    none: "Нет",
+    no_labels: "Нет меток",
+    no_labels_create_hint: "Меток пока нет. Создайте новую в боковой панели.",
+    delete_rule_title: "Удалить правило?",
+    delete_rule_body:
+      "Входящая почта больше не будет фильтроваться этим правилом.",
+    menu_enable: "Включить",
+    menu_disable: "Отключить",
+    menu_duplicate: "Дублировать",
+    menu_delete: "Удалить",
+    menu_run_on_existing: "Применить к существующей почте",
+    and_label: "И",
+    or_label: "ИЛИ",
+    value_placeholder: "Значение",
+    pick_folder: "Выбрать папку",
+    pick_labels: "Выбрать метки",
+    load_failed:
+      "Правила не загрузились. Попробуйте снова. Сохранённые правила в безопасности.",
+    save_failed:
+      "Это правило не сохранилось. Попробуйте снова. Прежняя версия по-прежнему действует.",
+    reorder_failed:
+      "Новый порядок не сохранился. Попробуйте снова. Правила по-прежнему выполняются в прежнем порядке.",
+    rule_delete_failed:
+      "Это правило не удалено. Попробуйте снова. Правило по-прежнему действует.",
+    snooze_needs_future: "Выберите дату и время в будущем.",
+    at_limit_upgrade:
+      "Вы достигли лимита правил. Обновите тарифный план, чтобы добавить больше.",
+    rule_limit_reached: "Достигнут лимит правил",
+    rule_limit_body:
+      "Вы достигли лимита правил. Обновите тарифный план, чтобы добавить больше.",
+    match_case: "С учётом регистра",
+    header_name_placeholder: "Имя заголовка",
+    value_unit_bytes: "Б",
+    value_unit_kb: "КБ",
+    value_unit_mb: "МБ",
+    value_unit_gb: "ГБ",
+    value_unit_days: "дней",
+    auth_pass: "прошла",
+    auth_fail: "не прошла",
+    auth_none: "нет",
+    auth_missing: "отсутствует",
+    category_primary: "Входящие",
+    category_important: "Важное",
+    category_promotions: "Скидки",
+    category_social: "Соцсети",
+    category_updates: "Уведомления",
+    category_forums: "Обсуждения",
+    template_placeholder: "Шаблон",
+    forward_to_placeholder: "alice@example.com",
+    snooze_1_hour: "1 час",
+    snooze_1_day: "1 день",
+    snooze_3_days: "3 дня",
+    snooze_1_week: "1 неделя",
+    snooze_custom: "Пользовательская дата",
+    notify_on: "вкл",
+    notify_off: "выкл",
+    pin_label: "Закрепить",
+    add_action: "Добавить действие",
+    more_actions: "Ещё действия",
+    coming_soon: "Скоро",
+    untitled_rule_name: "Правило без названия",
+    hint_name_required: "Здесь нужно название правила.",
+    hint_conditions_required:
+      "Перед сохранением правила нужно добавить хотя бы одно условие.",
+    hint_actions_required:
+      "Перед сохранением правила нужно добавить хотя бы одно действие.",
+    hint_condition_incomplete:
+      "Каждое условие должно быть заполнено перед сохранением правила.",
+    hint_forward_required: "Здесь нужен адрес для пересылки.",
+    hint_snooze_required: "Здесь нужна дата откладывания.",
+    hint_categorize_required: "Здесь нужна категория.",
+    hint_move_to_required: "Здесь нужна папка назначения.",
+    hint_labels_required: "Здесь нужна хотя бы одна метка.",
+    remove_action: "Удалить действие",
+    field_section_recipient: "Получатель / Отправитель",
+    field_section_content: "Содержимое",
+    field_section_attachments: "Вложения",
+    field_section_properties: "Свойства",
+    field_section_authentication: "Аутентификация",
+    your_rules: "Ваши правила ({{count}})",
+    pick_an_action: "Выбрать действие",
+    pick_a_field: "Выбрать поле",
+    tab_visual: "Визуальный",
+    tab_expression: "Выражение",
+    expression_placeholder:
+      'from.address is "alice@example.com" and subject contains "квитанция"',
+    expression_parse_error:
+      "Это выражение недействительно. Проверьте синтаксис и попробуйте снова.",
+    expr_empty_expression: "Введите выражение перед сохранением.",
+    expr_unterminated_string: "У значения не хватает закрывающей кавычки.",
+    expr_unexpected_char: 'Символ "{{value}}" здесь не допускается.',
+    expr_unexpected_token:
+      '"{{value}}" здесь неуместно. Проверьте написание, кавычки и скобки.',
+    expr_expected_rparen: "Не хватает закрывающей скобки.",
+    expr_expected_field:
+      "Введите здесь имя поля, например from.address, subject или has_attachment.",
+    expr_unknown_field:
+      '"{{value}}" не является доступным полем. Попробуйте from.address, subject, body, has_attachment, spam_score или date_received.',
+    expr_expected_operator:
+      "Введите здесь оператор, например is, contains, ends_with или greater_than.",
+    expr_expected_string:
+      'Введите значение в кавычках, например "example.com".',
+    expr_expected_number: "Введите здесь число.",
+    expr_invalid_number: "Это число недопустимо.",
+    expr_expected_is: 'Здесь должно быть слово "is".',
+    expr_expected_bool_value: "Введите здесь true или false.",
+    expr_expected_bool_value_got:
+      'Введите здесь true или false, а не "{{value}}".',
+    expr_expected_auth_value: "Введите здесь pass, fail, none или missing.",
+    expr_expected_auth_value_got:
+      'Введите здесь pass, fail, none или missing, а не "{{value}}".',
+    expr_expected_numeric_op:
+      "Введите здесь числовое сравнение, например >, <, = или equals.",
+    expr_expected_date_op: "Введите здесь older_than_days или newer_than_days.",
+    expr_expected_date_op_got:
+      'Введите здесь older_than_days или newer_than_days, а не "{{value}}".',
+    expr_bad_address_op:
+      'Оператор "{{value}}" не работает с полями адреса. Попробуйте is, contains, starts_with, ends_with, matches_domain или matches_regex.',
+    expr_bad_text_op:
+      'Оператор "{{value}}" не работает с текстовыми полями. Попробуйте is, contains, starts_with, ends_with, is_empty или matches_regex.',
+    expr_bad_attachment_op:
+      'Оператор "{{value}}" не работает с именами вложений. Попробуйте contains, ends_with или matches_regex.',
+    expr_unhandled_field: "Это поле нельзя использовать здесь.",
+    expr_misplaced_case_flag:
+      "case_sensitive можно указать только после текстового значения в кавычках.",
+    expr_internal_error:
+      "Не удалось прочитать это выражение. Проверьте синтаксис и повторите попытку.",
+    expr_line_col: "(строка {{line}}, столбец {{col}})",
+    cannot_render_visual:
+      "Это правило содержит вложенные условия, которые визуальный редактор не может отобразить. Отредактировать можно в режиме Выражений.",
+    templates_button: "Шаблоны",
+    templates_title: "Шаблоны правил",
+    templates_subtitle:
+      "Начните с готового правила и настройте его перед сохранением.",
+    templates_search_placeholder: "Поиск шаблонов",
+    templates_empty: "По вашему запросу шаблоны не найдены.",
+    templates_use: "Использовать шаблон",
+    templates_customize: "Нужны ваши данные",
+    templates_category_organize: "Порядок",
+    templates_category_cleanup: "Очистка",
+    templates_category_priority: "Приоритет",
+    templates_category_security: "Безопасность",
+    tpl_folder_auto_clean_name: "Автоочистка папок",
+    tpl_folder_auto_clean_desc:
+      "Автоматически удаляет письма из папки, когда они становятся старше выбранного числа дней. Избранные и закреплённые письма всегда сохраняются.",
+    tpl_newsletters_name: "Сортировать рассылки",
+    tpl_newsletters_desc:
+      "Если письмо пришло из рассылки (в нём есть заголовок List-Id), помещайте его в категорию «Рассылки».",
+    tpl_social_name: "Собрать уведомления соцсетей",
+    tpl_social_desc:
+      "Если письмо пришло от Facebook, LinkedIn, X/Twitter или Instagram, перемещайте его в категорию «Соцсети».",
+    tpl_promotions_name: "Ловить скидки",
+    tpl_promotions_desc:
+      "Если в теме упоминаются распродажа, скидка, купон или «% скидки», перемещайте письмо в категорию «Скидки».",
+    tpl_calendar_name: "Собрать приглашения календаря",
+    tpl_calendar_desc:
+      "Если письмо содержит приглашение календаря (.ics), помещайте его в категорию «Уведомления».",
+    tpl_large_attachments_name: "Отмечать большие вложения",
+    tpl_large_attachments_desc:
+      "Если во вложении письма больше 10 МБ, перемещайте его в выбранную папку. Выберите папку перед сохранением.",
+    tpl_no_reply_name: "Привести в порядок автописьма",
+    tpl_no_reply_desc:
+      "Если письмо создано автоматически (в нём есть заголовок Auto-Submitted, например от отправителей no-reply), помещайте его в «Уведомления».",
+    tpl_receipts_name: "Архивировать чеки",
+    tpl_receipts_desc:
+      "Если в теме упоминается чек, счёт или подтверждение заказа, пропускать «Входящие» и помещать письмо в «Уведомления».",
+    tpl_vip_sender_name: "Отмечать важного отправителя",
+    tpl_vip_sender_desc:
+      "Когда приходит письмо от выбранного отправителя, отмечайте его и отправляйте уведомление. Укажите адрес отправителя перед сохранением.",
+    tpl_keyword_star_name: "Отмечать по ключевому слову",
+    tpl_keyword_star_desc:
+      "Если в теме есть выбранное вами слово, отмечайте письмо. Укажите ключевое слово перед сохранением.",
+    tpl_auth_failures_name: "Придержать подозрительные письма",
+    tpl_auth_failures_desc:
+      "Если письмо не проходит проверки SPF, DKIM или DMARC (частый признак подделки), не пускайте его во входящие и отмечайте прочитанным.",
   },
   folder_retention: {
     title: "Автоочистка папок",
@@ -10773,346 +11390,23 @@ export const ru = {
     deleted_toast: "Правило автоочистки удалено.",
     saved_toast: "Правило автоочистки сохранено.",
   },
-  mail_rules: {
-    expr_empty_expression: "Введите выражение перед сохранением.",
-    expr_unterminated_string: "У значения не хватает закрывающей кавычки.",
-    expr_unexpected_char: 'Символ "{{value}}" здесь не допускается.',
-    expr_unexpected_token:
-      '"{{value}}" здесь неуместно. Проверьте написание, кавычки и скобки.',
-    expr_expected_rparen: "Не хватает закрывающей скобки.",
-    expr_expected_field:
-      "Введите здесь имя поля, например from.address, subject или has_attachment.",
-    expr_unknown_field:
-      '"{{value}}" не является доступным полем. Попробуйте from.address, subject, body, has_attachment, spam_score или date_received.',
-    expr_expected_operator:
-      "Введите здесь оператор, например is, contains, ends_with или greater_than.",
-    expr_expected_string:
-      'Введите значение в кавычках, например "example.com".',
-    expr_expected_number: "Введите здесь число.",
-    expr_invalid_number: "Это число недопустимо.",
-    expr_expected_is: 'Здесь должно быть слово "is".',
-    expr_expected_bool_value: "Введите здесь true или false.",
-    expr_expected_bool_value_got:
-      'Введите здесь true или false, а не "{{value}}".',
-    expr_expected_auth_value: "Введите здесь pass, fail, none или missing.",
-    expr_expected_auth_value_got:
-      'Введите здесь pass, fail, none или missing, а не "{{value}}".',
-    expr_expected_numeric_op:
-      "Введите здесь числовое сравнение, например >, <, = или equals.",
-    expr_expected_date_op: "Введите здесь older_than_days или newer_than_days.",
-    expr_expected_date_op_got:
-      'Введите здесь older_than_days или newer_than_days, а не "{{value}}".',
-    expr_bad_address_op:
-      'Оператор "{{value}}" не работает с полями адреса. Попробуйте is, contains, starts_with, ends_with, matches_domain или matches_regex.',
-    expr_bad_text_op:
-      'Оператор "{{value}}" не работает с текстовыми полями. Попробуйте is, contains, starts_with, ends_with, is_empty или matches_regex.',
-    expr_bad_attachment_op:
-      'Оператор "{{value}}" не работает с именами вложений. Попробуйте contains, ends_with или matches_regex.',
-    expr_unhandled_field: "Это поле нельзя использовать здесь.",
-    expr_misplaced_case_flag:
-      "case_sensitive можно указать только после текстового значения в кавычках.",
-    expr_internal_error:
-      "Не удалось прочитать это выражение. Проверьте синтаксис и повторите попытку.",
-    expr_line_col: "(строка {{line}}, столбец {{col}})",
-    editor_description: "Назовите правило и укажите, что оно должно делать.",
-    editor_server_notice:
-      "Правила выполняются на серверах Aster, поэтому Aster может читать их условия и адреса пересылки.",
-    drag_handle: "Маркер перетаскивания",
-    no_labels: "Нет меток",
-    no_labels_create_hint: "Меток пока нет. Создайте новую в боковой панели.",
-    action_apply_label: "Применить метку",
-    action_apply_labels: "Применить метки",
-    alias_delivery_conflict:
-      "Алиас {{ alias }} доставляет в {{ alias_target }}, поэтому это правило с {{ rule_target }} окажется главнее.",
-    alias_label_conflict:
-      "Алиас {{ alias }} помечает почту меткой {{ alias_target }}, а это правило добавляет ещё {{ rule_target }}.",
-    action_auto_reply: "Автоответ",
-    action_categorize: "Категоризировать",
-    action_delete: "Удалить",
-    action_forward: "Переслать",
-    action_mark_as: "Пометить как",
-    action_move_to: "Переместить в",
-    action_notify: "Уведомить",
-    action_pin: "Закрепить",
-    action_skip_inbox: "Пропустить входящие",
-    action_snooze: "Отложить",
-    action_star: "Отметить звёздочкой",
-    add_action: "Добавить действие",
-    add_condition: "Добавить условие",
-    and_label: "И",
-    applied_count: "Применено к {{count}} сообщениям",
-    applied_count_one: "Применено к {{count}} сообщению",
-    apply_to_existing: "Применить к существующей почте сейчас",
-    apply_to_existing_started:
-      "Правило применяется к вашей существующей почте. Обработка идёт в фоновом режиме.",
-    apply_to_existing_failed: "Не удалось запустить применение правила.",
-    apply_to_existing_cancel: "Остановить применение",
-    apply_to_existing_cancel_failed: "Не удалось остановить этот запуск.",
-    apply_to_existing_queued: "В очереди...",
-    apply_to_existing_progress:
-      "Применение: проверено {{scanned}}, обновлено {{applied}}",
-    apply_to_existing_progress_total:
-      "Применение: проверено {{scanned}} из {{total}}, обновлено {{applied}}",
-    apply_to_existing_done:
-      "Готово: проверено {{scanned}}, обновлено {{applied}}",
-    apply_to_existing_done_encrypted:
-      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
-    apply_to_existing_done_encrypted_one:
-      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованное письмо, так как его может прочитать только ваше устройство.",
-    apply_to_existing_done_encrypted_few:
-      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных письма, так как их может прочитать только ваше устройство.",
-    apply_to_existing_done_encrypted_many:
-      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
-    apply_to_existing_done_encrypted_other:
-      "Готово: проверено {{scanned}}, обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
-    apply_to_existing_canceled: "Остановлено: обновлено {{applied}}",
-    apply_to_existing_canceled_encrypted:
-      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
-    apply_to_existing_canceled_encrypted_one:
-      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованное письмо, так как его может прочитать только ваше устройство.",
-    apply_to_existing_canceled_encrypted_few:
-      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных письма, так как их может прочитать только ваше устройство.",
-    apply_to_existing_canceled_encrypted_many:
-      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
-    apply_to_existing_canceled_encrypted_other:
-      "Остановлено: обновлено {{applied}}. Правило пропустило {{count}} зашифрованных писем, так как их может прочитать только ваше устройство.",
-    apply_to_existing_error:
-      "Не удалось применить к существующей почте. Попробуйте снова.",
-    local_apply_progress:
-      "Проверка зашифрованных писем на этом устройстве: {{checked}} из {{total}}",
-    local_apply_done:
-      "Зашифрованных писем проверено на этом устройстве: {{checked}}, обновлено: {{applied}}.",
-    local_apply_unreadable:
-      "Писем, которые не удалось расшифровать: {{unreadable}}.",
-    local_apply_capped: "Проверены только {{limit}} самых новых писем.",
-    local_apply_failed:
-      "Не удалось обновить некоторые зашифрованные письма. Попробуйте снова.",
-    local_apply_unsupported:
-      "Это правило использует условия, которые может проверить только сервер, поэтому оно не может сортировать зашифрованные письма.",
-    at_limit_upgrade:
-      "Вы достигли лимита правил. Обновите тарифный план, чтобы добавить больше.",
-    auth_fail: "не прошла",
-    auth_missing: "отсутствует",
-    auth_none: "нет",
-    auth_pass: "прошла",
-    cancel: "Отмена",
-    cannot_render_visual:
-      "Это правило содержит вложенные условия, которые визуальный редактор не может отобразить. Отредактировать можно в режиме Выражений.",
-    category_forums: "Обсуждения",
-    category_important: "Важное",
-    category_primary: "Входящие",
-    category_promotions: "Скидки",
-    category_social: "Соцсети",
-    category_updates: "Уведомления",
-    coming_soon: "Скоро",
-    create_rule: "Создать правило",
-    delete: "Удалить",
-    delete_rule_body:
-      "Входящая почта больше не будет фильтроваться этим правилом.",
-    delete_rule_title: "Удалить правило?",
-    do_this: "Выполнить",
-    edit_rule: "Редактировать правило",
-    empty_cta: "Создать правило",
-    empty_description:
-      "Создайте первое правило для автоматической организации входящей почты.",
-    empty_title: "Правил пока нет",
-    expression_parse_error:
-      "Это выражение недействительно. Проверьте синтаксис и попробуйте снова.",
-    expression_placeholder:
-      'from.address is "alice@example.com" and subject contains "квитанция"',
-    field_any_recipient: "Любой получатель",
-    field_attachment_name: "Имя вложения",
-    field_attachment_size: "Размер вложения",
-    field_bcc: "Скр. копия",
-    field_body: "Текст",
-    field_cc: "Копия",
-    field_date_received: "Дата получения",
-    field_dkim_result: "Результат DKIM",
-    field_dmarc_result: "Результат DMARC",
-    field_from: "От",
-    field_has_attachment: "Есть вложение",
-    field_has_calendar_invite: "Есть приглашение в календарь",
-    field_has_list_id: "Есть List-ID",
-    field_header: "Заголовок",
-    field_is_auto_submitted: "Автоотправка",
-    field_is_forward: "Пересылка",
-    field_is_reply: "Ответ",
-    field_list_id: "List-ID",
-    field_recipient_count: "Количество получателей",
-    field_reply_to: "Ответить",
-    field_section_attachments: "Вложения",
-    field_section_authentication: "Аутентификация",
-    field_section_content: "Содержимое",
-    field_section_properties: "Свойства",
-    field_section_recipient: "Получатель / Отправитель",
-    field_spam_score: "Оценка спама",
-    field_spf_result: "Результат SPF",
-    field_subject: "Тема",
-    field_to: "Кому/Копия/Скр. копия",
-    field_total_size: "Общий размер",
-    forward_to_placeholder: "alice@example.com",
-    header_name_placeholder: "Имя заголовка",
-    hint_actions_required:
-      "Перед сохранением правила нужно добавить хотя бы одно действие.",
-    hint_categorize_required: "Здесь нужна категория.",
-    hint_move_to_required: "Здесь нужна папка назначения.",
-    hint_labels_required: "Здесь нужна хотя бы одна метка.",
-    hint_condition_incomplete:
-      "Каждое условие должно быть заполнено перед сохранением правила.",
-    hint_conditions_required:
-      "Перед сохранением правила нужно добавить хотя бы одно условие.",
-    hint_forward_required: "Здесь нужен адрес для пересылки.",
-    untitled_rule_name: "Правило без названия",
-    hint_name_required: "Здесь нужно название правила.",
-    hint_snooze_required: "Здесь нужна дата откладывания.",
-    last_action_required:
-      "Перед сохранением правила нужно добавить хотя бы одно действие.",
-    last_condition_required:
-      "Перед сохранением правила нужно добавить хотя бы одно условие.",
-    load_failed:
-      "Правила не загрузились. Попробуйте снова. Сохранённые правила в безопасности.",
-    match_all: "все условия",
-    match_any: "любое условие",
-    match_case: "С учётом регистра",
-    menu_delete: "Удалить",
-    menu_disable: "Отключить",
-    menu_duplicate: "Дублировать",
-    menu_enable: "Включить",
-    menu_run_on_existing: "Применить к существующей почте",
-    more_actions: "Ещё действия",
-    new_rule: "Новое правило",
-    none: "Нет",
-    notify_off: "выкл",
-    notify_on: "вкл",
-    op_contains: "содержит",
-    op_does_not_contain: "не содержит",
-    op_ends_with: "заканчивается на",
-    op_equals: "равно",
-    op_greater_than: "больше",
-    op_is: "является",
-    op_is_empty: "пусто",
-    op_is_not: "не является",
-    op_less_than: "меньше",
-    op_matches_domain: "совпадает с доменом",
-    op_does_not_match_domain: "не совпадает с доменом",
-    op_matches_regex: "совпадает с regex",
-    op_newer_than_days: "новее (дней)",
-    op_no: "нет",
-    op_older_than_days: "старше (дней)",
-    op_starts_with: "начинается с",
-    op_yes: "да",
-    or_label: "ИЛИ",
-    pick_a_field: "Выбрать поле",
-    pick_an_action: "Выбрать действие",
-    pick_folder: "Выбрать папку",
-    pick_labels: "Выбрать метки",
-    pin_label: "Закрепить",
-    read: "Прочитано",
-    regex_backreference:
-      "Обратные ссылки вида \\1 не поддерживаются. Перепишите шаблон без них.",
-    regex_lookaround:
-      "Опережающая и ретроспективная проверки не поддерживаются. Перепишите шаблон без них.",
-    regex_empty: "Перед сохранением нужен шаблон regex.",
-    regex_invalid:
-      "Это регулярное выражение недействительно. Проверьте синтаксис и попробуйте снова.",
-    regex_too_long: "Этот regex слишком длинный. Подойдёт сокращённая версия.",
-    remove_action: "Удалить действие",
-    reorder_failed:
-      "Новый порядок не сохранился. Попробуйте снова. Правила по-прежнему выполняются в прежнем порядке.",
-    rule_delete_failed:
-      "Это правило не удалено. Попробуйте снова. Правило по-прежнему действует.",
-    snooze_needs_future: "Выберите дату и время в будущем.",
-    rule_color: "Цвет",
-    rule_limit_body:
-      "Вы достигли лимита правил. Обновите тарифный план, чтобы добавить больше.",
-    rule_limit_reached: "Достигнут лимит правил",
-    rule_name_placeholder: "Название правила",
-    save_failed:
-      "Это правило не сохранилось. Попробуйте снова. Прежняя версия по-прежнему действует.",
-    save_rule: "Сохранить правило",
-    snooze_1_day: "1 день",
-    snooze_1_hour: "1 час",
-    snooze_1_week: "1 неделя",
-    snooze_3_days: "3 дня",
-    snooze_custom: "Пользовательская дата",
-    subtitle: "Автоматическая организация входящей почты.",
-    tab_expression: "Выражение",
-    tab_visual: "Визуальный",
-    template_placeholder: "Шаблон",
-    title: "Правила почты",
-    unread: "Непрочитанное",
-    value_placeholder: "Значение",
-    value_unit_bytes: "Б",
-    value_unit_days: "дней",
-    value_unit_gb: "ГБ",
-    value_unit_kb: "КБ",
-    value_unit_mb: "МБ",
-    when_mail_matches: "Когда письмо соответствует",
-    your_rules: "Ваши правила ({{count}})",
-    templates_button: "Шаблоны",
-    templates_title: "Шаблоны правил",
-    templates_subtitle:
-      "Начните с готового правила и настройте его перед сохранением.",
-    templates_search_placeholder: "Поиск шаблонов",
-    templates_empty: "По вашему запросу шаблоны не найдены.",
-    templates_use: "Использовать шаблон",
-    templates_customize: "Нужны ваши данные",
-    templates_category_organize: "Порядок",
-    templates_category_cleanup: "Очистка",
-    templates_category_priority: "Приоритет",
-    templates_category_security: "Безопасность",
-    tpl_folder_auto_clean_name: "Автоочистка папок",
-    tpl_folder_auto_clean_desc:
-      "Автоматически удаляет письма из папки, когда они становятся старше выбранного числа дней. Избранные и закреплённые письма всегда сохраняются.",
-    tpl_newsletters_name: "Сортировать рассылки",
-    tpl_newsletters_desc:
-      "Если письмо пришло из рассылки (в нём есть заголовок List-Id), помещайте его в категорию «Рассылки».",
-    tpl_social_name: "Собрать уведомления соцсетей",
-    tpl_social_desc:
-      "Если письмо пришло от Facebook, LinkedIn, X/Twitter или Instagram, перемещайте его в категорию «Соцсети».",
-    tpl_promotions_name: "Ловить скидки",
-    tpl_promotions_desc:
-      "Если в теме упоминаются распродажа, скидка, купон или «% скидки», перемещайте письмо в категорию «Скидки».",
-    tpl_calendar_name: "Собрать приглашения календаря",
-    tpl_calendar_desc:
-      "Если письмо содержит приглашение календаря (.ics), помещайте его в категорию «Уведомления».",
-    tpl_large_attachments_name: "Отмечать большие вложения",
-    tpl_large_attachments_desc:
-      "Если во вложении письма больше 10 МБ, перемещайте его в выбранную папку. Выберите папку перед сохранением.",
-    tpl_no_reply_name: "Привести в порядок автописьма",
-    tpl_no_reply_desc:
-      "Если письмо создано автоматически (в нём есть заголовок Auto-Submitted, например от отправителей no-reply), помещайте его в «Уведомления».",
-    tpl_receipts_name: "Архивировать чеки",
-    tpl_receipts_desc:
-      "Если в теме упоминается чек, счёт или подтверждение заказа, пропускать «Входящие» и помещать письмо в «Уведомления».",
-    tpl_vip_sender_name: "Отмечать важного отправителя",
-    tpl_vip_sender_desc:
-      "Когда приходит письмо от выбранного отправителя, отмечайте его и отправляйте уведомление. Укажите адрес отправителя перед сохранением.",
-    tpl_keyword_star_name: "Отмечать по ключевому слову",
-    tpl_keyword_star_desc:
-      "Если в теме есть выбранное вами слово, отмечайте письмо. Укажите ключевое слово перед сохранением.",
-    tpl_auth_failures_name: "Придержать подозрительные письма",
-    tpl_auth_failures_desc:
-      "Если письмо не проходит проверки SPF, DKIM или DMARC (частый признак подделки), не пускайте его во входящие и отмечайте прочитанным.",
-  },
   badges: {
     title: "Значки",
     description: "Личные штрихи, которые вы собрали.",
+    not_earned: "Ещё не получено",
     active_badge: "Активный значок",
     none: "Нет",
     show_on_profile: "Показывать в профиле",
-    show_in_signature: "Показывать в подписи",
-    empty_state: "Вы ещё не нашли ни одного значка.",
-    claim_failed: "Попробуйте снова.",
-    granted_at: "Получено {date}",
-    not_earned: "Ещё не получено",
-    show_in_signature_description:
-      "Включать активный значок в подписи исходящих писем.",
     show_on_profile_description:
       "Показывать активный значок другим пользователям Aster.",
+    show_in_signature: "Показывать в подписи",
+    show_in_signature_description:
+      "Включать активный значок в подписи исходящих писем.",
+    granted_at: "Получено {date}",
+    empty_state: "Вы ещё не нашли ни одного значка.",
+    claim_failed: "Попробуйте снова.",
   },
   secure_view: {
-    powered_by_prefix: "Отправлено безопасно через",
     title: "Защищённое сообщение",
     from: "От",
     expires: "Истекает",
@@ -11130,6 +11424,7 @@ export const ru = {
     not_found: "Не удалось найти это защищённое сообщение.",
     attachments: "Вложения",
     download: "Скачать",
+    powered_by_prefix: "Отправлено безопасно через",
     deleted: "Это защищённое сообщение было удалено и больше недоступно.",
     reply_label: "Отправить ответ",
     reply_placeholder: "Напишите ответ...",
@@ -11147,6 +11442,57 @@ export const ru = {
       "Не удалось удалить это сообщение. Пожалуйста, попробуйте ещё раз.",
   },
   compose: {},
+  passkeys: {
+    section_title: "Ключи доступа и ключи безопасности",
+    section_description:
+      "Ключи доступа позволяют входить быстро и безопасно с помощью биометрии или PIN-кода устройства. Ключи безопасности используют аутентификатор устройства как второй фактор.",
+    add_passkey: "Добавить ключ доступа",
+    add_security_key: "Добавить ключ безопасности",
+    no_passkeys: "Ключи доступа и ключи безопасности не зарегистрированы",
+    passkey_badge: "Ключ доступа",
+    security_key_badge: "Ключ безопасности",
+    registered: "Добавлен",
+    last_used: "Последнее использование",
+    never_used: "Ни разу не использовался",
+    remove: "Убрать",
+    delete_passkey_title: "Удалить passkey?",
+    delete_passkey_description:
+      '"{{name}}" будет удалён из вашего аккаунта. Вы больше не сможете входить с его помощью.',
+    delete_security_key_title: "Удалить ключ безопасности?",
+    other_devices_signed_out:
+      "Aster завершил сеансы на других ваших устройствах. Чтобы снова ими пользоваться, войдите и подтвердите вход ключом безопасности.",
+    remove_last_key_step_up_title: "Удалить последний ключ безопасности?",
+    remove_last_key_step_up_description:
+      "Это последний второй фактор в вашей учетной записи. Чтобы удалить его, введите пароль.",
+    delete_security_key_description:
+      '"{{name}}" будет удалён из вашего аккаунта. Он больше не будет работать как второй фактор.',
+    removed: "Ключ доступа удалён",
+    rename: "Переименовать",
+    rename_saved: "Имя обновлено",
+    register_success: "Ключ доступа зарегистрирован",
+    registering: "Регистрация…",
+    not_supported:
+      "Ваш браузер не поддерживает ключи доступа. Попробуйте современный браузер, например Chrome, Safari или Firefox.",
+    managed_in_mail:
+      "Ключи доступа и ключи безопасности недоступны в Aster Calendar. Чтобы добавить ключ, используйте Aster Mail.",
+    sign_in_with_passkey: "Войти с ключом доступа",
+    authenticating: "Проверка…",
+    vault_needs_password:
+      "Введите пароль, чтобы расшифровать хранилище в первый раз.",
+    unnamed_passkey: "Ключ доступа",
+    unnamed_security_key: "Ключ безопасности",
+    passkey_setup_cancelled: "Настройка passkey отменена.",
+    security_key_not_found:
+      "Аутентификация отменена или аутентификатор устройства недоступен.",
+    no_platform_authenticator:
+      "Windows Hello не настроен на этом устройстве. Перейдите в Параметры Windows > Учетные записи > Параметры входа, чтобы добавить PIN-код, отпечаток пальца или распознавание лица.",
+    saved_to_password_manager:
+      "Passkey сохранён в вашем менеджере паролей. Чтобы вместо этого использовать Windows Hello, закройте диалог менеджера паролей, когда он появится.",
+    passkey_hint:
+      "Использует Windows Hello, Face ID или Touch ID. Если откроется менеджер паролей, можно сохранить его там или приостановить расширение, чтобы использовать Windows Hello напрямую.",
+    security_key_hint:
+      "Добавляет второй фактор с помощью Windows Hello, YubiKey или менеджера паролей.",
+  },
   shared_mailboxes: {
     tab_label: "Общие ящики",
     create: "Создать",
@@ -11280,6 +11626,22 @@ export const ru = {
       "Спасибо! Ваш отзыв делает Aster Mail лучше для всех. Мы читаем каждый ответ.",
   },
   calendar: {
+    settings_import_done_few: "Импортировано {{count}} события",
+    settings_export_done_few: "Экспортировано {{count}} события",
+    settings_events_count_few: "{{count}} события",
+    custom_view_days_few: "{{count}} дня",
+    reminder_days_before_few: "За {{count}} дня",
+    reminder_weeks_before_many: "За {{count}} недель",
+    reminder_weeks_before_few: "За {{count}} недели",
+    reminder_hours_before_many: "За {{count}} часов",
+    reminder_hours_before_few: "За {{count}} часа",
+    participants_few: "{{count}} участника",
+    reminder_minutes_before_few: "За {{count}} минуты",
+    settings_hours_few: "{{count}} часа",
+    settings_minutes_few: "{{count}} минуты",
+    insights_meetings_count_few: "{{count}} встречи",
+    decrypt_failed_banner_few:
+      "Не удалось расшифровать {{count}} элемента календаря. Остальные события показаны.",
     jump_to_now: "К текущему времени",
     up_next: "Далее",
     up_next_now: "Сейчас",
@@ -11289,7 +11651,8 @@ export const ru = {
     panel_beta: "Бета",
     panel_open_calendar: "Открыть Календарь",
     panel_open_in_calendar: "Открыть в Календаре",
-    panel_signed_out: "Чтобы видеть здесь свое расписание, войдите в Aster Calendar.",
+    panel_signed_out:
+      "Чтобы видеть здесь свое расписание, войдите в Aster Calendar.",
     panel_locked_hint: "Чтобы разблокировать, откройте Календарь.",
     panel_load_failed: "Не удалось загрузить календарь.",
     panel_nothing_today: "Ничего не запланировано",
@@ -11347,52 +11710,6 @@ export const ru = {
     no_calendars_body: "Создайте календарь, чтобы добавлять события.",
     import_empty_title: "Нечего импортировать",
     decrypt_failed_title: "Не удалось открыть некоторые события",
-    new_calendar: "Новый календарь",
-    edit_calendar: "Изменить календарь",
-    calendar_name_placeholder: "Работа, Семья, Поездки",
-    delete_calendar_message:
-      "Это навсегда удалит «{{name}}» и все события в нём. Удалённые события не попадают в корзину.",
-    clear_calendar_events: "Удалить все события",
-    clear_calendar_title: "Удалить все события?",
-    clear_calendar_message:
-      "Все события в «{{name}}» будут удалены навсегда (всего: {{count}}). Удалённые события не попадают в корзину, и это действие нельзя отменить.",
-    clear_calendar_message_one:
-      "Все события в «{{name}}» будут удалены навсегда (всего: {{count}}). Удалённые события не попадают в корзину, и это действие нельзя отменить.",
-    clear_calendar_counting: "Подсчёт событий…",
-    clear_calendar_empty_title: "Нет событий для удаления",
-    clear_calendar_empty_message: "В «{{name}}» нет событий.",
-    clear_calendar_in_progress: "Удаление событий…",
-    clear_calendar_done: "Удалено событий: {{count}}",
-    clear_calendar_done_one: "Удалено событий: {{count}}",
-    clear_calendar_failed:
-      "Не удалось удалить некоторые события. Повторите попытку.",
-    clear_calendar_partial_failed: "Не удалось удалить событий: {{count}}. Повторите попытку.",
-    clear_calendar_partial_failed_one: "Не удалось удалить событий: {{count}}. Повторите попытку.",
-    clear_calendar_count_failed: "Не удалось подсчитать события в этом календаре. Повторите попытку.",
-    tour_welcome_title: "Добро пожаловать в Aster Calendar",
-    tour_welcome_description:
-      "Ваши события шифруются на этом устройстве до того, как покинут его. Эта короткая экскурсия покажет, где что находится.",
-    tour_create_title: "Создайте событие",
-    tour_create_description:
-      "Нажмите «Создать», чтобы добавить событие или задачу. Также можно нажать C или выделить время на сетке.",
-    tour_views_title: "Смените вид",
-    tour_views_description:
-      "Переключайтесь между видами «день», «неделя», «месяц», «год» и «повестка». Клавиши D, W, M, Y и A делают то же самое.",
-    tour_mini_month_title: "Перейдите к дате",
-    tour_mini_month_description:
-      "Нажмите на любой день в мини-календаре, чтобы перейти к нему. Нажмите T, чтобы вернуться к сегодняшнему дню.",
-    tour_calendars_title: "Ваши календари",
-    tour_calendars_description:
-      "Добавьте календарь кнопкой с плюсом. В меню календаря можно переименовать его, сменить цвет, скрыть или удалить.",
-    tour_search_title: "Ищите события",
-    tour_search_description:
-      "Находите события по названию, месту или участнику. Нажмите клавишу косой черты, чтобы начать поиск.",
-    tour_settings_title: "Настройте под себя",
-    tour_settings_description:
-      "Задайте начало недели, часовой пояс, напоминания по умолчанию и цвета в настройках.",
-    tour_done_title: "Всё готово",
-    tour_done_description:
-      "Нажмите клавишу вопросительного знака в любой момент, чтобы увидеть все сочетания клавиш.",
     week_number_short: "Н{{number}}",
     settings_sync_note:
       "Эти настройки синхронизируются со всеми приложениями Aster вашего аккаунта.",
@@ -11453,6 +11770,13 @@ export const ru = {
     trash_delete_forever: "Удалить навсегда",
     trash_deleted_on: "Удалено {{date}}",
     trash_restored: "Событие восстановлено",
+    day_of_span: "День {{current}} из {{total}}",
+    continues_from_previous_day: "Продолжение с предыдущего дня",
+    continues_to_next_day: "Продолжается на следующий день",
+    guests_can_list: "Гости могут {{list}}",
+    guest_permission_modify_phrase: "изменять событие",
+    guest_permission_invite_phrase: "приглашать других",
+    guest_permission_see_guests_phrase: "видеть список гостей",
     trash_search_placeholder: "Поиск в корзине",
     trash_search_label: "Поиск удалённых событий",
     trash_filter_label: "Фильтр по календарю",
@@ -11534,14 +11858,17 @@ export const ru = {
     settings_birthdays: "Дни рождения",
     remove_birthdays_calendar: "Удалить календарь",
     remove_birthdays_calendar_title: "Удалить «{{name}}»?",
-    remove_birthdays_calendar_message: "Дни рождения из ваших контактов перестанут отображаться в календаре на всех ваших устройствах. Контакты не изменятся, а календарь можно вернуть в настройках.",
+    remove_birthdays_calendar_message:
+      "Дни рождения из ваших контактов перестанут отображаться в календаре на всех ваших устройствах. Контакты не изменятся, а календарь можно вернуть в настройках.",
     birthdays_removed_toast: "Календарь удален",
     birthdays_restored_toast: "Календарь возвращен",
-    birthdays_removed_description: "Дни рождения из ваших контактов скрыты на всех ваших устройствах.",
+    birthdays_removed_description:
+      "Дни рождения из ваших контактов скрыты на всех ваших устройствах.",
     add_birthdays_calendar_back: "Вернуть",
     settings_birthdays_desc: "Показывать дни рождения из контактов",
     busy_feed_section_title: "Делиться занятым временем",
-    busy_feed_section_desc: "Дайте сервисам планирования личную ссылку, которая показывает, когда вы заняты. Ссылка передаёт только время начала и окончания, но никогда не названия, места, гостей или заметки.",
+    busy_feed_section_desc:
+      "Дайте сервисам планирования личную ссылку, которая показывает, когда вы заняты. Ссылка передаёт только время начала и окончания, но никогда не названия, места, гостей или заметки.",
     busy_feed_not_shared: "Не передаётся",
     busy_feed_waiting: "Передаётся. Ожидание первого обновления.",
     busy_feed_updated: "Передаётся. Обновлено {{time}}",
@@ -11550,21 +11877,30 @@ export const ru = {
     busy_feed_new_link: "Создать новую ссылку",
     busy_feed_stop: "Прекратить доступ",
     busy_feed_link_title: "Ваша ссылка на занятое время",
-    busy_feed_link_desc: "Чтобы показать, когда календарь {{name}} занят, вставьте эту ссылку в сервис планирования.",
+    busy_feed_link_desc:
+      "Чтобы показать, когда календарь {{name}} занят, вставьте эту ссылку в сервис планирования.",
     busy_feed_copy: "Скопировать ссылку",
-    busy_feed_shared_detail: "Ссылка показывает только начало и конец каждого занятого периода. Названия, места, гости и заметки остаются конфиденциальными и зашифрованными.",
-    busy_feed_keep_private: "Любой, у кого есть ссылка, видит ваше занятое время, поэтому делитесь ей только с сервисами, которым доверяете. Создать новую ссылку или прекратить доступ можно в любой момент в настройках.",
+    busy_feed_shared_detail:
+      "Ссылка показывает только начало и конец каждого занятого периода. Названия, места, гости и заметки остаются конфиденциальными и зашифрованными.",
+    busy_feed_keep_private:
+      "Любой, у кого есть ссылка, видит ваше занятое время, поэтому делитесь ей только с сервисами, которым доверяете. Создать новую ссылку или прекратить доступ можно в любой момент в настройках.",
     busy_feed_stop_title: "Прекратить делиться занятым временем?",
-    busy_feed_stop_message: "Ссылка сразу перестанет работать, и сервисы планирования, которые её используют, больше не увидят, когда вы заняты.",
+    busy_feed_stop_message:
+      "Ссылка сразу перестанет работать, и сервисы планирования, которые её используют, больше не увидят, когда вы заняты.",
     busy_feed_new_link_title: "Создать новую ссылку?",
-    busy_feed_new_link_message: "Текущая ссылка сразу перестанет работать. Укажите новую ссылку во всех сервисах планирования, которые её используют.",
+    busy_feed_new_link_message:
+      "Текущая ссылка сразу перестанет работать. Укажите новую ссылку во всех сервисах планирования, которые её используют.",
     busy_feed_stopped: "Занятое время больше не передаётся",
     busy_feed_copied: "Ссылка скопирована",
-    busy_feed_error: "Не удалось обновить доступ к занятому времени. Повторите попытку.",
-    busy_feed_publish_later: "Ссылка готова. Занятое время появится после следующего обновления.",
-    busy_feed_paused: "Приостановлено. Чтобы продолжить делиться по текущей ссылке, включите этот параметр.",
+    busy_feed_error:
+      "Не удалось обновить доступ к занятому времени. Повторите попытку.",
+    busy_feed_publish_later:
+      "Ссылка готова. Занятое время появится после следующего обновления.",
+    busy_feed_paused:
+      "Приостановлено. Чтобы продолжить делиться по текущей ссылке, включите этот параметр.",
     busy_feed_resumed: "Занятое время снова передаётся",
-    busy_feed_resumed_later: "Передача включена. Занятое время появится после следующего обновления.",
+    busy_feed_resumed_later:
+      "Передача включена. Занятое время появится после следующего обновления.",
     settings_info_birthdays:
       "Добавляет день рождения каждого контакта как запись на весь день только для чтения, ежегодно.",
     settings_subscriptions: "Подписки",
@@ -11586,7 +11922,6 @@ export const ru = {
     booking_confirm: "Подтвердить бронь",
     booking_submitting: "Бронирование...",
     booking_failed: "Этот слот уже занят. Выберите другой.",
-    booking_details_invalid: "Укажите имя и корректный e-mail.",
     booking_slot_taken:
       "Это время уже забронировал кто-то другой. Выберите другое время.",
     booking_limit_reached:
@@ -11601,6 +11936,7 @@ export const ru = {
     booking_time_zone: "Время указано в часовом поясе {{time_zone}}.",
     booking_load_failed:
       "Не удалось загрузить страницу бронирования. Проверьте подключение и попробуйте снова.",
+    booking_details_invalid: "Укажите имя и корректный e-mail.",
     booking_received: "Новая бронь: {{guest}} ({{schedule}})",
     cancel_booking: "Отменить бронь",
     cancel_booking_confirmation:
@@ -11624,42 +11960,54 @@ export const ru = {
       "Не удалось расшифровать элементов календаря: {{count}}. Остальные события показаны.",
     decrypt_failed_banner_one:
       "Не удалось расшифровать {{count}} элемент календаря. Остальные события показаны.",
-    decrypt_failed_banner_few:
-      "Не удалось расшифровать {{count}} элемента календаря. Остальные события показаны.",
     decrypt_failed_retry: "Повторить",
-    decrypt_retry_opened: "Открыто {{count}} элементов",
-    decrypt_retry_opened_one: "Открыт {{count}} элемент",
-    decrypt_retry_still_failed: "Не удалось открыть {{count}} элементов",
-    decrypt_retry_still_failed_one: "Не удалось открыть {{count}} элемент",
     unreadable_remove_action: "Удалить нечитаемые календари",
     unreadable_remove_title: "Удалить нечитаемые календари ({{count}})?",
     unreadable_remove_title_one: "Удалить нечитаемый календарь ({{count}})?",
-    unreadable_remove_message: "Ваши текущие ключи не могут открыть эти календари и их события, поэтому удаление необратимо. Остальные календари не изменятся, а события потом можно импортировать заново.",
+    unreadable_remove_message:
+      "Ваши текущие ключи не могут открыть эти календари и их события, поэтому удаление необратимо. Остальные календари не изменятся, а события потом можно импортировать заново.",
     unreadable_remove_recoverable_message:
       "Эти календари еще можно открыть с помощью прежнего пароля, кода восстановления или файла ключа, сохраненных до сброса. Если вы их удалите, восстановить их будет невозможно. Остальные календари не изменятся, а если ни одного не останется, вы получите новый пустой календарь.",
     unreadable_remove_confirm: "Удалить",
     unreadable_removed: "Удалено нечитаемых календарей: {{count}}",
     unreadable_removed_one: "Удален нечитаемый календарь ({{count}})",
-    unreadable_opened_instead: "Ваши календари открылись, поэтому ничего не удалено.",
-    unreadable_remove_keys_unavailable: "Ваши ключи еще не загрузились. Выйдите, войдите снова и повторите попытку.",
-    unreadable_remove_failed: "Не удалось удалить некоторые календари. Повторите попытку.",
-    unreadable_partial_body: "Календарей, которые нельзя открыть текущими ключами: {{count}}.",
-    unreadable_partial_body_one: "Календарь нельзя открыть текущими ключами ({{count}}).",
-    unreadable_blocks_new_calendar: "Календари, которые нельзя открыть, все равно учитываются в лимите календарей. Чтобы добавить календарь, сначала удалите их на боковой панели.",
+    unreadable_opened_instead:
+      "Ваши календари открылись, поэтому ничего не удалено.",
+    unreadable_remove_keys_unavailable:
+      "Ваши ключи еще не загрузились. Выйдите, войдите снова и повторите попытку.",
+    unreadable_remove_failed:
+      "Не удалось удалить некоторые календари. Повторите попытку.",
+    unreadable_partial_body:
+      "Календарей, которые нельзя открыть текущими ключами: {{count}}.",
+    unreadable_partial_body_one:
+      "Календарь нельзя открыть текущими ключами ({{count}}).",
+    unreadable_blocks_new_calendar:
+      "Календари, которые нельзя открыть, все равно учитываются в лимите календарей. Чтобы добавить календарь, сначала удалите их на боковой панели.",
+    decrypt_retry_opened: "Открыто {{count}} элементов",
+    decrypt_retry_opened_one: "Открыт {{count}} элемент",
+    decrypt_retry_still_failed: "Не удалось открыть {{count}} элементов",
+    decrypt_retry_still_failed_one: "Не удалось открыть {{count}} элемент",
     decrypt_failed_remove: "Удалить нечитаемые элементы",
     decrypt_removed: "Удалено {{count}} нечитаемых элементов",
     decrypt_removed_one: "Удален {{count}} нечитаемый элемент",
     decrypt_remove_title: "Удалить нечитаемые элементы ({{count}})?",
     decrypt_remove_title_one: "Удалить {{count}} нечитаемый элемент?",
-    decrypt_remove_message: "Ваши текущие ключи не могут открыть эти элементы, поэтому удаление необратимо. Остальные события останутся без изменений.",
-    decrypt_remove_failed: "Не удалось удалить некоторые элементы. Повторите попытку.",
-    decrypt_remove_opened_instead: "Ваши элементы открылись, поэтому ничего не удалено.",
-    decrypt_failed_recoverable_banner: "Некоторые элементы календаря используют ключ, созданный до сброса пароля. Чтобы открыть их, восстановите данные.",
+    decrypt_remove_message:
+      "Ваши текущие ключи не могут открыть эти элементы, поэтому удаление необратимо. Остальные события останутся без изменений.",
+    decrypt_remove_failed:
+      "Не удалось удалить некоторые элементы. Повторите попытку.",
+    decrypt_remove_opened_instead:
+      "Ваши элементы открылись, поэтому ничего не удалено.",
+    decrypt_failed_recoverable_banner:
+      "Некоторые элементы календаря используют ключ, созданный до сброса пароля. Чтобы открыть их, восстановите данные.",
     unreadable_recover_action: "Восстановить данные",
-    unreadable_recoverable: "Эти элементы используют ключ, который ещё можно восстановить, поэтому ничего не удалено. Чтобы открыть их, восстановите данные.",
+    unreadable_recoverable:
+      "Эти элементы используют ключ, который ещё можно восстановить, поэтому ничего не удалено. Чтобы открыть их, восстановите данные.",
     locked_state_title: "Элементы календаря пока не удаётся открыть",
-    locked_state_body: "Текущие ключи не открывают эти элементы. Повторите попытку или удалите нечитаемые календари, чтобы начать новый календарь.",
-    locked_state_recoverable_body: "Эти элементы используют ключ, созданный до сброса пароля. Чтобы открыть их, восстановите данные с помощью прежнего пароля, кода восстановления или файла ключа.",
+    locked_state_body:
+      "Текущие ключи не открывают эти элементы. Повторите попытку или удалите нечитаемые календари, чтобы начать новый календарь.",
+    locked_state_recoverable_body:
+      "Эти элементы используют ключ, созданный до сброса пароля. Чтобы открыть их, восстановите данные с помощью прежнего пароля, кода восстановления или файла ключа.",
     sync_conflict_title: "Это событие изменено на другом устройстве",
     sync_conflict_calendar_title: "Этот календарь изменён на другом устройстве",
     sync_conflict_description: "Выберите, какую версию оставить.",
@@ -11681,8 +12029,8 @@ export const ru = {
     settings_appointment_create: "Создать страницу бронирования",
     settings_appointment_created: "Страница бронирования создана",
     settings_appointment_link_copied: "Ссылка на бронирование скопирована",
-    settings_appointment_duration: "Длительность встречи",
     settings_appointment_days: "Дни",
+    settings_appointment_duration: "Длительность встречи",
     settings_appointment_from: "С",
     settings_appointment_to: "До",
     insights_title: "Статистика времени",
@@ -11696,7 +12044,6 @@ export const ru = {
     insights_top_guests: "Больше всего времени с",
     insights_meetings_count: "Встреч: {{count}}",
     insights_meetings_count_one: "{{count}} встреча",
-    insights_meetings_count_few: "{{count}} встречи",
     insights_hours: "{{count}} ч",
     insights_minutes: "{{count}} мин",
     insights_hours_minutes: "{{hours}} ч {{minutes}} мин",
@@ -11740,11 +12087,9 @@ export const ru = {
     settings_use_primary: "Основной календарь",
     settings_minutes: "{{count}} мин",
     settings_minutes_one: "{{count}} минута",
-    settings_minutes_few: "{{count}} минуты",
     settings_hour: "1 час",
     settings_hours: "{{count}} ч",
     settings_hours_one: "{{count}} час",
-    settings_hours_few: "{{count}} часа",
     settings_no_calendars: "Календарей пока нет",
     settings_calendar_visible: "Виден в сетке",
     settings_calendar_hidden: "Скрыт в сетке",
@@ -11766,6 +12111,55 @@ export const ru = {
       "Не удалось сохранить календарь. Попробуйте ещё раз.",
     settings_calendar_delete_failed:
       "Не удалось удалить календарь. Попробуйте ещё раз.",
+    new_calendar: "Новый календарь",
+    edit_calendar: "Изменить календарь",
+    calendar_name_placeholder: "Работа, Семья, Поездки",
+    delete_calendar_message:
+      "Это навсегда удалит «{{name}}» и все события в нём. Удалённые события не попадают в корзину.",
+    clear_calendar_events: "Удалить все события",
+    clear_calendar_title: "Удалить все события?",
+    clear_calendar_message:
+      "Все события в «{{name}}» будут удалены навсегда (всего: {{count}}). Удалённые события не попадают в корзину, и это действие нельзя отменить.",
+    clear_calendar_message_one:
+      "Все события в «{{name}}» будут удалены навсегда (всего: {{count}}). Удалённые события не попадают в корзину, и это действие нельзя отменить.",
+    clear_calendar_counting: "Подсчёт событий…",
+    clear_calendar_empty_title: "Нет событий для удаления",
+    clear_calendar_empty_message: "В «{{name}}» нет событий.",
+    clear_calendar_in_progress: "Удаление событий…",
+    clear_calendar_done: "Удалено событий: {{count}}",
+    clear_calendar_done_one: "Удалено событий: {{count}}",
+    clear_calendar_failed:
+      "Не удалось удалить некоторые события. Повторите попытку.",
+    clear_calendar_partial_failed:
+      "Не удалось удалить событий: {{count}}. Повторите попытку.",
+    clear_calendar_partial_failed_one:
+      "Не удалось удалить событий: {{count}}. Повторите попытку.",
+    clear_calendar_count_failed:
+      "Не удалось подсчитать события в этом календаре. Повторите попытку.",
+    tour_welcome_title: "Добро пожаловать в Aster Calendar",
+    tour_welcome_description:
+      "Ваши события шифруются на этом устройстве до того, как покинут его. Эта короткая экскурсия покажет, где что находится.",
+    tour_create_title: "Создайте событие",
+    tour_create_description:
+      "Нажмите «Создать», чтобы добавить событие или задачу. Также можно нажать C или выделить время на сетке.",
+    tour_views_title: "Смените вид",
+    tour_views_description:
+      "Переключайтесь между видами «день», «неделя», «месяц», «год» и «повестка». Клавиши D, W, M, Y и A делают то же самое.",
+    tour_mini_month_title: "Перейдите к дате",
+    tour_mini_month_description:
+      "Нажмите на любой день в мини-календаре, чтобы перейти к нему. Нажмите T, чтобы вернуться к сегодняшнему дню.",
+    tour_calendars_title: "Ваши календари",
+    tour_calendars_description:
+      "Добавьте календарь кнопкой с плюсом. В меню календаря можно переименовать его, сменить цвет, скрыть или удалить.",
+    tour_search_title: "Ищите события",
+    tour_search_description:
+      "Находите события по названию, месту или участнику. Нажмите клавишу косой черты, чтобы начать поиск.",
+    tour_settings_title: "Настройте под себя",
+    tour_settings_description:
+      "Задайте начало недели, часовой пояс, напоминания по умолчанию и цвета в настройках.",
+    tour_done_title: "Всё готово",
+    tour_done_description:
+      "Нажмите клавишу вопросительного знака в любой момент, чтобы увидеть все сочетания клавиш.",
     settings_group: "Календарь",
     invite_yes: "Да",
     invite_maybe: "Возможно",
@@ -11849,7 +12243,6 @@ export const ru = {
     reminder_at_start: "В момент начала",
     reminder_minutes_before: "За {{count}} минут",
     reminder_minutes_before_one: "За {{count}} минуту",
-    reminder_minutes_before_few: "За {{count}} минуты",
     title_required: "Добавьте название для этого события",
     invalid_dates: "Укажите корректное время начала и окончания",
     end_before_start: "Время окончания раньше времени начала",
@@ -11891,7 +12284,6 @@ export const ru = {
     no_repeat: "Не повторяется",
     participants: "Участников: {{count}}",
     participants_one: "{{count}} участник",
-    participants_few: "{{count}} участника",
     add_participant: "Добавить участника",
     notes: "Заметки",
     notes_placeholder: "Напишите заметку здесь",
@@ -11943,10 +12335,11 @@ export const ru = {
     change_view: "Сменить вид",
     clear_search: "Очистить поиск",
     loading_calendar: "Загружаем ваш календарь",
-    empty_range_title: "Нет событий",
     first_run_title: "Ваш календарь пуст",
-    first_run_body: "Создайте первое событие или импортируйте события из файла .ics.",
+    first_run_body:
+      "Создайте первое событие или импортируйте события из файла .ics.",
     first_run_import: "Импортировать файл .ics",
+    empty_range_title: "Нет событий",
     empty_range_body: "В этом периоде нет событий.",
     schedule_range_label: "Период расписания",
     schedule_range_upcoming: "Предстоящие",
@@ -11961,8 +12354,10 @@ export const ru = {
     schedule_range_end: "Дата окончания",
     schedule_range_apply: "Применить",
     schedule_range_cap_hint: "Свой период может длиться до 2 лет.",
-    schedule_range_end_before_start: "Выберите дату окончания не раньше даты начала.",
-    schedule_range_too_long: "Выберите дату окончания не позднее чем через 2 года после даты начала.",
+    schedule_range_end_before_start:
+      "Выберите дату окончания не раньше даты начала.",
+    schedule_range_too_long:
+      "Выберите дату окончания не позднее чем через 2 года после даты начала.",
     empty_search_title: "Подходящих событий нет",
     empty_search_body:
       "В этом диапазоне ничего не подходит под ваш запрос. Попробуйте другое слово или очистите поиск.",
@@ -12038,12 +12433,8 @@ export const ru = {
     reminder_day_before_evening: "Накануне в 17:00",
     reminder_week_before: "За 1 неделю",
     reminder_hours_before: "За {{count}} часов",
-    reminder_hours_before_few: "За {{count}} часа",
-    reminder_hours_before_many: "За {{count}} часов",
     reminder_hours_before_one: "За {{count}} час",
     reminder_weeks_before: "За {{count}} недели",
-    reminder_weeks_before_few: "За {{count}} недели",
-    reminder_weeks_before_many: "За {{count}} недель",
     reminder_weeks_before_one: "За {{count}} неделю",
     reminders_label: "Напоминания",
     add_reminder: "Добавить напоминание",
@@ -12056,7 +12447,8 @@ export const ru = {
     email_reminder_open_event: "Открыть событие",
     reminder_custom: "Другое…",
     custom_reminder_title: "Своё напоминание",
-    custom_reminder_message: "Выберите, за сколько до события вы хотите получить напоминание.",
+    custom_reminder_message:
+      "Выберите, за сколько до события вы хотите получить напоминание.",
     custom_reminder_amount: "Количество",
     reminder_unit_minutes: "Минуты",
     reminder_unit_hours: "Часы",
@@ -12066,7 +12458,6 @@ export const ru = {
     reminder_limit_reached: "Можно добавить до {{count}} напоминаний.",
     reminder_days_before: "За {{count}} дн.",
     reminder_days_before_one: "За {{count}} день",
-    reminder_days_before_few: "За {{count}} дня",
     repeat_none: "Не повторяется",
     repeat_daily: "Ежедневно",
     repeat_weekly: "Еженедельно в {{weekday}}",
@@ -12119,7 +12510,6 @@ export const ru = {
     custom_view: "Настраиваемый вид",
     custom_view_days: "Дней: {{count}}",
     custom_view_days_one: "{{count}} день",
-    custom_view_days_few: "{{count}} дня",
     open_day: "Открыть {{date}}",
     settings_custom_view: "Настроить вид",
     settings_custom_view_desc:
@@ -12183,7 +12573,6 @@ export const ru = {
     settings_working_days_desc: "Дни, считающиеся рабочим временем",
     settings_events_count: "Событий: {{count}}",
     settings_events_count_one: "{{count}} событие",
-    settings_events_count_few: "{{count}} события",
     settings_info_default_view:
       "Календарь открывается в этом режиме при каждом входе, на всех устройствах.",
     settings_info_custom_view:
@@ -12250,7 +12639,8 @@ export const ru = {
     missed_reminder_one: "Пропущенное напоминание: {{title}}, {{time}}",
     missed_reminder_hidden_one: "Пропущенное напоминание о событии: {{time}}",
     missed_reminders_many: "Пропущенные напоминания ({{count}}): {{titles}}",
-    missed_reminders_hidden_many: "Пропущенные напоминания о событиях ({{count}})",
+    missed_reminders_hidden_many:
+      "Пропущенные напоминания о событиях ({{count}})",
     missed_reminders_more: "ещё {{count}}",
     settings_notifications: "Уведомления",
     settings_notification_mode: "Уведомления",
@@ -12357,39 +12747,13 @@ export const ru = {
     settings_export_empty: "Нет событий для экспорта",
     settings_export_done: "Экспортировано событий: {{count}}",
     settings_export_done_one: "Экспортировано {{count}} событие",
-    settings_export_done_few: "Экспортировано {{count}} события",
     settings_import_title: "Импорт событий",
     settings_import_desc: "Добавить события из файла .ics в календарь",
     settings_import_button: "Выбрать файл .ics",
     settings_import_done: "Импортировано событий: {{count}}",
     settings_import_done_one: "Импортировано {{count}} событие",
-    settings_import_done_few: "Импортировано {{count}} события",
     settings_import_none: "В этом файле не найдено событий",
     settings_import_failed: "Не удалось импортировать этот файл",
-    recurrence_position_first: "первый",
-    recurrence_position_second: "второй",
-    recurrence_position_third: "третий",
-    recurrence_position_fourth: "четвёртый",
-    recurrence_position_last: "последний",
-    recurrence_monthly_by_position: "{{rule}} в {{position}} {{weekday}}",
-    recurrence_has_advanced_rules: "{{rule}} с особыми правилами",
-    recurrence_ends_before_start:
-      "Дата окончания должна быть не раньше даты начала",
-    settings_export_failed: "Не удалось экспортировать календарь",
-    settings_import_too_large: "Выберите файл размером меньше 25 МБ",
-    import_partial: "Импортировано {{count}} событий до остановки",
-    invite_card_organizer_label: "Организатор: {{name}}",
-    invite_card_reply_from: "Вы отвечаете с адреса {{email}}.",
-    invite_card_reply_from_label: "Ответить с",
-    invite_card_choose_reply_address: "Выберите адрес",
-    invite_card_reply_address_needed: "Чтобы ответить, выберите адрес, с которого хотите ответить.",
-    invite_card_reply_to: "Ваш ответ уйдёт на {{email}}.",
-    invite_card_confirm_organizer: "Отправить мой ответ организатору, {{email}}",
-    invite_card_reply_target_unverified: "Aster не может подтвердить адрес организатора. Чтобы отправить ответ, подтвердите, что доверяете ему.",
-    invite_reply_needs_address: "Ваш ответ сохранён. Чтобы отправить его, откройте приглашение и выберите адрес, с которого хотите ответить.",
-    invite_card_remove_canceled: "Удалить отменённое событие",
-    settings_conference_url_invalid: "Введите корректный https-адрес",
-    attendee_limit_reached: "Можно добавить до 100 участников",
     invite_send_title: "Отправить приглашения?",
     invite_send_message: "Отправить приглашения {{count}} гостям?",
     invite_send_message_one: "Отправить приглашение {{count}} гостю?",
@@ -12463,13 +12827,26 @@ export const ru = {
       "Это сообщение не от организатора этого события, поэтому событие не изменилось.",
     invite_not_sent_toast: "Событие сохранено. Приглашения не отправлены.",
     invite_cancel_not_sent_toast: "Уведомления об отмене не отправлены.",
-    invite_reply_not_sent_toast: "Ваш ответ сохранен. Организатор не получил уведомление.",
+    invite_reply_not_sent_toast:
+      "Ваш ответ сохранен. Организатор не получил уведомление.",
     invite_card_reply_sent: "Ваш ответ отправлен организатору.",
     invite_card_reply_send_failed: "Ваш ответ сохранён, но не отправлен.",
     invite_card_guests: "Гости",
     invite_card_you: "Вы",
     invite_card_loading: "Чтение приглашения...",
     invite_card_organizer_self: "Вы организуете это событие.",
+    invite_card_reply_from: "Вы отвечаете с адреса {{email}}.",
+    invite_card_reply_from_label: "Ответить с",
+    invite_card_choose_reply_address: "Выберите адрес",
+    invite_card_reply_address_needed:
+      "Чтобы ответить, выберите адрес, с которого хотите ответить.",
+    invite_card_reply_to: "Ваш ответ уйдёт на {{email}}.",
+    invite_card_confirm_organizer:
+      "Отправить мой ответ организатору, {{email}}",
+    invite_card_reply_target_unverified:
+      "Aster не может подтвердить адрес организатора. Чтобы отправить ответ, подтвердите, что доверяете ему.",
+    invite_reply_needs_address:
+      "Ваш ответ сохранён. Чтобы отправить его, откройте приглашение и выберите адрес, с которого хотите ответить.",
     invite_your_response: "Ваш ответ",
     import_title: "Импорт событий",
     import_file: "Файл",
@@ -12479,7 +12856,8 @@ export const ru = {
     import_already_present: "{{count}} уже в вашем календаре",
     import_already_present_one: "{{count}} уже в вашем календаре",
     import_already_present_other: "{{count}} уже в вашем календаре",
-    import_unknown_time_zones: "Некоторые события используют нераспознанный часовой пояс ({{zones}}), поэтому они показаны по вашему местному времени. Проверьте их время после импорта.",
+    import_unknown_time_zones:
+      "Некоторые события используют нераспознанный часовой пояс ({{zones}}), поэтому они показаны по вашему местному времени. Проверьте их время после импорта.",
     import_target: "Добавить в",
     import_action: "Импортировать события: {{count}}",
     import_action_one: "Импортировать {{count}} событие",
@@ -12547,7 +12925,8 @@ export const ru = {
       "Aster creates the file on this device. Once you save it, the file isn't encrypted, so store it somewhere you trust.",
     ie_sub_name_placeholder: "Team holidays",
     ie_sub_url_label: "Calendar URL",
-    ie_sub_url_hint: "Use a public iCal link that starts with https:// or webcal://",
+    ie_sub_url_hint:
+      "Use a public iCal link that starts with https:// or webcal://",
     ie_sub_fetch_note:
       "Серверы Aster загружают ленту за вас, поэтому её владелец никогда не видит ваш IP-адрес. При загрузке серверы Aster могут прочитать ссылку и события из ленты.",
     ie_sub_url_error: "Enter a URL that starts with https:// or webcal://",
@@ -12578,13 +12957,22 @@ export const ru = {
     ie_sub_color_named: "Change color for {{ name }}",
     ie_sub_removed: "Unsubscribed from {{ name }}",
     event_save_failed: "Это событие не сохранилось. Попробуйте ещё раз.",
-    day_of_span: "День {{current}} из {{total}}",
-    continues_from_previous_day: "Продолжение с предыдущего дня",
-    continues_to_next_day: "Продолжается на следующий день",
-    guests_can_list: "Гости могут {{list}}",
-    guest_permission_modify_phrase: "изменять событие",
-    guest_permission_invite_phrase: "приглашать других",
-    guest_permission_see_guests_phrase: "видеть список гостей",
+    recurrence_position_first: "первый",
+    recurrence_position_second: "второй",
+    recurrence_position_third: "третий",
+    recurrence_position_fourth: "четвёртый",
+    recurrence_position_last: "последний",
+    recurrence_monthly_by_position: "{{rule}} в {{position}} {{weekday}}",
+    recurrence_has_advanced_rules: "{{rule}} с особыми правилами",
+    recurrence_ends_before_start:
+      "Дата окончания должна быть не раньше даты начала",
+    settings_export_failed: "Не удалось экспортировать календарь",
+    settings_import_too_large: "Выберите файл размером меньше 25 МБ",
+    import_partial: "Импортировано {{count}} событий до остановки",
+    invite_card_organizer_label: "Организатор: {{name}}",
+    invite_card_remove_canceled: "Удалить отменённое событие",
+    settings_conference_url_invalid: "Введите корректный https-адрес",
+    attendee_limit_reached: "Можно добавить до 100 участников",
   },
   tasks: {
     created_on: "Создано {{date}}",
@@ -12795,72 +13183,116 @@ export const ru = {
   },
   guard: {
     approve_expires_in: "Истекает через {{time}}",
-    rescue_applied_body: "Aster Guard выключен. Войдите с паролем, а затем снова настройте Guard, чтобы защитить аккаунт.",
+    rescue_applied_body:
+      "Aster Guard выключен. Войдите с паролем, а затем снова настройте Guard, чтобы защитить аккаунт.",
     rescue_applied_title: "Восстановление завершено",
     rescue_sign_in: "Войти",
-    rescue_stopped_body: "Устройство, на котором выполнен вход в ваш аккаунт, остановило это восстановление, поэтому Aster Guard остается включенным.",
+    rescue_stopped_body:
+      "Устройство, на котором выполнен вход в ваш аккаунт, остановило это восстановление, поэтому Aster Guard остается включенным.",
     rescue_stopped_title: "Восстановление остановлено",
     rescue_waiting_title: "Идет восстановление",
     sign_in_back: "Вернуться ко входу",
-    sign_in_code_hint: "На другом устройстве откройте «Настройки» > «Guard», чтобы увидеть код из 5 символов.",
+    sign_in_code_hint:
+      "На другом устройстве откройте «Настройки» > «Guard», чтобы увидеть код из 5 символов.",
     sign_in_code_label: "Код Guard",
     sign_in_code_submit: "Продолжить",
-    sign_in_code_wrong: "Этот код не подошел. Проверьте другое устройство и повторите попытку.",
-    sign_in_completing: "Ваш вход подтвержден, и Aster выполняет вход в аккаунт…",
+    sign_in_code_wrong:
+      "Этот код не подошел. Проверьте другое устройство и повторите попытку.",
+    sign_in_completing:
+      "Ваш вход подтвержден, и Aster выполняет вход в аккаунт…",
     sign_in_denied: "Этот вход отклонен на другом устройстве.",
     sign_in_denied_title: "Вход отклонен",
-    sign_in_error: "Aster не удалось завершить запрос. Чтобы повторить попытку, войдите снова.",
+    sign_in_error:
+      "Aster не удалось завершить запрос. Чтобы повторить попытку, войдите снова.",
     sign_in_error_title: "Вход не завершен",
-    sign_in_expired: "Войдите снова, чтобы отправить новый запрос на ваши устройства.",
+    sign_in_expired:
+      "Войдите снова, чтобы отправить новый запрос на ваши устройства.",
     sign_in_expired_title: "Срок запроса истек",
-    sign_in_match_number: "Когда другое устройство попросит, введите это число, чтобы подтвердить вход.",
+    sign_in_match_number:
+      "Когда другое устройство попросит, введите это число, чтобы подтвердить вход.",
     sign_in_number_label: "Ваше число",
-    sign_in_paused: "Слишком много попыток, поэтому запрос приостановлен. Он продолжится через минуту.",
-    sign_in_rescue_hint: "Введите код восстановления, который вы сохранили при настройке Guard. Аккаунт откроется через 72 часа, и ваши устройства могут это остановить.",
-    sign_in_rescue_invalid: "Этот код восстановления не подошел. Проверьте его и повторите попытку.",
+    sign_in_paused:
+      "Слишком много попыток, поэтому запрос приостановлен. Он продолжится через минуту.",
+    sign_in_rescue_hint:
+      "Введите код восстановления, который вы сохранили при настройке Guard. Аккаунт откроется через 72 часа, и ваши устройства могут это остановить.",
+    sign_in_rescue_invalid:
+      "Этот код восстановления не подошел. Проверьте его и повторите попытку.",
     sign_in_rescue_label: "Код восстановления",
-    sign_in_rescue_started: "Восстановление начато. Вы сможете войти после {{date}}. До этого любое устройство, на котором выполнен вход, может его остановить.",
+    sign_in_rescue_started:
+      "Восстановление начато. Вы сможете войти после {{date}}. До этого любое устройство, на котором выполнен вход, может его остановить.",
     sign_in_rescue_submit: "Начать восстановление",
     sign_in_starting: "Запуск запроса…",
     sign_in_use_code: "Использовать код Guard",
     sign_in_use_rescue: "Использовать код восстановления",
     sign_in_waiting_chip: "Ожидание подтверждения",
-    sign_in_waiting_description: "Откройте Aster Mail на устройстве, где вы уже вошли, и подтвердите этот запрос.",
+    sign_in_waiting_description:
+      "Откройте Aster Mail на устройстве, где вы уже вошли, и подтвердите этот запрос.",
     sign_in_waiting_title: "Подтвердите этот вход",
-    approve_number_rejected: "Число не совпадает, поэтому Guard отклонил этот вход. Чтобы войти, начните заново на новом устройстве.",
-    error_action_invalid: "Aster Guard не удалось проверить подпись этого устройства. Перезагрузите страницу и повторите попытку.",
-    error_device_keys: "Ключи Aster Guard на этом устройстве недействительны. Удалите устройство из Aster Guard и добавьте его снова.",
-    error_device_pending: "Это устройство сможет подтверждать запросы с {{time}}.",
-    error_device_pending_soon: "Это устройство еще не подтверждено. Через несколько минут оно сможет подтверждать запросы.",
-    error_device_required: "Это может сделать только подтвержденное устройство. Используйте устройство, подтвержденное в Aster Guard.",
-    error_device_unknown: "Aster Guard не распознает это устройство. Добавьте его снова в настройках Aster Guard.",
-    error_disabled: "Aster Guard выключен для этого аккаунта, поэтому подтверждать нечего.",
-    error_held: "Aster Guard задерживает это изменение для защиты вашего аккаунта. Оно вступит в силу в {{time}}, если вы его не отмените.",
-    error_held_soon: "Aster Guard задерживает это изменение для защиты вашего аккаунта. Оно скоро вступит в силу, если вы его не отмените.",
-    error_last_device: "Это единственное устройство, подтвержденное в Aster Guard, поэтому его нельзя удалить или вывести из аккаунта. Сначала подтвердите другое устройство или выключите Aster Guard.",
-    error_not_allowed: "Это устройство не может выполнить это действие. Используйте другое подтвержденное устройство.",
-    error_offline: "Нет подключения к сети. Проверьте подключение и повторите попытку.",
-    error_paused: "Aster Guard приостановил этот запрос после слишком большого числа попыток. Повторите попытку в {{time}}.",
-    error_paused_soon: "Aster Guard приостановил этот запрос после слишком большого числа попыток. Повторите попытку чуть позже.",
-    error_request_conflict: "Другое устройство изменило этот запрос в то же время. Обновите страницу и повторите попытку.",
-    error_request_gone: "Срок действия запроса истек, или на него уже ответили на другом устройстве.",
+    approve_number_rejected:
+      "Число не совпадает, поэтому Guard отклонил этот вход. Чтобы войти, начните заново на новом устройстве.",
+    error_action_invalid:
+      "Aster Guard не удалось проверить подпись этого устройства. Перезагрузите страницу и повторите попытку.",
+    error_device_keys:
+      "Ключи Aster Guard на этом устройстве недействительны. Удалите устройство из Aster Guard и добавьте его снова.",
+    error_device_pending:
+      "Это устройство сможет подтверждать запросы с {{time}}.",
+    error_device_pending_soon:
+      "Это устройство еще не подтверждено. Через несколько минут оно сможет подтверждать запросы.",
+    error_device_required:
+      "Это может сделать только подтвержденное устройство. Используйте устройство, подтвержденное в Aster Guard.",
+    error_device_unknown:
+      "Aster Guard не распознает это устройство. Добавьте его снова в настройках Aster Guard.",
+    error_disabled:
+      "Aster Guard выключен для этого аккаунта, поэтому подтверждать нечего.",
+    error_held:
+      "Aster Guard задерживает это изменение для защиты вашего аккаунта. Оно вступит в силу в {{time}}, если вы его не отмените.",
+    error_held_soon:
+      "Aster Guard задерживает это изменение для защиты вашего аккаунта. Оно скоро вступит в силу, если вы его не отмените.",
+    error_last_device:
+      "Это единственное устройство, подтвержденное в Aster Guard, поэтому его нельзя удалить или вывести из аккаунта. Сначала подтвердите другое устройство или выключите Aster Guard.",
+    error_not_allowed:
+      "Это устройство не может выполнить это действие. Используйте другое подтвержденное устройство.",
+    error_offline:
+      "Нет подключения к сети. Проверьте подключение и повторите попытку.",
+    error_paused:
+      "Aster Guard приостановил этот запрос после слишком большого числа попыток. Повторите попытку в {{time}}.",
+    error_paused_soon:
+      "Aster Guard приостановил этот запрос после слишком большого числа попыток. Повторите попытку чуть позже.",
+    error_request_conflict:
+      "Другое устройство изменило этот запрос в то же время. Обновите страницу и повторите попытку.",
+    error_request_gone:
+      "Срок действия запроса истек, или на него уже ответили на другом устройстве.",
     error_step_up: "Чтобы продолжить, еще раз подтвердите свою личность.",
-    error_too_many: "Сейчас для этого аккаунта слишком много запросов на вход. Повторите попытку в {{time}}.",
-    error_too_many_soon: "Сейчас для этого аккаунта слишком много запросов. Подождите немного и повторите попытку.",
-    error_upgrade: "Эта версия Aster Calendar устарела. Обновите приложение и повторите попытку.",
-    error_veto_invalid: "Это восстановление уже нельзя остановить, потому что оно завершено или уже остановлено.",
+    error_too_many:
+      "Сейчас для этого аккаунта слишком много запросов на вход. Повторите попытку в {{time}}.",
+    error_too_many_soon:
+      "Сейчас для этого аккаунта слишком много запросов. Подождите немного и повторите попытку.",
+    error_upgrade:
+      "Эта версия Aster Calendar устарела. Обновите приложение и повторите попытку.",
+    error_veto_invalid:
+      "Это восстановление уже нельзя остановить, потому что оно завершено или уже остановлено.",
     setup_already_on: "Aster Guard уже включен для этого аккаунта.",
     sign_in_again: "Войти снова",
-    sign_in_no_method: "Ни одно устройство не может подтвердить этот вход, а у аккаунта нет кода восстановления. Чтобы вернуть доступ, сбросьте пароль с помощью ключа восстановления.",
-    sign_in_on_hold: "Вход в этот аккаунт приостановлен, потому что несколько запросов остались без ответа. Повторите попытку примерно через час.",
+    sign_in_no_method:
+      "Ни одно устройство не может подтвердить этот вход, а у аккаунта нет кода восстановления. Чтобы вернуть доступ, сбросьте пароль с помощью ключа восстановления.",
+    sign_in_on_hold:
+      "Вход в этот аккаунт приостановлен, потому что несколько запросов остались без ответа. Повторите попытку примерно через час.",
     sign_in_on_hold_title: "Вход приостановлен",
-    sign_in_on_hold_until: "Вход в этот аккаунт приостановлен, потому что несколько запросов остались без ответа. Повторите попытку в {{time}}.",
-    sign_in_paused_until: "Попыток было слишком много, поэтому этот запрос приостановлен до {{time}}.",
-    sign_in_rescue_failed: "Не удалось начать восстановление. Проверьте подключение и повторите попытку.",
-    sign_in_rescue_in_progress: "Для этого аккаунта уже идет восстановление. Проверьте почту, чтобы узнать, когда оно завершится.",
-    sign_in_rescue_not_allowed: "С этого входа нельзя начать восстановление. Вернитесь, войдите с паролем и повторите попытку.",
-    sign_in_rescue_only: "Ни одно из ваших устройств не может подтвердить этот вход, поэтому введите код восстановления, чтобы вернуть доступ.",
-    sign_in_rescue_paused: "Слишком много попыток. Подождите 15 минут и снова введите код восстановления.",
-    sign_in_where_to_approve: "Запрос появится в Aster Mail на ваших подтвержденных устройствах, например на телефоне. Откройте там Aster Mail, чтобы подтвердить его. Если вы сейчас пользуетесь этим телефоном, перейдите в Aster Mail, чтобы подтвердить запрос, а затем вернитесь сюда.",
+    sign_in_on_hold_until:
+      "Вход в этот аккаунт приостановлен, потому что несколько запросов остались без ответа. Повторите попытку в {{time}}.",
+    sign_in_paused_until:
+      "Попыток было слишком много, поэтому этот запрос приостановлен до {{time}}.",
+    sign_in_rescue_failed:
+      "Не удалось начать восстановление. Проверьте подключение и повторите попытку.",
+    sign_in_rescue_in_progress:
+      "Для этого аккаунта уже идет восстановление. Проверьте почту, чтобы узнать, когда оно завершится.",
+    sign_in_rescue_not_allowed:
+      "С этого входа нельзя начать восстановление. Вернитесь, войдите с паролем и повторите попытку.",
+    sign_in_rescue_only:
+      "Ни одно из ваших устройств не может подтвердить этот вход, поэтому введите код восстановления, чтобы вернуть доступ.",
+    sign_in_rescue_paused:
+      "Слишком много попыток. Подождите 15 минут и снова введите код восстановления.",
+    sign_in_where_to_approve:
+      "Запрос появится в Aster Mail на ваших подтвержденных устройствах, например на телефоне. Откройте там Aster Mail, чтобы подтвердить его. Если вы сейчас пользуетесь этим телефоном, перейдите в Aster Mail, чтобы подтвердить запрос, а затем вернитесь сюда.",
   },
 };

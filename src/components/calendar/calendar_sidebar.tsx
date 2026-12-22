@@ -37,20 +37,25 @@ import {
   ArrowPathIcon,
   CalendarIcon,
   CheckCircleIcon,
-  CheckIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   Cog6ToothIcon,
-  EllipsisHorizontalIcon,
   EyeIcon,
   EyeSlashIcon,
   PencilIcon,
+  PlusIcon as PlusCreateIcon,
   StarIcon,
-  PlusIcon,
   SwatchIcon,
   TrashIcon,
   XCircleIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  EllipsisHorizontalIcon,
+  PlusIcon,
+} from "@heroicons/react/16/solid";
+import { TrashIcon as TrashNavIcon } from "@/components/icons/theme_icons";
+import { nav_icon } from "@/lib/nav_icon_pairs";
 import {
   Button,
   SidebarAsideView,
@@ -220,8 +225,10 @@ export function CalendarSidebar({
   const unreadable_calendar_count = use_unreadable_calendar_count();
   const { loading: account_keys_loading, ready: account_keys_ready } =
     use_account_keys_state();
-  const { dismissed: unreadable_notice_dismissed, dismiss: dismiss_unreadable } =
-    use_unreadable_notice_dismissal();
+  const {
+    dismissed: unreadable_notice_dismissed,
+    dismiss: dismiss_unreadable,
+  } = use_unreadable_notice_dismissal();
   const has_unreadable_calendars =
     !account_keys_loading && unreadable_calendar_count > 0;
   const show_unreadable_calendars =
@@ -650,10 +657,8 @@ export function CalendarSidebar({
             data-rail-tip={is_collapsed ? t("calendar.create") : undefined}
             variant="depth"
           >
-            <PlusIcon
-              className={
-                is_collapsed ? "w-[22px] h-[22px]" : "w-[15px] h-[15px]"
-              }
+            <PlusCreateIcon
+              className={is_collapsed ? "w-6 h-6" : "w-[18px] h-[18px]"}
             />
             {!is_collapsed && <span>{t("calendar.create")}</span>}
           </Button>
@@ -885,7 +890,9 @@ export function CalendarSidebar({
       >
         <CustomColorDot color={is_custom ? color : null} />
       </span>
-      <span className="flex-1 whitespace-nowrap">{t("common.custom_color")}</span>
+      <span className="flex-1 whitespace-nowrap">
+        {t("common.custom_color")}
+      </span>
       {is_custom && <CheckIcon className="ms-2 h-4 w-4 text-txt-secondary" />}
     </ContextMenuItem>
   );
@@ -1186,79 +1193,81 @@ export function CalendarSidebar({
     const holidays_label = holiday_calendar_label(region, t);
 
     return (
-    <AnchoredColorWheel
-      key={holiday_calendar_id(region)}
-      open={color_wheel_target === wheel_target}
-      value={holidays_color}
-      on_close={() => set_color_wheel_target(null)}
-      on_commit={(color) => change_holiday_calendar_color(region, color)}
-    >
-      <ContextMenu>
-        <ContextMenuTrigger asChild>
-          <div
-            className={`group relative rounded-[var(--aster-radius-item,8px)] data-[state=open]:[&>button]:bg-[var(--aster-hover)] ${
-              holidays_visible ? "" : "[&>button_span.flex-1]:opacity-55"
-            }`}
-            data-visibility-row={wheel_target}
+      <AnchoredColorWheel
+        key={holiday_calendar_id(region)}
+        open={color_wheel_target === wheel_target}
+        value={holidays_color}
+        on_close={() => set_color_wheel_target(null)}
+        on_commit={(color) => change_holiday_calendar_color(region, color)}
+      >
+        <ContextMenu>
+          <ContextMenuTrigger asChild>
+            <div
+              className={`group relative rounded-[var(--aster-radius-item,8px)] data-[state=open]:[&>button]:bg-[var(--aster-hover)] ${
+                holidays_visible ? "" : "[&>button_span.flex-1]:opacity-55"
+              }`}
+              data-visibility-row={wheel_target}
+            >
+              <SidebarTagRow
+                rail_tip
+                aria-pressed={holidays_visible}
+                color={holidays_color}
+                icon_slot={visibility_box(holidays_color, holidays_visible)}
+                is_collapsed={is_collapsed}
+                label={holidays_label}
+                on_click={() => toggle_holiday_calendar(region)}
+                trailing={!is_collapsed ? <span className="w-5" /> : undefined}
+              />
+              {!is_collapsed && (
+                <button
+                  aria-haspopup="menu"
+                  aria-label={t("calendar.calendar_options")}
+                  className={`absolute end-1.5 top-1/2 z-[2] inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-[8px] text-[var(--icon-muted)] opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-[var(--aster-hover)] hover:text-[var(--icon-active)] group-hover:opacity-100 group-data-[state=open]:opacity-100 focus-visible:opacity-100 ${focus_ring}`}
+                  type="button"
+                  onClick={open_calendar_menu}
+                >
+                  <EllipsisHorizontalIcon className="h-4 w-4" />
+                </button>
+              )}
+              {color_wheel_anchor}
+            </div>
+          </ContextMenuTrigger>
+          <ContextMenuContent
+            className="w-52"
+            onCloseAutoFocus={open_pending_color_wheel}
           >
-            <SidebarTagRow
-              rail_tip
-              aria-pressed={holidays_visible}
-              color={holidays_color}
-              icon_slot={visibility_box(holidays_color, holidays_visible)}
-              is_collapsed={is_collapsed}
-              label={holidays_label}
-              on_click={() => toggle_holiday_calendar(region)}
-              trailing={!is_collapsed ? <span className="w-5" /> : undefined}
-            />
-            {!is_collapsed && (
-              <button
-                aria-haspopup="menu"
-                aria-label={t("calendar.calendar_options")}
-                className={`absolute end-1.5 top-1/2 z-[2] inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-[8px] text-[var(--icon-muted)] opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-[var(--aster-hover)] hover:text-[var(--icon-active)] group-hover:opacity-100 group-data-[state=open]:opacity-100 focus-visible:opacity-100 ${focus_ring}`}
-                type="button"
-                onClick={open_calendar_menu}
-              >
-                <EllipsisHorizontalIcon className="h-4 w-4" />
-              </button>
-            )}
-            {color_wheel_anchor}
-          </div>
-        </ContextMenuTrigger>
-        <ContextMenuContent
-          className="w-52"
-          onCloseAutoFocus={open_pending_color_wheel}
-        >
-          <ContextMenuItem onClick={() => show_only({ kind: "holidays", region })}>
-            <EyeIcon className="me-2 h-4 w-4" />
-            {t("calendar.show_only_this_calendar")}
-          </ContextMenuItem>
-          <ContextMenuItem onClick={() => toggle_holiday_calendar(region)}>
-            {holidays_visible ? (
-              <EyeSlashIcon className="me-2 h-4 w-4" />
-            ) : (
+            <ContextMenuItem
+              onClick={() => show_only({ kind: "holidays", region })}
+            >
               <EyeIcon className="me-2 h-4 w-4" />
+              {t("calendar.show_only_this_calendar")}
+            </ContextMenuItem>
+            <ContextMenuItem onClick={() => toggle_holiday_calendar(region)}>
+              {holidays_visible ? (
+                <EyeSlashIcon className="me-2 h-4 w-4" />
+              ) : (
+                <EyeIcon className="me-2 h-4 w-4" />
+              )}
+              {holidays_visible
+                ? t("calendar.hide_this_calendar")
+                : t("calendar.show_this_calendar")}
+            </ContextMenuItem>
+            <ContextMenuSeparator />
+            {color_submenu(wheel_target, holidays_color, (color) =>
+              change_holiday_calendar_color(region, color),
             )}
-            {holidays_visible
-              ? t("calendar.hide_this_calendar")
-              : t("calendar.show_this_calendar")}
-          </ContextMenuItem>
-          <ContextMenuSeparator />
-          {color_submenu(wheel_target, holidays_color, (color) =>
-            change_holiday_calendar_color(region, color),
-          )}
-          <ContextMenuItem
-            className="text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400"
-            onClick={() => remove_holiday_calendar(region)}
-          >
-            <TrashIcon className="me-2 h-4 w-4" />
-            {t("calendar.holiday_remove_country", {
-              country: t(holiday_country_key(region)),
-            })}
-          </ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenu>
-    </AnchoredColorWheel>
+            <ContextMenuItem
+              className="text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400"
+              onClick={() => remove_holiday_calendar(region)}
+            >
+              <TrashIcon className="me-2 h-4 w-4" />
+              {t("calendar.holiday_remove_country", {
+                country: t(holiday_country_key(region)),
+              })}
+            </ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      </AnchoredColorWheel>
     );
   });
 
@@ -1792,7 +1801,8 @@ export function CalendarSidebar({
               {calendars.length === 0 &&
                 !is_collapsed &&
                 (unreadable_calendar_count === 0 ||
-                  (has_unreadable_calendars && unreadable_notice_dismissed)) && (
+                  (has_unreadable_calendars &&
+                    unreadable_notice_dismissed)) && (
                   <CalendarEmptyState
                     action={
                       <Button
@@ -1851,7 +1861,7 @@ export function CalendarSidebar({
           <SidebarNavRow
             rail_tip
             count={trash_count}
-            icon={TrashIcon}
+            icon={nav_icon(TrashNavIcon, false)}
             is_collapsed={is_collapsed}
             label={t("calendar.trash_sidebar")}
             show_count

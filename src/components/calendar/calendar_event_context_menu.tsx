@@ -30,14 +30,14 @@ import { useRef, useState } from "react";
 import {
   ArrowTopRightOnSquareIcon,
   CheckCircleIcon,
-  CheckIcon,
   FolderArrowDownIcon,
   LinkIcon,
   PaintBrushIcon,
   PencilSquareIcon,
   Square2StackIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
+import { CheckIcon } from "@heroicons/react/16/solid";
 
 import {
   default_event_color,

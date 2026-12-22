@@ -22,7 +22,7 @@ import type { ReactNode } from "react";
 import type { SettingsSection } from "@/components/settings/settings_content";
 
 import { memo } from "react";
-import { UserGroupIcon } from "@heroicons/react/24/outline";
+import { UserGroupIcon } from "@heroicons/react/24/solid";
 import { PanelToggleIcon, Tooltip } from "@aster/ui";
 
 import { scroll_to_storage_addons } from "@/components/layout/storage_meter";
@@ -33,7 +33,7 @@ import { use_i18n } from "@/lib/i18n/context";
 const CRITICAL_STORAGE_PERCENT = 90;
 
 const footer_row_class =
-  "flex items-center h-8 rounded-[10px] text-txt-secondary hover:text-txt-primary hover:bg-[var(--aster-hover,var(--bg-hover))] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60";
+  "sidebar_footer_row flex items-center h-8 rounded-lg text-txt-secondary hover:text-txt-primary hover:bg-[var(--aster-hover,var(--bg-hover))]";
 
 interface SidebarAccountSwitcherProps {
   is_collapsed: boolean;
@@ -210,7 +210,7 @@ export const SidebarAccountSwitcher = memo(function SidebarAccountSwitcher({
           type="button"
           onClick={handle_invite}
         >
-          <UserGroupIcon className="w-4 h-4 flex-shrink-0" />
+          <UserGroupIcon className="w-[18px] h-[18px] flex-shrink-0" />
           <span className="truncate">{invite_label}</span>
         </button>
         {on_toggle_collapse && (
@@ -221,7 +221,10 @@ export const SidebarAccountSwitcher = memo(function SidebarAccountSwitcher({
               type="button"
               onClick={on_toggle_collapse}
             >
-              <PanelToggleIcon className="w-5 h-5" direction="collapse" />
+              <PanelToggleIcon
+                className="w-5 h-5 text-txt-muted hover:text-txt-primary"
+                direction="collapse"
+              />
             </button>
           </Tooltip>
         )}

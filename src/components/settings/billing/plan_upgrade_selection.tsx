@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { SectionSpinner } from "@/components/ui/section_spinner";
 import type { TranslationKey } from "@/lib/i18n";
 import type { AvailablePlan } from "@/services/api/billing";
 
@@ -25,7 +26,7 @@ import { useState, useEffect, useCallback } from "react";
 import {
   ArrowTopRightOnSquareIcon,
   UserGroupIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 import {
   Badge,
   Button,
@@ -394,12 +395,12 @@ export function PlanUpgradeSelection({
   return (
     <div className="fixed inset-0 overflow-y-auto bg-surf-primary">
       <div className="min-h-full flex flex-col items-center px-4 py-10">
-        {(
+        {
           <DatedCalendarLogo
             alt={t("calendar.aster_calendar_brand")}
             className="mb-6 h-9 w-auto object-contain"
           />
-        )}
+        }
 
         <h1 className="text-xl font-semibold text-txt-primary text-center">
           {heading}
@@ -505,10 +506,7 @@ export function PlanUpgradeSelection({
         </div>
 
         {is_loading ? (
-          <div className="flex items-center gap-2 mt-10 text-txt-tertiary">
-            <Spinner size="md" />
-            <span className="text-sm">{t("auth.plan_loading")}</span>
-          </div>
+          <SectionSpinner className="mt-10" />
         ) : plans_load_failed ? (
           <div className="w-full max-w-md mt-10">
             <LoadFailedNotice on_retry={() => void load_plans()} />

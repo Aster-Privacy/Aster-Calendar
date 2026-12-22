@@ -20,19 +20,19 @@
 //
 import type { ReactNode } from "react";
 
+import { AsterMarkIcon } from "@/components/common/aster_mark_icon";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Bars3Icon,
+  TagIcon,
   Cog6ToothIcon,
+  QuestionMarkCircleIcon,
   ChatBubbleLeftRightIcon,
   DocumentTextIcon,
-  EnvelopeIcon,
   LifebuoyIcon,
-  QuestionMarkCircleIcon,
   ShieldCheckIcon,
-} from "@heroicons/react/24/outline";
-import { TagIcon } from "@heroicons/react/24/solid";
+} from "@heroicons/react/24/solid";
+import { Bars3Icon } from "@heroicons/react/20/solid";
 import { Button, Tooltip } from "@aster/ui";
 
 import {
@@ -76,16 +76,14 @@ function KeyboardIcon({ className }: { className?: string }) {
     <svg
       aria-hidden="true"
       className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
+      fill="currentColor"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect height="12" rx="2" strokeLinejoin="round" width="20" x="2" y="6" />
       <path
-        d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"
-        strokeLinecap="round"
+        clipRule="evenodd"
+        d="M4.5 5.25a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3v-7.5a3 3 0 0 0-3-3h-15ZM5 8.75h1.75v1.75H5V8.75Zm4.1 0h1.75v1.75H9.1V8.75Zm4.1 0h1.75v1.75H13.2V8.75Zm4.1 0H19v1.75h-1.7V8.75ZM5 13.5h1.75v1.75H5V13.5Zm4.1 0h5.85v1.75H9.1V13.5Zm8.2 0H19v1.75h-1.7V13.5Z"
+        fillRule="evenodd"
       />
     </svg>
   );
@@ -250,9 +248,7 @@ function top_bar_base({
 
   const go_home = useCallback(() => {
     navigate("/");
-    window.dispatchEvent(
-      new CustomEvent("aster-calendar-home"),
-    );
+    window.dispatchEvent(new CustomEvent("aster-calendar-home"));
   }, [navigate]);
 
   const handle_menu_click = useCallback(() => {
@@ -261,6 +257,12 @@ function top_bar_base({
 
       return;
     }
+    const toggle_event = new CustomEvent("astermail:sidebar-toggle", {
+      cancelable: true,
+    });
+
+    if (!window.dispatchEvent(toggle_event)) return;
+
     update_preference(
       "sidebar_minimized",
       !(preferences.sidebar_minimized ?? false),
@@ -353,7 +355,7 @@ function top_bar_base({
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={open_support_compose}>
-              <EnvelopeIcon className="w-4 h-4 me-2" />
+              <AsterMarkIcon className="w-4 h-4 me-2" />
               {t("common.contact_support")}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={open_feedback_settings}>

@@ -47,7 +47,7 @@ import {
   Squares2X2Icon,
   ViewColumnsIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import { DefaultEventColorPicker } from "./default_event_color_picker";
 import { SettingsSaveIndicatorInline } from "./settings_save_indicator";

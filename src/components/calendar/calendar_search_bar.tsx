@@ -42,6 +42,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
+import { XMarkIcon } from "@heroicons/react/20/solid";
 import {
   ArrowPathIcon,
   CalendarDaysIcon,
@@ -50,8 +51,7 @@ import {
   MapPinIcon,
   SunIcon,
   UserGroupIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 
 import {
   PAST_EVENT_TEXT,
@@ -71,10 +71,7 @@ import { format_time } from "@/utils/date_format";
 import { is_composing } from "@/utils/ime";
 import { use_auth } from "@/contexts/auth/use_auth_hook";
 import { use_should_reduce_motion } from "@/provider";
-import {
-  read_secure_array,
-  write_secure_array,
-} from "@/lib/secure_array";
+import { read_secure_array, write_secure_array } from "@/lib/secure_array";
 
 const MAX_RESULTS = 25;
 const HISTORY_LIMIT = 20;

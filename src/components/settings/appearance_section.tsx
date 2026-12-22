@@ -18,16 +18,16 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { XMarkIcon } from "@heroicons/react/20/solid";
 import type { LanguageCode, SettingsTranslations } from "@/lib/i18n/types";
 
 import { useEffect, useMemo, useState } from "react";
+import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/16/solid";
 import {
-  ChevronDownIcon,
-  ChevronUpIcon,
   GlobeAltIcon,
   PaintBrushIcon,
   SwatchIcon,
-} from "@heroicons/react/24/outline";
+} from "@heroicons/react/24/solid";
 import {
   Island,
   IslandSection,
@@ -563,7 +563,7 @@ export function AppearanceSection() {
                         type="button"
                         onClick={() => handle_role_override_reset(key)}
                       >
-                        ×
+                        <XMarkIcon aria-hidden="true" className="w-4 h-4" />
                       </button>
                     )}
                   </div>

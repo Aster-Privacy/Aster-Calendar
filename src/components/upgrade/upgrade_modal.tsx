@@ -22,9 +22,12 @@ import type { ChangeEvent } from "react";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { LockClosedIcon, CheckCircleIcon } from "@heroicons/react/24/solid";
-import { CheckIcon } from "@heroicons/react/24/outline";
-import { Button } from "@aster/ui";
+import {
+  CheckCircleIcon,
+  CheckIcon,
+  LockClosedIcon,
+} from "@heroicons/react/24/solid";
+import { Badge, Button } from "@aster/ui";
 
 import {
   Modal,
@@ -103,6 +106,7 @@ const LIMIT_LABEL_KEY: Record<UpgradeLimitKey, string> = {
   max_external_accounts: "settings.usage_external_accounts",
   max_calendars: "settings.usage_calendars",
   max_booking_pages: "settings.usage_booking_pages",
+  max_ghost_aliases_monthly: "settings.ghost_aliases_title",
   generic: "settings.upgrade_generic_resource",
 };
 
@@ -212,6 +216,7 @@ const LIMIT_HIGHLIGHT_KIND: Partial<Record<UpgradeLimitKey, HighlightKind>> = {
   max_custom_domains: "domains",
   max_calendars: "calendars",
   max_booking_pages: "booking",
+  max_ghost_aliases_monthly: "aliases",
 };
 
 function order_highlights(
@@ -500,20 +505,32 @@ export function UpgradeModal() {
     ? t(LIMIT_LABEL_KEY[state.limit_key] as never) || state.resource_label
     : state.resource_label;
 
-  const title = is_storage
-    ? t("settings.storage_locked_title")
-    : is_resume
-      ? t("settings.upgrade_resume_title")
-      : is_offer
-        ? t("settings.offer_upgrade_title")
-        : is_manual
-          ? t("settings.win_back_offer_action")
-          : t("settings.upgrade_modal_title");
+  const has_headroom =
+    state.reason === "plan_limit" &&
+    !required_tier &&
+    limit_info !== null &&
+    limit_info.limit > 0 &&
+    limit_info.current < limit_info.limit;
+
+  const headroom_resource = resource_label
+    ? String(resource_label).toLowerCase()
+    : "";
+
+  const title =
+    has_headroom && headroom_resource
+      ? t("settings.upgrade_headroom_title", { resource: headroom_resource })
+      : is_storage
+        ? t("settings.storage_locked_title")
+        : is_resume
+          ? t("settings.upgrade_resume_title")
+          : is_offer
+            ? t("settings.offer_upgrade_title")
+            : is_manual
+              ? t("settings.win_back_offer_action")
+              : t("settings.upgrade_modal_title");
 
   const description = is_storage
-    ? t(
-        "settings.cal_storage_locked_description",
-      )
+    ? t("settings.cal_storage_locked_description")
     : is_resume
       ? t("settings.upgrade_resume_description")
       : is_offer
@@ -1051,15 +1068,9 @@ export function UpgradeModal() {
                             {tier.name}
                           </span>
                           {badge && (
-                            <span
-                              className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide"
-                              style={{
-                                backgroundColor: "var(--accent-blue)",
-                                color: "var(--accent-fg, #ffffff)",
-                              }}
-                            >
+                            <Badge className="flex-shrink-0" color="blue">
                               {badge}
-                            </span>
+                            </Badge>
                           )}
                         </span>
                         <span className="mt-0.5 block truncate text-xs text-txt-muted">
@@ -1120,15 +1131,14 @@ export function UpgradeModal() {
 
           {!is_first_load && !limits_failed && tiers.length === 0 && (
             <ul className="space-y-2.5 text-[13px] text-txt-secondary">
-              {([
-                    t("settings.cal_upgrade_perk_storage"),
-                    t("settings.cal_upgrade_perk_calendars"),
-                    ...(calendar_booking_available()
-                      ? [t("settings.cal_upgrade_perk_booking")]
-                      : []),
-                    t("settings.cal_upgrade_perk_support"),
-                  ]
-              ).map((perk) => (
+              {[
+                t("settings.cal_upgrade_perk_storage"),
+                t("settings.cal_upgrade_perk_calendars"),
+                ...(calendar_booking_available()
+                  ? [t("settings.cal_upgrade_perk_booking")]
+                  : []),
+                t("settings.cal_upgrade_perk_support"),
+              ].map((perk) => (
                 <li key={perk} className="flex items-start gap-2.5">
                   <CheckCircleIcon
                     className="mt-0.5 h-[18px] w-[18px] flex-shrink-0"
@@ -1142,9 +1152,7 @@ export function UpgradeModal() {
 
           <div className="flex flex-col items-center gap-2 pt-1 text-center">
             <p className="text-xs text-txt-secondary">
-              {t(
-                "settings.cal_plan_every_plan_includes",
-              )}
+              {t("settings.cal_plan_every_plan_includes")}
             </p>
             <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
               {trust_points.map((point) => (
