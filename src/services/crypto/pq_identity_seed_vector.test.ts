@@ -36,7 +36,7 @@ const expected_secret_sha256 =
   "dac268bde6a8dd238e9887117d6b664e7a7a9350ad6b7c08a948e504809572a5";
 
 function sha256_hex(bytes: Uint8Array): string {
-  return Array.from(sha256(bytes))
+  return Array.from(sha256(bytes) as Uint8Array)
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
 }
