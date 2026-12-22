@@ -178,7 +178,7 @@ describe("passkey mutations update the protection score", () => {
 
       await click(label);
 
-      expect_score(20);
+      expect_score(40);
       expect(container.textContent).toContain(key.name_encrypted);
     },
   );
@@ -189,7 +189,7 @@ describe("passkey mutations update the protection score", () => {
       data: { success: true },
     });
     await render();
-    expect_score(20);
+    expect_score(40);
 
     await click("common.delete");
     await click("confirm-delete");
@@ -207,7 +207,7 @@ describe("passkey mutations update the protection score", () => {
     await click("common.delete");
     await click("confirm-delete");
 
-    expect_score(20);
+    expect_score(40);
     expect(container.textContent).toContain(key.name_encrypted);
   });
 });

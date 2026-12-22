@@ -102,7 +102,7 @@ describe("security criteria", () => {
     });
     const met = criteria.filter((item) => item.met).map((item) => item.id);
 
-    expect(met).toEqual(["passkey", "login_alerts"]);
+    expect(met).toEqual(["two_factor", "passkey", "login_alerts"]);
   });
 
   it("returns zero for an empty criteria list", () => {

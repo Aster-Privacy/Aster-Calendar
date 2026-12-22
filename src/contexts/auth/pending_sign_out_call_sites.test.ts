@@ -84,7 +84,11 @@ describe("sign-out marker call sites", () => {
 
   it("finishes a pending sign-out before restoring any session", () => {
     const account_state = read("use_auth_account_state.ts");
-    const init = body_of(account_state, "const init = async", "init().finally(");
+    const init = body_of(
+      account_state,
+      "const init = async",
+      "run_boot_attempts(init",
+    );
     const finish = init.indexOf("await finish_pending_sign_out()");
 
     expect(finish).toBeGreaterThan(0);
