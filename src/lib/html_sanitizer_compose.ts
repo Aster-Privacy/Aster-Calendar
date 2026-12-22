@@ -24,6 +24,8 @@ import {
   sanitize_compose_style,
   is_transparent_color_value,
 } from "./html_sanitizer_css";
+import { degraded_text_html } from "./degraded_text";
+import { html_nesting_exceeds_limits } from "./html_nesting";
 import { repair_comment_markup } from "./html_sanitizer_utils";
 import { normalize_url_value } from "./url_value";
 
@@ -176,6 +178,7 @@ export function sanitize_compose_paste(
   options: ComposePasteOptions = {},
 ): string {
   if (!html || typeof html !== "string") return "";
+  if (html_nesting_exceeds_limits(html)) return degraded_text_html(html);
 
   const purified = DOMPurify.sanitize(html, {
     ALLOWED_TAGS: [

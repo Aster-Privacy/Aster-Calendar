@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { html_nesting_exceeds_limits } from "@/lib/html_nesting";
 import { strip_html_tags_bounded } from "@/lib/html_sanitizer";
 import { repair_comment_markup } from "@/lib/html_sanitizer_utils";
 
@@ -259,6 +260,9 @@ export function extract_preheader_text(html: string): string {
   if (typeof DOMParser === "undefined") return "";
 
   const scanned = html.slice(0, PREHEADER_HTML_SCAN_CAP);
+
+  if (html_nesting_exceeds_limits(scanned)) return "";
+
   const selectors = collect_hidden_selectors(scanned);
   const cleaned = strip_until_stable(
     strip_until_stable(scanned, COMMENT_PATTERN),

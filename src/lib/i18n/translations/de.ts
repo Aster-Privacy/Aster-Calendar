@@ -11469,6 +11469,10 @@ export const de = {
     rotated: "Postfach-Schlüssel erneuert",
     rotate_conflict:
       "Die Mitgliederliste hat sich während der Erneuerung geändert. Sie wurde aktualisiert - versuchen Sie es erneut.",
+    grant_revoked_open_mailbox:
+      "Zugriff entfernt. Öffne das Postfach, um die Erneuerung der Schlüssel abzuschließen.",
+    rotated_open_mailbox:
+      "Postfachpasswort erneuert. Öffne das Postfach, um die Erneuerung der Schlüssel abzuschließen.",
     revoke_rotation_pending:
       "Zugriff entfernt, aber die Schlüssel konnten nicht erneuert werden. Tippen Sie auf Zugriff aktualisieren - bis dahin behält das Mitglied Zugriff.",
     created_grant_pending:

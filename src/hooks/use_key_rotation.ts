@@ -28,7 +28,9 @@ import {
   has_pending_identity_rotation,
   perform_key_rotation,
   verify_vault_password,
+  VAULT_CHANGED_CODE,
   type RotationCheckResult,
+  type RotationResult,
 } from "@/services/key_rotation_service";
 import { get_identity_key_status } from "@/services/api/key_rotation";
 import {
@@ -37,16 +39,25 @@ import {
   get_passphrase_from_memory,
 } from "@/services/crypto/memory_key_store";
 import { store_encrypted_vault } from "@/contexts/auth/session_passphrase";
+import { publish_owner_is_current } from "@/services/crypto/publish_owner";
 import { with_vault_write_lock } from "@/services/crypto/vault_write_lock";
 import { sync_vault_with_server } from "@/services/crypto/ensure_ratchet_keys";
 import { show_toast } from "@/components/toast/simple_toast";
 import { user_facing_error } from "@/utils/user_facing_error";
 
 const pending_rotation_accounts = new Set<string>();
+const PENDING_ROTATION_RETRY_DELAYS_MS = [30_000, 120_000, 600_000];
 
 const STALE_VAULT_ROTATION_CODES = new Set([
   "STALE_KEY_VAULT",
+  VAULT_CHANGED_CODE,
   "IDENTITY_CONTINUITY_REQUIRED",
+]);
+
+const INTERNAL_ROTATION_ERRORS = new Set([
+  "vault_unavailable",
+  "vault_changed",
+  "account_changed",
 ]);
 
 export interface KeyRotationState {
@@ -65,6 +76,10 @@ export function use_key_rotation(options?: { auto_check?: boolean }) {
   const { preferences } = use_preferences();
   const has_checked_ref = useRef(false);
   const is_rotating_ref = useRef(false);
+  const is_mounted_ref = useRef(true);
+  const failed_attempts_ref = useRef(0);
+  const retry_ref = useRef<{ account_id: string; timer: number } | null>(null);
+  const [retry_count, set_retry_count] = useState(0);
 
   const [state, set_state] = useState<KeyRotationState>({
     show_modal: false,
@@ -168,9 +183,16 @@ export function use_key_rotation(options?: { auto_check?: boolean }) {
 
         let rotation_public_key = server_public_key;
 
-        const rotate_from_server_vault = () =>
+        const rotate_from_server_vault = (): Promise<RotationResult> =>
           with_vault_write_lock(async () => {
-            await sync_vault_with_server();
+            const freshness = await sync_vault_with_server();
+
+            if (
+              freshness.status === "unverified" ||
+              !(await publish_owner_is_current(user.id))
+            ) {
+              return { success: false, error: "vault_unavailable" };
+            }
 
             const locked_vault = get_vault_from_memory() ?? current_vault;
             const rotation = await perform_key_rotation(
@@ -180,10 +202,20 @@ export function use_key_rotation(options?: { auto_check?: boolean }) {
               user.display_name ?? user.username ?? "User",
               preferences.key_history_limit,
               rotation_public_key,
+              freshness.vault_sha256,
+              user.id,
             );
 
-            if (rotation.success && rotation.new_vault) {
-              await store_vault_in_memory(rotation.new_vault, password);
+            if (
+              rotation.success &&
+              rotation.new_vault &&
+              (await publish_owner_is_current(user.id))
+            ) {
+              await store_vault_in_memory(
+                rotation.new_vault,
+                password,
+                user.id,
+              );
             }
 
             return rotation;
@@ -224,7 +256,9 @@ export function use_key_rotation(options?: { auto_check?: boolean }) {
           return null;
         }
 
-        return result.error ?? t("common.failed_to_rotate_keys");
+        return result.error && !INTERNAL_ROTATION_ERRORS.has(result.error)
+          ? result.error
+          : t("common.failed_to_rotate_keys");
       } catch (error) {
         return user_facing_error(error, t("common.rotation_failed"));
       } finally {
@@ -260,6 +294,52 @@ export function use_key_rotation(options?: { auto_check?: boolean }) {
     check_rotation,
   ]);
 
+  const run_pending_rotation = useCallback(
+    async (account_id: string, passphrase: string): Promise<void> => {
+      pending_rotation_accounts.add(account_id);
+
+      const failure = await perform_rotation(passphrase);
+
+      if (!failure || !is_mounted_ref.current) {
+        failed_attempts_ref.current = 0;
+        pending_rotation_accounts.delete(account_id);
+
+        return;
+      }
+
+      const delay =
+        PENDING_ROTATION_RETRY_DELAYS_MS[
+          Math.min(
+            failed_attempts_ref.current,
+            PENDING_ROTATION_RETRY_DELAYS_MS.length - 1,
+          )
+        ];
+
+      failed_attempts_ref.current += 1;
+      retry_ref.current = {
+        account_id,
+        timer: window.setTimeout(() => {
+          retry_ref.current = null;
+          pending_rotation_accounts.delete(account_id);
+          set_retry_count((count) => count + 1);
+        }, delay),
+      };
+    },
+    [perform_rotation],
+  );
+
+  useEffect(() => {
+    is_mounted_ref.current = true;
+
+    return () => {
+      is_mounted_ref.current = false;
+      if (!retry_ref.current) return;
+      window.clearTimeout(retry_ref.current.timer);
+      pending_rotation_accounts.delete(retry_ref.current.account_id);
+      retry_ref.current = null;
+    };
+  }, []);
+
   useEffect(() => {
     if (!is_authenticated || !has_keys || !user || !preferences) return;
     if (pending_rotation_accounts.has(user.id)) return;
@@ -269,9 +349,15 @@ export function use_key_rotation(options?: { auto_check?: boolean }) {
 
     if (!passphrase) return;
 
-    pending_rotation_accounts.add(user.id);
-    void perform_rotation(passphrase);
-  }, [is_authenticated, has_keys, user, preferences, perform_rotation]);
+    void run_pending_rotation(user.id, passphrase);
+  }, [
+    is_authenticated,
+    has_keys,
+    user,
+    preferences,
+    run_pending_rotation,
+    retry_count,
+  ]);
 
   return {
     ...state,

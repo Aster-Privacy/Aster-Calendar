@@ -25,6 +25,8 @@ import {
   type BlockedImageLabels,
 } from "./blocked_image_placeholder";
 import { split_autolinks } from "./autolink";
+import { degraded_text_html } from "./degraded_text";
+import { html_nesting_exceeds_limits } from "./html_nesting";
 import { mark_brand_backgrounds } from "./email_brand_backgrounds";
 import {
   mark_inline_background_images,
@@ -47,6 +49,7 @@ import {
   scope_css_to_media_attribute,
 } from "./html_sanitizer_css";
 
+export { degraded_text_html } from "./degraded_text";
 export { is_transparent_color_value } from "./html_sanitizer_css";
 import {
   is_tracking_pixel,
@@ -216,30 +219,15 @@ export interface SanitizeOptions {
   blocked_image_labels?: BlockedImageLabels;
 }
 
-export function degraded_text_html(html: string): string {
-  const text =
-    typeof html === "string"
-      ? html
-          .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ")
-          .replace(/<style\b[^>]*>[\s\S]*/gi, " ")
-          .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ")
-          .replace(/<script\b[^>]*>[\s\S]*/gi, " ")
-          .replace(/<[^>]*>/g, " ")
-          .replace(/\s+/g, " ")
-          .trim()
-      : "";
-
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
 export function sanitize_html(
   html: string,
   options: SanitizeOptions = {},
 ): SanitizeResult {
   try {
+    if (html_nesting_exceeds_limits(html)) {
+      throw new RangeError("markup nesting limit");
+    }
+
     return sanitize_html_impl(html, options);
   } catch {
     const fallback_report: ExternalContentReport = {
@@ -311,6 +299,7 @@ function preview_fallback_sanitize(input: string): string {
 
 export function sanitize_preview_html(html: string): string {
   if (!html || typeof html !== "string") return "";
+  if (html_nesting_exceeds_limits(html)) return degraded_text_html(html);
 
   const working = strip_until_stable(html, PREVIEW_STYLE_BLOCK_REGEX);
 

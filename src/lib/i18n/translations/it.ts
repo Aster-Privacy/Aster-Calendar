@@ -11383,6 +11383,10 @@ export const it = {
     rotated: "Chiavi della casella rinnovate",
     rotate_conflict:
       "L'elenco dei membri è cambiato durante il rinnovo. È stato aggiornato: riprova.",
+    grant_revoked_open_mailbox:
+      "Accesso rimosso. Per completare il rinnovo delle chiavi, apri la casella.",
+    rotated_open_mailbox:
+      "Password della casella rinnovata. Per completare il rinnovo delle chiavi, apri la casella.",
     revoke_rotation_pending:
       "Accesso rimosso, ma non è stato possibile rinnovare le chiavi. Tocca Aggiorna accesso: fino ad allora il membro conserva l'accesso.",
     created_grant_pending:

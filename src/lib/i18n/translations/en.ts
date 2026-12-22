@@ -11035,6 +11035,10 @@ export const en: Translations = {
     rotated: "Mailbox keys renewed",
     rotate_conflict:
       "The list of members changed while you were rotating. It has been refreshed - try renewing keys again.",
+    grant_revoked_open_mailbox:
+      "Access removed. To finish renewing the mailbox keys, open the mailbox.",
+    rotated_open_mailbox:
+      "Mailbox password renewed. To finish renewing the keys, open the mailbox.",
     revoke_rotation_pending:
       "Access removed, but keys couldn't be renewed. Tap Update access to finish - the member keeps access until you do.",
     created_grant_pending:

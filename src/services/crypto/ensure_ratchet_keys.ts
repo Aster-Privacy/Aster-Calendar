@@ -386,16 +386,22 @@ const IDENTITY_CONTINUITY_MARKER = "identity_continuity_required";
 interface ServerVaultView {
   encrypted_vault?: string;
   vault_nonce?: string;
+  vault_sha256?: string;
   vault_format?: number;
 }
 
 export type VaultFreshness =
-  | { status: "current" }
-  | { status: "adopted"; vault: EncryptedVault }
+  | { status: "current"; vault_sha256?: string }
+  | { status: "adopted"; vault: EncryptedVault; vault_sha256?: string }
   | { status: "unverified" };
 
 type ServerVaultFetch =
-  | { kind: "ok"; encrypted_vault: string; vault_nonce: string }
+  | {
+      kind: "ok";
+      encrypted_vault: string;
+      vault_nonce: string;
+      vault_sha256?: string;
+    }
   | { kind: "missing" }
   | { kind: "error" };
 
@@ -421,6 +427,7 @@ async function fetch_server_vault(): Promise<ServerVaultFetch> {
       kind: "ok",
       encrypted_vault: response.data.encrypted_vault,
       vault_nonce: response.data.vault_nonce,
+      vault_sha256: response.data.vault_sha256,
     };
   } catch {
     return { kind: "error" };
@@ -462,7 +469,7 @@ export async function sync_vault_with_server(): Promise<VaultFreshness> {
     stored.encrypted_vault === server_vault.encrypted_vault &&
     stored.vault_nonce === server_vault.vault_nonce
   ) {
-    return { status: "current" };
+    return { status: "current", vault_sha256: server_vault.vault_sha256 };
   }
 
   const passphrase = get_passphrase_from_memory();
@@ -508,7 +515,11 @@ export async function sync_vault_with_server(): Promise<VaultFreshness> {
     );
   }
 
-  return { status: "adopted", vault: adopted };
+  return {
+    status: "adopted",
+    vault: adopted,
+    vault_sha256: server_vault.vault_sha256,
+  };
 }
 
 async function refresh_vault_write_stamp(): Promise<boolean> {

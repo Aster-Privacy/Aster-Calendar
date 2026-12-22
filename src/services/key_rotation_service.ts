@@ -50,6 +50,7 @@ import {
 } from "@/services/crypto/legacy_keks";
 
 import { ignore_error } from "@/lib/ignore_error";
+import { publish_owner_is_current } from "@/services/crypto/publish_owner";
 import { fetch_latest_vault } from "@/services/crypto/vault_cas_write";
 import {
   VAULT_KDF_ITERATIONS_LEGACY,
@@ -270,6 +271,8 @@ export async function submit_identity_rotation(
   fields: IdentityRotationFields,
   new_vault: EncryptedVault,
   password: string,
+  base_vault_sha256?: string,
+  owner_user_id?: string,
 ): Promise<IdentityRotationSubmit> {
   const fetched = await fetch_latest_vault();
 
@@ -280,18 +283,35 @@ export async function submit_identity_rotation(
   const snapshot = fetched.kind === "ok" ? fetched.snapshot : null;
   const expected_vault_sha256 = snapshot?.vault_sha256 ?? null;
 
+  if (
+    base_vault_sha256 &&
+    expected_vault_sha256 &&
+    base_vault_sha256 !== expected_vault_sha256
+  ) {
+    return {
+      ok: false,
+      error: "vault_changed",
+      error_code: VAULT_CHANGED_CODE,
+    };
+  }
+
   const written = await write_vault_at_level(
     vault_write_iterations(snapshot?.encrypted_vault ?? null),
     (iterations) => encrypt_vault(new_vault, password, iterations),
-    (sealed, field) =>
-      rotate_identity_key({
+    async (sealed, field): ReturnType<typeof rotate_identity_key> => {
+      if (owner_user_id && !(await publish_owner_is_current(owner_user_id))) {
+        return { error: "account_changed" };
+      }
+
+      return rotate_identity_key({
         ...fields,
         encrypted_vault: sealed.encrypted_vault,
         vault_nonce: sealed.vault_nonce,
         vault_kdf_iterations:
           field.vault_kdf_iterations ?? VAULT_KDF_ITERATIONS_LEGACY,
         ...(expected_vault_sha256 ? { expected_vault_sha256 } : {}),
-      }),
+      });
+    },
   );
   const response = written.response;
 
@@ -328,6 +348,8 @@ export async function perform_key_rotation(
   user_name: string,
   key_history_limit: number,
   server_public_key: string,
+  base_vault_sha256?: string,
+  owner_user_id?: string,
 ): Promise<RotationResult> {
   try {
     const current_public_key = atob(server_public_key);
@@ -463,6 +485,8 @@ export async function perform_key_rotation(
       request,
       new_vault,
       password,
+      base_vault_sha256,
+      owner_user_id,
     );
 
     if (!submitted.ok) {

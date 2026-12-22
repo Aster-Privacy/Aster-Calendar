@@ -11184,6 +11184,10 @@ export const tr = {
     rotated: "Kutu anahtarları yenilendi",
     rotate_conflict:
       "Yenileme sırasında üye listesi değişti. Liste güncellendi - tekrar deneyin.",
+    grant_revoked_open_mailbox:
+      "Erişim kaldırıldı. Anahtarları yenilemeyi tamamlamak için posta kutusunu açın.",
+    rotated_open_mailbox:
+      "Posta kutusu parolası yenilendi. Anahtarları yenilemeyi tamamlamak için posta kutusunu açın.",
     revoke_rotation_pending:
       "Erişim kaldırıldı ancak anahtarlar yenilenemedi. Erişimi güncelle'ye dokunun - o zamana kadar üye erişimini korur.",
     created_grant_pending:

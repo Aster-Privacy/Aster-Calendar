@@ -11304,6 +11304,10 @@ export const nl = {
     rotated: "Mailboxsleutels vernieuwd",
     rotate_conflict:
       "De ledenlijst is gewijzigd tijdens het vernieuwen. De lijst is bijgewerkt - probeer het opnieuw.",
+    grant_revoked_open_mailbox:
+      "Toegang verwijderd. Open de mailbox om het vernieuwen van de sleutels te voltooien.",
+    rotated_open_mailbox:
+      "Mailboxwachtwoord vernieuwd. Open de mailbox om het vernieuwen van de sleutels te voltooien.",
     revoke_rotation_pending:
       "Toegang verwijderd, maar sleutels konden niet worden vernieuwd. Tik op Toegang bijwerken - tot dan behoudt het lid toegang.",
     created_grant_pending:

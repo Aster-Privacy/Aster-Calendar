@@ -10083,6 +10083,10 @@ export const zh_CN = {
     rotate: "更新密钥",
     rotated: "邮箱密钥已更新",
     rotate_conflict: "更新期间成员列表发生了变化。已刷新，请重新更新密钥。",
+    grant_revoked_open_mailbox:
+      "已移除访问权限。要完成密钥更新，请打开该邮箱。",
+    rotated_open_mailbox:
+      "邮箱密码已更新。要完成密钥更新，请打开该邮箱。",
     revoke_rotation_pending:
       "已移除访问权限，但密钥未能更新。请点按“更新访问权限”完成，在此之前该成员仍保有访问权限。",
     created_grant_pending:

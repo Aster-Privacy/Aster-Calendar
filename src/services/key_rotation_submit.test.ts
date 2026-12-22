@@ -178,6 +178,20 @@ describe("submit_identity_rotation", () => {
     );
   });
 
+  it("does not write over a vault that changed after it was read", async () => {
+    mocks.fetch_latest_vault.mockResolvedValue(snapshot("newer"));
+
+    const result = await submit_identity_rotation(
+      FIELDS,
+      NEW_VAULT,
+      "pw",
+      "older",
+    );
+
+    expect(result).toMatchObject({ ok: false, error_code: "VAULT_CHANGED" });
+    expect(mocks.rotate_identity_key).not.toHaveBeenCalled();
+  });
+
   it("fails cleanly on VAULT_CHANGED without retrying or recording the write", async () => {
     note_opened_vault_iterations(VAULT_KDF_ITERATIONS_LEGACY);
     mocks.fetch_latest_vault.mockResolvedValue(snapshot());
