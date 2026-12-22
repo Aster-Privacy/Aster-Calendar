@@ -28,6 +28,7 @@ import { start_date_favicon } from "@/lib/date_favicon";
 import UnsupportedBrowserPage from "@/pages/unsupported_browser";
 import { Provider } from "@/provider";
 import { FullPageLoader } from "@/components/common/full_page_loader";
+import { LoadingToastHost } from "@/components/common/loading_toast_host";
 import { ErrorBoundary } from "@/components/ui/error_boundary";
 import {
   start_version_check,
@@ -425,6 +426,7 @@ function mount_app(): void {
             <RootShell />
             <IconButtonTooltips />
           </ErrorBoundary>
+          <LoadingToastHost />
         </Provider>
       </Router>,
     );
