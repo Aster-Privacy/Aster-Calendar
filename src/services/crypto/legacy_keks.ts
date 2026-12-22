@@ -26,6 +26,7 @@ import { array_to_base64, base64_to_array } from "./base64";
 import { zero_uint8_array } from "./secure_memory";
 import { is_usable_identity_key } from "./identity_key_required";
 import { notify_account_keys_added } from "./account_key_events";
+import { open_resealed_or_legacy } from "./resealed_field";
 import {
   ACCOUNT_DATA_CONTEXTS,
   ACCOUNT_KEY_LENGTH,
@@ -496,11 +497,7 @@ export async function decrypt_aes_gcm_with_fallback(
   try {
     if (!primary_key) throw new Error("primary key unavailable");
 
-    return await crypto.subtle.decrypt(
-      { name: "AES-GCM", iv },
-      primary_key,
-      ciphertext,
-    );
+    return await open_resealed_or_legacy(primary_key, iv, ciphertext);
   } catch (primary_error) {
     const fallback_keys = [...legacy_crypto_keys, ...account_crypto_keys];
 
@@ -509,7 +506,7 @@ export async function decrypt_aes_gcm_with_fallback(
     }
 
     const attempts = fallback_keys.map((fallback_key) =>
-      crypto.subtle.decrypt({ name: "AES-GCM", iv }, fallback_key, ciphertext),
+      open_resealed_or_legacy(fallback_key, iv, ciphertext),
     );
 
     return new Promise<ArrayBuffer>((resolve, reject) => {

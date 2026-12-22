@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { HASH_ALG } from "@/services/crypto/constants";
+import { api_client } from "@/services/api/client";
 
 import type { EncryptedVault } from "../key_manager";
 
@@ -118,7 +119,11 @@ export async function check_and_run_recovery_reencryption(
       await re_encrypt_contact_sync_sources(old_aes, new_aes),
     ];
 
-    await re_encrypt_aliases_contacts(old_raw, new_raw);
+    await re_encrypt_aliases_contacts(
+      old_raw,
+      new_raw,
+      api_client.get_expected_user_id(),
+    );
     await re_encrypt_alias_sub_items_recovery(old_raw, new_raw);
 
     complete = results.every((result) => result);

@@ -24,6 +24,8 @@ const h = vi.hoisted(() => ({
   write_key: null as CryptoKey | null,
   stored: null as Record<string, unknown> | null,
   get_calls: 0,
+  account: null as string | null,
+  fields_ready: false,
   put_calls: [] as Record<string, unknown>[],
   put_response: { data: { success: true } } as Record<string, unknown>,
 }));
@@ -40,9 +42,13 @@ vi.mock("./client", () => ({
 
       return h.put_response;
     }),
-    get_expected_user_id: () => null,
+    get_expected_user_id: () => h.account,
     confirm_session_identity: vi.fn(),
   },
+}));
+
+vi.mock("./stored_key_readiness", () => ({
+  get_stored_field_readiness: async () => h.fields_ready,
 }));
 
 vi.mock("@/services/crypto/account_data_writer", () => ({
@@ -55,6 +61,7 @@ import {
   derive_preferences_key_raw,
 } from "./preferences";
 
+import { has_revision } from "@/services/calendar/preference_record";
 import { array_to_base64, base64_to_array } from "@/services/crypto/envelope";
 
 const IDENTITY_KEY = "identity-key-armored";
@@ -111,6 +118,8 @@ beforeAll(async () => {
 beforeEach(() => {
   h.write_key = write_key;
   h.stored = null;
+  h.account = null;
+  h.fields_ready = false;
   h.get_calls = 0;
   h.put_calls = [];
   h.put_response = { data: { success: true } };
@@ -173,6 +182,26 @@ describe("convert_preferences_to_account_key", () => {
       h.stored.preferences_nonce,
     );
   });
+
+  it.each([true, false])(
+    "binds an older record to its account only when every client is ready: %s",
+    async (ready) => {
+      h.account = crypto.randomUUID();
+      h.fields_ready = ready;
+      h.stored = {
+        ...(await seal(legacy_key, PLAINTEXT)),
+        preferences_version: 3,
+      };
+      h.put_response = { data: { success: true, preferences_version: 4 } };
+
+      expect(await convert_preferences_to_account_key(vault)).toBe("converted");
+      expect(
+        has_revision(
+          base64_to_array(h.put_calls[0].encrypted_preferences as string),
+        ),
+      ).toBe(ready);
+    },
+  );
 
   it("reports a version conflict from a concurrent save", async () => {
     h.stored = {

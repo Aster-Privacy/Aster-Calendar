@@ -36,6 +36,7 @@ export const ENVELOPE_CAPABILITY_X3DH_MAX_VERSION = 3;
 export const ENVELOPE_CAPABILITY_X3DH_ONE_TIME_VERSION = 4;
 export const ENVELOPE_CAPABILITY_ADDRESS_IDENTITY_VERSION = 1;
 export const ENVELOPE_CAPABILITY_BOUND_VERSION = 1;
+export const ENVELOPE_CAPABILITY_STORED_FIELD_VERSION = 1;
 export const ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
 const ML_KEM_768_PUBLIC_KEY_LENGTH = 1184;
 
@@ -130,6 +131,7 @@ async function post_capability(
       bound_envelope_version,
       ratchet_sync_version: RATCHET_SYNC_VERSION_BOUND,
       recovery_backup_version: RECOVERY_BACKUP_VERSION_BOUND,
+      stored_field_version: ENVELOPE_CAPABILITY_STORED_FIELD_VERSION,
     },
   );
 
@@ -244,12 +246,14 @@ export async function report_envelope_capability_if_due(
     ENVELOPE_CAPABILITY_ADDRESS_IDENTITY_VERSION,
   );
   const bound_marker = String(ENVELOPE_CAPABILITY_BOUND_VERSION);
+  const stored_field_marker = String(ENVELOPE_CAPABILITY_STORED_FIELD_VERSION);
   const [
     last_at,
     last_fingerprint = "",
     last_pq_fingerprint = "",
     last_address_identity = "",
     last_bound = "",
+    last_stored_field = "",
   ] = (deps.read(LAST_REPORTED_PREFIX + user_id) ?? "").split("|");
   const last = Number(last_at);
   const elapsed = now - last;
@@ -260,6 +264,7 @@ export async function report_envelope_capability_if_due(
     pq_fingerprint === last_pq_fingerprint &&
     address_identity_marker === last_address_identity &&
     bound_marker === last_bound &&
+    stored_field_marker === last_stored_field &&
     Number.isFinite(last) &&
     last > 0 &&
     elapsed >= 0 &&
@@ -295,7 +300,7 @@ export async function report_envelope_capability_if_due(
   if (result?.success) {
     write(
       LAST_REPORTED_PREFIX + user_id,
-      `${now}|${fingerprint}|${pq_fingerprint}|${address_identity_marker}|${bound_marker}`,
+      `${now}|${fingerprint}|${pq_fingerprint}|${address_identity_marker}|${bound_marker}|${stored_field_marker}`,
     );
   }
 

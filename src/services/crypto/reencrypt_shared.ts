@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { array_to_base64, base64_to_array } from "./base64";
+import { open_resealed_or_legacy } from "./resealed_field";
 
 export interface ReEncryptedAlias {
   id: string;
@@ -84,11 +85,7 @@ export async function decrypt_with_candidates(
 
   for (const candidate of candidates) {
     try {
-      return await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: nonce },
-        candidate,
-        ciphertext,
-      );
+      return await open_resealed_or_legacy(candidate, nonce, ciphertext);
     } catch (error) {
       last_error = error;
     }

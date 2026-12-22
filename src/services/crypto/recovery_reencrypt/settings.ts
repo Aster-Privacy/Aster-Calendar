@@ -25,6 +25,7 @@ import type { BlockedSenderResponse } from "@/services/api/blocked_senders";
 import type { AllowedSenderResponse } from "@/services/api/allowed_senders";
 
 import { base64_to_array } from "../base64";
+import { open_resealed_or_legacy } from "../resealed_field";
 
 import { re_encrypt_collection } from "./key_helpers";
 
@@ -114,11 +115,7 @@ export async function re_encrypt_blocked_senders(
     try {
       const ct = base64_to_array(item.encrypted_sender_data);
       const iv = base64_to_array(item.sender_data_nonce);
-      const pt = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv },
-        old_aes,
-        ct,
-      );
+      const pt = await open_resealed_or_legacy(old_aes, iv, ct);
       const parsed = JSON.parse(new TextDecoder().decode(pt));
 
       decrypted.push({
@@ -191,11 +188,7 @@ export async function re_encrypt_allowed_senders(
     try {
       const ct = base64_to_array(item.encrypted_sender_data);
       const iv = base64_to_array(item.sender_data_nonce);
-      const pt = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv },
-        old_aes,
-        ct,
-      );
+      const pt = await open_resealed_or_legacy(old_aes, iv, ct);
       const parsed = JSON.parse(new TextDecoder().decode(pt));
 
       decrypted.push({
@@ -245,11 +238,7 @@ export async function re_encrypt_recent_recipients(
     try {
       const ct = base64_to_array(r.encrypted_email);
       const iv = base64_to_array(r.email_nonce);
-      const pt = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv },
-        old_aes,
-        ct,
-      );
+      const pt = await open_resealed_or_legacy(old_aes, iv, ct);
 
       emails.push(new TextDecoder().decode(pt));
     } catch {

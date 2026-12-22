@@ -375,7 +375,20 @@ describe("report_envelope_capability_if_due", () => {
     expect(helper.posts).toHaveLength(1);
     expect(
       helper.store.get(`astermail_envelope_capability_reported_${user_id}`),
-    ).toBe("1000|fixed-fingerprint|fixed-pq-fingerprint|1|1");
+    ).toBe("1000|fixed-fingerprint|fixed-pq-fingerprint|1|1|1");
+
+    await report_envelope_capability_if_due(user_id, false, helper.deps);
+
+    expect(helper.posts).toHaveLength(1);
+  });
+
+  it("reports again at once when the last report predates bound stored fields", async () => {
+    const helper = make_deps();
+
+    helper.store.set(
+      `astermail_envelope_capability_reported_${user_id}`,
+      "900|fixed-fingerprint|fixed-pq-fingerprint|1|1",
+    );
 
     await report_envelope_capability_if_due(user_id, false, helper.deps);
 

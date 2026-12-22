@@ -44,7 +44,10 @@ import { api_client, type ApiResponse } from "./client";
 
 import { user_facing_error } from "@/utils/user_facing_error";
 import { HASH_ALG } from "@/services/crypto/constants";
-import { account_field_reader } from "@/services/crypto/account_row_field";
+import {
+  account_field_reader,
+  write_account_field,
+} from "@/services/crypto/account_row_field";
 import { decrypt_aes_gcm_with_fallback } from "@/services/crypto/legacy_keks";
 import { CONTACT_DATA_VERSION } from "@/types/contacts";
 import {
@@ -326,12 +329,14 @@ export function strip_known_contact_keys(
   return extra;
 }
 
-export async function encrypt_contact_data(data: ContactFormData): Promise<{
+export async function encrypt_contact_data(
+  data: ContactFormData,
+  id?: string,
+): Promise<{
   encrypted_data: string;
   data_nonce: string;
   integrity_hash: string;
 }> {
-  const key = await get_contacts_encryption_key();
   const encoder = new TextEncoder();
   const { extra_fields, ...known } = data;
   const payload = {
@@ -341,11 +346,11 @@ export async function encrypt_contact_data(data: ContactFormData): Promise<{
     _encrypted_at: new Date().toISOString(),
   };
   const plaintext = encoder.encode(JSON.stringify(payload));
-  const nonce = crypto.getRandomValues(new Uint8Array(12));
-  const ciphertext = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv: nonce },
-    key,
+  const { ciphertext, nonce } = await write_account_field(
+    get_contacts_encryption_key,
     plaintext,
+    id,
+    "data",
   );
 
   const encrypted_data = array_to_base64(new Uint8Array(ciphertext));
@@ -633,7 +638,7 @@ export async function update_contact_encrypted(
 ): Promise<ApiResponse<UpdateContactResponse>> {
   try {
     const { encrypted_data, data_nonce, integrity_hash } =
-      await encrypt_contact_data(form_data);
+      await encrypt_contact_data(form_data, contact_id);
     const search_tokens = await generate_search_tokens(form_data);
 
     return update_contact(contact_id, {

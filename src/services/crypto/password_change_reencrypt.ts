@@ -32,7 +32,13 @@ import {
   STORAGE_KDF_VERSION_LEGACY,
   derive_encryption_key_from_passphrase,
   get_or_create_derived_encryption_crypto_key,
+  get_vault_owner_id,
 } from "./memory_key_store";
+import {
+  account_row_aad,
+  open_account_record,
+  seal_account_record,
+} from "./account_row_field";
 import { array_to_base64, base64_to_array } from "./base64";
 import { get_legacy_crypto_keys, is_public_constant_kek } from "./legacy_keks";
 import {
@@ -239,9 +245,23 @@ async function carry_forward_field(
   old_keys: CryptoKey[],
   new_key: CryptoKey,
   report: ReEncryptSkipReport,
+  additional_data?: Uint8Array,
 ): Promise<{ encrypted: string; nonce: string }> {
   try {
-    return await re_encrypt_field(encrypted_b64, nonce_b64, old_keys, new_key);
+    const { ciphertext, nonce } = await seal_account_record(
+      new_key,
+      await open_account_record(
+        old_keys,
+        base64_to_array(encrypted_b64),
+        base64_to_array(nonce_b64),
+        additional_data,
+      ),
+    );
+
+    return {
+      encrypted: array_to_base64(new Uint8Array(ciphertext)),
+      nonce: array_to_base64(nonce),
+    };
   } catch {
     report.unreadable_field_count += 1;
 
@@ -313,6 +333,7 @@ export async function re_encrypt_user_data(
     derive_domain_address_hmac_key(new_passphrase, kdf_version),
   ]);
 
+  const owner_id = get_vault_owner_id();
   const skipped: ReEncryptSkipReport = {
     alias_ids: [],
     contact_ids: [],
@@ -345,18 +366,15 @@ export async function re_encrypt_user_data(
       try {
         const lp_ciphertext = base64_to_array(alias.encrypted_local_part);
         const lp_nonce = base64_to_array(alias.local_part_nonce);
-        const lp_plaintext = await decrypt_with_candidates(
+        const opened = await open_account_record(
           old_keys,
           lp_ciphertext,
           lp_nonce,
+          account_row_aad(owner_id, alias.id, "local_part"),
         );
-        const local_part = new TextDecoder().decode(lp_plaintext);
-        const new_lp_nonce = crypto.getRandomValues(new Uint8Array(12));
-        const new_lp_ciphertext = await crypto.subtle.encrypt(
-          { name: "AES-GCM", iv: new_lp_nonce },
-          new_aes,
-          lp_plaintext,
-        );
+        const local_part = new TextDecoder().decode(opened.plaintext);
+        const { ciphertext: new_lp_ciphertext, nonce: new_lp_nonce } =
+          await seal_account_record(new_aes, opened);
 
         const full_address = `${local_part.toLowerCase().replace(/\./g, "")}@${alias.domain}`;
         const addr_sig = await crypto.subtle.sign(
@@ -384,6 +402,7 @@ export async function re_encrypt_user_data(
             old_keys,
             new_aes,
             skipped,
+            account_row_aad(owner_id, alias.id, "display_name"),
           );
 
           result.encrypted_display_name = encrypted_display_name;
@@ -541,19 +560,16 @@ export async function re_encrypt_user_data(
       try {
         const ct_ciphertext = base64_to_array(contact.encrypted_data);
         const ct_nonce = base64_to_array(contact.data_nonce);
-        const ct_plaintext = await decrypt_with_candidates(
+        const opened = await open_account_record(
           old_keys,
           ct_ciphertext,
           ct_nonce,
+          account_row_aad(owner_id, contact.id, "data"),
         );
-        const new_ct_nonce = crypto.getRandomValues(new Uint8Array(12));
-        const new_ct_ciphertext = await crypto.subtle.encrypt(
-          { name: "AES-GCM", iv: new_ct_nonce },
-          new_aes,
-          ct_plaintext,
-        );
+        const { ciphertext: new_ct_ciphertext, nonce: new_ct_nonce } =
+          await seal_account_record(new_aes, opened);
 
-        const parsed = JSON.parse(new TextDecoder().decode(ct_plaintext));
+        const parsed = JSON.parse(new TextDecoder().decode(opened.plaintext));
         const first_name: string = parsed.first_name ?? "";
         const last_name: string = parsed.last_name ?? "";
         const emails: string[] = Array.isArray(parsed.emails)

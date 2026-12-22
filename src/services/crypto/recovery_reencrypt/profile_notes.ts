@@ -27,6 +27,7 @@ import type {} from "@/services/api/templates";
 import type {} from "@/services/api/blocked_senders";
 import type {} from "@/services/api/allowed_senders";
 import { array_to_base64, base64_to_array } from "../base64";
+import { open_resealed_or_legacy } from "../resealed_field";
 
 import { import_aes_key } from "./key_helpers";
 export async function derive_profile_notes_hmac_key(
@@ -78,11 +79,7 @@ export async function re_encrypt_profile_notes(
     try {
       const ct = base64_to_array(note.encrypted_note);
       const iv = base64_to_array(note.note_nonce);
-      const pt = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv },
-        old_aes,
-        ct,
-      );
+      const pt = await open_resealed_or_legacy(old_aes, iv, ct);
 
       const new_iv = crypto.getRandomValues(new Uint8Array(12));
       const new_ct = await crypto.subtle.encrypt(
