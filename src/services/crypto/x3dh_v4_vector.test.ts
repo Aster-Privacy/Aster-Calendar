@@ -63,6 +63,7 @@ import {
   is_valid_one_time_prekey_id,
   signed_prekey_id_from_private_jwk,
   X3DH_VERSION_KEY_BOUND,
+  X3DH_VERSION_ACCOUNT_BOUND,
   X3DH_VERSION_ONE_TIME_BOUND,
   X3DH_VERSION_MAX,
   X3DH_READ_VERSION_MAX,
@@ -238,7 +239,7 @@ async function receive(
 describe("x3dh one-time bound vectors", () => {
   it("keeps the write ceiling below the one-time bound version", () => {
     expect(X3DH_VERSION_MAX).toBe(X3DH_VERSION_KEY_BOUND);
-    expect(X3DH_READ_VERSION_MAX).toBe(X3DH_VERSION_ONE_TIME_BOUND);
+    expect(X3DH_READ_VERSION_MAX).toBe(X3DH_VERSION_ACCOUNT_BOUND);
     expect(X3DH_VERSION_ONE_TIME_BOUND).toBe(4);
   });
 

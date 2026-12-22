@@ -26,7 +26,9 @@ import {
   set_cached_ratchet_plaintext,
   type PlaintextBinding,
 } from "./ratchet_plaintext_cache";
+import { raise_sync_counter, read_sync_counter } from "./ratchet_sync_counter";
 import { mark_unconfirmed_sender_plaintext } from "./ratchet_verification_status";
+import { ESCROW_COPY_PREFIX } from "./storage_key_names";
 
 import { ignore_error } from "@/lib/ignore_error";
 import { api_client } from "@/services/api/client";
@@ -319,6 +321,14 @@ function payload_matches_binding(
   );
 }
 
+function remember_bound_copy(dedupe_key: string): Promise<void> {
+  return raise_sync_counter(ESCROW_COPY_PREFIX, dedupe_key, 1);
+}
+
+async function has_seen_bound_copy(dedupe_key: string): Promise<boolean> {
+  return (await read_sync_counter(ESCROW_COPY_PREFIX, dedupe_key)) > 0;
+}
+
 async function post_escrow_entry(
   escrow_key: CryptoKey,
   row_key: string,
@@ -365,6 +375,7 @@ export async function upload_to_escrow(
     encode_bound_payload(binding, plaintext, unconfirmed_sender),
     escrow_aad_v3(dedupe_key),
   );
+  await remember_bound_copy(dedupe_key);
 
   await post_escrow_entry(
     escrow_key,
@@ -414,6 +425,24 @@ async function open_bound_row(
   }
 }
 
+async function open_bound_row_with_earlier_keys(
+  row: EscrowEntry,
+  dedupe_key: string,
+): Promise<BoundEscrowPayload | null> {
+  try {
+    const opened = await decrypt_with_legacy_derived_keys(
+      derive_escrow_key_from_base,
+      base64_to_array(row.encrypted_plaintext),
+      base64_to_array(row.plaintext_nonce),
+      escrow_aad_v3(dedupe_key),
+    );
+
+    return opened ? decode_bound_payload(opened) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function lookup_bound_escrow(
   escrow_key: CryptoKey,
   dedupe_key: string,
@@ -441,6 +470,7 @@ async function adopt_bound_payload(
     mark_unconfirmed_sender_plaintext(bound.plaintext, dedupe_key);
   }
 
+  await remember_bound_copy(dedupe_key);
   await set_cached_ratchet_plaintext(
     dedupe_key,
     bound.plaintext,
@@ -483,7 +513,10 @@ export async function fetch_from_escrow(
 
   if (!escrow_key) return null;
 
-  const bound = await lookup_bound_escrow(escrow_key, dedupe_key);
+  const bound_row = await get_escrow_row(bound_escrow_key(dedupe_key));
+  const bound = bound_row
+    ? await open_bound_row(escrow_key, bound_row, dedupe_key)
+    : null;
 
   if (bound) {
     if (!payload_matches_binding(bound, binding)) return null;
@@ -494,6 +527,28 @@ export async function fetch_from_escrow(
       plaintext: bound.plaintext,
       verified: true,
       unconfirmed_sender: bound.unconfirmed_sender,
+    };
+  }
+
+  if (await has_seen_bound_copy(dedupe_key)) {
+    const earlier = bound_row
+      ? await open_bound_row_with_earlier_keys(bound_row, dedupe_key)
+      : null;
+
+    if (!earlier || !payload_matches_binding(earlier, binding)) return null;
+
+    await set_cached_ratchet_plaintext(
+      dedupe_key,
+      earlier.plaintext,
+      true,
+      binding,
+      earlier.unconfirmed_sender,
+    );
+
+    return {
+      plaintext: earlier.plaintext,
+      verified: false,
+      unconfirmed_sender: earlier.unconfirmed_sender,
     };
   }
 
@@ -541,6 +596,7 @@ export async function sync_escrow_to_cache(): Promise<void> {
 
     if (!payload) continue;
 
+    await remember_bound_copy(dedupe_key);
     await set_cached_ratchet_plaintext(
       dedupe_key,
       payload.plaintext,

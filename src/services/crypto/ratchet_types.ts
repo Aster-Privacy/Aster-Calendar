@@ -27,10 +27,12 @@ export interface RatchetRecipientData {
     previous_chain_length: number;
     message_number: number;
     v?: number;
+    sb?: string;
   };
   ciphertext: string;
   nonce: string;
   kc?: string;
+  ifp?: string;
   pq_ciphertext?: string;
   pq_key_id?: number;
   x3dh_v?: number;

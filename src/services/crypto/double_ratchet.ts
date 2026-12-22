@@ -23,6 +23,7 @@ import {
   assert_key_commitment,
   derive_key_commitment,
 } from "./ratchet_key_commitment";
+import { encode_ratchet_header_ad } from "./handshake_encoding";
 
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
 import { HASH_ALG } from "@/services/crypto/constants";
@@ -35,6 +36,9 @@ const KDF_INFO_ROOT = new TextEncoder().encode("Aster Mail_Root_KDF");
 const KDF_INFO_CHAIN = new TextEncoder().encode("Aster Mail_Chain_KDF");
 const MAX_SKIP = 1000;
 const MAX_TOTAL_SKIPPED_KEYS = 2000;
+const HEADER_VERSION_BOUND = 2;
+const HEADER_VERSION_COMMITTED = 3;
+const MAX_HEADER_VERSION = HEADER_VERSION_COMMITTED;
 
 interface RatchetKeyPair {
   public_key: Uint8Array;
@@ -81,6 +85,7 @@ export interface RatchetState {
   bootstrap?: BootstrapData;
   remote_identity_key?: string;
   header_bound?: boolean;
+  session_binding?: string;
 }
 
 export interface SerializedState {
@@ -93,6 +98,7 @@ interface MessageHeader {
   previous_chain_length: number;
   message_number: number;
   v?: number;
+  sb?: string;
 }
 
 interface EncryptedMessage {
@@ -102,31 +108,28 @@ interface EncryptedMessage {
   kc?: string;
 }
 
-const RATCHET_HEADER_AD_PREFIX = new TextEncoder().encode(
-  "astermail-ratchet-header-v2",
-);
+function header_ad(
+  header: MessageHeader,
+  session_binding?: string,
+): Uint8Array | null {
+  if (
+    session_binding &&
+    ((header.v ?? 1) < HEADER_VERSION_COMMITTED ||
+      header.sb !== session_binding)
+  ) {
+    throw new Error("Refusing a header outside the bound session");
+  }
 
-function serialize_header_for_ad(header: MessageHeader): Uint8Array {
-  const dh_public_bytes = base64_to_array(header.dh_public);
-  const meta = new Uint8Array(8);
-  const view = new DataView(meta.buffer);
+  return encode_ratchet_header_ad(header);
+}
 
-  view.setUint32(0, header.previous_chain_length >>> 0, false);
-  view.setUint32(4, header.message_number >>> 0, false);
-
-  const out = new Uint8Array(
-    RATCHET_HEADER_AD_PREFIX.length + 1 + dh_public_bytes.length + meta.length,
-  );
-  let offset = 0;
-
-  out.set(RATCHET_HEADER_AD_PREFIX, offset);
-  offset += RATCHET_HEADER_AD_PREFIX.length;
-  out[offset++] = (header.v ?? 1) & 0xff;
-  out.set(dh_public_bytes, offset);
-  offset += dh_public_bytes.length;
-  out.set(meta, offset);
-
-  return out;
+function bound_session_field(session_binding: Uint8Array | null | undefined): {
+  session_binding?: string;
+  header_bound?: boolean;
+} {
+  return session_binding
+    ? { session_binding: array_to_base64(session_binding), header_bound: true }
+    : {};
 }
 
 const MAX_HEADER_COUNTER = 0x7fffffff;
@@ -147,7 +150,8 @@ function assert_well_formed_header(header: MessageHeader): void {
     typeof header.dh_public !== "string" ||
     !is_header_counter(header.message_number) ||
     !is_header_counter(header.previous_chain_length) ||
-    (version !== undefined && !is_header_counter(version))
+    (version !== undefined &&
+      (!is_header_counter(version) || version > MAX_HEADER_VERSION))
   ) {
     throw new Error("Malformed ratchet header");
   }
@@ -172,6 +176,7 @@ function clone_state(state: RatchetState): RatchetState {
     bootstrap: state.bootstrap ? { ...state.bootstrap } : undefined,
     remote_identity_key: state.remote_identity_key,
     header_bound: state.header_bound,
+    session_binding: state.session_binding,
   };
 }
 
@@ -386,6 +391,7 @@ export class DoubleRatchet {
     shared_secret: Uint8Array,
     remote_public_key: Uint8Array,
     conversation_id: string,
+    session_binding?: Uint8Array | null,
   ): Promise<DoubleRatchet> {
     const dh_keypair = await generate_dh_keypair();
     const secret_key = await import_secret_key(
@@ -418,6 +424,7 @@ export class DoubleRatchet {
       dirty_since_sync: false,
       created_at: Date.now(),
       updated_at: Date.now(),
+      ...bound_session_field(session_binding),
     };
 
     return new DoubleRatchet(state, conversation_id);
@@ -428,6 +435,7 @@ export class DoubleRatchet {
     own_keypair: RatchetKeyPair,
     conversation_id: string,
     remote_identity_key?: string,
+    session_binding?: Uint8Array | null,
   ): Promise<DoubleRatchet> {
     const state: RatchetState = {
       dh_keypair: {
@@ -448,6 +456,7 @@ export class DoubleRatchet {
       created_at: Date.now(),
       updated_at: Date.now(),
       remote_identity_key,
+      ...bound_session_field(session_binding),
     };
 
     return new DoubleRatchet(state, conversation_id);
@@ -478,10 +487,13 @@ export class DoubleRatchet {
       dh_public: this.state.dh_keypair.public_key,
       previous_chain_length: this.state.previous_chain_length,
       message_number: this.state.send_message_number,
-      v: 2,
+      v: this.state.session_binding
+        ? HEADER_VERSION_COMMITTED
+        : HEADER_VERSION_BOUND,
+      ...(this.state.session_binding ? { sb: this.state.session_binding } : {}),
     };
 
-    const ad = serialize_header_for_ad(header);
+    const ad = header_ad(header);
 
     const { ciphertext, nonce } = await encrypt_with_key(
       plaintext_bytes,
@@ -515,10 +527,7 @@ export class DoubleRatchet {
   ): Promise<string> {
     assert_well_formed_header(message.header);
 
-    const ad =
-      (message.header.v ?? 1) >= 2
-        ? serialize_header_for_ad(message.header)
-        : null;
+    const ad = header_ad(message.header);
 
     const plaintext_bytes = await decrypt_with_key(
       base64_to_array(message.ciphertext),
@@ -534,7 +543,7 @@ export class DoubleRatchet {
   async decrypt(message: EncryptedMessage): Promise<string> {
     assert_well_formed_header(message.header);
 
-    const header_bound = (message.header.v ?? 1) >= 2;
+    const header_bound = (message.header.v ?? 1) >= HEADER_VERSION_BOUND;
 
     if (this.state.header_bound && !header_bound) {
       throw new Error("Refusing an unbound header on a bound session");
@@ -582,10 +591,7 @@ export class DoubleRatchet {
     const ciphertext = base64_to_array(message.ciphertext);
     const nonce = base64_to_array(message.nonce);
 
-    const ad =
-      (message.header.v ?? 1) >= 2
-        ? serialize_header_for_ad(message.header)
-        : null;
+    const ad = header_ad(message.header, this.state.session_binding);
 
     let plaintext_bytes: Uint8Array;
 
@@ -637,10 +643,7 @@ export class DoubleRatchet {
     const ciphertext = base64_to_array(message.ciphertext);
     const nonce = base64_to_array(message.nonce);
 
-    const ad =
-      (message.header.v ?? 1) >= 2
-        ? serialize_header_for_ad(message.header)
-        : null;
+    const ad = header_ad(message.header, state.session_binding);
 
     let plaintext_bytes: Uint8Array;
 
