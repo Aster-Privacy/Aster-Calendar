@@ -8869,6 +8869,14 @@ export const tr = {
       "{{max}} yerin {{used}} tanesi kullanıldı · {{count}} kullanılabilir yer",
     feedback_support_notice:
       "Bu form geri bildirim, fikir ve hata bildirimleri içindir. Sorularınız veya hesabınızla ilgili yardım için bunun yerine {{ email }} adresinden destek ekibine e-posta gönderin.",
+    passkeys_open_in_browser: "Tarayıcıda aç",
+    two_step_verification_security_key_description:
+      "Bir güvenlik anahtarı veya geçiş anahtarıyla açık. Her oturum açmayı şifrenize ek olarak anahtarınızla onaylarsınız.",
+    two_step_verification_both_description:
+      "Bir kimlik doğrulama uygulaması ve güvenlik anahtarıyla açık. Her oturum açmayı şifrenize ek olarak bir kod veya anahtarınızla onaylarsınız.",
+    account_security_hide_title: "Güvenlik puanı gizlensin mi?",
+    account_security_hide_message:
+      "Güvenlik puanı artık Güvenlik ayarlarınızda görünmez.",
   },
   mail: {
     image_size_prompt_title: "Bu iletideki görsellerin boyutu küçültülsün mü?",
@@ -10396,6 +10404,8 @@ export const tr = {
     last_updated: "Son güncelleme: {{date}}",
     backup_email_placeholder: "yedek@email.com",
     device_code_verify_toggle: "Bu cihazı doğrula",
+    link_device_enter_code:
+      "Bağladığınız uygulamada gösterilen bağlama kodunu girin.",
   },
   errors: {
     crypto_module_unavailable:

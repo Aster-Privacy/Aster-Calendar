@@ -9064,6 +9064,14 @@ export const de = {
       "{{used}} von {{max}} Plätzen belegt · {{count}} Plätze verfügbar",
     feedback_support_notice:
       "Dieses Formular ist für Feedback, Ideen und Fehlerberichte gedacht. Bei Fragen oder für Hilfe mit Ihrem Konto senden Sie stattdessen eine E-Mail an das Support-Team unter {{ email }}.",
+    passkeys_open_in_browser: "Im Browser öffnen",
+    two_step_verification_security_key_description:
+      "Aktiviert mit einem Sicherheitsschlüssel oder Passkey. Sie bestätigen jede Anmeldung zusätzlich zum Passwort mit Ihrem Schlüssel.",
+    two_step_verification_both_description:
+      "Aktiviert mit einer Authentifizierungs-App und einem Sicherheitsschlüssel. Sie bestätigen jede Anmeldung zusätzlich zum Passwort mit einem Code oder Ihrem Schlüssel.",
+    account_security_hide_title: "Sicherheitswert ausblenden?",
+    account_security_hide_message:
+      "Der Sicherheitswert wird in deinen Sicherheitseinstellungen nicht mehr angezeigt.",
   },
   mail: {
     image_size_prompt_title: "Größe der Bilder in dieser Nachricht verringern?",
@@ -10642,6 +10650,8 @@ export const de = {
     last_updated: "Zuletzt aktualisiert: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Dieses Gerät überprüfen",
+    link_device_enter_code:
+      "Geben Sie den Verknüpfungscode ein, der in der App angezeigt wird, die Sie verknüpfen.",
   },
   errors: {
     crypto_module_unavailable:

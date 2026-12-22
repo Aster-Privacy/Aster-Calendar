@@ -9155,6 +9155,14 @@ export const ru = {
       "Занято {{used}} из {{max}} мест · доступно {{count}} места",
     feedback_support_notice:
       "Эта форма предназначена для отзывов, идей и сообщений об ошибках. С вопросами или за помощью с аккаунтом пишите в службу поддержки по адресу {{ email }}.",
+    passkeys_open_in_browser: "Открыть в браузере",
+    two_step_verification_security_key_description:
+      "Включена с ключом безопасности или ключом доступа. Каждый вход вы подтверждаете ключом в дополнение к паролю.",
+    two_step_verification_both_description:
+      "Включена с приложением-аутентификатором и ключом безопасности. Каждый вход вы подтверждаете кодом или ключом в дополнение к паролю.",
+    account_security_hide_title: "Скрыть оценку безопасности?",
+    account_security_hide_message:
+      "Оценка безопасности больше не будет отображаться в настройках безопасности.",
   },
   mail: {
     param_removed_from_n_links_many: "{{param}} удалён из {{count}} ссылок",
@@ -10703,6 +10711,8 @@ export const ru = {
     last_updated: "Последнее обновление: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Проверить это устройство",
+    link_device_enter_code:
+      "Введите код привязки, показанный в приложении, которое вы привязываете.",
   },
   errors: {
     crypto_module_unavailable:

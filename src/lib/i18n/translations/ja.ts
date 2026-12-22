@@ -8785,6 +8785,13 @@ export const ja = {
       "{{max}} 席中 {{used}} 席を使用中 · 空き {{count}} 席",
     feedback_support_notice:
       "このフォームは、フィードバック、アイデア、バグの報告用です。ご質問やアカウントに関するサポートについては、サポートチーム（{{ email }}）までメールでお問い合わせください。",
+    passkeys_open_in_browser: "ブラウザで開く",
+    two_step_verification_security_key_description:
+      "セキュリティキーまたはパスキーで有効です。サインインのたびに、パスワードに加えてキーで確認します。",
+    two_step_verification_both_description:
+      "認証アプリとセキュリティキーで有効です。サインインのたびに、パスワードに加えてコードまたはキーで確認します。",
+    account_security_hide_title: "セキュリティスコアを非表示にしますか？",
+    account_security_hide_message: "セキュリティスコアはセキュリティ設定に表示されなくなります。",
   },
   mail: {
     image_size_prompt_title: "このメッセージの画像サイズを縮小しますか？",
@@ -10298,6 +10305,8 @@ export const ja = {
     last_updated: "最終更新：{{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "このデバイスを確認",
+    link_device_enter_code:
+      "リンクするアプリに表示されているリンクコードを入力してください。",
   },
   errors: {
     crypto_module_unavailable:

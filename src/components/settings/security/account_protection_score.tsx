@@ -200,8 +200,8 @@ export function AccountProtectionScore({
       </Modal>
       <ConfirmationModal
         is_open={confirm_dismiss}
-        title={t("settings.security_score_hide_title")}
-        message={t("settings.security_score_hide_message")}
+        title={t("settings.account_security_hide_title")}
+        message={t("settings.account_security_hide_message")}
         confirm_text={t("common.dismiss")}
         on_cancel={() => set_confirm_dismiss(false)}
         on_confirm={() => {

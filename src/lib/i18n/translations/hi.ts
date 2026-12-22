@@ -8518,6 +8518,14 @@ export const hi = {
       "{{max}} में से {{used}} जगहें इस्तेमाल हुईं · {{count}} जगहें उपलब्ध",
     feedback_support_notice:
       "यह फ़ॉर्म फ़ीडबैक, सुझावों और बग रिपोर्ट के लिए है। सवालों या अपने खाते से जुड़ी मदद के लिए, इसके बजाय सहायता टीम को {{ email }} पर ईमेल करें।",
+    passkeys_open_in_browser: "ब्राउज़र में खोलें",
+    two_step_verification_security_key_description:
+      "सुरक्षा कुंजी या पासकी के साथ चालू है। आप पासवर्ड के साथ हर साइन-इन की पुष्टि अपनी कुंजी से करते हैं।",
+    two_step_verification_both_description:
+      "ऑथेंटिकेटर ऐप और सुरक्षा कुंजी के साथ चालू है। आप पासवर्ड के साथ हर साइन-इन की पुष्टि कोड या अपनी कुंजी से करते हैं।",
+    account_security_hide_title: "सुरक्षा स्कोर छिपाएं?",
+    account_security_hide_message:
+      "सुरक्षा स्कोर अब आपकी सुरक्षा सेटिंग्स में नहीं दिखेगा।",
   },
   mail: {
     image_size_prompt_title: "क्या इस संदेश की इमेज का आकार कम करें?",
@@ -9990,6 +9998,8 @@ export const hi = {
     last_updated: "आखिरी बार अपडेट किया गया: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "इस डिवाइस की पुष्टि करें",
+    link_device_enter_code:
+      "जिस ऐप को आप लिंक कर रहे हैं, उसमें दिख रहा लिंकिंग कोड डालें।",
   },
   errors: {
     crypto_module_unavailable:

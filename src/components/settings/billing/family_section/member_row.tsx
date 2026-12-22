@@ -31,6 +31,7 @@ import { Input, Island, IslandEmpty, IslandRow, PillButton } from "@aster/ui";
 import { SkeletonRows, StorageBar } from "./shared";
 import { family_row_icon } from "./family_ui";
 
+import { StatusChip } from "@/components/ui/status_chip";
 import { Slider } from "@/components/ui/slider";
 import { ButtonSpinner } from "@/components/ui/spinner";
 import { ProfileAvatar } from "@/components/ui/profile_avatar";
@@ -110,12 +111,6 @@ export function MemberRow({
     }
   }, [storage_gb, member.user_id, on_reload, t]);
 
-  const badge_class =
-    member.role === "owner"
-      ? "aster_badge aster_badge_blue"
-      : member.status === "grace"
-        ? "aster_badge aster_badge_amber"
-        : "aster_badge aster_badge_gray";
   const role_label =
     member.role === "owner"
       ? t("settings.family_member_owner")
@@ -140,11 +135,15 @@ export function MemberRow({
           <span className="truncate text-[14.5px] font-medium text-txt-primary">
             {member.username}@{member.email_domain}
           </span>
-          <span className={badge_class}>{role_label}</span>
+          {member.role !== "owner" && member.status === "grace" ? (
+            <StatusChip tone="warning">{role_label}</StatusChip>
+          ) : (
+            <span className="aster_badge aster_badge_gray">{role_label}</span>
+          )}
           {no_2fa && (
-            <span className="aster_badge aster_badge_amber">
+            <StatusChip tone="warning">
               {t("settings.fam_org_member_no_2fa")}
-            </span>
+            </StatusChip>
           )}
           {compliance?.has_2fa && (
             <ShieldCheckIcon

@@ -714,7 +714,7 @@ export default function SignInPage() {
     return (
       <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
         <div className="flex min-h-full items-center justify-center px-4 py-8">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={active_2fa_method}
               animate="animate"
@@ -769,7 +769,7 @@ export default function SignInPage() {
   return (
     <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
       <div className="flex min-h-full items-center justify-center px-5 py-10 sm:py-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key="signin"
             animate="animate"

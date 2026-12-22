@@ -390,6 +390,20 @@ export async function initialize_accounts(): Promise<AccountsData> {
   return data;
 }
 
+const BOOT_STORAGE_RETRY_DELAYS_MS = [250, 500, 1000, 2000];
+
+export async function load_accounts_at_boot(
+  retry_delays_ms: readonly number[] = BOOT_STORAGE_RETRY_DELAYS_MS,
+): Promise<AccountsData> {
+  for (const delay_ms of retry_delays_ms) {
+    await get_accounts_data_async();
+    if (load_failure !== "unavailable") break;
+    await new Promise((resolve) => setTimeout(resolve, delay_ms));
+  }
+
+  return initialize_accounts();
+}
+
 export async function get_all_accounts(): Promise<StoredAccount[]> {
   const data = await get_accounts_data_async();
 

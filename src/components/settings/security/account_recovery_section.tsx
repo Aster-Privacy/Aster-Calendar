@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { StatusChip } from "@/components/ui/status_chip";
 import { InfoPopover } from "@/components/ui/info_popover";
 import { useState, useEffect, useCallback } from "react";
 import {
@@ -25,24 +26,23 @@ import {
   ExclamationTriangleIcon,
   CheckCircleIcon,
 } from "@heroicons/react/24/solid";
-import { Badge, Button, Island, IslandRow, IslandSection } from "@aster/ui";
+import { Button, Island, IslandRow, IslandSection } from "@aster/ui";
 
 import { RecoverDataModal } from "@/components/common/recover_data_modal";
 import { use_auth } from "@/contexts/auth_context";
 import { use_i18n } from "@/lib/i18n/context";
 import { marketing_url } from "@/lib/site_hosts";
 import { SETTINGS_ANCHORS } from "@/lib/settings_links";
-import {
-  get_codes_status,
-  get_recovery_methods,
-  CodesStatus,
-  RecoveryMethods,
-} from "@/services/api/recovery";
+import { CodesStatus, RecoveryMethods } from "@/services/api/recovery";
 import {
   RecoveryCodesModal,
   RecoveryCodesModalMode,
 } from "@/components/settings/security/recovery_codes_modal";
 import { SettingsSkeleton } from "@/components/settings/settings_skeleton";
+import {
+  fetch_recovery_section_data,
+  peek_recovery_section_data,
+} from "@/components/settings/security/recovery_section_cache";
 import { app_locale, get_display_time_zone } from "@/utils/date_format";
 
 const LOW_CODES_THRESHOLD = 3;
@@ -66,32 +66,35 @@ export function AccountRecoverySection({
   on_changed?: () => void;
 } = {}) {
   const { t } = use_i18n();
-  const [methods, set_methods] = useState<RecoveryMethods | null>(null);
-  const [status, set_status] = useState<CodesStatus | null>(null);
+  const [methods, set_methods] = useState<RecoveryMethods | null>(
+    () => peek_recovery_section_data()?.methods ?? null,
+  );
+  const [status, set_status] = useState<CodesStatus | null>(
+    () => peek_recovery_section_data()?.status ?? null,
+  );
   const [show_codes_modal, set_show_codes_modal] = useState(false);
   const [modal_mode, set_modal_mode] =
     useState<RecoveryCodesModalMode>("regenerate");
   const [load_error, set_load_error] = useState(false);
-  const [is_loaded, set_is_loaded] = useState(false);
+  const [is_loaded, set_is_loaded] = useState(
+    () => peek_recovery_section_data() !== null,
+  );
   const [show_recover_data, set_show_recover_data] = useState(false);
   const { user } = use_auth();
   const account_id = user?.id ?? null;
 
   const fetch_methods = useCallback(async () => {
     try {
-      const [methods_response, status_response] = await Promise.all([
-        get_recovery_methods(),
-        get_codes_status(),
-      ]);
+      const data = await fetch_recovery_section_data();
 
-      if (methods_response.data) {
-        set_methods(methods_response.data);
+      if (data.methods) {
+        set_methods(data.methods);
         set_load_error(false);
       } else {
         set_load_error(true);
       }
 
-      set_status(status_response.data ?? null);
+      set_status(data.status);
     } catch {
       set_load_error(true);
     } finally {
@@ -192,13 +195,13 @@ export function AccountRecoverySection({
                 {t("settings.recovery_codes_row")}
                 {methods &&
                   (has_codes ? (
-                    <Badge color="green">
+                    <StatusChip tone="success">
                       {t("settings.recovery_method_active")}
-                    </Badge>
+                    </StatusChip>
                   ) : (
-                    <Badge color="gray">
+                    <StatusChip tone="neutral">
                       {t("settings.recovery_method_not_set")}
-                    </Badge>
+                    </StatusChip>
                   ))}
               </span>
             }
@@ -241,9 +244,9 @@ export function AccountRecoverySection({
               label={
                 <span className="inline-flex flex-wrap items-center gap-2">
                   {t("settings.legacy_phrase_row")}
-                  <Badge color="green">
+                  <StatusChip tone="success">
                     {t("settings.recovery_method_active")}
-                  </Badge>
+                  </StatusChip>
                 </span>
               }
             />

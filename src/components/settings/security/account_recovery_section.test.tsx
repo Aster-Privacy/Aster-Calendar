@@ -23,6 +23,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 import { AccountRecoverySection } from "./account_recovery_section";
+import { clear_recovery_section_cache } from "./recovery_section_cache";
 
 import {
   get_codes_status,
@@ -75,6 +76,7 @@ describe("AccountRecoverySection", () => {
   let root: Root;
 
   beforeEach(() => {
+    clear_recovery_section_cache();
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);

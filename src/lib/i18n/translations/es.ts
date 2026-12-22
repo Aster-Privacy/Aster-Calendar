@@ -8972,6 +8972,14 @@ export const es = {
       "{{used}} de {{max}} plazas usadas · {{count}} plazas disponibles",
     feedback_support_notice:
       "Este formulario es para comentarios, ideas e informes de errores. Si tienes preguntas o necesitas ayuda con tu cuenta, escribe al equipo de soporte a {{ email }}.",
+    passkeys_open_in_browser: "Abrir en el navegador",
+    two_step_verification_security_key_description:
+      "Activada con una llave de seguridad o una llave de acceso. Confirmas cada inicio de sesión con tu llave además de tu contraseña.",
+    two_step_verification_both_description:
+      "Activada con una app de autenticación y una llave de seguridad. Confirmas cada inicio de sesión con un código o tu llave además de tu contraseña.",
+    account_security_hide_title: "¿Ocultar la puntuación de seguridad?",
+    account_security_hide_message:
+      "La puntuación de seguridad dejará de aparecer en tus ajustes de seguridad.",
   },
   mail: {
     image_size_prompt_title:
@@ -10520,6 +10528,8 @@ export const es = {
     last_updated: "Última actualización: {{date}}",
     backup_email_placeholder: "Correo de respaldo",
     device_code_verify_toggle: "Verificar este dispositivo",
+    link_device_enter_code:
+      "Ingresa el código de vinculación que muestra la app que estás vinculando.",
   },
   errors: {
     crypto_module_unavailable:

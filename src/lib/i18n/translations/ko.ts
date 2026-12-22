@@ -8617,6 +8617,13 @@ export const ko = {
       "좌석 {{max}}개 중 {{used}}개 사용 중 · 사용 가능 {{count}}개",
     feedback_support_notice:
       "이 양식은 피드백, 아이디어, 버그 신고용입니다. 질문이 있거나 계정 관련 도움이 필요하면 대신 지원팀({{ email }})으로 이메일을 보내세요.",
+    passkeys_open_in_browser: "브라우저에서 열기",
+    two_step_verification_security_key_description:
+      "보안 키 또는 패스키로 켜져 있습니다. 로그인할 때마다 비밀번호와 함께 키로 확인합니다.",
+    two_step_verification_both_description:
+      "인증 앱과 보안 키로 켜져 있습니다. 로그인할 때마다 비밀번호와 함께 코드 또는 키로 확인합니다.",
+    account_security_hide_title: "보안 점수를 숨길까요?",
+    account_security_hide_message: "보안 점수가 더 이상 보안 설정에 표시되지 않습니다.",
   },
   mail: {
     image_size_prompt_title: "이 메시지의 이미지 크기를 줄일까요?",
@@ -10097,6 +10104,7 @@ export const ko = {
     last_updated: "최종 업데이트: {{date}}",
     backup_email_placeholder: "backup@example.com",
     device_code_verify_toggle: "이 기기 확인",
+    link_device_enter_code: "연결하려는 앱에 표시된 연결 코드를 입력하세요.",
   },
   errors: {
     crypto_module_unavailable:

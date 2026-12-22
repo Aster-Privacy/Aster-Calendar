@@ -19,8 +19,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { useState, useEffect } from "react";
-import { Badge, IslandRow, Skeleton, UpgradeBtn } from "@aster/ui";
+import { IslandRow, Skeleton, UpgradeBtn } from "@aster/ui";
 
+import { StatusChip } from "@/components/ui/status_chip";
 import { login_safety_error_key } from "@/services/crypto/auth_salt_guard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -210,7 +211,9 @@ function LockdownSection({ account_id }: { account_id: string }) {
               title={t("settings.lockdown_title")}
             />
             {enabled && (
-              <Badge color="red">{t("settings.lockdown_active")}</Badge>
+              <StatusChip tone="success">
+                {t("settings.lockdown_active")}
+              </StatusChip>
             )}
           </span>
         }
@@ -435,7 +438,9 @@ export function VanguardSection() {
         description={t("settings.vanguard_info")}
         title={t("settings.vanguard_title")}
       />
-      {enabled && <Badge color="green">{t("settings.vanguard_active")}</Badge>}
+      {enabled && (
+        <StatusChip tone="success">{t("settings.vanguard_active")}</StatusChip>
+      )}
     </span>
   );
 

@@ -22,8 +22,9 @@ import type { ApiResponse } from "@/services/api/client";
 import type { HardwareKeysListResponse } from "@/services/api/webauthn";
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button, IslandRow, IslandSection, IslandSections } from "@aster/ui";
-import { CpuChipIcon } from "@heroicons/react/24/solid";
+import { ComputerDesktopIcon, CpuChipIcon } from "@heroicons/react/24/solid";
 
 import { TotpDisableModal } from "./totp_disable_modal";
 import { RegenerateBackupCodesModal } from "./regenerate_backup_codes_modal";
@@ -42,7 +43,8 @@ import { TrustedDevicesSection } from "@/components/settings/security/trusted_de
 import { AccountRecoverySection } from "@/components/settings/security/account_recovery_section";
 import { AccountProtectionScore } from "@/components/settings/security/account_protection_score";
 import { use_security } from "@/components/settings/hooks/use_security";
-import { security_ready } from "@/components/settings/security/security_ready";
+import { use_recovery_section_preload } from "@/components/settings/security/recovery_section_cache";
+import { security_section_ready } from "@/components/settings/security/security_ready";
 import { SettingsSkeleton } from "@/components/settings/settings_skeleton";
 import { use_recovery_status } from "@/hooks/use_recovery_status";
 import { show_toast } from "@/components/toast/simple_toast";
@@ -68,6 +70,8 @@ export function SecuritySection({
 }: SecuritySectionProps) {
   const security = use_security();
   const recovery = use_recovery_status(true);
+  const recovery_section_settled = use_recovery_section_preload();
+  const navigate = useNavigate();
   const { t } = use_i18n();
   const [show_delete_modal, set_show_delete_modal] = useState(false);
   const [show_regenerate_modal, set_show_regenerate_modal] = useState(false);
@@ -89,7 +93,7 @@ export function SecuritySection({
     "passkey_list",
   );
   const passkey_registered = (passkey_data?.data?.keys?.length ?? 0) > 0;
-  const passkey_loaded = !passkey_is_loading;
+  const passkey_loaded = !passkey_is_loading || !!passkey_data?.data?.keys;
 
   const confirm_disable_copy = {
     login_alerts: {
@@ -128,16 +132,18 @@ export function SecuritySection({
     }
   };
 
+  const is_ready = security_section_ready({
+    totp_settled: security.totp_status !== null || security.totp_status_failed,
+    login_alerts_settled:
+      security.login_alerts_loaded || security.login_alerts_failed,
+    recovery_settled: recovery.is_loaded || recovery.has_failed,
+    recovery_section_settled,
+    passkeys_settled: passkey_loaded || !!passkey_error,
+  });
+
   if (
-    !security_ready({
-      totp_known: security.totp_status !== null,
-      totp_status_failed: security.totp_status_failed,
-      login_alerts_loaded: security.login_alerts_loaded,
-      login_alerts_failed: security.login_alerts_failed,
-      login_events_loading: security.login_events_loading,
-      login_events_failed: security.login_events_failed,
-      login_events_count: security.login_events.length,
-    })
+    !is_ready ||
+    (!security.security_score_loaded && !security.totp_status_failed)
   ) {
     return <SettingsSkeleton />;
   }
@@ -175,6 +181,9 @@ export function SecuritySection({
           on_regenerate_backup_codes={() => set_show_regenerate_modal(true)}
           on_totp_status_retry={() => void security.fetch_totp_status()}
           on_two_factor_toggle={on_two_factor_toggle}
+          passkey_registered={
+            passkey_loaded && !passkey_error ? passkey_registered : undefined
+          }
           password_props={{
             confirm_password: security.confirm_password,
             current_password: security.current_password,
@@ -223,6 +232,17 @@ export function SecuritySection({
           sessions_loading={security.sessions_loading}
         />
       </div>
+
+      <IslandSection
+        icon={<ComputerDesktopIcon />}
+        title={t("auth.link_device_title")}
+      >
+        <IslandRow
+          description={t("auth.link_device_enter_code")}
+          label={t("auth.link_device_title")}
+          on_press={() => navigate("/link-device")}
+        />
+      </IslandSection>
 
       <div id={SETTINGS_ANCHORS.trusted_devices}>
         <TrustedDevicesSection />

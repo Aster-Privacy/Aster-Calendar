@@ -124,6 +124,22 @@ describe("reloading a tab that signed in with a handoff token", () => {
     expect(set_dev_token).not.toHaveBeenCalled();
   });
 
+  it("keeps an expired token while the other app cannot answer", async () => {
+    renew_spy.mockRejectedValueOnce(new Error("unreachable"));
+
+    const expired = token(-10);
+    const reloaded = await reload_after_handoff(expired);
+
+    await expect(
+      reloaded.resume_handoff_session(USER_ID, () => undefined),
+    ).resolves.toBe(true);
+    expect(set_dev_token).toHaveBeenCalledWith(expired, undefined, USER_ID);
+    expect(sessionStorage.getItem(`aster_handoff_token_${USER_ID}`)).toBe(
+      expired,
+    );
+    reloaded.stop_handoff_renewal();
+  });
+
   it("leaves a tab with a working cookie session alone", async () => {
     cookie.csrf = "csrf";
     vi.stubGlobal(

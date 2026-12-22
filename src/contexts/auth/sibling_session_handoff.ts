@@ -35,6 +35,7 @@ import { decrypt_vault_with_lock } from "./vault_decryption";
 
 import {
   AUTO_SIGN_IN_BUDGET_MS,
+  HandoffUnavailableError,
   open_bridge_channel,
   renew_sibling_session,
   request_sibling_session,
@@ -51,6 +52,7 @@ import {
   is_handoff_user_id,
   type HandoffSession,
 } from "@/lib/session_handoff/session_handoff_protocol";
+import { ignore_error } from "@/lib/ignore_error";
 import {
   safe_local_get,
   safe_local_remove,
@@ -296,7 +298,7 @@ export function sibling_app_launch_url(target: string): string {
 
 const ME_TIMEOUT_MS = 4000;
 
-export async function verify_token_session(
+async function confirm_token_session(
   access_token: string,
   expected_user_id: string,
   fetch_me: typeof fetch = fetch,
@@ -319,6 +321,9 @@ export async function verify_token_session(
       signal: controller.signal,
     });
 
+    if (response.status === 429 || response.status >= 500) {
+      throw new HandoffUnavailableError();
+    }
     if (response.status !== 200) return null;
 
     const me = (await response.json()) as { user_id?: unknown } | null;
@@ -326,10 +331,24 @@ export async function verify_token_session(
     return typeof me?.user_id === "string" && me.user_id === expected_user_id
       ? me.user_id
       : null;
-  } catch {
-    return null;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+export async function verify_token_session(
+  access_token: string,
+  expected_user_id: string,
+  fetch_me: typeof fetch = fetch,
+): Promise<string | null> {
+  try {
+    return await confirm_token_session(
+      access_token,
+      expected_user_id,
+      fetch_me,
+    );
+  } catch {
+    return null;
   }
 }
 
@@ -358,7 +377,8 @@ export async function renew_handoff_token(
     {
       origin: window.location.origin,
       has_session_cookie: has_sibling_session_cookie,
-      verify_server_session: (token) => verify_token_session(token ?? "", user_id),
+      verify_server_session: (token) =>
+        confirm_token_session(token ?? "", user_id),
       has_local_lock: (id) => get_app_lock_config(id) !== null,
       open_channel: open_bridge_channel,
     },
@@ -439,10 +459,18 @@ export async function resume_handoff_session(
     return false;
   }
 
-  const token =
-    renewal_delay_ms(stored, Date.now()) === 0
-      ? await renew_handoff_token(user_id, stored)
-      : stored;
+  let token: string | null = stored;
+
+  if (renewal_delay_ms(stored, Date.now()) === 0) {
+    try {
+      token = await renew_handoff_token(user_id, stored);
+    } catch (caught) {
+      ignore_error(
+        "contexts/auth/sibling_session_handoff:resume_handoff_session",
+        caught,
+      );
+    }
+  }
 
   if (!token) {
     clear_handoff_token(user_id);

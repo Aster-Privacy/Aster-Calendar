@@ -86,7 +86,7 @@ export const RegisterStepRecoveryCodes = ({
 
       <OnboardingNote
         className="mt-3"
-        icon={<ExclamationTriangleIcon />}
+        icon={ExclamationTriangleIcon}
         tone="warning"
       >
         {reg.t("auth.recovery_codes_only_way")}
@@ -174,7 +174,7 @@ export const RegisterStepRecoveryEmailVerification = ({
       }
     >
       {reg.is_email_verified && reg.recovery_email_required && (
-        <OnboardingNote icon={<ExclamationTriangleIcon />} tone="warning">
+        <OnboardingNote icon={ExclamationTriangleIcon} tone="warning">
           {reg.t("auth.account_flagged_notice")}
         </OnboardingNote>
       )}
@@ -237,7 +237,7 @@ export const RegisterStepRecoveryEmail = ({
       {reg.recovery_email_required && (
         <OnboardingNote
           className="mb-4"
-          icon={<ExclamationTriangleIcon />}
+          icon={ExclamationTriangleIcon}
           tone="warning"
         >
           {reg.t("auth.recovery_email_required_notice")}

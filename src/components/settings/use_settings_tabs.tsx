@@ -20,7 +20,7 @@
 //
 import type { ReactNode } from "react";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -82,7 +82,11 @@ export function use_settings_tabs<T extends string>(
     [location, navigate, select_tab],
   );
 
+  const applied_search = useRef(location.search);
+
   useEffect(() => {
+    if (applied_search.current === location.search) return;
+    applied_search.current = location.search;
     select_tab(
       resolve_requested(new URLSearchParams(location.search).get("tab")) ??
         default_tab,
@@ -95,7 +99,10 @@ export function use_settings_tabs<T extends string>(
         (event as CustomEvent<string>).detail ?? null,
       );
 
-      if (requested) handle_tab_change(requested);
+      if (!requested) return;
+
+      consume_settings_tab();
+      handle_tab_change(requested);
     };
 
     window.addEventListener(SETTINGS_TAB_EVENT, handle_request);

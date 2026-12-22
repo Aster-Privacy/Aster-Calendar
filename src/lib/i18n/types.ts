@@ -8882,6 +8882,11 @@ export interface SettingsTranslations {
   fam_org_members_count_one: string;
   fam_org_members_count_other: string;
   feedback_support_notice: string;
+  passkeys_open_in_browser: string;
+  two_step_verification_security_key_description: string;
+  two_step_verification_both_description: string;
+  account_security_hide_title: string;
+  account_security_hide_message: string;
 }
 
 export interface MailTranslations {
@@ -10168,6 +10173,7 @@ export interface AuthTranslations {
   last_updated: string;
   backup_email_placeholder: string;
   device_code_verify_toggle: string;
+  link_device_enter_code: string;
 }
 
 export interface ErrorTranslations {

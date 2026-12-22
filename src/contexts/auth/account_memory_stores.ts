@@ -21,6 +21,7 @@
 import { clear_contact_groups_cache } from "@/hooks/use_contact_groups";
 import { clear_referral_summary_cache } from "@/hooks/use_referral_summary";
 import { clear_twin_address_cache } from "@/components/settings/aliases/use_twin_address";
+import { clear_recovery_section_cache } from "@/components/settings/security/recovery_section_cache";
 import { clear_totp_setup_cache } from "@/components/settings/security/totp_setup_cache";
 import { clear_cancel_password_cache } from "@/components/settings/billing/cancel_password";
 import { clear_ratchet_verification_status } from "@/services/crypto/ratchet_verification_status";
@@ -38,6 +39,7 @@ const ACCOUNT_MEMORY_CLEARERS: ReadonlyArray<() => void> = [
   () => clear_referral_summary_cache(),
   () => clear_twin_address_cache(),
   () => clear_totp_setup_cache(),
+  () => clear_recovery_section_cache(),
   () => clear_cancel_password_cache(),
   () => clear_ratchet_verification_status(),
   () => clear_sender_identity_authentication_cache(),

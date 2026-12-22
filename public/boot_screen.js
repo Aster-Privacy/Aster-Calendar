@@ -236,6 +236,17 @@
     loader.setAttribute("dir", language === "ar" ? "rtl" : "ltr");
   }
 
+  function apply_day() {
+    var node = loader.querySelector(".boot_day text");
+
+    if (!node) return;
+    var label = String(new Date().getDate());
+
+    node.setAttribute("font-size", label.length > 1 ? "228" : "250");
+    node.setAttribute("y", label.length > 1 ? "396" : "404");
+    node.textContent = label;
+  }
+
   function apply_site_links() {
     if (!/(^|\.)aster\.me$/i.test(location.hostname)) return;
 
@@ -393,6 +404,7 @@
 
   apply_strings(pick_language());
   apply_site_links();
+  apply_day();
 
   if (
     window.Capacitor &&

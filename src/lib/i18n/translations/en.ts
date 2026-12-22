@@ -8730,6 +8730,14 @@ export const en: Translations = {
       "{{used}} of {{max}} seats used · {{count}} seats available",
     feedback_support_notice:
       "This form is for feedback, ideas, and bug reports. For questions or help with your account, email the support team at {{ email }} instead.",
+    passkeys_open_in_browser: "Open in browser",
+    two_step_verification_security_key_description:
+      "On, using a security key or passkey. You confirm each sign-in with your key in addition to your password.",
+    two_step_verification_both_description:
+      "On, using an authenticator app and a security key. You confirm each sign-in with a code or your key in addition to your password.",
+    account_security_hide_title: "Hide the security score?",
+    account_security_hide_message:
+      "The security score no longer appears in your Security settings.",
   },
   mail: {
     image_size_prompt_title: "Reduce the size of images in this message?",
@@ -10246,6 +10254,8 @@ export const en: Translations = {
     last_updated: "Last updated: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Verify this device",
+    link_device_enter_code:
+      "Enter the linking code shown in the app that you're linking.",
   },
   errors: {
     crypto_module_unavailable:

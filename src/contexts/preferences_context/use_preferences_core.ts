@@ -186,6 +186,7 @@ export function use_preferences_core() {
   const pending_keys_ref = useRef<Set<keyof UserPreferences>>(new Set());
 
   const has_loaded_ref = useRef(false);
+  const is_load_pending_ref = useRef(false);
   const fallback_base_ref = useRef<UserPreferences | null>(null);
   const server_base_ref = useRef<UserPreferences | null>(null);
 
@@ -308,6 +309,12 @@ export function use_preferences_core() {
     const prefs = latest_prefs_ref.current;
 
     if (!prefs) return;
+
+    if (!has_loaded_ref.current && is_load_pending_ref.current) {
+      set_save_status("pending");
+
+      return;
+    }
 
     is_saving_ref.current = true;
     latest_prefs_ref.current = null;
@@ -754,6 +761,7 @@ export function use_preferences_core() {
     preferences_ref,
     pending_keys_ref,
     has_loaded_ref,
+    is_load_pending_ref,
     fallback_base_ref,
     server_base_ref,
     debounce_timer,

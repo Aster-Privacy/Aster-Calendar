@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import type { ComponentType } from "react";
+import { StatusChip } from "@/components/ui/status_chip";
 import type {
   SecurityCriterion,
   SecurityCriterionId,
@@ -40,7 +41,7 @@ import {
   ShieldExclamationIcon,
 } from "@heroicons/react/24/solid";
 import { ChevronRightIcon, XMarkIcon } from "@heroicons/react/20/solid";
-import { Badge, Button, Tooltip } from "@aster/ui";
+import { Button, Tooltip } from "@aster/ui";
 
 import {
   SECURITY_LOCK_COLOR,
@@ -399,9 +400,9 @@ export function QuickSecurityPanel({
                 {t("settings.lockdown_title")}
               </span>
             </span>
-            <Badge color={overview.lockdown_enabled ? "green" : "gray"}>
+            <StatusChip tone={overview.lockdown_enabled ? "success" : "neutral"}>
               {state_label(overview.lockdown_enabled)}
-            </Badge>
+            </StatusChip>
           </button>
           <button
             className={ROW_CLASS}
@@ -417,9 +418,9 @@ export function QuickSecurityPanel({
                 {t("settings.vanguard_title")}
               </span>
             </span>
-            <Badge color={overview.vanguard_enabled ? "green" : "gray"}>
+            <StatusChip tone={overview.vanguard_enabled ? "success" : "neutral"}>
               {state_label(overview.vanguard_enabled)}
-            </Badge>
+            </StatusChip>
           </button>
           {done.length > 0 && (
             <>

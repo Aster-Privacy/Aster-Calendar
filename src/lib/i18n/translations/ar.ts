@@ -8769,6 +8769,14 @@ export const ar = {
       "تم استخدام {{used}} من {{max}} مقعدًا · {{count}} مقاعد متاحة",
     feedback_support_notice:
       "هذا النموذج مخصص للملاحظات والأفكار والإبلاغ عن الأخطاء. للأسئلة أو للمساعدة في حسابك، راسل فريق الدعم على {{ email }} بدلاً من ذلك.",
+    passkeys_open_in_browser: "فتح في المتصفح",
+    two_step_verification_security_key_description:
+      "مفعّل باستخدام مفتاح أمان أو مفتاح مرور. تؤكد كل عملية تسجيل دخول بمفتاحك بالإضافة إلى كلمة المرور.",
+    two_step_verification_both_description:
+      "مفعّل باستخدام تطبيق مصادقة ومفتاح أمان. تؤكد كل عملية تسجيل دخول برمز أو بمفتاحك بالإضافة إلى كلمة المرور.",
+    account_security_hide_title: "هل تريد إخفاء درجة الأمان؟",
+    account_security_hide_message:
+      "لن تظهر درجة الأمان بعد الآن في إعدادات الأمان.",
   },
   mail: {
     param_removed_from_n_links_many: "تمت إزالة {{param}} من {{count}} روابط",
@@ -10262,6 +10270,7 @@ export const ar = {
     last_updated: "آخر تحديث: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "التحقق من هذا الجهاز",
+    link_device_enter_code: "أدخل رمز الربط المعروض في التطبيق الذي تربطه.",
   },
   errors: {
     crypto_module_unavailable:

@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { CheckIcon } from "@heroicons/react/24/outline";
+import { StatusAlert } from "@/components/ui/status_alert";
 import { UsageRing } from "@/components/settings/usage_ring";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 
@@ -1785,23 +1786,11 @@ export function FamilySection({ is_family_plan }: FamilySectionProps) {
               </ModalHeader>
               <div className="flex flex-col gap-3 px-6 pb-4">
                 {wizard_sent_email && (
-                  <div
-                    className="flex items-center gap-2.5 rounded-[var(--aster-radius-field)] px-4 py-3"
-                    style={{
-                      backgroundColor:
-                        "color-mix(in srgb, var(--color-success) 12%, transparent)",
-                    }}
-                  >
-                    <CheckCircleIcon
-                      className="h-5 w-5 flex-shrink-0"
-                      style={{ color: "var(--color-success)" }}
-                    />
-                    <p className="text-sm font-medium text-txt-primary">
-                      {t("settings.fam_org_wizard_invite_sent_to", {
-                        email: wizard_sent_email,
-                      })}
-                    </p>
-                  </div>
+                  <StatusAlert tone="success">
+                    {t("settings.fam_org_wizard_invite_sent_to", {
+                      email: wizard_sent_email,
+                    })}
+                  </StatusAlert>
                 )}
                 <Island divided className="overflow-hidden" padding="none">
                   {[

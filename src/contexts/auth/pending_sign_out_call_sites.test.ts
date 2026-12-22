@@ -88,7 +88,7 @@ describe("sign-out marker call sites", () => {
     const finish = init.indexOf("await finish_pending_sign_out()");
 
     expect(finish).toBeGreaterThan(0);
-    expect(finish).toBeLessThan(init.indexOf("initialize_accounts()"));
+    expect(finish).toBeLessThan(init.indexOf("load_accounts_at_boot()"));
     expect(finish).toBeLessThan(init.indexOf("load_tokens_for_account("));
   });
 

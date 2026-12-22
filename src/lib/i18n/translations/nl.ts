@@ -8939,6 +8939,14 @@ export const nl = {
       "{{used}} van {{max}} plekken gebruikt · {{count}} plekken beschikbaar",
     feedback_support_notice:
       "Dit formulier is bedoeld voor feedback, ideeën en bugmeldingen. Stuur voor vragen of hulp met je account in plaats daarvan een e-mail naar het supportteam via {{ email }}.",
+    passkeys_open_in_browser: "Openen in browser",
+    two_step_verification_security_key_description:
+      "Aan, met een beveiligingssleutel of passkey. Je bevestigt elke aanmelding naast je wachtwoord met je sleutel.",
+    two_step_verification_both_description:
+      "Aan, met een authenticator-app en een beveiligingssleutel. Je bevestigt elke aanmelding naast je wachtwoord met een code of je sleutel.",
+    account_security_hide_title: "Beveiligingsscore verbergen?",
+    account_security_hide_message:
+      "De beveiligingsscore wordt niet meer weergegeven in je beveiligingsinstellingen.",
   },
   mail: {
     image_size_prompt_title:
@@ -10493,6 +10501,8 @@ export const nl = {
     last_updated: "Laatste update: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Dit apparaat verifiëren",
+    link_device_enter_code:
+      "Voer de koppelcode in die in de app staat die je koppelt.",
   },
   errors: {
     crypto_module_unavailable:

@@ -20,6 +20,7 @@
 //
 import { useState, useEffect, useRef, useCallback } from "react";
 
+import { StatusAlert } from "@/components/ui/status_alert";
 import { use_i18n } from "@/lib/i18n/context";
 import { use_auth } from "@/contexts/auth/use_auth_hook";
 import { use_preferences } from "@/contexts/preferences_context";
@@ -30,7 +31,6 @@ import { ProfileAvatar } from "@/components/ui/profile_avatar";
 import { WorkspaceSwitcher } from "@/components/layout/workspace_switcher";
 import { use_primary_identity } from "@/lib/primary_identity";
 import { marketing_url } from "@/lib/site_hosts";
-import { WarningIcon } from "@/components/auth/auth_styles";
 import { show_toast } from "@/components/toast/simple_toast";
 import { export_calendar_events } from "@/services/calendar/calendar_export";
 
@@ -320,15 +320,11 @@ export function SuspendedAccountGate() {
             </p>
           )}
 
-          <div
-            className="mt-4 flex w-full items-start gap-2.5 rounded-lg px-4 py-3 text-sm leading-relaxed"
+          <StatusAlert
+            className="mt-4 w-full text-start"
             role="alert"
-            style={{
-              backgroundColor:
-                "color-mix(in srgb, var(--color-warning, #f59e0b) 14%, transparent)",
-            }}
+            tone="warning"
           >
-            <WarningIcon color="var(--color-warning, #f59e0b)" />
             <p>
               {alert_before}
               <a
@@ -341,7 +337,7 @@ export function SuspendedAccountGate() {
               </a>
               {alert_after}
             </p>
-          </div>
+          </StatusAlert>
 
           <div className="mt-6 flex w-full flex-col gap-2">
             <a

@@ -74,6 +74,7 @@ import {
 } from "./ui";
 import { safe_wallet_uri } from "./wallet";
 
+import { StatusAlert } from "@/components/ui/status_alert";
 import { Button } from "@/components/ui/button";
 import { CoinIcon } from "@/components/ui/coin_icon";
 import { RoundedQrCode } from "@/components/ui/rounded_qr_code";
@@ -598,7 +599,7 @@ export function CryptoInvoiceView({ id }: { id?: string }) {
   if (is_paid) {
     return (
       <PageShell back_label={back_label} on_back={go_to_billing}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key="paid"
             animate={{ opacity: 1, y: 0 }}
@@ -748,7 +749,7 @@ export function CryptoInvoiceView({ id }: { id?: string }) {
 
   return (
     <PageShell back_label={back_label} on_back={handle_back}>
-      <AnimatePresence mode="wait">
+      <AnimatePresence initial={false} mode="wait">
         <motion.div
           key="active"
           animate={{ opacity: 1 }}
@@ -855,32 +856,29 @@ export function CryptoInvoiceView({ id }: { id?: string }) {
 
             {(has_outstanding_balance || quote_lapsed) && (
               <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
-                <div className="rounded-xl bg-surf-primary p-4" role="alert">
-                  <div className="flex items-start gap-2.5 text-amber-500">
-                    <ExclamationTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold leading-5">
-                        {quote_lapsed
-                          ? t("settings.crypto_native_expired_do_not_send")
-                          : t("settings.crypto_native_network_only", {
-                              coin: invoice.currency,
-                              chain: chain_label,
-                            })}
-                      </p>
-                      {!quote_lapsed && (
-                        <p className="mt-0.5 text-[13px] leading-5 text-txt-secondary">
-                          {t("settings.crypto_native_tip_unrecoverable")}
-                        </p>
-                      )}
-                    </div>
-                  </div>
+                <StatusAlert
+                  icon={ExclamationTriangleIcon}
+                  role="alert"
+                  title={
+                    quote_lapsed
+                      ? t("settings.crypto_native_expired_do_not_send")
+                      : t("settings.crypto_native_network_only", {
+                          coin: invoice.currency,
+                          chain: chain_label,
+                        })
+                  }
+                  tone="warning"
+                >
+                  {!quote_lapsed && (
+                    <p>{t("settings.crypto_native_tip_unrecoverable")}</p>
+                  )}
                   {has_outstanding_balance && (
-                    <ul className="mt-3 flex list-disc flex-col gap-1 ps-[42px] text-[13px] leading-5 text-txt-secondary marker:text-txt-muted">
+                    <ul className="mt-2 flex list-disc flex-col gap-1 ps-4">
                       <li>{t("settings.crypto_native_tip_check_address")}</li>
                       <li>{t("settings.crypto_native_tip_fee")}</li>
                     </ul>
                   )}
-                </div>
+                </StatusAlert>
               </div>
             )}
           </section>

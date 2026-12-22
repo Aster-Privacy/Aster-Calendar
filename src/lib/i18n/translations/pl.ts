@@ -9185,6 +9185,14 @@ export const pl = {
       "Wykorzystano {{used}} z {{max}} miejsc · {{count}} dostępne miejsca",
     feedback_support_notice:
       "Ten formularz służy do przesyłania opinii, pomysłów i zgłoszeń błędów. W razie pytań lub potrzeby pomocy z kontem napisz zamiast tego do zespołu pomocy technicznej na adres {{ email }}.",
+    passkeys_open_in_browser: "Otwórz w przeglądarce",
+    two_step_verification_security_key_description:
+      "Włączona przy użyciu klucza bezpieczeństwa lub klucza dostępu. Każde logowanie potwierdzasz kluczem oprócz hasła.",
+    two_step_verification_both_description:
+      "Włączona przy użyciu aplikacji uwierzytelniającej i klucza bezpieczeństwa. Każde logowanie potwierdzasz kodem lub kluczem oprócz hasła.",
+    account_security_hide_title: "Ukryć wynik bezpieczeństwa?",
+    account_security_hide_message:
+      "Wynik bezpieczeństwa nie będzie już widoczny w ustawieniach bezpieczeństwa.",
   },
   mail: {
     param_removed_from_n_links_many: "Usunięto {{param}} z {{count}} linków",
@@ -10728,6 +10736,8 @@ export const pl = {
     last_updated: "Ostatnia aktualizacja: {{date}}",
     backup_email_placeholder: "zapasowy@email.com",
     device_code_verify_toggle: "Zweryfikuj to urządzenie",
+    link_device_enter_code:
+      "Wprowadź kod łączenia wyświetlony w aplikacji, którą łączysz.",
   },
   errors: {
     crypto_module_unavailable:

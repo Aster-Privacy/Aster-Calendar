@@ -9004,6 +9004,14 @@ export const it = {
       "{{used}} di {{max}} posti usati · {{count}} posti disponibili",
     feedback_support_notice:
       "Questo modulo è per feedback, idee e segnalazioni di bug. Per domande o assistenza con il tuo account, scrivi invece al team di assistenza all'indirizzo {{ email }}.",
+    passkeys_open_in_browser: "Apri nel browser",
+    two_step_verification_security_key_description:
+      "Attiva con una chiave di sicurezza o una passkey. Confermi ogni accesso con la tua chiave oltre alla password.",
+    two_step_verification_both_description:
+      "Attiva con un'app di autenticazione e una chiave di sicurezza. Confermi ogni accesso con un codice o la tua chiave oltre alla password.",
+    account_security_hide_title: "Nascondere il punteggio di sicurezza?",
+    account_security_hide_message:
+      "Il punteggio di sicurezza non apparirà più nelle impostazioni di sicurezza.",
   },
   mail: {
     image_size_prompt_title:
@@ -10567,6 +10575,8 @@ export const it = {
     last_updated: "Ultimo aggiornamento: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Verifica questo dispositivo",
+    link_device_enter_code:
+      "Inserisci il codice di collegamento mostrato nell'app che stai collegando.",
   },
   errors: {
     crypto_module_unavailable:

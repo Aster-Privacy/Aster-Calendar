@@ -91,7 +91,7 @@ export const RegisterStepBringCalendar = ({
         ]}
       />
 
-      <OnboardingNote className="mt-3" icon={<LockClosedIcon />}>
+      <OnboardingNote className="mt-3" icon={LockClosedIcon}>
         {reg.t("auth.bring_calendar_privacy_note")}
       </OnboardingNote>
 

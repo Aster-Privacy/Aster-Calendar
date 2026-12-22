@@ -18,16 +18,15 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { Spinner } from "@/components/ui/spinner";
+import { PageLoadingNotice } from "@/components/common/page_loading_notice";
+
+type SettingsSkeletonVariant =
+  "default" | "list" | "profile" | "billing" | "form";
 
 interface SettingsSkeletonProps {
-  variant?: "default" | "list" | "profile" | "billing" | "form";
+  variant?: SettingsSkeletonVariant;
 }
 
-export function SettingsSkeleton(_props: SettingsSkeletonProps = {}) {
-  return (
-    <div className="flex-1 w-full h-full flex items-center justify-center py-20 text-txt-muted">
-      <Spinner size="lg" />
-    </div>
-  );
+export function SettingsSkeleton(_props: SettingsSkeletonProps) {
+  return <PageLoadingNotice />;
 }

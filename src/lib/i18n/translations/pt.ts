@@ -9052,6 +9052,14 @@ export const pt = {
       "{{used}} de {{max}} vagas usadas · {{count}} vagas disponíveis",
     feedback_support_notice:
       "Este formulário destina-se a feedback, ideias e relatórios de erros. Para questões ou ajuda com a sua conta, envie um e-mail à equipa de suporte para {{ email }}.",
+    passkeys_open_in_browser: "Abrir no navegador",
+    two_step_verification_security_key_description:
+      "Ativada com uma chave de segurança ou chave de acesso. Confirma cada início de sessão com a sua chave além da sua palavra-passe.",
+    two_step_verification_both_description:
+      "Ativada com uma app de autenticação e uma chave de segurança. Confirma cada início de sessão com um código ou a sua chave além da sua palavra-passe.",
+    account_security_hide_title: "Ocultar a pontuação de segurança?",
+    account_security_hide_message:
+      "A pontuação de segurança deixa de aparecer nas definições de segurança.",
   },
   mail: {
     image_size_prompt_title: "Reduzir o tamanho das imagens nesta mensagem?",
@@ -10621,6 +10629,8 @@ export const pt = {
     last_updated: "Última atualização: {{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "Verificar este dispositivo",
+    link_device_enter_code:
+      "Introduza o código de associação mostrado na aplicação que está a associar.",
   },
   errors: {
     crypto_module_unavailable:

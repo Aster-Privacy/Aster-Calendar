@@ -42,9 +42,8 @@ vi.mock("@/services/api/client", () => ({
   },
 }));
 
-const { add_account, accounts_storage_unreadable } = await import(
-  "./account_manager"
-);
+const { add_account, accounts_storage_unreadable } =
+  await import("./account_manager");
 
 const ACCOUNTS_KEY = "astermail_accounts_v6";
 const FIRST = "3c74a773-b6e8-40ed-a375-c9a26fe97d04";
@@ -81,5 +80,36 @@ describe("account roster writes while storage is unreadable", () => {
 
     expect(persisted.accounts.map((a) => a.id)).toEqual([FIRST, SECOND]);
     expect(accounts_storage_unreadable()).toBe(true);
+  });
+});
+
+describe("loading accounts at boot", () => {
+  let load_accounts_at_boot: typeof import("./account_manager").load_accounts_at_boot;
+
+  beforeEach(async () => {
+    store.clear();
+    seed_roster();
+    localStorage.clear();
+    localStorage.setItem(ACCOUNTS_KEY, "opaque");
+    h.retrieve_throws = true;
+    vi.resetModules();
+    ({ load_accounts_at_boot } = await import("./account_manager"));
+  });
+
+  it("waits for storage that is briefly unavailable", async () => {
+    setTimeout(() => {
+      h.retrieve_throws = false;
+    }, 15);
+
+    const data = await load_accounts_at_boot([10, 20, 40]);
+
+    expect(data.current_account_id).toBe(FIRST);
+    expect(data.accounts).toHaveLength(2);
+  });
+
+  it("gives up after the last attempt", async () => {
+    const data = await load_accounts_at_boot([1, 1]);
+
+    expect(data.current_account_id).toBeNull();
   });
 });

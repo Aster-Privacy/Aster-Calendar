@@ -20,7 +20,7 @@
 //
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { LinkIcon } from "@heroicons/react/24/solid";
 
 import { copy_text_or_throw } from "@/utils/copy_text";
@@ -190,78 +190,45 @@ function BrowserFamilyClaimPage() {
   const render_content = () => {
     if (preview.state === "loading" || gate === "unknown") {
       return (
-        <motion.div
-          key="loading"
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          initial={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-        >
+        <div>
           <Spinner />
-        </motion.div>
+        </div>
       );
     }
     if (preview.state === "load_failed") {
       return (
-        <motion.div
-          key="load-failed"
-          animate={{ opacity: 1 }}
-          className="w-full max-w-md"
-          exit={{ opacity: 0 }}
-          initial={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-        >
+        <div className="w-full max-w-md">
           <LoadFailedNotice
             on_retry={() => {
               set_preview({ state: "loading" });
               set_reload_count((v) => v + 1);
             }}
           />
-        </motion.div>
+        </div>
       );
     }
     if (preview.state === "error") {
       return (
-        <motion.div
-          key="error"
-          animate={{ opacity: 1 }}
-          className="max-w-md text-center"
-          exit={{ opacity: 0 }}
-          initial={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-        >
+        <div className="max-w-md text-center">
           <h1 className="text-lg font-semibold text-txt-primary">
             {t("settings.fam_kids_claim_invalid_title")}
           </h1>
           <p className="text-sm text-txt-muted mt-2">
             {t("settings.fam_kids_claim_invalid_body")}
           </p>
-        </motion.div>
+        </div>
       );
     }
     if (gate === "signed_in") {
       return (
-        <motion.div
-          key="signed-in"
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          initial={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-        >
+        <div>
           <SignedInPanel />
-        </motion.div>
+        </div>
       );
     }
 
     return (
-      <motion.div
-        key="claim"
-        animate={{ opacity: 1 }}
-        className="w-full flex justify-center"
-        exit={{ opacity: 0 }}
-        initial={{ opacity: 0 }}
-        transition={{ duration: 0.15 }}
-      >
+      <div className="w-full flex justify-center">
         {token && (
           <ClaimFlow
             domain={preview.domain}
@@ -269,7 +236,7 @@ function BrowserFamilyClaimPage() {
             username={preview.username}
           />
         )}
-      </motion.div>
+      </div>
     );
   };
 
@@ -294,7 +261,7 @@ function BrowserFamilyClaimPage() {
       )}
       <div className="flex-1 overflow-y-auto">
         <div className="min-h-full flex items-start md:items-center justify-center py-8 md:py-4 px-4">
-          <AnimatePresence mode="wait">{render_content()}</AnimatePresence>
+          {render_content()}
         </div>
       </div>
     </div>

@@ -20,69 +20,22 @@
 //
 import { describe, expect, it } from "vitest";
 
-import {
-  platform_buttons_ready,
-  security_ready,
-  type SecurityReadyInput,
-} from "@/components/settings/security/security_ready";
+import { security_section_ready } from "./security_ready";
 
-const settled: SecurityReadyInput = {
-  totp_known: true,
-  totp_status_failed: false,
-  login_alerts_loaded: true,
-  login_alerts_failed: false,
-  login_events_loading: false,
-  login_events_failed: false,
-  login_events_count: 0,
+const settled = {
+  totp_settled: true,
+  login_alerts_settled: true,
+  recovery_settled: true,
+  recovery_section_settled: true,
+  passkeys_settled: true,
 };
 
-describe("security_ready", () => {
-  it("is ready when every source has loaded", () => {
-    expect(security_ready(settled)).toBe(true);
+describe("security_section_ready", () => {
+  it("is ready once every load has settled", () => {
+    expect(security_section_ready(settled)).toBe(true);
   });
 
-  it("waits for the two-factor status", () => {
-    expect(security_ready({ ...settled, totp_known: false })).toBe(false);
-  });
-
-  it("settles the two-factor status on failure", () => {
-    expect(
-      security_ready({
-        ...settled,
-        totp_known: false,
-        totp_status_failed: true,
-      }),
-    ).toBe(true);
-  });
-
-  it("waits for login alerts unless they failed", () => {
-    expect(security_ready({ ...settled, login_alerts_loaded: false })).toBe(
-      false,
-    );
-    expect(
-      security_ready({
-        ...settled,
-        login_alerts_loaded: false,
-        login_alerts_failed: true,
-      }),
-    ).toBe(true);
-  });
-
-  it("waits for login events unless they failed or are cached", () => {
-    const loading = { ...settled, login_events_loading: true };
-
-    expect(security_ready(loading)).toBe(false);
-    expect(security_ready({ ...loading, login_events_failed: true })).toBe(
-      true,
-    );
-    expect(security_ready({ ...loading, login_events_count: 3 })).toBe(true);
-  });
-});
-
-describe("platform_buttons_ready", () => {
-  it("waits for the platform probe", () => {
-    expect(platform_buttons_ready(null)).toBe(false);
-    expect(platform_buttons_ready(false)).toBe(true);
-    expect(platform_buttons_ready(true)).toBe(true);
+  it.each(Object.keys(settled))("waits while %s is pending", (key) => {
+    expect(security_section_ready({ ...settled, [key]: false })).toBe(false);
   });
 });

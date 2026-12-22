@@ -1301,7 +1301,7 @@ export default function ResetPasswordPage() {
   return (
     <div className="fixed inset-0 overflow-y-auto transition-colors duration-200 bg-surf-primary">
       <div className="min-h-full flex items-start md:items-center justify-center py-8 md:py-4 px-4">
-        <AnimatePresence mode="wait">{render_step_content()}</AnimatePresence>
+        <AnimatePresence initial={false} mode="wait">{render_step_content()}</AnimatePresence>
       </div>
     </div>
   );

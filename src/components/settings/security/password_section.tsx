@@ -27,8 +27,9 @@ import {
   ExclamationTriangleIcon,
   KeyIcon,
 } from "@heroicons/react/24/solid";
-import { IslandRow, IslandSection, SettingNote, Tooltip } from "@aster/ui";
+import { IslandRow, IslandSection, Tooltip } from "@aster/ui";
 
+import { StatusAlert } from "@/components/ui/status_alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -187,9 +188,9 @@ export function PasswordSection({
             {last_updated_label ?? t("settings.change_password_description")}
           </span>
           {password_unreadable_notice && (
-            <SettingNote tone="warning">
+            <StatusAlert className="mt-2" tone="warning">
               {password_unreadable_notice}
-            </SettingNote>
+            </StatusAlert>
           )}
         </>
       }

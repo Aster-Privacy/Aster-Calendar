@@ -7971,6 +7971,13 @@ export const zh_CN = {
       "已使用 {{max}} 个席位中的 {{used}} 个 · {{count}} 个可用",
     feedback_support_notice:
       "此表单用于提交反馈、想法和错误报告。如有疑问或需要账户方面的帮助，请改为发送电子邮件至 {{ email }} 联系支持团队。",
+    passkeys_open_in_browser: "在浏览器中打开",
+    two_step_verification_security_key_description:
+      "已通过安全密钥或通行密钥开启。每次登录时，除密码外还需使用密钥确认。",
+    two_step_verification_both_description:
+      "已通过身份验证器应用和安全密钥开启。每次登录时，除密码外还需使用验证码或密钥确认。",
+    account_security_hide_title: "隐藏安全评分？",
+    account_security_hide_message: "安全评分将不再显示在你的安全设置中。",
   },
   mail: {
     image_size_prompt_title: "要缩小此邮件中的图片吗？",
@@ -9374,6 +9381,7 @@ export const zh_CN = {
     last_updated: "最后更新：{{date}}",
     backup_email_placeholder: "backup@email.com",
     device_code_verify_toggle: "验证此设备",
+    link_device_enter_code: "输入要关联的应用中显示的关联码。",
   },
   errors: {
     crypto_module_unavailable:

@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { StatusAlert } from "@/components/ui/status_alert";
 import {
   ArrowPathIcon,
   CheckCircleIcon,
@@ -144,15 +145,9 @@ function IntroPoint({
 
 function IntroWarning({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-xl bg-amber-500 p-3.5">
-      <div className="flex items-start gap-2.5">
-        <ExclamationTriangleIcon className="w-5 h-5 flex-shrink-0 text-black mt-0.5" />
-        <div>
-          <p className="text-sm font-semibold text-black">{title}</p>
-          <p className="text-xs text-black/80 leading-relaxed mt-1">{body}</p>
-        </div>
-      </div>
-    </div>
+    <StatusAlert title={title} tone="warning">
+      <p className="mt-0.5">{body}</p>
+    </StatusAlert>
   );
 }
 
