@@ -65,7 +65,7 @@ describe("Mail side panel embedding", () => {
     expect(panel).toMatch(/try_files \/index\.html =404;/);
     expect(panel).not.toMatch(/X-Frame-Options/);
     expect(map_value(config, "$aster_panel_csp")).toMatch(
-      /frame-ancestors https:\/\/app\.astermail\.org;/,
+      /frame-ancestors \$aster_mail_origin;/,
     );
   });
 
@@ -76,7 +76,7 @@ describe("Mail side panel embedding", () => {
     expect(panel_csp).toBe(
       app_csp.replace(
         "frame-ancestors 'none';",
-        "frame-ancestors https://app.astermail.org;",
+        "frame-ancestors $$aster_mail_origin;",
       ),
     );
   });

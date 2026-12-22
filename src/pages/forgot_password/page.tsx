@@ -56,9 +56,10 @@ import { open_external } from "@/utils/open_link";
 import { Spinner } from "@/components/ui/spinner";
 import { apply_input_transform } from "@/utils/input_transform";
 import { RecoveryCodeList } from "@/components/common/recovery_code_list";
+import { marketing_url } from "@/lib/site_hosts";
 
 const SUPPORT_MAIL_URL = "mailto:support@astermail.org";
-const HELP_CENTER_URL = "https://astermail.org/help";
+const HELP_CENTER_URL = marketing_url("/help");
 
 const SmallLogo = () => (
   <img

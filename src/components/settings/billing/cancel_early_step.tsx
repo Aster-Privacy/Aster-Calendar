@@ -23,10 +23,11 @@ import type { ReactNode } from "react";
 import { button_variants } from "@aster/ui";
 
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url } from "@/lib/site_hosts";
 
 export const EARLY_CANCEL_WINDOW_HOURS = 72;
 
-export const CANCEL_HELP_URL = "https://astermail.org/help";
+export const CANCEL_HELP_URL = marketing_url("/help");
 
 export function is_early_cancel(
   started_at: string | null | undefined,

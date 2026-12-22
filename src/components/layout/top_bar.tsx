@@ -55,13 +55,14 @@ import { show_upgrade_plans } from "@/stores/upgrade_store";
 import { show_special_offer } from "@/stores/special_offer_store";
 import { use_special_offer_status } from "@/stores/special_offer_status";
 import { is_special_offer_available } from "@/lib/special_offer";
+import { marketing_url } from "@/lib/site_hosts";
 import { DatedCalendarLogo } from "@/components/calendar/dated_calendar_logo";
 import { DatedCalendarImage } from "@/components/icons/dated_calendar_image";
 
-const HELP_CENTER_URL = "https://astermail.org/help";
+const HELP_CENTER_URL = marketing_url("/help");
 const SUPPORT_ADDRESS = "hello@astermail.org";
-const PRIVACY_URL = "https://astermail.org/privacy";
-const TERMS_URL = "https://astermail.org/terms";
+const PRIVACY_URL = marketing_url("/privacy");
+const TERMS_URL = marketing_url("/terms");
 
 interface TopBarProps {
   is_settings_view?: boolean;

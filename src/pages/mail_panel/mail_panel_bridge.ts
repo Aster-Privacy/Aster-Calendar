@@ -23,15 +23,13 @@ import { useSyncExternalStore } from "react";
 import { DARK_ONLY_COLOR_THEMES } from "@/lib/dark_mode";
 import { app_pathname } from "@/lib/account_index_url";
 import { is_handoff_user_id } from "@/lib/session_handoff/session_handoff_protocol";
+import { mail_web_origin } from "@/lib/site_hosts";
 
 export const MAIL_PANEL_PATH = "/mail-panel";
 export const MAIL_PANEL_SOURCE = "aster-calendar-panel";
 export const MAIL_HOST_SOURCE = "aster-mail";
 export const PANEL_ACCOUNT_PARAM = "account";
 
-const PRODUCTION_HOST_ORIGINS: readonly string[] = [
-  "https://app.astermail.org",
-];
 const DEV_HOST_PATTERN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 
 export type PanelTheme = "light" | "dark";
@@ -99,8 +97,9 @@ export function use_panel_visible(): boolean {
 export function is_allowed_host_origin(
   origin: string,
   allow_dev: boolean = import.meta.env.DEV,
+  hostname?: string,
 ): boolean {
-  if (PRODUCTION_HOST_ORIGINS.includes(origin)) return true;
+  if (origin === mail_web_origin(hostname)) return true;
 
   return allow_dev && DEV_HOST_PATTERN.test(origin);
 }
@@ -215,9 +214,7 @@ export function post_to_host(message: PanelMessage): void {
     return;
   }
 
-  for (const origin of PRODUCTION_HOST_ORIGINS) {
-    target.postMessage(payload, origin);
-  }
+  target.postMessage(payload, mail_web_origin());
 }
 
 export function read_host_message(

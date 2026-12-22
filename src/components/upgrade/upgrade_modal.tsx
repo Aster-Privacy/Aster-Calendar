@@ -93,6 +93,7 @@ import {
   SPECIAL_OFFER_PLAN_CODE,
   special_offer_checkout,
 } from "@/lib/special_offer";
+import { marketing_url } from "@/lib/site_hosts";
 
 const LIMIT_LABEL_KEY: Record<UpgradeLimitKey, string> = {
   max_email_aliases: "settings.usage_aliases",
@@ -812,7 +813,7 @@ export function UpgradeModal() {
               </p>
               <a
                 className="mt-1 inline-block text-[13px] font-medium underline"
-                href="https://astermail.org/terms#section-2"
+                href={marketing_url("/terms#section-2")}
                 rel="noopener noreferrer"
                 style={{ color: "var(--accent-color)" }}
                 target="_blank"

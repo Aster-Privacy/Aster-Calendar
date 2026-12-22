@@ -236,6 +236,22 @@
     loader.setAttribute("dir", language === "ar" ? "rtl" : "ltr");
   }
 
+  function apply_site_links() {
+    if (!/(^|\.)aster\.me$/i.test(location.hostname)) return;
+
+    var links = loader.querySelectorAll('a[href^="https://astermail.org/"]');
+    var i;
+
+    for (i = 0; i < links.length; i++) {
+      links[i].setAttribute(
+        "href",
+        links[i]
+          .getAttribute("href")
+          .replace("https://astermail.org/", "https://aster.me/"),
+      );
+    }
+  }
+
   function set_state(state) {
     if (loader.getAttribute("data-boot-state") === "failed") return;
 
@@ -376,6 +392,7 @@
   }
 
   apply_strings(pick_language());
+  apply_site_links();
 
   if (
     window.Capacitor &&

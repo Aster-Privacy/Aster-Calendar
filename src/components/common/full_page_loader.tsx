@@ -23,6 +23,7 @@ import type { TranslationKey } from "@/lib/i18n/types";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url } from "@/lib/site_hosts";
 import {
   BOOT_LOADER_TEXT_KEYS,
   align_boot_animations,
@@ -196,7 +197,7 @@ export function FullPageLoader() {
       <footer className="boot_footer">
         <nav aria-label={labels.legal} className="boot_legal">
           <a
-            href="https://astermail.org/terms"
+            href={marketing_url("/terms")}
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -204,7 +205,7 @@ export function FullPageLoader() {
           </a>
           <span aria-hidden="true">{"\u00b7"}</span>
           <a
-            href="https://astermail.org/privacy"
+            href={marketing_url("/privacy")}
             rel="noopener noreferrer"
             target="_blank"
           >

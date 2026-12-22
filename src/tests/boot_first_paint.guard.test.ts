@@ -491,6 +491,46 @@ describe("boot loader dismissal", () => {
   });
 });
 
+describe("boot screen links", () => {
+  function footer_links(hostname: string): (string | null)[] {
+    mount_shell();
+    new Function("location", boot_script)({ hostname, reload: vi.fn() });
+
+    return [...document.querySelectorAll(".boot_legal a")].map((link) =>
+      link.getAttribute("href"),
+    );
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(async () => {
+    await unmount_shell();
+    vi.useRealTimers();
+  });
+
+  it("links aster.me pages to aster.me", () => {
+    expect(footer_links("calendar.aster.me")).toEqual([
+      "https://aster.me/terms",
+      "https://aster.me/privacy",
+    ]);
+  });
+
+  it.each([
+    "calendar.astermail.org",
+    "calendar.aster.cx",
+    "tauri.localhost",
+    "evilaster.me",
+    "aster.me.evil.example",
+  ])("keeps the current links on %s", (hostname) => {
+    expect(footer_links(hostname)).toEqual([
+      "https://astermail.org/terms",
+      "https://astermail.org/privacy",
+    ]);
+  });
+});
+
 describe("boot loader without a document", () => {
   afterEach(() => {
     vi.unstubAllGlobals();

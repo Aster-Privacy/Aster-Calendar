@@ -18,12 +18,12 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { MAIL_APP_URL } from "@/lib/mail_app";
+import { mail_web_origin } from "@/lib/site_hosts";
 
 const COMMITMENT_PARAM = "v";
 const FINGERPRINT_HEX_LENGTH = 20;
 
-export const MAIL_LINK_DEVICE_URL = `${MAIL_APP_URL}/link-device`;
+export const MAIL_LINK_DEVICE_URL = `${mail_web_origin()}/link-device`;
 
 function grouped(hex: string): string {
   return hex.match(/.{1,4}/g)?.join(" ") ?? "";

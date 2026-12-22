@@ -71,6 +71,7 @@ import { install_global_autoscroll } from "@/lib/global_autoscroll";
 import { ignore_error } from "@/lib/ignore_error";
 import { AppLock } from "@/components/mobile/app_lock";
 import { safe_local_get } from "@/lib/safe_storage";
+import { marketing_url } from "@/lib/site_hosts";
 import { lazy_with_retry } from "@/utils/lazy_with_retry";
 
 const CalendarPage = lazy_with_retry(() => import("@/pages/calendar_page"));
@@ -473,13 +474,11 @@ function App() {
                 path="/verify-recovery-email"
               />
               <Route
-                element={<ExternalRedirect url="https://astermail.org/terms" />}
+                element={<ExternalRedirect url={marketing_url("/terms")} />}
                 path="/terms"
               />
               <Route
-                element={
-                  <ExternalRedirect url="https://astermail.org/privacy" />
-                }
+                element={<ExternalRedirect url={marketing_url("/privacy")} />}
                 path="/privacy"
               />
               <Route
