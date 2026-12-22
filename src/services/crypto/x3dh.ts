@@ -18,9 +18,12 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { hkdf } from "@noble/hashes/hkdf.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
 
 import { base64_to_array } from "./base64";
+import { encode_fields } from "./handshake_encoding";
 import {
   import_ke_public_key,
   import_ke_private_key,
@@ -56,17 +59,27 @@ const X3DH_INFO_PQ_V4 = new TextEncoder().encode("Aster Mail_PQXDH_v4");
 const X3DH_INFO_PQ_IDENTITY_V4 = new TextEncoder().encode(
   "Aster Mail_PQXDH_identity_v4",
 );
+const X3DH_INFO_ACCOUNT_BOUND: Record<PqBootstrapMode, Uint8Array> = {
+  none: new TextEncoder().encode("Aster Mail_X3DH_v5"),
+  onetime: new TextEncoder().encode("Aster Mail_PQXDH_v5"),
+  identity: new TextEncoder().encode("Aster Mail_PQXDH_identity_v5"),
+};
+const TRANSCRIPT_LABEL = new TextEncoder().encode(
+  "aster/handshake/transcript/v5",
+);
 const X3DH_SALT = new Uint8Array(32);
 
 export const X3DH_VERSION_LEGACY = 1;
 export const X3DH_VERSION_TRANSCRIPT_BOUND = 2;
 export const X3DH_VERSION_KEY_BOUND = 3;
 export const X3DH_VERSION_ONE_TIME_BOUND = 4;
+export const X3DH_VERSION_ACCOUNT_BOUND = 5;
 export const X3DH_VERSION_MAX = X3DH_VERSION_KEY_BOUND;
-export const X3DH_READ_VERSION_MAX = X3DH_VERSION_ONE_TIME_BOUND;
+export const X3DH_READ_VERSION_MAX = X3DH_VERSION_ACCOUNT_BOUND;
 
 export const PQ_IDENTITY_KEY_ID = -1;
 export const ML_KEM_768_EK_LEN = 1184;
+const ML_KEM_768_DK_PKE_LEN = 1152;
 export const P256_RAW_PUBLIC_KEY_LEN = 65;
 export const ONE_TIME_PREKEY_ID_MAX = 0x7fffffff;
 export const SIGNED_PREKEY_ID_BYTES = 8;
@@ -129,6 +142,30 @@ interface PrekeyBundle {
 interface PqReceiverInput {
   pq_ciphertext: Uint8Array;
   pq_key_id: number;
+}
+
+export interface HandshakeBinding {
+  initiator_fingerprint: Uint8Array;
+  responder_fingerprint: Uint8Array;
+  responder_pq_identity?: Uint8Array | null;
+}
+
+export interface HandshakeSecret {
+  shared_secret: Uint8Array;
+  session_binding: Uint8Array | null;
+}
+
+interface AccountBoundTranscript {
+  binding: HandshakeBinding;
+  initiator_identity: Uint8Array;
+  responder_identity: Uint8Array | null;
+  responder_signed_prekey: Uint8Array | null;
+  initiator_ephemeral: Uint8Array;
+  responder_one_time_prekey: Uint8Array | null;
+  one_time_prekey_id: number | null;
+  kem_ciphertext: Uint8Array | null;
+  pq_public: Uint8Array | null;
+  pq_key_id: number | null;
 }
 
 async function generate_ephemeral_keypair(): Promise<{
@@ -364,6 +401,23 @@ function receiver_x3dh_version(
   receiver_identity_raw: Uint8Array | null,
   receiver_signed_prekey_raw: Uint8Array | null,
 ): number {
+  if (
+    requested !== undefined &&
+    (!Number.isInteger(requested) ||
+      requested < X3DH_VERSION_LEGACY ||
+      requested > X3DH_READ_VERSION_MAX)
+  ) {
+    throw new Error("Unsupported handshake version");
+  }
+
+  if (requested === X3DH_VERSION_ACCOUNT_BOUND) {
+    if (!receiver_identity_raw || !receiver_signed_prekey_raw) {
+      throw new Error("Missing public keys for the account bound handshake");
+    }
+
+    return X3DH_VERSION_ACCOUNT_BOUND;
+  }
+
   if (requested === X3DH_VERSION_ONE_TIME_BOUND) {
     if (!receiver_identity_raw || !receiver_signed_prekey_raw) {
       throw new Error("Missing public keys for the one-time bound handshake");
@@ -678,6 +732,68 @@ export async function perform_x3dh_sender(
   return result;
 }
 
+function account_bound_transcript(input: AccountBoundTranscript): Uint8Array {
+  const required = [
+    input.binding.initiator_fingerprint,
+    input.binding.responder_fingerprint,
+    input.initiator_identity,
+    input.responder_identity,
+    input.responder_signed_prekey,
+  ];
+
+  if (required.some((field) => !field?.length)) {
+    throw new Error("Incomplete handshake transcript");
+  }
+
+  const pq_identity = input.binding.responder_pq_identity;
+  const pq_one_time =
+    input.pq_public !== null &&
+    input.pq_key_id !== null &&
+    input.pq_key_id !== PQ_IDENTITY_KEY_ID
+      ? { public_key: input.pq_public, key_id: input.pq_key_id }
+      : null;
+
+  return encode_fields([
+    TRANSCRIPT_LABEL,
+    Uint8Array.of(X3DH_VERSION_ACCOUNT_BOUND),
+    ...required,
+    input.initiator_ephemeral,
+    input.one_time_prekey_id !== null
+      ? encode_one_time_prekey_id(input.one_time_prekey_id)
+      : null,
+    input.responder_one_time_prekey,
+    pq_identity ? sha256(pq_identity) : null,
+    pq_one_time ? encode_one_time_prekey_id(pq_one_time.key_id) : null,
+    pq_one_time ? sha256(pq_one_time.public_key) : null,
+    input.kem_ciphertext ? sha256(input.kem_ciphertext) : null,
+  ]);
+}
+
+function derive_account_bound_secret(
+  mode: PqBootstrapMode,
+  dh_outputs: (Uint8Array | null)[],
+  pq_ss: Uint8Array | null,
+  input: AccountBoundTranscript,
+): HandshakeSecret {
+  const transcript = account_bound_transcript(input);
+  const ikm = encode_fields([...dh_outputs, pq_ss, transcript]);
+
+  try {
+    return {
+      shared_secret: hkdf(
+        sha256,
+        ikm,
+        X3DH_SALT,
+        X3DH_INFO_ACCOUNT_BOUND[mode],
+        32,
+      ),
+      session_binding: sha256(transcript),
+    };
+  } finally {
+    ikm.fill(0);
+  }
+}
+
 export async function perform_x3dh_receiver(
   receiver_identity_jwk: JsonWebKey,
   receiver_signed_prekey_jwk: JsonWebKey,
@@ -688,6 +804,31 @@ export async function perform_x3dh_receiver(
   x3dh_version?: number,
   one_time_prekey_id?: number,
 ): Promise<Uint8Array> {
+  const { shared_secret } = await receive_handshake(
+    receiver_identity_jwk,
+    receiver_signed_prekey_jwk,
+    sender_identity_raw,
+    sender_ephemeral_raw,
+    pq_input,
+    pq_identity_secret_base64,
+    x3dh_version,
+    one_time_prekey_id,
+  );
+
+  return shared_secret;
+}
+
+export async function receive_handshake(
+  receiver_identity_jwk: JsonWebKey,
+  receiver_signed_prekey_jwk: JsonWebKey,
+  sender_identity_raw: Uint8Array,
+  sender_ephemeral_raw: Uint8Array,
+  pq_input?: PqReceiverInput | null,
+  pq_identity_secret_base64?: string | null,
+  x3dh_version?: number,
+  one_time_prekey_id?: number,
+  binding?: HandshakeBinding | null,
+): Promise<HandshakeSecret> {
   const receiver_identity_raw = jwk_to_raw_public(receiver_identity_jwk);
   const receiver_signed_prekey_raw = jwk_to_raw_public(
     receiver_signed_prekey_jwk,
@@ -698,10 +839,20 @@ export async function perform_x3dh_receiver(
     receiver_signed_prekey_raw,
   );
 
+  const account_binding =
+    version === X3DH_VERSION_ACCOUNT_BOUND ? (binding ?? null) : null;
+
+  if (version === X3DH_VERSION_ACCOUNT_BOUND && !account_binding) {
+    throw new Error("Missing account binding for the handshake");
+  }
+
   let one_time_private: CryptoKey | null = null;
   let one_time_public_raw: Uint8Array | null = null;
 
-  if (version === X3DH_VERSION_ONE_TIME_BOUND) {
+  if (
+    version === X3DH_VERSION_ONE_TIME_BOUND ||
+    (account_binding && one_time_prekey_id !== undefined)
+  ) {
     if (!is_valid_one_time_prekey_id(one_time_prekey_id)) {
       throw new Error("Missing one-time prekey id for the one-time handshake");
     }
@@ -758,7 +909,17 @@ export async function perform_x3dh_receiver(
     one_time_prekey_id: dh4 ? (one_time_prekey_id ?? null) : null,
   };
 
+  const account_transcript = account_binding && {
+    binding: account_binding,
+    initiator_identity: sender_identity_raw,
+    responder_identity: receiver_identity_raw,
+    responder_signed_prekey: receiver_signed_prekey_raw,
+    initiator_ephemeral: sender_ephemeral_raw,
+    ...one_time_transcript,
+  };
+
   let shared_secret: Uint8Array;
+  let session_binding: Uint8Array | null = null;
 
   if (pq_input) {
     const from_identity = pq_input.pq_key_id === PQ_IDENTITY_KEY_ID;
@@ -788,6 +949,10 @@ export async function perform_x3dh_receiver(
     }
 
     let pq_ss: Uint8Array;
+    const pq_public = pq_sk.slice(
+      ML_KEM_768_DK_PKE_LEN,
+      ML_KEM_768_DK_PKE_LEN + ML_KEM_768_EK_LEN,
+    );
 
     try {
       pq_ss = ml_kem768.decapsulate(pq_input.pq_ciphertext, pq_sk);
@@ -796,24 +961,50 @@ export async function perform_x3dh_receiver(
     }
 
     try {
-      shared_secret = await kdf_x3dh(
-        [
-          ...classical_outputs,
+      if (account_transcript) {
+        ({ shared_secret, session_binding } = derive_account_bound_secret(
+          from_identity ? "identity" : "onetime",
+          [dh1, dh2, dh3, dh4],
           pq_ss,
-          ...transcript_inputs(version, {
-            initiator_identity: sender_identity_raw,
-            responder_identity: receiver_identity_raw,
-            responder_signed_prekey: receiver_signed_prekey_raw,
-            initiator_ephemeral: sender_ephemeral_raw,
+          {
+            ...account_transcript,
             kem_ciphertext: pq_input.pq_ciphertext,
-            ...one_time_transcript,
-          }),
-        ],
-        x3dh_info(version, from_identity ? "identity" : "onetime"),
-      );
+            pq_public,
+            pq_key_id: pq_input.pq_key_id,
+          },
+        ));
+      } else {
+        shared_secret = await kdf_x3dh(
+          [
+            ...classical_outputs,
+            pq_ss,
+            ...transcript_inputs(version, {
+              initiator_identity: sender_identity_raw,
+              responder_identity: receiver_identity_raw,
+              responder_signed_prekey: receiver_signed_prekey_raw,
+              initiator_ephemeral: sender_ephemeral_raw,
+              kem_ciphertext: pq_input.pq_ciphertext,
+              ...one_time_transcript,
+            }),
+          ],
+          x3dh_info(version, from_identity ? "identity" : "onetime"),
+        );
+      }
     } finally {
       pq_ss.fill(0);
     }
+  } else if (account_transcript) {
+    ({ shared_secret, session_binding } = derive_account_bound_secret(
+      "none",
+      [dh1, dh2, dh3, dh4],
+      null,
+      {
+        ...account_transcript,
+        kem_ciphertext: null,
+        pq_public: null,
+        pq_key_id: null,
+      },
+    ));
   } else {
     shared_secret = await kdf_x3dh(
       [
@@ -836,7 +1027,7 @@ export async function perform_x3dh_receiver(
   dh3.fill(0);
   dh4?.fill(0);
 
-  return shared_secret;
+  return { shared_secret, session_binding };
 }
 
 export type {

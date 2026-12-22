@@ -20,9 +20,8 @@
 //
 import { open_external } from "@/utils/open_link";
 import { sibling_app_launch_url } from "@/contexts/auth/sibling_session_handoff";
-
-export const MAIL_APP_URL = "https://app.astermail.org";
+import { mail_web_origin } from "@/lib/site_hosts";
 
 export function open_mail_app(): void {
-  open_external(sibling_app_launch_url(MAIL_APP_URL));
+  open_external(sibling_app_launch_url(mail_web_origin()));
 }

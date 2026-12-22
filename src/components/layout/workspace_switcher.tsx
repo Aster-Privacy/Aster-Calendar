@@ -49,6 +49,7 @@ import { account_row_label } from "@/lib/account_row_label";
 import { UNLIMITED_ACCOUNTS } from "@/services/plan_limits";
 import { use_primary_identity } from "@/lib/primary_identity";
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url } from "@/lib/site_hosts";
 import { format_bytes, is_official_address } from "@/lib/utils";
 import { ignore_error } from "@/lib/ignore_error";
 import { scroll_to_storage_addons } from "@/components/layout/storage_meter";
@@ -64,7 +65,7 @@ declare const __APP_VERSION__: string;
 
 const ACCOUNT_MENU_BRAND = {
   logo_src: "/text_logo_56.webp",
-  help_href: "https://astermail.org/help",
+  help_href: marketing_url("/help"),
 };
 
 function get_version_label(pathname: string) {

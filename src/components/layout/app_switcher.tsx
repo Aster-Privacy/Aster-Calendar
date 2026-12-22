@@ -30,7 +30,7 @@ import {
 import { use_i18n } from "@/lib/i18n/context";
 import mail_icon from "@/assets/app_icons/mail.png?inline";
 import { DatedCalendarImage } from "@/components/icons/dated_calendar_image";
-import { MAIL_WEB_ORIGIN } from "@/lib/session_handoff/session_handoff_protocol";
+import { mail_web_origin } from "@/lib/site_hosts";
 import { sibling_app_launch_url } from "@/contexts/auth/sibling_session_handoff";
 import { open_external } from "@/utils/open_link";
 
@@ -117,7 +117,7 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
       label: t("common.app_name_mail"),
       description: t("common.app_description_mail"),
       icon: mail_icon,
-      href: MAIL_WEB_ORIGIN,
+      href: mail_web_origin(),
     },
     {
       id: "calendar",

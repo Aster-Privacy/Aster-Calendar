@@ -42,6 +42,7 @@ import { API_ENDPOINTS } from "@/services/api/endpoints";
 import { show_toast } from "@/components/toast/simple_toast";
 import { AsterMarkIcon } from "@/components/common/aster_mark_icon";
 import { use_i18n } from "@/lib/i18n/context";
+import { marketing_url, status_page_url } from "@/lib/site_hosts";
 import { open_external } from "@/utils/open_link";
 import { account_hub_url } from "@/services/account_hub_link";
 
@@ -50,8 +51,8 @@ const MAX_FEEDBACK_LENGTH = 2000;
 const SUPPORT_ADDRESS = "hello@astermail.org";
 const NOTICE_EMAIL_TOKEN = "\u0000";
 const SECURITY_ADDRESS = "security@astermail.org";
-const HELP_CENTER_URL = "https://astermail.org/help";
-const STATUS_PAGE_URL = "https://status.astermail.org";
+const HELP_CENTER_URL = marketing_url("/help");
+const STATUS_PAGE_URL = status_page_url();
 
 const FEEDBACK_CATEGORIES = [
   { value: "general", label_key: "settings.feedback_category_general" },

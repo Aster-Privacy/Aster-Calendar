@@ -490,3 +490,59 @@ describe("retaining skipped message keys across devices", () => {
     expect(Math.max(...timestamps)).toBe(10_000 + 1499);
   });
 });
+
+describe("session binding in a merge", () => {
+  const BINDING = Buffer.from(new Uint8Array(32).fill(3)).toString("base64");
+  const OTHER = Buffer.from(new Uint8Array(32).fill(4)).toString("base64");
+
+  it("keeps the binding when only one copy of the session has it", () => {
+    const bound = make_state({ session_binding: BINDING });
+    const plain = make_state();
+
+    for (const [local, remote] of [
+      [bound, plain],
+      [plain, bound],
+    ]) {
+      expect(merge_ratchet_states(local, remote).state.session_binding).toBe(
+        BINDING,
+      );
+    }
+  });
+
+  it("keeps the binding when the same session moved to a newer epoch", () => {
+    const bound = make_state({ session_binding: BINDING });
+    const newer = make_state({ root_key: "root-key-epoch-2", epoch: 1 });
+
+    expect(merge_ratchet_states(bound, newer).state.session_binding).toBe(
+      BINDING,
+    );
+  });
+
+  it("never moves a binding to another session", () => {
+    const bound = make_state({ session_binding: BINDING });
+    const other = make_state({
+      root_key: "other-root",
+      epoch: 1,
+      created_at: 2_000,
+    });
+
+    expect(
+      merge_ratchet_states(bound, other).state.session_binding,
+    ).toBeUndefined();
+    expect(
+      merge_ratchet_states(
+        bound,
+        make_state({ ...other.state, session_binding: OTHER }),
+      ).state.session_binding,
+    ).toBe(OTHER);
+  });
+
+  it("ignores a malformed binding from the other copy", () => {
+    for (const session_binding of ["", "AAAA", "not base64", 7]) {
+      expect(
+        merge_ratchet_states(make_state(), make_state({ session_binding }))
+          .state.session_binding,
+      ).toBeUndefined();
+    }
+  });
+});

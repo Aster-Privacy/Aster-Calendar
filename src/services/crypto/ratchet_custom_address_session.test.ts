@@ -117,6 +117,12 @@ import {
 } from "@/services/crypto/ratchet_manager";
 import { reset_vault_refresh_state } from "@/services/crypto/vault_refresh";
 import { reset_peer_session_index } from "@/services/crypto/ratchet_peer_session_fallback";
+import { clear_sender_identity_authentication_cache } from "@/services/crypto/sender_identity_authentication";
+import { get_message_sender_identity } from "@/services/crypto/ratchet_verification_status";
+import {
+  OWNER_KEY_PIN_PREFIX,
+  scoped_set,
+} from "@/services/crypto/storage_key_names";
 
 const SUPPORT_EMAIL = "support@astermail.org";
 const PRIMARY_EMAIL = "pat@astermail.org";
@@ -224,6 +230,26 @@ async function read_as(
   });
 }
 
+async function pin_owner(email: string, fingerprint: string): Promise<void> {
+  const storage_key = await crypto.subtle.importKey(
+    "raw",
+    new Uint8Array(32).fill(7),
+    "AES-GCM",
+    false,
+    ["encrypt", "decrypt"],
+  );
+
+  await as_party(reader_store, () =>
+    scoped_set(
+      OWNER_KEY_PIN_PREFIX,
+      "user-1",
+      email,
+      { fingerprint },
+      storage_key,
+    ),
+  );
+}
+
 describe("mail sent from a custom address under the primary session", () => {
   let sender_vault: EncryptedVault;
   let reader_vault: EncryptedVault;
@@ -236,6 +262,7 @@ describe("mail sent from a custom address under the primary session", () => {
     reader_store.clear();
     reset_vault_refresh_state();
     reset_peer_session_index();
+    clear_sender_identity_authentication_cache();
     localStorage.clear();
 
     sender_vault = make_vault((await generate_ratchet_keys())!);
@@ -275,6 +302,46 @@ describe("mail sent from a custom address under the primary session", () => {
     expect(await read_as(reader_vault, PRIMARY_EMAIL, after, "m-3")).toBe(
       "after",
     );
+  });
+
+  it("confirms the sender when both addresses belong to one account", async () => {
+    h.directory.set(
+      identity_url(CUSTOM_EMAIL),
+      sender_vault.ratchet_identity_public,
+    );
+    await pin_owner(PRIMARY_EMAIL, "account-a");
+    await pin_owner(CUSTOM_EMAIL, "account-a");
+
+    const known = await send_under_primary(sender_vault, "known");
+    const second = await send_under_primary(sender_vault, "second");
+
+    expect(await read_as(reader_vault, PRIMARY_EMAIL, known, "o-1")).toBe(
+      "known",
+    );
+    expect(await read_as(reader_vault, CUSTOM_EMAIL, second, "o-2")).toBe(
+      "second",
+    );
+    expect(get_message_sender_identity("o-2")).not.toBe("unverified");
+  });
+
+  it("marks the sender unconfirmed when the session is another account's", async () => {
+    h.directory.set(
+      identity_url(CUSTOM_EMAIL),
+      sender_vault.ratchet_identity_public,
+    );
+    await pin_owner(PRIMARY_EMAIL, "account-a");
+    await pin_owner(CUSTOM_EMAIL, "account-b");
+
+    const known = await send_under_primary(sender_vault, "known");
+    const second = await send_under_primary(sender_vault, "second");
+
+    expect(await read_as(reader_vault, PRIMARY_EMAIL, known, "o-3")).toBe(
+      "known",
+    );
+    expect(await read_as(reader_vault, CUSTOM_EMAIL, second, "o-4")).toBe(
+      "second",
+    );
+    expect(get_message_sender_identity("o-4")).toBe("unverified");
   });
 
   it("opens the recovery lane bound to the sender identity's session", async () => {

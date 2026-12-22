@@ -26,6 +26,7 @@ import type {
 } from "@/services/api/calendar_email_reminders";
 
 import { build_event_link } from "@/components/calendar/event_link";
+import { calendar_web_origin } from "@/lib/site_hosts";
 import { format_invite_range } from "@/services/calendar/invite_mail";
 import { is_temp_event_id } from "@/services/calendar/temp_id";
 import {
@@ -40,7 +41,6 @@ import {
   wants_email_reminders,
 } from "@/services/calendar/email_reminders";
 
-export const EMAIL_REMINDER_LINK_ORIGIN = "https://calendar.astermail.org";
 export const MAX_REMINDER_CREATES_PER_SYNC = 40;
 export const MAX_VANISHED_CANCELS_PER_SYNC = 10;
 
@@ -98,10 +98,11 @@ export function compose_email_reminder(
   occurrence: DecryptedCalendarEvent,
   t: Translate,
   language: string,
+  link_origin: string = calendar_web_origin(),
 ): { subject: string; body: string } {
   const title = occurrence.title.trim() || t("calendar.untitled_event");
   const link = build_event_link(
-    { origin: EMAIL_REMINDER_LINK_ORIGIN, pathname: "/" },
+    { origin: link_origin, pathname: "/" },
     { id: occurrence.id, starts_at: occurrence.starts_at },
   );
   const lines = [

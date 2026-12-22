@@ -105,6 +105,7 @@ export async function peer_conversation_ids(
 
 export interface PeerSessionPlaintext {
   plaintext: string;
+  conversation_id: string;
   ratchet: DoubleRatchet;
   peer_identity_key: string;
 }
@@ -145,7 +146,12 @@ export async function decrypt_with_peer_session(
 
           await save_ratchet_state(ratchet);
 
-          return { plaintext, ratchet, peer_identity_key: sender_identity_key };
+          return {
+            plaintext,
+            conversation_id,
+            ratchet,
+            peer_identity_key: sender_identity_key,
+          };
         } catch {
           return null;
         }

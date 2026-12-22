@@ -28,13 +28,44 @@ const cached_flags = new Map<string, boolean>();
 const cached_bindings = new Map<string, unknown>();
 const cached_unconfirmed = new Map<string, boolean>();
 const foreign_keys = new Set<string>();
+const seen_copies = new Map<string, number>();
+const earlier_keys: CryptoKey[] = [];
 
 vi.mock("./memory_key_store", () => ({
   get_derived_encryption_key: () => new Uint8Array(MASTER),
 }));
 
 vi.mock("./legacy_keks", () => ({
-  decrypt_with_legacy_derived_keys: async () => null,
+  decrypt_with_legacy_derived_keys: async (
+    derive: (base: CryptoKey) => Promise<CryptoKey>,
+    ciphertext: BufferSource,
+    iv: BufferSource,
+    additional_data?: BufferSource,
+  ) => {
+    for (const base of earlier_keys) {
+      const opened = await crypto.subtle
+        .decrypt(
+          additional_data
+            ? { name: "AES-GCM", iv, additionalData: additional_data }
+            : { name: "AES-GCM", iv },
+          await derive(base),
+          ciphertext,
+        )
+        .catch(() => null);
+
+      if (opened) return opened;
+    }
+
+    return null;
+  },
+}));
+
+vi.mock("./ratchet_sync_counter", () => ({
+  read_sync_counter: async (prefix: string, key: string) =>
+    seen_copies.get(prefix + key) ?? 0,
+  raise_sync_counter: async (prefix: string, key: string, value: number) => {
+    seen_copies.set(prefix + key, value);
+  },
 }));
 
 vi.mock("./ratchet_plaintext_cache", () => ({
@@ -157,6 +188,8 @@ describe("escrow entries are bound to their message", () => {
     cached_bindings.clear();
     cached_unconfirmed.clear();
     foreign_keys.clear();
+    seen_copies.clear();
+    earlier_keys.length = 0;
     clear_escrow_miss_cache();
     clear_ratchet_verification_status();
   });
@@ -296,6 +329,54 @@ describe("escrow entries are bound to their message", () => {
     });
     expect(cached_flags.get(KEY)).toBe(true);
     expect(cached_bindings.get(KEY)).toEqual(MALLORY);
+  });
+
+  it("skips the older copy once a bound one was seen", async () => {
+    await upload_to_escrow(KEY, "hello", ALICE);
+    serve_posted();
+    expect(await fetch_from_escrow(KEY, ALICE)).toMatchObject({
+      plaintext: "hello",
+      verified: true,
+    });
+
+    served.set(KEY, await seal(KEY, "older body", escrow_aad_v2(KEY)));
+    served.delete(bound_escrow_key(KEY));
+    clear_escrow_miss_cache();
+
+    expect(await fetch_from_escrow(KEY, ALICE)).toBeNull();
+  });
+
+  it("remembers bound copies found during a full sync", async () => {
+    await upload_to_escrow(KEY, "hello", ALICE);
+    serve_posted();
+    seen_copies.clear();
+    await sync_escrow_to_cache();
+    served.delete(bound_escrow_key(KEY));
+    clear_escrow_miss_cache();
+
+    expect(await fetch_from_escrow(KEY, ALICE)).toBeNull();
+  });
+
+  it("opens a seen copy sealed before the storage key changed", async () => {
+    await upload_to_escrow(KEY, "hello", ALICE);
+    serve_posted();
+    earlier_keys.push(
+      await crypto.subtle.importKey("raw", new Uint8Array(MASTER), "HKDF", false, [
+        "deriveKey",
+      ]),
+    );
+    MASTER.reverse();
+
+    try {
+      expect(await fetch_from_escrow(KEY, ALICE)).toEqual({
+        plaintext: "hello",
+        verified: false,
+        unconfirmed_sender: false,
+      });
+      expect(await fetch_from_escrow(KEY, MALLORY)).toBeNull();
+    } finally {
+      MASTER.reverse();
+    }
   });
 
   it("never verifies from a v2-only entry", async () => {

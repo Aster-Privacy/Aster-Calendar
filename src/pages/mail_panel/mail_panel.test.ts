@@ -111,6 +111,31 @@ describe("mail panel account binding", () => {
 });
 
 describe("mail_panel_bridge", () => {
+  it("accepts only the Mail origin that matches the calendar host", () => {
+    for (const [host, allowed, refused] of [
+      [
+        "calendar.aster.me",
+        "https://mail.aster.me",
+        "https://app.astermail.org",
+      ],
+      [
+        "calendar.astermail.org",
+        "https://app.astermail.org",
+        "https://mail.aster.me",
+      ],
+    ]) {
+      expect(is_allowed_host_origin(allowed, false, host), host).toBe(true);
+      for (const origin of [
+        refused,
+        "https://app.aster.me",
+        `${allowed}.evil`,
+        allowed.replace("https:", "http:"),
+      ]) {
+        expect(is_allowed_host_origin(origin, false, host), origin).toBe(false);
+      }
+    }
+  });
+
   it("accepts only the Mail origin in production", () => {
     expect(is_allowed_host_origin("https://app.astermail.org", false)).toBe(
       true,

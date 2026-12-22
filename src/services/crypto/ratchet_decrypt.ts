@@ -18,6 +18,8 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { hexToBytes } from "@noble/hashes/utils.js";
+
 import { address_receiver_key_sets } from "./address_identity_entry";
 import { is_own_address_identity_key } from "./address_sender_identity";
 import { base64_to_array } from "./base64";
@@ -52,7 +54,9 @@ import { detect_identity_pin_drift } from "./ratchet_prekey_bundle";
 import {
   has_peer_advertised_pq,
   lookup_owner_key_pin,
+  owner_key_fingerprint,
 } from "./ratchet_identity_pin";
+import { select_published_signing_key } from "./published_signing_key";
 import { is_identity_bound_by_current_bundle } from "./ratchet_encrypt";
 import {
   clear_unauthenticated_plaintext,
@@ -89,6 +93,7 @@ import { adopt_refreshed_vault, fetch_refreshed_vault } from "./vault_refresh";
 import { recover_ratchet_keys_from_history } from "./vault_key_recovery";
 import { is_authenticated_ratchet_enforced } from "./crypto_enforcement_policy";
 import {
+  AccountBindingRefusedError,
   authenticate_sender_identity,
   check_sender_identity_continuity,
   is_sender_identity_published,
@@ -97,13 +102,24 @@ import {
   SenderIdentityUnverifiedError,
 } from "./sender_identity_authentication";
 import {
+  remember_session_owner,
+  session_belongs_to_sender,
+} from "./session_owner";
+import {
   compute_signed_prekey_id,
-  perform_x3dh_receiver,
+  type HandshakeBinding,
+  ML_KEM_768_EK_LEN,
+  receive_handshake,
+  X3DH_VERSION_ACCOUNT_BOUND,
   X3DH_VERSION_ONE_TIME_BOUND,
 } from "./x3dh";
 
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
 import { ignore_error } from "@/lib/ignore_error";
+import {
+  extract_username_from_email,
+  get_recipient_public_key,
+} from "@/services/api/keys";
 import { is_own_address } from "@/services/calendar/own_addresses";
 import { same_address_ignoring_dots } from "@/utils/address_dots";
 
@@ -219,6 +235,7 @@ interface RatchetSessionPlaintext {
   plaintext: string;
   sender_identity_key: string | null;
   archived: boolean;
+  unconfirmed_owner?: boolean;
 }
 
 function is_own_sender_address(
@@ -257,10 +274,12 @@ async function sender_continuity(
 
 async function session_sender_identity_key(
   conversation_id: string,
+  envelope_identity_key: string,
 ): Promise<string | null> {
   const ratchet = await load_ratchet_state(conversation_id).catch(() => null);
+  const identity_key = ratchet?.get_remote_identity_key() ?? null;
 
-  return ratchet?.get_remote_identity_key() ?? null;
+  return identity_key === envelope_identity_key ? identity_key : null;
 }
 
 async function bind_session_sender_identity_key(
@@ -283,6 +302,7 @@ async function settle_cached_plaintext(
   sender_email: string,
   vault: EncryptedVault,
   binding: PlaintextBinding,
+  envelope_identity_key: string,
 ): Promise<RatchetDecryptAttempt> {
   const plaintext = await prefer_escrowed_plaintext(
     cached,
@@ -298,7 +318,10 @@ async function settle_cached_plaintext(
   ) {
     const judged_key =
       (await get_cached_ratchet_sender_key(dedupe_key, binding)) ??
-      (await session_sender_identity_key(binding.conversation_id));
+      (await session_sender_identity_key(
+        binding.conversation_id,
+        envelope_identity_key,
+      ));
     const continuity = judged_key
       ? await sender_continuity(
           our_email,
@@ -352,6 +375,7 @@ async function attempt_ratchet_decrypt(
         sender_email,
         vault,
         binding,
+        envelope.sender_identity_key,
       );
     }
   }
@@ -369,6 +393,7 @@ async function attempt_ratchet_decrypt(
           sender_email,
           vault,
           binding,
+          envelope.sender_identity_key,
         );
       }
     }
@@ -420,6 +445,14 @@ async function attempt_ratchet_decrypt(
         await bind_session_sender_identity_key(conversation_id, identity_key);
       }
 
+      if (
+        bound_identity_key &&
+        decrypted.unconfirmed_owner === undefined &&
+        continuity === "known"
+      ) {
+        await remember_session_owner(conversation_id, sender_email);
+      }
+
       void detect_identity_pin_drift(sender_email.toLowerCase(), identity_key);
 
       if (continuity === "changed") {
@@ -440,7 +473,7 @@ async function attempt_ratchet_decrypt(
       const from_escrow = lane_plaintext && !unauthenticated;
       const unconfirmed_sender = from_escrow
         ? is_unconfirmed_sender_plaintext(plaintext)
-        : continuity === "changed";
+        : continuity === "changed" || decrypted.unconfirmed_owner === true;
 
       if (unconfirmed_sender) {
         mark_unconfirmed_sender_plaintext(
@@ -483,7 +516,7 @@ async function attempt_ratchet_decrypt(
           false,
           binding,
           unconfirmed_sender,
-          identity_key,
+          decrypted.unconfirmed_owner ? undefined : identity_key,
         );
         void upload_to_escrow(
           dedupe_key,
@@ -664,12 +697,19 @@ function receiver_key_sets(
   return sets;
 }
 
+function names_one_time_prekeys(data: RatchetRecipientData): boolean {
+  return (
+    data.x3dh_v === X3DH_VERSION_ONE_TIME_BOUND ||
+    data.x3dh_v === X3DH_VERSION_ACCOUNT_BOUND
+  );
+}
+
 async function order_key_sets_for_signed_prekey(
   key_sets: RatchetKeySet[],
   data: RatchetRecipientData,
 ): Promise<RatchetKeySet[]> {
   if (
-    data.x3dh_v !== X3DH_VERSION_ONE_TIME_BOUND ||
+    !names_one_time_prekeys(data) ||
     typeof data.spk_id !== "string" ||
     key_sets.length < 2
   ) {
@@ -701,12 +741,7 @@ async function order_key_sets_for_signed_prekey(
 async function discard_used_one_time_prekey(
   data: RatchetRecipientData,
 ): Promise<void> {
-  if (
-    data.x3dh_v !== X3DH_VERSION_ONE_TIME_BOUND ||
-    data.opk_id === undefined
-  ) {
-    return;
-  }
+  if (!names_one_time_prekeys(data) || data.opk_id === undefined) return;
 
   try {
     const { delete_ec_one_time_secret } = await import("./ec_prekey_store");
@@ -816,6 +851,7 @@ async function try_recovery_lane(
         header: data.header,
         ciphertext: data.ciphertext,
         nonce: data.nonce,
+        kc: data.kc,
       },
       message_key,
     );
@@ -861,12 +897,91 @@ async function open_recovery_lane_message_key(
   return null;
 }
 
+type AccountFingerprints = Pick<
+  HandshakeBinding,
+  "initiator_fingerprint" | "responder_fingerprint"
+>;
+
+function fingerprint_from_hex(value: unknown): Uint8Array | null {
+  return typeof value === "string" &&
+    /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(value)
+    ? hexToBytes(value)
+    : null;
+}
+
+async function published_owner_fingerprint(
+  peer: string,
+): Promise<string | null> {
+  const username = extract_username_from_email(peer);
+  const published = username
+    ? (await get_recipient_public_key(username, peer)).data?.public_key
+    : null;
+
+  return published ? owner_key_fingerprint(published) : null;
+}
+
+async function is_sender_owner_fingerprint(
+  peer: string,
+  fingerprint: string,
+): Promise<boolean> {
+  const pinned = await lookup_owner_key_pin(peer);
+
+  if (pinned === "unreadable") return false;
+
+  return (pinned ?? (await published_owner_fingerprint(peer))) === fingerprint;
+}
+
+async function sender_account_fingerprints(
+  data: RatchetRecipientData,
+  sender_email: string,
+  vault: EncryptedVault,
+): Promise<AccountFingerprints | null> {
+  if ((data.x3dh_v ?? 0) < X3DH_VERSION_ACCOUNT_BOUND) return null;
+
+  const peer = sender_email.trim().toLowerCase();
+  const initiator_fingerprint = fingerprint_from_hex(data.ifp);
+
+  if (
+    !initiator_fingerprint ||
+    !data.ifp ||
+    !(await is_sender_owner_fingerprint(peer, data.ifp))
+  ) {
+    throw new AccountBindingRefusedError(peer);
+  }
+
+  const own_key =
+    (await select_published_signing_key(vault)) ?? vault.identity_key;
+
+  return {
+    initiator_fingerprint,
+    responder_fingerprint: hexToBytes(await owner_key_fingerprint(own_key)),
+  };
+}
+
+function handshake_binding(
+  accounts: AccountFingerprints | null,
+  keys: RatchetKeySet,
+): HandshakeBinding | null {
+  if (!accounts) return null;
+
+  const pq_identity = keys.ratchet_pq_identity_public
+    ? base64_to_array(keys.ratchet_pq_identity_public)
+    : null;
+
+  return {
+    ...accounts,
+    responder_pq_identity:
+      pq_identity?.length === ML_KEM_768_EK_LEN ? pq_identity : null,
+  };
+}
+
 async function init_receiver_from_bootstrap(
   data: RatchetRecipientData,
   sender_identity_key: string,
   keys: RatchetKeySet,
   conversation_id: string,
   sender_email: string,
+  accounts: AccountFingerprints | null,
 ): Promise<DoubleRatchet | null> {
   if (
     !keys.ratchet_identity_key ||
@@ -905,7 +1020,7 @@ async function init_receiver_from_bootstrap(
     }
   }
 
-  const shared_secret = await perform_x3dh_receiver(
+  const { shared_secret, session_binding } = await receive_handshake(
     receiver_identity_jwk,
     receiver_signed_prekey_jwk,
     sender_identity_raw,
@@ -917,6 +1032,7 @@ async function init_receiver_from_bootstrap(
     ),
     data.x3dh_v,
     data.opk_id,
+    handshake_binding(accounts, keys),
   );
 
   const own_keypair = await jwk_to_ratchet_keypair(
@@ -929,6 +1045,7 @@ async function init_receiver_from_bootstrap(
     own_keypair,
     conversation_id,
     sender_identity_key,
+    session_binding,
   );
 
   shared_secret.fill(0);
@@ -1047,6 +1164,7 @@ async function decrypt_ratchet_for_recipient(
     header: data.header,
     ciphertext: data.ciphertext,
     nonce: data.nonce,
+    kc: data.kc,
   };
 
   const loaded_ratchet = await load_ratchet_state(conversation_id);
@@ -1126,6 +1244,12 @@ async function decrypt_ratchet_for_recipient(
       throw new SenderIdentityUnverifiedError(sender_email, identity_status);
     }
 
+    const accounts = await sender_account_fingerprints(
+      data,
+      sender_email,
+      vault,
+    );
+
     for (const keys of await order_key_sets_for_signed_prekey(
       key_sets,
       data,
@@ -1139,6 +1263,7 @@ async function decrypt_ratchet_for_recipient(
           keys,
           conversation_id,
           sender_email,
+          accounts,
         );
       } catch (err) {
         last_error = err;
@@ -1202,6 +1327,7 @@ async function decrypt_ratchet_for_recipient(
               keys,
               conversation_id,
               sender_email,
+              accounts,
             );
           } catch {
             continue;
@@ -1240,6 +1366,7 @@ async function decrypt_ratchet_for_recipient(
             keys,
             conversation_id,
             sender_email,
+            accounts,
           );
         } catch {
           continue;
@@ -1285,6 +1412,10 @@ async function decrypt_ratchet_for_recipient(
           plaintext: peer_session.plaintext,
           sender_identity_key: peer_session.peer_identity_key,
           archived: false,
+          unconfirmed_owner: !(await session_belongs_to_sender(
+            peer_session.conversation_id,
+            sender_email,
+          )),
         };
       }
     }
