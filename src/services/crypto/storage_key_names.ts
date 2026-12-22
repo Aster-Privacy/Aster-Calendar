@@ -49,6 +49,8 @@ export const RATCHET_STATE_PREFIX = "ratchet_state_";
 export const RATCHET_PLAINTEXT_PREFIX = "ratchet_plaintext_";
 export const RATCHET_SYNC_FLOOR_PREFIX = "ratchet_sync_floor_";
 export const RATCHET_SYNC_SEALED_PREFIX = "ratchet_sync_sealed_";
+export const SESSION_OWNER_PREFIX = "ratchet_session_owner_";
+export const ESCROW_COPY_PREFIX = "ratchet_escrow_copy_";
 export const CALENDAR_VISIBILITY_PREFIX = "calendar_visibility_";
 
 const SCOPED_PREFIXES: readonly string[] = [
@@ -62,6 +64,8 @@ const SCOPED_PREFIXES: readonly string[] = [
   RATCHET_PLAINTEXT_PREFIX,
   RATCHET_SYNC_FLOOR_PREFIX,
   RATCHET_SYNC_SEALED_PREFIX,
+  ESCROW_COPY_PREFIX,
+  SESSION_OWNER_PREFIX,
   CALENDAR_VISIBILITY_PREFIX,
 ];
 
