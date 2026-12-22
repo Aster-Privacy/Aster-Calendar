@@ -101,7 +101,7 @@ export function open_guard_seal(
 
   try {
     x_shared = x25519.getSharedSecret(x25519_sk, eph);
-    kem_shared = ml_kem768.decapsulate(mlkem_ct, mlkem_sk);
+    kem_shared = ml_kem768.decapsulate(mlkem_ct, mlkem_sk) as Uint8Array;
     key = guard_seal_key(x_shared, kem_shared, eph, mlkem_ct, aad);
 
     return gcm(key, nonce, aad).decrypt(ct);

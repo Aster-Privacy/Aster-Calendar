@@ -45,7 +45,7 @@
     "@noble/ciphers": "^1.2.0",
     "@noble/curves": "^1.7.0",
     "@noble/hashes": "^2.5.1",
-    "@noble/post-quantum": "^0.7.1",
+    "@noble/post-quantum": "^0.8.0",
     "@radix-ui/react-alert-dialog": "^1.2.3",
     "@radix-ui/react-context-menu": "^2.4.3",
     "@radix-ui/react-dropdown-menu": "^2.2.3",
