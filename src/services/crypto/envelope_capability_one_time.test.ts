@@ -28,7 +28,11 @@ import {
   type EnvelopeCapabilityDeps,
   type EnvelopeCapabilityResult,
 } from "./envelope_capability";
-import { X3DH_READ_VERSION_MAX, X3DH_VERSION_MAX } from "./x3dh";
+import {
+  X3DH_READ_VERSION_MAX,
+  X3DH_VERSION_MAX,
+  X3DH_VERSION_ONE_TIME_BOUND,
+} from "./x3dh";
 
 function make_deps(
   one_time_prekeys_readable?: () => Promise<boolean>,
@@ -74,10 +78,13 @@ function make_deps(
 }
 
 describe("reported handshake version", () => {
-  it("keeps the read ceiling one above the write ceiling", () => {
+  it("reports no more than the versions it can read", () => {
     expect(ENVELOPE_CAPABILITY_X3DH_MAX_VERSION).toBe(X3DH_VERSION_MAX);
     expect(ENVELOPE_CAPABILITY_X3DH_ONE_TIME_VERSION).toBe(
-      X3DH_READ_VERSION_MAX,
+      X3DH_VERSION_ONE_TIME_BOUND,
+    );
+    expect(X3DH_READ_VERSION_MAX).toBeGreaterThan(
+      ENVELOPE_CAPABILITY_X3DH_ONE_TIME_VERSION,
     );
   });
 

@@ -95,6 +95,13 @@ export class SenderIdentityUnverifiedError extends Error {
   }
 }
 
+export class AccountBindingRefusedError extends SenderIdentityUnverifiedError {
+  constructor(sender_email: string) {
+    super(sender_email, "mismatch");
+    this.name = "AccountBindingRefusedError";
+  }
+}
+
 async function current_account_uid(): Promise<string | null> {
   try {
     const { get_current_account_id } =

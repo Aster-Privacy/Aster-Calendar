@@ -24,11 +24,14 @@ import type {
   SkippedMessageKey,
 } from "./double_ratchet";
 
+import { canonical_base64_to_array } from "./base64";
+
 import { sha256 } from "@noble/hashes/sha256";
 import { bytesToHex } from "@noble/hashes/utils";
 
 const MAX_MERGED_SKIPPED_KEYS = 2000;
 const MAX_RETIRED_SEND_CATCH_UP = 1000;
+const SESSION_BINDING_LEN = 32;
 
 function skipped_key_id(key: SkippedMessageKey): string {
   return `${key.dh_public}:${key.message_number}`;
@@ -106,6 +109,44 @@ function created_at_or_zero(state: RatchetState): number {
     : 0;
 }
 
+function is_session_binding(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    canonical_base64_to_array(value)?.length === SESSION_BINDING_LEN
+  );
+}
+
+function carried_session_binding(
+  winner: RatchetState,
+  local: RatchetState,
+  remote: RatchetState,
+): string | undefined {
+  if (winner.session_binding) return winner.session_binding;
+
+  const created = created_at_or_zero(winner);
+
+  if (created === 0) return undefined;
+
+  return [local, remote].find(
+    (other) =>
+      other !== winner &&
+      is_session_binding(other.session_binding) &&
+      created_at_or_zero(other) === created,
+  )?.session_binding;
+}
+
+function same_session_binding(
+  local: RatchetState,
+  remote: RatchetState,
+): string | undefined {
+  if (local.session_binding) return local.session_binding;
+
+  return is_session_binding(remote.session_binding) &&
+    created_at_or_zero(remote) === created_at_or_zero(local)
+    ? remote.session_binding
+    : undefined;
+}
+
 function pick_winner(
   local: RatchetState,
   remote: RatchetState,
@@ -171,6 +212,11 @@ export function merge_ratchet_states(
           local.state.remote_identity_key ||
           remote.state.remote_identity_key,
         header_bound,
+        session_binding: carried_session_binding(
+          winner,
+          local.state,
+          remote.state,
+        ),
         skipped_message_keys: keep_local_skipped
           ? merge_skipped_keys(local_skipped, [])
           : merged_skipped,
@@ -216,6 +262,7 @@ export function merge_ratchet_states(
         local.state.remote_identity_key || remote.state.remote_identity_key,
       header_bound:
         local.state.header_bound || remote.state.header_bound || undefined,
+      session_binding: same_session_binding(local.state, remote.state),
       skipped_message_keys,
       dirty_since_sync: true,
       updated_at: Math.max(local.state.updated_at, remote.state.updated_at),
