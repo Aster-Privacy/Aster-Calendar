@@ -21,7 +21,7 @@
 
 import type { EncryptedVault } from "./key_manager";
 
-import { sha256 } from "@noble/hashes/sha256";
+import { sha256 } from "@noble/hashes/sha2.js";
 
 import { base64_to_array } from "./base64";
 import { array_to_base64 } from "./key_manager_core";

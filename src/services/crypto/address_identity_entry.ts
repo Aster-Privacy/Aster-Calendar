@@ -21,8 +21,8 @@
 import type { EncryptedVault } from "./key_manager";
 
 import { p256 } from "@noble/curves/nist";
-import { hkdf } from "@noble/hashes/hkdf";
-import { sha256 } from "@noble/hashes/sha256";
+import { hkdf } from "@noble/hashes/hkdf.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
 
 import {
@@ -146,7 +146,7 @@ function derive_pq_identity(
       ADDRESS_PQ_IDENTITY_SALT,
       new TextEncoder().encode(form),
       PQ_SEED_LEN,
-    );
+    ) as Uint8Array;
 
     const keys = ml_kem768.keygen(seed);
 

@@ -18,7 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { sha256 } from "@noble/hashes/sha256";
+import { sha256 } from "@noble/hashes/sha2.js";
 
 import { base64url_decode } from "./device_envelope";
 
@@ -58,7 +58,9 @@ export function device_key_fingerprint(
   hasher.update(length_prefixed(mlkem_pk));
   hasher.update(length_prefixed(x25519_pk));
 
-  const hex = Array.from(hasher.digest().subarray(0, FINGERPRINT_BYTES))
+  const hex = Array.from(
+    (hasher.digest() as Uint8Array).subarray(0, FINGERPRINT_BYTES),
+  )
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("")
     .toUpperCase();

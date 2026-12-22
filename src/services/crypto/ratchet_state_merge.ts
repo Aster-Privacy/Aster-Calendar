@@ -26,8 +26,8 @@ import type {
 
 import { canonical_base64_to_array } from "./base64";
 
-import { sha256 } from "@noble/hashes/sha256";
-import { bytesToHex } from "@noble/hashes/utils";
+import { sha256 } from "@noble/hashes/sha2.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 
 const MAX_MERGED_SKIPPED_KEYS = 2000;
 const MAX_RETIRED_SEND_CATCH_UP = 1000;

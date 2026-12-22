@@ -22,8 +22,8 @@ import type { EncryptedVault } from "./key_manager";
 
 import { p256 } from "@noble/curves/nist";
 import { mapHashToField } from "@noble/curves/abstract/modular";
-import { hkdf } from "@noble/hashes/hkdf";
-import { sha256 } from "@noble/hashes/sha256";
+import { hkdf } from "@noble/hashes/hkdf.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 
 import { array_to_base64 } from "./base64";
 
@@ -113,7 +113,7 @@ export function derive_address_key(
       salt,
       new TextEncoder().encode(normalized),
       SCALAR_SEED_LEN,
-    );
+    ) as Uint8Array;
     scalar = mapHashToField(seed, p256.CURVE.n);
 
     const point = p256.getPublicKey(scalar, false);
