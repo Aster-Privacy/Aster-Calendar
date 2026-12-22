@@ -440,7 +440,7 @@ export const pt_br = {
     archive_emails_from_sender: "Arquivar e-mails do remetente",
     delete_emails_from_sender: "Excluir e-mails do remetente",
     move_emails_from_sender: "Mover e-mails do remetente",
-    compose_new_email: "Escrever novo e-mail",
+    compose_new_email: "Redigir novo e-mail",
     refresh_inbox: "Atualizar caixa de entrada",
     inbox_refreshed: "Caixa de entrada atualizada",
     upgrade_plan: "Atualizar plano",
@@ -1694,7 +1694,7 @@ export const pt_br = {
     verify_setup: "Verificar configuração",
     share_aster_mail_label: "Compartilhar Aster Mail",
     more_actions: "Mais ações",
-    compose_email_label: "Escrever e-mail",
+    compose_email_label: "Redigir e-mail",
     open_menu_label: "Abrir menu",
     edit_contact: "Editar contato",
     new_contact: "Novo contato",
@@ -2847,14 +2847,14 @@ export const pt_br = {
       "Armazenar anexos no armazenamento IPFS privado da Aster",
     storage_format_title: "Formato de armazenamento",
     storage_format_description:
-      "Escolha onde seus arquivos cifrados e conteúdo estático são armazenados.",
+      "Escolha onde seus arquivos criptografados e conteúdo estático são armazenados.",
     storage_format_aster_server: "Servidor Aster",
     storage_format_decentralized_ipfs: "IPFS privado",
     storage_format_ipfs_confirm_title: "Mudar para armazenamento IPFS",
     storage_format_ipfs_confirm_description:
       "Tem certeza de que deseja mudar para IPFS com criptografia de ponta a ponta?",
     storage_format_ipfs_hint:
-      "O IPFS privado armazena seus arquivos cifrados pelo hash do conteúdo nos próprios servidores da Aster. Ele não está conectado à rede IPFS pública, e só suas chaves podem decifrar seus arquivos.",
+      "O IPFS privado armazena seus arquivos criptografados pelo hash do conteúdo nos próprios servidores da Aster. Ele não está conectado à rede IPFS pública, e só suas chaves podem descriptografar seus arquivos.",
     forward_secrecy: "Sigilo direto",
     forward_secrecy_disable_title: "Desativar o sigilo direto?",
     forward_secrecy_disable_message:
@@ -3256,7 +3256,7 @@ export const pt_br = {
     prefer_plain_text_label: "Preferir texto simples",
     prefer_plain_text_description:
       "Quando o remetente inclui uma versão em texto simples, ela é aberta no lugar da versão HTML. E-mails sem essa versão são exibidos normalmente.",
-    plain_text_compose_label: "Escrever em texto simples",
+    plain_text_compose_label: "Redigir em texto simples",
     plain_text_compose_description:
       "Novas mensagens, respostas e encaminhamentos começam em texto simples. Você ainda pode mudar cada mensagem pela barra de ferramentas.",
     images_section_title: "Imagens",
@@ -3364,7 +3364,7 @@ export const pt_br = {
     lock_mode_on_leave: "Bloquear ao sair",
     auto_save_recipients: "Salvar destinatários recentes automaticamente",
     auto_save_recipients_description:
-      "Lembrar automaticamente dos endereços de e-mail para os quais você envia para compor mais rápido",
+      "Lembrar automaticamente dos endereços de e-mail para os quais você envia para redigir mais rápido",
     auto_save_recipients_to_contacts:
       "Salvar destinatários recentes nos contatos automaticamente",
     auto_save_recipients_to_contacts_description:
@@ -8269,7 +8269,7 @@ export const pt_br = {
     ghost_aliases_description:
       "Aliases descartáveis criados pelo Modo Ghost. Seu endereço real permanece oculto.",
     ghost_aliases_send_explanation:
-      "Crie um endereço de envio temporário em Escrever para manter seu endereço principal privado.",
+      "Crie um endereço de envio temporário em Redigir para manter seu endereço principal privado.",
     ghost_aliases_receive_explanation:
       "Respostas e conversas contínuas são permitidas. Para e-mails somente de entrada, use aliases comuns.",
     ghost_aliases_policy_explanation:
@@ -9157,10 +9157,10 @@ export const pt_br = {
     cancel_sending: "Cancelar envio de e-mail",
     send_immediately: "Enviar e-mail imediatamente",
     new_message: "Nova mensagem",
-    expand_compose: "Expandir janela de redação",
-    minimize_compose: "Minimizar janela de redação",
-    resize_compose: "Redimensionar janela de redação",
-    close_compose: "Fechar janela de redação",
+    expand_compose: "Expandir janela de composição",
+    minimize_compose: "Minimizar janela de composição",
+    resize_compose: "Redimensionar janela de composição",
+    close_compose: "Fechar janela de composição",
     enter_fullscreen: "Entrar em tela cheia",
     exit_fullscreen: "Sair da tela cheia",
     draft: "Rascunho",
@@ -12779,7 +12779,7 @@ export const pt_br = {
     ie_help_step_3:
       "If the download is a .zip file, open it first, then choose the .ics file inside.",
     ie_export_desc:
-      "Download your events as a standard .ics file that other calendar apps can open.",
+      "Baixe seus eventos como um arquivo .ics padrão que outros aplicativos de calendário conseguem abrir.",
     ie_export_scope: "Calendars to export",
     ie_export_note:
       "Aster creates the file on this device. Once you save it, the file isn't encrypted, so store it somewhere you trust.",
@@ -12938,7 +12938,7 @@ export const pt_br = {
     checkup: "Verificação",
     children: "Crianças",
     code: "Código",
-    composing_and_replies: "Redação e respostas",
+    composing_and_replies: "Composição e respostas",
     configuration: "Configuração",
     confirmations: "Confirmações",
     connect_apple_mail: "Conectar o Apple Mail",
