@@ -22,6 +22,8 @@ import type {} from "@/lib/i18n/types";
 
 import { api_client } from "../client";
 
+import { account_field_reader } from "@/services/crypto/account_row_field";
+
 import { reencrypt_alias_local_part } from "./crud";
 import {
   compute_routing_hash,
@@ -105,8 +107,17 @@ export async function reencrypt_all_aliases(): Promise<void> {
         const display = await decrypt_alias_field(
           alias.encrypted_display_name,
           alias.display_name_nonce,
+          {
+            id: alias.id,
+            field: "display_name",
+            read: account_field_reader(),
+          },
         );
-        const { encrypted, nonce } = await encrypt_alias_field(display);
+        const { encrypted, nonce } = await encrypt_alias_field(
+          display,
+          alias.id,
+          "display_name",
+        );
 
         await api_client.patch(`/addresses/v1/aliases/${alias.id}`, {
           encrypted_display_name: encrypted,

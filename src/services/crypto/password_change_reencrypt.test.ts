@@ -50,6 +50,8 @@ vi.mock("./memory_key_store", () => ({
   derive_encryption_key_from_passphrase: async (passphrase: Uint8Array) =>
     key_material(new TextDecoder().decode(passphrase)),
   get_or_create_derived_encryption_crypto_key: async () => session_crypto_key,
+  get_vault_owner_id: () => "owner-1",
+  get_vault_account_epoch: () => 1,
 }));
 
 vi.mock("../api/aliases", () => ({
@@ -116,16 +118,27 @@ async function key_for(passphrase: string): Promise<CryptoKey> {
 async function seal(
   passphrase: string,
   plaintext: string,
+  context = "",
+  prefix = "",
 ): Promise<{ encrypted: string; nonce: string }> {
   const nonce = crypto.getRandomValues(new Uint8Array(12));
   const ciphertext = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv: nonce },
+    {
+      name: "AES-GCM",
+      iv: nonce,
+      additionalData: new TextEncoder().encode(context),
+    },
     await key_for(passphrase),
     new TextEncoder().encode(plaintext),
   );
 
   return {
-    encrypted: to_base64(new Uint8Array(ciphertext)),
+    encrypted: to_base64(
+      new Uint8Array([
+        ...new TextEncoder().encode(prefix),
+        ...new Uint8Array(ciphertext),
+      ]),
+    ),
     nonce: to_base64(nonce),
   };
 }
@@ -134,9 +147,14 @@ async function open(
   passphrase: string,
   encrypted: string,
   nonce: string,
+  context = "",
 ): Promise<string> {
   const plaintext = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: Buffer.from(nonce, "base64") },
+    {
+      name: "AES-GCM",
+      iv: Buffer.from(nonce, "base64"),
+      additionalData: new TextEncoder().encode(context),
+    },
     await key_for(passphrase),
     Buffer.from(encrypted, "base64"),
   );
@@ -506,6 +524,72 @@ describe("re_encrypt_user_data", () => {
         ),
       ).first_name,
     ).toBe("Ada");
+  });
+
+  it("carries bound and resealed fields over to the new password", async () => {
+    const local_context =
+      "aster-field-v2|kind=alias|field=local_part|record=owner-1/alias-1";
+    const contact_context =
+      "aster-field-v2|kind=contact|field=data|record=owner-1/contact-1";
+    const local_part = await seal(OLD_PASSPHRASE, "personal", local_context);
+    const display_name = await seal(
+      OLD_PASSPHRASE,
+      "Ada",
+      "aster-resealed-field-v2:ASTERR02",
+      "ASTERR02",
+    );
+    const contact = await seal(OLD_PASSPHRASE, "{}", contact_context);
+
+    session_crypto_key = await key_for(OLD_PASSPHRASE);
+    mock_list_aliases.mockResolvedValue(
+      await alias_sealed_with(OLD_PASSPHRASE, {
+        encrypted_local_part: local_part.encrypted,
+        local_part_nonce: local_part.nonce,
+        encrypted_display_name: display_name.encrypted,
+        display_name_nonce: display_name.nonce,
+      }),
+    );
+    mock_list_contacts.mockResolvedValue({
+      data: {
+        items: [
+          {
+            id: "contact-1",
+            encrypted_data: contact.encrypted,
+            data_nonce: contact.nonce,
+          },
+        ],
+        has_more: false,
+      },
+      error: undefined,
+    });
+
+    const result = await re_encrypt_user_data(OLD_PASSPHRASE, NEW_PASSPHRASE);
+    const [alias] = result.re_encrypted_aliases;
+    const [saved] = result.re_encrypted_contacts;
+
+    expect(
+      await open(
+        NEW_PASSPHRASE,
+        alias.encrypted_local_part,
+        alias.local_part_nonce,
+        local_context,
+      ),
+    ).toBe("personal");
+    expect(
+      await open(
+        NEW_PASSPHRASE,
+        alias.encrypted_display_name!,
+        alias.display_name_nonce!,
+      ),
+    ).toBe("Ada");
+    expect(
+      await open(
+        NEW_PASSPHRASE,
+        saved.encrypted_data,
+        saved.data_nonce,
+        contact_context,
+      ),
+    ).toBe("{}");
   });
 
   it("uses the same candidate keys for custom domain addresses", async () => {

@@ -25,6 +25,12 @@ import type {} from "@/services/api/blocked_senders";
 import type {} from "@/services/api/allowed_senders";
 import { array_to_base64, base64_to_array } from "../base64";
 import {
+  account_row_aad,
+  open_account_record,
+  seal_account_record,
+} from "../account_row_field";
+import { open_resealed_or_legacy } from "../resealed_field";
+import {
   type ReEncryptedAlias,
   type ReEncryptedContact,
   type ReEncryptedPin,
@@ -53,6 +59,7 @@ import { ignore_error } from "@/lib/ignore_error";
 export async function re_encrypt_aliases_contacts(
   old_raw: Uint8Array,
   new_raw: Uint8Array,
+  owner_id: string | null | undefined,
 ): Promise<void> {
   const [old_aes, new_aes, new_alias_hmac, new_contacts_hmac] =
     await Promise.all([
@@ -76,19 +83,15 @@ export async function re_encrypt_aliases_contacts(
       try {
         const lp_ct = base64_to_array(alias.encrypted_local_part);
         const lp_iv = base64_to_array(alias.local_part_nonce);
-        const lp_pt = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: lp_iv },
-          old_aes,
+        const opened = await open_account_record(
+          [old_aes],
           lp_ct,
+          lp_iv,
+          account_row_aad(owner_id, alias.id, "local_part"),
         );
-        const local_part = new TextDecoder().decode(lp_pt);
-
-        const new_lp_iv = crypto.getRandomValues(new Uint8Array(12));
-        const new_lp_ct = await crypto.subtle.encrypt(
-          { name: "AES-GCM", iv: new_lp_iv },
-          new_aes,
-          lp_pt,
-        );
+        const local_part = new TextDecoder().decode(opened.plaintext);
+        const { ciphertext: new_lp_ct, nonce: new_lp_iv } =
+          await seal_account_record(new_aes, opened);
 
         const full_address = `${local_part.toLowerCase().replace(/\./g, "")}@${alias.domain}`;
         const addr_sig = await crypto.subtle.sign(
@@ -105,15 +108,20 @@ export async function re_encrypt_aliases_contacts(
         };
 
         if (alias.encrypted_display_name && alias.display_name_nonce) {
-          const { encrypted, nonce } = await re_encrypt_field(
-            alias.encrypted_display_name,
-            alias.display_name_nonce,
-            old_aes,
+          const { ciphertext, nonce } = await seal_account_record(
             new_aes,
+            await open_account_record(
+              [old_aes],
+              base64_to_array(alias.encrypted_display_name),
+              base64_to_array(alias.display_name_nonce),
+              account_row_aad(owner_id, alias.id, "display_name"),
+            ),
           );
 
-          entry.encrypted_display_name = encrypted;
-          entry.display_name_nonce = nonce;
+          entry.encrypted_display_name = array_to_base64(
+            new Uint8Array(ciphertext),
+          );
+          entry.display_name_nonce = array_to_base64(nonce);
         }
 
         if (alias.encrypted_note && alias.note_nonce) {
@@ -167,20 +175,16 @@ export async function re_encrypt_aliases_contacts(
       try {
         const ct = base64_to_array(contact.encrypted_data);
         const iv = base64_to_array(contact.data_nonce);
-        const pt = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv },
-          old_aes,
+        const opened = await open_account_record(
+          [old_aes],
           ct,
+          iv,
+          account_row_aad(owner_id, contact.id, "data"),
         );
+        const { ciphertext: new_ct, nonce: new_ct_iv } =
+          await seal_account_record(new_aes, opened);
 
-        const new_ct_iv = crypto.getRandomValues(new Uint8Array(12));
-        const new_ct = await crypto.subtle.encrypt(
-          { name: "AES-GCM", iv: new_ct_iv },
-          new_aes,
-          pt,
-        );
-
-        const parsed = JSON.parse(new TextDecoder().decode(pt));
+        const parsed = JSON.parse(new TextDecoder().decode(opened.plaintext));
         const first_name: string = parsed.first_name ?? "";
         const last_name: string = parsed.last_name ?? "";
         const emails: string[] = Array.isArray(parsed.emails)
@@ -365,9 +369,9 @@ export async function re_encrypt_alias_sub_items_recovery(
 
       for (const address of addrs_resp.data.addresses) {
         try {
-          const lp_pt = await crypto.subtle.decrypt(
-            { name: "AES-GCM", iv: base64_to_array(address.local_part_nonce) },
+          const lp_pt = await open_resealed_or_legacy(
             old_aes,
+            base64_to_array(address.local_part_nonce),
             base64_to_array(address.encrypted_local_part),
           );
           const local_part = new TextDecoder().decode(lp_pt);

@@ -20,8 +20,13 @@
 //
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { decrypt_alias, array_to_base64 } from "./aliases/crypto";
-import { decrypt_contact } from "./contacts";
+import {
+  array_to_base64,
+  base64_to_array,
+  decrypt_alias,
+  encrypt_alias_field,
+} from "./aliases/crypto";
+import { decrypt_contact, encrypt_contact_data } from "./contacts";
 
 const state = vi.hoisted(() => ({
   owner: "alice",
@@ -34,6 +39,7 @@ vi.mock("@/services/crypto/memory_key_store", async (original) => ({
   get_vault_owner_id: () => state.owner,
   get_vault_account_epoch: () => state.epoch,
   get_or_create_derived_encryption_crypto_key: async () => state.key,
+  get_derived_encryption_key: () => new Uint8Array(32).fill(7),
 }));
 
 const bytes = (text: string) => new TextEncoder().encode(text);
@@ -143,6 +149,64 @@ describe("account field reads", () => {
         })
       ).local_part,
     ).toBe("generated");
+  });
+
+  async function open_with(context: string, encrypted: string, nonce: string) {
+    const plaintext = await crypto.subtle.decrypt(
+      {
+        name: "AES-GCM",
+        iv: base64_to_array(nonce),
+        additionalData: bytes(context),
+      },
+      state.key!,
+      base64_to_array(encrypted),
+    );
+
+    return new TextDecoder().decode(plaintext);
+  }
+
+  it("keeps a bound contact bound when it is saved again", async () => {
+    const context = "aster-field-v2|kind=contact|field=data|record=alice/kept";
+    const [encrypted_data, data_nonce] = await seal(
+      JSON.stringify({ first_name: "Ada" }),
+      context,
+    );
+    const contact = await decrypt_contact({
+      id: "kept",
+      encrypted_data,
+      data_nonce,
+    } as Parameters<typeof decrypt_contact>[0]);
+    const saved = await encrypt_contact_data(contact, "kept");
+
+    expect(
+      JSON.parse(
+        await open_with(context, saved.encrypted_data, saved.data_nonce),
+      ).first_name,
+    ).toBe("Ada");
+  });
+
+  it("keeps bound alias fields bound and older ones unbound", async () => {
+    const context =
+      "aster-field-v2|kind=alias|field=display_name|record=alice/kept";
+    const [encrypted_local_part, local_part_nonce] = await seal("inbox");
+    const [encrypted_display_name, display_name_nonce] = await seal(
+      "Ada",
+      context,
+    );
+
+    await decrypt_alias({
+      id: "kept",
+      encrypted_local_part,
+      local_part_nonce,
+      encrypted_display_name,
+      display_name_nonce,
+    } as Parameters<typeof decrypt_alias>[0]);
+
+    const name = await encrypt_alias_field("Grace", "kept", "display_name");
+    const local = await encrypt_alias_field("inbox", "kept", "local_part");
+
+    expect(await open_with(context, name.encrypted, name.nonce)).toBe("Grace");
+    expect(await open_with("", local.encrypted, local.nonce)).toBe("inbox");
   });
 
   it("discards a read if the account changes and returns", async () => {

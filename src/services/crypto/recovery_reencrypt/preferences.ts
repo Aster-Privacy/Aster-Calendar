@@ -35,6 +35,7 @@ import {
 } from "@/services/api/preferences";
 
 import { array_to_base64, base64_to_array } from "../base64";
+import { open_resealed_or_legacy } from "../resealed_field";
 
 import {
   derive_hmac_key,
@@ -80,7 +81,7 @@ export async function re_encrypt_preferences(
     const version = resp.data.preferences_version;
     const open = (key: CryptoKey) => has_revision(enc_data)
       ? open_record([key], nonce_data, enc_data, account, version)
-      : crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce_data }, key, enc_data);
+      : open_resealed_or_legacy(key, nonce_data, enc_data);
     let pt: ArrayBuffer;
 
     try {
@@ -150,7 +151,7 @@ export async function re_encrypt_recovery_email(
 
   const ct = base64_to_array(encrypted_email);
   const iv = base64_to_array(email_nonce);
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, old_key, ct);
+  const pt = await open_resealed_or_legacy(old_key, iv, ct);
   const email_text = new TextDecoder().decode(pt);
 
   const new_iv = crypto.getRandomValues(new Uint8Array(12));

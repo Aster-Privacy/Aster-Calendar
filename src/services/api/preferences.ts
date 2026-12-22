@@ -29,6 +29,7 @@ import type {
 } from "@/services/calendar/holidays";
 
 import { api_client } from "./client";
+import { get_stored_field_readiness } from "./stored_key_readiness";
 
 import { HASH_ALG } from "@/services/crypto/constants";
 import {
@@ -494,10 +495,11 @@ async function derive_preferences_key(
   );
 }
 
-function revision_writes(account: string | null): boolean {
+async function revision_writes(account: string | null): Promise<boolean> {
   return (
     import.meta.env.VITE_PREFERENCE_REVISION === "true" ||
-    requires_revision(account)
+    requires_revision(account) ||
+    (!!account && (await get_stored_field_readiness()))
   );
 }
 
@@ -506,8 +508,9 @@ async function encrypt_preferences(
   vault: EncryptedVault,
   account: string | null,
   expected: number | undefined,
+  allow_bound: boolean,
 ): Promise<{ encrypted: string; nonce: string }> {
-  const bound = revision_writes(account);
+  const bound = allow_bound || requires_revision(account);
 
   if (bound && expected === undefined)
     throw new Error("Load preferences first");
@@ -717,7 +720,7 @@ export async function convert_preferences_to_account_key(
     }
 
     const nonce = crypto.getRandomValues(new Uint8Array(12));
-    const bind = bound || revision_writes(account_id);
+    const bind = bound || (await revision_writes(account_id));
     const next = preferences_version + 1;
     const sealed = bind
       ? await seal_record(write_key, nonce, plaintext, account_id, next)
@@ -1512,11 +1515,12 @@ async function save_preferences_via_http(
   mode: "save" | "register" = "save",
 ): Promise<SavePreferencesOutcome> {
   const account_id = floor_account_id();
+  const bound = await revision_writes(account_id);
   const expected_version =
     mode === "register"
       ? 0
       : (accepted_preferences_version(account_id) ??
-        (revision_writes(account_id) && may_initialize_preferences(account_id)
+        (bound && may_initialize_preferences(account_id)
           ? 0
           : undefined));
   const { encrypted, nonce } = await encrypt_preferences(
@@ -1524,6 +1528,7 @@ async function save_preferences_via_http(
     vault,
     account_id,
     expected_version,
+    bound,
   );
 
   if (account_id !== floor_account_id()) return "session_user_mismatch";
@@ -1547,7 +1552,7 @@ async function save_preferences_via_http(
   return !response.error &&
     response.data?.success === true &&
     account_id === floor_account_id() &&
-    (!revision_writes(account_id) ||
+    (!has_revision(base64_to_array(encrypted)) ||
       response.data.preferences_version === (expected_version ?? 0) + 1) &&
     (await accept_preferences_snapshot(
       account_id,
@@ -2052,12 +2057,14 @@ export async function prepare_preferences_payload(
 } | null> {
   try {
     const account = floor_account_id();
+    const bound = await revision_writes(account);
     const expected_version = accepted_preferences_version(account);
     const { encrypted, nonce } = await encrypt_preferences(
       preferences,
       vault,
       account,
       expected_version,
+      bound,
     );
 
     return account === floor_account_id()

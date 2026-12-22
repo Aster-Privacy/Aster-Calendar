@@ -32,6 +32,7 @@ import { derive_metadata_key } from "@/services/crypto/envelope";
 import { list_tags, update_tag } from "@/services/api/tags";
 
 import { array_to_base64, base64_to_array } from "../base64";
+import { open_resealed_or_legacy } from "../resealed_field";
 
 import { re_encrypt_field } from "./key_helpers";
 export async function re_encrypt_mail_metadata(
@@ -69,11 +70,7 @@ export async function re_encrypt_mail_metadata(
         try {
           const ct = base64_to_array(item.encrypted_metadata);
           const iv = base64_to_array(item.metadata_nonce);
-          const pt = await crypto.subtle.decrypt(
-            { name: "AES-GCM", iv },
-            old_key,
-            ct,
-          );
+          const pt = await open_resealed_or_legacy(old_key, iv, ct);
           const new_iv = crypto.getRandomValues(new Uint8Array(12));
           const new_ct = await crypto.subtle.encrypt(
             { name: "AES-GCM", iv: new_iv },

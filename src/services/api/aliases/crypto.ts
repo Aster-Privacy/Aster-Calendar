@@ -28,7 +28,10 @@ import {
   get_derived_encryption_key,
 } from "@/services/crypto/memory_key_store";
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
-import { account_field_reader } from "@/services/crypto/account_row_field";
+import {
+  account_field_reader,
+  write_account_field,
+} from "@/services/crypto/account_row_field";
 import { decrypt_aes_gcm_with_fallback } from "@/services/crypto/legacy_keks";
 import { ignore_error } from "@/lib/ignore_error";
 import { get_active_translations } from "@/lib/i18n/translations";
@@ -125,18 +128,19 @@ export async function compute_routing_hash(
   return array_to_base64(new Uint8Array(hash));
 }
 
-export async function encrypt_alias_field(value: string): Promise<{
+export async function encrypt_alias_field(
+  value: string,
+  id?: string,
+  field: "display_name" | "local_part" = "local_part",
+): Promise<{
   encrypted: string;
   nonce: string;
 }> {
-  const key = await get_alias_encryption_key();
-  const encoder = new TextEncoder();
-  const plaintext = encoder.encode(value);
-  const nonce = crypto.getRandomValues(new Uint8Array(12));
-  const ciphertext = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv: nonce },
-    key,
-    plaintext,
+  const { ciphertext, nonce } = await write_account_field(
+    get_alias_encryption_key,
+    new TextEncoder().encode(value),
+    id,
+    field,
   );
 
   return {

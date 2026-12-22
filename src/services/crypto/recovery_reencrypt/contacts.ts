@@ -28,6 +28,7 @@ import type {} from "@/services/api/allowed_senders";
 import { list_contacts } from "@/services/api/contacts";
 
 import { array_to_base64, base64_to_array } from "../base64";
+import { open_resealed_or_legacy } from "../resealed_field";
 
 import { re_encrypt_field } from "./key_helpers";
 export async function re_encrypt_contact_field_values(
@@ -295,11 +296,7 @@ export async function re_encrypt_contact_sync_sources(
     try {
       const ct = base64_to_array(source.encrypted_config);
       const iv = base64_to_array(source.config_nonce);
-      const config_pt = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv },
-        old_aes,
-        ct,
-      );
+      const config_pt = await open_resealed_or_legacy(old_aes, iv, ct);
 
       decrypted.push({ source_type: source.source_type, config_pt });
     } catch {
