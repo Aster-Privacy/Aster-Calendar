@@ -487,7 +487,9 @@ export function SharedMailboxesTab({
             caught,
           ),
         );
-        if (!silent) show_toast(t("shared_mailboxes.rotated"), "success");
+        if (!silent) {
+          show_toast(t("shared_mailboxes.rotated_open_mailbox"), "success");
+        }
         await load();
 
         return true;
@@ -534,7 +536,7 @@ export function SharedMailboxesTab({
 
           show_toast(
             fully_removed
-              ? t("shared_mailboxes.grant_revoked")
+              ? t("shared_mailboxes.grant_revoked_open_mailbox")
               : t("shared_mailboxes.revoke_rotation_pending"),
             fully_removed ? "success" : "error",
           );

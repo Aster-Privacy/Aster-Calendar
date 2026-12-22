@@ -45,6 +45,13 @@ const SettingsContent = lazy_with_retry(() =>
   })),
 );
 
+const PendingKeyRotation = lazy_with_retry(() =>
+  import("@/components/calendar/pending_key_rotation").then(
+    (m) => ({ default: m.PendingKeyRotation }),
+    () => ({ default: () => null }),
+  ),
+);
+
 function SettingsFallback() {
   return (
     <div className="flex-1 flex items-center justify-center">
@@ -216,6 +223,9 @@ export default function CalendarPage() {
       >
         {t("common.skip_to_content")}
       </a>
+      <Suspense fallback={null}>
+        <PendingKeyRotation />
+      </Suspense>
       <div
         className="calendar_surface h-screen w-full flex flex-col overflow-hidden"
         style={{ backgroundColor: "var(--bg-secondary)", height: "100dvh" }}

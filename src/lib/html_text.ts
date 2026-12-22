@@ -19,6 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { split_autolinks } from "./autolink";
+import { html_nesting_exceeds_limits } from "./html_nesting";
 import { is_transparent_color_value } from "./html_sanitizer_css";
 import { looks_format_flowed, unflow_format_flowed } from "./format_flowed";
 import { repair_comment_markup } from "./html_sanitizer_utils";
@@ -419,6 +420,7 @@ export function html_to_readable_plain_text(
 ): string {
   if (!html || typeof html !== "string") return "";
   if (typeof DOMParser === "undefined") return strip_html_tags(html);
+  if (html_nesting_exceeds_limits(html)) return "";
 
   let doc: Document;
 
@@ -553,6 +555,7 @@ export function strip_html_tags(html: string): string {
   if (!html || typeof html !== "string") return "";
 
   if (typeof DOMParser === "undefined") return "";
+  if (html_nesting_exceeds_limits(html)) return "";
 
   let doc: Document;
 

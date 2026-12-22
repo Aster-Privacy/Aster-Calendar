@@ -11436,6 +11436,10 @@ export const pt = {
     rotated: "Chaves da caixa renovadas",
     rotate_conflict:
       "A lista de membros mudou durante a renovação. Foi atualizada: tente renovar as chaves novamente.",
+    grant_revoked_open_mailbox:
+      "Acesso removido. Para concluir a renovação das chaves, abra a caixa de correio.",
+    rotated_open_mailbox:
+      "Palavra-passe da caixa de correio renovada. Para concluir a renovação das chaves, abra a caixa de correio.",
     revoke_rotation_pending:
       "Acesso removido, mas não foi possível renovar as chaves. Toque em Atualizar acesso para concluir: até lá, o membro mantém o acesso.",
     created_grant_pending:
