@@ -25,7 +25,6 @@ import type { AvailablePlan } from "@/services/api/billing";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import {
-  Badge,
   Button,
   Input,
   Select,
@@ -34,17 +33,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@aster/ui";
-import {
-  AcademicCapIcon,
-  ArrowTopRightOnSquareIcon,
-  ShieldCheckIcon,
-  TagIcon,
-  UserGroupIcon,
-} from "@heroicons/react/24/solid";
+import { AcademicCapIcon, TagIcon } from "@heroicons/react/24/solid";
 
 import { safe_local_set } from "@/lib/safe_storage";
 import { Spinner } from "@/components/ui/spinner";
-import { pricing_comparison_url } from "@/lib/canonical_urls";
 import { CheckoutModal } from "@/components/settings/checkout_modal";
 import { PlanPaymentMethodModal } from "@/components/settings/billing/plan_payment_method_modal";
 import { CryptoTermModal } from "@/components/settings/billing/crypto_term_modal";
@@ -78,7 +70,8 @@ import {
   CURRENCY_STORAGE_KEY,
 } from "@/components/settings/billing/billing_constants";
 import { use_currency_rates } from "@/components/settings/billing/use_currency_rates";
-import { OnboardingButton } from "@/components/register/register_shared";
+import { PlanPricingFrame } from "@/components/register/plan_pricing/plan_pricing_frame";
+import type { PlanCode } from "@/components/register/plan_pricing/plan_pricing_data";
 import {
   page_variants,
   page_transition,
@@ -89,8 +82,6 @@ import { checkout_error_text } from "@/components/settings/billing/checkout_erro
 import { promo_code_error_text } from "@/components/settings/billing/plan_change_discount_text";
 import { calendar_feature_list_for_tier } from "@/components/settings/billing/plan_upgrade_selection";
 import { DatedCalendarLogo } from "@/components/calendar/dated_calendar_logo";
-import { calendar_booking_available } from "@/lib/app_kind";
-import { calendar_plan_limits } from "@/lib/calendar_plan_limits";
 
 interface RegisterStepPlanSelectionProps {
   reg: UseRegistrationReturn;
@@ -162,40 +153,6 @@ function feature_list_for_tier(
   return calendar_feature_list_for_tier(tier_id, t);
 }
 
-const CHECK_SVG = (
-  <svg
-    fill="none"
-    height="18"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    viewBox="0 0 24 24"
-    width="18"
-  >
-    <path
-      d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const CROSS_SVG = (
-  <svg
-    fill="none"
-    height="18"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    viewBox="0 0 24 24"
-    width="18"
-  >
-    <path
-      d="M9.75 9.75 14.25 14.25M14.25 9.75 9.75 14.25M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 export const RegisterStepPlanSelection = ({
   reg,
 }: RegisterStepPlanSelectionProps) => {
@@ -205,7 +162,7 @@ export const RegisterStepPlanSelection = ({
     "individual",
   );
   const [billing_period, set_billing_period] = useState<"monthly" | "yearly">(
-    "monthly",
+    "yearly",
   );
   const [currency, set_currency] = useState<string>("usd");
   const [plans, set_plans] = useState<AvailablePlan[]>([]);
@@ -523,31 +480,6 @@ export const RegisterStepPlanSelection = ({
     return () => window.removeEventListener("focus", handle_focus);
   }, [handle_checkout_success]);
 
-  const yearly_savings_percent = useMemo(() => {
-    const tiers =
-      plan_type === "family"
-        ? FAMILY_PLAN_TIERS.map((tier) => ({
-            monthly_cents: tier.monthly_cents,
-            yearly_cents: tier.yearly_cents,
-          }))
-        : PLAN_TIERS.map((tier) => ({
-            monthly_cents: tier.monthly_cents,
-            yearly_cents: tier.yearly_cents,
-          }));
-
-    const percents = tiers
-      .filter((tier) => tier.monthly_cents > 0)
-      .map((tier) =>
-        Math.round(
-          ((tier.monthly_cents * 12 - tier.yearly_cents) /
-            (tier.monthly_cents * 12)) *
-            100,
-        ),
-      );
-
-    return percents.length > 0 ? Math.max(...percents) : 0;
-  }, [plan_type]);
-
   const price_display_for_checkout = useMemo(() => {
     if (!checkout) return "";
     const cents =
@@ -653,370 +585,91 @@ export const RegisterStepPlanSelection = ({
     </button>
   );
 
+  const handle_select_code = (code: PlanCode) => {
+    const tier = PLAN_TIERS.find((entry) => entry.id === code);
+
+    if (tier) {
+      handle_select_tier(tier);
+
+      return;
+    }
+
+    const family_tier = FAMILY_PLAN_TIERS.find((entry) => entry.id === code);
+
+    if (family_tier) set_pending_family_tier(family_tier);
+  };
+
+  const offer_note_text = offer.has_offer
+    ? t("auth.plan_academic_discount_note")
+    : reg.is_invited
+      ? referral_discount_percent
+        ? t("auth.plan_referral_discount_percent_note", {
+            percent: referral_discount_percent,
+          })
+        : t("auth.plan_referral_discount_note")
+      : null;
+
+  const offer_note = offer_note_text && !applied_promo && (
+    <div
+      className="mt-4 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium"
+      style={{
+        backgroundColor: "var(--accent-blue)",
+        color: "var(--accent-fg, #ffffff)",
+      }}
+    >
+      <AcademicCapIcon className="h-4 w-4 shrink-0" />
+      {offer_note_text}
+    </div>
+  );
+
   return (
     <motion.div
       key="plan_selection"
       animate="animate"
-      className="flex flex-col items-center w-full max-w-md md:max-w-6xl px-4 pt-6 pb-10 md:pt-10"
+      className="flex w-full flex-col items-center px-0 pb-10 pt-6 md:px-1 md:pt-10"
       exit="exit"
       initial="initial"
       transition={page_transition}
       variants={page_variants}
     >
-      {
-        <DatedCalendarLogo
-          alt={t("calendar.aster_calendar_brand")}
-          className="h-10 w-auto object-contain"
-        />
-      }
+      <DatedCalendarLogo
+        alt={t("calendar.aster_calendar_brand")}
+        className="mb-8 h-10 w-auto object-contain"
+      />
 
-      <h1 className="mt-5 text-base font-semibold text-txt-primary">
-        {t("auth.plan_selection_title")}
-      </h1>
-      <p className="mt-1.5 max-w-md text-center text-sm leading-relaxed text-txt-tertiary">
-        {t("auth.plan_selection_subtitle")}
-      </p>
-
-      {offer.has_offer && !applied_promo && (
-        <div
-          className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-lg text-sm font-medium"
-          style={{
-            backgroundColor: "var(--accent-blue)",
-            color: "var(--accent-fg, #ffffff)",
-          }}
-        >
-          <AcademicCapIcon className="w-4 h-4 shrink-0" />
-          {t("auth.plan_academic_discount_note")}
-        </div>
-      )}
-
-      {!offer.has_offer && reg.is_invited && !applied_promo && (
-        <div
-          className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-lg text-sm font-medium"
-          style={{
-            backgroundColor: "var(--accent-blue)",
-            color: "var(--accent-fg, #ffffff)",
-          }}
-        >
-          <AcademicCapIcon className="w-4 h-4 shrink-0" />
-          {referral_discount_percent
-            ? t("auth.plan_referral_discount_percent_note", {
-                percent: referral_discount_percent,
-              })
-            : t("auth.plan_referral_discount_note")}
-        </div>
-      )}
-
-      <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-2">
-        <div
-          aria-label={t("auth.plan_selection_title")}
-          className="aster_segmented"
-          role="group"
-        >
-          {(["individual", "family"] as const).map((type) => (
-            <button
-              key={type}
-              aria-pressed={plan_type === type}
-              className="aster_segmented_option"
-              type="button"
-              onClick={() => set_plan_type(type)}
+      <PlanPricingFrame
+        audience={plan_type}
+        billing_period={billing_period}
+        currency={currency}
+        currency_control={
+          <Select value={currency} onValueChange={handle_currency_change}>
+            <SelectTrigger
+              aria-label={t("settings.select_currency")}
+              className="h-10 w-auto flex-shrink-0"
             >
-              {type === "individual"
-                ? t("settings.plan_type_individual")
-                : t("settings.plan_type_family")}
-            </button>
-          ))}
-        </div>
-        <div
-          aria-label={t("settings.billing_term_heading")}
-          className="aster_segmented"
-          role="group"
-        >
-          {(["monthly", "yearly"] as const).map((period) => (
-            <button
-              key={period}
-              aria-pressed={billing_period === period}
-              className="aster_segmented_option"
-              type="button"
-              onClick={() => set_billing_period(period)}
-            >
-              {period === "yearly"
-                ? t("settings.billing_yearly")
-                : t("settings.billing_monthly")}
-              {period === "yearly" && yearly_savings_percent > 0 && (
-                <span
-                  className="ms-1.5 text-[11.5px] font-semibold"
-                  style={{
-                    color:
-                      billing_period === "yearly"
-                        ? "inherit"
-                        : "var(--color-success)",
-                  }}
-                >
-                  {t("settings.billing_save_percent", {
-                    percent: yearly_savings_percent,
-                  })}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-        <Select value={currency} onValueChange={handle_currency_change}>
-          <SelectTrigger
-            aria-label={t("settings.select_currency")}
-            className="h-10 w-auto flex-shrink-0"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent align="end">
-            {SUPPORTED_CURRENCIES.map((c) => (
-              <SelectItem key={c.code} value={c.code}>
-                {c.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <p className="mt-3 max-w-md text-center text-xs text-txt-muted">
-        {currency === "usd"
-          ? t("settings.prices_in_usd_note")
-          : t("settings.prices_converted_note")}
-      </p>
-
-      {is_loading ? (
-        <SectionSpinner className="mt-10" />
-      ) : plan_type === "family" ? (
-        <div className="w-full grid gap-5 mt-10 md:grid-cols-2 max-w-3xl items-stretch">
-          {FAMILY_PLAN_TIERS.map((tier) => {
-            const base_price_cents =
-              billing_period === "yearly"
-                ? tier.yearly_cents
-                : tier.monthly_cents;
-            const price_cents = apply_referral_discount(base_price_cents);
-            const features = (
-              tier.max_members === 2
-                ? FAMILY_PLAN_DUO_FEATURES
-                : FAMILY_PLAN_FAMILY_FEATURES
-            ).map((feature) => ({
-              label: t(feature.label_key),
-              on: feature.on,
-              icon: feature.icon,
-            }));
-
-            return (
-              <div
-                key={tier.id}
-                className={`relative rounded-3xl border flex flex-col gap-6 p-7 transition-colors duration-300 ${
-                  tier.is_recommended
-                    ? "plan_galaxy z-10"
-                    : "border-edge-secondary bg-surf-tertiary hover:border-edge-primary"
-                }`}
-              >
-                {tier.is_recommended && (
-                  <span className="plan_galaxy_badge absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
-                    {t("settings.plan_recommended")}
-                  </span>
-                )}
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-2">
-                    <UserGroupIcon
-                      className={`w-5 h-5 ${tier.is_recommended ? "plan_galaxy_text_primary" : "text-txt-primary"}`}
-                    />
-                    <h3
-                      className={`text-lg font-bold ${tier.is_recommended ? "plan_galaxy_text_primary" : "text-txt-primary"}`}
-                    >
-                      {tier.name}
-                    </h3>
-                  </div>
-                  <div className="flex items-baseline gap-1.5 flex-wrap">
-                    {referral_discount_percent && (
-                      <span className="text-lg font-medium leading-none text-txt-muted line-through">
-                        {format_price(
-                          convert_cents(base_price_cents, currency),
-                          currency,
-                        )}
-                      </span>
-                    )}
-                    <span className="text-[40px] font-bold leading-none tracking-tight text-txt-primary">
-                      {format_price(
-                        convert_cents(price_cents, currency),
-                        currency,
-                      )}
-                    </span>
-                    <span className="text-sm text-txt-muted">
-                      {billing_period === "monthly"
-                        ? t("settings.per_month_short")
-                        : t("settings.per_year_short")}
-                    </span>
-                    {billing_period === "yearly" && (
-                      <Badge className="ms-1" color="green">
-                        {t("settings.save_yearly", {
-                          amount: format_price(
-                            convert_cents(
-                              family_yearly_savings_cents(tier),
-                              currency,
-                            ),
-                            currency,
-                          ),
-                        })}
-                      </Badge>
-                    )}
-                  </div>
-                  <p className="text-[13px] leading-relaxed text-txt-tertiary">
-                    {tier.max_members === 2
-                      ? t("settings.family_duo_tagline")
-                      : t("settings.family_plan_tagline")}
-                  </p>
-                </div>
-                <ul className="flex flex-col gap-3 flex-1">
-                  {features.map((feat, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-2.5 text-[13px] leading-snug"
-                      style={{
-                        color: feat.on
-                          ? "var(--text-primary)"
-                          : "var(--text-muted)",
-                      }}
-                    >
-                      <span
-                        className="shrink-0 mt-[1px]"
-                        style={{
-                          color: feat.on ? "var(--accent-blue)" : "#dc2626",
-                        }}
-                      >
-                        {feat.on ? CHECK_SVG : CROSS_SVG}
-                      </span>
-                      <span className="flex-1">{feat.label}</span>
-                    </li>
-                  ))}
-                </ul>
-                <OnboardingButton
-                  className={`w-full ${tier.is_recommended ? "plan_galaxy_cta" : ""}`}
-                  disabled={is_finalizing}
-                  variant={tier.is_recommended ? "primary" : "secondary"}
-                  onClick={() => set_pending_family_tier(tier)}
-                >
-                  {t("settings.get_plan", { name: tier.name })}
-                </OnboardingButton>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="w-full grid gap-5 mt-10 md:grid-cols-3 max-w-5xl items-stretch">
-          {PLAN_TIERS.map((tier) => {
-            const base_cents =
-              billing_period === "yearly"
-                ? tier.yearly_cents
-                : tier.monthly_cents;
-            const cents = apply_referral_discount(base_cents);
-            const display_price = format_price(
-              convert_cents(cents, currency),
-              currency,
-            );
-            const saves = billing_period === "yearly" ? tier.savings_cents : 0;
-            const features = feature_list_for_tier(tier.id, t);
-            const description = calendar_booking_available()
-              ? t("auth.calendar_plan_tier_description", {
-                  calendars: calendar_plan_limits(tier.id).calendars,
-                  booking_pages: calendar_plan_limits(tier.id).booking_pages,
-                })
-              : t("auth.calendar_plan_tier_description_no_booking", {
-                  calendars: calendar_plan_limits(tier.id).calendars,
-                });
-
-            return (
-              <div
-                key={tier.id}
-                className={`relative rounded-3xl border flex flex-col gap-6 p-7 transition-colors duration-300 ${
-                  tier.is_recommended
-                    ? "plan_galaxy z-10"
-                    : "border-edge-secondary bg-surf-tertiary hover:border-edge-primary"
-                }`}
-              >
-                {tier.is_recommended && (
-                  <span className="plan_galaxy_badge absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
-                    {t("settings.plan_recommended")}
-                  </span>
-                )}
-                <div className="flex flex-col gap-3">
-                  <h3
-                    className={`text-lg font-bold leading-tight ${tier.is_recommended ? "plan_galaxy_text_primary" : "text-txt-primary"}`}
-                  >
-                    {tier.name}
-                  </h3>
-                  <div className="flex items-baseline gap-1.5 flex-wrap">
-                    {referral_discount_percent && (
-                      <span className="text-lg font-medium leading-none text-txt-muted line-through">
-                        {format_price(
-                          convert_cents(base_cents, currency),
-                          currency,
-                        )}
-                      </span>
-                    )}
-                    <span className="text-[40px] font-bold leading-none tracking-tight text-txt-primary">
-                      {display_price}
-                    </span>
-                    <span className="text-sm text-txt-muted">
-                      {billing_period === "monthly"
-                        ? t("settings.per_month_short")
-                        : t("settings.per_year_short")}
-                    </span>
-                    {saves > 0 && (
-                      <Badge className="ms-1" color="green">
-                        {t("settings.save_yearly", {
-                          amount: format_price(
-                            convert_cents(saves, currency),
-                            currency,
-                          ),
-                        })}
-                      </Badge>
-                    )}
-                  </div>
-                  <p className="text-[13px] leading-relaxed text-txt-tertiary">
-                    {description}
-                  </p>
-                </div>
-
-                <ul className="flex flex-col gap-3 flex-1">
-                  {features.map((f, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-2.5 text-[13px] leading-snug"
-                      style={{
-                        color: f.on
-                          ? "var(--text-primary)"
-                          : "var(--text-muted)",
-                      }}
-                    >
-                      <span
-                        className="shrink-0 mt-[1px]"
-                        style={{
-                          color: f.on ? "var(--accent-blue)" : "#dc2626",
-                        }}
-                      >
-                        {f.on ? CHECK_SVG : CROSS_SVG}
-                      </span>
-                      <span className="flex-1">{f.text}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <OnboardingButton
-                  className={`w-full ${tier.is_recommended ? "plan_galaxy_cta" : ""}`}
-                  disabled={is_finalizing}
-                  variant={tier.is_recommended ? "primary" : "secondary"}
-                  onClick={() => handle_select_tier(tier)}
-                >
-                  {t("settings.get_plan", { name: tier.name })}
-                </OnboardingButton>
-              </div>
-            );
-          })}
-        </div>
-      )}
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="center">
+              {SUPPORTED_CURRENCIES.map((c) => (
+                <SelectItem key={c.code} value={c.code}>
+                  {c.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        }
+        disabled={is_finalizing}
+        discount_percent={display_discount_percent}
+        discounted_cents={apply_referral_discount}
+        loading_slot={
+          is_loading ? <SectionSpinner className="my-10" /> : undefined
+        }
+        notice_slot={offer_note}
+        on_audience_change={set_plan_type}
+        on_billing_change={set_billing_period}
+        on_continue_free={handle_continue_free}
+        on_select_plan={handle_select_code}
+      />
 
       {pending_family_tier && (
         <PlanPaymentMethodModal
@@ -1100,53 +753,6 @@ export const RegisterStepPlanSelection = ({
           yearly_price_cents={crypto_family_tier.yearly_cents}
         />
       )}
-
-      <div className="mt-8 flex w-full max-w-md flex-col items-center gap-4">
-        <p className="text-center text-sm text-txt-tertiary">
-          {calendar_booking_available()
-            ? t("auth.calendar_plan_free_limits", {
-                calendars: calendar_plan_limits("free").calendars,
-                booking_pages: calendar_plan_limits("free").booking_pages,
-              })
-            : t("auth.calendar_plan_free_limits_no_booking", {
-                calendars: calendar_plan_limits("free").calendars,
-              })}
-        </p>
-        <div className="flex w-full flex-col gap-2 sm:flex-row">
-          <OnboardingButton
-            className="w-full sm:flex-1"
-            disabled={is_finalizing}
-            variant="secondary"
-            onClick={handle_continue_free}
-          >
-            {t("auth.plan_continue_as_free")}
-          </OnboardingButton>
-          <OnboardingButton
-            as_child
-            className="w-full sm:flex-1"
-            variant="secondary"
-          >
-            <a
-              href={pricing_comparison_url()}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <span>{t("auth.plan_view_full_features")}</span>
-              <ArrowTopRightOnSquareIcon className="h-4 w-4" />
-            </a>
-          </OnboardingButton>
-        </div>
-        <p className="flex items-center justify-center gap-1.5 text-center text-xs text-txt-muted">
-          <ShieldCheckIcon
-            aria-hidden="true"
-            className="h-3.5 w-3.5 flex-shrink-0"
-          />
-          <span>{t("auth.no_ads_no_tracking")}</span>
-        </p>
-        <p className="text-center text-xs leading-relaxed text-txt-muted">
-          {t("auth.plan_footer_reassurance")}
-        </p>
-      </div>
 
       {is_finalizing && (
         <div
