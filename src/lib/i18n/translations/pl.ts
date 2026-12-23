@@ -2516,7 +2516,7 @@ export const pl = {
     fam_welcome_step1_desc:
       "Każda osoba w Twojej rodzinie ma własną prywatną, szyfrowaną skrzynkę - całkowicie oddzieloną od Twojej.",
     fam_welcome_step1_point1:
-      "Każdy członek otrzymuje własny adres @astermail.org",
+      "Każdy członek otrzymuje własny adres @{{domain}}",
     fam_welcome_step1_point2:
       "Pełna prywatność - członkowie nie widzą nawzajem swoich wiadomości",
     fam_welcome_step1_point3: "Szyfrowanie postkwantowe między kontami Aster",
@@ -10795,6 +10795,8 @@ export const pl = {
     try_again: "Spróbuj ponownie.",
     sign_in_domain_unsupported:
       "Zaloguj się adresem astermail.org lub aster.cx, którym się rejestrowałeś. Adresy w Twojej własnej domenie prowadzą do tego samego konta.",
+    sign_in_domain_unsupported_new_domain:
+      "Zaloguj się adresem aster.me, astermail.org lub aster.cx, którym się rejestrowałeś. Adresy w Twojej własnej domenie prowadzą do tego samego konta.",
     invalid_username: "Wpisz nazwę użytkownika o długości od 3 do 40 znaków.",
     enter_password: "Hasło jest potrzebne, aby kontynuować.",
     password_too_long: "To hasło przekracza limit długości. Krótsze zadziała.",
@@ -11544,7 +11546,7 @@ export const pl = {
     address_placeholder: "rodzina",
     empty_title: "Brak wspólnych skrzynek",
     empty_desc:
-      "Utwórz adres taki jak rodzina@astermail.org, z którego cała rodzina może czytać i wysyłać - bez dodatkowego hasła.",
+      "Utwórz adres taki jak rodzina@{{domain}}, z którego cała rodzina może czytać i wysyłać - bez dodatkowego hasła.",
     frozen: "Zamrożona",
     rotation_needed: "Zaktualizuj dostęp",
     rotation_explainer:

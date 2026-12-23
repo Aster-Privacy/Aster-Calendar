@@ -53,6 +53,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown_menu";
 import { open_external } from "@/utils/open_link";
+import { primary_address_domains, to_account_domain } from "@/lib/mail_domains";
 import { Spinner } from "@/components/ui/spinner";
 import { apply_input_transform } from "@/utils/input_transform";
 import { RecoveryCodeList } from "@/components/common/recovery_code_list";
@@ -211,18 +212,13 @@ export default function ForgotPasswordPage() {
                         .substring(at_index + 1)
                         .toLowerCase();
 
-                      if (
-                        domain_part === "astermail.org" ||
-                        domain_part === "astermail.org."
-                      ) {
+                      const account_domain = to_account_domain(
+                        domain_part.replace(/\.$/, ""),
+                      );
+
+                      if (account_domain) {
                         set_username(local);
-                        set_email_domain("astermail.org");
-                      } else if (
-                        domain_part === "aster.cx" ||
-                        domain_part === "aster.cx."
-                      ) {
-                        set_username(local);
-                        set_email_domain("aster.cx");
+                        set_email_domain(account_domain);
                       } else {
                         set_username(
                           `${local}@${domain_part.replace(/[^a-z0-9.-]/g, "")}`,
@@ -260,7 +256,7 @@ export default function ForgotPasswordPage() {
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-44">
-                    {(["astermail.org", "aster.cx"] as const).map((domain) => (
+                    {primary_address_domains().map((domain) => (
                       <DropdownMenuItem
                         key={domain}
                         className="notranslate"

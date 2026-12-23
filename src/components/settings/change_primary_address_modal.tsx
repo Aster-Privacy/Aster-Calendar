@@ -60,6 +60,7 @@ import {
 } from "@/components/ui/select";
 import { PrimaryAddressAliasPicker } from "@/components/settings/primary_address_alias_picker";
 import { use_i18n } from "@/lib/i18n/context";
+import { LEGACY_MAIN_DOMAIN, primary_address_domains } from "@/lib/mail_domains";
 import type { TranslationKey } from "@/lib/i18n/types";
 import { use_auth } from "@/contexts/auth_context";
 import { get_user_salt } from "@/services/api/auth";
@@ -90,7 +91,7 @@ import {
   user_hash_pin_key,
 } from "@/services/crypto/login_proof";
 
-const PRIMARY_DOMAINS = ["astermail.org", "aster.cx"];
+const PRIMARY_DOMAINS: readonly string[] = primary_address_domains();
 const CODE_LENGTH = 6;
 const REPUBLISH_TIMEOUT_MS = 30000;
 
@@ -310,7 +311,9 @@ export function ChangePrimaryAddressModal({
 
   const [step, set_step] = useState<Step>("intro");
   const [local_part, set_local_part] = useState("");
-  const [domain, set_domain] = useState(PRIMARY_DOMAINS[0]);
+  const [domain, set_domain] = useState<string>(
+    PRIMARY_DOMAINS[0] ?? LEGACY_MAIN_DOMAIN,
+  );
   const [checking, set_checking] = useState(false);
   const [is_available, set_is_available] = useState<boolean | null>(null);
   const [consumes_alias, set_consumes_alias] = useState(false);
@@ -421,7 +424,7 @@ export function ChangePrimaryAddressModal({
 
     set_step("intro");
     set_local_part("");
-    set_domain(PRIMARY_DOMAINS[0]);
+    set_domain(PRIMARY_DOMAINS[0] ?? LEGACY_MAIN_DOMAIN);
     set_checking(false);
     set_is_available(null);
     set_consumes_alias(false);

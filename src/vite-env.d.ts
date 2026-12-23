@@ -25,5 +25,6 @@ declare const __BUILD_HASH__: string;
 
 interface ImportMetaEnv {
   readonly VITE_CALENDAR_BOOKING_ENABLED?: string;
+  readonly VITE_NEW_DOMAIN_LIVE?: string;
   readonly VITE_WEBAUTHN_RELATED_ORIGINS?: string;
 }

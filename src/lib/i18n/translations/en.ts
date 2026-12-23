@@ -2213,7 +2213,7 @@ export const en: Translations = {
     fam_welcome_step1_desc:
       "Everyone in your family gets their own private, encrypted inbox - completely separate from yours.",
     fam_welcome_step1_point1:
-      "Each member gets their own @astermail.org address",
+      "Each member gets their own @{{domain}} address",
     fam_welcome_step1_point2:
       "Complete privacy - members can't see each other's emails",
     fam_welcome_step1_point3: "Post-quantum encryption between Aster accounts",
@@ -10312,6 +10312,8 @@ export const en: Translations = {
     try_again: "Try again.",
     sign_in_domain_unsupported:
       "Sign in with the astermail.org or aster.cx address you registered with. Addresses on your own domain reach the same account.",
+    sign_in_domain_unsupported_new_domain:
+      "Sign in with the aster.me, astermail.org, or aster.cx address you registered with. Addresses on your own domain reach the same account.",
     invalid_username: "Enter a username between 3 and 40 characters.",
     enter_password: "Your password is needed to continue.",
     password_too_long:
@@ -11036,7 +11038,7 @@ export const en: Translations = {
     address_placeholder: "family",
     empty_title: "No shared mailboxes yet",
     empty_desc:
-      "Create an address like family@astermail.org that everyone in your family can read and send from - no extra password needed.",
+      "Create an address like family@{{domain}} that everyone in your family can read and send from - no extra password needed.",
     frozen: "Frozen",
     rotation_needed: "Update access",
     rotation_explainer:

@@ -82,6 +82,18 @@ import {
 } from "@/components/ui/alert_dialog";
 import { ignore_error } from "@/lib/ignore_error";
 import { is_composing } from "@/utils/ime";
+import {
+  SHORT_DOMAIN,
+  LEGACY_MAIN_DOMAIN,
+  NEW_MAIN_DOMAIN,
+  primary_address_domains,
+} from "@/lib/mail_domains";
+
+const BUILT_IN_DOMAINS: readonly string[] = [
+  NEW_MAIN_DOMAIN,
+  LEGACY_MAIN_DOMAIN,
+  SHORT_DOMAIN,
+];
 
 export function GroupsContent({ members }: { members: FamilyMemberInfo[] }) {
   const { t } = use_i18n();
@@ -132,9 +144,9 @@ export function GroupsContent({ members }: { members: FamilyMemberInfo[] }) {
         const active_custom = (r.data?.domains ?? [])
           .filter((d) => d.status === "active" && !d.is_shared)
           .map((d) => d.domain_name)
-          .filter((n) => n !== "astermail.org" && n !== "aster.cx");
+          .filter((n) => !BUILT_IN_DOMAINS.includes(n));
 
-        set_domains(["astermail.org", "aster.cx", ...active_custom]);
+        set_domains([...primary_address_domains(), ...active_custom]);
       })
       .catch((caught) =>
         ignore_error(

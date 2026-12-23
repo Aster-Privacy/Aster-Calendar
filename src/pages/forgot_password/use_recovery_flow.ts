@@ -93,6 +93,12 @@ import {
   validate_password_strength,
 } from "@/services/sanitize";
 import { use_i18n } from "@/lib/i18n/context";
+import { domain_copy_key } from "@/lib/domain_copy";
+import {
+  LEGACY_MAIN_DOMAIN,
+  to_account_domain,
+  type SignupDomain,
+} from "@/lib/mail_domains";
 import { user_facing_error } from "@/utils/user_facing_error";
 import { print_current_page } from "@/utils/print_page";
 
@@ -126,7 +132,7 @@ interface RecoveryHandoffState {
 
 function read_handoff(state: unknown): {
   username: string;
-  email_domain: "astermail.org" | "aster.cx";
+  email_domain: SignupDomain;
 } | null {
   if (typeof state !== "object" || state === null) return null;
   const { username, email_domain } = state as RecoveryHandoffState;
@@ -143,10 +149,7 @@ function read_handoff(state: unknown): {
     ? username.substring(username.indexOf("@") + 1).toLowerCase()
     : "";
   const candidate = typed_domain || email_domain;
-  const domain =
-    candidate === "aster.cx" || candidate === "astermail.org"
-      ? candidate
-      : "astermail.org";
+  const domain = to_account_domain(candidate) ?? LEGACY_MAIN_DOMAIN;
 
   return { username: clean, email_domain: domain };
 }
@@ -169,9 +172,9 @@ export function use_recovery_flow() {
     handoff ? `${handoff.username}@${handoff.email_domain}` : "",
   );
   const [username, set_username] = useState(handoff ? handoff.username : "");
-  const [email_domain, set_email_domain] = useState<
-    "astermail.org" | "aster.cx"
-  >(handoff ? handoff.email_domain : "astermail.org");
+  const [email_domain, set_email_domain] = useState<SignupDomain>(
+    handoff ? handoff.email_domain : LEGACY_MAIN_DOMAIN,
+  );
   const [recovery_code, set_recovery_code] = useState("");
   const [password, set_password] = useState("");
   const [confirm_password, set_confirm_password] = useState("");
@@ -230,7 +233,7 @@ export function use_recovery_flow() {
       at_index === -1 ? "" : typed.substring(at_index + 1).toLowerCase();
 
     if (typed_domain && typed_domain !== email_domain) {
-      set_error(t("errors.sign_in_domain_unsupported"));
+      set_error(t(domain_copy_key("errors.sign_in_domain_unsupported")));
 
       return null;
     }

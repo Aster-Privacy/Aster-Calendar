@@ -2272,7 +2272,7 @@ export const it = {
     fam_welcome_step1_desc:
       "Ogni persona della famiglia ha la propria casella privata e cifrata - completamente separata dalla sua.",
     fam_welcome_step1_point1:
-      "Ogni membro riceve il proprio indirizzo @astermail.org",
+      "Ogni membro riceve il proprio indirizzo @{{domain}}",
     fam_welcome_step1_point2:
       "Privacy totale - i membri non possono vedere le email degli altri",
     fam_welcome_step1_point3: "Crittografia post-quantistica tra account Aster",
@@ -10635,6 +10635,8 @@ export const it = {
     try_again: "Riprova.",
     sign_in_domain_unsupported:
       "Acceda con l'indirizzo astermail.org o aster.cx con cui si è registrato. Gli indirizzi sul suo dominio portano allo stesso account.",
+    sign_in_domain_unsupported_new_domain:
+      "Acceda con l'indirizzo aster.me, astermail.org o aster.cx con cui si è registrato. Gli indirizzi sul suo dominio portano allo stesso account.",
     invalid_username: "Inserisci un nome utente tra 3 e 40 caratteri.",
     enter_password: "La sua password è necessaria per continuare.",
     password_too_long:
@@ -11384,7 +11386,7 @@ export const it = {
     address_placeholder: "famiglia",
     empty_title: "Ancora nessuna casella condivisa",
     empty_desc:
-      "Crea un indirizzo come famiglia@astermail.org che tutta la tua famiglia può leggere e usare, senza password aggiuntiva.",
+      "Crea un indirizzo come famiglia@{{domain}} che tutta la tua famiglia può leggere e usare, senza password aggiuntiva.",
     frozen: "Congelata",
     rotation_needed: "Aggiorna accesso",
     rotation_explainer:

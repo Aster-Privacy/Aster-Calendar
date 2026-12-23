@@ -2273,7 +2273,7 @@ export const pt_br = {
     fam_welcome_step1_desc:
       "Cada pessoa da sua família tem a própria caixa de entrada privada e criptografada, totalmente separada da sua.",
     fam_welcome_step1_point1:
-      "Cada membro recebe seu próprio endereço @astermail.org",
+      "Cada membro recebe seu próprio endereço @{{domain}}",
     fam_welcome_step1_point2:
       "Privacidade total - os membros não podem ver os e-mails uns dos outros",
     fam_welcome_step1_point3: "Criptografia pós-quântica entre contas Aster",
@@ -10628,6 +10628,8 @@ export const pt_br = {
     try_again: "Tente novamente.",
     sign_in_domain_unsupported:
       "Entre com o endereço astermail.org ou aster.cx com que você se registrou. Endereços no seu próprio domínio chegam à mesma conta.",
+    sign_in_domain_unsupported_new_domain:
+      "Entre com o endereço aster.me, astermail.org ou aster.cx com que você se registrou. Endereços no seu próprio domínio chegam à mesma conta.",
     invalid_username: "Insira um nome de usuário entre 3 e 40 caracteres.",
     enter_password: "Sua senha é necessária para continuar.",
     password_too_long:
@@ -11373,7 +11375,7 @@ export const pt_br = {
     address_placeholder: "familia",
     empty_title: "Nenhuma caixa compartilhada ainda",
     empty_desc:
-      "Crie um endereço como familia@astermail.org que toda a sua família pode ler e usar, sem senha adicional.",
+      "Crie um endereço como familia@{{domain}} que toda a sua família pode ler e usar, sem senha adicional.",
     frozen: "Congelada",
     rotation_needed: "Atualizar acesso",
     rotation_explainer:

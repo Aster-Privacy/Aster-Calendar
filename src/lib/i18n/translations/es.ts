@@ -2257,7 +2257,7 @@ export const es = {
     fam_welcome_step1_desc:
       "Cada persona de tu familia tiene su propia bandeja privada y cifrada, completamente separada de la tuya.",
     fam_welcome_step1_point1:
-      "Cada miembro recibe su propia dirección @astermail.org",
+      "Cada miembro recibe su propia dirección @{{domain}}",
     fam_welcome_step1_point2:
       "Privacidad total: los miembros no pueden ver los correos de los demás",
     fam_welcome_step1_point3: "Cifrado poscuántico entre cuentas de Aster",
@@ -10589,6 +10589,8 @@ export const es = {
     try_again: "Inténtalo de nuevo.",
     sign_in_domain_unsupported:
       "Inicia sesion con la direccion astermail.org o aster.cx con la que te registraste. Las direcciones de tu propio dominio llegan a la misma cuenta.",
+    sign_in_domain_unsupported_new_domain:
+      "Inicia sesión con la dirección aster.me, astermail.org o aster.cx con la que te registraste. Las direcciones de tu propio dominio llegan a la misma cuenta.",
     invalid_username:
       "Introduce un nombre de usuario de entre 3 y 40 caracteres.",
     enter_password: "Por favor ingresa tu contraseña",
@@ -11327,7 +11329,7 @@ export const es = {
     address_placeholder: "familia",
     empty_title: "Aún no hay buzones compartidos",
     empty_desc:
-      "Crea una dirección como familia@astermail.org que toda tu familia pueda leer y usar, sin contraseña adicional.",
+      "Crea una dirección como familia@{{domain}} que toda tu familia pueda leer y usar, sin contraseña adicional.",
     frozen: "Congelado",
     rotation_needed: "Actualizar acceso",
     rotation_explainer:

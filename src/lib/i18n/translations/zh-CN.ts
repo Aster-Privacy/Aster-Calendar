@@ -2059,7 +2059,7 @@ export const zh_CN = {
     fam_welcome_step1_title: "欢迎使用家庭套餐",
     fam_welcome_step1_desc:
       "家庭中的每个人都拥有自己私密、加密的收件箱，与您的完全分离。",
-    fam_welcome_step1_point1: "每位成员都有自己的 @astermail.org 地址",
+    fam_welcome_step1_point1: "每位成员都有自己的 @{{domain}} 地址",
     fam_welcome_step1_point2: "完全隐私 - 成员之间无法查看彼此的邮件",
     fam_welcome_step1_point3: "Aster 账户之间采用后量子加密",
     fam_welcome_step2_title: "一个存储池，由您掌控",
@@ -9428,6 +9428,8 @@ export const zh_CN = {
     try_again: "请重试。",
     sign_in_domain_unsupported:
       "请使用注册时的 astermail.org 或 aster.cx 地址登录。您自有域名的地址指向同一个账户。",
+    sign_in_domain_unsupported_new_domain:
+      "请使用注册时的 aster.me、astermail.org 或 aster.cx 地址登录。您自有域名的地址指向同一个账户。",
     invalid_username: "请输入 3 到 40 个字符的用户名。",
     enter_password: "需要您的密码才能继续。",
     password_too_long: "这个密码超过了长度限制，缩短一些就可以。",
@@ -10083,7 +10085,7 @@ export const zh_CN = {
     address_placeholder: "家庭",
     empty_title: "还没有共享邮箱",
     empty_desc:
-      "创建一个像 family@astermail.org 这样的地址，全家人无需额外密码即可共同收发邮件。",
+      "创建一个像 family@{{domain}} 这样的地址，全家人无需额外密码即可共同收发邮件。",
     frozen: "已冻结",
     rotation_needed: "更新访问权限",
     rotation_explainer:

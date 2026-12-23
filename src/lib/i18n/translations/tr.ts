@@ -2236,7 +2236,7 @@ export const tr = {
     fam_welcome_step1_title: "Aile planınıza hoş geldiniz",
     fam_welcome_step1_desc:
       "Ailenizdeki herkes kendi özel, şifreli gelen kutusuna sahip olur - sizinkinden tamamen ayrı.",
-    fam_welcome_step1_point1: "Her üye kendi @astermail.org adresini alır",
+    fam_welcome_step1_point1: "Her üye kendi @{{domain}} adresini alır",
     fam_welcome_step1_point2:
       "Tam gizlilik - üyeler birbirlerinin e-postalarını göremez",
     fam_welcome_step1_point3:
@@ -10460,6 +10460,8 @@ export const tr = {
     try_again: "Tekrar deneyin.",
     sign_in_domain_unsupported:
       "Kaydolurken kullandığınız astermail.org ya da aster.cx adresiyle oturum açın. Kendi alan adınızdaki adresler de aynı hesaba ulaşır.",
+    sign_in_domain_unsupported_new_domain:
+      "Kaydolurken kullandığınız aster.me, astermail.org ya da aster.cx adresiyle oturum açın. Kendi alan adınızdaki adresler de aynı hesaba ulaşır.",
     invalid_username: "3 ile 40 karakter arasında bir kullanıcı adı girin.",
     enter_password: "Devam etmek için parolanıza ihtiyaç var.",
     password_too_long:
@@ -11185,7 +11187,7 @@ export const tr = {
     address_placeholder: "aile",
     empty_title: "Henüz ortak posta kutusu yok",
     empty_desc:
-      "aile@astermail.org gibi tüm ailenizin okuyup kullanabileceği bir adres oluşturun - ek şifre gerekmez.",
+      "aile@{{domain}} gibi tüm ailenizin okuyup kullanabileceği bir adres oluşturun - ek şifre gerekmez.",
     frozen: "Donduruldu",
     rotation_needed: "Erişimi güncelle",
     rotation_explainer:

@@ -110,6 +110,7 @@ interface LoginRequest {
   captcha_token?: string;
   client_platform?: string;
   is_adding_account?: boolean;
+  sign_in_group?: string;
 }
 
 interface LoginResponse {

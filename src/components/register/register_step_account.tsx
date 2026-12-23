@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/dropdown_menu";
 import { apply_input_transform } from "@/utils/input_transform";
 import { sanitize_username_input } from "@/services/sanitize";
+import { parse_signup_domain, signup_domains } from "@/lib/mail_domains";
 import { abuse_message_key } from "@/components/register/hooks/use_registration";
 import {
   OnboardingButton,
@@ -47,7 +48,7 @@ interface RegisterStepAccountProps {
 export const RegisterStepAccount = ({ reg }: RegisterStepAccountProps) => {
   const input_ref = useRef<HTMLInputElement>(null);
   const is_busy = reg.step === "generating";
-  const domains = ["astermail.org", "aster.cx"] as const;
+  const domains = signup_domains();
 
   return (
     <StepShell
@@ -114,11 +115,9 @@ export const RegisterStepAccount = ({ reg }: RegisterStepAccountProps) => {
                 const domain_part = raw.substring(at_index + 1).toLowerCase();
 
                 reg.set_username(local);
-                if (domain_part === "aster.cx") {
-                  reg.set_email_domain("aster.cx");
-                } else if (domain_part === "astermail.org") {
-                  reg.set_email_domain("astermail.org");
-                }
+                const typed_domain = parse_signup_domain(domain_part);
+
+                if (typed_domain) reg.set_email_domain(typed_domain);
               } else {
                 reg.set_username(
                   apply_input_transform(e.target, sanitize_username_input),

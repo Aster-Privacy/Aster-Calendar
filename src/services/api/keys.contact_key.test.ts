@@ -73,6 +73,24 @@ describe("contact key discovery", () => {
     h.post.mockReset();
   });
 
+  it.each(["aster.me", "astermail.org", "aster.cx"])(
+    "looks up the Aster key for an address on %s",
+    async (domain) => {
+      h.get.mockResolvedValue({
+        data: { username: "someone", public_key: armored_public_key },
+      });
+
+      const result = await discover_contact_key(`someone@${domain}`);
+
+      expect(result.data?.source).toBe("aster");
+      expect(result.data?.fingerprint).toBe(expected_fingerprint);
+      expect(h.get.mock.calls[0]?.[0]).toBe(
+        `/crypto/v1/keys/public/someone?email=${encodeURIComponent(`someone@${domain}`)}`,
+      );
+      expect(h.post).not.toHaveBeenCalled();
+    },
+  );
+
   it("returns the Aster key for an internal address", async () => {
     h.get.mockResolvedValue({
       data: { username: "someone", public_key: armored_public_key },

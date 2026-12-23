@@ -2256,7 +2256,7 @@ export const nl = {
     fam_welcome_step1_title: "Welkom bij je familieabonnement",
     fam_welcome_step1_desc:
       "Iedereen in je familie krijgt een eigen privé, versleutelde inbox - volledig gescheiden van de jouwe.",
-    fam_welcome_step1_point1: "Elk lid krijgt een eigen @astermail.org-adres",
+    fam_welcome_step1_point1: "Elk lid krijgt een eigen @{{domain}}-adres",
     fam_welcome_step1_point2:
       "Volledige privacy - leden kunnen elkaars e-mails niet zien",
     fam_welcome_step1_point3: "Post-kwantumversleuteling tussen Aster-accounts",
@@ -10562,6 +10562,8 @@ export const nl = {
     try_again: "Probeer het opnieuw.",
     sign_in_domain_unsupported:
       "Meld je aan met het astermail.org- of aster.cx-adres waarmee je je hebt geregistreerd. Adressen op je eigen domein komen op hetzelfde account uit.",
+    sign_in_domain_unsupported_new_domain:
+      "Meld je aan met het aster.me-, astermail.org- of aster.cx-adres waarmee je je hebt geregistreerd. Adressen op je eigen domein komen op hetzelfde account uit.",
     invalid_username: "Voer een gebruikersnaam in van 3 tot 40 tekens.",
     enter_password: "Je wachtwoord is nodig om door te gaan.",
     password_too_long:
@@ -11305,7 +11307,7 @@ export const nl = {
     address_placeholder: "familie",
     empty_title: "Nog geen gedeelde mailboxen",
     empty_desc:
-      "Maak een adres zoals familie@astermail.org dat je hele gezin kan lezen en gebruiken - zonder extra wachtwoord.",
+      "Maak een adres zoals familie@{{domain}} dat je hele gezin kan lezen en gebruiken - zonder extra wachtwoord.",
     frozen: "Bevroren",
     rotation_needed: "Toegang bijwerken",
     rotation_explainer:

@@ -43,6 +43,7 @@ import { use_peer_profile } from "@/hooks/use_peer_profile";
 import { use_preferences } from "@/contexts/preferences_context";
 
 const ASTER_DOMAINS = new Set([
+  "aster.me",
   "astermail.org",
   "aster.cx",
   "astermail.me",

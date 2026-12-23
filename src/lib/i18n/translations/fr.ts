@@ -2269,7 +2269,7 @@ export const fr = {
     fam_welcome_step1_desc:
       "Chaque personne de votre famille dispose de sa propre boîte privée et chiffrée, complètement séparée de la vôtre.",
     fam_welcome_step1_point1:
-      "Chaque membre reçoit sa propre adresse @astermail.org",
+      "Chaque membre reçoit sa propre adresse @{{domain}}",
     fam_welcome_step1_point2:
       "Confidentialité totale : les membres ne peuvent pas voir les e-mails des autres",
     fam_welcome_step1_point3:
@@ -10719,6 +10719,8 @@ export const fr = {
     try_again: "Réessayez.",
     sign_in_domain_unsupported:
       "Connectez-vous avec l'adresse astermail.org ou aster.cx utilisee lors de votre inscription. Les adresses sur votre propre domaine mènent au même compte.",
+    sign_in_domain_unsupported_new_domain:
+      "Connectez-vous avec l'adresse aster.me, astermail.org ou aster.cx utilisée lors de votre inscription. Les adresses sur votre propre domaine mènent au même compte.",
     invalid_username: "Saisissez un nom d'utilisateur de 3 à 40 caractères.",
     enter_password: "Votre mot de passe est nécessaire pour continuer.",
     password_too_long:
@@ -11462,7 +11464,7 @@ export const fr = {
     address_placeholder: "famille",
     empty_title: "Aucune boîte partagée pour l'instant",
     empty_desc:
-      "Créez une adresse comme famille@astermail.org que toute votre famille peut lire et utiliser - sans mot de passe supplémentaire.",
+      "Créez une adresse comme famille@{{domain}} que toute votre famille peut lire et utiliser - sans mot de passe supplémentaire.",
     frozen: "Gelée",
     rotation_needed: "Mettre à jour l'accès",
     rotation_explainer:
