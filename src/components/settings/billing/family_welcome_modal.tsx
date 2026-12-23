@@ -33,6 +33,7 @@ import { Modal } from "@/components/ui/modal";
 import { format_bytes } from "@/lib/utils";
 import { use_should_reduce_motion } from "@/provider";
 import { use_translation } from "@/lib/i18n/context";
+import { default_signup_domain } from "@/lib/mail_domains";
 
 interface FamilyWelcomeModalProps {
   is_open: boolean;
@@ -175,7 +176,9 @@ export function FamilyWelcomeModal({
               {current.points.map((point, i) => (
                 <li key={i} className="flex items-start gap-2.5">
                   <CheckCircleIcon className="w-4 h-4 flex-shrink-0 mt-0.5 text-green-500" />
-                  <span className="text-sm text-txt-primary">{t(point)}</span>
+                  <span className="text-sm text-txt-primary">
+                    {t(point, { domain: default_signup_domain() })}
+                  </span>
                 </li>
               ))}
             </ul>

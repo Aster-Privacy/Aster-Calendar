@@ -24,6 +24,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 import { app_locale } from "@/utils/date_format";
+import { primary_address_domains } from "@/lib/mail_domains";
 
 export const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
@@ -84,7 +85,7 @@ export function format_number(value: number): string {
   }
 }
 
-const OFFICIAL_SENDER_DOMAINS = new Set(["astermail.org", "aster.cx"]);
+const OFFICIAL_SENDER_DOMAINS = new Set<string>(primary_address_domains());
 
 function official_sender_parts(
   email?: string | null,

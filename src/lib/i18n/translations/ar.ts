@@ -2449,7 +2449,7 @@ export const ar = {
     fam_welcome_step1_title: "مرحباً بك في خطة العائلة",
     fam_welcome_step1_desc:
       "يحصل كل فرد في عائلتك على صندوق وارد خاص ومشفّر - منفصل تماماً عن صندوقك.",
-    fam_welcome_step1_point1: "يحصل كل عضو على عنوان @astermail.org خاص به",
+    fam_welcome_step1_point1: "يحصل كل عضو على عنوان @{{domain}} خاص به",
     fam_welcome_step1_point2:
       "خصوصية كاملة - لا يمكن للأعضاء رؤية رسائل بعضهم البعض",
     fam_welcome_step1_point3: "تشفير مقاوم للحوسبة الكمومية بين حسابات Aster",
@@ -10323,6 +10323,8 @@ export const ar = {
     try_again: "حاول مجددًا.",
     sign_in_domain_unsupported:
       "سجل الدخول بعنوان astermail.org أو aster.cx الذي سجلت به. العناوين على نطاقك الخاص تصل إلى الحساب نفسه.",
+    sign_in_domain_unsupported_new_domain:
+      "سجل الدخول بعنوان aster.me أو astermail.org أو aster.cx الذي سجلت به. العناوين على نطاقك الخاص تصل إلى الحساب نفسه.",
     invalid_username: "أدخل اسم مستخدم يتكوّن من 3 إلى 40 حرفًا.",
     enter_password: "كلمة المرور لازمة للمتابعة.",
     password_too_long: "كلمة المرور هذه تتجاوز حد الطول. كلمة أقصر ستعمل.",
@@ -11034,7 +11036,7 @@ export const ar = {
     address_placeholder: "family",
     empty_title: "لا توجد صناديق بريد مشتركة بعد",
     empty_desc:
-      "أنشئ عنوانًا مثل family@astermail.org يمكن لجميع أفراد عائلتك قراءته واستخدامه - دون كلمة مرور إضافية.",
+      "أنشئ عنوانًا مثل family@{{domain}} يمكن لجميع أفراد عائلتك قراءته واستخدامه - دون كلمة مرور إضافية.",
     frozen: "مجمّد",
     rotation_needed: "تحديث الصلاحيات",
     rotation_explainer:

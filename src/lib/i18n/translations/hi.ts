@@ -2171,7 +2171,7 @@ export const hi = {
     fam_welcome_step1_title: "आपके परिवार प्लान में आपका स्वागत है",
     fam_welcome_step1_desc:
       "आपके परिवार के हर व्यक्ति को अपना निजी, एन्क्रिप्टेड इनबॉक्स मिलता है, जो आपके इनबॉक्स से पूरी तरह अलग है।",
-    fam_welcome_step1_point1: "हर सदस्य को अपना @astermail.org पता मिलता है",
+    fam_welcome_step1_point1: "हर सदस्य को अपना @{{domain}} पता मिलता है",
     fam_welcome_step1_point2: "पूरी निजता, सदस्य एक-दूसरे की ईमेल नहीं देख सकते",
     fam_welcome_step1_point3: "Aster खातों के बीच पोस्ट-क्वांटम एन्क्रिप्शन",
     fam_welcome_step2_title: "एक स्टोरेज पूल, नियंत्रण आपका",
@@ -10054,6 +10054,8 @@ export const hi = {
     try_again: "फिर से कोशिश करें।",
     sign_in_domain_unsupported:
       "जिस astermail.org या aster.cx पते से आपने पंजीकरण किया था, उसी से साइन इन करें। आपके अपने डोमेन के पते भी उसी खाते तक पहुंचते हैं।",
+    sign_in_domain_unsupported_new_domain:
+      "जिस aster.me, astermail.org या aster.cx पते से आपने पंजीकरण किया था, उसी से साइन इन करें। आपके अपने डोमेन के पते भी उसी खाते तक पहुंचते हैं।",
     invalid_username: "3 से 40 वर्णों के बीच का उपयोगकर्ता नाम दर्ज करें।",
     enter_password: "जारी रखने के लिए आपका पासवर्ड ज़रूरी है।",
     password_too_long: "यह पासवर्ड लंबाई की सीमा से बड़ा है। छोटा पासवर्ड काम करेगा।",
@@ -10757,7 +10759,7 @@ export const hi = {
     address_placeholder: "परिवार",
     empty_title: "अभी कोई साझा मेलबॉक्स नहीं है",
     empty_desc:
-      "family@astermail.org जैसा पता बनाएं जिसे आपके परिवार का हर सदस्य पढ़ सके और उससे भेज सके, बिना किसी अलग पासवर्ड के।",
+      "family@{{domain}} जैसा पता बनाएं जिसे आपके परिवार का हर सदस्य पढ़ सके और उससे भेज सके, बिना किसी अलग पासवर्ड के।",
     frozen: "रोका हुआ",
     rotation_needed: "पहुंच अपडेट करें",
     rotation_explainer:

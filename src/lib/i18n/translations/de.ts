@@ -2270,7 +2270,7 @@ export const de = {
     fam_welcome_step1_desc:
       "Jedes Familienmitglied erhält ein eigenes privates, verschlüsseltes Postfach - vollständig getrennt von Ihrem.",
     fam_welcome_step1_point1:
-      "Jedes Mitglied erhält eine eigene @astermail.org-Adresse",
+      "Jedes Mitglied erhält eine eigene @{{domain}}-Adresse",
     fam_welcome_step1_point2:
       "Volle Privatsphäre - Mitglieder können die E-Mails der anderen nicht sehen",
     fam_welcome_step1_point3:
@@ -10713,6 +10713,8 @@ export const de = {
     try_again: "Versuchen Sie es erneut.",
     sign_in_domain_unsupported:
       "Melden Sie sich mit der astermail.org- oder aster.cx-Adresse an, mit der Sie sich registriert haben. Adressen auf Ihrer eigenen Domain führen zum selben Konto.",
+    sign_in_domain_unsupported_new_domain:
+      "Melden Sie sich mit der aster.me-, astermail.org- oder aster.cx-Adresse an, mit der Sie sich registriert haben. Adressen auf Ihrer eigenen Domain führen zum selben Konto.",
     invalid_username: "Geben Sie einen Benutzernamen mit 3 bis 40 Zeichen ein.",
     enter_password: "Ihr Passwort wird zum Fortfahren benötigt.",
     password_too_long:
@@ -11470,7 +11472,7 @@ export const de = {
     address_placeholder: "familie",
     empty_title: "Noch keine geteilten Postfächer",
     empty_desc:
-      "Erstellen Sie eine Adresse wie familie@astermail.org, die Ihre ganze Familie lesen und zum Senden nutzen kann - ohne zusätzliches Passwort.",
+      "Erstellen Sie eine Adresse wie familie@{{domain}}, die Ihre ganze Familie lesen und zum Senden nutzen kann - ohne zusätzliches Passwort.",
     frozen: "Eingefroren",
     rotation_needed: "Zugriff aktualisieren",
     rotation_explainer:

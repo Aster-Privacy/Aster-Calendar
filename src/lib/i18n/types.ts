@@ -10212,6 +10212,7 @@ export interface ErrorTranslations {
   session_expired: string;
   try_again: string;
   sign_in_domain_unsupported: string;
+  sign_in_domain_unsupported_new_domain: string;
   invalid_username: string;
   enter_password: string;
   password_too_long: string;

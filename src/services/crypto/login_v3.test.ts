@@ -304,6 +304,7 @@ describe("enrollment and sign-in", () => {
         remember_me: true,
         captcha_token: "captcha",
         client_platform: "web",
+        sign_in_group: "group-1",
       },
       proof,
     );
@@ -316,6 +317,7 @@ describe("enrollment and sign-in", () => {
         remember_me: true,
         captcha_token: "captcha",
         client_platform: "web",
+        sign_in_group: "group-1",
       }),
     );
   });

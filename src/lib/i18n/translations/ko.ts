@@ -2214,7 +2214,7 @@ export const ko = {
     fam_welcome_step1_desc:
       "가족 구성원 모두가 내 것과 완전히 분리된 자신만의 비공개 암호화 받은편지함을 갖게 됩니다.",
     fam_welcome_step1_point1:
-      "각 구성원이 자신만의 @astermail.org 주소를 받습니다",
+      "각 구성원이 자신만의 @{{domain}} 주소를 받습니다",
     fam_welcome_step1_point2:
       "완전한 프라이버시 - 구성원끼리 서로의 이메일을 볼 수 없습니다",
     fam_welcome_step1_point3: "Aster 계정 간 양자 내성 암호화",
@@ -10159,6 +10159,8 @@ export const ko = {
     try_again: "다시 시도하세요.",
     sign_in_domain_unsupported:
       "가입할 때 사용한 astermail.org 또는 aster.cx 주소로 로그인하세요. 직접 보유한 도메인의 주소도 같은 계정으로 연결됩니다.",
+    sign_in_domain_unsupported_new_domain:
+      "가입할 때 사용한 aster.me, astermail.org 또는 aster.cx 주소로 로그인하세요. 직접 보유한 도메인의 주소도 같은 계정으로 연결됩니다.",
     invalid_username: "3자에서 40자 사이의 사용자 이름을 입력하세요.",
     enter_password: "계속하려면 비밀번호가 필요합니다.",
     password_too_long:
@@ -10878,7 +10880,7 @@ export const ko = {
     address_placeholder: "family",
     empty_title: "아직 공유 메일함이 없습니다",
     empty_desc:
-      "family@astermail.org 같은 주소를 만들면 온 가족이 추가 비밀번호 없이 읽고 보낼 수 있습니다.",
+      "family@{{domain}} 같은 주소를 만들면 온 가족이 추가 비밀번호 없이 읽고 보낼 수 있습니다.",
     frozen: "동결됨",
     rotation_needed: "접근 권한 업데이트",
     rotation_explainer:

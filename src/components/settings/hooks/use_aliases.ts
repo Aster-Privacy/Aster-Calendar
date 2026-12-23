@@ -21,6 +21,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 
 import { use_i18n } from "@/lib/i18n/context";
+import { primary_address_domains } from "@/lib/mail_domains";
 import { app_pathname } from "@/lib/account_index_url";
 import { use_plan_limits } from "@/hooks/use_plan_limits";
 import { show_toast } from "@/components/toast/simple_toast";
@@ -55,9 +56,8 @@ import {
 } from "@/services/api/domains";
 import { app_locale, get_display_time_zone } from "@/utils/date_format";
 
-const DEFAULT_DOMAINS = [
-  "astermail.org",
-  "aster.cx",
+const DEFAULT_DOMAINS: string[] = [
+  ...primary_address_domains(),
   "astermail.me",
   "astermail.net",
 ];

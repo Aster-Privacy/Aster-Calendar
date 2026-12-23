@@ -2224,7 +2224,7 @@ export const ja = {
     fam_welcome_step1_desc:
       "家族一人ひとりが、あなたのものとは完全に分離された、プライベートで暗号化された受信トレイを持てます。",
     fam_welcome_step1_point1:
-      "各メンバーが自分専用の @astermail.org アドレスを取得",
+      "各メンバーが自分専用の @{{domain}} アドレスを取得",
     fam_welcome_step1_point2:
       "完全なプライバシー - メンバー同士のメールは見えません",
     fam_welcome_step1_point3: "Aster アカウント間の耐量子暗号化",
@@ -10364,6 +10364,8 @@ export const ja = {
     try_again: "もう一度お試しください。",
     sign_in_domain_unsupported:
       "登録時の astermail.org または aster.cx のアドレスでサインインしてください。独自ドメインのアドレスも同じアカウントに届きます。",
+    sign_in_domain_unsupported_new_domain:
+      "登録時の aster.me、astermail.org、または aster.cx のアドレスでサインインしてください。独自ドメインのアドレスも同じアカウントに届きます。",
     invalid_username: "3 〜 40 文字のユーザー名を入力してください。",
     enter_password: "続行するにはパスワードが必要です。",
     password_too_long:
@@ -11100,7 +11102,7 @@ export const ja = {
     address_placeholder: "family",
     empty_title: "共有メールボックスはまだありません",
     empty_desc:
-      "family@astermail.org のようなアドレスを作成すると、家族全員が追加のパスワードなしで送受信できます。",
+      "family@{{domain}} のようなアドレスを作成すると、家族全員が追加のパスワードなしで送受信できます。",
     frozen: "凍結中",
     rotation_needed: "アクセスを更新",
     rotation_explainer:

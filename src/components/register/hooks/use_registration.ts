@@ -100,6 +100,11 @@ import {
 } from "@/services/sanitize";
 import { check_password_breach } from "@/services/breach_check";
 import { EMAIL_REGEX } from "@/lib/utils";
+import {
+  type SignupDomain,
+  default_signup_domain,
+  parse_signup_domain,
+} from "@/lib/mail_domains";
 import { use_i18n } from "@/lib/i18n/context";
 import { user_facing_error } from "@/utils/user_facing_error";
 import { get_safe_next_path } from "@/pages/sign_in_helpers";
@@ -162,7 +167,7 @@ export async function publish_registration_prekey_bundle(
 export interface RegistrationClaimOptions {
   claim_token?: string;
   claim_username?: string;
-  claim_domain?: "astermail.org" | "aster.cx";
+  claim_domain?: SignupDomain;
 }
 
 const USERNAME_CONFLICT_PATTERN = /^registration failed$|already taken/i;
@@ -196,7 +201,7 @@ interface RegistrationHistoryState {
 interface RegistrationResumeState {
   step: RegistrationStep;
   username: string;
-  email_domain: "astermail.org" | "aster.cx";
+  email_domain: SignupDomain;
   display_name: string;
   generated_email: string;
   recovery_email: string;
@@ -217,7 +222,7 @@ function read_resume_state(): RegistrationResumeState | null {
       step: parsed.step,
       username: typeof parsed.username === "string" ? parsed.username : "",
       email_domain:
-        parsed.email_domain === "aster.cx" ? "aster.cx" : "astermail.org",
+        parse_signup_domain(parsed.email_domain) ?? default_signup_domain(),
       display_name:
         typeof parsed.display_name === "string" ? parsed.display_name : "",
       generated_email:
@@ -386,12 +391,10 @@ export function use_registration(options?: RegistrationClaimOptions) {
   const [display_name, set_display_name] = useState(
     resume_state_ref.current?.display_name ?? "",
   );
-  const [email_domain, set_email_domain] = useState<
-    "astermail.org" | "aster.cx"
-  >(
+  const [email_domain, set_email_domain] = useState<SignupDomain>(
     options?.claim_domain ??
       resume_state_ref.current?.email_domain ??
-      "astermail.org",
+      default_signup_domain(),
   );
   const [password, set_password] = useState("");
   const [confirm_password, set_confirm_password] = useState("");
