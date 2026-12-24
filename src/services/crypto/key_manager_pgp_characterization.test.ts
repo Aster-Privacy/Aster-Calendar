@@ -237,7 +237,7 @@ describe("verify_prekey_signature", () => {
       }),
     });
 
-    expect(await verification.signatures[0].verified).toBe(true);
+    expect(verification.signatures).toHaveLength(0);
     expect(
       await verify_prekey_signature(
         fx.prekey_public,

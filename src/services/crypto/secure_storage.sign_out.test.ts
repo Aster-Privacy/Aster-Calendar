@@ -40,15 +40,16 @@ const { secure_clear_local_storage, wipe_all_storage } = await import(
 
 describe("storage cleanup", () => {
   it("finishes the cleanup and reports a database that was not deleted", async () => {
-    vi.stubGlobal("indexedDB", {
-      deleteDatabase: () => {
-        const request: { onsuccess?: () => void } = {};
+    const delete_spy = vi
+      .spyOn(indexedDB, "deleteDatabase")
+      .mockImplementation(() => {
+        const request = {} as IDBOpenDBRequest;
 
-        queueMicrotask(() => request.onsuccess?.());
+        queueMicrotask(() => request.onsuccess?.(new Event("success")));
 
         return request;
-      },
-    });
+      });
+
     localStorage.setItem("astermail_vault_nonce", "temporary");
     try {
       await expect(wipe_all_storage()).rejects.toThrow(
@@ -56,7 +57,7 @@ describe("storage cleanup", () => {
       );
       expect(localStorage.getItem("astermail_vault_nonce")).toBeNull();
     } finally {
-      vi.unstubAllGlobals();
+      delete_spy.mockRestore();
     }
   });
 
