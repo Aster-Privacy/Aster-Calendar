@@ -5155,6 +5155,8 @@ export const tr = {
     "connection.status_disconnected": "Bağlantı kesildi",
     "connection.tor_unavailable_fallback":
       "Tor, Aster Calendar'de kullanılamıyor, bu nedenle artık doğrudan bağlanıyorsunuz. Tor'u kullanmak için Aster Calendar'i Tor Browser'da açın.",
+    "connection.relay_unavailable_fallback":
+      "CDN aktarıcısı bu adreste kullanılamıyor, bu nedenle Aster doğrudan bağlantıya geçti.",
     "connection.tor_blocked":
       "Tor kapalı ve trafiğinizin sızmaması için bu isteği engelledik. Tor'u açmak onun geçmesine olanak verir.",
     "connection.tor_blocked_connecting":

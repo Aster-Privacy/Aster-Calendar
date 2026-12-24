@@ -5201,6 +5201,8 @@ export const nl = {
     "connection.status_disconnected": "Niet verbonden",
     "connection.tor_unavailable_fallback":
       "Tor is niet beschikbaar in Aster Calendar, dus je maakt nu rechtstreeks verbinding. Open Aster Calendar in Tor Browser om Tor te gebruiken.",
+    "connection.relay_unavailable_fallback":
+      "De CDN-relay is niet beschikbaar op dit adres, dus Aster is overgeschakeld naar een directe verbinding.",
     "connection.tor_blocked":
       "Tor staat uit, en we hebben dit verzoek geblokkeerd om je verkeer niet te laten weglekken. Tor inschakelen laat het door.",
     "connection.tor_blocked_connecting":

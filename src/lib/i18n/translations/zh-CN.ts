@@ -4677,6 +4677,8 @@ export const zh_CN = {
     "connection.status_disconnected": "已断开",
     "connection.tor_unavailable_fallback":
       "Aster Calendar 不支持 Tor，因此您现在使用的是直连。如需使用 Tor，请在 Tor Browser 中打开 Aster Calendar。",
+    "connection.relay_unavailable_fallback":
+      "CDN 中继在此地址不可用，因此 Aster 已切换为直连。",
     "connection.tor_blocked":
       "Tor 已关闭，为防止流量泄露，我们已拦截此请求。请启用 Tor 后再继续。",
     "connection.tor_blocked_connecting":

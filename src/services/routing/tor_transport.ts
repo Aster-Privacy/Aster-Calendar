@@ -71,7 +71,11 @@ export function is_snowflake_supported(): boolean {
 }
 
 export function is_cdn_relay_supported(): boolean {
-  return true;
+  if (typeof window === "undefined") return true;
+
+  const { hostname } = window.location;
+
+  return hostname !== "aster.me" && !hostname.endsWith(".aster.me");
 }
 
 function start_tor_status_polling(): void {

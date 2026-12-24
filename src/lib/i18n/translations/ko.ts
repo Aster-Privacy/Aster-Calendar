@@ -5035,6 +5035,8 @@ export const ko = {
     "connection.status_disconnected": "연결 끊김",
     "connection.tor_unavailable_fallback":
       "Aster Calendar에서는 Tor를 사용할 수 없어 현재 직접 연결되어 있습니다. Tor를 사용하려면 Tor Browser에서 Aster Calendar을 여세요.",
+    "connection.relay_unavailable_fallback":
+      "이 주소에서는 CDN 릴레이를 사용할 수 없어 Aster가 직접 연결로 전환했습니다.",
     "connection.tor_blocked":
       "Tor가 활성화되지 않았습니다. 익명성 보호를 위해 요청이 차단되었습니다.",
     "connection.tor_blocked_connecting":
