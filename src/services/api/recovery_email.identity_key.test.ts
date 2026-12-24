@@ -20,16 +20,18 @@
 //
 import type { EncryptedVault } from "@/services/crypto/key_manager";
 
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./client", () => ({
   api_client: {
     get: vi.fn(async () => ({ data: null, error: "unused" })),
     put: vi.fn(async () => ({ data: { success: true }, error: null })),
+    post: vi.fn(async () => ({ data: { success: true }, error: null })),
   },
 }));
 
-import { encrypt_recovery_email } from "./recovery_email";
+import { api_client } from "./client";
+import { encrypt_recovery_email, get_recovery_email } from "./recovery_email";
 
 import { IdentityKeyMissingError } from "@/services/crypto/identity_key_required";
 
@@ -55,5 +57,35 @@ describe("encrypt_recovery_email", () => {
 
     expect(result.encrypted.length).toBeGreaterThan(0);
     expect(result.nonce.length).toBeGreaterThan(0);
+  });
+});
+
+describe("get_recovery_email", () => {
+  beforeEach(() => {
+    vi.mocked(api_client.post).mockClear();
+  });
+
+  it("reads a verified address without sending it anywhere", async () => {
+    const vault = vault_with("a-real-identity-key-value");
+    const { encrypted, nonce } = await encrypt_recovery_email(
+      "person@example.com",
+      vault,
+    );
+
+    vi.mocked(api_client.get).mockResolvedValueOnce({
+      data: {
+        encrypted_email: encrypted,
+        email_nonce: nonce,
+        verified: true,
+        has_server_enc: false,
+      },
+    });
+
+    const { data } = await get_recovery_email(vault);
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(data.email).toBe("person@example.com");
+    expect(api_client.post).not.toHaveBeenCalled();
   });
 });

@@ -51,6 +51,7 @@ vi.mock("../api/client", () => ({
 }));
 
 vi.mock("./memory_key_store", () => ({
+  get_vault_from_memory: () => null,
   has_vault_in_memory: () => true,
   get_derived_encryption_key: () => new Uint8Array(32),
 }));

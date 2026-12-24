@@ -159,6 +159,8 @@ export interface EncryptedVault {
   recovery_backup_v2?: boolean;
   ratchet_state_v2?: boolean;
   ratchet_sync_floors?: Record<string, number>;
+  prekey_seal_key?: string;
+  prekey_seal_migrated?: boolean;
 }
 
 export interface StorageRekeyState {

@@ -26,6 +26,9 @@ const state = vi.hoisted(() => ({
   server_vault: null as EncryptedVault | null,
   memory: null as EncryptedVault | null,
   stored: [] as EncryptedVault[],
+  owner: "user-refresh" as string | null,
+  account: "user-refresh",
+  epoch: 0,
 }));
 
 vi.mock("../api/client", () => ({
@@ -40,7 +43,7 @@ vi.mock("../api/client", () => ({
 }));
 
 vi.mock("../account_manager", () => ({
-  get_current_account: async () => ({ user: { id: "user-refresh" } }),
+  get_current_account: async () => ({ user: { id: state.account } }),
 }));
 
 vi.mock("./key_manager", () => ({
@@ -50,6 +53,9 @@ vi.mock("./key_manager", () => ({
 vi.mock("./memory_key_store", () => ({
   get_passphrase_from_memory: () => "pass",
   get_vault_from_memory: () => state.memory,
+  get_vault_account_epoch: () => state.epoch,
+  is_vault_owned_by: (user_id: string) =>
+    state.owner === null || state.owner === user_id,
   store_vault_in_memory: vi.fn(async (vault: EncryptedVault) => {
     state.stored.push(vault);
   }),
@@ -80,6 +86,9 @@ function vault_at(
 beforeEach(() => {
   reset_vault_refresh_state();
   state.stored = [];
+  state.owner = "user-refresh";
+  state.account = "user-refresh";
+  state.epoch = 0;
   state.memory = vault_at(5, "current-identity");
   pin_vault_generation("user-refresh", state.memory);
 });
@@ -113,6 +122,40 @@ describe("vault refresh", () => {
     expect(refreshed?.vault).toBe(state.server_vault);
     await expect(adopt_refreshed_vault(refreshed as NonNullable<typeof refreshed>)).resolves.toBe(true);
     expect(state.stored).toHaveLength(1);
+  });
+
+  it.each([
+    ["the open vault belongs to another account", "user-next"],
+    ["no vault owner is known for the account in use", null],
+  ])("leaves memory alone when %s", async (_, owner) => {
+    state.server_vault = vault_at(6, "new-identity");
+
+    const refreshed = await fetch_refreshed_vault();
+
+    state.owner = owner;
+    state.account = "user-next";
+
+    await expect(
+      adopt_refreshed_vault(refreshed as NonNullable<typeof refreshed>),
+    ).resolves.toBe(false);
+    expect(state.stored).toHaveLength(0);
+    expect(
+      localStorage.getItem("astermail_encrypted_vault_user-refresh"),
+    ).toBeNull();
+  });
+
+  it("leaves memory alone when the account changes while it waits", async () => {
+    state.server_vault = vault_at(6, "new-identity");
+
+    const refreshed = await fetch_refreshed_vault();
+    const adoption = adopt_refreshed_vault(
+      refreshed as NonNullable<typeof refreshed>,
+    );
+
+    state.epoch = 1;
+
+    await expect(adoption).resolves.toBe(false);
+    expect(state.stored).toHaveLength(0);
   });
 
   it("adopts a copy another app wrote without generation fields", async () => {

@@ -29,6 +29,7 @@ import {
   is_pq_upload_rate_limited,
   list_pq_secret_ids,
 } from "./pq_prekey_store";
+import { prekeys_use_dedicated_seal } from "./prekey_seal_state";
 
 const PQ_PREKEY_BATCH_SIZE = 20;
 const REPLENISHMENT_DEBOUNCE_MS = 5000;
@@ -274,7 +275,7 @@ async function pq_replenishment_needed(): Promise<boolean> {
 export async function generate_and_upload_prekeys(
   force: boolean = false,
 ): Promise<boolean> {
-  if (is_pq_upload_rate_limited()) {
+  if (is_pq_upload_rate_limited() || prekeys_use_dedicated_seal()) {
     return false;
   }
 
