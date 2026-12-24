@@ -107,6 +107,35 @@ describe("X3DH Key Exchange Protocol", () => {
       expect(result.ephemeral_public_key.length).toBe(65);
     });
 
+    it("should keep the ephemeral private key non-extractable", async () => {
+      const sender_identity = await generate_exportable_ke_keypair();
+      const recipient_identity = await generate_exportable_ke_keypair();
+      const recipient_signed_prekey = await generate_exportable_ke_keypair();
+      const generate_key = vi.spyOn(crypto.subtle, "generateKey");
+
+      try {
+        await perform_x3dh_sender(sender_identity.secret_key_jwk, {
+          kem_identity_key: array_to_base64(recipient_identity.public_key_raw),
+          signed_prekey: array_to_base64(
+            recipient_signed_prekey.public_key_raw,
+          ),
+          signed_prekey_signature: "",
+        });
+
+        const pairs = (await Promise.all(
+          generate_key.mock.results.map((result) => result.value),
+        )) as CryptoKeyPair[];
+
+        expect(pairs).toHaveLength(1);
+        expect(pairs[0].privateKey.extractable).toBe(false);
+        await expect(
+          crypto.subtle.exportKey("jwk", pairs[0].privateKey),
+        ).rejects.toThrow();
+      } finally {
+        generate_key.mockRestore();
+      }
+    });
+
     it("should produce unique ephemeral keys each time", async () => {
       const sender_identity = await generate_exportable_ke_keypair();
       const recipient_identity = await generate_exportable_ke_keypair();

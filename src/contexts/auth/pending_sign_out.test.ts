@@ -32,6 +32,8 @@ vi.mock("./purge_local_data", () => ({
 vi.mock("./signed_out_account_caches", () => ({
   clear_signed_out_account_caches: vi.fn(async (id: string) => {
     calls.push(`caches:${id}`);
+
+    return true;
   }),
 }));
 vi.mock("./session_passphrase", () => ({
@@ -84,7 +86,9 @@ import {
   read_pending_sign_out,
   run_pending_sign_out,
 } from "./pending_sign_out";
+import { release_kept_sign_out } from "./pending_sign_out_marker";
 import { purge_all_local_data } from "./purge_local_data";
+import { clear_signed_out_account_caches } from "./signed_out_account_caches";
 
 describe("pending sign-out", () => {
   beforeEach(() => {
@@ -186,6 +190,89 @@ describe("pending sign-out", () => {
     release();
     await running;
     expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("keeps the marker when a full wipe is incomplete and retries it", async () => {
+    vi.mocked(purge_all_local_data).mockResolvedValueOnce(false);
+    mark_sign_out_pending({ kind: "all" });
+
+    expect(await run_pending_sign_out({ kind: "all" })).toBe(false);
+    expect(read_pending_sign_out()).toEqual({ kind: "all", attempts: 1 });
+
+    expect(await finish_pending_sign_out()).toBe(true);
+    expect(purge_all_local_data).toHaveBeenLastCalledWith({ local_only: true });
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("keeps the marker when a wipe throws", async () => {
+    vi.mocked(purge_all_local_data).mockRejectedValueOnce(new Error("storage"));
+
+    await expect(run_pending_sign_out({ kind: "all" })).rejects.toThrow(
+      "storage",
+    );
+    expect(read_pending_sign_out()).toEqual({ kind: "all", attempts: 1 });
+  });
+
+  it("stops retrying after three incomplete wipes", async () => {
+    vi.mocked(purge_all_local_data)
+      .mockResolvedValueOnce(false)
+      .mockResolvedValueOnce(false)
+      .mockResolvedValueOnce(false);
+    mark_sign_out_pending({ kind: "all" });
+
+    await finish_pending_sign_out();
+    await finish_pending_sign_out();
+    expect(read_pending_sign_out()).toEqual({ kind: "all", attempts: 2 });
+
+    await finish_pending_sign_out();
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("retries one account without touching the remaining session", async () => {
+    const pending = {
+      kind: "account",
+      account_id: "acct-a",
+      survivor_id: "acct-b",
+    } as const;
+
+    vi.mocked(clear_signed_out_account_caches).mockResolvedValueOnce(false);
+    expect(await run_pending_sign_out(pending)).toBe(false);
+    expect(read_pending_sign_out()).toEqual({ ...pending, attempts: 1 });
+    calls.length = 0;
+
+    await finish_pending_sign_out();
+    expect(calls).toEqual([
+      "caches:acct-a",
+      "vault:acct-a",
+      "passphrase:acct-a",
+      "timeout:acct-a",
+      "app_lock:acct-a",
+      "unlock:acct-a",
+      "remove:acct-a",
+    ]);
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("drops a kept marker once the account signs in again", async () => {
+    const pending = {
+      kind: "account",
+      account_id: "acct-a",
+      survivor_id: "acct-b",
+    } as const;
+
+    vi.mocked(clear_signed_out_account_caches).mockResolvedValueOnce(false);
+    await run_pending_sign_out(pending);
+
+    release_kept_sign_out("acct-b");
+    expect(read_pending_sign_out()).not.toBeNull();
+    release_kept_sign_out("acct-a");
+    expect(read_pending_sign_out()).toBeNull();
+  });
+
+  it("does not drop a marker whose first wipe has not run", () => {
+    mark_sign_out_pending({ kind: "all" });
+    release_kept_sign_out("acct-a");
+    expect(read_pending_sign_out()).toEqual({ kind: "all" });
   });
 
   it("clears the marker on request", () => {

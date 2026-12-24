@@ -30,6 +30,11 @@ import {
   MASTER_KEY_VAULT_FORMAT,
   store_vault_in_memory,
 } from "./memory_key_store";
+import { is_retired_kek } from "./retired_identity_keks";
+import {
+  merge_retired_storage_kek_ids,
+  strip_retired_storage_keks,
+} from "./retired_storage_keks";
 import { collect_vault_key_fingerprints } from "./vault_key_fingerprints";
 import {
   apply_generation_markers,
@@ -137,18 +142,27 @@ function storage_key_fields_match(
 
 function merge_legacy_keks(
   server: EncryptedVault["legacy_keks"],
+  base: EncryptedVault["legacy_keks"] | null,
   next: EncryptedVault["legacy_keks"],
 ): EncryptedVault["legacy_keks"] {
   const merged = [...(server ?? [])];
   const seen = new Set(merged.map((entry) => entry.k));
+  const carried = new Set((base ?? []).map((entry) => entry.k));
+  let withheld = false;
 
   for (const entry of next ?? []) {
     if (seen.has(entry.k)) continue;
+    if (carried.has(entry.k) && is_retired_kek(entry.k)) {
+      withheld = true;
+      continue;
+    }
     seen.add(entry.k);
     merged.push(entry);
   }
 
-  return merged.length ? merged : (server ?? next);
+  if (merged.length) return merged;
+
+  return server ?? (withheld ? undefined : next);
 }
 
 function larger_generation(a: unknown, b: unknown): number | undefined {
@@ -233,9 +247,21 @@ export function merge_vault_for_write(
     }
   }
 
-  const legacy_keks = merge_legacy_keks(server.legacy_keks, next.legacy_keks);
+  const legacy_keks = merge_legacy_keks(
+    server.legacy_keks,
+    base?.legacy_keks ?? null,
+    next.legacy_keks,
+  );
 
   if (legacy_keks) merged.legacy_keks = legacy_keks;
+
+  const retired_ids = merge_retired_storage_kek_ids(
+    server.retired_storage_kek_ids,
+    base?.retired_storage_kek_ids,
+    next.retired_storage_kek_ids,
+  );
+
+  if (retired_ids.length > 0) merged.retired_storage_kek_ids = retired_ids;
 
   keep_monotonic_fields(merged, server, next);
 
@@ -250,7 +276,7 @@ export function merge_vault_for_write(
     }
   }
 
-  return merged as unknown as EncryptedVault;
+  return strip_retired_storage_keks(merged as unknown as EncryptedVault);
 }
 
 export function is_vault_conflict(response: {

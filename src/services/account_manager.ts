@@ -30,6 +30,7 @@ import {
   device_retrieve_strict,
 } from "@/services/crypto/secure_storage";
 import { api_client } from "@/services/api/client";
+import { release_kept_sign_out } from "@/contexts/auth/pending_sign_out_marker";
 import { write_account_index_hint } from "@/lib/account_index_url";
 import { get_active_translations } from "@/lib/i18n/translations";
 import { ignore_error } from "@/lib/ignore_error";
@@ -527,6 +528,7 @@ export async function add_account(
   if (existing) {
     existing.user = merge_user(existing.user, user);
     data.current_account_id = user.id;
+    release_kept_sign_out(user.id);
     await save_accounts_data(data);
 
     return { success: true };
@@ -558,6 +560,7 @@ export async function add_account(
     added_at: Date.now(),
   };
 
+  release_kept_sign_out(user.id);
   data.accounts.push(new_account);
   data.current_account_id = user.id;
   await save_accounts_data(data);
@@ -570,6 +573,9 @@ export async function upsert_shared_account(
   shared_by: string | null = null,
 ): Promise<void> {
   const data = await get_accounts_data_async();
+
+  release_kept_sign_out(user.id);
+
   const existing = data.accounts.find((a) => a.id === user.id);
 
   if (existing) {

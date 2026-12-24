@@ -86,7 +86,9 @@ function settle_within<T>(task: Promise<T>, ms: number): Promise<T | null> {
   });
 }
 
-export async function purge_all_local_data(): Promise<boolean> {
+export async function purge_all_local_data(
+  options: { local_only?: boolean } = {},
+): Promise<boolean> {
   const errors: Error[] = [];
 
   const paused = handoff_paused();
@@ -102,9 +104,10 @@ export async function purge_all_local_data(): Promise<boolean> {
   reset_special_offer_status();
   api_client.set_expected_user_id(null);
 
-  const ends_shared_session = api_client.is_shared_session_end_allowed();
+  const ends_shared_session =
+    !options.local_only && api_client.is_shared_session_end_allowed();
 
-  api_client.begin_intentional_logout();
+  if (!options.local_only) api_client.begin_intentional_logout();
   if (ends_shared_session) {
     await settle_within(
       Promise.resolve().then(logout_user),
@@ -191,7 +194,7 @@ export async function purge_all_local_data(): Promise<boolean> {
 
   api_client.clear_auth_data();
   try {
-    await api_client.clear_session_cookies();
+    if (!options.local_only) await api_client.clear_session_cookies();
   } catch (e) {
     errors.push(e instanceof Error ? e : new Error(String(e)));
   }

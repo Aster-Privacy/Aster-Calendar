@@ -283,6 +283,11 @@ describe("owner key pin", () => {
     expect(await check_owner_key_pin("alice", owner_a)).toBe("ok");
   });
 
+  it("leaves no owner pin when asked only to compare", async () => {
+    expect(await check_owner_key_pin("alice", owner_a, false)).toBe("first");
+    expect(await get_pinned_owner_key_fingerprint("alice")).toBeNull();
+  });
+
   it("reports a changed owner key and keeps the original pin", async () => {
     await check_owner_key_pin("alice", owner_a);
 

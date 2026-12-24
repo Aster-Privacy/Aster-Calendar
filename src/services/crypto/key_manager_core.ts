@@ -143,6 +143,7 @@ export interface EncryptedVault {
   ratchet_previous_keys?: RatchetKeySet[];
   ratchet_regen_v4_done?: boolean;
   legacy_keks?: LegacyDerivedKek[];
+  retired_storage_kek_ids?: string[];
   data_kek?: string;
   escrow_seed?: string;
   vault_format?: number;
