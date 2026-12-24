@@ -77,6 +77,10 @@ vi.mock("@/native/desktop_device_auth", () => ({
   forget_device_account: async () => undefined,
   clear_device_session: async () => undefined,
   clear_explicit_sign_out: () => undefined,
+  resolve_current_account_device_id: async (
+    own: string | null,
+    last_paired: string | null,
+  ) => own ?? last_paired,
   take_explicit_sign_out: () => false,
 }));
 

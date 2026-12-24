@@ -38,6 +38,14 @@ vi.mock("@/services/api/client", () => ({
   },
 }));
 
+const account_state = vi.hoisted(() => ({
+  accounts: [] as { id: string; device_id?: string; kind?: string }[],
+}));
+
+vi.mock("@/services/account_manager", () => ({
+  get_all_accounts: async () => account_state.accounts,
+}));
+
 const decrypt_vault_mock = vi.fn();
 
 vi.mock("@/services/crypto/key_manager", () => ({
@@ -56,6 +64,7 @@ function install_tauri(): void {
 
 beforeEach(() => {
   vi.resetModules();
+  account_state.accounts = [];
   invoke_mock.mockReset();
   post_mock.mockReset();
   decrypt_vault_mock.mockReset();
@@ -659,5 +668,67 @@ describe("session expiry keeps the device paired", () => {
     });
 
     expect(device_state.device_id).toBeNull();
+  });
+});
+
+describe("device ids stay with their own account", () => {
+  it("never forgets the last paired account when no id is given", async () => {
+    const module = await import("./desktop_device_auth");
+
+    await module.forget_device_account(undefined);
+
+    expect(invoke_mock).not.toHaveBeenCalledWith(
+      "device_forget_account",
+      expect.anything(),
+    );
+    expect(device_state.device_id).toBe("device-1");
+  });
+
+  it("does not sign in with another account's device at start", async () => {
+    account_state.accounts = [
+      { id: "account-1", device_id: "device-1" },
+      { id: "account-2" },
+    ];
+    const module = await import("./desktop_device_auth");
+    const pairing = vi.fn();
+
+    window.addEventListener("astermail:device-needs-pairing", pairing);
+    await module.init_desktop_device_auth(null);
+    window.removeEventListener("astermail:device-needs-pairing", pairing);
+
+    expect(pairing).toHaveBeenCalledTimes(1);
+    expect(post_mock).not.toHaveBeenCalled();
+    await expect(module.paired_device_id_for("account-2")).resolves.toBeNull();
+    await expect(module.paired_device_id_for("account-1")).resolves.toBe(
+      "device-1",
+    );
+  });
+
+  it("uses the last paired device for a sole account without an id", async () => {
+    account_state.accounts = [{ id: "account-1" }];
+    const module = await import("./desktop_device_auth");
+
+    await module.init_desktop_device_auth(null);
+
+    expect(module.consume_pending_device_login()?.device_id).toBe("device-1");
+    await expect(module.paired_device_id_for("account-1")).resolves.toBe(
+      "device-1",
+    );
+  });
+
+  it("does not count or pair a shared mailbox", async () => {
+    account_state.accounts = [
+      { id: "account-1" },
+      { id: "mailbox-1", kind: "shared" },
+    ];
+    const module = await import("./desktop_device_auth");
+
+    await expect(
+      module.resolve_current_account_device_id(null, "device-1"),
+    ).resolves.toBe("device-1");
+    await expect(module.paired_device_id_for("account-1")).resolves.toBe(
+      "device-1",
+    );
+    await expect(module.paired_device_id_for("mailbox-1")).resolves.toBeNull();
   });
 });

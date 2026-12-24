@@ -109,6 +109,7 @@ import {
   forget_device_account,
   keep_pairing_after_session_expiry,
   mark_explicit_sign_out,
+  paired_device_id_for,
   release_device_after_sign_out,
   is_tauri,
   read_device_passphrase,
@@ -509,10 +510,7 @@ export function use_auth_provider_state() {
       const release_remote_session = async (): Promise<void> => {
         if (other && current_id) {
           await with_timeout(
-            forget_device_account(
-              (await get_all_accounts()).find((a) => a.id === current_id)
-                ?.device_id,
-            ),
+            paired_device_id_for(current_id).then(forget_device_account),
             2000,
           ).catch((caught) =>
             ignore_error(
@@ -710,11 +708,15 @@ export function use_auth_provider_state() {
       const target = all_accounts.find((a) => a.id === current_id);
       const keep_accounts =
         all_accounts.length > 1 || accounts_storage_unreadable();
+      const device_id =
+        keep_accounts && !keep_device_pairing && current_id
+          ? await paired_device_id_for(current_id).catch(() => null)
+          : null;
 
       await release_device_after_sign_out({
         keep_pairing: keep_device_pairing,
         keep_other_accounts: keep_accounts,
-        device_id: target?.device_id,
+        device_id,
       }).catch((caught) =>
         ignore_error(
           "contexts/auth/use_auth_provider_state:sign_out_keeping_other_accounts",

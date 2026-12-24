@@ -23,8 +23,10 @@ import { get_current_account } from "../account_manager";
 
 import { decrypt_vault, type EncryptedVault } from "./key_manager";
 import {
+  get_vault_account_epoch,
   get_vault_from_memory,
   get_passphrase_from_memory,
+  is_vault_owned_by,
   store_vault_in_memory,
 } from "./memory_key_store";
 import { carry_displaced_ratchet_keys } from "./ratchet_key_continuity";
@@ -157,18 +159,54 @@ function vaults_carry_the_same_identity(
   );
 }
 
+function read_session(): { epoch: number; passphrase: string } | null {
+  try {
+    const passphrase = get_passphrase_from_memory();
+
+    return passphrase
+      ? { epoch: get_vault_account_epoch(), passphrase }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function watch_session() {
+  const started = read_session();
+
+  if (!started) return null;
+
+  return {
+    passphrase: started.passphrase,
+    is_unchanged: () => {
+      const session = read_session();
+
+      return (
+        session?.epoch === started.epoch &&
+        session.passphrase === started.passphrase
+      );
+    },
+  };
+}
+
+async function belongs_to_open_account(user_id: string): Promise<boolean> {
+  if (!is_vault_owned_by(user_id)) return false;
+
+  return (await get_current_account())?.user?.id === user_id;
+}
+
 export async function adopt_refreshed_vault(
   refreshed: RefreshedVault,
 ): Promise<boolean> {
-  if (adopted_encrypted_vault === refreshed.encrypted_vault) return true;
+  const session = watch_session();
+
+  if (!session) return false;
 
   return with_vault_write_lock(async () => {
-    if (adopted_encrypted_vault === refreshed.encrypted_vault) return true;
-
     try {
-      const passphrase = get_passphrase_from_memory();
-
-      if (!passphrase) return false;
+      if (!(await belongs_to_open_account(refreshed.user_id))) return false;
+      if (!session.is_unchanged()) return false;
+      if (adopted_encrypted_vault === refreshed.encrypted_vault) return true;
 
       if (is_rolled_back_vault(refreshed.user_id, refreshed.vault)) {
         return false;
@@ -184,7 +222,8 @@ export async function adopt_refreshed_vault(
 
       await store_vault_in_memory(
         carry_displaced_ratchet_keys(refreshed.vault, current),
-        passphrase,
+        session.passphrase,
+        refreshed.user_id,
       );
 
       try {

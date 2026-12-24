@@ -427,12 +427,53 @@ export function consume_pending_device_login(): PendingDeviceLogin | null {
 
 let desktop_device_auth_run: Promise<void> | null = null;
 
+export async function resolve_current_account_device_id(
+  account_device_id: string | null | undefined,
+  last_paired_device_id: string | null | undefined,
+): Promise<string | null> {
+  if (account_device_id) return account_device_id;
+  if (!last_paired_device_id) return null;
+
+  try {
+    const { get_all_accounts } = await import("@/services/account_manager");
+    const personal = (await get_all_accounts()).filter(
+      (account) => account.kind !== "shared",
+    );
+
+    return personal.length > 1 ? null : last_paired_device_id;
+  } catch (caught) {
+    ignore_error("native/desktop_device_auth:resolve_device_id", caught);
+
+    return null;
+  }
+}
+
+export async function paired_device_id_for(
+  account_id: string,
+): Promise<string | null> {
+  if (!is_tauri()) return null;
+
+  const { get_all_accounts } = await import("@/services/account_manager");
+  const accounts = await get_all_accounts();
+  const account = accounts.find((entry) => entry.id === account_id);
+
+  if (account?.device_id) return account.device_id;
+  if (account ? account.kind === "shared" : accounts.length > 0) return null;
+
+  const pubkeys = await invoke<DevicePubkeys>("device_get_pubkeys");
+
+  return resolve_current_account_device_id(null, pubkeys.device_id);
+}
+
 async function run_desktop_device_auth(
   account_device_id?: string | null,
 ): Promise<void> {
   try {
     const pubkeys = await invoke<DevicePubkeys>("device_get_pubkeys");
-    const device_id = account_device_id || pubkeys.device_id;
+    const device_id = await resolve_current_account_device_id(
+      account_device_id,
+      pubkeys.device_id,
+    );
 
     if (!device_id) {
       window.dispatchEvent(
@@ -533,16 +574,9 @@ export async function forget_device_account(
   desktop_device_auth_run = null;
   pending_device_login = null;
 
-  let target = device_id ?? null;
+  if (!device_id) return;
 
-  if (!target) {
-    const pubkeys = await invoke<DevicePubkeys>("device_get_pubkeys");
-
-    target = pubkeys.device_id;
-  }
-  if (!target) return;
-
-  await invoke("device_forget_account", { deviceId: target });
+  await invoke("device_forget_account", { deviceId: device_id });
 }
 
 async function reset_device_auth(command: string): Promise<void> {

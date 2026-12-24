@@ -765,8 +765,26 @@ pub fn device_set_id(window: tauri::WebviewWindow, device_id: String) -> Result<
     require_primary_webview(&window)?;
     let parsed = Uuid::parse_str(&device_id).map_err(|e| e.to_string())?;
     let mut stored = load_stored()?.ok_or_else(|| "no device identity".to_string())?;
+    if let Some(previous) = stored.device_id.filter(|previous| *previous != parsed) {
+        let legacy = passphrase_file_path()?;
+        if let Some(dir) = legacy.parent() {
+            let _ = scope_legacy_passphrase_to(dir, previous);
+        }
+    }
     stored.device_id = Some(parsed);
     save_stored(&stored)
+}
+
+fn scope_legacy_passphrase_to(dir: &std::path::Path, owner: Uuid) -> Result<(), String> {
+    let legacy = dir.join("device_passphrase.bin");
+    if !legacy.exists() {
+        return Ok(());
+    }
+    let scoped = dir.join(passphrase_file_name_for(owner));
+    if scoped.exists() {
+        return Ok(());
+    }
+    std::fs::rename(&legacy, &scoped).map_err(|e| e.to_string())
 }
 
 const DEVICE_LOGIN_SIGNATURE_CONTEXT: &[u8] = b"astermail-device-login-v2\0";
@@ -1999,6 +2017,29 @@ mod tests {
         assert!(!is_passphrase_file_name("device_identity.bin"));
         assert!(!is_passphrase_file_name("device_wrap.key"));
         assert!(!is_passphrase_file_name("auth_access.bin"));
+    }
+
+    #[test]
+    fn legacy_passphrase_stays_with_its_account_when_another_pairs() {
+        let dir = std::env::temp_dir().join(format!("aster_legacy_pp_{}", Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let owner = Uuid::new_v4();
+        let legacy = dir.join("device_passphrase.bin");
+        let scoped = dir.join(passphrase_file_name_for(owner));
+
+        scope_legacy_passphrase_to(&dir, owner).unwrap();
+        assert!(!scoped.exists());
+
+        std::fs::write(&legacy, b"first").unwrap();
+        scope_legacy_passphrase_to(&dir, owner).unwrap();
+        assert!(!legacy.exists());
+        assert_eq!(std::fs::read(&scoped).unwrap(), b"first");
+
+        std::fs::write(&legacy, b"stale").unwrap();
+        scope_legacy_passphrase_to(&dir, owner).unwrap();
+        assert_eq!(std::fs::read(&scoped).unwrap(), b"first");
+
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

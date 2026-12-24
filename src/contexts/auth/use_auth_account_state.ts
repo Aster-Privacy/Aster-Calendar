@@ -56,6 +56,7 @@ import { run_boot_attempts } from "./boot_attempts";
 import {
   init_desktop_device_auth,
   forget_device_account,
+  paired_device_id_for,
 } from "@/native/desktop_device_auth";
 import { api_client } from "@/services/api/client";
 import { verify_auth_status, get_user_info } from "@/services/api/auth";
@@ -431,20 +432,17 @@ export function use_auth_account_state() {
           await init_desktop_device_auth(current.device_id ?? null);
 
           if (!current.device_id) {
-            const { invoke } = await import("@tauri-apps/api/core");
-            const pubkeys = await invoke<{ device_id: string | null }>(
-              "device_get_pubkeys",
-            ).catch(() => null);
+            const device_id = await paired_device_id_for(current.id).catch(
+              () => null,
+            );
 
-            if (pubkeys?.device_id) {
-              await update_account_device_id(
-                current.id,
-                pubkeys.device_id,
-              ).catch((caught) =>
-                ignore_error(
-                  "contexts/auth/use_auth_account_state:init",
-                  caught,
-                ),
+            if (device_id) {
+              await update_account_device_id(current.id, device_id).catch(
+                (caught) =>
+                  ignore_error(
+                    "contexts/auth/use_auth_account_state:init",
+                    caught,
+                  ),
               );
             }
           }
@@ -1246,16 +1244,14 @@ export function use_auth_account_state() {
       const is_current = account_id === state.current_account_id;
 
       if ("__TAURI_INTERNALS__" in window) {
-        const stored = (await get_all_accounts()).find(
-          (a) => a.id === account_id,
-        );
-
-        await forget_device_account(stored?.device_id).catch((caught) =>
-          ignore_error(
-            "contexts/auth/use_auth_account_state:remove_account",
-            caught,
-          ),
-        );
+        await paired_device_id_for(account_id)
+          .then(forget_device_account)
+          .catch((caught) =>
+            ignore_error(
+              "contexts/auth/use_auth_account_state:remove_account",
+              caught,
+            ),
+          );
       }
 
       if (is_current) {

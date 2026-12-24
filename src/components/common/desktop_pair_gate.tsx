@@ -37,6 +37,7 @@ import {
   clear_device_session,
   clear_explicit_sign_out,
   relogin_with_retries,
+  resolve_current_account_device_id,
   take_explicit_sign_out,
 } from "@/native/desktop_device_auth";
 import {
@@ -161,7 +162,10 @@ export function DesktopPairGate({ children }: { children: React.ReactNode }) {
         await init_desktop_device_auth(account_device_id);
         const core = await import("@tauri-apps/api/core");
         const pk = await core.invoke<DevicePubkeys>("device_get_pubkeys");
-        const device_id = account_device_id ?? pk.device_id;
+        const device_id = await resolve_current_account_device_id(
+          account_device_id,
+          pk.device_id,
+        );
 
         if (cancelled) return;
         if (!device_id) {

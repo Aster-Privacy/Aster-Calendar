@@ -45,6 +45,8 @@ const h = vi.hoisted(() => ({
 vi.mock("@/services/crypto/memory_key_store", () => ({
   get_vault_from_memory: () => h.vault,
   get_passphrase_from_memory: () => h.passphrase,
+  get_vault_account_epoch: () => 0,
+  is_vault_owned_by: () => true,
   get_passphrase_bytes: () => null,
   get_derived_encryption_key: () => new Uint8Array(32).fill(7),
   has_vault_in_memory: () => h.vault !== null,

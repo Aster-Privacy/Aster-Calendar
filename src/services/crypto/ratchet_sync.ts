@@ -451,7 +451,11 @@ async function read_server_state_record(
   const versioned = decoded.sync_version !== null;
 
   if (versioned || !established) {
-    await raise_sync_floor(conversation_id, decoded.sync_version ?? 1);
+    await raise_sync_floor(
+      conversation_id,
+      decoded.sync_version ?? 1,
+      sync_key,
+    );
   }
 
   return { state: decoded.state, versioned };
@@ -657,7 +661,11 @@ async function do_sync(
             response.data.state_version,
           );
           not_found_cache.delete(conversation_id);
-          await raise_sync_floor(conversation_id, sealed.sync_version);
+          await raise_sync_floor(
+            conversation_id,
+            sealed.sync_version,
+            encryption_key,
+          );
 
           return response.data.state_version;
         }
@@ -691,7 +699,11 @@ async function do_sync(
         conversation_id,
         put_response.data.state_version,
       );
-      await raise_sync_floor(conversation_id, sealed.sync_version);
+      await raise_sync_floor(
+        conversation_id,
+        sealed.sync_version,
+        encryption_key,
+      );
 
       return put_response.data.state_version;
     }
