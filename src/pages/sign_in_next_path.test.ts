@@ -92,6 +92,22 @@ describe("get_safe_next_path", () => {
     expect(get_safe_next_path()).toBe("/");
   });
 
+  it("returns the root for an account prefix followed by another host", async () => {
+    const get_safe_next_path = await load();
+
+    for (const next of [
+      "/u/0//example.com",
+      "/u/0/\\example.com",
+      "/u/12//example.com/path",
+      "/\t/example.com",
+      "/u/0/\n/example.com",
+    ]) {
+      set_location(`/sign-in?next=${encodeURIComponent(next)}`);
+
+      expect(get_safe_next_path(), next).toBe("/");
+    }
+  });
+
   it("forgets the remembered path once it is consumed", async () => {
     vi.resetModules();
 
