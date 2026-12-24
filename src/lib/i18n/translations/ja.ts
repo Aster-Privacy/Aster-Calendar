@@ -5114,6 +5114,8 @@ export const ja = {
     "connection.status_disconnected": "切断済み",
     "connection.tor_unavailable_fallback":
       "Aster Calendar では Tor を利用できないため、現在は直接接続しています。Tor を使うには、Tor Browser で Aster Calendar を開いてください。",
+    "connection.relay_unavailable_fallback":
+      "このアドレスでは CDN リレーを利用できないため、Aster は直接接続に切り替えました。",
     "connection.tor_blocked":
       "Tor が無効になっており、トラフィックの漏洩を防ぐためこのリクエストをブロックしました。Tor を有効にすると通ります。",
     "connection.tor_blocked_connecting":

@@ -5419,6 +5419,8 @@ export const ru = {
     "connection.status_disconnected": "Отключено",
     "connection.tor_unavailable_fallback":
       "Tor недоступен в Aster Calendar, поэтому теперь вы подключены напрямую. Чтобы использовать Tor, откройте Aster Calendar в Tor Browser.",
+    "connection.relay_unavailable_fallback":
+      "CDN-релей недоступен по этому адресу, поэтому Aster переключился на прямое подключение.",
     "connection.tor_blocked":
       "Tor не активен. Запрос заблокирован для защиты вашей анонимности.",
     "connection.tor_blocked_connecting":

@@ -5070,6 +5070,8 @@ export const en: Translations = {
     "connection.status_disconnected": "Disconnected",
     "connection.tor_unavailable_fallback":
       "Tor isn't available in Aster Calendar, so your connection is now direct. To use Tor, open Aster Calendar in Tor Browser.",
+    "connection.relay_unavailable_fallback":
+      "The CDN relay isn't available on this address, so Aster switched to a direct connection.",
     "connection.tor_blocked":
       "Tor is turned off, and we blocked this request to keep your traffic from leaking. Turning Tor on will let it through.",
     "connection.tor_blocked_connecting":

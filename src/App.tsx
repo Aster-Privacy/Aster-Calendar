@@ -34,6 +34,7 @@ import {
   wait_for_slow_activation,
 } from "@/lib/billing_activation_poll";
 import { CheckoutReturnHandler } from "@/components/common/checkout_return_handler";
+import { ConnectionFallbackNotice } from "@/components/common/connection_fallback_notice";
 import { request_cache } from "@/services/api/request_cache";
 import { is_tauri_env } from "@/services/api/client/helpers";
 import { open_external } from "@/utils/open_link";
@@ -511,6 +512,7 @@ function App() {
       </ErrorBoundary>
       <ActionToast />
       <SimpleToast />
+      <ConnectionFallbackNotice />
       <RefreshLoadingNotice />
       <SharedGrantPrompt />
       <PostQuantumSendPrompt />

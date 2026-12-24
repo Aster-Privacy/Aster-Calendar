@@ -4947,6 +4947,8 @@ export const hi = {
     "connection.status_disconnected": "अलग हो गया",
     "connection.tor_unavailable_fallback":
       "Aster Calendar में Tor उपलब्ध नहीं है, इसलिए अब आपका कनेक्शन डायरेक्ट है। Tor इस्तेमाल करने के लिए, Aster Calendar को Tor Browser में खोलें।",
+    "connection.relay_unavailable_fallback":
+      "इस पते पर CDN रिले उपलब्ध नहीं है, इसलिए Aster ने सीधे कनेक्शन पर स्विच कर दिया है।",
     "connection.tor_blocked":
       "Tor बंद है, और आपका ट्रैफ़िक लीक होने से बचाने के लिए हमने यह अनुरोध रोक दिया। Tor चालू करने पर यह आगे बढ़ जाएगा।",
     "connection.tor_blocked_connecting":

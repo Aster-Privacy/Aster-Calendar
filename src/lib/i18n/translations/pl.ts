@@ -5455,6 +5455,8 @@ export const pl = {
     "connection.status_disconnected": "Rozłączono",
     "connection.tor_unavailable_fallback":
       "Tor nie jest dostępny w Aster Calendar, więc łączysz się teraz bezpośrednio. Aby korzystać z Tor, otwórz Aster Calendar w Tor Browser.",
+    "connection.relay_unavailable_fallback":
+      "Przekaźnik CDN nie jest dostępny pod tym adresem, więc Aster przełączył się na połączenie bezpośrednie.",
     "connection.tor_blocked":
       "Tor jest wyłączony, a to żądanie zostało zablokowane, aby ruch nie wyciekł. Włączenie Tora pozwoli mu przejść.",
     "connection.tor_blocked_connecting":
