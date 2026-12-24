@@ -351,6 +351,7 @@ export async function owner_key_fingerprint(
 export async function check_owner_key_pin(
   pin_id: string,
   armored_public_key: string,
+  commit: boolean = true,
 ): Promise<OwnerKeyPinStatus> {
   if (!pin_id || !armored_public_key) return "unknown";
 
@@ -384,6 +385,8 @@ export async function check_owner_key_pin(
   if (existing) {
     return existing.fingerprint === fingerprint ? "ok" : "changed";
   }
+
+  if (!commit) return "first";
 
   try {
     await scoped_set(

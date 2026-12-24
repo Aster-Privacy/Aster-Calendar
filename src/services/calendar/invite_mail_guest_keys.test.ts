@@ -27,6 +27,7 @@ interface QueuedEmail {
   pgp_recipients?: string[];
   pgp_recipient_keys?: Record<string, string>;
   obscure_subject?: boolean;
+  encryption_options?: { require_encryption: boolean };
   is_plain_text?: boolean;
   allow_non_post_quantum?: boolean;
   on_complete: () => void;
@@ -36,6 +37,9 @@ const queue_email = vi.fn();
 const discover_external_keys_batch = vi.fn();
 const check_post_quantum_status = vi.fn();
 const prompt = vi.fn();
+const get_recipient_public_key = vi.fn();
+const external_route_status = vi.fn();
+const preferences = { require_encryption: false };
 
 vi.mock("@/services/send_queue", () => ({
   queue_email: (...args: unknown[]) => queue_email(...args),
@@ -53,13 +57,26 @@ vi.mock("@/services/api/keys", async (import_original) => {
     ...actual,
     discover_external_keys_batch: (...args: unknown[]) =>
       discover_external_keys_batch(...args),
+    get_recipient_public_key: (...args: unknown[]) =>
+      get_recipient_public_key(...args),
   };
 });
+
+vi.mock("@/services/crypto/hosted_contact_route", () => ({
+  external_route_status: (...args: unknown[]) => external_route_status(...args),
+}));
+
+vi.mock("@/services/api/preferences", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  get_cached_preferences: () => preferences,
+}));
 
 const { send_invitations, send_reply } =
   await import("@/services/calendar/invite_mail");
 const { set_post_quantum_prompt_handler } =
   await import("@/services/post_quantum_consent");
+const { clear_recipient_classification_cache } =
+  await import("@/services/recipient_classification");
 const { clear_guest_key_pins, pin_guest_key } =
   await import("@/services/guest_key_pins");
 
@@ -145,6 +162,16 @@ function invite_result(emails: string[]) {
 
 beforeEach(() => {
   clear_guest_key_pins();
+  clear_recipient_classification_cache();
+  preferences.require_encryption = false;
+  get_recipient_public_key.mockReset();
+  get_recipient_public_key.mockResolvedValue({
+    error: "User not found",
+    code: "NOT_FOUND",
+    status: 404,
+  });
+  external_route_status.mockReset();
+  external_route_status.mockResolvedValue("open");
   queue_email.mockReset();
   queue_email.mockImplementation((email: QueuedEmail) => {
     email.on_complete();
@@ -216,13 +243,63 @@ describe("guest keys on invitations", () => {
     expect(email.obscure_subject).toBeUndefined();
   });
 
-  it("sends a plain invite when the lookup fails", async () => {
+  it("sends nothing when the key lookup throws", async () => {
     discover_external_keys_batch.mockRejectedValue(new Error("offline"));
 
-    const [email] = await invite(["guest@example.com"]);
+    expect(await invite_result(["guest@example.com"])).toEqual({
+      sent: 0,
+      failed: 0,
+      blocked_by: "errors.key_trust_check_failed",
+    });
+    expect(queue_email).not.toHaveBeenCalled();
+  });
 
-    expect(email.pgp_recipients).toBeUndefined();
-    expect(email.pgp_recipient_keys).toBeUndefined();
+  it("sends nothing when the key lookup returns an error", async () => {
+    discover_external_keys_batch.mockResolvedValue({ error: "unavailable" });
+
+    expect(await invite_result(["guest@example.com"])).toEqual({
+      sent: 0,
+      failed: 0,
+      blocked_by: "errors.key_trust_check_failed",
+    });
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("sends nothing to a guest without a key when encryption is required", async () => {
+    preferences.require_encryption = true;
+    pin_guest_key("ready@example.com", "ready-key");
+
+    expect(
+      await invite_result(["ready@example.com", "guest@example.com"]),
+    ).toEqual({
+      sent: 0,
+      failed: 0,
+      blocked_by: "errors.cannot_send_no_recipient_keys",
+    });
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("carries the encryption requirement on an invite with a key", async () => {
+    preferences.require_encryption = true;
+    pin_guest_key("ready@example.com", "ready-key");
+
+    const [email] = await invite(["ready@example.com"]);
+
+    expect(email.encryption_options?.require_encryption).toBe(true);
+    expect(email.pgp_recipient_keys).toEqual({
+      "ready@example.com": "ready-key",
+    });
+  });
+
+  it("sends nothing to a known hosted guest answered as external", async () => {
+    external_route_status.mockResolvedValue("blocked");
+
+    expect(await invite_result(["tracy@example.com"])).toEqual({
+      sent: 0,
+      failed: 0,
+      blocked_by: "errors.recipient_key_untrusted",
+    });
+    expect(queue_email).not.toHaveBeenCalled();
   });
 
   it("keeps post-quantum encryption when every guest supports it", async () => {

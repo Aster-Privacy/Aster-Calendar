@@ -80,10 +80,16 @@ vi.mock("@/services/api/keys", async (import_original) => {
   };
 });
 
+vi.mock("@/services/crypto/hosted_contact_route", () => ({
+  external_route_status: vi.fn(async () => "open"),
+}));
+
 vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
   check_owner_key_pin: vi.fn(async () => "ok"),
   is_recipient_flagged_untrusted: vi.fn(async () => false),
   flag_recipient_untrusted: vi.fn(async () => undefined),
+  lookup_identity_pin_record: vi.fn(async () => null),
+  lookup_owner_key_pin: vi.fn(async () => null),
 }));
 
 vi.mock("@/services/api/send", () => ({

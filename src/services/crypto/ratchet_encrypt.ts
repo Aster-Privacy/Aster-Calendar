@@ -163,6 +163,7 @@ type BundleVerification = Awaited<
   ReturnType<typeof verify_ratchet_prekey_bundle_detailed>
 > & {
   owner_pin: OwnerKeyPinStatus;
+  owner_public_key: string | null;
   flagged_untrusted: boolean;
   accepted_by_user: boolean;
 };
@@ -180,6 +181,7 @@ async function verify_address_entry_bundle(
       format: "v2",
       strict: true,
       owner_pin: "unknown",
+      owner_public_key: null,
       flagged_untrusted,
       accepted_by_user: await is_recipient_bundle_accepted(pin_id, bundle),
     };
@@ -190,6 +192,7 @@ async function verify_address_entry_bundle(
     format: "v2",
     strict: true,
     owner_pin: trust === "replaced" ? "changed" : "ok",
+    owner_public_key: null,
     flagged_untrusted,
     accepted_by_user: false,
   };
@@ -216,7 +219,7 @@ async function verify_recipient_bundle(
   const owner_public_key = owner_key.data?.public_key ?? null;
   const pin_id = (recipient_email ?? recipient_username).toLowerCase();
   const owner_pin = owner_public_key
-    ? await check_owner_key_pin(pin_id, owner_public_key)
+    ? await check_owner_key_pin(pin_id, owner_public_key, false)
     : "unknown";
   const flagged_untrusted = await is_recipient_flagged_untrusted(pin_id);
 
@@ -235,9 +238,30 @@ async function verify_recipient_bundle(
   return {
     ...verification,
     owner_pin: trust === "downgraded" ? "changed" : owner_pin,
+    owner_public_key,
     flagged_untrusted,
     accepted_by_user,
   };
+}
+
+async function commit_bundle_owner_pin(
+  pin_id: string,
+  verification: BundleVerification,
+  recipient_email: string,
+): Promise<void> {
+  if (verification.verdict !== "verified" || !verification.owner_public_key) {
+    return;
+  }
+
+  const status = await check_owner_key_pin(
+    pin_id,
+    verification.owner_public_key,
+  );
+
+  if (status !== "changed") return;
+
+  await flag_recipient_untrusted(pin_id);
+  throw new RecipientKeyUntrustedError(recipient_email);
 }
 
 export async function is_identity_bound_by_current_bundle(
@@ -634,8 +658,7 @@ async function encrypt_for_ratchet_recipient_unlocked(
         bundle_peer,
         bundle.kem_identity_key,
         bundle_verification.verdict === "verified" &&
-          (bundle_verification.owner_pin === "ok" ||
-            bundle_verification.owner_pin === "first"),
+          bundle_verification.owner_pin === "ok",
         advertises_pq,
         bundle.x3dh_max_version,
         resolved_bundle.scoped,
@@ -650,6 +673,12 @@ async function encrypt_for_ratchet_recipient_unlocked(
       if (identity_pin_status === "unknown") {
         throw new KeyPinUnavailableError(bundle_peer);
       }
+
+      await commit_bundle_owner_pin(
+        bundle_peer,
+        bundle_verification,
+        recipient_email,
+      );
 
       const started = await start_sender_session(
         conversation_id,

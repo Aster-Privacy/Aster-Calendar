@@ -195,6 +195,93 @@ describe("verify_prekey_signature", () => {
     ).toBe(false);
   });
 
+  it("accepts only message signatures", async () => {
+    const signing_key = await openpgp.decryptKey({
+      privateKey: await openpgp.readPrivateKey({
+        armoredKey: fx.identity_secret,
+      }),
+      passphrase: password,
+    });
+    const key_packet = signing_key.keyPacket as openpgp.SecretKeyPacket;
+    const packet = new openpgp.SignaturePacket();
+
+    packet.signatureType = openpgp.enums.signature.standalone;
+    packet.publicKeyAlgorithm = key_packet.algorithm;
+    packet.hashAlgorithm = openpgp.enums.hash.sha512;
+    await (
+      packet.sign as unknown as (
+        this: openpgp.SignaturePacket,
+        key: openpgp.SecretKeyPacket,
+        data: object,
+        date: Date,
+        detached: boolean,
+        config: openpgp.Config,
+      ) => Promise<void>
+    ).call(packet, key_packet, {}, new Date(), true, openpgp.config);
+
+    const packets = new openpgp.PacketList<openpgp.SignaturePacket>();
+
+    packets.push(packet);
+
+    const message = Object.assign(
+      await openpgp.createCleartextMessage({ text: fx.prekey_public }),
+      { signature: new openpgp.Signature(packets) },
+    );
+    const signed_text = message.armor();
+    const verification = await openpgp.verify({
+      message: await openpgp.readCleartextMessage({
+        cleartextMessage: signed_text,
+      }),
+      verificationKeys: await openpgp.readKey({
+        armoredKey: fx.identity_public,
+      }),
+    });
+
+    expect(verification.signatures).toHaveLength(0);
+    expect(
+      await verify_prekey_signature(
+        fx.prekey_public,
+        signed_text,
+        fx.identity_public,
+      ),
+    ).toBe(false);
+  });
+
+  it("does not accept a key that was replaced after signing", async () => {
+    const minutes_ago = (minutes: number) =>
+      new Date(Date.now() - minutes * 60_000);
+    const { privateKey, publicKey } = await openpgp.generateKey({
+      type: "ecc",
+      curve: "ed25519Legacy",
+      userIDs: [{ email: owner_email }],
+      date: minutes_ago(120),
+      format: "object",
+    });
+    const signed = String(
+      await openpgp.sign({
+        message: await openpgp.createCleartextMessage({ text: "prekey" }),
+        signingKeys: privateKey,
+        date: minutes_ago(60),
+        format: "armored",
+      }),
+    );
+    const replaced = await openpgp.revokeKey({
+      key: privateKey,
+      reasonForRevocation: {
+        flag: openpgp.enums.reasonForRevocation.keySuperseded,
+      },
+      date: minutes_ago(30),
+      format: "armored",
+    });
+
+    expect(
+      await verify_prekey_signature("prekey", signed, publicKey.armor()),
+    ).toBe(true);
+    expect(
+      await verify_prekey_signature("prekey", signed, replaced.publicKey),
+    ).toBe(false);
+  });
+
   it("returns false rather than throwing on unreadable input", async () => {
     expect(
       await verify_prekey_signature("x", "not a signature", "not a key"),

@@ -139,7 +139,9 @@ async function history_storage_key(): Promise<CryptoKey | null> {
   }
 }
 
-async function read_identity_history(peer: string): Promise<string[] | null> {
+export async function read_identity_history(
+  peer: string,
+): Promise<string[] | null> {
   const uid = await current_account_uid();
   const cache_key = history_key_for(uid, peer);
   const cached = history_cache.get(cache_key);

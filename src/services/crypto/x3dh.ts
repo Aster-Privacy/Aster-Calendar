@@ -175,7 +175,7 @@ async function generate_ephemeral_keypair(): Promise<{
 }> {
   const keypair = await crypto.subtle.generateKey(
     { name: ECDH_ALGORITHM, namedCurve: ECDH_CURVE },
-    true,
+    false,
     ["deriveBits"],
   );
 

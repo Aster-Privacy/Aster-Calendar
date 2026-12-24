@@ -45,8 +45,9 @@ function run_clearer(clear: () => void): void {
 
 export async function clear_signed_out_account_caches(
   account_id?: string | null,
-): Promise<void> {
-  clear_handoff_grants(account_id ?? null);
+): Promise<boolean> {
+  let stored_cleared = clear_handoff_grants(account_id ?? null);
+
   purge_signed_out_reminders(account_id ?? null);
   run_clearer(() => clear_escrow_miss_cache());
   run_clearer(() => clear_billing_cache());
@@ -54,12 +55,13 @@ export async function clear_signed_out_account_caches(
   run_clearer(() => clear_icon_cache());
 
   if (account_id) {
-    await delete_account_storage(account_id).catch((caught) =>
+    await delete_account_storage(account_id).catch((caught) => {
+      stored_cleared = false;
       ignore_error(
         "contexts/auth/signed_out_account_caches:account_storage",
         caught,
-      ),
-    );
+      );
+    });
   }
 
   await purge_favicon_cache().catch((caught) =>
@@ -69,4 +71,6 @@ export async function clear_signed_out_account_caches(
   await clear_account_scoped_caches(
     account_id ? { account_id } : "current_account",
   );
+
+  return stored_cleared;
 }

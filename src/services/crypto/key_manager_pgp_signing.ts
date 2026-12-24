@@ -22,6 +22,8 @@ import { array_to_base64, base64_to_array } from "./key_manager_core";
 
 import { load_openpgp } from "@/services/crypto/openpgp_loader";
 
+const MESSAGE_SIGNATURE_TYPES = [0, 1];
+
 export async function verify_prekey_signature(
   prekey_public: string,
   signature: string,
@@ -33,6 +35,9 @@ export async function verify_prekey_signature(
     const identity_key = await openpgp.readKey({
       armoredKey: identity_public_key,
     });
+
+    if (await identity_key.isRevoked()) return false;
+
     const signed_message = await openpgp.readCleartextMessage({
       cleartextMessage: signature,
     });
@@ -46,9 +51,15 @@ export async function verify_prekey_signature(
       return false;
     }
 
-    for (const signature of verification.signatures) {
+    for (const entry of verification.signatures) {
       try {
-        if ((await signature.verified) !== true) return false;
+        if ((await entry.verified) !== true) return false;
+
+        const packet = (await entry.signature).packets[0];
+
+        if (!MESSAGE_SIGNATURE_TYPES.includes(Number(packet.signatureType))) {
+          return false;
+        }
       } catch {
         return false;
       }

@@ -26,9 +26,41 @@ vi.mock("./device_key_store", () => ({
   delete_device_wrap_key: vi.fn(async () => undefined),
 }));
 
-const { secure_clear_local_storage } = await import("./secure_storage");
+vi.mock("./encrypted_storage", async (load_original) => ({
+  ...(await load_original<typeof import("./encrypted_storage")>()),
+  encrypted_clear_all: vi.fn(async () => undefined),
+  delete_database: vi.fn(async () => {
+    throw new Error("database still present");
+  }),
+}));
+
+const { secure_clear_local_storage, wipe_all_storage } = await import(
+  "./secure_storage"
+);
 
 describe("storage cleanup", () => {
+  it("finishes the cleanup and reports a database that was not deleted", async () => {
+    const delete_spy = vi
+      .spyOn(indexedDB, "deleteDatabase")
+      .mockImplementation(() => {
+        const request = {} as IDBOpenDBRequest;
+
+        queueMicrotask(() => request.onsuccess?.(new Event("success")));
+
+        return request;
+      });
+
+    localStorage.setItem("astermail_vault_nonce", "temporary");
+    try {
+      await expect(wipe_all_storage()).rejects.toThrow(
+        "database still present",
+      );
+      expect(localStorage.getItem("astermail_vault_nonce")).toBeNull();
+    } finally {
+      delete_spy.mockRestore();
+    }
+  });
+
   it("retains account checkpoints and removes private session data", () => {
     const prefixes = [
       "astermail_vault_generation_",

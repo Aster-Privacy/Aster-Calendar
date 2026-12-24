@@ -527,6 +527,8 @@ export function secure_clear_local_storage(): void {
 }
 
 export async function wipe_all_storage(): Promise<void> {
+  let delete_error: unknown = null;
+
   clear_vault_from_memory();
 
   clear_secure_storage_cache();
@@ -565,12 +567,14 @@ export async function wipe_all_storage(): Promise<void> {
   try {
     await delete_encrypted_db();
   } catch (error) {
+    delete_error ??= error;
     if (import.meta.env.DEV) console.error(error);
   }
 
   try {
     await delete_device_wrap_key();
   } catch (error) {
+    delete_error ??= error;
     if (import.meta.env.DEV) console.error(error);
   }
 
@@ -589,6 +593,8 @@ export async function wipe_all_storage(): Promise<void> {
   secure_clear_session_storage();
 
   secure_clear_local_storage();
+
+  if (delete_error) throw delete_error;
 }
 
 let legacy_device_encryption_key: CryptoKey | null = null;

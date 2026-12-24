@@ -22,6 +22,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => ({
   lookup: vi.fn(),
+  route: vi.fn(),
 }));
 
 vi.mock("./api/keys", () => ({
@@ -30,6 +31,11 @@ vi.mock("./api/keys", () => ({
   get_recipient_public_key: (...args: unknown[]) => h.lookup(...args),
 }));
 
+vi.mock("./crypto/hosted_contact_route", () => ({
+  external_route_status: (...args: unknown[]) => h.route(...args),
+}));
+
+import * as classification from "./recipient_classification";
 import {
   begin_recipient_classification_session,
   classify_recipient,
@@ -64,6 +70,8 @@ function deferred<T>() {
 beforeEach(() => {
   clear_recipient_classification_cache();
   h.lookup.mockReset();
+  h.route.mockReset();
+  h.route.mockResolvedValue("open");
 });
 
 describe("static domains", () => {
@@ -269,6 +277,58 @@ describe("caching", () => {
     unsubscribe();
     clear_recipient_classification_cache();
     expect(listener).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("a known hosted address answered as external", () => {
+  beforeEach(() => {
+    clear_recipient_classification_cache();
+    h.lookup.mockReset();
+    h.route.mockReset();
+    h.route.mockResolvedValue("blocked");
+  });
+
+  it("holds an address the server no longer knows", async () => {
+    h.lookup.mockResolvedValue({
+      error: "User not found",
+      code: "NOT_FOUND",
+      status: 404,
+    });
+
+    const classified = await classify_recipients([HOSTED]);
+
+    expect(classified.get(HOSTED)).toBe("internal");
+    expect(is_internal_recipient(HOSTED)).toBe(true);
+    expect(classification.held_recipients([HOSTED.toUpperCase()])).toEqual([
+      HOSTED,
+    ]);
+  });
+
+  it("holds an address the server calls external", async () => {
+    h.lookup.mockResolvedValue(external_key());
+
+    expect(await classify_recipient(HOSTED)).toBe("internal");
+    expect(classification.held_recipients([HOSTED])).toEqual([HOSTED]);
+  });
+
+  it("releases the address once the server answers internal", async () => {
+    h.lookup.mockResolvedValueOnce(external_key());
+    await classify_recipient(HOSTED);
+    begin_recipient_classification_session();
+    h.lookup.mockResolvedValueOnce(hosted_key());
+
+    expect(await classify_recipient(HOSTED)).toBe("internal");
+    expect(classification.held_recipients([HOSTED])).toEqual([]);
+  });
+
+  it("refuses to classify when saved keys cannot be read", async () => {
+    h.lookup.mockResolvedValue(external_key());
+    h.route.mockResolvedValue("unreadable");
+
+    await expect(classify_recipients([HOSTED])).rejects.toBeInstanceOf(
+      RecipientLookupError,
+    );
+    expect(get_cached_recipient_classification(HOSTED)).toBeUndefined();
   });
 });
 

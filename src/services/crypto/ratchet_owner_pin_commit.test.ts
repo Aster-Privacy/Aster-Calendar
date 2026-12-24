@@ -1,0 +1,202 @@
+//
+// Aster Communications Inc.
+//
+// Copyright (c) 2026 Aster Communications Inc.
+//
+// This file is part of this project.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the AGPLv3 as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// AGPLv3 for more details.
+//
+// You should have received a copy of the AGPLv3
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+import type { EncryptedVault } from "@/services/crypto/key_manager";
+
+import { describe, it, expect, beforeAll, beforeEach, vi } from "vitest";
+import * as openpgp from "openpgp";
+
+const h = vi.hoisted(() => ({
+  vault: null as unknown,
+  bundle: null as unknown,
+  owner_key: "",
+  store: new Map<string, unknown>(),
+  bundle_verification: {
+    verdict: "verified" as "verified" | "tampered",
+    format: "v2" as "v1" | "v2",
+    strict: true,
+  },
+}));
+
+vi.mock("@/services/crypto/key_manager_pgp", async (import_original) => ({
+  ...(await import_original<
+    typeof import("@/services/crypto/key_manager_pgp")
+  >()),
+  verify_ratchet_prekey_bundle_detailed: async () => h.bundle_verification,
+}));
+
+vi.mock("@/services/api/keys", async (import_original) => ({
+  ...(await import_original<typeof import("@/services/api/keys")>()),
+  get_recipient_public_key: async () => ({
+    data: { public_key: h.owner_key },
+  }),
+}));
+
+vi.mock("@/services/crypto/memory_key_store", () => ({
+  get_vault_from_memory: () => h.vault,
+  get_passphrase_from_memory: () => null,
+  get_passphrase_bytes: () => null,
+  get_derived_encryption_key: () => new Uint8Array(32).fill(7),
+  has_vault_in_memory: () => h.vault !== null,
+}));
+
+vi.mock("@/services/crypto/encrypted_storage", async () => ({
+  ...(
+    await import("@/tests/fixtures/storage_name_support")
+  ).storage_name_support(h.store),
+  encrypted_get: vi.fn(async (key: string) =>
+    h.store.has(key) ? JSON.parse(JSON.stringify(h.store.get(key))) : null,
+  ),
+  encrypted_set: vi.fn(async (key: string, value: unknown) => {
+    h.store.set(key, JSON.parse(JSON.stringify(value)));
+  }),
+  encrypted_delete: vi.fn(async (key: string) => {
+    h.store.delete(key);
+  }),
+}));
+
+vi.mock("@/services/crypto/ratchet_plaintext_cache", () => ({
+  get_cached_ratchet_plaintext: vi.fn(async () => null),
+  get_cached_ratchet_sender_key: vi.fn(async () => null),
+  set_cached_ratchet_plaintext: vi.fn(async () => {}),
+}));
+
+vi.mock("@/services/api/client", () => ({
+  api_client: {
+    get: vi.fn(async (url: string) =>
+      url.includes("prekey-bundle")
+        ? { data: h.bundle }
+        : { code: "NOT_FOUND" },
+    ),
+    put: vi.fn(async () => ({ data: { state_version: 1 } })),
+    post: vi.fn(async () => ({ data: { state_version: 1 } })),
+    delete: vi.fn(async () => ({})),
+  },
+}));
+
+import {
+  generate_ratchet_keys,
+  encrypt_for_ratchet_recipient,
+} from "@/services/crypto/ratchet_manager";
+import {
+  check_and_pin_identity,
+  check_owner_key_pin,
+  get_pinned_owner_key_fingerprint,
+} from "@/services/crypto/ratchet_identity_pin";
+import { RecipientKeyUntrustedError } from "@/services/crypto/ratchet_types";
+import { clear_ratchet_verification_status } from "@/services/crypto/ratchet_verification_status";
+
+const SENDER = "sender@astermail.org";
+const RECIPIENT = "recipient@astermail.org";
+
+type Keys = NonNullable<Awaited<ReturnType<typeof generate_ratchet_keys>>>;
+
+function make_vault(keys: Keys): EncryptedVault {
+  return {
+    identity_key: "",
+    ratchet_identity_key: keys.identity_jwk,
+    ratchet_identity_public: keys.identity_public,
+    ratchet_signed_prekey: keys.signed_prekey_jwk,
+    ratchet_signed_prekey_public: keys.signed_prekey_public,
+  } as unknown as EncryptedVault;
+}
+
+function bundle_for(keys: Keys) {
+  return {
+    kem_identity_key: keys.identity_public,
+    signed_prekey: keys.signed_prekey_public,
+    signed_prekey_signature: "",
+    one_time_prekey: null,
+    pq_prekey: null,
+  };
+}
+
+async function send_to(recipient: Keys) {
+  const vault = make_vault((await generate_ratchet_keys())!);
+
+  h.vault = vault;
+  h.bundle = bundle_for(recipient);
+
+  return encrypt_for_ratchet_recipient(
+    SENDER,
+    RECIPIENT,
+    "recipient",
+    "hello",
+    vault,
+  );
+}
+
+describe("owner key pin when starting a session", () => {
+  beforeAll(async () => {
+    const { publicKey } = await openpgp.generateKey({
+      type: "ecc",
+      curve: "curve25519Legacy",
+      userIDs: [{ email: RECIPIENT }],
+      format: "armored",
+    });
+
+    h.owner_key = publicKey;
+  });
+
+  beforeEach(() => {
+    h.store.clear();
+    h.bundle_verification = { verdict: "verified", format: "v2", strict: true };
+    clear_ratchet_verification_status();
+  });
+
+  it("pins the owner key once the first bundle verifies", async () => {
+    expect(await send_to((await generate_ratchet_keys())!)).not.toBeNull();
+    expect(await get_pinned_owner_key_fingerprint(RECIPIENT)).not.toBeNull();
+    expect(await check_owner_key_pin(RECIPIENT, h.owner_key)).toBe("ok");
+  });
+
+  it("leaves no owner pin when the first bundle does not verify", async () => {
+    h.bundle_verification.verdict = "tampered";
+
+    const sent = await send_to((await generate_ratchet_keys())!).catch(
+      () => null,
+    );
+
+    expect(sent).toBeNull();
+    expect(await get_pinned_owner_key_fingerprint(RECIPIENT)).toBeNull();
+  });
+
+  it("keeps a pinned identity when no owner key was pinned with it", async () => {
+    const first = (await generate_ratchet_keys())!;
+    const second = (await generate_ratchet_keys())!;
+
+    await check_and_pin_identity(RECIPIENT, first.identity_public, true);
+
+    await expect(send_to(second)).rejects.toBeInstanceOf(
+      RecipientKeyUntrustedError,
+    );
+    expect(await get_pinned_owner_key_fingerprint(RECIPIENT)).toBeNull();
+  });
+
+  it("follows a new identity signed by the pinned owner key", async () => {
+    const first = (await generate_ratchet_keys())!;
+    const second = (await generate_ratchet_keys())!;
+
+    await check_owner_key_pin(RECIPIENT, h.owner_key);
+    await check_and_pin_identity(RECIPIENT, first.identity_public, true);
+
+    expect(await send_to(second)).not.toBeNull();
+  });
+});

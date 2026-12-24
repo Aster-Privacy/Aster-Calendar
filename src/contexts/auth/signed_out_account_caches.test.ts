@@ -25,6 +25,7 @@ const hoisted = vi.hoisted(() => ({
   calls: [] as string[],
   snapshot_scopes: [] as unknown[],
   deleted_accounts: [] as string[],
+  fail_storage: false,
 }));
 
 vi.mock("@/lib/icon_cache", () => ({
@@ -42,6 +43,7 @@ vi.mock("@/lib/favicon_cache_db", () => ({
 vi.mock("@/services/crypto/storage_key_names", () => ({
   delete_account_storage: async (account_id: string) => {
     hoisted.deleted_accounts.push(account_id);
+    if (hoisted.fail_storage) throw new Error("storage unavailable");
 
     return 0;
   },
@@ -80,6 +82,7 @@ describe("signing out one account clears its decrypted caches", () => {
     hoisted.calls.length = 0;
     hoisted.snapshot_scopes.length = 0;
     hoisted.deleted_accounts.length = 0;
+    hoisted.fail_storage = false;
   });
 
   it("asks the controller to cancel the selected account before returning", async () => {
@@ -120,9 +123,18 @@ describe("signing out one account clears its decrypted caches", () => {
   });
 
   it("keeps clearing when one cache throws", async () => {
-    await expect(clear_signed_out_account_caches()).resolves.toBeUndefined();
+    await expect(clear_signed_out_account_caches()).resolves.toBe(true);
 
     expect(hoisted.calls[0]).toBe("clear_escrow_miss_cache");
+    expect(hoisted.calls).toContain("clear_account_scoped_caches");
+  });
+
+  it("reports when the key store entries could not be deleted", async () => {
+    hoisted.fail_storage = true;
+
+    await expect(clear_signed_out_account_caches("acct-2")).resolves.toBe(
+      false,
+    );
     expect(hoisted.calls).toContain("clear_account_scoped_caches");
   });
 

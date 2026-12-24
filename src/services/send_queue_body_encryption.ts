@@ -54,8 +54,12 @@ import {
 } from "./crypto/ratchet_manager";
 import {
   assert_owner_key_trusted,
+  assert_pgp_fallback_allowed,
+  identity_pin_before_send,
+  owner_key_pinned_before_send,
   resolve_own_username_for_key_lookup,
   resolve_username_for_key_lookup,
+  type IdentityPinPresence,
 } from "./send_queue_recipients";
 import { is_internal_recipient } from "./recipient_classification";
 import {
@@ -325,11 +329,24 @@ export async function encrypt_for_recipients(
     vault = get_vault_from_memory();
   }
 
+  const owner_pinned_before = new Map<string, boolean>();
+  const identity_before = new Map<string, IdentityPinPresence>();
+
   if (
     sender_email &&
     vault?.ratchet_identity_key &&
     vault?.ratchet_identity_public
   ) {
+    for (const recipient of internal_recipients) {
+      const pin_id = recipient.toLowerCase();
+
+      owner_pinned_before.set(
+        pin_id,
+        await owner_key_pinned_before_send(recipient),
+      );
+      identity_before.set(pin_id, await identity_pin_before_send(recipient));
+    }
+
     const ratchet_sender = await resolve_ratchet_sender(sender_email);
     const sender_identity = await resolve_sender_identity(
       ratchet_sender,
@@ -476,6 +493,11 @@ export async function encrypt_for_recipients(
       );
     }
 
+    await assert_pgp_fallback_allowed(
+      recipient,
+      owner_pinned_before.get(recipient.toLowerCase()),
+      identity_before.get(recipient.toLowerCase()),
+    );
     await assert_owner_key_trusted(recipient, key_response.data.public_key);
     public_keys.push(key_response.data.public_key);
   }
