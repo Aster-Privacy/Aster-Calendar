@@ -50,7 +50,10 @@ vi.mock("../api/client", () => ({
   },
 }));
 
+let vault: Record<string, unknown> = {};
+
 vi.mock("./memory_key_store", () => ({
+  get_vault_from_memory: () => vault,
   has_vault_in_memory: () => true,
   get_derived_encryption_key: () => new Uint8Array(32),
 }));
@@ -99,6 +102,7 @@ async function fresh_prekey_service() {
 }
 
 beforeEach(() => {
+  vault = {};
   store.clear();
   post_mock.mockReset();
   get_mock.mockReset();
@@ -124,6 +128,21 @@ describe("prekey replenishment only uploads when the pool is actually low", () =
     expect(result).toBe(false);
     expect(prekey_uploads()).toHaveLength(0);
   });
+
+  it.each([{ prekey_seal_migrated: true }, { prekey_seal_key: "c2VhbA==" }])(
+    "leaves the pool alone once its secrets use a dedicated key (%o)",
+    async (state) => {
+      vault = state;
+      const service_mod = await fresh_prekey_service();
+
+      set_status({
+        data: { pq_prekeys_available: 2, needs_pq_replenishment: true },
+      });
+
+      expect(await service_mod.generate_and_upload_prekeys(true)).toBe(false);
+      expect(post_mock).not.toHaveBeenCalled();
+    },
+  );
 
   it("uploads when the server reports the pool is below threshold", async () => {
     const service_mod = await fresh_prekey_service();

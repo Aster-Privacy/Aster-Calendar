@@ -192,8 +192,7 @@ export async function get_recovery_email(
       return { data: EMPTY_RECOVERY_EMAIL };
     }
 
-    const { encrypted_email, email_nonce, verified, has_server_enc } =
-      response.data;
+    const { encrypted_email, email_nonce, verified } = response.data;
     const exists =
       response.data.exists ?? Boolean(encrypted_email && email_nonce);
     const step_up_required =
@@ -231,22 +230,6 @@ export async function get_recovery_email(
 
     if (!decrypt_failed) {
       set_cached_recovery_data(recovery_data);
-    }
-
-    if (email && recovery_data.verified && !has_server_enc) {
-      hash_recovery_email(email)
-        .then((email_hash) =>
-          api_client.post("/core/v1/recovery/email/server-enc", {
-            plaintext_email: email,
-            email_hash,
-          }),
-        )
-        .catch((caught) =>
-          ignore_error(
-            "services/api/recovery_email:get_recovery_email",
-            caught,
-          ),
-        );
     }
 
     return { data: recovery_data };

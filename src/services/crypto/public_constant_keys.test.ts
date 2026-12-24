@@ -206,6 +206,20 @@ describe("vault key list writes", () => {
     expect(appended.map((entry) => entry.k)).toEqual([real.k]);
   });
 
+  it("keeps every older key when a full list gains new ones", () => {
+    const older = Array.from({ length: 64 }, (_, i) =>
+      serialize_kek_for_vault(new Uint8Array(32).fill(i + 1)),
+    );
+    const newer = Array.from({ length: 4 }, (_, i) =>
+      serialize_kek_for_vault(new Uint8Array(32).fill(i + 101)),
+    );
+    const written = newer.reduce(prepend_kek_to_list, older);
+    const held = new Set(written.map((entry) => entry.k));
+
+    expect(written).toHaveLength(68);
+    expect([...older, ...newer].every((entry) => held.has(entry.k))).toBe(true);
+  });
+
   it("drops a stored constant the next time the list is written", async () => {
     const real = serialize_kek_for_vault(new Uint8Array(32).fill(9));
     const newer = serialize_kek_for_vault(new Uint8Array(32).fill(4));

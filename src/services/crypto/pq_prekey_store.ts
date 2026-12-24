@@ -34,6 +34,7 @@ import {
   derive_ratchet_encryption_key_from_base,
 } from "./ratchet_sync";
 import { decrypt_with_legacy_derived_keys } from "./legacy_keks";
+import { prekeys_use_dedicated_seal } from "./prekey_seal_state";
 import { zero_uint8_array } from "./secure_memory";
 import { ignore_error } from "@/lib/ignore_error";
 
@@ -315,6 +316,8 @@ async function upload_pq_secret_to_server(
   key_id: number,
   secret: Uint8Array,
 ): Promise<void> {
+  if (prekeys_use_dedicated_seal()) return;
+
   try {
     const sync_key = await get_sync_key();
 
@@ -348,7 +351,7 @@ const PQ_BACKFILL_CHUNK = 200;
 async function upload_pq_secrets_bulk(
   items: { key_id: number; secret: Uint8Array }[],
 ): Promise<void> {
-  if (items.length === 0) return;
+  if (items.length === 0 || prekeys_use_dedicated_seal()) return;
 
   const sync_key = await get_sync_key_or_null();
 
@@ -792,6 +795,8 @@ async function get_wrap_material(): Promise<{
 }
 
 export async function backfill_pq_secrets_to_server(): Promise<void> {
+  if (prekeys_use_dedicated_seal()) return;
+
   try {
     const storage_key = await get_storage_key();
     const uid = await current_account_uid();

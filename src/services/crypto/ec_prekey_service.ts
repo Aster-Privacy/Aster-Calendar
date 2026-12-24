@@ -28,6 +28,7 @@ import {
   has_local_ec_one_time_secret,
   save_ec_one_time_secret,
 } from "./ec_prekey_store";
+import { prekeys_use_dedicated_seal } from "./prekey_seal_state";
 
 const EC_PREKEY_STATUS_ROUTE = "/crypto/v1/keys/ec-prekeys/status";
 const EC_PREKEY_UPLOAD_ROUTE = "/crypto/v1/keys/ec-prekeys";
@@ -146,7 +147,7 @@ async function fetch_status(): Promise<EcPrekeyStatus | null> {
 }
 
 export async function replenish_ec_one_time_prekeys(): Promise<number> {
-  if (replenishment_in_progress) return 0;
+  if (replenishment_in_progress || prekeys_use_dedicated_seal()) return 0;
 
   replenishment_in_progress = true;
 

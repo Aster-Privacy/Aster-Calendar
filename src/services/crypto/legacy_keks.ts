@@ -137,7 +137,7 @@ export function prepend_kek_to_list(
 
   if (!is_public_constant_kek(new_entry.k)) list.unshift(new_entry);
 
-  return list.slice(0, MAX_LEGACY_KEKS);
+  return list;
 }
 
 export function append_keks_to_list(

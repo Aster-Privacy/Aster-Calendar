@@ -26,6 +26,11 @@ const h = vi.hoisted(() => ({
   save_fails: false,
   api_get: vi.fn(),
   api_post: vi.fn(),
+  vault: {} as Record<string, unknown>,
+}));
+
+vi.mock("./memory_key_store", () => ({
+  get_vault_from_memory: () => h.vault,
 }));
 
 vi.mock("./ec_prekey_store", () => ({
@@ -85,6 +90,7 @@ function base64_length(value: string): number {
 }
 
 beforeEach(() => {
+  h.vault = {};
   h.secrets.clear();
   h.storage_available = true;
   h.save_fails = false;
@@ -347,6 +353,19 @@ describe("prekey replenishment entry point", () => {
     await expect(check_and_replenish_prekeys()).resolves.toBeUndefined();
 
     expect(h.api_get).toHaveBeenCalledWith("/crypto/v1/keys/ec-prekeys/status");
+    expect(h.api_post).not.toHaveBeenCalled();
+    expect(h.secrets.size).toBe(0);
+  });
+});
+
+describe("one-time prekeys sealed under a dedicated key", () => {
+  it("uploads nothing even when the pool is empty", async () => {
+    h.vault = { prekey_seal_migrated: true };
+    h.api_get.mockResolvedValue({
+      data: { accepted: true, available: 0, target: 20, max_upload: 20 },
+    });
+
+    expect(await replenish_ec_one_time_prekeys()).toBe(0);
     expect(h.api_post).not.toHaveBeenCalled();
     expect(h.secrets.size).toBe(0);
   });
