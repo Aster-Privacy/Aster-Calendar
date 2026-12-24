@@ -29,7 +29,10 @@ import {
   check_owner_key_pin,
   flag_recipient_untrusted,
   is_recipient_flagged_untrusted,
+  lookup_identity_pin_record,
+  lookup_owner_key_pin,
 } from "./crypto/ratchet_identity_pin";
+import { get_peer_identity_event } from "./crypto/ratchet_verification_status";
 
 import {
   is_ghost_email,
@@ -90,6 +93,62 @@ export async function assert_owner_key_trusted(
   throw create_error(
     "encryption_failed",
     get_active_translations().errors.recipient_key_untrusted,
+  );
+}
+
+export type IdentityPinPresence = "absent" | "present" | "unreadable";
+
+export async function owner_key_pinned_before_send(
+  recipient: string,
+): Promise<boolean> {
+  const found = await lookup_owner_key_pin(recipient.trim().toLowerCase());
+
+  return found !== null && found !== "unreadable";
+}
+
+export async function identity_pin_before_send(
+  recipient: string,
+): Promise<IdentityPinPresence> {
+  const found = await lookup_identity_pin_record(
+    recipient.trim().toLowerCase(),
+  );
+
+  if (found === "unreadable") return "unreadable";
+
+  return found ? "present" : "absent";
+}
+
+export async function assert_pgp_fallback_allowed(
+  recipient: string,
+  owner_pinned_before_send?: boolean,
+  identity_before_send?: IdentityPinPresence,
+): Promise<void> {
+  const owner_pinned =
+    owner_pinned_before_send ?? (await owner_key_pinned_before_send(recipient));
+
+  if (owner_pinned) return;
+
+  const presence =
+    identity_before_send ?? (await identity_pin_before_send(recipient));
+
+  if (presence === "absent") return;
+
+  const pin_id = recipient.trim().toLowerCase();
+
+  if (
+    presence === "present" &&
+    get_peer_identity_event(pin_id)?.event === "downgraded"
+  ) {
+    await flag_recipient_untrusted(pin_id);
+  }
+
+  const { errors } = get_active_translations();
+
+  throw create_error(
+    "encryption_failed",
+    presence === "present"
+      ? errors.recipient_key_untrusted
+      : errors.key_trust_check_failed,
   );
 }
 

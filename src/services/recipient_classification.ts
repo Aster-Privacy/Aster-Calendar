@@ -20,6 +20,7 @@
 //
 
 import { get_recipient_public_key, is_internal_email } from "./api/keys";
+import { external_route_status } from "./crypto/hosted_contact_route";
 
 import { get_active_translations } from "@/lib/i18n/translations";
 
@@ -34,6 +35,7 @@ export class RecipientLookupError extends Error {
 
 interface ClassificationEntry {
   classification: RecipientClassification;
+  held: boolean;
   session: number;
 }
 
@@ -97,6 +99,12 @@ export function get_cached_recipient_classification(
   return entries.get(normalize_recipient_address(email))?.classification;
 }
 
+export function held_recipients(emails: readonly string[]): string[] {
+  const addresses = new Set(emails.map(normalize_recipient_address));
+
+  return [...addresses].filter((address) => entries.get(address)?.held);
+}
+
 async function lookup_classification(
   address: string,
 ): Promise<RecipientClassification | null> {
@@ -119,6 +127,23 @@ async function lookup_classification(
   } catch {
     return null;
   }
+}
+
+async function lookup_route(
+  address: string,
+): Promise<Omit<ClassificationEntry, "session"> | null> {
+  const answer = await lookup_classification(address);
+
+  if (answer === null) return null;
+  if (answer === "internal") return { classification: "internal", held: false };
+
+  const route = await external_route_status(address);
+
+  if (route === "unreadable") return null;
+
+  return route === "blocked"
+    ? { classification: "internal", held: true }
+    : { classification: "external", held: false };
 }
 
 export async function classify_recipient(
@@ -149,24 +174,24 @@ async function resolve_recipient(
   }
 
   const session = current_session;
-  const promise = lookup_classification(address).then((result) => {
+  const promise = lookup_route(address).then((route) => {
     if (in_flight.get(address)?.session === session) {
       in_flight.delete(address);
     }
 
     const previous = entries.get(address)?.classification;
 
-    if (result === null) return previous ?? null;
+    if (route === null) return previous ?? null;
 
-    if (session !== current_session) return result;
+    if (session !== current_session) return route.classification;
 
-    entries.set(address, { classification: result, session });
+    entries.set(address, { ...route, session });
 
-    if (previous !== result) {
+    if (previous !== route.classification) {
       notify();
     }
 
-    return result;
+    return route.classification;
   });
 
   in_flight.set(address, { session, promise });

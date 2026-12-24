@@ -35,6 +35,20 @@ vi.mock("@/services/send_queue", () => ({
   queue_email: (...args: unknown[]) => queue_email(...args),
 }));
 
+vi.mock("@/services/api/keys", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  discover_external_keys_batch: async () => ({ data: [] }),
+  get_recipient_public_key: async () => ({
+    error: "User not found",
+    code: "NOT_FOUND",
+    status: 404,
+  }),
+}));
+
+vi.mock("@/services/crypto/hosted_contact_route", () => ({
+  external_route_status: async () => "open",
+}));
+
 const { decide_rsvp_reply } = await import("@/services/calendar/invite_mail");
 const rsvp_reply_module = await import("@/services/calendar/rsvp_reply");
 const { build_rsvp_reply_request, deliver_rsvp_reply } = rsvp_reply_module;

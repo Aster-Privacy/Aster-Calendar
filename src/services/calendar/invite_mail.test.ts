@@ -40,6 +40,20 @@ vi.mock("@/services/send_queue", () => ({
   queue_email: (...args: unknown[]) => queue_email(...args),
 }));
 
+vi.mock("@/services/api/keys", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  discover_external_keys_batch: async () => ({ data: [] }),
+  get_recipient_public_key: async () => ({
+    error: "User not found",
+    code: "NOT_FOUND",
+    status: 404,
+  }),
+}));
+
+vi.mock("@/services/crypto/hosted_contact_route", () => ({
+  external_route_status: async () => "open",
+}));
+
 const {
   format_invite_range,
   party_label,

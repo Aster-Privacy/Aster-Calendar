@@ -21,14 +21,20 @@
 import type { Attachment } from "@/types/attachment";
 import type { TranslationKey } from "@/lib/i18n/types";
 import { discover_external_keys_batch } from "@/services/api/keys";
+import { get_cached_preferences } from "@/services/api/preferences";
 import { pinned_guest_key } from "@/services/guest_key_pins";
 import {
   ensure_post_quantum_consent,
   type PostQuantumConsent,
   type PostQuantumConsentBlock,
 } from "@/services/post_quantum_consent";
-import { is_internal_recipient } from "@/services/recipient_classification";
+import {
+  classify_recipients,
+  held_recipients,
+  is_internal_recipient,
+} from "@/services/recipient_classification";
 import { queue_email } from "@/services/send_queue";
+import type { EncryptionOptions } from "@/services/send_queue_types";
 import type {
   CalendarAttendee,
   CalendarAttendeeResponse,
@@ -57,15 +63,17 @@ export interface InviteSender {
   address_hash?: string;
 }
 
+export type InviteSendBlock =
+  PostQuantumConsentBlock | "errors.cannot_send_no_recipient_keys";
+
 export interface InviteSendResult {
   sent: number;
   failed: number;
-  blocked_by?: PostQuantumConsentBlock;
+  blocked_by?: InviteSendBlock;
   declined?: boolean;
 }
 
-export type ReplySendResult =
-  "sent" | "failed" | "declined" | PostQuantumConsentBlock;
+export type ReplySendResult = "sent" | "failed" | "declined" | InviteSendBlock;
 
 export interface SendInvitationsOptions {
   event: DecryptedCalendarEvent;
@@ -196,26 +204,116 @@ function ics_attachment(ics: string, method: ItipMethod): Attachment {
   };
 }
 
-async function guest_public_key(to: string): Promise<string | undefined> {
-  if (is_internal_recipient(to)) return undefined;
+const KEY_LOOKUP_BATCH_SIZE = 20;
 
-  const pinned = pinned_guest_key(to);
+type GuestKeys = Map<string, string>;
 
-  if (pinned) return pinned;
+interface SendApproval extends Omit<PostQuantumConsent, "blocked_by"> {
+  blocked_by?: InviteSendBlock;
+  guest_keys: GuestKeys;
+  encryption_options?: EncryptionOptions;
+}
+
+function guest_address(email: string): string {
+  return header_safe(email).trim().toLowerCase();
+}
+
+function required_encryption_options(): EncryptionOptions | undefined {
+  const preferences = get_cached_preferences();
+
+  if (preferences?.require_encryption !== true) return undefined;
+
+  return {
+    auto_discover_keys: true,
+    encrypt_emails: preferences.encrypt_emails === true,
+    require_encryption: true,
+    obscure_subject: preferences.obscure_subject_when_encrypted === true,
+  };
+}
+
+async function find_guest_keys(addresses: string[]): Promise<GuestKeys | null> {
+  const keys: GuestKeys = new Map();
+  const unresolved: string[] = [];
+
+  for (const address of new Set(addresses)) {
+    const pinned = pinned_guest_key(address);
+
+    if (pinned) {
+      keys.set(address, pinned);
+    } else {
+      unresolved.push(address);
+    }
+  }
+
+  for (
+    let start = 0;
+    start < unresolved.length;
+    start += KEY_LOOKUP_BATCH_SIZE
+  ) {
+    try {
+      const response = await discover_external_keys_batch(
+        unresolved.slice(start, start + KEY_LOOKUP_BATCH_SIZE),
+      );
+
+      if (response.error || !response.data) return null;
+
+      for (const info of response.data) {
+        if (info.found && info.will_encrypt && info.public_key) {
+          keys.set(info.email.trim().toLowerCase(), info.public_key);
+        }
+      }
+    } catch {
+      return null;
+    }
+  }
+
+  return keys;
+}
+
+function refuse(blocked_by: InviteSendBlock): SendApproval {
+  return {
+    proceed: false,
+    allow_non_post_quantum: false,
+    blocked_by,
+    guest_keys: new Map(),
+  };
+}
+
+async function approve_send(
+  emails: string[],
+  sender_email: string,
+): Promise<SendApproval> {
+  const addresses = emails.map(guest_address);
 
   try {
-    const address = to.trim().toLowerCase();
-    const response = await discover_external_keys_batch([address]);
-    const info = (response.data ?? []).find(
-      (entry) => entry.email.trim().toLowerCase() === address,
-    );
-
-    return info?.found && info.will_encrypt && info.public_key
-      ? info.public_key
-      : undefined;
+    await classify_recipients(addresses);
   } catch {
-    return undefined;
+    return refuse("errors.key_trust_check_failed");
   }
+
+  if (held_recipients(addresses).length > 0) {
+    return refuse("errors.recipient_key_untrusted");
+  }
+
+  const external = addresses.filter(
+    (address) => !is_internal_recipient(address),
+  );
+  const guest_keys = await find_guest_keys(external);
+
+  if (!guest_keys) return refuse("errors.key_trust_check_failed");
+
+  const encryption_options = required_encryption_options();
+
+  if (
+    encryption_options &&
+    external.some((address) => !guest_keys.has(address))
+  ) {
+    return refuse("errors.cannot_send_no_recipient_keys");
+  }
+
+  const consent = await guest_consent(emails, sender_email);
+
+  return { ...consent, guest_keys, encryption_options };
 }
 
 async function guest_consent(
@@ -231,10 +329,7 @@ async function guest_consent(
   return ensure_post_quantum_consent(internal, sender_email);
 }
 
-function allows_downgrade(
-  consent: PostQuantumConsent,
-  address: string,
-): boolean {
+function allows_downgrade(consent: SendApproval, address: string): boolean {
   const target = address.trim().toLowerCase();
 
   return (
@@ -250,12 +345,15 @@ async function send_one(
   subject: string,
   body: string,
   attachment: Attachment,
-  allow_non_post_quantum: boolean,
+  approval: SendApproval,
   sender_display_name?: string,
   sender?: InviteSender | null,
 ): Promise<boolean> {
   const recipient = header_safe(to);
-  const public_key = await guest_public_key(recipient);
+  const public_key = approval.guest_keys.get(guest_address(to));
+  const encryption_options = is_internal_recipient(recipient)
+    ? undefined
+    : approval.encryption_options;
   const display_name =
     sender_display_name === undefined
       ? undefined
@@ -268,7 +366,8 @@ async function send_one(
         subject: header_safe(subject),
         body,
         is_plain_text: true,
-        allow_non_post_quantum,
+        allow_non_post_quantum: allows_downgrade(approval, to),
+        ...(encryption_options ? { encryption_options } : {}),
         ...(public_key
           ? {
               pgp_recipients: [recipient],
@@ -342,14 +441,14 @@ export async function send_invitations(
         : "calendar.invite_subject";
   const subject = t(subject_key, { title, range });
   const body = request_body(options);
-  const consent = await guest_consent(
+  const approval = await approve_send(
     guests.map((guest) => guest.email),
     options.sender?.email ?? organizer.email,
   );
 
-  if (!consent.proceed) {
-    return consent.blocked_by
-      ? { sent: 0, failed: 0, blocked_by: consent.blocked_by }
+  if (!approval.proceed) {
+    return approval.blocked_by
+      ? { sent: 0, failed: 0, blocked_by: approval.blocked_by }
       : { sent: 0, failed: 0, declined: true };
   }
 
@@ -382,7 +481,7 @@ export async function send_invitations(
       subject,
       body,
       ics_attachment(ics, method),
-      allows_downgrade(consent, guest.email),
+      approval,
       organizer.display_name ?? undefined,
       options.sender,
     );
@@ -518,13 +617,13 @@ export async function send_reply(
     return "failed";
   }
 
-  const consent = await guest_consent(
+  const approval = await approve_send(
     [recipient],
     options.sender?.email ?? attendee.email,
   );
 
-  if (!consent.proceed) {
-    return consent.blocked_by ?? "declined";
+  if (!approval.proceed) {
+    return approval.blocked_by ?? "declined";
   }
 
   const sent = await send_one(
@@ -532,7 +631,7 @@ export async function send_reply(
     t("calendar.invite_reply_subject", { response: label, title, range }),
     body,
     ics_attachment(ics, "REPLY"),
-    allows_downgrade(consent, recipient),
+    approval,
     attendee.display_name ?? undefined,
     options.sender,
   );

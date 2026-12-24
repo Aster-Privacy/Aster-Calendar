@@ -19,18 +19,41 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-export function payment_url_or_throw(url: string): string {
+export const PAYMENT_HOSTS: ReadonlySet<string> = new Set([
+  "checkout.stripe.com",
+  "billing.stripe.com",
+]);
+
+export function exact_host_https_url(
+  url: string | null | undefined,
+  hosts: ReadonlySet<string>,
+): URL | null {
+  if (!url) return null;
   let parsed: URL;
 
   try {
     parsed = new URL(url);
   } catch {
-    throw new Error("Invalid payment URL");
+    return null;
   }
 
-  if (parsed.protocol !== "https:") {
-    throw new Error("Refusing to open a non-https payment URL");
+  if (parsed.protocol !== "https:") return null;
+  if (parsed.username || parsed.password || parsed.port) return null;
+  if (!hosts.has(parsed.hostname)) return null;
+
+  return parsed;
+}
+
+export function is_https_payment_url(url: string): boolean {
+  return exact_host_https_url(url, PAYMENT_HOSTS) !== null;
+}
+
+export function payment_url_or_throw(url: string): string {
+  const parsed = exact_host_https_url(url, PAYMENT_HOSTS);
+
+  if (!parsed) {
+    throw new Error("Refusing to open an unexpected payment URL");
   }
 
-  return url;
+  return parsed.toString();
 }
