@@ -3471,7 +3471,7 @@ export const tr = {
     current: "Mevcut",
     manage_payment: "Ödemeyi Yönet",
     reactivate: "Yeniden Etkinleştir",
-    manage_plan: "Planı Yönet",
+    manage_plan: "Planı yönet",
     manage_plan_description: "Aboneliğinizde değişiklik yapın",
     change_plan: "Plan Değiştir",
     change_plan_description:

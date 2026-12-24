@@ -308,7 +308,7 @@ function top_bar_base({
             {is_rail_header ? (
               <DatedCalendarImage
                 alt={brand_label}
-                className="h-9 w-9 object-contain"
+                className="h-9 w-9 object-contain p-1.5"
                 kind="app"
               />
             ) : (
@@ -333,6 +333,37 @@ function top_bar_base({
       </div>
 
       <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0 ms-auto ps-2">
+        {is_free_plan && has_special_offer && (
+          <span className="hidden sm:inline-flex">
+            <Tooltip tip={t("settings.special_offer_subtitle")}>
+              <Button
+                className="special_offer_pill !h-9 !rounded-[var(--aster-radius-control)] !text-[14px] !font-medium !px-5 me-1 sm:me-2 gap-1.5"
+                size="sm"
+                variant="depth"
+                onClick={open_special_offer}
+              >
+                <TagIcon className="w-4 h-4" />
+                {t("settings.special_offer_button")}
+              </Button>
+            </Tooltip>
+          </span>
+        )}
+
+        {is_free_plan && !has_special_offer && (
+          <span className="hidden sm:inline-flex">
+            <Tooltip tip={t("common.upgrade_tooltip")}>
+              <Button
+                className="!h-9 !rounded-[var(--aster-radius-control)] !text-[14px] !font-medium !px-5 me-1 sm:me-2"
+                size="sm"
+                variant="depth"
+                onClick={() => show_upgrade_plans()}
+              >
+                {t("common.upgrade")}
+              </Button>
+            </Tooltip>
+          </span>
+        )}
+
         <DropdownMenu>
           <Tooltip tip={t("common.help")}>
             <DropdownMenuTrigger asChild>
@@ -345,7 +376,7 @@ function top_bar_base({
               </button>
             </DropdownMenuTrigger>
           </Tooltip>
-          <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuContent align="end" className="min-w-56">
             <DropdownMenuItem onClick={() => open_external(HELP_CENTER_URL)}>
               <LifebuoyIcon className="w-4 h-4 me-2" />
               {t("settings.bridge_support_help")}
@@ -383,42 +414,9 @@ function top_bar_base({
           <Cog6ToothIcon className="w-5 h-5" />
         </IconButton>
 
-        {is_free_plan && has_special_offer && (
-          <span className="hidden sm:inline-flex">
-            <Tooltip tip={t("settings.special_offer_subtitle")}>
-              <Button
-                className="special_offer_pill !h-9 !rounded-[var(--aster-radius-control)] !text-[14px] !font-medium !px-5 ms-1 gap-1.5"
-                size="sm"
-                variant="depth"
-                onClick={open_special_offer}
-              >
-                <TagIcon className="w-4 h-4" />
-                {t("settings.special_offer_button")}
-              </Button>
-            </Tooltip>
-          </span>
-        )}
-
-        {is_free_plan && !has_special_offer && (
-          <span className="hidden sm:inline-flex">
-            <Tooltip tip={t("common.upgrade_tooltip")}>
-              <Button
-                className="!h-9 !rounded-[var(--aster-radius-control)] !text-[14px] !font-medium !px-5 ms-1"
-                size="sm"
-                variant="depth"
-                onClick={() => show_upgrade_plans()}
-              >
-                {t("common.upgrade")}
-              </Button>
-            </Tooltip>
-          </span>
-        )}
-
-        {!is_rail_header && (
-          <div className="hidden sm:flex flex-shrink-0 items-center">
-            <AppSwitcher on_open_current={go_home} />
-          </div>
-        )}
+        <div className="hidden sm:flex flex-shrink-0 items-center">
+          <AppSwitcher />
+        </div>
 
         <div
           ref={account_tip_anchor}
@@ -440,9 +438,10 @@ function top_bar_base({
               >
                 <span
                   className={`account_avatar_ring inline-flex leading-none ${is_paid_plan ? "plan_ring" : ""}`}
+                  style={{ width: 36, height: 36 }}
                 >
                   <ProfileAvatar
-                    className="block"
+                    className="!h-9 !w-9 [&>svg]:size-full"
                     email={account_email}
                     image_url={user?.profile_picture}
                     name={display_name}

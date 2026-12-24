@@ -71,7 +71,7 @@ describe("app launcher", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     await act(async () => {
-      root.render(<AppSwitcher on_open_current={() => {}} />);
+      root.render(<AppSwitcher />);
     });
   });
 
@@ -102,5 +102,39 @@ describe("app launcher", () => {
 
     expect(calendar?.textContent).toContain("common.app_name_calendar");
     expect(calendar?.getAttribute("aria-current")).toBe("page");
+  });
+
+  it("lists Domains, linked to the domains page of the Mail web app", async () => {
+    await open_launcher();
+
+    const domains = launcher_item("domains");
+
+    expect(domains?.textContent).toContain("settings.alias_tab_domains");
+    expect(domains?.textContent).toContain("common.app_description_domains");
+    expect(domains?.getAttribute("href")).toBe(
+      "https://app.astermail.org/domains",
+    );
+    expect(domains?.querySelector("img")?.getAttribute("src")).toMatch(
+      /^data:image\/svg/,
+    );
+  });
+
+  it("titles the panel and lists the apps in the Mail order", async () => {
+    await open_launcher();
+
+    const panel = document.body.querySelector(".app_switcher_panel");
+    const ids = [
+      ...document.body.querySelectorAll("[data-app-switcher-item]"),
+    ].map((item) => item.getAttribute("data-app-switcher-item"));
+
+    expect(panel?.textContent).toMatch(/^common\.aster_apps/);
+    expect(ids).toEqual(["mail", "calendar", "domains"]);
+  });
+
+  it("draws a filled launcher icon", () => {
+    const icon = container.querySelector("[data-app-switcher] svg");
+
+    expect(icon?.getAttribute("fill")).toBe("currentColor");
+    expect(icon?.getAttribute("stroke")).toBeNull();
   });
 });

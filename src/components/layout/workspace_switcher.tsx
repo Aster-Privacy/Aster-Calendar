@@ -19,7 +19,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Tooltip, WorkspaceSwitcherView } from "@aster/ui";
 
 import { get_zoned_parts } from "@/utils/date_format";
@@ -68,13 +68,9 @@ const ACCOUNT_MENU_BRAND = {
   help_href: marketing_url("/help"),
 };
 
-function get_version_label(pathname: string) {
+export function get_version_label() {
   if (typeof __APP_VERSION__ === "undefined") return null;
-  const product =
-    /^\/u\/\d+\/domains(\/|$)/.test(pathname) ||
-    /^\/domains(\/|$)/.test(pathname)
-      ? "Aster Domains"
-      : "Aster Mail";
+  const product = "Aster Calendar";
 
   return { product, text: `${product} ${__APP_VERSION__}` };
 }
@@ -86,8 +82,7 @@ export function WorkspaceSwitcher({
   on_open_change,
 }: WorkspaceSwitcherProps) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const version_label = get_version_label(pathname);
+  const version_label = get_version_label();
   const { t } = use_i18n();
   const {
     user,

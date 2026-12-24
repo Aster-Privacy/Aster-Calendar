@@ -9753,7 +9753,7 @@ export const ja = {
     captcha_load_failed:
       "セキュリティチェックを読み込めませんでした。接続状況やコンテンツブロッカーを確認して、もう一度お試しください。",
     sign_in: "サインイン",
-    sign_out: "ログアウト",
+    sign_out: "サインアウト",
     sign_up: "サインアップ",
     recovery_phrase_title: "リカバリーフレーズを保存してください",
     recovery_phrase_desc:

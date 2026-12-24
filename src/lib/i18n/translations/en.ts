@@ -3419,7 +3419,7 @@ export const en: Translations = {
     current: "Current",
     manage_payment: "Manage Payment",
     reactivate: "Reactivate",
-    manage_plan: "Manage Plan",
+    manage_plan: "Manage plan",
     manage_plan_description: "Make changes to your subscription",
     change_plan: "Change Plan",
     change_plan_description: "Upgrade, downgrade, or switch billing interval",
@@ -9708,7 +9708,7 @@ export const en: Translations = {
     captcha_load_failed:
       "The security check could not load. Check your connection or any content blocker, then try again.",
     sign_in: "Sign in",
-    sign_out: "Log out",
+    sign_out: "Sign out",
     sign_up: "Sign Up",
     recovery_phrase_title: "Save your recovery phrase",
     recovery_phrase_desc:

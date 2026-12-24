@@ -20,6 +20,7 @@
 //
 import { useState, type MouseEvent } from "react";
 import { Tooltip } from "@aster/ui";
+import { CheckCircleIcon } from "@heroicons/react/24/solid";
 
 import {
   DropdownMenu,
@@ -28,6 +29,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown_menu";
 import { use_i18n } from "@/lib/i18n/context";
+import domains_mark from "@/assets/nav_domains_mark.svg?inline";
 import mail_icon from "@/assets/app_icons/mail.png?inline";
 import { DatedCalendarImage } from "@/components/icons/dated_calendar_image";
 import { mail_web_origin } from "@/lib/site_hosts";
@@ -58,28 +60,20 @@ function open_app_link(
   window.open(launch_url, "_blank", "noopener,noreferrer");
 }
 
-
 function AppTilesIcon() {
   return (
     <svg
       aria-hidden="true"
       className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      strokeLinejoin="round"
-      strokeWidth={1.6}
+      fill="currentColor"
       viewBox="0 0 20 20"
     >
-      <rect height={6} rx={1.75} width={6} x={3} y={3} />
-      <rect height={6} rx={3} width={6} x={11} y={3} />
-      <rect height={6} rx={3} width={6} x={3} y={11} />
-      <rect height={6} rx={3} width={6} x={11} y={11} />
+      <rect height={6.5} rx={1.75} width={6.5} x={2.5} y={2.5} />
+      <rect height={6.5} rx={3.25} width={6.5} x={11} y={2.5} />
+      <rect height={6.5} rx={3.25} width={6.5} x={2.5} y={11} />
+      <rect height={6.5} rx={1.75} width={6.5} x={11} y={11} />
     </svg>
   );
-}
-
-interface AppSwitcherProps {
-  on_open_current: () => void;
 }
 
 interface AppEntry {
@@ -94,7 +88,7 @@ function ExternalIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="h-3.5 w-3.5 flex-shrink-0 text-[var(--icon-secondary)]"
+      className="app_switcher_external h-3.5 w-3.5 flex-shrink-0 text-[var(--icon-secondary)]"
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
@@ -102,12 +96,12 @@ function ExternalIcon() {
       strokeWidth={1.75}
       viewBox="0 0 16 16"
     >
-      <path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9" />
+      <path d="M5.5 10.5 10.5 5.5M6 5.5h4.5V10" />
     </svg>
   );
 }
 
-export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
+export function AppSwitcher() {
   const { t } = use_i18n();
   const [is_open, set_is_open] = useState(false);
 
@@ -126,14 +120,21 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
       icon: null,
       href: null,
     },
+    {
+      id: "domains",
+      label: t("settings.alias_tab_domains"),
+      description: t("common.app_description_domains"),
+      icon: domains_mark,
+      href: `${mail_web_origin()}/domains`,
+    },
   ];
 
   const row_class =
-    "flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 outline-none transition-colors duration-100 data-[highlighted]:bg-[var(--aster-hover)] focus-visible:bg-[var(--aster-hover)]";
+    "app_switcher_row group flex cursor-pointer items-center gap-3 rounded-[14px] px-3 py-3 outline-none data-[highlighted]:bg-[var(--aster-hover)] focus-visible:bg-[var(--aster-hover)]";
 
   const render_row = (app: AppEntry) => (
     <>
-      <span className="h-9 w-9 flex-shrink-0">
+      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center">
         {app.icon ? (
           <img
             alt=""
@@ -151,16 +152,20 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
         <span className="truncate text-[14px] font-medium leading-5 text-txt-primary">
           {app.label}
         </span>
-        <span className="truncate text-[12px] leading-4 text-txt-secondary">
+        <span className="mt-0.5 truncate text-[12px] leading-4 text-txt-muted">
           {app.description}
         </span>
       </span>
       {app.href ? (
         <ExternalIcon />
       ) : (
-        <span className="flex-shrink-0 whitespace-nowrap text-[12px] leading-4 text-txt-muted">
-          {t("common.app_you_are_here")}
-        </span>
+        <>
+          <CheckCircleIcon
+            aria-hidden="true"
+            className="size-5 shrink-0 text-[var(--accent-color)]"
+          />
+          <span className="sr-only">{t("common.app_you_are_here")}</span>
+        </>
       )}
     </>
   );
@@ -172,7 +177,7 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
           <DropdownMenuTrigger asChild>
             <button
               aria-label={t("common.aster_apps")}
-              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[var(--text-primary)] transition-colors hover:bg-[var(--aster-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)] aria-expanded:bg-[var(--aster-hover)]"
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color)] aria-expanded:bg-[var(--bg-hover)]"
               data-app-switcher=""
               type="button"
             >
@@ -183,11 +188,13 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
         <DropdownMenuContent
           align="end"
           aria-label={t("common.aster_apps")}
-          className="w-max min-w-[304px] max-w-[calc(100vw-16px)] p-1.5"
+          className="app_switcher_panel w-[348px] max-w-[calc(100vw-16px)] p-2 !bg-[var(--modal-bg)] dark:!bg-[color-mix(in_srgb,var(--modal-bg)_94%,white)] !backdrop-blur-none"
           collisionPadding={8}
-          sideOffset={8}
         >
-          <div className="flex flex-col gap-0.5">
+          <div className="px-3 pb-2 pt-2 text-xs font-semibold text-txt-secondary">
+            {t("common.aster_apps")}
+          </div>
+          <div className="flex flex-col gap-1 rounded-[16px] p-0.5">
             {apps.map((app) =>
               app.href ? (
                 <DropdownMenuItem
@@ -206,15 +213,14 @@ export function AppSwitcher({ on_open_current }: AppSwitcherProps) {
                   </a>
                 </DropdownMenuItem>
               ) : (
-                <DropdownMenuItem
+                <div
                   key={app.id}
                   aria-current="page"
-                  className={row_class}
+                  className="flex cursor-default items-center gap-3 rounded-[14px] px-3 py-3 bg-[var(--bg-hover)] dark:bg-[color-mix(in_srgb,var(--modal-bg)_88%,white)]"
                   data-app-switcher-item={app.id}
-                  onSelect={on_open_current}
                 >
                   {render_row(app)}
-                </DropdownMenuItem>
+                </div>
               ),
             )}
           </div>
