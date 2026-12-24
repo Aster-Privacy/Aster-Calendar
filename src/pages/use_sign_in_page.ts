@@ -32,6 +32,7 @@ import {
 import { use_auth } from "@/contexts/auth_context";
 import { api_client } from "@/services/api/client";
 import { use_i18n } from "@/lib/i18n/context";
+import { default_sign_in_domain } from "@/lib/sign_in_default_domain";
 import { useTheme } from "@/contexts/theme_context";
 import {
   hash_email,
@@ -145,7 +146,7 @@ export function use_sign_in_page() {
   );
   const [password, set_password] = useState("");
   const [email_domain, set_email_domain] = useState<SignInDomain>(
-    () => parse_prefill_identity().domain ?? "astermail.org",
+    () => parse_prefill_identity().domain ?? default_sign_in_domain(),
   );
   const [is_domain_explicit, set_is_domain_explicit] = useState(
     () => parse_prefill_identity().domain !== null,
