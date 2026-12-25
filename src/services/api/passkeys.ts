@@ -147,6 +147,7 @@ export async function register_platform_passkey(
     },
     // WebAuthn L3 hint - reinforces platform-only request to browsers/extensions
     ...({ hints: ["client-device"] } as object),
+    ...((vault_passphrase ? { extensions: { prf: {} } } : {}) as object),
   };
 
   let credential: PublicKeyCredential | null;
