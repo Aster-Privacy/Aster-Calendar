@@ -44,7 +44,6 @@ export interface RelayGetOptions {
   timeout?: number;
   user_verification?: string;
   mediation?: string;
-  prf_first?: string;
 }
 
 export interface RelayCreateOptions {
