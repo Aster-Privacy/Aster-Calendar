@@ -75,6 +75,20 @@ describe("invite reply confirmation", () => {
     }
   });
 
+  it("shows the outcome of every confirmed reply", () => {
+    for (const path of REPLY_HANDLERS) {
+      const source = read(path);
+      const start = source.indexOf("const confirm_rsvp_reply = useCallback");
+      const delivered = source.indexOf("deliver_rsvp_reply(", start);
+      const shown = source.indexOf("show_rsvp_outcome(outcome)", start);
+
+      expect(start).toBeGreaterThan(0);
+      expect(delivered).toBeGreaterThan(start);
+      expect(shown).toBeGreaterThan(delivered);
+      expect(shown - start).toBeLessThan(1500);
+    }
+  });
+
   it("sends invite replies only through deliver_rsvp_reply", () => {
     const callers = source_files(SRC)
       .filter((file) => /\bsend_reply\b/.test(readFileSync(file, "utf8")))
