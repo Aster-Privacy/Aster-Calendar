@@ -28,6 +28,7 @@ import {
   clear_sign_out_marks,
   csrf_session_mark,
   has_unfinished_sign_out,
+  is_marked_csrf,
   read_sign_out_marks,
   session_mark,
 } from "./sign_out_marker";
@@ -41,11 +42,12 @@ const BOOT_BUDGET_MS = 3000;
 const FINISH_LOCK = "aster_finish_sign_out";
 
 type Outcome = "ended" | "keep";
+type CookieOwner = "nobody" | "marked" | "other" | "mixed";
 
 let finish_in_flight: Promise<void> | null = null;
 let retries_started = false;
 
-export function current_session_marks(): string[] {
+function open_session_marks(): string[] {
   const session_id =
     token_session_id(api_client.get_access_token()) ??
     token_session_id(api_client.get_active_refresh_token());
@@ -57,14 +59,18 @@ export function current_session_marks(): string[] {
     .filter((mark): mark is string => mark !== null);
 }
 
-function find_marked_csrf(tokens: string[], marks: string[]): string | null {
-  return (
-    tokens.find((token) => {
-      const mark = csrf_session_mark(token);
+export function current_session_marks(): string[] {
+  return [...new Set([...read_sign_out_marks(), ...open_session_marks()])];
+}
 
-      return mark !== null && marks.includes(mark);
-    }) ?? null
-  );
+function cookie_owner(tokens: string[], marks: string[]): CookieOwner {
+  if (tokens.length === 0) return "nobody";
+
+  const marked = tokens.filter((token) => is_marked_csrf(token, marks)).length;
+
+  if (marked === 0) return "other";
+
+  return marked === tokens.length ? "marked" : "mixed";
 }
 
 function post_cookie_sign_out(csrf_token: string): Promise<Response> {
@@ -78,19 +84,21 @@ function post_cookie_sign_out(csrf_token: string): Promise<Response> {
 
 async function end_marked_session(marks: string[]): Promise<Outcome> {
   const cookies = read_csrf_cookies();
-  const csrf_token = find_marked_csrf(cookies, marks);
+  const owner = cookie_owner(cookies, marks);
 
-  if (cookies.length > 0 && !csrf_token) return "ended";
+  if (owner === "other") return "ended";
+  if (owner === "mixed") return "keep";
 
-  if (csrf_token) {
-    const response = await post_cookie_sign_out(csrf_token);
+  if (owner === "marked") {
+    const response = await post_cookie_sign_out(cookies[0]);
 
     if (response.ok) return "ended";
     if (response.status !== 401 && response.status !== 403) return "keep";
 
-    const latest = read_csrf_cookies();
+    const latest = cookie_owner(read_csrf_cookies(), marks);
 
-    if (latest.length > 0 && !find_marked_csrf(latest, marks)) return "ended";
+    if (latest === "other") return "ended";
+    if (latest === "mixed") return "keep";
   }
 
   const refreshed = await post_detached(REFRESH_PATH, {}, {}, "include");
@@ -101,18 +109,16 @@ async function end_marked_session(marks: string[]): Promise<Outcome> {
   const session = (await refreshed.json().catch(() => null)) as {
     csrf_token?: unknown;
   } | null;
+  const current = read_csrf_cookies();
   const renewed =
-    typeof session?.csrf_token === "string"
-      ? [session.csrf_token]
-      : read_csrf_cookies();
+    typeof session?.csrf_token === "string" ? [session.csrf_token] : current;
+  const renewed_owner = cookie_owner(renewed, marks);
 
-  if (renewed.length === 0) return "keep";
+  if (renewed_owner === "other") return "ended";
+  if (renewed_owner !== "marked") return "keep";
+  if (current.some((token) => !is_marked_csrf(token, marks))) return "keep";
 
-  const renewed_csrf = find_marked_csrf(renewed, marks);
-
-  if (!renewed_csrf) return "ended";
-
-  return (await post_cookie_sign_out(renewed_csrf)).ok ? "ended" : "keep";
+  return (await post_cookie_sign_out(renewed[0])).ok ? "ended" : "keep";
 }
 
 async function finish_marks(): Promise<void> {

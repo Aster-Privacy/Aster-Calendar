@@ -175,7 +175,7 @@ describe("finishing a marked sign-out", () => {
 
     const stored = localStorage.getItem(SIGN_OUT_MARKER_KEY);
 
-    expect(stored).toMatch(/^[0-9a-f]{64}$/);
+    expect(stored).toMatch(/^[0-9a-f]{64}@\d+$/);
     expect(JSON.stringify({ ...localStorage })).not.toContain("session-old");
   });
 
@@ -204,14 +204,69 @@ describe("finishing a marked sign-out", () => {
     expect(has_unfinished_sign_out()).toBe(false);
   });
 
-  it("finds the marked session among several cookies", async () => {
+  it.each([
+    ["after", [NEW_CSRF, OLD_CSRF]],
+    ["before", [OLD_CSRF, NEW_CSRF]],
+    ["next to an unreadable one", [OLD_CSRF, "unreadable"]],
+  ])("sends nothing while an old cookie sits %s", async (_, cookies) => {
     mark_old_session();
-    set_csrf_cookie(NEW_CSRF, OLD_CSRF);
+    set_csrf_cookie(...cookies);
     respond_with(() => answer(200));
 
     await finish_marked_sign_out();
 
-    expect(requests[0].headers["X-CSRF-Token"]).toBe(OLD_CSRF);
+    expect(mocks.fetch).not.toHaveBeenCalled();
+    expect(has_unfinished_sign_out()).toBe(true);
+
+    set_csrf_cookie(OLD_CSRF);
+    await finish_marked_sign_out();
+
+    expect(paths()).toEqual([SIGN_OUT]);
+    expect(has_unfinished_sign_out()).toBe(false);
+  });
+
+  it("signs out when every cookie belongs to a marked session", async () => {
+    mark_old_session();
+    set_csrf_cookie(RENEWED_CSRF, OLD_CSRF);
+    respond_with(() => answer(200));
+
+    await finish_marked_sign_out();
+
+    expect(paths()).toEqual([SIGN_OUT]);
+    expect(requests[0].headers["X-CSRF-Token"]).toBe(RENEWED_CSRF);
+    expect(has_unfinished_sign_out()).toBe(false);
+  });
+
+  it("stops when a new sign-in joins the old cookie during the request", async () => {
+    mark_old_session();
+    set_csrf_cookie(OLD_CSRF);
+    respond_with(() => {
+      set_csrf_cookie(NEW_CSRF, OLD_CSRF);
+
+      return answer(403);
+    });
+
+    await finish_marked_sign_out();
+
+    expect(paths()).toEqual([SIGN_OUT]);
+    expect(has_unfinished_sign_out()).toBe(true);
+  });
+
+  it("does not sign out after a renewal when another session is present", async () => {
+    mark_old_session();
+    respond_with(
+      () => answer(200),
+      () => {
+        set_csrf_cookie(RENEWED_CSRF, NEW_CSRF);
+
+        return answer(200, { csrf_token: RENEWED_CSRF });
+      },
+    );
+
+    await finish_marked_sign_out();
+
+    expect(paths()).toEqual([REFRESH]);
+    expect(has_unfinished_sign_out()).toBe(true);
   });
 
   it("renews once when the cookies are too old", async () => {
@@ -310,6 +365,16 @@ describe("choosing the session to mark", () => {
     set_csrf_cookie(NEW_CSRF);
 
     expect(current_session_marks()).toEqual([session_mark("session-1")]);
+  });
+
+  it("keeps the marks of an earlier unfinished sign-out", () => {
+    mark_old_session();
+    set_csrf_cookie(NEW_CSRF);
+
+    expect(current_session_marks()).toEqual([
+      session_mark("session-old"),
+      session_mark("session-new"),
+    ]);
   });
 
   it("marks nothing without a session", () => {

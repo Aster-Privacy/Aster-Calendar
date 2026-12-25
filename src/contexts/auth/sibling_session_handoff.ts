@@ -31,7 +31,7 @@ import {
 import type { EncryptedVault } from "@/services/crypto/key_manager";
 import type { User } from "@/services/account_manager";
 
-import { has_unfinished_sign_out } from "./sign_out_marker";
+import { sign_out_blocks_auto_sign_in } from "./sign_out_marker";
 import { decrypt_vault_with_lock } from "./vault_decryption";
 
 import {
@@ -65,7 +65,10 @@ import {
 import { has_tauri_runtime } from "@/lib/tauri_runtime";
 import { api_client } from "@/services/api/client";
 import { API_BASE_URL } from "@/services/api/client/helpers";
-import { get_csrf_token_from_cookie } from "@/services/api/csrf";
+import {
+  get_csrf_token_from_cookie,
+  read_csrf_cookies,
+} from "@/services/api/csrf";
 import { verify_auth_status } from "@/services/api/auth";
 import { get_app_lock_config } from "@/services/app_lock_store";
 
@@ -198,9 +201,15 @@ function claim_auto_sign_in_attempt(now: number): boolean {
   return safe_session_set(AUTO_SIGN_IN_ATTEMPT_KEY, String(now));
 }
 
+function visible_csrf_tokens(): string[] {
+  const active = get_csrf_token_from_cookie();
+
+  return active ? [active, ...read_csrf_cookies()] : read_csrf_cookies();
+}
+
 export function can_attempt_auto_sign_in(): boolean {
   if (is_sibling_auto_sign_in_paused()) return false;
-  if (has_unfinished_sign_out()) return false;
+  if (sign_out_blocks_auto_sign_in(visible_csrf_tokens)) return false;
   if (!has_sibling_session_cookie()) return false;
 
   return claim_auto_sign_in_attempt(Date.now());
