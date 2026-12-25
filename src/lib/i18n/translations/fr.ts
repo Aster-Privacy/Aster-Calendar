@@ -11405,6 +11405,9 @@ export const fr = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Continuer dans une nouvelle fenêtre",
+    window_prompt_message:
+      "Ce navigateur ne peut pas utiliser votre clé d'accès sur cette page. Pour terminer, continuez dans une fenêtre Aster Mail sur app.astermail.org.",
     section_title: "Clés d’accès et clés de sécurité",
     section_description:
       "Utilisez des clés d’accès pour vous connecter rapidement et en toute sécurité avec la biométrie ou le code de votre appareil. Les clés de sécurité utilisent l’authentificateur de votre appareil comme deuxième facteur.",

@@ -11380,6 +11380,9 @@ export const pt = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Continuar numa nova janela",
+    window_prompt_message:
+      "Este navegador não consegue utilizar a sua chave de acesso nesta página. Para concluir, continue numa janela do Aster Mail em app.astermail.org.",
     section_title: "Chaves de acesso e chaves de segurança",
     section_description:
       "Utilize chaves de acesso para iniciar sessão com rapidez e segurança através da biometria ou do código do seu dispositivo. As chaves de segurança utilizam o autenticador do dispositivo como segundo fator.",

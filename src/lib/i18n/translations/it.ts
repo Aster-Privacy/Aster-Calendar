@@ -11327,6 +11327,9 @@ export const it = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Continua in una nuova finestra",
+    window_prompt_message:
+      "Questo browser non può usare la tua passkey in questa pagina. Per terminare, continua in una finestra di Aster Mail su app.astermail.org.",
     section_title: "Passkey e chiavi di sicurezza",
     section_description:
       "Usa le passkey per accedere in modo rapido e sicuro con la biometria o il codice del tuo dispositivo. Le chiavi di sicurezza usano l’autenticatore del dispositivo come secondo fattore.",

@@ -11042,6 +11042,9 @@ export const ja = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "新しいウィンドウで続行",
+    window_prompt_message:
+      "このブラウザでは、このページでパスキーを使用できません。完了するには、app.astermail.org の Aster Mail ウィンドウで続行してください。",
     section_title: "パスキーとセキュリティキー",
     section_description:
       "パスキーを使うと、デバイスの生体認証や PIN ですばやく安全にサインインできます。セキュリティキーは、デバイスの認証機能を 2 番目の要素として使います。",

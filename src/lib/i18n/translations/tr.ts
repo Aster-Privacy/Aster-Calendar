@@ -11127,6 +11127,9 @@ export const tr = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Yeni pencerede devam et",
+    window_prompt_message:
+      "Bu tarayıcı bu sayfada geçiş anahtarınızı kullanamıyor. Tamamlamak için app.astermail.org adresindeki Aster Mail penceresinde devam edin.",
     section_title: "Geçiş anahtarları ve güvenlik anahtarları",
     section_description:
       "Geçiş anahtarlarıyla cihazınızın biyometrisini veya PIN’ini kullanarak hızlı ve güvenli oturum açın. Güvenlik anahtarları, cihazınızın kimlik doğrulayıcısını ikinci faktör olarak kullanır.",
