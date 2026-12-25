@@ -23,6 +23,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const h = vi.hoisted(() => ({
   lookup: vi.fn(),
   route: vi.fn(),
+  forget: vi.fn(async (_address: string) => undefined),
 }));
 
 vi.mock("./api/keys", () => ({
@@ -33,6 +34,7 @@ vi.mock("./api/keys", () => ({
 
 vi.mock("./crypto/hosted_contact_route", () => ({
   external_route_status: (...args: unknown[]) => h.route(...args),
+  forget_external_route: h.forget,
 }));
 
 import * as classification from "./recipient_classification";
@@ -72,6 +74,7 @@ beforeEach(() => {
   h.lookup.mockReset();
   h.route.mockReset();
   h.route.mockResolvedValue("open");
+  h.forget.mockReset().mockResolvedValue(undefined);
 });
 
 describe("static domains", () => {
@@ -319,6 +322,36 @@ describe("a known hosted address answered as external", () => {
 
     expect(await classify_recipient(HOSTED)).toBe("internal");
     expect(classification.held_recipients([HOSTED])).toEqual([]);
+  });
+
+  it("releases the address once the route is accepted", async () => {
+    h.lookup.mockResolvedValue(external_key());
+    h.route.mockResolvedValueOnce("blocked").mockResolvedValue("open");
+
+    await classify_recipients([HOSTED]);
+    await classify_recipients([HOSTED]);
+
+    expect(classification.held_recipients([HOSTED])).toEqual([]);
+    expect(is_internal_recipient(HOSTED)).toBe(false);
+  });
+
+  it("clears an accepted route when the address is hosted again", async () => {
+    h.lookup.mockResolvedValue(hosted_key());
+
+    await classify_recipients([HOSTED]);
+
+    expect(h.forget).toHaveBeenCalledWith(HOSTED);
+    expect(classification.held_recipients([HOSTED])).toEqual([]);
+  });
+
+  it("holds nobody without a saved record", async () => {
+    h.lookup.mockResolvedValue(external_key());
+    h.route.mockResolvedValue("open");
+
+    const classified = await classify_recipients(["guest@example.com"]);
+
+    expect(classified.get("guest@example.com")).toBe("external");
+    expect(classification.held_recipients(["guest@example.com"])).toEqual([]);
   });
 
   it("refuses to classify when saved keys cannot be read", async () => {

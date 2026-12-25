@@ -98,7 +98,6 @@ import {
   timing_safe_delay,
   validate_password_strength,
 } from "@/services/sanitize";
-import { check_password_breach } from "@/services/breach_check";
 import { EMAIL_REGEX } from "@/lib/utils";
 import {
   type SignupDomain,
@@ -410,8 +409,6 @@ export function use_registration(options?: RegistrationClaimOptions) {
   const [abuse_block, set_abuse_block] = useState<AbuseBlock | null>(null);
   const [session_issue, set_session_issue] =
     useState<RegistrationSessionIssue | null>(null);
-  const [password_breach_warning, set_password_breach_warning] =
-    useState(false);
   const [generation_status, set_generation_status] = useState("");
   const [recovery_codes, set_recovery_codes] = useState<string[]>([]);
   const [generated_email, set_generated_email] = useState(
@@ -694,14 +691,6 @@ export function use_registration(options?: RegistrationClaimOptions) {
     }
 
     return true;
-  };
-
-  const handle_password_blur = async () => {
-    if (password.length >= PASSWORD_MIN_LENGTH) {
-      const result = await check_password_breach(password);
-
-      set_password_breach_warning(result.is_breached);
-    }
   };
 
   const handle_email_next = async () => {
@@ -1535,10 +1524,7 @@ export function use_registration(options?: RegistrationClaimOptions) {
     email_domain,
     set_email_domain,
     password,
-    set_password: (val: string) => {
-      set_password(val);
-      set_password_breach_warning(false);
-    },
+    set_password,
     confirm_password,
     set_confirm_password,
     recovery_email,
@@ -1552,8 +1538,6 @@ export function use_registration(options?: RegistrationClaimOptions) {
     is_abuse_blocked,
     abuse_block,
     session_issue,
-    password_breach_warning,
-    handle_password_blur,
     generation_status,
     recovery_codes,
     generated_email,

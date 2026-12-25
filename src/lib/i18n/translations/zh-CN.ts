@@ -31,6 +31,10 @@ export const zh_CN = {
     post_quantum_unavailable_message:
       "{{recipients}} 尚未发布后量子密钥，因此这封邮件只能使用标准端到端加密。请对方打开 Aster 或更新 App 以恢复后量子保护。",
     post_quantum_send_anyway: "仍然发送",
+    key_trust_missing_confirm: "不加密发送",
+    key_trust_external_title: "不使用端到端加密发送？",
+    key_trust_external_message:
+      "此设备上有 {{recipients}} 的端到端加密记录，但服务器现在报告该地址不属于 Aster。如果继续，此邮件将在没有端到端加密的情况下发送，服务器可以读取其内容。发送前请通过其他渠道与收件人确认。",
     key_trust_change_title: "加密密钥已变更",
     key_trust_change_message:
       "自上次查询以来，{{recipients}} 的加密密钥已变更。发送前请通过其他渠道与收件人核对新的指纹。",
@@ -7622,8 +7626,6 @@ export const zh_CN = {
     auto_forward_tab_label: "自动转发",
     vacation_reply_tab_label: "假期回复",
     per_two_years: "/两年",
-    password_breach_warning:
-      "此密码出现在已知的数据泄露中。强烈建议使用不同的密码。",
     browser_on_os: "{{browser}} 在 {{os}} 上",
     n_skipped: "已跳过 {{count}}",
     sync_5_min: "每5分钟",
@@ -9305,7 +9307,6 @@ export const zh_CN = {
     setup_taking_longer:
       "此过程比平时要久。请保持此页面打开，直至账户设置完成。",
     username_in_use: "此用户名已被占用。换一个应该可以。",
-    password_breach_warning: "此密码已在数据泄露中出现过，建议使用其他密码。",
     by_continuing: "继续即表示您同意我们的",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "显示名称（可选）",
@@ -10103,7 +10104,7 @@ export const zh_CN = {
     rotated_open_mailbox:
       "邮箱密码已更新。要完成密钥更新，请打开该邮箱。",
     revoke_rotation_pending:
-      "已移除访问权限，但密钥未能更新。请点按“更新访问权限”完成，在此之前该成员仍保有访问权限。",
+      "已移除访问权限，但密钥未能更新。要完成操作，请点按“更新密钥”。在此之前，该成员仍保有访问权限。",
     created_grant_pending:
       "邮箱已创建，但设置您的访问权限失败。请打开该邮箱行并给自己授予访问权限。",
     load_failed_retry: "无法加载共享邮箱。点按重试。",
@@ -10147,6 +10148,10 @@ export const zh_CN = {
       "无法在此设备上验证此共享邮箱，因此它保持关闭。请稍后重试，或请共享它的成员重新共享。",
     access_unverified_tag: "未验证",
     access_unavailable: "此共享邮箱已不可用",
+    unknown_member_access:
+      "有不属于你家庭方案活跃成员的人可以访问此邮箱，因此未更新其密钥。请联系 Aster 支持。",
+    renew_confirm_message:
+      "你和此处列出的人员将获得 {{address}} 的新密钥。如需排除某人，请先取消，再移除其访问权限。",
   },
   review_prompt: {
     banner_message:

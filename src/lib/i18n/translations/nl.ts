@@ -34,6 +34,10 @@ export const nl = {
     post_quantum_unavailable_message:
       "{{recipients}} heeft nog geen post-quantumsleutels gepubliceerd, dus dit bericht kan alleen standaard end-to-endversleuteling gebruiken. Vraag of diegene Aster opent of de app bijwerkt om post-quantumbeveiliging weer aan te zetten.",
     post_quantum_send_anyway: "Toch verzenden",
+    key_trust_missing_confirm: "Zonder versleuteling verzenden",
+    key_trust_external_title: "Verzenden zonder end-to-end-versleuteling?",
+    key_trust_external_message:
+      "Dit apparaat heeft een record voor end-to-end-versleuteling voor {{recipients}}, maar de server meldt nu een adres buiten Aster. Als je doorgaat, wordt dit bericht zonder end-to-end-versleuteling verzonden en kan de server het lezen. Controleer dit via een ander kanaal bij de ontvanger voordat je verzendt.",
     key_trust_change_title: "Versleutelingssleutel gewijzigd",
     key_trust_change_message:
       "De versleutelingssleutel van {{recipients}} is sinds de vorige opvraging gewijzigd. Controleer de nieuwe vingerafdruk via een ander kanaal bij de ontvanger voordat je verzendt.",
@@ -8556,8 +8560,6 @@ export const nl = {
     auto_forward_tab_label: "Automatisch doorsturen",
     vacation_reply_tab_label: "Vakantieantwoord",
     per_two_years: "per twee jaar",
-    password_breach_warning:
-      "Dit wachtwoord is gevonden in een datalek. Gebruik een ander wachtwoord.",
     browser_on_os: "{{browser}} op {{os}}",
     n_skipped: "{{count}} overgeslagen",
     sync_5_min: "Elke 5 minuten",
@@ -10410,8 +10412,6 @@ export const nl = {
       "Dit duurt langer dan gebruikelijk. Houd deze pagina open terwijl je account wordt ingesteld.",
     username_in_use:
       "Deze gebruikersnaam is al in gebruik. Een andere zou moeten werken.",
-    password_breach_warning:
-      "Dit wachtwoord is verschenen in een datalek. Overweeg een ander wachtwoord te gebruiken.",
     by_continuing: "Door verder te gaan ga je akkoord met onze",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Weergavenaam (optioneel)",
@@ -11326,7 +11326,7 @@ export const nl = {
     rotated_open_mailbox:
       "Mailboxwachtwoord vernieuwd. Open de mailbox om het vernieuwen van de sleutels te voltooien.",
     revoke_rotation_pending:
-      "Toegang verwijderd, maar sleutels konden niet worden vernieuwd. Tik op Toegang bijwerken - tot dan behoudt het lid toegang.",
+      "Toegang verwijderd, maar de sleutels konden niet worden vernieuwd. Tik op Sleutels vernieuwen om dit af te ronden. Tot die tijd behoudt het lid toegang.",
     created_grant_pending:
       "Mailbox aangemaakt, maar het instellen van je toegang is mislukt. Open de mailboxregel en geef jezelf toegang.",
     load_failed_retry:
@@ -11373,6 +11373,10 @@ export const nl = {
       "Deze gedeelde mailbox kon op dit apparaat niet worden geverifieerd en blijft daarom gesloten. Probeer het later opnieuw of vraag het lid dat hem heeft gedeeld om hem opnieuw te delen.",
     access_unverified_tag: "Niet geverifieerd",
     access_unavailable: "Deze gedeelde mailbox is niet meer beschikbaar",
+    unknown_member_access:
+      "Iemand die geen actief lid van je gezinsabonnement is, heeft toegang tot deze mailbox, dus de sleutels zijn niet vernieuwd. Neem contact op met Aster-support.",
+    renew_confirm_message:
+      "Jij en de personen in deze lijst krijgen de nieuwe sleutels voor {{address}}. Als je iemand wilt uitsluiten, annuleer je en verwijder je eerst de toegang van die persoon.",
   },
   review_prompt: {
     banner_message:

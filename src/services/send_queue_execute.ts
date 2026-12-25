@@ -38,6 +38,7 @@ import { create_sent_envelope } from "./send_queue_envelope";
 import { encrypt_with_ephemeral_key } from "./send_queue_ephemeral";
 import {
   classify_recipients,
+  held_recipients,
   is_internal_recipient,
 } from "./recipient_classification";
 import { is_internal_email } from "./api/keys";
@@ -83,6 +84,22 @@ export function resolve_client_send_id(
   );
 }
 
+async function assert_routes_settled(recipients: string[]): Promise<void> {
+  await classify_recipients(recipients);
+
+  const held = held_recipients(recipients);
+
+  if (held.length > 0) {
+    throw create_error(
+      "encryption_failed",
+      get_active_translations().errors.recipient_classification_unavailable.replace(
+        "{{recipients}}",
+        held.join(", "),
+      ),
+    );
+  }
+}
+
 export async function execute_send(
   email: QueuedEmailInternal,
 ): Promise<string | undefined> {
@@ -107,7 +124,7 @@ export async function execute_send(
     ...(email.bcc || []),
   ];
 
-  await classify_recipients(all_recipients);
+  await assert_routes_settled(all_recipients);
 
   const hosted_recipients = all_recipients.filter(
     (recipient) =>
@@ -391,6 +408,9 @@ export async function execute_external_send(
     ...(email.cc || []),
     ...(email.bcc || []),
   ];
+
+  await assert_routes_settled(all_recipients);
+
   const { processed_html: smtp_body, images: inline_images } =
     extract_inline_images(email.body);
 

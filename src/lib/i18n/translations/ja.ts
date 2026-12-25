@@ -32,6 +32,10 @@ export const ja = {
     post_quantum_unavailable_message:
       "{{recipients}} はまだ耐量子鍵を公開していないため、このメールは標準のエンドツーエンド暗号化しか使えません。相手に Aster を開くかアプリを更新してもらうと、耐量子保護が戻ります。",
     post_quantum_send_anyway: "それでも送信",
+    key_trust_missing_confirm: "暗号化せずに送信",
+    key_trust_external_title: "エンドツーエンド暗号化なしで送信しますか？",
+    key_trust_external_message:
+      "このデバイスには {{recipients}} のエンドツーエンド暗号化の記録がありますが、サーバーは現在 Aster 外のアドレスと報告しています。続行すると、このメッセージはエンドツーエンド暗号化なしで送信され、サーバーが内容を読み取れます。送信する前に、別の手段で受信者に確認してください。",
     key_trust_change_title: "暗号化鍵が変更されました",
     key_trust_change_message:
       "前回の取得以降に {{recipients}} の暗号化鍵が変更されました。送信する前に、別の手段で受信者と新しいフィンガープリントを確認してください。",
@@ -8406,8 +8410,6 @@ export const ja = {
     auto_forward_tab_label: "自動転送",
     vacation_reply_tab_label: "不在時返信",
     per_two_years: "/2年",
-    password_breach_warning:
-      "このパスワードは既知のデータ侵害で見つかっています。別のパスワードにするとアカウントをより安全に保てます。",
     browser_on_os: "{{ browser }} / {{ os }}",
     n_skipped: "{{ count }}件スキップ",
     sync_5_min: "5分",
@@ -10218,8 +10220,6 @@ export const ja = {
       "通常より時間がかかっています。アカウントの設定が完了するまで、このページを開いたままにしてください。",
     username_in_use:
       "このユーザー名はすでに使用されています。別のものをお試しください。",
-    password_breach_warning:
-      "このパスワードはデータ漏洩で確認されています。別のパスワードの使用をおすすめします。",
     by_continuing: "続行すると、以下に同意したことになります",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "表示名（任意）",
@@ -11121,7 +11121,7 @@ export const ja = {
     rotated_open_mailbox:
       "メールボックスのパスワードを更新しました。キーの更新を完了するには、メールボックスを開いてください。",
     revoke_rotation_pending:
-      "アクセスを削除しましたが、鍵を更新できませんでした。「アクセスを更新」をタップしてください。それまでメンバーはアクセスを保持します。",
+      "アクセスを削除しましたが、鍵を更新できませんでした。完了するには、「鍵を更新」をタップしてください。それまでメンバーはアクセスを保持します。",
     created_grant_pending:
       "メールボックスを作成しましたが、あなたのアクセス設定に失敗しました。メールボックスの行を開いて自分にアクセスを付与してください。",
     load_failed_retry:
@@ -11167,6 +11167,10 @@ export const ja = {
       "この共有メールボックスはこのデバイスで検証できなかったため、閉じたままです。あとでもう一度試すか、共有したメンバーにもう一度共有するよう依頼してください。",
     access_unverified_tag: "未検証",
     access_unavailable: "この共有メールボックスは利用できなくなりました",
+    unknown_member_access:
+      "ファミリープランの有効なメンバーではない人がこのメールボックスにアクセスできるため、鍵は更新されませんでした。Aster サポートにお問い合わせください。",
+    renew_confirm_message:
+      "あなたと、ここに表示されているメンバーが {{address}} の新しい鍵を受け取ります。除外したい人がいる場合は、キャンセルして、先にその人のアクセス権を削除してください。",
   },
   review_prompt: {
     banner_message:

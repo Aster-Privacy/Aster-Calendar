@@ -33,6 +33,10 @@ export const es = {
     post_quantum_unavailable_message:
       "{{recipients}} todavía no ha publicado claves poscuánticas, así que este mensaje solo puede usar el cifrado de extremo a extremo estándar. Pídele que abra Aster o actualice su app para volver a activar la protección poscuántica.",
     post_quantum_send_anyway: "Enviar de todos modos",
+    key_trust_missing_confirm: "Enviar sin cifrado",
+    key_trust_external_title: "¿Enviar sin cifrado de extremo a extremo?",
+    key_trust_external_message:
+      "Este dispositivo tiene un registro de cifrado de extremo a extremo para {{recipients}}, pero el servidor indica ahora una dirección externa a Aster. Si continúas, este mensaje se envía sin cifrado de extremo a extremo y el servidor puede leerlo. Compruébalo con el destinatario por otro canal antes de enviar.",
     key_trust_change_title: "La clave de cifrado cambió",
     key_trust_change_message:
       "La clave de cifrado de {{recipients}} cambió desde la última consulta. Comprueba la nueva huella con el destinatario por otro canal antes de enviar.",
@@ -8590,8 +8594,6 @@ export const es = {
     auto_forward_tab_label: "Reenvío automático",
     vacation_reply_tab_label: "Respuesta automática",
     per_two_years: "cada dos años",
-    password_breach_warning:
-      "Esta contraseña fue detectada en una filtración de datos.",
     browser_on_os: "{{browser}} en {{os}}",
     n_skipped: "{{count}} omitido(s)",
     sync_5_min: "5 minutos",
@@ -10440,8 +10442,6 @@ export const es = {
     setup_taking_longer:
       "Esto está tardando más de lo habitual. Mantén esta página abierta mientras se termina de configurar tu cuenta.",
     username_in_use: "Este nombre de usuario ya está en uso.",
-    password_breach_warning:
-      "Esta contraseña ha aparecido en una filtración de datos. Considera usar otra.",
     by_continuing: "Al continuar, aceptas nuestros",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Nombre para mostrar (opcional)",
@@ -11348,7 +11348,7 @@ export const es = {
     rotated_open_mailbox:
       "Contraseña del buzón renovada. Para terminar de renovar las claves, abre el buzón.",
     revoke_rotation_pending:
-      "Acceso eliminado, pero no se pudieron renovar las claves. Toca Actualizar acceso; el miembro conserva el acceso hasta entonces.",
+      "Acceso eliminado, pero no se pudieron renovar las claves. Para terminar, toca Renovar claves. El miembro conserva el acceso hasta que lo hagas.",
     created_grant_pending:
       "Buzón creado, pero no se pudo configurar tu acceso. Abre la fila del buzón y date acceso.",
     load_failed_retry:
@@ -11395,6 +11395,10 @@ export const es = {
       "No se pudo verificar este buzón compartido en este dispositivo, así que sigue cerrado. Vuelve a intentarlo más tarde o pide al miembro que lo compartió que lo comparta de nuevo.",
     access_unverified_tag: "Sin verificar",
     access_unavailable: "Este buzón compartido ya no está disponible",
+    unknown_member_access:
+      "Alguien que no es miembro activo de tu plan familiar tiene acceso a este buzón, así que sus claves no se renovaron. Contacta con el soporte de Aster.",
+    renew_confirm_message:
+      "Tú y las personas que aparecen aquí reciben las nuevas claves de {{address}}. Para excluir a alguien, cancela y quítale antes el acceso.",
   },
   review_prompt: {
     banner_message:

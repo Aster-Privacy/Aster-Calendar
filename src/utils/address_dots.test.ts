@@ -25,6 +25,7 @@ import {
   identity_addresses_for,
   normalize_address_ignoring_dots,
   same_address_ignoring_dots,
+  same_hosted_address,
 } from "./address_dots";
 
 import { sanitize_username_input } from "@/services/sanitize";
@@ -45,6 +46,41 @@ describe("normalize_address_ignoring_dots", () => {
   it("uses the last at sign", () => {
     expect(normalize_address_ignoring_dots("a.b@c.d@example.com")).toBe(
       "a.b@c.d@example.com".toLowerCase().replace("a.b@c.d", "ab@cd"),
+    );
+  });
+});
+
+describe("same_hosted_address", () => {
+  it("ignores dots and case on Aster domains", () => {
+    for (const domain of ["aster.me", "astermail.org", "aster.cx"]) {
+      expect(
+        same_hosted_address(`John.Doe@${domain}`, `johndoe@${domain}`),
+      ).toBe(true);
+    }
+  });
+
+  it("needs the same name and the same domain", () => {
+    expect(
+      same_hosted_address("john.doe@astermail.org", "janedoe@astermail.org"),
+    ).toBe(false);
+    expect(
+      same_hosted_address("john.doe@astermail.org", "johndoe@aster.cx"),
+    ).toBe(false);
+  });
+
+  it("compares dots on other domains", () => {
+    expect(
+      same_hosted_address("john.doe@example.com", "johndoe@example.com"),
+    ).toBe(false);
+    expect(
+      same_hosted_address("John.Doe@example.com", "john.doe@example.com"),
+    ).toBe(true);
+  });
+
+  it("refuses an address without a name", () => {
+    expect(same_hosted_address("@astermail.org", "@astermail.org")).toBe(false);
+    expect(same_hosted_address("..@astermail.org", ".@astermail.org")).toBe(
+      false,
     );
   });
 });
@@ -105,6 +141,10 @@ describe("identity_addresses_for", () => {
     expect(identity_addresses_for("murati.balazs@astermail.org")).toEqual([
       "murati.balazs@astermail.org",
       "muratibalazs@astermail.org",
+    ]);
+    expect(identity_addresses_for("first.last@aster.me")).toEqual([
+      "first.last@aster.me",
+      "firstlast@aster.me",
     ]);
     expect(identity_addresses_for("a.b.c@Aster.CX")).toEqual([
       "a.b.c@Aster.CX",

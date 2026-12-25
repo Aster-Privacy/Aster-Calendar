@@ -18,9 +18,26 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { describe, expect, it } from "vitest";
 
-export async function check_password_breach(
-  _password: string,
-): Promise<{ is_breached: boolean; breach_count: number }> {
-  return { is_breached: false, breach_count: 0 };
-}
+import { is_internal_email } from "./keys";
+
+describe("is_internal_email", () => {
+  it.each([
+    "sam@astermail.org",
+    "sam@aster.cx",
+    "sam@aster.me",
+    "Sam@Aster.Me",
+  ])("recognizes %s as hosted here", (address) => {
+    expect(is_internal_email(address)).toBe(true);
+  });
+
+  it.each([
+    "sam@example.com",
+    "sam@notaster.me",
+    "sam@aster.me.example.com",
+    "sam@mail.aster.me",
+  ])("treats %s as hosted elsewhere", (address) => {
+    expect(is_internal_email(address)).toBe(false);
+  });
+});

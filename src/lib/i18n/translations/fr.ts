@@ -33,6 +33,10 @@ export const fr = {
     post_quantum_unavailable_message:
       "{{recipients}} n’a pas encore publié de clés post-quantiques : ce message ne peut utiliser que le chiffrement de bout en bout standard. Demandez à cette personne d’ouvrir Aster ou de mettre à jour son app pour réactiver la protection post-quantique.",
     post_quantum_send_anyway: "Envoyer quand même",
+    key_trust_missing_confirm: "Envoyer sans chiffrement",
+    key_trust_external_title: "Envoyer sans chiffrement de bout en bout ?",
+    key_trust_external_message:
+      "Cet appareil possède un enregistrement de chiffrement de bout en bout pour {{recipients}}, mais le serveur signale maintenant une adresse extérieure à Aster. Si vous continuez, ce message est envoyé sans chiffrement de bout en bout et le serveur peut le lire. Vérifiez avec le destinataire par un autre canal avant d’envoyer.",
     key_trust_change_title: "La clé de chiffrement a changé",
     key_trust_change_message:
       "La clé de chiffrement de {{recipients}} a changé depuis la dernière recherche. Vérifiez la nouvelle empreinte avec le destinataire par un autre canal avant d’envoyer.",
@@ -8685,8 +8689,6 @@ export const fr = {
     auto_forward_tab_label: "Transfert automatique",
     vacation_reply_tab_label: "Réponse automatique",
     per_two_years: "tous les deux ans",
-    password_breach_warning:
-      "Ce mot de passe a été détecté dans une fuite de données.",
     browser_on_os: "{{browser}} sur {{os}}",
     n_skipped: "{{count}} ignoré(s)",
     sync_5_min: "5 minutes",
@@ -10567,8 +10569,6 @@ export const fr = {
     setup_taking_longer:
       "Cela prend plus de temps que d'habitude. Gardez cette page ouverte pendant la configuration de votre compte.",
     username_in_use: "Ce nom d'utilisateur est déjà pris.",
-    password_breach_warning:
-      "Ce mot de passe est apparu dans une fuite de données. Utilisez-en un autre de préférence.",
     by_continuing: "En continuant, vous acceptez nos",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Nom d'affichage (optionnel)",
@@ -11483,7 +11483,7 @@ export const fr = {
     rotated_open_mailbox:
       "Mot de passe de la boîte mail renouvelé. Pour terminer le renouvellement des clés, ouvrez la boîte mail.",
     revoke_rotation_pending:
-      "Accès retiré, mais les clés n'ont pas pu être renouvelées. Touchez Mettre à jour l'accès - le membre garde l'accès jusque-là.",
+      "Accès retiré, mais les clés n'ont pas pu être renouvelées. Pour terminer, touchez Renouveler les clés. Le membre garde l'accès jusque-là.",
     created_grant_pending:
       "Boîte créée, mais la configuration de votre accès a échoué. Ouvrez la ligne de la boîte et accordez-vous l'accès.",
     load_failed_retry:
@@ -11530,6 +11530,10 @@ export const fr = {
       "Cette boîte aux lettres partagée n'a pas pu être vérifiée sur cet appareil et reste donc fermée. Réessayez plus tard ou demandez au membre qui l'a partagée de la partager à nouveau.",
     access_unverified_tag: "Non vérifiée",
     access_unavailable: "Cette boîte partagée n'est plus disponible",
+    unknown_member_access:
+      "Une personne qui n'est pas membre actif de votre forfait familial a accès à cette boîte, ses clés n'ont donc pas été renouvelées. Contactez l'assistance Aster.",
+    renew_confirm_message:
+      "Vous et les personnes indiquées ici recevez les nouvelles clés de {{address}}. Pour exclure quelqu'un, annulez et retirez d'abord son accès.",
   },
   review_prompt: {
     banner_message:

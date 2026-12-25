@@ -18,23 +18,85 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { lookup_identity_pin_record } from "./ratchet_identity_pin";
+import {
+  has_hosted_owner_key,
+  lookup_identity_pin_record,
+} from "./ratchet_identity_pin";
 import { read_identity_history } from "./sender_identity_authentication";
 
 export type ExternalRouteStatus = "open" | "blocked" | "unreadable";
 
+interface RouteGrant {
+  account_id: string | null;
+}
+
+const route_grants = new Map<string, Set<RouteGrant>>();
+
+function normalize(address: string): string {
+  return address.trim().toLowerCase();
+}
+
+async function has_current_grant(address: string): Promise<boolean> {
+  if (!route_grants.has(address)) return false;
+
+  const { get_current_account_id } = await import("@/services/account_manager");
+  const account_id = await get_current_account_id();
+
+  return [...(route_grants.get(address) ?? [])].some(
+    (grant) => grant.account_id === account_id,
+  );
+}
+
 export async function external_route_status(
   address: string,
 ): Promise<ExternalRouteStatus> {
-  const pin_id = address.trim().toLowerCase();
+  const pin_id = normalize(address);
   const pinned = await lookup_identity_pin_record(pin_id);
 
   if (pinned === "unreadable") return "unreadable";
-  if (pinned) return "blocked";
 
   const history = await read_identity_history(pin_id);
 
   if (history === null) return "unreadable";
 
-  return history.length > 0 ? "blocked" : "open";
+  if (
+    !pinned &&
+    history.length === 0 &&
+    !(await has_hosted_owner_key(pin_id))
+  ) {
+    return "open";
+  }
+
+  try {
+    return (await has_current_grant(pin_id)) ? "open" : "blocked";
+  } catch {
+    return "unreadable";
+  }
+}
+
+export function has_open_route(address: string): boolean {
+  return route_grants.has(normalize(address));
+}
+
+export function accept_external_route(
+  address: string,
+  account_id: string | null,
+): () => void {
+  const pin_id = normalize(address);
+  const grant: RouteGrant = { account_id };
+  const grants = route_grants.get(pin_id) ?? new Set<RouteGrant>();
+
+  grants.add(grant);
+  route_grants.set(pin_id, grants);
+
+  return () => {
+    grants.delete(grant);
+    if (grants.size === 0 && route_grants.get(pin_id) === grants) {
+      route_grants.delete(pin_id);
+    }
+  };
+}
+
+export async function forget_external_route(address: string): Promise<void> {
+  route_grants.delete(normalize(address));
 }

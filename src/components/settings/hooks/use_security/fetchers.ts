@@ -36,15 +36,11 @@ import { list_sessions, type Session } from "@/services/api/sessions";
 import { get_recovery_email } from "@/services/api/recovery_email";
 import {
   get_security_status,
-  backfill_password_strength_tier,
   type SecurityStatusResponse,
 } from "@/services/api/account";
-import { compute_password_strength_tier } from "@/services/password_strength_score";
+import { read_password_rating } from "@/services/password_rating";
 import { ignore_error } from "@/lib/ignore_error";
-import {
-  get_passphrase_from_memory,
-  get_vault_from_memory,
-} from "@/services/crypto/memory_key_store";
+import { get_vault_from_memory } from "@/services/crypto/memory_key_store";
 
 export interface security_fetchers_context {
   t: ReturnType<typeof use_i18n>["t"];
@@ -65,6 +61,26 @@ export interface security_fetchers_context {
   set_sessions_error: Dispatch<SetStateAction<string | null>>;
   set_recovery_email_verified: Dispatch<SetStateAction<boolean>>;
   set_security_status: Dispatch<SetStateAction<SecurityStatusResponse | null>>;
+}
+
+export interface security_score_state {
+  loaded: boolean;
+  password_tier: number | null;
+}
+
+export async function refresh_password_rating(
+  set_security_score: Dispatch<SetStateAction<security_score_state>>,
+): Promise<void> {
+  try {
+    const password_tier = await read_password_rating();
+
+    set_security_score((prev) => ({ ...prev, password_tier }));
+  } catch (caught) {
+    ignore_error(
+      "components/settings/hooks/use_security/fetchers:refresh_password_rating",
+      caught,
+    );
+  }
 }
 
 export function use_security_fetchers(ctx: security_fetchers_context) {
@@ -215,27 +231,9 @@ export function use_security_fetchers(ctx: security_fetchers_context) {
 
       if (!response.data) return;
 
-      let status = response.data;
-
-      if (status.password_strength_tier === null) {
-        const passphrase = get_passphrase_from_memory();
-
-        if (passphrase) {
-          const tier = compute_password_strength_tier(passphrase);
-
-          status = { ...status, password_strength_tier: tier };
-          backfill_password_strength_tier(tier).catch((caught) =>
-            ignore_error(
-              "components/settings/hooks/use_security/fetchers:use_security_fetchers",
-              caught,
-            ),
-          );
-        }
-      }
-
-      set_security_status(status);
+      set_security_status(response.data);
       cache.set_entry("security_status", {
-        data: { ...response, data: status },
+        data: response,
         error: null,
         fetched_at: Date.now(),
         is_loading: false,

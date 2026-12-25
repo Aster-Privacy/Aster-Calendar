@@ -73,6 +73,7 @@ vi.mock("./send_private_bcc", () => ({
 
 vi.mock("./recipient_classification", () => ({
   classify_recipients: async () => {},
+  held_recipients: () => [],
   is_internal_recipient: () => false,
 }));
 

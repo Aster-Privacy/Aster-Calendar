@@ -184,6 +184,10 @@ export const pl = {
     post_quantum_unavailable_message:
       "{{recipients}} nie opublikował jeszcze kluczy postkwantowych, więc ta wiadomość może użyć tylko standardowego szyfrowania end-to-end. Poproś tę osobę o otwarcie Aster lub zaktualizowanie aplikacji.",
     post_quantum_send_anyway: "Wyślij mimo to",
+    key_trust_missing_confirm: "Wyślij bez szyfrowania",
+    key_trust_external_title: "Wysłać bez szyfrowania end-to-end?",
+    key_trust_external_message:
+      "Na tym urządzeniu jest zapis szyfrowania end-to-end dla {{recipients}}, ale serwer zgłasza teraz adres spoza Aster. Jeśli kontynuujesz, ta wiadomość zostanie wysłana bez szyfrowania end-to-end, a serwer będzie mógł ją odczytać. Przed wysłaniem potwierdź to z odbiorcą innym kanałem.",
     key_trust_change_title: "Klucz szyfrowania się zmienił",
     key_trust_change_message:
       "Klucz szyfrowania dla {{recipients}} zmienił się od ostatniego sprawdzenia. Przed wysłaniem potwierdź nowy odcisk klucza z odbiorcą innym kanałem.",
@@ -8797,8 +8801,6 @@ export const pl = {
     auto_forward_tab_label: "Automatyczne przekazywanie",
     vacation_reply_tab_label: "Odpowiedź urlopowa",
     per_two_years: "/2 lata",
-    password_breach_warning:
-      "To hasło pojawiło się w znanych wyciekach danych. Inne hasło lepiej zabezpieczy konto.",
     browser_on_os: "{{ browser }} na {{ os }}",
     n_skipped: "{{ count }} pominięto",
     sync_5_min: "5 min",
@@ -10645,8 +10647,6 @@ export const pl = {
     setup_taking_longer:
       "Trwa to dłużej niż zwykle. Nie zamykaj tej strony, dopóki konfiguracja konta się nie zakończy.",
     username_in_use: "Ta nazwa użytkownika jest już zajęta. Spróbuj innej.",
-    password_breach_warning:
-      "To hasło pojawiło się w wycieku danych. Rozważ użycie innego.",
     by_continuing: "Kontynuując, zgadzasz się z naszymi",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Nazwa wyświetlana (opcjonalnie)",
@@ -11565,7 +11565,7 @@ export const pl = {
     rotated_open_mailbox:
       "Hasło skrzynki odnowione. Aby dokończyć odnawianie kluczy, otwórz skrzynkę.",
     revoke_rotation_pending:
-      "Dostęp usunięty, ale nie udało się odnowić kluczy. Dotknij Zaktualizuj dostęp - do tego czasu członek zachowuje dostęp.",
+      "Dostęp usunięty, ale nie udało się odnowić kluczy. Aby dokończyć, dotknij Odnów klucze. Do tego czasu członek zachowuje dostęp.",
     created_grant_pending:
       "Skrzynka utworzona, ale nie udało się skonfigurować Twojego dostępu. Otwórz wiersz skrzynki i przyznaj sobie dostęp.",
     load_failed_retry:
@@ -11611,6 +11611,10 @@ export const pl = {
       "Nie udało się zweryfikować tej wspólnej skrzynki na tym urządzeniu, więc pozostaje zamknięta. Spróbuj ponownie później lub poproś członka, który ją udostępnił, o ponowne udostępnienie.",
     access_unverified_tag: "Niezweryfikowana",
     access_unavailable: "Ta wspólna skrzynka nie jest już dostępna",
+    unknown_member_access:
+      "Osoba, która nie jest aktywnym członkiem Twojego planu rodzinnego, ma dostęp do tej skrzynki, więc jej klucze nie zostały odnowione. Skontaktuj się z pomocą techniczną Aster.",
+    renew_confirm_message:
+      "Ty i wymienione tu osoby otrzymacie nowe klucze do {{address}}. Aby kogoś pominąć, anuluj i najpierw usuń dostęp tej osoby.",
   },
   review_prompt: {
     banner_message:

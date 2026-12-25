@@ -35,6 +35,10 @@ export const en: Translations = {
     post_quantum_unavailable_message:
       "{{recipients}} has not published post-quantum keys yet, so this message can only use standard end-to-end encryption. Ask them to open Aster or update their app to turn post-quantum protection back on.",
     post_quantum_send_anyway: "Send anyway",
+    key_trust_missing_confirm: "Send without encryption",
+    key_trust_external_title: "Send without end-to-end encryption?",
+    key_trust_external_message:
+      "This device has an end-to-end encryption record for {{recipients}}, but the server now reports an address outside Aster. If you continue, this message is sent without end-to-end encryption, and the server can read it. Check with the recipient over another channel before you send.",
     key_trust_change_title: "Encryption key changed",
     key_trust_change_message:
       "The encryption key for {{recipients}} changed since the last lookup. Check the new fingerprint with the recipient over another channel before you send.",
@@ -8356,8 +8360,6 @@ export const en: Translations = {
     auto_forward_tab_label: "Auto-Forward",
     vacation_reply_tab_label: "Vacation Reply",
     per_two_years: "/2yr",
-    password_breach_warning:
-      "This password has shown up in a known data breach. A different one will keep your account safer.",
     browser_on_os: "{{ browser }} on {{ os }}",
     n_skipped: "{{ count }} skipped",
     sync_5_min: "5 min",
@@ -10165,8 +10167,6 @@ export const en: Translations = {
     setup_taking_longer:
       "This is taking longer than usual. Keep this page open while your account finishes setting up.",
     username_in_use: "This username is already taken. Another one should work.",
-    password_breach_warning:
-      "This password has appeared in a data breach. Consider using a different one.",
     by_continuing: "By continuing, you agree to our",
     copyright: "Copyright {{year}} Aster Communications Inc.",
     display_name_optional: "Display name (optional)",
@@ -11057,7 +11057,7 @@ export const en: Translations = {
     rotated_open_mailbox:
       "Mailbox password renewed. To finish renewing the keys, open the mailbox.",
     revoke_rotation_pending:
-      "Access removed, but keys couldn't be renewed. Tap Update access to finish - the member keeps access until you do.",
+      "Access removed, but the keys couldn't be renewed. To finish, tap Renew keys. The member keeps access until you do.",
     created_grant_pending:
       "Mailbox created, but setting up your access failed. Open the mailbox row and grant yourself access to use it.",
     load_failed_retry: "Couldn't load shared mailboxes. Tap to retry.",
@@ -11102,6 +11102,10 @@ export const en: Translations = {
       "This shared mailbox couldn't be verified on this device, so it stays closed. Try again later, or ask the member who shared it to share it again.",
     access_unverified_tag: "Not verified",
     access_unavailable: "This shared mailbox is no longer available",
+    unknown_member_access:
+      "Someone who isn't an active member of your family plan has access to this mailbox, so its keys weren't renewed. Contact Aster support.",
+    renew_confirm_message:
+      "You and the people listed here get the new keys for {{address}}. To leave someone out, cancel and remove their access first.",
   },
   review_prompt: {
     banner_message:

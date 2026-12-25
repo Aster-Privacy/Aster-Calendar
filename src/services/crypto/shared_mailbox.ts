@@ -19,7 +19,11 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import type { EncryptedVault } from "@/services/crypto/key_manager_core";
-import type { CreateSharedMailboxParams } from "@/services/api/shared_mailboxes";
+import type { FamilyMemberInfo } from "@/services/api/family";
+import type {
+  CreateSharedMailboxParams,
+  SharedMailboxGrantInfo,
+} from "@/services/api/shared_mailboxes";
 
 import {
   hash_email,
@@ -50,7 +54,10 @@ import {
   VAULT_KDF_ITERATIONS_LEGACY,
   type VaultKdfIterations,
 } from "@/services/crypto/vault_level2";
+import { load_openpgp } from "@/services/crypto/openpgp_loader";
+import { with_legacy_identity_texts } from "@/services/crypto/identity_key_materials";
 import { get_recipient_public_key } from "@/services/api/keys";
+import { same_hosted_address } from "@/utils/address_dots";
 
 export const SHARED_MAILBOX_GRANT_VERSION = 1;
 
@@ -190,6 +197,63 @@ export async function fetch_member_public_key(
   return response.data.public_key;
 }
 
+export interface RotationGrantee {
+  member_user_id: string;
+  username: string;
+  email: string;
+}
+
+export function plan_rotation_grantees(
+  grants: SharedMailboxGrantInfo[],
+  members: FamilyMemberInfo[],
+): RotationGrantee[] | null {
+  const planned: RotationGrantee[] = [];
+
+  for (const grant of grants) {
+    if (planned.some((p) => p.member_user_id === grant.member_user_id)) {
+      continue;
+    }
+
+    const member = members.find(
+      (m) => m.user_id === grant.member_user_id && m.status === "active",
+    );
+
+    if (!member) return null;
+
+    const member_email = `${member.username}@${member.email_domain}`;
+    const listed_email =
+      grant.username && grant.email_domain
+        ? `${grant.username}@${grant.email_domain}`
+        : member_email;
+
+    if (!same_hosted_address(listed_email, member_email)) return null;
+
+    planned.push({
+      member_user_id: member.user_id,
+      username: member.username,
+      email: member_email,
+    });
+  }
+
+  return planned;
+}
+
+export function same_grantees(
+  listed: RotationGrantee[],
+  confirmed: RotationGrantee[],
+): boolean {
+  return (
+    listed.length === confirmed.length &&
+    listed.every((grantee) =>
+      confirmed.some(
+        (other) =>
+          other.member_user_id === grantee.member_user_id &&
+          other.email === grantee.email,
+      ),
+    )
+  );
+}
+
 export async function seal_grant(
   payload: SharedMailboxGrantPayload,
   recipient_public_key: string,
@@ -267,6 +331,24 @@ export async function unseal_grant(
   return payload;
 }
 
+async function is_locked_with(
+  armored: string,
+  secret: string,
+): Promise<boolean> {
+  const openpgp = await load_openpgp();
+
+  try {
+    const key = await openpgp.readPrivateKey({ armoredKey: armored });
+
+    if (key.isDecrypted()) return false;
+    await openpgp.decryptKey({ privateKey: key, passphrase: secret });
+
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function generate_rotated_credential(
   vault_data: EncryptedVault,
   old_login_secret: string,
@@ -289,8 +371,24 @@ export async function generate_rotated_credential(
     hash_v2: password_hash_v2,
   } = await derive_password_hash(login_secret, salt);
 
+  const previous_keys: string[] = [];
+  const replaced_texts = [vault_data.identity_key];
+
+  for (const armored of vault_data.previous_keys ?? []) {
+    if (!(await is_locked_with(armored, old_login_secret))) {
+      previous_keys.push(armored);
+      continue;
+    }
+
+    previous_keys.push(
+      await reprotect_pgp_key(armored, old_login_secret, login_secret),
+    );
+    replaced_texts.push(armored);
+  }
+
   const rotated_vault: EncryptedVault = {
-    ...vault_data,
+    ...with_legacy_identity_texts(vault_data, replaced_texts),
+    ...(vault_data.previous_keys ? { previous_keys } : {}),
     identity_rotation_pending: true,
     identity_key: await reprotect_pgp_key(
       vault_data.identity_key,

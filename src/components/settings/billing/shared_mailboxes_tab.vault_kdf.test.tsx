@@ -126,6 +126,8 @@ vi.mock("@/services/crypto/shared_mailbox", () => ({
   },
   get_grant_signing_keys: () => ({}),
   get_own_grant_public_key: vi.fn(),
+  plan_rotation_grantees: () => [],
+  same_grantees: () => true,
   SHARED_MAILBOX_GRANT_VERSION: 1,
 }));
 

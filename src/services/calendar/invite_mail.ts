@@ -28,11 +28,12 @@ import {
   type PostQuantumConsent,
   type PostQuantumConsentBlock,
 } from "@/services/post_quantum_consent";
+import { is_internal_recipient } from "@/services/recipient_classification";
 import {
-  classify_recipients,
-  held_recipients,
-  is_internal_recipient,
-} from "@/services/recipient_classification";
+  can_ask_about_routes,
+  settle_recipient_routes,
+  type RouteSettlement,
+} from "@/services/recipient_route_consent";
 import { queue_email } from "@/services/send_queue";
 import type { EncryptionOptions } from "@/services/send_queue_types";
 import type {
@@ -212,6 +213,7 @@ interface SendApproval extends Omit<PostQuantumConsent, "blocked_by"> {
   blocked_by?: InviteSendBlock;
   guest_keys: GuestKeys;
   encryption_options?: EncryptionOptions;
+  release_routes: () => Promise<void>;
 }
 
 function guest_address(email: string): string {
@@ -270,12 +272,13 @@ async function find_guest_keys(addresses: string[]): Promise<GuestKeys | null> {
   return keys;
 }
 
-function refuse(blocked_by: InviteSendBlock): SendApproval {
+function refuse(blocked_by?: InviteSendBlock): SendApproval {
   return {
     proceed: false,
     allow_non_post_quantum: false,
     blocked_by,
     guest_keys: new Map(),
+    release_routes: async () => undefined,
   };
 }
 
@@ -284,17 +287,42 @@ async function approve_send(
   sender_email: string,
 ): Promise<SendApproval> {
   const addresses = emails.map(guest_address);
+  let routes: RouteSettlement;
 
   try {
-    await classify_recipients(addresses);
+    routes = await settle_recipient_routes(addresses);
   } catch {
     return refuse("errors.key_trust_check_failed");
   }
 
-  if (held_recipients(addresses).length > 0) {
-    return refuse("errors.recipient_key_untrusted");
+  if (!routes.settled) {
+    return refuse(
+      can_ask_about_routes() ? undefined : "errors.recipient_key_untrusted",
+    );
   }
 
+  let approval: SendApproval | null = null;
+
+  try {
+    approval = await approve_settled_send(
+      emails,
+      addresses,
+      sender_email,
+      routes.release,
+    );
+  } finally {
+    if (!approval?.proceed) await routes.release();
+  }
+
+  return approval;
+}
+
+async function approve_settled_send(
+  emails: string[],
+  addresses: string[],
+  sender_email: string,
+  release_routes: () => Promise<void>,
+): Promise<SendApproval> {
   const external = addresses.filter(
     (address) => !is_internal_recipient(address),
   );
@@ -313,7 +341,7 @@ async function approve_send(
 
   const consent = await guest_consent(emails, sender_email);
 
-  return { ...consent, guest_keys, encryption_options };
+  return { ...consent, guest_keys, encryption_options, release_routes };
 }
 
 async function guest_consent(
@@ -454,43 +482,47 @@ export async function send_invitations(
 
   const result: InviteSendResult = { sent: 0, failed: 0 };
 
-  for (const guest of guests) {
-    const guest_key = guest.email.trim().toLowerCase();
-    const itip_options = {
-      organizer,
-      sequence,
-      generated_at,
-      attendees: event.guests_can_see_guests
-        ? undefined
-        : event.attendees.filter(
-            (attendee) => attendee.email.trim().toLowerCase() === guest_key,
-          ),
-    };
-    const ics =
-      method === "CANCEL"
-        ? build_itip_cancel(event, itip_options)
-        : build_itip_request(event, itip_options);
+  try {
+    for (const guest of guests) {
+      const guest_key = guest.email.trim().toLowerCase();
+      const itip_options = {
+        organizer,
+        sequence,
+        generated_at,
+        attendees: event.guests_can_see_guests
+          ? undefined
+          : event.attendees.filter(
+              (attendee) => attendee.email.trim().toLowerCase() === guest_key,
+            ),
+      };
+      const ics =
+        method === "CANCEL"
+          ? build_itip_cancel(event, itip_options)
+          : build_itip_request(event, itip_options);
 
-    if (!ics) {
-      result.failed += 1;
-      continue;
+      if (!ics) {
+        result.failed += 1;
+        continue;
+      }
+
+      const ok = await send_one(
+        guest.email,
+        subject,
+        body,
+        ics_attachment(ics, method),
+        approval,
+        organizer.display_name ?? undefined,
+        options.sender,
+      );
+
+      if (ok) {
+        result.sent += 1;
+      } else {
+        result.failed += 1;
+      }
     }
-
-    const ok = await send_one(
-      guest.email,
-      subject,
-      body,
-      ics_attachment(ics, method),
-      approval,
-      organizer.display_name ?? undefined,
-      options.sender,
-    );
-
-    if (ok) {
-      result.sent += 1;
-    } else {
-      result.failed += 1;
-    }
+  } finally {
+    await approval.release_routes();
   }
 
   return result;
@@ -626,15 +658,19 @@ export async function send_reply(
     return approval.blocked_by ?? "declined";
   }
 
-  const sent = await send_one(
-    recipient,
-    t("calendar.invite_reply_subject", { response: label, title, range }),
-    body,
-    ics_attachment(ics, "REPLY"),
-    approval,
-    attendee.display_name ?? undefined,
-    options.sender,
-  );
+  try {
+    const sent = await send_one(
+      recipient,
+      t("calendar.invite_reply_subject", { response: label, title, range }),
+      body,
+      ics_attachment(ics, "REPLY"),
+      approval,
+      attendee.display_name ?? undefined,
+      options.sender,
+    );
 
-  return sent ? "sent" : "failed";
+    return sent ? "sent" : "failed";
+  } finally {
+    await approval.release_routes();
+  }
 }

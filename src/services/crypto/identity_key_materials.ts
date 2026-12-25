@@ -69,6 +69,21 @@ async function key_identity(armored: string): Promise<string> {
   }
 }
 
+export function with_legacy_identity_texts<T extends IdentityKeySource>(
+  vault: T,
+  texts: string[],
+): T {
+  if (!texts.length) return vault;
+
+  return {
+    ...vault,
+    legacy_identity_keys: unique_non_empty([
+      ...(vault.legacy_identity_keys ?? []),
+      ...texts,
+    ]),
+  };
+}
+
 async function unique_by_fingerprint(keys: string[]): Promise<string[]> {
   const seen = new Set<string>();
   const result: string[] = [];

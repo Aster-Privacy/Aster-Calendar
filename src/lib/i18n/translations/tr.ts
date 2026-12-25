@@ -34,6 +34,10 @@ export const tr = {
     post_quantum_unavailable_message:
       "{{recipients}} henüz kuantum sonrası anahtar yayımlamadı, bu yüzden bu ileti yalnızca standart uçtan uca şifreleme kullanabilir. Kuantum sonrası korumayı geri açmak için Aster’ı açmasını veya uygulamasını güncellemesini isteyin.",
     post_quantum_send_anyway: "Yine de gönder",
+    key_trust_missing_confirm: "Şifreleme olmadan gönder",
+    key_trust_external_title: "Uçtan uca şifreleme olmadan gönderilsin mi?",
+    key_trust_external_message:
+      "Bu cihazda {{recipients}} için bir uçtan uca şifreleme kaydı var, ancak sunucu artık adresin Aster dışında olduğunu bildiriyor. Devam ederseniz bu ileti uçtan uca şifreleme olmadan gönderilir ve sunucu iletiyi okuyabilir. Göndermeden önce alıcıyla başka bir kanaldan doğrulayın.",
     key_trust_change_title: "Şifreleme anahtarı değişti",
     key_trust_change_message:
       "{{recipients}} için şifreleme anahtarı son sorgudan bu yana değişti. Göndermeden önce yeni parmak izini alıcıyla başka bir kanaldan doğrulayın.",
@@ -8490,8 +8494,6 @@ export const tr = {
     auto_forward_tab_label: "Otomatik Yönlendirme",
     vacation_reply_tab_label: "Tatil Yanıtı",
     per_two_years: "/2 yıl",
-    password_breach_warning:
-      "Bu şifre bilinen bir veri ihlalinde görüldü. Farklı bir şifre hesabınızı daha güvende tutar.",
     browser_on_os: "{{ browser }} - {{ os }}",
     n_skipped: "{{ count }} atlandı",
     sync_5_min: "5 dk",
@@ -10313,8 +10315,6 @@ export const tr = {
     setup_taking_longer:
       "Bu işlem her zamankinden uzun sürüyor. Hesabınız kurulurken bu sayfayı açık tutun.",
     username_in_use: "Bu kullanıcı adı zaten alınmış. Başka bir ad deneyin.",
-    password_breach_warning:
-      "Bu şifre bir veri ihlalinde ortaya çıktı. Başka bir şifre kullanmanız önerilir.",
     by_continuing: "Devam ederek şunları kabul etmiş olursunuz:",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Görünen ad (isteğe bağlı)",
@@ -11206,7 +11206,7 @@ export const tr = {
     rotated_open_mailbox:
       "Posta kutusu parolası yenilendi. Anahtarları yenilemeyi tamamlamak için posta kutusunu açın.",
     revoke_rotation_pending:
-      "Erişim kaldırıldı ancak anahtarlar yenilenemedi. Erişimi güncelle'ye dokunun - o zamana kadar üye erişimini korur.",
+      "Erişim kaldırıldı ancak anahtarlar yenilenemedi. İşlemi tamamlamak için Anahtarları yenile'ye dokunun. Siz bunu yapana kadar üye erişimini korur.",
     created_grant_pending:
       "Posta kutusu oluşturuldu ancak erişiminiz ayarlanamadı. Kutu satırını açın ve kendinize erişim verin.",
     load_failed_retry:
@@ -11253,6 +11253,10 @@ export const tr = {
       "Bu ortak posta kutusu bu cihazda doğrulanamadı, bu nedenle kapalı kalır. Daha sonra tekrar deneyin veya paylaşan üyeden yeniden paylaşmasını isteyin.",
     access_unverified_tag: "Doğrulanmadı",
     access_unavailable: "Bu ortak posta kutusu artık kullanılamıyor",
+    unknown_member_access:
+      "Aile planınızın etkin üyesi olmayan biri bu posta kutusuna erişebiliyor, bu nedenle anahtarları yenilenmedi. Aster destek ekibiyle iletişime geçin.",
+    renew_confirm_message:
+      "{{address}} için yeni anahtarları siz ve burada listelenen kişiler alır. Birini hariç tutmak için iptal edin ve önce o kişinin erişimini kaldırın.",
   },
   review_prompt: {
     banner_message:

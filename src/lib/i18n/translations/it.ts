@@ -35,6 +35,10 @@ export const it = {
     post_quantum_unavailable_message:
       "{{recipients}} non ha ancora pubblicato chiavi post-quantistiche, quindi questo messaggio può usare solo la cifratura end-to-end standard. Chiedigli di aprire Aster o di aggiornare l’app per riattivare la protezione post-quantistica.",
     post_quantum_send_anyway: "Invia comunque",
+    key_trust_missing_confirm: "Invia senza crittografia",
+    key_trust_external_title: "Inviare senza crittografia end-to-end?",
+    key_trust_external_message:
+      "Questo dispositivo ha un record di crittografia end-to-end per {{recipients}}, ma ora il server segnala un indirizzo esterno ad Aster. Se continui, questo messaggio viene inviato senza crittografia end-to-end e il server può leggerlo. Verifica con il destinatario su un altro canale prima di inviare.",
     key_trust_change_title: "La chiave di crittografia è cambiata",
     key_trust_change_message:
       "La chiave di crittografia di {{recipients}} è cambiata dall’ultima ricerca. Verifica la nuova impronta con il destinatario su un altro canale prima di inviare.",
@@ -8616,8 +8620,6 @@ export const it = {
     auto_forward_tab_label: "Inoltro automatico",
     vacation_reply_tab_label: "Risposta automatica",
     per_two_years: "/2anni",
-    password_breach_warning:
-      "Questa password è comparsa in una violazione dei dati nota. Una diversa manterrà il tuo account più sicuro.",
     browser_on_os: "{{ browser }} su {{ os }}",
     n_skipped: "{{ count }} saltati",
     sync_5_min: "5 min",
@@ -10484,8 +10486,6 @@ export const it = {
       "Sta richiedendo più tempo del solito. Tieni aperta questa pagina mentre il tuo account viene configurato.",
     username_in_use:
       "Questo nome utente è già preso. Un altro dovrebbe funzionare.",
-    password_breach_warning:
-      "Questa password è comparsa in una violazione di dati. Prendine in considerazione un'altra.",
     by_continuing: "Continuando, accetti i nostri",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Nome visualizzato (opzionale)",
@@ -11405,7 +11405,7 @@ export const it = {
     rotated_open_mailbox:
       "Password della casella rinnovata. Per completare il rinnovo delle chiavi, apri la casella.",
     revoke_rotation_pending:
-      "Accesso rimosso, ma non è stato possibile rinnovare le chiavi. Tocca Aggiorna accesso: fino ad allora il membro conserva l'accesso.",
+      "Accesso rimosso, ma non è stato possibile rinnovare le chiavi. Per completare, tocca Rinnova chiavi. Fino ad allora il membro conserva l'accesso.",
     created_grant_pending:
       "Casella creata, ma la configurazione del tuo accesso non è riuscita. Apri la riga della casella e concediti l'accesso.",
     load_failed_retry:
@@ -11452,6 +11452,10 @@ export const it = {
       "Non è stato possibile verificare questa casella di posta condivisa su questo dispositivo, quindi resta chiusa. Riprova più tardi o chiedi al membro che l'ha condivisa di condividerla di nuovo.",
     access_unverified_tag: "Non verificata",
     access_unavailable: "Questa casella condivisa non è più disponibile",
+    unknown_member_access:
+      "Una persona che non è un membro attivo del tuo piano famiglia ha accesso a questa casella, quindi le sue chiavi non sono state rinnovate. Contatta l'assistenza Aster.",
+    renew_confirm_message:
+      "Tu e le persone elencate qui ricevete le nuove chiavi di {{address}}. Per escludere qualcuno, annulla e rimuovi prima il suo accesso.",
   },
   review_prompt: {
     banner_message:

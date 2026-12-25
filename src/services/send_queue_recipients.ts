@@ -82,7 +82,8 @@ export async function assert_owner_key_trusted(
   const pin_id = recipient.trim().toLowerCase();
 
   const owner_changed =
-    (await check_owner_key_pin(pin_id, armored_public_key)) === "changed";
+    (await check_owner_key_pin(pin_id, armored_public_key, true, true)) ===
+    "changed";
 
   if (!owner_changed && !(await is_recipient_flagged_untrusted(pin_id))) {
     return;
