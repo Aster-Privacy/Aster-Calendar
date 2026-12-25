@@ -315,6 +315,30 @@ describe("drafts", () => {
   });
 });
 
+describe("stamp_draft_zone on an all-day series", () => {
+  it("repeats in the device zone that its days were written in", () => {
+    const stamped = stamp_draft_zone(
+      {
+        ...make_event({
+          ends_at: new Date(2026, 11, 4, 23, 59, 59, 999).toISOString(),
+          is_all_day: true,
+          recurrence: {
+            by_weekday: [],
+            count: null,
+            frequency: "weekly",
+            interval: 1,
+            until: null,
+          },
+          starts_at: new Date(2026, 11, 4).toISOString(),
+        }),
+      },
+      "America/New_York",
+    );
+
+    expect(stamped.recurrence?.time_zone).toBe("Europe/Berlin");
+  });
+});
+
 describe("stamp_draft_zone with an entered zone", () => {
   it("repeats in the entered start zone", () => {
     const stamped = stamp_draft_zone(

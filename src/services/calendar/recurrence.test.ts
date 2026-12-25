@@ -22,6 +22,7 @@ import type { DecryptedCalendarEvent, RecurrenceRule } from "@/types/calendar";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { event_occurs_on } from "@/components/calendar/calendar_utils";
 import {
   build_occurrence_id,
   exception_key,
@@ -518,6 +519,174 @@ describe("expand_event", () => {
     expect(start.getDate()).toBe(8);
     expect(end.getDate()).toBe(10);
     expect(end.getHours()).toBe(23);
+  });
+});
+
+describe("all-day series seen from another time zone", () => {
+  const original_tz = process.env.TZ;
+
+  afterAll(() => {
+    if (original_tz === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = original_tz;
+    }
+  });
+
+  function shown_days(
+    viewer: string,
+    rule_zone: string,
+    starts_at: string,
+    ends_at: string,
+    from: string,
+    to: string,
+  ): string[] {
+    process.env.TZ = viewer;
+
+    const occurrences = expand_event(
+      make_event({
+        ends_at,
+        is_all_day: true,
+        recurrence: rule({ frequency: "weekly", time_zone: rule_zone }),
+        starts_at,
+      }),
+      new Date(`${from}T00:00:00`),
+      new Date(`${to}T23:59:59.999`),
+    );
+    const days: string[] = [];
+    const cursor = new Date(`${from}T00:00:00`);
+
+    while (cursor <= new Date(`${to}T00:00:00`)) {
+      if (occurrences.some((entry) => event_occurs_on(entry, cursor))) {
+        days.push(
+          `${String(cursor.getMonth() + 1).padStart(2, "0")}-${String(cursor.getDate()).padStart(2, "0")}`,
+        );
+      }
+      cursor.setDate(cursor.getDate() + 1);
+    }
+
+    return days;
+  }
+
+  it.each([
+    [
+      "Europe/London",
+      "Europe/London",
+      "2026-12-04T00:00:00.000Z",
+      "2026-12-04T23:59:59.999Z",
+    ],
+    [
+      "Europe/London",
+      "Europe/Berlin",
+      "2026-12-04T00:00:00.000Z",
+      "2026-12-04T23:59:59.999Z",
+    ],
+    [
+      "Europe/London",
+      "America/New_York",
+      "2026-12-04T00:00:00.000Z",
+      "2026-12-04T23:59:59.999Z",
+    ],
+    [
+      "Europe/London",
+      "America/New_York",
+      "2026-12-04T05:00:00.000Z",
+      "2026-12-05T04:59:59.999Z",
+    ],
+    [
+      "Asia/Tokyo",
+      "America/New_York",
+      "2026-12-04T05:00:00.000Z",
+      "2026-12-05T04:59:59.999Z",
+    ],
+    [
+      "America/Los_Angeles",
+      "Asia/Tokyo",
+      "2026-12-04T08:00:00.000Z",
+      "2026-12-05T07:59:59.999Z",
+    ],
+    [
+      "Pacific/Auckland",
+      "Pacific/Auckland",
+      "2026-12-03T11:00:00.000Z",
+      "2026-12-04T10:59:59.999Z",
+    ],
+  ])(
+    "shows one day in %s for a rule in %s starting %s",
+    (viewer, rule_zone, starts_at, ends_at) => {
+      expect(
+        shown_days(
+          viewer,
+          rule_zone,
+          starts_at,
+          ends_at,
+          "2026-12-21",
+          "2026-12-27",
+        ),
+      ).toEqual(["12-25"]);
+    },
+  );
+
+  it("keeps the intended day when the viewer is west of the rule zone", () => {
+    expect(
+      shown_days(
+        "America/Los_Angeles",
+        "America/New_York",
+        "2026-12-04T05:00:00.000Z",
+        "2026-12-05T04:59:59.999Z",
+        "2026-12-21",
+        "2026-12-27",
+      ),
+    ).toEqual(["12-24", "12-25"]);
+  });
+
+  it("keeps the intended day when the start is not a midnight in either zone", () => {
+    expect(
+      shown_days(
+        "America/New_York",
+        "Europe/Berlin",
+        "2026-12-04T00:00:00.000Z",
+        "2026-12-04T23:59:59.999Z",
+        "2026-12-21",
+        "2026-12-27",
+      ),
+    ).toEqual(["12-24", "12-25"]);
+  });
+
+  it("keeps the intended day while only one zone has changed its clocks", () => {
+    expect(
+      shown_days(
+        "Europe/London",
+        "America/New_York",
+        "2026-01-02T00:00:00.000Z",
+        "2026-01-02T23:59:59.999Z",
+        "2026-03-16",
+        "2026-03-22",
+      ),
+    ).toContain("03-20");
+  });
+
+  it("keeps every day of a three-day series", () => {
+    expect(
+      shown_days(
+        "Europe/London",
+        "America/New_York",
+        "2026-12-04T05:00:00.000Z",
+        "2026-12-07T04:59:59.999Z",
+        "2026-12-21",
+        "2026-12-27",
+      ),
+    ).toEqual(["12-25", "12-26", "12-27"]);
+    expect(
+      shown_days(
+        "Europe/London",
+        "Europe/Berlin",
+        "2026-12-04T00:00:00.000Z",
+        "2026-12-06T23:59:59.999Z",
+        "2026-12-21",
+        "2026-12-27",
+      ),
+    ).toEqual(["12-25", "12-26", "12-27"]);
   });
 });
 

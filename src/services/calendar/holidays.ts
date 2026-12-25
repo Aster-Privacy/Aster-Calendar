@@ -344,6 +344,60 @@ function india_holidays(year: number, easter: Date): Holiday[] {
   ].sort((first, second) => first.date.getTime() - second.date.getTime());
 }
 
+function by_date(first: Holiday, second: Holiday): number {
+  return first.date.getTime() - second.date.getTime();
+}
+
+function us_observed_days(year: number): Holiday[] {
+  return [
+    { date: new Date(year, 0, 1), title: "New Year's Day" },
+    { date: new Date(year, 5, 19), title: "Juneteenth" },
+    { date: new Date(year, 6, 4), title: "Independence Day" },
+    { date: new Date(year, 10, 11), title: "Veterans Day" },
+    { date: new Date(year, 11, 25), title: "Christmas Day" },
+    { date: new Date(year + 1, 0, 1), title: "New Year's Day" },
+  ].flatMap(({ date, title }) => {
+    const shift = { 0: 1, 6: -1 }[date.getDay()];
+
+    if (shift === undefined) {
+      return [];
+    }
+
+    const observed = offset(date, shift);
+
+    return observed.getFullYear() === year
+      ? [{ date: observed, title: `${title} (observed)` }]
+      : [];
+  });
+}
+
+function uk_substitute_days(year: number): Holiday[] {
+  const days: Holiday[] = [];
+  const new_year_weekday = new Date(year, 0, 1).getDay();
+  const christmas_weekday = new Date(year, 11, 25).getDay();
+
+  if (new_year_weekday === 6 || new_year_weekday === 0) {
+    days.push({
+      date: new Date(year, 0, new_year_weekday === 6 ? 3 : 2),
+      title: "New Year's Day (substitute day)",
+    });
+  }
+  if (christmas_weekday === 6 || christmas_weekday === 0) {
+    days.push({
+      date: new Date(year, 11, 27),
+      title: "Christmas Day (substitute day)",
+    });
+  }
+  if (christmas_weekday === 5 || christmas_weekday === 6) {
+    days.push({
+      date: new Date(year, 11, 28),
+      title: "Boxing Day (substitute day)",
+    });
+  }
+
+  return days;
+}
+
 function holidays_for_year(region: HolidayRegion, year: number): Holiday[] {
   const easter = easter_sunday(year);
 
@@ -363,7 +417,8 @@ function holidays_for_year(region: HolidayRegion, year: number): Holiday[] {
         { date: new Date(year, 10, 11), title: "Veterans Day" },
         { date: nth_weekday(year, 10, 4, 4), title: "Thanksgiving" },
         { date: new Date(year, 11, 25), title: "Christmas Day" },
-      ];
+        ...us_observed_days(year),
+      ].sort(by_date);
     case "uk":
       return [
         { date: new Date(year, 0, 1), title: "New Year's Day" },
@@ -374,7 +429,8 @@ function holidays_for_year(region: HolidayRegion, year: number): Holiday[] {
         { date: last_weekday(year, 7, 1), title: "Summer Bank Holiday" },
         { date: new Date(year, 11, 25), title: "Christmas Day" },
         { date: new Date(year, 11, 26), title: "Boxing Day" },
-      ];
+        ...uk_substitute_days(year),
+      ].sort(by_date);
     case "de":
       return [
         { date: new Date(year, 0, 1), title: "Neujahr" },

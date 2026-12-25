@@ -898,15 +898,46 @@ function start_of_local_day(value: Date): Date {
   return day;
 }
 
-function all_day_span_days(start: Date, end: Date): number {
-  const diff =
-    start_of_local_day(end).getTime() - start_of_local_day(start).getTime();
-  return Math.max(0, Math.round(diff / DAY_MS));
+function all_day_count(duration_ms: number): number {
+  return Math.max(1, Math.round(duration_ms / DAY_MS));
 }
 
-function all_day_occurrence_end(occurrence: Date, span_days: number): Date {
-  const day = start_of_local_day(occurrence);
-  day.setDate(day.getDate() + span_days);
+function starts_zone_day(
+  instant_ms: number,
+  time_zone: string | null,
+): boolean {
+  const day = {
+    ...wall_clock_of(instant_ms, time_zone),
+    hour: 0,
+    minute: 0,
+    second: 0,
+    millisecond: 0,
+  };
+
+  return instant_of(day, time_zone) === instant_ms;
+}
+
+function all_day_first_day(occurrence: Date, time_zone: string | null): Date {
+  const instant_ms = occurrence.getTime();
+
+  if (!starts_zone_day(instant_ms, time_zone)) {
+    return start_of_local_day(new Date(instant_ms + DAY_MS / 2));
+  }
+
+  const rule_wall = wall_clock_of(instant_ms, time_zone);
+  const rule_day = new Date(rule_wall.year, rule_wall.month - 1, rule_wall.day);
+  const local_day = start_of_local_day(occurrence);
+
+  return rule_day > local_day ? rule_day : local_day;
+}
+
+function all_day_occurrence_end(
+  occurrence: Date,
+  day_count: number,
+  time_zone: string | null,
+): Date {
+  const day = all_day_first_day(occurrence, time_zone);
+  day.setDate(day.getDate() + day_count - 1);
   day.setHours(23, 59, 59, 999);
   return day;
 }
@@ -929,16 +960,13 @@ export function expand_event(
     MAX_OCCURRENCE_SPAN_MS,
     Math.max(0, original_end.getTime() - start.getTime()) || 0,
   );
-  const span_days = Math.min(
-    MAX_OCCURRENCE_SPAN_MS / DAY_MS,
-    all_day_span_days(start, original_end),
-  );
+  const day_count = all_day_count(duration_ms);
 
   return occurrence_starts(event, range_start, range_end, budget).map(
     (occurrence) => {
       const occurrence_iso = occurrence.toISOString();
       const ends = event.is_all_day
-        ? all_day_occurrence_end(occurrence, span_days)
+        ? all_day_occurrence_end(occurrence, day_count, rule.time_zone ?? null)
         : new Date(occurrence.getTime() + duration_ms);
 
       return {
