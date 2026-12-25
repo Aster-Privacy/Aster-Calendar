@@ -9514,6 +9514,8 @@ export const zh_CN = {
       "某位收件人的加密密钥已更改，因此未发送邮件。要发送，请通过其他方式与对方确认此更改，然后选择“信任新密钥”。",
     key_trust_check_failed:
       "无法检查收件人的加密密钥，因此未发送邮件。请检查网络连接后重试。",
+    encryption_setting_load_failed:
+      "无法加载你的加密设置，因此未发送邮件。请检查网络连接后重试。",
     recipient_classification_unavailable:
       "无法确认如何将邮件投递给 {{recipients}}。请检查网络连接后重试。",
     failed_send_external:
@@ -11214,6 +11216,8 @@ export const zh_CN = {
     invite_send_partial: "有 {{count}} 封邮件未能发送。",
     invite_send_partial_one: "有 {{count}} 封邮件未能发送。",
     invite_send_partial_other: "有 {{count}} 封邮件未能发送。",
+    invite_unsent_guests:
+      "我们无法确认以下邀请对象是否已收到邮件。若要重试，请选择“发送”。",
     invite_from_label: "发送邀请的地址",
     invite_from_locked_hint:
       "邀请对象已收到来自此地址的邀请，因此更新也会从此地址发送。",

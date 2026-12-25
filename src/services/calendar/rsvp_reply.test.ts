@@ -23,6 +23,8 @@ import type { ReplyIdentity } from "@/services/calendar/invite_sender";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { en } from "@/lib/i18n/translations/en";
+
 interface QueuedEmail {
   to: string[];
   subject: string;
@@ -30,6 +32,7 @@ interface QueuedEmail {
 }
 
 const queue_email = vi.fn();
+const get_preferences = vi.fn();
 
 vi.mock("@/services/send_queue", () => ({
   queue_email: (...args: unknown[]) => queue_email(...args),
@@ -43,6 +46,11 @@ vi.mock("@/services/api/keys", async (import_original) => ({
     code: "NOT_FOUND",
     status: 404,
   }),
+}));
+
+vi.mock("@/services/api/preferences", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  get_preferences: (...args: unknown[]) => get_preferences(...args),
 }));
 
 vi.mock("@/services/crypto/hosted_contact_route", () => ({
@@ -148,6 +156,11 @@ beforeEach(() => {
 
     return "queued-1";
   });
+  get_preferences.mockReset();
+  get_preferences.mockResolvedValue({
+    data: { require_encryption: false },
+    loaded_from_server: true,
+  });
 });
 
 describe("decide_rsvp_reply", () => {
@@ -247,6 +260,48 @@ describe("deliver_rsvp_reply", () => {
     expect(subject).not.toMatch(/[\u0000-\u001f\u007f‮]/);
     expect(subject).toContain("Plan Bcc: x@y.z");
   });
+});
+
+describe("a confirmed reply while the encryption setting cannot be read", () => {
+  const failed_loads: [string, () => void][] = [
+    [
+      "the request fails",
+      () => get_preferences.mockRejectedValue(new Error("offline")),
+    ],
+    [
+      "only defaults are available",
+      () =>
+        get_preferences.mockResolvedValue({
+          data: { require_encryption: false },
+          loaded_from_server: false,
+        }),
+    ],
+  ];
+
+  it.each(failed_loads)(
+    "names the encryption setting and sends nothing when %s",
+    async (_name, fail_load) => {
+      fail_load();
+
+      const event = make_event();
+
+      expect(await deliver_rsvp_reply(request(event))).toBe(
+        "needs_confirmation",
+      );
+
+      const outcome = await deliver_rsvp_reply(
+        request(event, { confirmed_organizer: true }),
+      );
+
+      expect(outcome).toBe("errors.encryption_setting_load_failed");
+      expect(queue_email).not.toHaveBeenCalled();
+      expect(rsvp_reply_module.rsvp_outcome_message(outcome)).toBe(
+        "errors.encryption_setting_load_failed",
+      );
+      expect(rsvp_reply_module.rsvp_outcome_tone(outcome)).toBe("error");
+      expect(en.errors.encryption_setting_load_failed).toBeTruthy();
+    },
+  );
 });
 
 describe("repeat replies to an unverified organizer", () => {

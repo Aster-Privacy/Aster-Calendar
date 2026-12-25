@@ -56,6 +56,30 @@ function blocked(block: PostQuantumConsentBlock): PostQuantumConsent {
   return { proceed: false, allow_non_post_quantum: false, blocked_by: block };
 }
 
+export async function find_blocked_recipients(
+  recipients: readonly string[],
+  sender_email?: string,
+): Promise<Map<string, PostQuantumConsentBlock>> {
+  const blocked_recipients = new Map<string, PostQuantumConsentBlock>();
+
+  for (const recipient of recipients) {
+    try {
+      const coverage = await check_post_quantum_status(
+        [recipient],
+        sender_email,
+      );
+
+      if (coverage.untrusted.length > 0) {
+        blocked_recipients.set(recipient, "errors.recipient_key_untrusted");
+      }
+    } catch {
+      blocked_recipients.set(recipient, "errors.key_trust_check_failed");
+    }
+  }
+
+  return blocked_recipients;
+}
+
 export async function ensure_post_quantum_consent(
   recipients: string[],
   sender_email?: string,

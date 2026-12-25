@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import type { InviteSendResult } from "@/services/calendar/invite_mail";
 import type { DecryptedCalendarEvent } from "@/types/calendar";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -30,7 +31,9 @@ interface QueuedEmail {
   encryption_options?: { require_encryption: boolean };
   is_plain_text?: boolean;
   allow_non_post_quantum?: boolean;
+  client_send_id?: string;
   on_complete: () => void;
+  on_cancel: () => void;
 }
 
 const queue_email = vi.fn();
@@ -43,6 +46,9 @@ const accept_external_route = vi.fn();
 const withdraw_route = vi.fn();
 const route_prompt = vi.fn();
 const preferences = { require_encryption: false };
+const get_preferences = vi.fn();
+const session = vi.hoisted(() => ({ account_id: "user-1" }));
+let cached_preferences: { require_encryption: boolean } | null = preferences;
 
 vi.mock("@/services/send_queue", () => ({
   queue_email: (...args: unknown[]) => queue_email(...args),
@@ -79,9 +85,11 @@ vi.mock("@/services/account_manager", async (import_original) => ({
 
 vi.mock("@/services/api/preferences", async (import_original) => ({
   ...(await import_original<Record<string, unknown>>()),
-  get_cached_preferences: () => preferences,
+  get_cached_preferences: () => cached_preferences,
+  get_preferences: (...args: unknown[]) => get_preferences(...args),
 }));
 
+const { api_client } = await import("@/services/api/client");
 const { send_invitations, send_reply } =
   await import("@/services/calendar/invite_mail");
 const { set_post_quantum_prompt_handler } =
@@ -161,6 +169,17 @@ async function invite(emails: string[]): Promise<QueuedEmail[]> {
   return queue_email.mock.calls.map((call) => call[0] as QueuedEmail);
 }
 
+function queued_addresses(): string[] {
+  return queue_email.mock.calls.flatMap((call) => (call[0] as QueuedEmail).to);
+}
+
+function unsent_guests(result: InviteSendResult) {
+  return (result.unsent ?? []).map(({ guest, reason }) => [
+    guest.email,
+    reason,
+  ]);
+}
+
 function invite_result(emails: string[]) {
   return send_invitations({
     event: make_event(emails),
@@ -177,6 +196,16 @@ beforeEach(() => {
   clear_guest_key_pins();
   clear_recipient_classification_cache();
   preferences.require_encryption = false;
+  cached_preferences = preferences;
+  session.account_id = "user-1";
+  vi.spyOn(api_client, "get_expected_user_id").mockImplementation(
+    () => session.account_id,
+  );
+  get_preferences.mockReset();
+  get_preferences.mockImplementation(async () => ({
+    data: preferences,
+    loaded_from_server: true,
+  }));
   get_recipient_public_key.mockReset();
   get_recipient_public_key.mockResolvedValue({
     error: "User not found",
@@ -295,14 +324,16 @@ describe("guest keys on invitations", () => {
     preferences.require_encryption = true;
     pin_guest_key("ready@example.com", "ready-key");
 
-    expect(
-      await invite_result(["ready@example.com", "guest@example.com"]),
-    ).toEqual({
-      sent: 0,
-      failed: 0,
-      blocked_by: "errors.cannot_send_no_recipient_keys",
-    });
-    expect(queue_email).not.toHaveBeenCalled();
+    const result = await invite_result([
+      "ready@example.com",
+      "guest@example.com",
+    ]);
+
+    expect(result).toMatchObject({ sent: 1, failed: 1 });
+    expect(unsent_guests(result)).toEqual([
+      ["guest@example.com", "errors.cannot_send_no_recipient_keys"],
+    ]);
+    expect(queued_addresses()).toEqual(["ready@example.com"]);
   });
 
   it("carries the encryption requirement on an invite with a key", async () => {
@@ -554,5 +585,292 @@ describe("guest keys on invitations", () => {
     expect(email.pgp_recipients).toBeUndefined();
     expect(email.pgp_recipient_keys).toBeUndefined();
     expect(discover_external_keys_batch).not.toHaveBeenCalled();
+  });
+});
+
+describe("the encryption requirement on invitations to other providers", () => {
+  const HELD = {
+    sent: 0,
+    failed: 0,
+    blocked_by: "errors.encryption_setting_load_failed",
+  };
+
+  it("holds the invite when no setting is stored and the load fails", async () => {
+    cached_preferences = null;
+    get_preferences.mockResolvedValue({
+      data: { require_encryption: false },
+      loaded_from_server: false,
+    });
+
+    expect(await invite_result(["guest@example.com"])).toEqual(HELD);
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("holds the invite when only an older stored setting is available", async () => {
+    get_preferences.mockResolvedValue({
+      data: preferences,
+      loaded_from_server: false,
+    });
+
+    expect(await invite_result(["guest@example.com"])).toEqual(HELD);
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("holds the invite when the load throws", async () => {
+    get_preferences.mockRejectedValue(new Error("offline"));
+
+    expect(await invite_result(["guest@example.com"])).toEqual(HELD);
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("holds the invite when the saved settings cannot be opened", async () => {
+    get_preferences.mockResolvedValue({
+      data: preferences,
+      loaded_from_server: true,
+      server_blob_undecryptable: true,
+    });
+
+    expect(await invite_result(["guest@example.com"])).toEqual(HELD);
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("holds the invite when the account changes during the load", async () => {
+    get_preferences.mockImplementation(async () => {
+      session.account_id = "user-2";
+
+      return { data: preferences, loaded_from_server: true };
+    });
+
+    expect(await invite_result(["guest@example.com"])).toEqual(HELD);
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("follows the saved setting over an older stored copy", async () => {
+    get_preferences.mockResolvedValue({
+      data: { require_encryption: true },
+      loaded_from_server: true,
+    });
+
+    expect(await invite_result(["guest@example.com"])).toEqual({
+      ...HELD,
+      blocked_by: "errors.cannot_send_no_recipient_keys",
+    });
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("sends when the saved setting is off", async () => {
+    expect(await invite(["guest@example.com"])).toHaveLength(1);
+    expect(get_preferences).toHaveBeenCalledWith(null, true);
+  });
+
+  it("sends to Aster guests without loading the setting", async () => {
+    cached_preferences = null;
+    get_preferences.mockRejectedValue(new Error("offline"));
+
+    expect(await invite(["friend@astermail.org"])).toHaveLength(1);
+    expect(get_preferences).not.toHaveBeenCalled();
+  });
+
+  it("holds a reply to an outside organizer when the load fails", async () => {
+    get_preferences.mockRejectedValue(new Error("offline"));
+    const attendee = { email: "me@astermail.org", display_name: null };
+
+    const outcome = await send_reply({
+      event: make_event([attendee.email]),
+      attendee,
+      organizer: { email: "host@example.com", display_name: "Host" },
+      response: "accepted",
+      t,
+      language: "en-US",
+    });
+
+    expect(outcome).toBe("errors.encryption_setting_load_failed");
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+});
+
+describe("one guest that cannot be reached", () => {
+  it("still sends to the others when one key lookup fails", async () => {
+    discover_external_keys_batch.mockImplementation(
+      async (addresses: string[]) =>
+        addresses.includes("bad@example.com")
+          ? { error: "offline" }
+          : { data: [] },
+    );
+
+    const result = await invite_result([
+      "one@example.com",
+      "bad@example.com",
+      "two@example.com",
+    ]);
+
+    expect(queued_addresses()).toEqual(["one@example.com", "two@example.com"]);
+    expect(result).toMatchObject({ sent: 2, failed: 1 });
+    expect(unsent_guests(result)).toEqual([
+      ["bad@example.com", "errors.key_trust_check_failed"],
+    ]);
+  });
+
+  it("still sends to the others when one guest is held", async () => {
+    external_route_status.mockImplementation(async (address: string) =>
+      address === "tracy@example.com" ? "blocked" : "open",
+    );
+
+    const result = await invite_result([
+      "tracy@example.com",
+      "guest@example.com",
+    ]);
+
+    expect(queued_addresses()).toEqual(["guest@example.com"]);
+    expect(unsent_guests(result)).toEqual([
+      ["tracy@example.com", "errors.recipient_key_untrusted"],
+    ]);
+  });
+
+  it("asks once about held guests and leaves out one that can't be checked", async () => {
+    const statuses = new Map([
+      ["tracy@example.com", "blocked"],
+      ["sam@example.com", "blocked"],
+      ["odd@example.com", "unreadable"],
+    ]);
+
+    set_recipient_route_prompt_handler(route_prompt);
+    external_route_status.mockImplementation(
+      async (address: string) => statuses.get(address) ?? "open",
+    );
+    accept_external_route.mockImplementation((address: string) => {
+      statuses.set(address, "open");
+
+      return withdraw_route;
+    });
+    withdraw_route.mockImplementation(() => undefined);
+
+    const result = await invite_result([
+      "tracy@example.com",
+      "odd@example.com",
+      "sam@example.com",
+    ]);
+
+    expect(route_prompt).toHaveBeenCalledTimes(1);
+    expect(route_prompt).toHaveBeenCalledWith([
+      "tracy@example.com",
+      "sam@example.com",
+    ]);
+    expect(queued_addresses()).toEqual([
+      "tracy@example.com",
+      "sam@example.com",
+    ]);
+    expect(unsent_guests(result)).toEqual([
+      ["odd@example.com", "errors.key_trust_check_failed"],
+    ]);
+    expect(withdraw_route).toHaveBeenCalledTimes(2);
+  });
+
+  it("sends to nobody when the changed route of one guest is declined", async () => {
+    set_recipient_route_prompt_handler(route_prompt);
+    route_prompt.mockResolvedValue(false);
+    external_route_status.mockImplementation(async (address: string) =>
+      address === "tracy@example.com" ? "blocked" : "open",
+    );
+
+    expect(
+      await invite_result(["tracy@example.com", "guest@example.com"]),
+    ).toEqual({ sent: 0, failed: 0, declined: true });
+    expect(accept_external_route).not.toHaveBeenCalled();
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("still sends to the others when one Aster guest key is untrusted", async () => {
+    check_post_quantum_status.mockImplementation(async (emails: string[]) =>
+      coverage({
+        untrusted: emails.filter((email) => email === "odd@astermail.org"),
+        missing: emails.filter((email) => email === "friend@astermail.org"),
+      }),
+    );
+
+    const result = await invite_result([
+      "odd@astermail.org",
+      "friend@astermail.org",
+      "guest@example.com",
+    ]);
+
+    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(prompt.mock.calls[0][0]).toEqual(["friend@astermail.org"]);
+    expect(queued_addresses()).toEqual([
+      "friend@astermail.org",
+      "guest@example.com",
+    ]);
+    expect(unsent_guests(result)).toEqual([
+      ["odd@astermail.org", "errors.recipient_key_untrusted"],
+    ]);
+  });
+
+  it("holds only outside guests when the saved setting cannot be read", async () => {
+    cached_preferences = null;
+    get_preferences.mockRejectedValue(new Error("offline"));
+
+    const result = await invite_result([
+      "guest@example.com",
+      "friend@astermail.org",
+    ]);
+
+    expect(queued_addresses()).toEqual(["friend@astermail.org"]);
+    expect(unsent_guests(result)).toEqual([
+      ["guest@example.com", "errors.encryption_setting_load_failed"],
+    ]);
+  });
+
+  it("carries on after a send throws", async () => {
+    queue_email.mockImplementationOnce(() => {
+      throw new Error("queue");
+    });
+
+    const result = await invite_result(["one@example.com", "two@example.com"]);
+
+    expect(result).toMatchObject({ sent: 1, failed: 1 });
+    expect(unsent_guests(result)).toEqual([["one@example.com", undefined]]);
+  });
+
+  it("retries only the unsent guest and keeps its send ID", async () => {
+    queue_email.mockImplementationOnce((email: QueuedEmail) => {
+      email.on_cancel();
+
+      return "queued-1";
+    });
+
+    const first = await invite_result(["one@example.com", "two@example.com"]);
+    const unsent = first.unsent ?? [];
+
+    expect(unsent_guests(first)).toEqual([["one@example.com", undefined]]);
+
+    const first_ids = queue_email.mock.calls.map(
+      (call) => (call[0] as QueuedEmail).client_send_id,
+    );
+
+    expect(new Set(first_ids).size).toBe(2);
+    queue_email.mockClear();
+
+    const second = await send_invitations({
+      event: make_event(["one@example.com", "two@example.com"]),
+      guests: unsent.map((entry) => entry.guest),
+      retry_of: unsent,
+      method: "REQUEST",
+      organizer: HOST,
+      sequence: 0,
+      t,
+      language: "en-US",
+    });
+
+    expect(second).toEqual({ sent: 1, failed: 0 });
+    expect(queued_addresses()).toEqual(["one@example.com"]);
+    expect(
+      (queue_email.mock.calls[0][0] as QueuedEmail).client_send_id,
+    ).toBe(first_ids[0]);
+  });
+
+  it("reports nothing unsent when every guest is reached", async () => {
+    expect(
+      await invite_result(["one@example.com", "friend@astermail.org"]),
+    ).toEqual({ sent: 2, failed: 0 });
   });
 });

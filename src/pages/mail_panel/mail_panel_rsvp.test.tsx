@@ -62,6 +62,14 @@ vi.mock("@/services/api/keys", async (import_original) => ({
   }),
 }));
 
+vi.mock("@/services/api/preferences", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  get_preferences: async () => ({
+    data: { require_encryption: false },
+    loaded_from_server: true,
+  }),
+}));
+
 vi.mock("@/services/crypto/hosted_contact_route", () => ({
   external_route_status: async () => "open",
   has_open_route: () => false,

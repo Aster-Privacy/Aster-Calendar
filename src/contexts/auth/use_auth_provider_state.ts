@@ -41,6 +41,7 @@ import {
   clear_pending_sign_out,
   keep_pending_sign_out,
   mark_sign_out_pending,
+  read_pending_sign_outs,
   run_pending_sign_out,
 } from "./pending_sign_out";
 import { use_auth_account_state } from "./use_auth_account_state";
@@ -453,8 +454,10 @@ export function use_auth_provider_state() {
   );
 
   const clear_local_auth_data = useCallback(async () => {
+    const listed = read_pending_sign_outs();
+
     if (await purge_all_local_data()) clear_pending_sign_out();
-    else keep_pending_sign_out({ kind: "all" });
+    else keep_pending_sign_out({ kind: "all" }, listed);
 
     set_state({
       user: null,

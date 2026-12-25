@@ -10897,6 +10897,8 @@ export const pl = {
       "Klucz szyfrowania odbiorcy zmienił się, więc wiadomość nie została wysłana. Aby ją wysłać, potwierdź zmianę z tą osobą w inny sposób, a następnie wybierz Zaufaj nowemu kluczowi.",
     key_trust_check_failed:
       "Nie udało się sprawdzić kluczy szyfrowania odbiorców, więc wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie.",
+    encryption_setting_load_failed:
+      "Nie udało się wczytać Twojego ustawienia szyfrowania, więc wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie.",
     recipient_classification_unavailable:
       "Nie udało się potwierdzić sposobu dostarczenia wiadomości do {{recipients}}. Sprawdź połączenie i spróbuj ponownie.",
     failed_send_external:
@@ -12852,6 +12854,8 @@ export const pl = {
     invite_send_partial: "Nie wysłano {{count}} wiadomości.",
     invite_send_partial_one: "Nie wysłano {{count}} wiadomości.",
     invite_send_partial_other: "Nie wysłano {{count}} wiadomości.",
+    invite_unsent_guests:
+      "Nie udało się potwierdzić, że ci goście otrzymali wiadomość. Aby spróbować ponownie, wybierz Wyślij.",
     invite_from_label: "Wysyłaj zaproszenia z",
     invite_from_locked_hint:
       "Goście mają już zaproszenia z tego adresu, więc aktualizacje też są z niego wysyłane.",

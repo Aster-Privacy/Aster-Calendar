@@ -18,6 +18,8 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import type { UnsentGuest } from "@/services/calendar/invite_mail";
+
 import { Button } from "@aster/ui";
 
 import {
@@ -36,6 +38,7 @@ interface InviteSendDialogProps {
   kind: InviteSendKind;
   guest_count: number;
   is_sending: boolean;
+  unsent?: readonly UnsentGuest[];
   on_send: () => void;
   on_skip: () => void;
 }
@@ -45,6 +48,7 @@ export function InviteSendDialog({
   kind,
   guest_count,
   is_sending,
+  unsent = [],
   on_send,
   on_skip,
 }: InviteSendDialogProps) {
@@ -53,12 +57,14 @@ export function InviteSendDialog({
     kind === "cancel"
       ? t("calendar.invite_cancel_title")
       : t("calendar.invite_send_title");
-  const message =
+  const first_message =
     kind === "cancel"
       ? t("calendar.invite_cancel_message", { count: guest_count })
       : kind === "update"
         ? t("calendar.invite_update_message", { count: guest_count })
         : t("calendar.invite_send_message", { count: guest_count });
+  const message =
+    unsent.length > 0 ? t("calendar.invite_unsent_guests") : first_message;
 
   const handle_close = () => {
     if (!is_sending) {
@@ -80,6 +86,20 @@ export function InviteSendDialog({
       </ModalHeader>
       <ModalBody>
         <p className="text-sm leading-5 text-txt-muted">{message}</p>
+        {unsent.length > 0 && (
+          <ul className="mt-3 max-h-[50vh] space-y-2 overflow-y-auto">
+            {unsent.map(({ guest, send_id, reason }) => (
+              <li key={send_id} className="text-sm leading-5">
+                <span className="block break-all text-txt-primary">
+                  {guest.email}
+                </span>
+                {reason && (
+                  <span className="block text-txt-muted">{t(reason)}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </ModalBody>
       <ModalFooter className="flex items-center justify-end gap-2">
         <Button

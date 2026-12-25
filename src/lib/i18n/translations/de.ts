@@ -10815,6 +10815,8 @@ export const de = {
       "Der Verschlüsselungsschlüssel eines Empfängers hat sich geändert, daher wurde die Nachricht nicht gesendet. Bestätigen Sie die Änderung auf anderem Weg und wählen Sie dann „Neuem Schlüssel vertrauen“.",
     key_trust_check_failed:
       "Die Verschlüsselungsschlüssel der Empfänger konnten nicht geprüft werden, daher wurde die Nachricht nicht gesendet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    encryption_setting_load_failed:
+      "Ihre Verschlüsselungseinstellung konnte nicht geladen werden, daher wurde die Nachricht nicht gesendet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     recipient_classification_unavailable:
       "Es konnte nicht bestätigt werden, wie die Nachricht an {{recipients}} zugestellt wird. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     failed_send_external:
@@ -12782,6 +12784,8 @@ export const de = {
     invite_send_partial: "{{count}} Nachrichten wurden nicht gesendet.",
     invite_send_partial_one: "{{count}} Nachricht wurde nicht gesendet.",
     invite_send_partial_other: "{{count}} Nachrichten wurden nicht gesendet.",
+    invite_unsent_guests:
+      "Wir konnten nicht bestätigen, dass diese Gäste die Nachricht erhalten haben. Wählen Sie „Senden“, um es erneut zu versuchen.",
     invite_from_label: "Einladungen senden von",
     invite_from_locked_hint:
       "Gäste haben bereits Einladungen von dieser Adresse erhalten, daher kommen auch Aktualisierungen von ihr.",

@@ -35,6 +35,11 @@ vi.mock("./signed_out_account_caches", () => ({
 
     return true;
   }),
+  clear_signed_out_account_storage: vi.fn(async (id: string) => {
+    calls.push(`storage:${id}`);
+
+    return true;
+  }),
 }));
 vi.mock("./session_passphrase", () => ({
   clear_stored_encrypted_vault: (id: string) => calls.push(`vault:${id}`),
@@ -81,14 +86,28 @@ vi.mock("@/services/account_manager", () => ({
 import {
   PENDING_SIGN_OUT_KEY,
   clear_pending_sign_out,
+  finish_capped_sign_outs,
   finish_pending_sign_out,
+  keep_pending_sign_out,
   mark_sign_out_pending,
   read_pending_sign_out,
+  read_pending_sign_outs,
   run_pending_sign_out,
 } from "./pending_sign_out";
 import { release_kept_sign_out } from "./pending_sign_out_marker";
 import { purge_all_local_data } from "./purge_local_data";
-import { clear_signed_out_account_caches } from "./signed_out_account_caches";
+import {
+  clear_signed_out_account_caches,
+  clear_signed_out_account_storage,
+} from "./signed_out_account_caches";
+
+function sign_out_of(account_id: string, survivor_id: string) {
+  return { kind: "account", account_id, survivor_id } as const;
+}
+
+function store_marker(marker: unknown): void {
+  localStorage.setItem(PENDING_SIGN_OUT_KEY, JSON.stringify(marker));
+}
 
 describe("pending sign-out", () => {
   beforeEach(() => {
@@ -253,6 +272,32 @@ describe("pending sign-out", () => {
     expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
   });
 
+  it("keeps cleaning up one account until its data is gone", async () => {
+    const pending = {
+      kind: "account",
+      account_id: "acct-a",
+      survivor_id: "acct-b",
+    } as const;
+
+    vi.mocked(clear_signed_out_account_caches)
+      .mockResolvedValueOnce(false)
+      .mockResolvedValueOnce(false)
+      .mockResolvedValueOnce(false);
+    vi.mocked(clear_signed_out_account_storage).mockResolvedValueOnce(false);
+    mark_sign_out_pending(pending);
+
+    for (let round = 0; round < 3; round += 1) await finish_pending_sign_out();
+    await finish_capped_sign_outs();
+    expect(read_pending_sign_out()).toEqual({ ...pending, attempts: 3 });
+    calls.length = 0;
+
+    await finish_capped_sign_outs();
+    expect(calls).toContain("storage:acct-a");
+    expect(calls).not.toContain("cookies");
+    expect(calls).not.toContain("purge_all");
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
   it("drops a kept marker once the account signs in again", async () => {
     const pending = {
       kind: "account",
@@ -279,5 +324,185 @@ describe("pending sign-out", () => {
     mark_sign_out_pending({ kind: "all" });
     clear_pending_sign_out();
     expect(read_pending_sign_out()).toBeNull();
+  });
+
+  it("keeps an earlier account pending when another signs out", async () => {
+    vi.mocked(clear_signed_out_account_caches).mockResolvedValueOnce(false);
+    mark_sign_out_pending(sign_out_of("acct-a", "acct-b"));
+    await finish_pending_sign_out();
+    mark_sign_out_pending(sign_out_of("acct-b", "acct-c"));
+
+    expect(read_pending_sign_outs()).toEqual([
+      sign_out_of("acct-b", "acct-c"),
+      { ...sign_out_of("acct-a", "acct-b"), attempts: 1 },
+    ]);
+    calls.length = 0;
+
+    expect(await finish_pending_sign_out()).toBe(true);
+    expect(calls).toContain("remove:acct-a");
+    expect(calls).toContain("remove:acct-b");
+    expect(calls.filter((call) => call.startsWith("switch:"))).toEqual([
+      "switch:acct-c",
+    ]);
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("keeps the other account pending when one cleanup finishes", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-c"), attempts: 1 });
+    mark_sign_out_pending(sign_out_of("acct-b", "acct-c"));
+
+    await run_pending_sign_out(sign_out_of("acct-b", "acct-c"));
+
+    expect(calls.some((call) => call.endsWith(":acct-a"))).toBe(false);
+    expect(read_pending_sign_outs()).toEqual([
+      { ...sign_out_of("acct-a", "acct-c"), attempts: 1 },
+    ]);
+  });
+
+  it("cleans up the other accounts when one cleanup throws", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-c"), attempts: 1 });
+    mark_sign_out_pending(sign_out_of("acct-b", "acct-c"));
+    vi.mocked(clear_signed_out_account_caches).mockImplementationOnce(() => {
+      throw new Error("storage");
+    });
+
+    await expect(finish_pending_sign_out()).rejects.toThrow("storage");
+    expect(calls).toContain("remove:acct-a");
+    expect(read_pending_sign_outs()).toEqual([
+      { ...sign_out_of("acct-b", "acct-c"), attempts: 1 },
+    ]);
+  });
+
+  it("does not replace a pending full sign-out with a single account", async () => {
+    mark_sign_out_pending({ kind: "all" });
+    mark_sign_out_pending(sign_out_of("acct-a", "acct-b"));
+
+    expect(read_pending_sign_out()).toEqual({ kind: "all" });
+
+    await run_pending_sign_out(sign_out_of("acct-a", "acct-b"));
+    expect(read_pending_sign_outs()).toEqual([{ kind: "all" }]);
+
+    await finish_pending_sign_out();
+    expect(calls).toContain("purge_all");
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("keeps account entries when an incomplete full wipe removes the marker", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-b"), attempts: 2 });
+    mark_sign_out_pending({ kind: "all" });
+    vi.mocked(purge_all_local_data).mockImplementationOnce(async () => {
+      localStorage.clear();
+
+      return false;
+    });
+
+    await run_pending_sign_out({ kind: "all" });
+
+    expect(read_pending_sign_outs()).toEqual([
+      { kind: "all", attempts: 1 },
+      { ...sign_out_of("acct-a", "acct-b"), attempts: 2 },
+    ]);
+  });
+
+  it("keeps account entries when the full wipe stops retrying", () => {
+    store_marker({
+      kind: "all",
+      attempts: 2,
+      others: [{ ...sign_out_of("acct-a", "acct-b"), attempts: 1 }],
+    });
+
+    keep_pending_sign_out({ kind: "all", attempts: 2 });
+
+    expect(read_pending_sign_outs()).toEqual([
+      { ...sign_out_of("acct-a", "acct-b"), attempts: 1 },
+    ]);
+  });
+
+  it("reads and cleans up a stored single marker", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-b"), attempts: 2 });
+    expect(read_pending_sign_outs()).toEqual([
+      { ...sign_out_of("acct-a", "acct-b"), attempts: 2 },
+    ]);
+
+    await finish_pending_sign_out();
+    expect(calls).toContain("remove:acct-a");
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("ignores unreadable entries beside a readable one", () => {
+    store_marker({
+      ...sign_out_of("acct-a", "acct-b"),
+      others: [null, "x", { kind: "account" }, sign_out_of("acct-c", "acct-b")],
+    });
+
+    expect(read_pending_sign_outs()).toEqual([
+      sign_out_of("acct-a", "acct-b"),
+      sign_out_of("acct-c", "acct-b"),
+    ]);
+  });
+
+  it("releases only the account that signed in again", () => {
+    store_marker({
+      ...sign_out_of("acct-b", "acct-c"),
+      attempts: 1,
+      others: [{ ...sign_out_of("acct-a", "acct-c"), attempts: 1 }],
+    });
+
+    release_kept_sign_out("acct-a");
+
+    expect(read_pending_sign_outs()).toEqual([
+      { ...sign_out_of("acct-b", "acct-c"), attempts: 1 },
+    ]);
+  });
+
+  it("stops a cleanup once the account signs in again", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-b"), attempts: 1 });
+    vi.mocked(clear_signed_out_account_caches).mockImplementationOnce(
+      async () => {
+        release_kept_sign_out("acct-a");
+
+        return false;
+      },
+    );
+
+    await finish_pending_sign_out();
+
+    expect(calls).toEqual([]);
+    expect(read_pending_sign_outs()).toEqual([]);
+  });
+
+  it("leaves an account past the attempt limit out of startup", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-b"), attempts: 3 });
+
+    expect(await finish_pending_sign_out()).toBe(false);
+    expect(calls).toEqual([]);
+
+    await finish_capped_sign_outs();
+    expect(calls[0]).toBe("remove:acct-a");
+    expect(calls).toContain("storage:acct-a");
+    expect(calls).toContain("vault:acct-a");
+    expect(calls).not.toContain("caches:acct-a");
+    expect(calls).not.toContain("switch:acct-b");
+    expect(localStorage.getItem(PENDING_SIGN_OUT_KEY)).toBeNull();
+  });
+
+  it("does not delete stored data after the account signs in again", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-b"), attempts: 3 });
+
+    const running = finish_capped_sign_outs();
+
+    release_kept_sign_out("acct-a");
+    await running;
+
+    expect(calls).not.toContain("storage:acct-a");
+    expect(read_pending_sign_outs()).toEqual([]);
+  });
+
+  it("runs one late cleanup at a time", async () => {
+    store_marker({ ...sign_out_of("acct-a", "acct-b"), attempts: 3 });
+
+    await Promise.all([finish_capped_sign_outs(), finish_capped_sign_outs()]);
+
+    expect(calls.filter((call) => call === "storage:acct-a")).toHaveLength(1);
   });
 });

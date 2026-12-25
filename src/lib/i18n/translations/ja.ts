@@ -10466,6 +10466,8 @@ export const ja = {
       "受信者の暗号鍵が変更されたため、メッセージは送信されませんでした。送信するには、別の方法で相手に変更を確認してから、「新しい鍵を信頼」を選択してください。",
     key_trust_check_failed:
       "受信者の暗号鍵を確認できなかったため、メッセージは送信されませんでした。接続を確認して、もう一度お試しください。",
+    encryption_setting_load_failed:
+      "暗号化の設定を読み込めなかったため、メッセージは送信されませんでした。接続を確認して、もう一度お試しください。",
     recipient_classification_unavailable:
       "{{recipients}} への配信方法を確認できませんでした。接続を確認して、もう一度お試しください。",
     failed_send_external:
@@ -12316,6 +12318,8 @@ export const ja = {
     invite_send_partial_one: "{{count}} 件のメッセージを送信できませんでした。",
     invite_send_partial_other:
       "{{count}} 件のメッセージを送信できませんでした。",
+    invite_unsent_guests:
+      "次のゲストにメッセージが届いたことを確認できませんでした。もう一度試すには、[送信] を選択してください。",
     invite_from_label: "招待の送信元",
     invite_from_locked_hint:
       "ゲストはすでにこのアドレスから招待を受け取っているため、更新もこのアドレスから送信されます。",

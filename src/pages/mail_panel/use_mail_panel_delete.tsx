@@ -19,7 +19,6 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import type {
-  CalendarAttendee,
   DecryptedCalendarEvent,
   RecurrenceEditScope,
 } from "@/types/calendar";
@@ -43,6 +42,10 @@ import {
 import { is_booking_event } from "@/services/calendar/appointments";
 import { send_invitations } from "@/services/calendar/invite_mail";
 import {
+  remaining_invite_prompt,
+  type InvitePrompt,
+} from "@/services/calendar/invite_retry";
+import {
   find_invite_sender,
   invite_sender_identity,
 } from "@/services/calendar/invite_sender";
@@ -53,9 +56,8 @@ import {
   next_sequence,
 } from "@/services/calendar/itip";
 
-interface PendingCancel {
+interface PendingCancel extends InvitePrompt {
   event: DecryptedCalendarEvent;
-  guests: CalendarAttendee[];
   sequence: number;
 }
 
@@ -210,10 +212,13 @@ export function use_mail_panel_delete({
           ? null
           : { email: sender.email, address_hash: sender.address_hash },
         sequence: pending_cancel.sequence,
+        retry_of: pending_cancel.unsent,
         is_update: false,
         t,
         language,
       });
+
+      set_pending_cancel(remaining_invite_prompt(pending_cancel, result));
 
       if (result.blocked_by) {
         show_toast(t(result.blocked_by), "error");
@@ -245,7 +250,6 @@ export function use_mail_panel_delete({
       );
     } finally {
       set_is_sending(false);
-      set_pending_cancel(null);
     }
   }, [
     pending_cancel,
@@ -289,6 +293,7 @@ export function use_mail_panel_delete({
         is_open={pending_cancel !== null}
         is_sending={is_sending}
         kind="cancel"
+        unsent={pending_cancel?.unsent}
         on_send={() => {
           void send_cancellations();
         }}

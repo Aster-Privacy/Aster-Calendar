@@ -83,6 +83,18 @@ describe("send queue unload flush", () => {
     expect(pending_send_count()).toBe(0);
   });
 
+  it("keeps the send ID the caller chose", async () => {
+    const client_send_id = crypto.randomUUID();
+
+    queue_email({ ...make_email(), client_send_id }, 10_000);
+    flush_pending_sends();
+    await vi.waitFor(() => expect(execute_send_mock).toHaveBeenCalledTimes(1));
+
+    expect(execute_send_mock.mock.calls[0][0]).toMatchObject({
+      client_send_id,
+    });
+  });
+
   it("leaves an empty queue alone when the page goes away", async () => {
     window.dispatchEvent(new Event("pagehide"));
     await Promise.resolve();
