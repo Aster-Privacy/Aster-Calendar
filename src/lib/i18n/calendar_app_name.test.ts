@@ -120,6 +120,7 @@ const MAIL_PRODUCT_KEYS = new Set([
   "auth.change_account_desc",
   "auth.browser_login_desc",
   "passkeys.managed_in_mail",
+  "passkeys.window_prompt_message",
   "review_prompt.banner_message",
   "survey.modal_title",
   "survey.q_source",

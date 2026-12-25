@@ -11486,6 +11486,9 @@ export const pl = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Kontynuuj w nowym oknie",
+    window_prompt_message:
+      "Ta przeglądarka nie może użyć Twojego klucza dostępu na tej stronie. Aby zakończyć, kontynuuj w oknie Aster Mail pod adresem app.astermail.org.",
     section_title: "Klucze dostępu i klucze bezpieczeństwa",
     section_description:
       "Klucze dostępu pozwalają logować się szybko i bezpiecznie za pomocą biometrii lub kodu PIN urządzenia. Klucze bezpieczeństwa używają uwierzytelniania urządzenia jako drugiego składnika.",

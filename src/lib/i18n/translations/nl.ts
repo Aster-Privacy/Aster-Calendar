@@ -11246,6 +11246,9 @@ export const nl = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Doorgaan in een nieuw venster",
+    window_prompt_message:
+      "Deze browser kan je passkey niet gebruiken op deze pagina. Ga verder in een Aster Mail-venster op app.astermail.org om het af te ronden.",
     section_title: "Toegangssleutels en beveiligingssleutels",
     section_description:
       "Met toegangssleutels log je snel en veilig in met de biometrie of pincode van je apparaat. Beveiligingssleutels gebruiken de authenticator van je apparaat als tweede factor.",

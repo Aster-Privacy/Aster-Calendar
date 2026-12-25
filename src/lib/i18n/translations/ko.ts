@@ -10820,6 +10820,9 @@ export const ko = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "새 창에서 계속",
+    window_prompt_message:
+      "이 브라우저는 이 페이지에서 패스키를 사용할 수 없습니다. 완료하려면 app.astermail.org의 Aster Mail 창에서 계속하세요.",
     section_title: "패스키 및 보안 키",
     section_description:
       "패스키를 사용하면 기기의 생체 인식이나 PIN으로 빠르고 안전하게 로그인할 수 있습니다. 보안 키는 기기의 인증 도구를 2단계 인증 수단으로 사용합니다.",

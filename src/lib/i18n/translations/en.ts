@@ -10979,6 +10979,9 @@ export const en: Translations = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Continue in a new window",
+    window_prompt_message:
+      "This browser can't use your passkey on this page. To finish, continue in an Aster Mail window at app.astermail.org.",
     section_title: "Passkeys & Security Keys",
     section_description:
       "Use passkeys for fast, secure sign-in with your device biometrics or PIN. Security keys use your device authenticator as a second factor.",

@@ -11270,6 +11270,9 @@ export const es = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Continuar en una ventana nueva",
+    window_prompt_message:
+      "Este navegador no puede usar tu clave de acceso en esta página. Para terminar, continúa en una ventana de Aster Mail en app.astermail.org.",
     section_title: "Claves de acceso y llaves de seguridad",
     section_description:
       "Usa claves de acceso para iniciar sesión rápido y de forma segura con la biometría o el PIN de tu dispositivo. Las llaves de seguridad usan el autenticador de tu dispositivo como segundo factor.",

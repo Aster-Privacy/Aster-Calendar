@@ -11316,6 +11316,9 @@ export const pt_br = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "Continuar em uma nova janela",
+    window_prompt_message:
+      "Este navegador não pode usar sua chave de acesso nesta página. Para concluir, continue em uma janela do Aster Mail em app.astermail.org.",
     section_title: "Chaves de acesso e chaves de segurança",
     section_description:
       "Use chaves de acesso para entrar com rapidez e segurança usando a biometria ou o código do seu dispositivo. As chaves de segurança usam o autenticador do dispositivo como segundo fator.",

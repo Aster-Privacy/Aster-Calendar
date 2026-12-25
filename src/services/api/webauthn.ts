@@ -24,6 +24,7 @@ import type { ReauthProof } from "./step_up";
 import { api_client, ApiResponse } from "./client";
 import { clear_csrf_cache } from "./csrf";
 import { TotpVerifyResponse } from "./totp";
+import { get_passkey_credential } from "./passkey_window";
 
 import { get_active_translations } from "@/lib/i18n/translations";
 import { webauthn_available_here } from "@/lib/app_kind";
@@ -248,10 +249,10 @@ export async function perform_webauthn_assertion(
   }
 
   try {
-    credential = (await navigator.credentials.get({
+    credential = await get_passkey_credential({
       publicKey: public_key,
       mediation: "required" as CredentialMediationRequirement,
-    })) as PublicKeyCredential | null;
+    });
   } catch (err) {
     if (
       err instanceof Error &&
@@ -362,10 +363,10 @@ export async function perform_webauthn_assertion_with_options(
   let credential: PublicKeyCredential | null;
 
   try {
-    credential = (await navigator.credentials.get({
+    credential = await get_passkey_credential({
       publicKey: public_key,
       mediation: "required" as CredentialMediationRequirement,
-    })) as PublicKeyCredential | null;
+    });
   } catch (err) {
     if (
       err instanceof Error &&

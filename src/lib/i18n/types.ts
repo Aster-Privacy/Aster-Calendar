@@ -1464,6 +1464,8 @@ export interface SharedMailboxesTranslations {
 }
 
 export interface PasskeysTranslations {
+  window_prompt_title: string;
+  window_prompt_message: string;
   section_title: string;
   section_description: string;
   add_passkey: string;

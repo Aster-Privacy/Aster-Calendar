@@ -10028,6 +10028,9 @@ export const zh_CN = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "在新窗口中继续",
+    window_prompt_message:
+      "此浏览器无法在此页面上使用您的通行密钥。要完成操作，请在 app.astermail.org 的 Aster Mail 窗口中继续。",
     section_title: "通行密钥和安全密钥",
     section_description:
       "使用通行密钥，通过设备生物识别或 PIN 码快速安全地登录。安全密钥以设备验证器作为第二重验证。",

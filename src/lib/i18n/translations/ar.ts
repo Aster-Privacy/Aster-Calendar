@@ -10978,6 +10978,9 @@ export const ar = {
   },
   compose: {},
   passkeys: {
+    window_prompt_title: "المتابعة في نافذة جديدة",
+    window_prompt_message:
+      "لا يمكن لهذا المتصفح استخدام مفتاح المرور في هذه الصفحة. للإنهاء، تابع في نافذة Aster Mail على app.astermail.org.",
     section_title: "مفاتيح المرور ومفاتيح الأمان",
     section_description:
       "استخدم مفاتيح المرور لتسجيل الدخول بسرعة وأمان عبر البصمة الحيوية أو رمز PIN في جهازك. تستخدم مفاتيح الأمان مُصادق جهازك كعامل ثانٍ.",
