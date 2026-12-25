@@ -10736,6 +10736,8 @@ export const it = {
       "La chiave di crittografia di un destinatario è cambiata, quindi il messaggio non è stato inviato. Per inviarlo, conferma la modifica con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
     key_trust_check_failed:
       "Impossibile verificare le chiavi di crittografia dei destinatari, quindi il messaggio non è stato inviato. Controlla la connessione e riprova.",
+    encryption_setting_load_failed:
+      "Impossibile caricare la tua impostazione di crittografia, quindi il messaggio non è stato inviato. Controlla la connessione e riprova.",
     recipient_classification_unavailable:
       "Impossibile confermare come recapitare il messaggio a {{recipients}}. Controlla la connessione e riprova.",
     failed_send_external:
@@ -12680,6 +12682,8 @@ export const it = {
     invite_send_partial: "{{count}} messaggi non sono stati inviati.",
     invite_send_partial_one: "{{count}} messaggio non è stato inviato.",
     invite_send_partial_other: "{{count}} messaggi non sono stati inviati.",
+    invite_unsent_guests:
+      "Non siamo riusciti a confermare che questi invitati abbiano ricevuto il messaggio. Per riprovare, seleziona Invia.",
     invite_from_label: "Invia inviti da",
     invite_from_locked_hint:
       "Gli invitati hanno già ricevuto inviti da questo indirizzo, quindi anche gli aggiornamenti partono da qui.",

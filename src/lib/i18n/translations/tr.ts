@@ -10559,6 +10559,8 @@ export const tr = {
       "Bir alıcının şifreleme anahtarı değişti, bu yüzden ileti gönderilmedi. Göndermek için değişikliği bu kişiyle başka bir yoldan doğrulayın, ardından Yeni anahtara güven seçeneğini belirleyin.",
     key_trust_check_failed:
       "Alıcıların şifreleme anahtarları denetlenemedi, bu yüzden ileti gönderilmedi. Bağlantınızı denetleyip yeniden deneyin.",
+    encryption_setting_load_failed:
+      "Şifreleme ayarınız yüklenemedi, bu yüzden ileti gönderilmedi. Bağlantınızı denetleyip yeniden deneyin.",
     recipient_classification_unavailable:
       "{{recipients}} için teslim yöntemi doğrulanamadı. Bağlantınızı denetleyip yeniden deneyin.",
     failed_send_external:
@@ -12459,6 +12461,8 @@ export const tr = {
     invite_send_partial: "{{count}} ileti gönderilemedi.",
     invite_send_partial_one: "{{count}} ileti gönderilemedi.",
     invite_send_partial_other: "{{count}} ileti gönderilemedi.",
+    invite_unsent_guests:
+      "Bu konukların iletiyi aldığını doğrulayamadık. Yeniden denemek için Gönder'i seçin.",
     invite_from_label: "Davetleri şu adresten gönder",
     invite_from_locked_hint:
       "Konuklar bu adresten zaten davet aldı, bu nedenle güncellemeler de bu adresten gönderilir.",

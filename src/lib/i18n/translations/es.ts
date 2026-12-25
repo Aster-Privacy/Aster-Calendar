@@ -10692,6 +10692,8 @@ export const es = {
       "La clave de cifrado de un destinatario cambió, así que el mensaje no se envió. Para enviarlo, confirma el cambio con esa persona por otro medio y elige Confiar en la nueva clave.",
     key_trust_check_failed:
       "No se pudieron comprobar las claves de cifrado de los destinatarios, así que el mensaje no se envió. Comprueba tu conexión y vuelve a intentarlo.",
+    encryption_setting_load_failed:
+      "No se pudo cargar tu ajuste de cifrado, así que el mensaje no se envió. Comprueba tu conexión y vuelve a intentarlo.",
     recipient_classification_unavailable:
       "No se pudo confirmar cómo entregar el mensaje a {{recipients}}. Comprueba tu conexión y vuelve a intentarlo.",
     failed_send_external:
@@ -12624,6 +12626,8 @@ export const es = {
     invite_send_partial: "{{count}} mensajes no se enviaron.",
     invite_send_partial_one: "{{count}} mensaje no se envió.",
     invite_send_partial_other: "{{count}} mensajes no se enviaron.",
+    invite_unsent_guests:
+      "No pudimos confirmar que estos invitados recibieran el mensaje. Para volver a intentarlo, selecciona Enviar.",
     invite_from_label: "Enviar invitaciones desde",
     invite_from_locked_hint:
       "Los invitados ya tienen invitaciones de esta dirección, así que las actualizaciones también se envían desde ella.",

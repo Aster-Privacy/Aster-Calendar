@@ -10664,6 +10664,8 @@ export const nl = {
       "De versleutelingssleutel van een ontvanger is gewijzigd, dus het bericht is niet verstuurd. Bevestig de wijziging op een andere manier en kies daarna Nieuwe sleutel vertrouwen.",
     key_trust_check_failed:
       "De versleutelingssleutels van de ontvangers konden niet worden gecontroleerd, dus het bericht is niet verstuurd. Controleer je verbinding en probeer het opnieuw.",
+    encryption_setting_load_failed:
+      "Je versleutelingsinstelling kon niet worden geladen, dus het bericht is niet verstuurd. Controleer je verbinding en probeer het opnieuw.",
     recipient_classification_unavailable:
       "Kan niet bevestigen hoe het bericht bij {{recipients}} moet worden bezorgd. Controleer je verbinding en probeer het opnieuw.",
     failed_send_external:
@@ -12609,6 +12611,8 @@ export const nl = {
     invite_send_partial: "{{count}} berichten zijn niet verstuurd.",
     invite_send_partial_one: "{{count}} bericht is niet verstuurd.",
     invite_send_partial_other: "{{count}} berichten zijn niet verstuurd.",
+    invite_unsent_guests:
+      "We konden niet bevestigen dat deze gasten het bericht hebben ontvangen. Selecteer Versturen om het opnieuw te proberen.",
     invite_from_label: "Uitnodigingen versturen vanaf",
     invite_from_locked_hint:
       "Gasten hebben al uitnodigingen van dit adres, dus updates komen ook van dit adres.",

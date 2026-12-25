@@ -10257,6 +10257,8 @@ export const ko = {
       "수신자의 암호화 키가 변경되어 메시지를 보내지 않았습니다. 보내려면 다른 방법으로 상대방에게 변경 사항을 확인한 다음 새 키 신뢰를 선택하세요.",
     key_trust_check_failed:
       "수신자의 암호화 키를 확인할 수 없어 메시지를 보내지 않았습니다. 연결을 확인하고 다시 시도하세요.",
+    encryption_setting_load_failed:
+      "암호화 설정을 불러올 수 없어 메시지를 보내지 않았습니다. 연결을 확인하고 다시 시도하세요.",
     recipient_classification_unavailable:
       "{{recipients}}에게 전달할 방법을 확인할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
     failed_send_external:
@@ -12078,6 +12080,8 @@ export const ko = {
     invite_send_partial: "메시지 {{count}}개를 보내지 못했습니다.",
     invite_send_partial_one: "메시지 {{count}}개를 보내지 못했습니다.",
     invite_send_partial_other: "메시지 {{count}}개를 보내지 못했습니다.",
+    invite_unsent_guests:
+      "다음 참석자가 메시지를 받았는지 확인할 수 없습니다. 다시 시도하려면 '보내기'를 선택하세요.",
     invite_from_label: "초대 보내는 주소",
     invite_from_locked_hint:
       "게스트가 이미 이 주소에서 초대를 받았으므로 업데이트도 이 주소에서 전송됩니다.",

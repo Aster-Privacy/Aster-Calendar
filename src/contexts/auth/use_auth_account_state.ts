@@ -133,7 +133,10 @@ import {
 import { VaultRolledBackError } from "@/services/crypto/vault_generation";
 
 import { refuse_rolled_back_vault_with_notice } from "./rolled_back_vault_notice";
-import { finish_pending_sign_out } from "./pending_sign_out";
+import {
+  finish_capped_sign_outs,
+  finish_pending_sign_out,
+} from "./pending_sign_out";
 
 export function use_auth_account_state() {
   const { t } = use_i18n();
@@ -363,6 +366,8 @@ export function use_auth_account_state() {
           ignore_error("contexts/auth/use_auth_account_state:init", caught),
         );
         const data = await load_accounts_at_boot();
+
+        void finish_capped_sign_outs();
 
         const requested = requested_account();
         let current = await get_current_account();

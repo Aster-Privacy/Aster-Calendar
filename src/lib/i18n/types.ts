@@ -1247,6 +1247,7 @@ export interface CalendarTranslations {
   invite_send_partial: string;
   invite_send_partial_one: string;
   invite_send_partial_other: string;
+  invite_unsent_guests: string;
   invite_from_label: string;
   invite_from_locked_hint: string;
   invite_from_unavailable_notice: string;
@@ -10273,6 +10274,7 @@ export interface ErrorTranslations {
   message_password_too_weak: string;
   recipient_key_untrusted: string;
   key_trust_check_failed: string;
+  encryption_setting_load_failed: string;
   recipient_classification_unavailable: string;
   failed_send_external: string;
   failed_queue_email: string;

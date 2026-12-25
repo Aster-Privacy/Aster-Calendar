@@ -10414,6 +10414,8 @@ export const en: Translations = {
       "A recipient's encryption key changed, so the message wasn't sent. To send it, confirm the change with them another way, then choose Trust new key.",
     key_trust_check_failed:
       "Couldn't check the recipients' encryption keys, so the message wasn't sent. Check your connection and try again.",
+    encryption_setting_load_failed:
+      "Couldn't load your encryption setting, so the message wasn't sent. Check your connection and try again.",
     recipient_classification_unavailable:
       "Couldn't confirm how to deliver to {{recipients}}. Check your connection and try again.",
     failed_send_external:
@@ -12291,6 +12293,8 @@ export const en: Translations = {
     invite_send_partial: "{{count}} messages did not send.",
     invite_send_partial_one: "{{count}} message did not send.",
     invite_send_partial_other: "{{count}} messages did not send.",
+    invite_unsent_guests:
+      "We couldn't confirm that these guests got the message. To try again, select Send.",
     invite_from_label: "Send invites from",
     invite_from_locked_hint:
       "Guests already have invitations from this address, so updates also come from it.",

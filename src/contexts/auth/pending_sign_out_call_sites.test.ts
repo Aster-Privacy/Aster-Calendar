@@ -96,6 +96,18 @@ describe("sign-out marker call sites", () => {
     expect(finish).toBeLessThan(init.indexOf("load_tokens_for_account("));
   });
 
+  it("starts late cleanups after accounts load without waiting", () => {
+    const init = body_of(
+      read("use_auth_account_state.ts"),
+      "const init = async",
+      "run_boot_attempts(init",
+    );
+    const late = init.indexOf("void finish_capped_sign_outs()");
+
+    expect(late).toBeGreaterThan(init.indexOf("load_accounts_at_boot()"));
+    expect(late).toBeLessThan(init.indexOf("get_current_account()"));
+  });
+
   it("bounds the server sign-out inside the local wipe", () => {
     const purge = read("purge_local_data.ts");
     const body = body_of(

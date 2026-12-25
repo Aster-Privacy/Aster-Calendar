@@ -25,7 +25,16 @@ const hoisted = vi.hoisted(() => ({
   calls: [] as string[],
   snapshot_scopes: [] as unknown[],
   deleted_accounts: [] as string[],
+  synced_accounts: [] as string[],
   fail_storage: false,
+}));
+
+vi.mock("@/services/calendar/sync_store", () => ({
+  clear_sync_account: async (account_id: string) => {
+    hoisted.synced_accounts.push(account_id);
+
+    return true;
+  },
 }));
 
 vi.mock("@/lib/icon_cache", () => ({
@@ -75,13 +84,17 @@ vi.mock("@/components/settings/billing/family_section/family_cache", () => ({
   },
 }));
 
-import { clear_signed_out_account_caches } from "./signed_out_account_caches";
+import {
+  clear_signed_out_account_caches,
+  clear_signed_out_account_storage,
+} from "./signed_out_account_caches";
 
 describe("signing out one account clears its decrypted caches", () => {
   beforeEach(() => {
     hoisted.calls.length = 0;
     hoisted.snapshot_scopes.length = 0;
     hoisted.deleted_accounts.length = 0;
+    hoisted.synced_accounts.length = 0;
     hoisted.fail_storage = false;
   });
 
@@ -136,6 +149,20 @@ describe("signing out one account clears its decrypted caches", () => {
       false,
     );
     expect(hoisted.calls).toContain("clear_account_scoped_caches");
+  });
+
+  it("deletes only one account's stored data and keeps shared caches", async () => {
+    await expect(clear_signed_out_account_storage("acct-2")).resolves.toBe(
+      true,
+    );
+    expect(hoisted.deleted_accounts).toEqual(["acct-2"]);
+    expect(hoisted.synced_accounts).toEqual(["acct-2"]);
+    expect(hoisted.calls).toEqual([]);
+
+    hoisted.fail_storage = true;
+    await expect(clear_signed_out_account_storage("acct-2")).resolves.toBe(
+      false,
+    );
   });
 
   it("removes the saved lists of the account that signed out", async () => {

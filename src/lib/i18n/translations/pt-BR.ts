@@ -10733,6 +10733,8 @@ export const pt_br = {
       "A chave de criptografia de um destinatário mudou, então a mensagem não foi enviada. Para enviá-la, confirme a mudança com essa pessoa por outro meio e escolha Confiar na nova chave.",
     key_trust_check_failed:
       "Não foi possível verificar as chaves de criptografia dos destinatários, então a mensagem não foi enviada. Verifique sua conexão e tente novamente.",
+    encryption_setting_load_failed:
+      "Não foi possível carregar sua configuração de criptografia, então a mensagem não foi enviada. Verifique sua conexão e tente novamente.",
     recipient_classification_unavailable:
       "Não foi possível confirmar como entregar a mensagem para {{recipients}}. Verifique sua conexão e tente novamente.",
     failed_send_external:
@@ -12665,6 +12667,8 @@ export const pt_br = {
     invite_send_partial: "{{count}} mensagens não foram enviadas.",
     invite_send_partial_one: "{{count}} mensagem não foi enviada.",
     invite_send_partial_other: "{{count}} mensagens não foram enviadas.",
+    invite_unsent_guests:
+      "Não foi possível confirmar que estes convidados receberam a mensagem. Para tentar novamente, selecione Enviar.",
     invite_from_label: "Enviar convites de",
     invite_from_locked_hint:
       "Os convidados já receberam convites deste endereço, então as atualizações também saem dele.",

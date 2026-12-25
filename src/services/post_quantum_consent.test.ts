@@ -27,8 +27,11 @@ vi.mock("@/services/send_queue_encryption", () => ({
     check_post_quantum_status(...args),
 }));
 
-const { ensure_post_quantum_consent, set_post_quantum_prompt_handler } =
-  await import("@/services/post_quantum_consent");
+const {
+  ensure_post_quantum_consent,
+  find_blocked_recipients,
+  set_post_quantum_prompt_handler,
+} = await import("@/services/post_quantum_consent");
 
 const SENDER = "host@astermail.org";
 
@@ -120,5 +123,28 @@ describe("ensure_post_quantum_consent", () => {
       (await ensure_post_quantum_consent(["a@astermail.org"], SENDER))
         .blocked_by,
     ).toBe("errors.key_trust_check_failed");
+  });
+});
+
+describe("find_blocked_recipients", () => {
+  it("names only the recipients that cannot be reached", async () => {
+    check_post_quantum_status.mockImplementation(async ([email]: string[]) => {
+      if (email === "b@astermail.org") {
+        return coverage({ untrusted: [email] });
+      }
+      if (email === "c@astermail.org") throw new Error("offline");
+
+      return coverage({ missing: [email] });
+    });
+
+    expect([
+      ...(await find_blocked_recipients(
+        ["a@astermail.org", "b@astermail.org", "c@astermail.org"],
+        SENDER,
+      )),
+    ]).toEqual([
+      ["b@astermail.org", "errors.recipient_key_untrusted"],
+      ["c@astermail.org", "errors.key_trust_check_failed"],
+    ]);
   });
 });

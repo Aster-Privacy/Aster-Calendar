@@ -43,6 +43,40 @@ function run_clearer(clear: () => void): void {
   }
 }
 
+async function delete_stored_account_data(account_id: string): Promise<boolean> {
+  try {
+    await delete_account_storage(account_id);
+
+    return true;
+  } catch (caught) {
+    ignore_error(
+      "contexts/auth/signed_out_account_caches:account_storage",
+      caught,
+    );
+
+    return false;
+  }
+}
+
+export async function clear_signed_out_account_storage(
+  account_id: string,
+): Promise<boolean> {
+  const grants_cleared = clear_handoff_grants(account_id);
+
+  purge_signed_out_reminders(account_id);
+  const stored_cleared = await delete_stored_account_data(account_id);
+
+  const calendar_cleared = await import("@/services/calendar/sync_store")
+    .then((module) => module.clear_sync_account(account_id))
+    .catch((caught) => {
+      ignore_error("contexts/auth/signed_out_account_caches:calendar", caught);
+
+      return false;
+    });
+
+  return grants_cleared && stored_cleared && calendar_cleared;
+}
+
 export async function clear_signed_out_account_caches(
   account_id?: string | null,
 ): Promise<boolean> {
@@ -55,13 +89,7 @@ export async function clear_signed_out_account_caches(
   run_clearer(() => clear_icon_cache());
 
   if (account_id) {
-    await delete_account_storage(account_id).catch((caught) => {
-      stored_cleared = false;
-      ignore_error(
-        "contexts/auth/signed_out_account_caches:account_storage",
-        caught,
-      );
-    });
+    if (!(await delete_stored_account_data(account_id))) stored_cleared = false;
   }
 
   await purge_favicon_cache().catch((caught) =>

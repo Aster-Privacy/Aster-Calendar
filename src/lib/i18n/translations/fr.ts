@@ -10822,6 +10822,8 @@ export const fr = {
       "La clé de chiffrement d'un destinataire a changé, le message n'a donc pas été envoyé. Pour l'envoyer, confirmez le changement avec cette personne par un autre moyen, puis choisissez Faire confiance à la nouvelle clé.",
     key_trust_check_failed:
       "Impossible de vérifier les clés de chiffrement des destinataires, le message n'a donc pas été envoyé. Vérifiez votre connexion et réessayez.",
+    encryption_setting_load_failed:
+      "Impossible de charger votre réglage de chiffrement, le message n'a donc pas été envoyé. Vérifiez votre connexion et réessayez.",
     recipient_classification_unavailable:
       "Impossible de confirmer comment distribuer le message à {{recipients}}. Vérifiez votre connexion et réessayez.",
     failed_send_external:
@@ -12781,6 +12783,8 @@ export const fr = {
     invite_send_partial: "{{count}} messages n'ont pas été envoyés.",
     invite_send_partial_one: "{{count}} message n'a pas été envoyé.",
     invite_send_partial_other: "{{count}} messages n'ont pas été envoyés.",
+    invite_unsent_guests:
+      "Nous n'avons pas pu confirmer que ces invités ont reçu le message. Pour réessayer, sélectionnez Envoyer.",
     invite_from_label: "Envoyer les invitations depuis",
     invite_from_locked_hint:
       "Les invités ont déjà reçu des invitations de cette adresse, les mises à jour en proviennent donc aussi.",

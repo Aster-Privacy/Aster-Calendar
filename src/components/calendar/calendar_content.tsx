@@ -103,6 +103,10 @@ import {
 } from "@/lib/calendar_onboarding_import";
 import { send_invitations } from "@/services/calendar/invite_mail";
 import {
+  remaining_invite_prompt,
+  type InvitePrompt,
+} from "@/services/calendar/invite_retry";
+import {
   event_guests,
   event_organizer_email,
   is_event_organizer,
@@ -141,10 +145,9 @@ import { has_open_overlay_layer } from "@/lib/overlay_layer_stack";
 
 const DETAILS_PANEL_QUERY = "(min-width: 1280px)";
 
-interface PendingInvite {
+interface PendingInvite extends InvitePrompt {
   kind: InviteSendKind;
   event: DecryptedCalendarEvent;
-  guests: CalendarAttendee[];
   sequence: number;
 }
 
@@ -740,10 +743,13 @@ export function CalendarContent({
           ? null
           : { email: sender.email, address_hash: sender.address_hash },
         sequence: pending_invite.sequence,
+        retry_of: pending_invite.unsent,
         is_update: pending_invite.kind === "update",
         t: state.t,
         language,
       });
+
+      set_pending_invite(remaining_invite_prompt(pending_invite, result));
 
       if (result.blocked_by) {
         show_toast(state.t(result.blocked_by), "error");
@@ -778,9 +784,15 @@ export function CalendarContent({
           "error",
         );
       }
+    } catch {
+      show_toast(
+        state.t("calendar.invite_send_partial", {
+          count: pending_invite.guests.length,
+        }),
+        "error",
+      );
     } finally {
       set_is_sending_invite(false);
-      set_pending_invite(null);
     }
   };
 
@@ -1801,6 +1813,7 @@ export function CalendarContent({
         is_open={pending_invite !== null}
         is_sending={is_sending_invite}
         kind={pending_invite?.kind ?? "request"}
+        unsent={pending_invite?.unsent}
         on_send={() => {
           void handle_invite_send();
         }}
