@@ -31,6 +31,7 @@ import {
 import type { EncryptedVault } from "@/services/crypto/key_manager";
 import type { User } from "@/services/account_manager";
 
+import { has_unfinished_sign_out } from "./sign_out_marker";
 import { decrypt_vault_with_lock } from "./vault_decryption";
 
 import {
@@ -199,6 +200,7 @@ function claim_auto_sign_in_attempt(now: number): boolean {
 
 export function can_attempt_auto_sign_in(): boolean {
   if (is_sibling_auto_sign_in_paused()) return false;
+  if (has_unfinished_sign_out()) return false;
   if (!has_sibling_session_cookie()) return false;
 
   return claim_auto_sign_in_attempt(Date.now());

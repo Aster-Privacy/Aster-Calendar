@@ -18,7 +18,10 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-export function token_subject(token: string | null | undefined): string | null {
+function token_claim(
+  token: string | null | undefined,
+  name: string,
+): string | null {
   if (!token) return null;
 
   const parts = token.split(".");
@@ -30,14 +33,24 @@ export function token_subject(token: string | null | undefined): string | null {
     const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
     const claims: unknown = JSON.parse(atob(padded));
 
-    if (claims && typeof claims === "object" && "sub" in claims) {
-      const sub = (claims as { sub: unknown }).sub;
+    if (claims && typeof claims === "object" && name in claims) {
+      const value = (claims as Record<string, unknown>)[name];
 
-      return typeof sub === "string" && sub.length > 0 ? sub : null;
+      return typeof value === "string" && value.length > 0 ? value : null;
     }
   } catch {
     return null;
   }
 
   return null;
+}
+
+export function token_subject(token: string | null | undefined): string | null {
+  return token_claim(token, "sub");
+}
+
+export function token_session_id(
+  token: string | null | undefined,
+): string | null {
+  return token_claim(token, "session_id");
 }

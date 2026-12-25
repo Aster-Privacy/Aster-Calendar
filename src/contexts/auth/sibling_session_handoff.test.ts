@@ -62,6 +62,12 @@ import {
 } from "./sibling_session_handoff";
 
 import {
+  clear_sign_out_marks,
+  save_sign_out_marks,
+  session_mark,
+} from "./sign_out_marker";
+
+import {
   HANDOFF_GRANT_KEY_PREFIX,
   check_grant,
   local_grant_storage,
@@ -218,6 +224,18 @@ describe("automatic sign-in from the other app", () => {
     expect(mocks.request_auto).not.toHaveBeenCalled();
 
     resume_sibling_auto_sign_in();
+
+    await obtain_sibling_session("/sign-in", undefined, true);
+    expect(mocks.request_auto).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not sign in again while a sign-out is unfinished", async () => {
+    save_sign_out_marks([session_mark("session-old")]);
+
+    expect(await obtain_sibling_session("/sign-in", undefined, true)).toBeNull();
+    expect(mocks.request_auto).not.toHaveBeenCalled();
+
+    clear_sign_out_marks();
 
     await obtain_sibling_session("/sign-in", undefined, true);
     expect(mocks.request_auto).toHaveBeenCalledTimes(1);

@@ -20,7 +20,7 @@
 //
 import { describe, expect, it } from "vitest";
 
-import { token_subject } from "./token_subject";
+import { token_session_id, token_subject } from "./token_subject";
 
 const encode = (value: object): string =>
   btoa(JSON.stringify(value))
@@ -30,6 +30,16 @@ const encode = (value: object): string =>
 
 const make_token = (claims: object): string =>
   `${encode({ alg: "HS256", typ: "JWT" })}.${encode(claims)}.signature`;
+
+describe("token_session_id", () => {
+  it("reads the session id and nothing else", () => {
+    expect(
+      token_session_id(make_token({ sub: "user-1", session_id: "session-1" })),
+    ).toBe("session-1");
+    expect(token_session_id(make_token({ sub: "user-1" }))).toBeNull();
+    expect(token_session_id(null)).toBeNull();
+  });
+});
 
 describe("token_subject", () => {
   it("reads the account id from a token", () => {

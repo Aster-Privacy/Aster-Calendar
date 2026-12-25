@@ -45,12 +45,24 @@ import {
   wipe_unlocked_secrets,
 } from "@/services/app_lock_unlock";
 import { purge_all_local_data } from "@/contexts/auth/purge_local_data";
+import { with_timeout } from "@/contexts/auth/auth_helpers";
+import {
+  current_session_marks,
+  finish_marked_sign_out,
+} from "@/contexts/auth/finish_marked_sign_out";
+import { save_sign_out_marks } from "@/contexts/auth/sign_out_marker";
+import {
+  finish_server_sign_outs,
+  hold_every_server_sign_out,
+  keep_server_sign_outs_in_memory,
+} from "@/contexts/auth/server_sign_out";
 import { sync_client } from "@/services/sync_client";
 import { set_app_network_locked } from "@/services/app_lock_network_gate";
 import { ignore_error } from "@/lib/ignore_error";
 import { show_toast } from "@/components/toast/simple_toast";
 
 const LOCK_TIMEOUT_MS = 5 * 60 * 1000;
+const WIPE_NETWORK_BUDGET_MS = 3000;
 
 function WebPinOverlay({
   account_id,
@@ -135,11 +147,22 @@ function WebPinOverlay({
     if (wiping_ref.current) return;
     wiping_ref.current = true;
     set_wiping(true);
+    const marks = current_session_marks();
+
     try {
-      await release_app_lock(account_id).catch(() => undefined);
+      save_sign_out_marks(marks);
+      await keep_server_sign_outs_in_memory();
+      await hold_every_server_sign_out(account_id);
+      await with_timeout(
+        release_app_lock(account_id).catch(() => undefined),
+        WIPE_NETWORK_BUDGET_MS,
+      );
       const purged = await purge_all_local_data();
 
       if (!purged) await purge_all_local_data();
+      save_sign_out_marks(marks);
+      await with_timeout(finish_marked_sign_out(), WIPE_NETWORK_BUDGET_MS);
+      await with_timeout(finish_server_sign_outs(), WIPE_NETWORK_BUDGET_MS);
     } finally {
       window.location.href = "/";
     }

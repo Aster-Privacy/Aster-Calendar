@@ -137,6 +137,12 @@ import {
   finish_capped_sign_outs,
   finish_pending_sign_out,
 } from "./pending_sign_out";
+import { finish_marked_sign_out_at_boot } from "./finish_marked_sign_out";
+import {
+  finish_sign_out_online,
+  hold_server_sign_out,
+  start_server_sign_out_retries,
+} from "./server_sign_out";
 
 export function use_auth_account_state() {
   const { t } = use_i18n();
@@ -363,6 +369,10 @@ export function use_auth_account_state() {
     const init = async () => {
       try {
         await finish_pending_sign_out().catch((caught) =>
+          ignore_error("contexts/auth/use_auth_account_state:init", caught),
+        );
+        start_server_sign_out_retries();
+        await finish_marked_sign_out_at_boot().catch((caught) =>
           ignore_error("contexts/auth/use_auth_account_state:init", caught),
         );
         const data = await load_accounts_at_boot();
@@ -1267,8 +1277,13 @@ export function use_auth_account_state() {
           safe_log_error(e);
         }
         api_client.allow_shared_session_end();
+        const held_sign_out = await hold_server_sign_out(account_id);
+
         try {
-          await api_client.post("/core/v1/auth/logout", {});
+          await finish_sign_out_online(
+            held_sign_out,
+            api_client.post("/core/v1/auth/logout", {}),
+          );
         } catch {
           if (import.meta.env.DEV) {
             console.error(
