@@ -28,6 +28,11 @@ import {
   get_derived_encryption_key,
   has_vault_in_memory,
 } from "./memory_key_store";
+import {
+  forget_prekey_public,
+  match_prekey_public,
+  remember_prekey_publics,
+} from "./prekey_public_record";
 import { derive_ratchet_encryption_key } from "./ratchet_sync";
 
 import { api_client } from "@/services/api/client";
@@ -204,20 +209,42 @@ export async function encrypt_ec_one_time_secret(
   }
 }
 
-export async function save_ec_one_time_secret(
+async function store_local_secret(
   key_id: number,
   d: string,
+  uid: string | null,
+  storage_key: CryptoKey,
 ): Promise<void> {
-  if (!is_valid_key_id(key_id) || !base64url_to_scalar(d)) {
-    throw new Error("Invalid one-time prekey secret");
-  }
-
-  const storage_key = await get_storage_key();
-  const uid = await current_account_uid();
   const stored: StoredEcSecret = { key_id, d };
 
   await encrypted_set(record_key(uid, key_id), stored, storage_key);
   missing_cache.delete(record_key(uid, key_id));
+}
+
+export async function save_ec_one_time_secret(
+  key_id: number,
+  d: string,
+): Promise<void> {
+  const scalar = is_valid_key_id(key_id) ? base64url_to_scalar(d) : null;
+
+  if (!scalar) {
+    throw new Error("Invalid one-time prekey secret");
+  }
+
+  try {
+    const storage_key = await get_storage_key();
+    const uid = await current_account_uid();
+
+    await store_local_secret(key_id, d, uid, storage_key);
+    await remember_prekey_publics(
+      "ec",
+      uid,
+      [{ key_id, secret: scalar }],
+      storage_key,
+    );
+  } finally {
+    scalar.fill(0);
+  }
 }
 
 async function load_local_secret(
@@ -247,7 +274,10 @@ export async function has_local_ec_one_time_secret(
   return (await load_local_secret(key_id, uid)) !== null;
 }
 
-async function fetch_server_secret(key_id: number): Promise<string | null> {
+async function fetch_server_secret(
+  key_id: number,
+  uid: string | null,
+): Promise<string | null> {
   const sync_key = await get_sync_key();
 
   if (!sync_key) return null;
@@ -272,6 +302,16 @@ async function fetch_server_secret(key_id: number): Promise<string | null> {
 
   try {
     if (plaintext.length !== EC_SCALAR_LEN) return null;
+
+    const match = await match_prekey_public(
+      "ec",
+      uid,
+      key_id,
+      plaintext,
+      await get_storage_key(),
+    );
+
+    if (match === "mismatch") return null;
 
     return scalar_to_base64url(plaintext);
   } finally {
@@ -298,7 +338,7 @@ export async function load_ec_one_time_secret(
   if (is_marked_missing(rk)) return null;
 
   try {
-    const fetched = await fetch_server_secret(key_id);
+    const fetched = await fetch_server_secret(key_id, uid);
 
     if (!fetched) {
       mark_missing(rk);
@@ -307,7 +347,7 @@ export async function load_ec_one_time_secret(
     }
 
     try {
-      await save_ec_one_time_secret(key_id, fetched);
+      await store_local_secret(key_id, fetched, uid, await get_storage_key());
     } catch {
       return private_jwk_from_scalar(fetched);
     }
@@ -330,6 +370,7 @@ export async function delete_local_ec_one_time_secret(
 
     await encrypted_delete(record_key(uid, key_id));
     mark_missing(record_key(uid, key_id));
+    await forget_prekey_public("ec", uid, key_id, await get_storage_key());
   } catch {
     return;
   }

@@ -23,10 +23,10 @@ import type { EncryptedVault } from "./key_manager_core";
 import { describe, it, expect } from "vitest";
 
 import { base64_to_array } from "./base64";
+import { RATCHET_PREVIOUS_KEYS_LIMIT } from "./key_manager_core";
 import {
   SIGNED_PREKEY_ROTATION_ENABLED,
   SIGNED_PREKEY_ROTATION_INTERVAL_MS,
-  SIGNED_PREKEY_RETAINED_LIMIT,
   apply_signed_prekey_rotation,
   generate_signed_prekey,
   rotate_signed_prekey_if_due,
@@ -199,9 +199,28 @@ describe("signed prekey replacement", () => {
     ]);
   });
 
-  it("bounds how many replaced keys are kept", () => {
+  it("keeps every replaced key while the history stays small", () => {
     let vault = make_vault(0);
-    const rotations = SIGNED_PREKEY_RETAINED_LIMIT + 8;
+
+    for (let index = 1; index <= 40; index++) {
+      vault = apply_signed_prekey_rotation(vault, fresh(index))!;
+    }
+
+    expect(
+      vault.ratchet_previous_keys!.map(
+        (set) => set.ratchet_signed_prekey_public,
+      ),
+    ).toEqual(
+      Array.from({ length: 40 }, (_, i) => `signed-prekey-public-${39 - i}`),
+    );
+  });
+
+  it("bounds how many replaced keys are kept", () => {
+    let vault: EncryptedVault = {
+      ...make_vault(0),
+      ratchet_pq_identity_key: "x".repeat(20 * 1024),
+    };
+    const rotations = RATCHET_PREVIOUS_KEYS_LIMIT + 8;
 
     for (let index = 1; index <= rotations; index++) {
       vault = apply_signed_prekey_rotation(vault, fresh(index))!;
@@ -209,7 +228,7 @@ describe("signed prekey replacement", () => {
 
     const kept = vault.ratchet_previous_keys!;
 
-    expect(kept).toHaveLength(SIGNED_PREKEY_RETAINED_LIMIT);
+    expect(kept).toHaveLength(RATCHET_PREVIOUS_KEYS_LIMIT);
     expect(kept[0].ratchet_signed_prekey_public).toBe(
       `signed-prekey-public-${rotations - 1}`,
     );

@@ -191,6 +191,49 @@ describe("carry_vault_through_reset", () => {
   );
 
   it(
+    "keeps a long ratchet key history readable after the reset",
+    LONG_TEST,
+    async () => {
+      const history = Array.from({ length: 40 }, (_, i) => ({
+        ratchet_identity_key: `old-private-${i}`,
+        ratchet_identity_public: `old-public-${i}`,
+        ratchet_signed_prekey: `old-prekey-${i}`,
+        ratchet_signed_prekey_public: `old-prekey-public-${i}`,
+      }));
+      const old_vault: EncryptedVault = {
+        identity_key: await identity_for(OLD_PASSWORD),
+        signed_prekey: "old-spk",
+        signed_prekey_private: "old-spk-private",
+        recovery_codes: ["OLDCODE-1"],
+        vault_format: 1,
+        ...(await ratchet_fields()),
+        ratchet_previous_keys: history,
+      };
+      const carried = await carry_vault_through_reset(
+        old_vault,
+        OLD_PASSWORD,
+        await fresh_vault_for(NEW_PASSWORD),
+        NEW_PASSWORD,
+      );
+      const sealed = await encrypt_vault(carried, NEW_PASSWORD);
+      const reopened = await decrypt_vault(
+        sealed.encrypted_vault,
+        sealed.vault_nonce,
+        NEW_PASSWORD,
+      );
+
+      expect(
+        reopened.ratchet_previous_keys?.map(
+          (set) => set.ratchet_identity_public,
+        ),
+      ).toEqual([
+        old_vault.ratchet_identity_public,
+        ...history.map((set) => set.ratchet_identity_public),
+      ]);
+    },
+  );
+
+  it(
     "absorbs a format 1 vault's password keys without taking its data key",
     LONG_TEST,
     async () => {

@@ -21,7 +21,6 @@
 import type { EncryptedVault } from "./key_manager_core";
 
 import { array_to_base64 } from "./base64";
-import { RATCHET_PREVIOUS_KEYS_LIMIT } from "./key_manager_core";
 import {
   current_ratchet_key_set,
   retain_replaced_ratchet_keys,
@@ -29,7 +28,6 @@ import {
 
 export const SIGNED_PREKEY_ROTATION_ENABLED = false;
 export const SIGNED_PREKEY_ROTATION_INTERVAL_MS = 30 * 24 * 60 * 60 * 1000;
-export const SIGNED_PREKEY_RETAINED_LIMIT = RATCHET_PREVIOUS_KEYS_LIMIT;
 
 export interface FreshSignedPrekey {
   signed_prekey_jwk: string;
@@ -110,10 +108,7 @@ export function apply_signed_prekey_rotation(
       : undefined,
   };
 
-  next.ratchet_previous_keys = retain_replaced_ratchet_keys(vault, next)?.slice(
-    0,
-    SIGNED_PREKEY_RETAINED_LIMIT,
-  );
+  next.ratchet_previous_keys = retain_replaced_ratchet_keys(vault, next);
 
   return next;
 }

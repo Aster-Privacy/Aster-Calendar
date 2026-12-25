@@ -34,6 +34,16 @@ import {
   derive_ratchet_encryption_key_from_base,
 } from "./ratchet_sync";
 import { decrypt_with_legacy_derived_keys } from "./legacy_keks";
+import {
+  open_prekey_secret,
+  prekey_secret_binding,
+  seal_prekey_secret,
+} from "./prekey_secret_binding";
+import {
+  forget_prekey_public,
+  match_prekey_public,
+  remember_prekey_publics,
+} from "./prekey_public_record";
 import { prekeys_use_dedicated_seal } from "./prekey_seal_state";
 import { zero_uint8_array } from "./secure_memory";
 import { ignore_error } from "@/lib/ignore_error";
@@ -265,50 +275,62 @@ async function get_sync_key(): Promise<CryptoKey | null> {
 }
 
 async function encrypt_pq_for_server(
+  key_id: number,
   secret: Uint8Array,
   sync_key: CryptoKey,
 ): Promise<{ encrypted_secret: string; secret_nonce: string }> {
-  const nonce = crypto.getRandomValues(new Uint8Array(12));
-  const ciphertext = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv: nonce },
-    sync_key,
-    secret,
-  );
+  const sealed = await seal_prekey_secret("pq", key_id, secret, sync_key);
 
   return {
-    encrypted_secret: array_to_base64(new Uint8Array(ciphertext)),
-    secret_nonce: array_to_base64(nonce),
+    encrypted_secret: array_to_base64(sealed.encrypted_secret),
+    secret_nonce: array_to_base64(sealed.secret_nonce),
   };
 }
 
 async function decrypt_pq_from_server(
+  key_id: number,
   encrypted_secret: string,
   secret_nonce: string,
   sync_key: CryptoKey,
-): Promise<{ secret: Uint8Array; legacy: boolean }> {
+): Promise<{ secret: Uint8Array; bound: boolean; needs_reseal: boolean }> {
   const ciphertext = base64_to_array(encrypted_secret);
   const nonce = base64_to_array(secret_nonce);
 
   try {
-    const plaintext = await crypto.subtle.decrypt(
-      { name: "AES-GCM", iv: nonce },
-      sync_key,
+    const { secret, bound } = await open_prekey_secret(
+      "pq",
+      key_id,
       ciphertext,
+      nonce,
+      sync_key,
+      true,
     );
 
-    return { secret: new Uint8Array(plaintext), legacy: false };
+    return { secret, bound, needs_reseal: !bound };
   } catch (primary_error) {
-    const recovered = await decrypt_with_legacy_derived_keys(
+    const recovered_bound = await decrypt_with_legacy_derived_keys(
       derive_ratchet_encryption_key_from_base,
       ciphertext,
       nonce,
+      prekey_secret_binding("pq", key_id),
     );
+    const recovered =
+      recovered_bound ??
+      (await decrypt_with_legacy_derived_keys(
+        derive_ratchet_encryption_key_from_base,
+        ciphertext,
+        nonce,
+      ));
 
     if (!recovered) {
       throw primary_error;
     }
 
-    return { secret: new Uint8Array(recovered), legacy: true };
+    return {
+      secret: new Uint8Array(recovered),
+      bound: !!recovered_bound,
+      needs_reseal: true,
+    };
   }
 }
 
@@ -324,6 +346,7 @@ async function upload_pq_secret_to_server(
     if (!sync_key) return;
 
     const { encrypted_secret, secret_nonce } = await encrypt_pq_for_server(
+      key_id,
       secret,
       sync_key,
     );
@@ -383,6 +406,7 @@ async function post_pq_secrets_bulk(
 
     for (const { key_id, secret } of items) {
       const { encrypted_secret, secret_nonce } = await encrypt_pq_for_server(
+        key_id,
         secret,
         sync_key,
       );
@@ -420,8 +444,25 @@ function reupload_under_current_key(key_id: number, secret: Uint8Array): void {
     .finally(() => zero_uint8_array(copy));
 }
 
+async function belongs_to_key_id(
+  uid: string | null,
+  key_id: number,
+  secret: Uint8Array,
+): Promise<boolean> {
+  const match = await match_prekey_public(
+    "pq",
+    uid,
+    key_id,
+    secret,
+    await get_storage_key(),
+  );
+
+  return match !== "mismatch";
+}
+
 async function fetch_pq_secret_from_server(
   key_id: number,
+  uid: string | null,
 ): Promise<{ secret: Uint8Array | null; not_found: boolean }> {
   try {
     const sync_key = await get_sync_key();
@@ -438,13 +479,27 @@ async function fetch_pq_secret_from_server(
       return { secret: null, not_found: response.code === "NOT_FOUND" };
     }
 
+    if (response.data.key_id !== key_id) {
+      return { secret: null, not_found: false };
+    }
+
     const opened = await decrypt_pq_from_server(
+      key_id,
       response.data.encrypted_secret,
       response.data.secret_nonce,
       sync_key,
     );
 
-    if (opened.legacy) reupload_under_current_key(key_id, opened.secret);
+    if (
+      !opened.bound &&
+      !(await belongs_to_key_id(uid, key_id, opened.secret))
+    ) {
+      zero_uint8_array(opened.secret);
+
+      return { secret: null, not_found: false };
+    }
+
+    if (opened.needs_reseal) reupload_under_current_key(key_id, opened.secret);
 
     return { secret: opened.secret, not_found: false };
   } catch {
@@ -486,6 +541,7 @@ export async function save_pq_secret(
     return [...current, key_id];
   });
 
+  await remember_prekey_publics("pq", uid, [{ key_id, secret }], storage_key);
   await upload_pq_secret_to_server(key_id, secret);
 }
 
@@ -515,6 +571,7 @@ export async function save_pq_secrets_bulk(
     });
   }
 
+  await remember_prekey_publics("pq", uid, items, storage_key);
   await upload_pq_secrets_bulk(items);
 }
 
@@ -577,7 +634,7 @@ export async function load_pq_secret(
 
   const fetch_promise = (async (): Promise<Uint8Array | null> => {
     const { secret: remote, not_found } =
-      await fetch_pq_secret_from_server(key_id);
+      await fetch_pq_secret_from_server(key_id, uid);
 
     if (remote) {
       clear_pq_secret_missing(rk, uid);
@@ -628,6 +685,7 @@ export async function delete_pq_secret(key_id: number): Promise<boolean> {
     await update_index(storage_key, uid, (current) =>
       current.filter((id) => id !== key_id),
     );
+    await forget_prekey_public("pq", uid, key_id, storage_key);
   } catch {
     /* fall through */
   }

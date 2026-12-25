@@ -162,6 +162,40 @@ describe("pending shared mailbox identity rotation", () => {
     expect(rotate_calls[0].new_identity_key).not.toBe(btoa(old_public));
   });
 
+  it("keeps a long ratchet key history in the vault it uploads", async () => {
+    const history = Array.from({ length: 40 }, (_, i) => ({
+      ratchet_identity_key: `past-private-${i}`,
+      ratchet_identity_public: `past-public-${i}`,
+      ratchet_signed_prekey: `past-prekey-${i}`,
+      ratchet_signed_prekey_public: `past-prekey-public-${i}`,
+    }));
+    const vault = {
+      ...(await pending_vault()),
+      ratchet_previous_keys: history,
+    };
+
+    const result = await perform_key_rotation(
+      vault,
+      SECRET,
+      "family@astermail.org",
+      "family",
+      10,
+      btoa(await public_key_of(vault)),
+    );
+    const uploaded = await decrypt_vault(
+      result.encrypted_vault!,
+      result.vault_nonce!,
+      SECRET,
+    );
+
+    expect(
+      uploaded.ratchet_previous_keys?.map((set) => set.ratchet_identity_public),
+    ).toEqual([
+      "old-ratchet-identity-public",
+      ...history.map((set) => set.ratchet_identity_public),
+    ]);
+  });
+
   it("does not store the mark in the vault it uploads", async () => {
     const vault = await pending_vault();
     const old_public = await public_key_of(vault);
