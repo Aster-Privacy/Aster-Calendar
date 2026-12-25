@@ -197,7 +197,7 @@ export function stamp_draft_zone(
     recurrence: {
       ...draft.recurrence,
       time_zone: draft.is_all_day
-        ? (zone ?? get_device_time_zone())
+        ? get_device_time_zone()
         : (valid_zone(draft.start_time_zone) ?? zone ?? get_device_time_zone()),
     },
   };

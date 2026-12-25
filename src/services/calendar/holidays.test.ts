@@ -526,3 +526,63 @@ describe("holiday_calendar_preferences", () => {
     });
   });
 });
+
+describe("weekend substitute days", () => {
+  const dates_of = (region: "uk" | "us", year: number, title: string) =>
+    holidays_in_range(region, new Date(year, 0, 1), new Date(year, 11, 31))
+      .filter((entry) => entry.title === title)
+      .map((entry) => [entry.date.getMonth() + 1, entry.date.getDate()]);
+
+  it.each([
+    [2021, [], [[12, 27]], [[12, 28]]],
+    [2022, [[1, 3]], [[12, 27]], []],
+    [2023, [[1, 2]], [], []],
+    [2024, [], [], []],
+    [2025, [], [], []],
+    [2026, [], [], [[12, 28]]],
+    [2027, [], [[12, 27]], [[12, 28]]],
+    [2028, [[1, 3]], [], []],
+  ])(
+    "matches the published UK list in %i",
+    (year, new_year, christmas, boxing) => {
+      expect(dates_of("uk", year, "New Year's Day (substitute day)")).toEqual(
+        new_year,
+      );
+      expect(dates_of("uk", year, "Christmas Day (substitute day)")).toEqual(
+        christmas,
+      );
+      expect(dates_of("uk", year, "Boxing Day (substitute day)")).toEqual(
+        boxing,
+      );
+      expect(dates_of("uk", year, "Christmas Day")).toEqual([[12, 25]]);
+      expect(dates_of("uk", year, "Boxing Day")).toEqual([[12, 26]]);
+    },
+  );
+
+  it("adds the observed day for US federal holidays", () => {
+    expect(dates_of("us", 2026, "Independence Day (observed)")).toEqual([
+      [7, 3],
+    ]);
+    expect(dates_of("us", 2027, "Independence Day (observed)")).toEqual([
+      [7, 5],
+    ]);
+    expect(dates_of("us", 2022, "Juneteenth (observed)")).toEqual([[6, 20]]);
+    expect(dates_of("us", 2027, "Juneteenth (observed)")).toEqual([[6, 18]]);
+    expect(dates_of("us", 2028, "Veterans Day (observed)")).toEqual([[11, 10]]);
+    expect(dates_of("us", 2022, "Christmas Day (observed)")).toEqual([
+      [12, 26],
+    ]);
+    expect(dates_of("us", 2027, "Christmas Day (observed)")).toEqual([
+      [12, 24],
+    ]);
+    expect(dates_of("us", 2021, "New Year's Day (observed)")).toEqual([
+      [12, 31],
+    ]);
+    expect(dates_of("us", 2022, "New Year's Day (observed)")).toEqual([]);
+    expect(dates_of("us", 2023, "New Year's Day (observed)")).toEqual([[1, 2]]);
+    expect(dates_of("us", 2027, "New Year's Day (observed)")).toEqual([
+      [12, 31],
+    ]);
+    expect(dates_of("us", 2026, "Christmas Day (observed)")).toEqual([]);
+  });
+});
