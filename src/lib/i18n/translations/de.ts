@@ -34,6 +34,10 @@ export const de = {
     post_quantum_unavailable_message:
       "{{recipients}} hat noch keine post-quantensicheren Schlüssel veröffentlicht, daher kann diese Nachricht nur die normale Ende-zu-Ende-Verschlüsselung verwenden. Bitten Sie die Person, Aster zu öffnen oder ihre App zu aktualisieren.",
     post_quantum_send_anyway: "Trotzdem senden",
+    key_trust_missing_confirm: "Ohne Verschlüsselung senden",
+    key_trust_external_title: "Ohne Ende-zu-Ende-Verschlüsselung senden?",
+    key_trust_external_message:
+      "Auf diesem Gerät ist für {{recipients}} ein Eintrag zur Ende-zu-Ende-Verschlüsselung gespeichert, aber der Server meldet jetzt eine Adresse außerhalb von Aster. Wenn Sie fortfahren, wird diese Nachricht ohne Ende-zu-Ende-Verschlüsselung gesendet und der Server kann sie lesen. Klären Sie das über einen anderen Kanal mit der Empfängerin oder dem Empfänger, bevor Sie senden.",
     key_trust_change_title: "Verschlüsselungsschlüssel geändert",
     key_trust_change_message:
       "Der Verschlüsselungsschlüssel von {{recipients}} hat sich seit der letzten Abfrage geändert. Prüfen Sie den neuen Fingerabdruck über einen anderen Kanal mit der Empfängerin oder dem Empfänger, bevor Sie senden.",
@@ -8675,8 +8679,6 @@ export const de = {
     auto_forward_tab_label: "Automatische Weiterleitung",
     vacation_reply_tab_label: "Urlaubsantwort",
     per_two_years: "/2J",
-    password_breach_warning:
-      "Dieses Passwort wurde in einem bekannten Datenleck gefunden. Ein anderes hält Ihr Konto sicherer.",
     browser_on_os: "{{ browser }} auf {{ os }}",
     n_skipped: "{{ count }} übersprungen",
     sync_5_min: "5 Min.",
@@ -10559,8 +10561,6 @@ export const de = {
       "Das dauert länger als üblich. Lassen Sie diese Seite geöffnet, während Ihr Konto eingerichtet wird.",
     username_in_use:
       "Dieser Nutzername ist bereits vergeben. Ein anderer sollte funktionieren.",
-    password_breach_warning:
-      "Dieses Passwort ist in einem Datenleck aufgetaucht. Verwenden Sie besser ein anderes.",
     by_continuing: "Durch Fortfahren stimmen Sie unseren",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "Anzeigename (optional)",
@@ -11491,7 +11491,7 @@ export const de = {
     rotated_open_mailbox:
       "Postfachpasswort erneuert. Öffne das Postfach, um die Erneuerung der Schlüssel abzuschließen.",
     revoke_rotation_pending:
-      "Zugriff entfernt, aber die Schlüssel konnten nicht erneuert werden. Tippen Sie auf Zugriff aktualisieren - bis dahin behält das Mitglied Zugriff.",
+      "Zugriff entfernt, aber die Schlüssel konnten nicht erneuert werden. Um den Vorgang abzuschließen, tippen Sie auf Schlüssel erneuern. Bis dahin behält das Mitglied Zugriff.",
     created_grant_pending:
       "Postfach erstellt, aber das Einrichten Ihres Zugriffs ist fehlgeschlagen. Öffnen Sie die Postfachzeile und erteilen Sie sich selbst Zugriff.",
     load_failed_retry:
@@ -11538,6 +11538,10 @@ export const de = {
       "Dieses geteilte Postfach konnte auf diesem Gerät nicht überprüft werden und bleibt daher geschlossen. Versuchen Sie es später erneut oder bitten Sie das Mitglied, es erneut zu teilen.",
     access_unverified_tag: "Nicht überprüft",
     access_unavailable: "Dieses geteilte Postfach ist nicht mehr verfügbar",
+    unknown_member_access:
+      "Jemand, der kein aktives Mitglied Ihres Familientarifs ist, hat Zugriff auf dieses Postfach, daher wurden die Schlüssel nicht erneuert. Wenden Sie sich an den Aster-Support.",
+    renew_confirm_message:
+      "Sie und die hier aufgeführten Personen erhalten die neuen Schlüssel für {{address}}. Um jemanden auszuschließen, brechen Sie ab und entfernen Sie zuerst den Zugriff dieser Person.",
   },
   review_prompt: {
     banner_message:

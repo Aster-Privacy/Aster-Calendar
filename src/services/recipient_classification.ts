@@ -20,7 +20,10 @@
 //
 
 import { get_recipient_public_key, is_internal_email } from "./api/keys";
-import { external_route_status } from "./crypto/hosted_contact_route";
+import {
+  external_route_status,
+  forget_external_route,
+} from "./crypto/hosted_contact_route";
 
 import { get_active_translations } from "@/lib/i18n/translations";
 
@@ -33,10 +36,17 @@ export class RecipientLookupError extends Error {
   }
 }
 
-interface ClassificationEntry {
-  classification: RecipientClassification;
-  held: boolean;
+interface ServerAnswer {
+  answer: RecipientClassification;
   session: number;
+}
+
+interface ClassificationEntry extends ServerAnswer {
+  held: boolean;
+}
+
+function entry_route(entry: ClassificationEntry): RecipientClassification {
+  return entry.held ? "internal" : entry.answer;
 }
 
 const ADDRESS_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -51,6 +61,7 @@ const in_flight = new Map<
 const listeners = new Set<() => void>();
 
 let current_session = 0;
+let oldest_valid_session = 0;
 let version = 0;
 
 function notify(): void {
@@ -84,11 +95,7 @@ function is_lookup_candidate(address: string): boolean {
 }
 
 export function is_internal_recipient(email: string): boolean {
-  if (is_internal_email(email)) return true;
-
-  const entry = entries.get(normalize_recipient_address(email));
-
-  return entry?.classification === "internal";
+  return get_cached_recipient_classification(email) === "internal";
 }
 
 export function get_cached_recipient_classification(
@@ -96,7 +103,9 @@ export function get_cached_recipient_classification(
 ): RecipientClassification | undefined {
   if (is_internal_email(email)) return "internal";
 
-  return entries.get(normalize_recipient_address(email))?.classification;
+  const entry = entries.get(normalize_recipient_address(email));
+
+  return entry && entry_route(entry);
 }
 
 export function held_recipients(emails: readonly string[]): string[] {
@@ -129,27 +138,70 @@ async function lookup_classification(
   }
 }
 
-async function lookup_route(
-  address: string,
-): Promise<Omit<ClassificationEntry, "session"> | null> {
-  const answer = await lookup_classification(address);
-
-  if (answer === null) return null;
-  if (answer === "internal") return { classification: "internal", held: false };
-
-  const route = await external_route_status(address);
-
-  if (route === "unreadable") return null;
-
-  return route === "blocked"
-    ? { classification: "internal", held: true }
-    : { classification: "external", held: false };
-}
-
 export async function classify_recipient(
   email: string,
 ): Promise<RecipientClassification> {
   return (await resolve_recipient(email)) ?? "external";
+}
+
+function shared_lookup(
+  address: string,
+  session: number,
+): Promise<RecipientClassification | null> {
+  const pending = in_flight.get(address);
+
+  if (pending?.session === session) return pending.promise;
+
+  const promise = lookup_classification(address).finally(() => {
+    if (in_flight.get(address)?.session === session) {
+      in_flight.delete(address);
+    }
+  });
+
+  in_flight.set(address, { session, promise });
+
+  return promise;
+}
+
+async function find_server_answer(
+  address: string,
+): Promise<ServerAnswer | null> {
+  const cached = entries.get(address);
+
+  if (cached?.session === current_session) return cached;
+
+  const session = current_session;
+  const answer = await shared_lookup(address, session);
+
+  return answer ? { answer, session } : (entries.get(address) ?? null);
+}
+
+async function settle_held(
+  address: string,
+  answer: RecipientClassification,
+): Promise<boolean> {
+  if (answer === "internal") {
+    await forget_external_route(address);
+
+    return false;
+  }
+
+  const route = await external_route_status(address);
+
+  if (route === "unreadable") throw new RecipientLookupError();
+
+  return route === "blocked";
+}
+
+function remember_entry(address: string, entry: ClassificationEntry): void {
+  const previous = entries.get(address);
+
+  if (entry.session < oldest_valid_session) return;
+  if (previous && previous.session > entry.session) return;
+
+  entries.set(address, entry);
+
+  if (!previous || entry_route(previous) !== entry_route(entry)) notify();
 }
 
 async function resolve_recipient(
@@ -163,45 +215,33 @@ async function resolve_recipient(
 
   const cached = entries.get(address);
 
-  if (cached && cached.session === current_session) {
-    return cached.classification;
+  if (cached?.session === current_session && cached.answer === "internal") {
+    return "internal";
   }
 
-  const pending = in_flight.get(address);
+  const found = await find_server_answer(address);
 
-  if (pending && pending.session === current_session) {
-    return pending.promise;
+  if (!found) return null;
+
+  try {
+    const entry = {
+      answer: found.answer,
+      session: found.session,
+      held: await settle_held(address, found.answer),
+    };
+
+    remember_entry(address, entry);
+
+    return entry_route(entry);
+  } catch {
+    return null;
   }
-
-  const session = current_session;
-  const promise = lookup_route(address).then((route) => {
-    if (in_flight.get(address)?.session === session) {
-      in_flight.delete(address);
-    }
-
-    const previous = entries.get(address)?.classification;
-
-    if (route === null) return previous ?? null;
-
-    if (session !== current_session) return route.classification;
-
-    entries.set(address, { ...route, session });
-
-    if (previous !== route.classification) {
-      notify();
-    }
-
-    return route.classification;
-  });
-
-  in_flight.set(address, { session, promise });
-
-  return promise;
 }
 
 export async function classify_recipients(
   emails: readonly string[],
 ): Promise<Map<string, RecipientClassification>> {
+  const session = current_session;
   const unique = [
     ...new Set(
       emails
@@ -212,9 +252,11 @@ export async function classify_recipients(
   const results = await Promise.all(
     unique.map(async (email) => [email, await resolve_recipient(email)] as const),
   );
+  const outdated = session < oldest_valid_session;
   const classified = new Map<string, RecipientClassification>();
 
   for (const [email, classification] of results) {
+    if (outdated && !is_internal_email(email)) throw new RecipientLookupError();
     if (classification === null) throw new RecipientLookupError();
     classified.set(email, classification);
   }
@@ -228,6 +270,7 @@ export function begin_recipient_classification_session(): void {
 
 export function clear_recipient_classification_cache(): void {
   current_session += 1;
+  oldest_valid_session = current_session;
   in_flight.clear();
   if (entries.size === 0) return;
   entries.clear();

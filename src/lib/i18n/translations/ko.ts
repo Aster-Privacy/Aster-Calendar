@@ -31,6 +31,10 @@ export const ko = {
     post_quantum_unavailable_message:
       "{{recipients}}님이 아직 양자 내성 키를 게시하지 않아 이 메일은 표준 종단 간 암호화만 사용할 수 있습니다. 상대방에게 Aster를 열거나 앱을 업데이트해 달라고 요청하세요.",
     post_quantum_send_anyway: "그래도 보내기",
+    key_trust_missing_confirm: "암호화 없이 보내기",
+    key_trust_external_title: "종단 간 암호화 없이 보낼까요?",
+    key_trust_external_message:
+      "이 기기에 {{recipients}}의 종단 간 암호화 기록이 있지만 서버가 이제 Aster 외부 주소라고 알립니다. 계속하면 이 메시지는 종단 간 암호화 없이 전송되며 서버가 내용을 읽을 수 있습니다. 보내기 전에 다른 경로로 수신자에게 확인하세요.",
     key_trust_change_title: "암호화 키가 변경됨",
     key_trust_change_message:
       "마지막 조회 이후 {{recipients}}의 암호화 키가 바뀌었습니다. 보내기 전에 다른 경로로 수신자와 새 지문을 확인하세요.",
@@ -8247,8 +8251,6 @@ export const ko = {
     auto_forward_tab_label: "자동 전달",
     vacation_reply_tab_label: "휴가 답장",
     per_two_years: "/2년",
-    password_breach_warning:
-      "이 비밀번호는 데이터 유출에 노출된 것으로 알려져 있습니다. 더 강력한 비밀번호를 사용하면 계정이 더 안전합니다.",
     browser_on_os: "{{os}}의 {{browser}}",
     n_skipped: "{{count}}개 건너뜀",
     sync_5_min: "5분마다",
@@ -10019,8 +10021,6 @@ export const ko = {
       "평소보다 오래 걸리고 있습니다. 계정 설정이 끝날 때까지 이 페이지를 열어 두세요.",
     username_in_use:
       "이 사용자 이름은 이미 사용 중입니다. 다른 이름을 선택하세요.",
-    password_breach_warning:
-      "이 비밀번호는 데이터 유출에서 발견되었습니다. 다른 비밀번호를 사용하는 것이 좋습니다.",
     by_continuing: "계속하면 다음에 동의하게 됩니다",
     copyright: "© {{year}} Aster Communications Inc.",
     display_name_optional: "표시 이름 (선택사항)",
@@ -10899,7 +10899,7 @@ export const ko = {
     rotated_open_mailbox:
       "메일함 비밀번호를 갱신했습니다. 키 갱신을 완료하려면 메일함을 여세요.",
     revoke_rotation_pending:
-      "접근을 제거했지만 키를 갱신하지 못했습니다. 접근 권한 업데이트를 누르세요. 그때까지 구성원은 접근 권한을 유지합니다.",
+      "접근 권한을 제거했지만 키를 갱신하지 못했습니다. 완료하려면 키 갱신를 누르세요. 그때까지 구성원은 접근 권한을 유지합니다.",
     created_grant_pending:
       "메일함을 만들었지만 접근 설정에 실패했습니다. 메일함 행을 열어 본인에게 접근 권한을 부여하세요.",
     load_failed_retry:
@@ -10945,6 +10945,10 @@ export const ko = {
       "이 기기에서 이 공유 사서함을 확인할 수 없어 닫힌 상태로 유지됩니다. 나중에 다시 시도하거나 공유한 구성원에게 다시 공유해 달라고 요청하세요.",
     access_unverified_tag: "확인되지 않음",
     access_unavailable: "이 공유 메일함은 더 이상 사용할 수 없습니다",
+    unknown_member_access:
+      "패밀리 요금제의 활성 구성원이 아닌 사람이 이 메일함에 액세스할 수 있어 키가 갱신되지 않았습니다. Aster 지원팀에 문의하세요.",
+    renew_confirm_message:
+      "나와 여기에 표시된 사람들이 {{address}}의 새 키를 받습니다. 제외할 사람이 있으면 취소한 다음 먼저 그 사람의 접근 권한을 제거하세요.",
   },
   review_prompt: {
     banner_message:

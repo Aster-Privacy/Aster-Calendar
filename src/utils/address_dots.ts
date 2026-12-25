@@ -83,3 +83,28 @@ export function identity_addresses_for(address: string): string[] {
 
   return [trimmed, `${dotless}@${trimmed.slice(at + 1)}`];
 }
+
+function split_address(address: string): { local: string; domain: string } {
+  const lowered = address.trim().toLowerCase();
+  const at = lowered.lastIndexOf("@");
+
+  return {
+    local: lowered.slice(0, Math.max(at, 0)),
+    domain: lowered.slice(at + 1),
+  };
+}
+
+export function same_hosted_address(left: string, right: string): boolean {
+  const first = split_address(left);
+  const second = split_address(right);
+
+  if (!first.local || !second.local || first.domain !== second.domain) {
+    return false;
+  }
+  if (first.local === second.local) return true;
+  if (!DOT_INSENSITIVE_DOMAINS.has(first.domain)) return false;
+
+  const dotless = first.local.replace(/\./g, "");
+
+  return dotless.length > 0 && dotless === second.local.replace(/\./g, "");
+}

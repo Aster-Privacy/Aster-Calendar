@@ -39,6 +39,9 @@ const check_post_quantum_status = vi.fn();
 const prompt = vi.fn();
 const get_recipient_public_key = vi.fn();
 const external_route_status = vi.fn();
+const accept_external_route = vi.fn();
+const withdraw_route = vi.fn();
+const route_prompt = vi.fn();
 const preferences = { require_encryption: false };
 
 vi.mock("@/services/send_queue", () => ({
@@ -64,6 +67,14 @@ vi.mock("@/services/api/keys", async (import_original) => {
 
 vi.mock("@/services/crypto/hosted_contact_route", () => ({
   external_route_status: (...args: unknown[]) => external_route_status(...args),
+  accept_external_route: (...args: unknown[]) => accept_external_route(...args),
+  forget_external_route: async () => undefined,
+  has_open_route: () => false,
+}));
+
+vi.mock("@/services/account_manager", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  get_current_account_id: async () => "acct-1",
 }));
 
 vi.mock("@/services/api/preferences", async (import_original) => ({
@@ -75,6 +86,8 @@ const { send_invitations, send_reply } =
   await import("@/services/calendar/invite_mail");
 const { set_post_quantum_prompt_handler } =
   await import("@/services/post_quantum_consent");
+const { set_recipient_route_prompt_handler } =
+  await import("@/services/recipient_route_consent");
 const { clear_recipient_classification_cache } =
   await import("@/services/recipient_classification");
 const { clear_guest_key_pins, pin_guest_key } =
@@ -172,6 +185,19 @@ beforeEach(() => {
   });
   external_route_status.mockReset();
   external_route_status.mockResolvedValue("open");
+  accept_external_route.mockReset();
+  accept_external_route.mockImplementation(() => {
+    external_route_status.mockResolvedValue("open");
+
+    return withdraw_route;
+  });
+  withdraw_route.mockReset();
+  withdraw_route.mockImplementation(() => {
+    external_route_status.mockResolvedValue("blocked");
+  });
+  route_prompt.mockReset();
+  route_prompt.mockResolvedValue(true);
+  set_recipient_route_prompt_handler(null);
   queue_email.mockReset();
   queue_email.mockImplementation((email: QueuedEmail) => {
     email.on_complete();
@@ -376,6 +402,90 @@ describe("guest keys on invitations", () => {
 
     const result = await invite_result(["friend@astermail.org"]);
 
+    expect(queue_email).not.toHaveBeenCalled();
+    expect(result.blocked_by).toBe("errors.key_trust_check_failed");
+  });
+
+  it("sends once the organizer accepts a changed route", async () => {
+    set_recipient_route_prompt_handler(route_prompt);
+    external_route_status.mockResolvedValue("blocked");
+
+    const [email] = await invite(["tracy@example.com"]);
+
+    expect(route_prompt).toHaveBeenCalledWith(["tracy@example.com"]);
+    expect(accept_external_route).toHaveBeenCalledWith(
+      "tracy@example.com",
+      "acct-1",
+    );
+    expect(email.to).toEqual(["tracy@example.com"]);
+  });
+
+  it("asks again for the next invitation", async () => {
+    set_recipient_route_prompt_handler(route_prompt);
+    external_route_status.mockResolvedValue("blocked");
+
+    await invite_result(["tracy@example.com"]);
+    route_prompt.mockResolvedValue(false);
+
+    expect(await invite_result(["tracy@example.com"])).toEqual({
+      sent: 0,
+      failed: 0,
+      declined: true,
+    });
+    expect(route_prompt).toHaveBeenCalledTimes(2);
+    expect(queue_email).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the confirmed route until the message is sent", async () => {
+    set_recipient_route_prompt_handler(route_prompt);
+    external_route_status.mockResolvedValue("blocked");
+    queue_email.mockImplementation((email: QueuedEmail) => {
+      expect(withdraw_route).not.toHaveBeenCalled();
+      email.on_complete();
+
+      return "queued-1";
+    });
+
+    expect(await invite_result(["tracy@example.com"])).toEqual({
+      sent: 1,
+      failed: 0,
+    });
+    expect(withdraw_route).toHaveBeenCalledTimes(1);
+  });
+
+  it("drops the confirmed route when the invitation can't be sent", async () => {
+    set_recipient_route_prompt_handler(route_prompt);
+    external_route_status.mockResolvedValue("blocked");
+    discover_external_keys_batch.mockRejectedValue(new Error("offline"));
+
+    const result = await invite_result(["tracy@example.com"]);
+
+    expect(result.blocked_by).toBe("errors.key_trust_check_failed");
+    expect(withdraw_route).toHaveBeenCalledTimes(1);
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("holds the invitation when a changed route is declined", async () => {
+    set_recipient_route_prompt_handler(route_prompt);
+    route_prompt.mockResolvedValue(false);
+    external_route_status.mockResolvedValue("blocked");
+
+    expect(await invite_result(["tracy@example.com"])).toEqual({
+      sent: 0,
+      failed: 0,
+      declined: true,
+    });
+    expect(accept_external_route).not.toHaveBeenCalled();
+    expect(queue_email).not.toHaveBeenCalled();
+  });
+
+  it("holds the invitation when the route can't be checked", async () => {
+    set_recipient_route_prompt_handler(route_prompt);
+    external_route_status.mockResolvedValue("unreadable");
+
+    const result = await invite_result(["tracy@example.com"]);
+
+    expect(route_prompt).not.toHaveBeenCalled();
     expect(queue_email).not.toHaveBeenCalled();
     expect(result.blocked_by).toBe("errors.key_trust_check_failed");
   });

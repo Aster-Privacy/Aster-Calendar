@@ -1427,6 +1427,8 @@ export interface SharedMailboxesTranslations {
   rotated_open_mailbox: string;
   rotate_conflict: string;
   revoke_rotation_pending: string;
+  unknown_member_access: string;
+  renew_confirm_message: string;
   created_grant_pending: string;
   load_failed_retry: string;
   open: string;
@@ -1860,6 +1862,9 @@ export interface CommonTranslations {
   post_quantum_unavailable_title: string;
   post_quantum_unavailable_message: string;
   post_quantum_send_anyway: string;
+  key_trust_missing_confirm: string;
+  key_trust_external_title: string;
+  key_trust_external_message: string;
   key_trust_change_title: string;
   key_trust_change_message: string;
   key_trust_change_detail: string;
@@ -8574,7 +8579,6 @@ export interface SettingsTranslations {
   auto_forward_tab_label: string;
   vacation_reply_tab_label: string;
   per_two_years: string;
-  password_breach_warning: string;
   browser_on_os: string;
   n_skipped: string;
   sync_5_min: string;
@@ -10113,7 +10117,6 @@ export interface AuthTranslations {
   creating_your_account: string;
   setup_taking_longer: string;
   username_in_use: string;
-  password_breach_warning: string;
   by_continuing: string;
   copyright: string;
   display_name_optional: string;

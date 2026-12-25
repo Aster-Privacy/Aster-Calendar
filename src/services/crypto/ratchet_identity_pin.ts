@@ -44,6 +44,7 @@ export type OwnerKeyPinStatus = "first" | "ok" | "changed" | "unknown";
 interface StoredOwnerKeyPin {
   fingerprint: string;
   pinned_at: number;
+  hosted?: boolean;
 }
 
 interface StoredUntrustedFlag {
@@ -86,6 +87,10 @@ export type IdentityPinLookup = IdentityPinRecord | "unreadable" | null;
 
 function rooted_field(address_rooted: boolean): { address_rooted?: true } {
   return address_rooted ? { address_rooted: true } : {};
+}
+
+function hosted_field(hosted: boolean | undefined): { hosted?: true } {
+  return hosted ? { hosted: true } : {};
 }
 
 function signed_pq_field(signed: boolean | undefined): {
@@ -352,6 +357,7 @@ export async function check_owner_key_pin(
   pin_id: string,
   armored_public_key: string,
   commit: boolean = true,
+  hosted: boolean = false,
 ): Promise<OwnerKeyPinStatus> {
   if (!pin_id || !armored_public_key) return "unknown";
 
@@ -383,7 +389,8 @@ export async function check_owner_key_pin(
   }
 
   if (existing) {
-    return existing.fingerprint === fingerprint ? "ok" : "changed";
+    if (existing.fingerprint !== fingerprint) return "changed";
+    if (!commit || !hosted || existing.hosted) return "ok";
   }
 
   if (!commit) return "first";
@@ -393,14 +400,18 @@ export async function check_owner_key_pin(
       OWNER_KEY_PIN_PREFIX,
       uid,
       pin_id,
-      { fingerprint, pinned_at: Date.now() } satisfies StoredOwnerKeyPin,
+      {
+        fingerprint,
+        pinned_at: existing?.pinned_at ?? Date.now(),
+        ...hosted_field(hosted),
+      } satisfies StoredOwnerKeyPin,
       storage_key,
     );
   } catch {
     throw new KeyPinUnavailableError(pin_id);
   }
 
-  return "first";
+  return existing ? "ok" : "first";
 }
 
 export async function get_pinned_owner_key_fingerprint(
@@ -440,6 +451,23 @@ export async function lookup_owner_key_pin(
     return existing?.fingerprint ?? null;
   } catch {
     return "unreadable";
+  }
+}
+
+export async function has_hosted_owner_key(pin_id: string): Promise<boolean> {
+  try {
+    const storage_key = await get_pin_storage_key();
+    const uid = await current_account_uid();
+    const existing = await scoped_get<StoredOwnerKeyPin>(
+      OWNER_KEY_PIN_PREFIX,
+      uid,
+      pin_id,
+      storage_key,
+    );
+
+    return existing?.hosted === true;
+  } catch {
+    return true;
   }
 }
 
@@ -495,6 +523,7 @@ export async function trust_recipient_keys(
       {
         fingerprint: await owner_key_fingerprint(armored_public_key),
         pinned_at: Date.now(),
+        ...hosted_field(await has_hosted_owner_key(pin_id)),
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );

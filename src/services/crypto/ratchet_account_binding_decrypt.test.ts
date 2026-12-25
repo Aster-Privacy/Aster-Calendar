@@ -20,7 +20,7 @@
 //
 import type { EncryptedVault } from "@/services/crypto/key_manager";
 
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { p256 } from "@noble/curves/nist.js";
 import { hkdf } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -175,6 +175,9 @@ import {
   compute_signed_prekey_id,
   PQ_IDENTITY_KEY_ID,
 } from "@/services/crypto/x3dh";
+import { AmbiguousRatchetMessageError } from "@/services/crypto/ratchet_decrypt";
+import { fetch_from_escrow } from "@/services/crypto/message_escrow";
+import { encrypted_set } from "@/services/crypto/encrypted_storage";
 import { DoubleRatchet } from "@/services/crypto/double_ratchet";
 import { encode_fields } from "@/services/crypto/handshake_encoding";
 import {
@@ -458,5 +461,115 @@ describe("first message bound to both accounts", () => {
     });
 
     expect(await refused(receive(envelope, receiver.vault, "m1"))).toBe(true);
+  });
+});
+
+describe("first message that more than one key set accepts", () => {
+  const real_decrypt = DoubleRatchet.prototype.decrypt;
+  let envelope: string;
+  let receiver_vault: EncryptedVault;
+
+  beforeEach(async () => {
+    h.vault = null;
+    h.directory.clear();
+    h.published_keys.clear();
+    h.store.clear();
+    h.one_time_secrets.clear();
+    h.deleted_one_time_ids.length = 0;
+    localStorage.clear();
+    clear_sender_identity_authentication_cache();
+    vi.mocked(fetch_from_escrow).mockClear();
+    vi.mocked(encrypted_set).mockClear();
+
+    const sender = await make_party("davidw", SENDER);
+    const receiver = await make_party("hello", RECIPIENT);
+
+    envelope = await send_account_bound(
+      "hello",
+      sender,
+      receiver,
+      await new_one_time_prekey(ONE_TIME_KEY_ID),
+    );
+    receiver_vault = {
+      ...receiver.vault,
+      ratchet_previous_keys: [
+        {
+          ratchet_identity_key: receiver.vault.ratchet_identity_key,
+          ratchet_identity_public: receiver.vault.ratchet_identity_public,
+          ratchet_signed_prekey: receiver.vault.ratchet_signed_prekey,
+          ratchet_signed_prekey_public:
+            receiver.vault.ratchet_signed_prekey_public,
+          ratchet_pq_identity_key: receiver.vault.ratchet_pq_identity_key,
+          ratchet_pq_identity_public: receiver.vault.ratchet_pq_identity_public,
+          ratchet_pq_identity_seed: receiver.vault.ratchet_pq_identity_seed,
+        },
+      ],
+    } as unknown as EncryptedVault;
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function second_opening(outcome: (text: string) => string) {
+    let calls = 0;
+
+    vi.spyOn(DoubleRatchet.prototype, "decrypt").mockImplementation(
+      async function (this: DoubleRatchet, message) {
+        const text = await real_decrypt.call(this, message);
+
+        calls += 1;
+
+        return calls === 2 ? outcome(text) : text;
+      },
+    );
+
+    return () => calls;
+  }
+
+  function session_count(): number {
+    return [...h.store.keys()].filter((key) => key.startsWith("ratchet_state_"))
+      .length;
+  }
+
+  function session_writes(): number {
+    return vi
+      .mocked(encrypted_set)
+      .mock.calls.filter(([key]) => key.startsWith("ratchet_state_")).length;
+  }
+
+  it("refuses two key sets that open to different text", async () => {
+    const calls = second_opening((text) => `${text} with another body`);
+
+    await expect(
+      receive(envelope, receiver_vault, "m1"),
+    ).rejects.toBeInstanceOf(AmbiguousRatchetMessageError);
+    expect(calls()).toBe(2);
+    expect(session_count()).toBe(0);
+    expect(session_writes()).toBe(0);
+    expect(h.deleted_one_time_ids).toEqual([]);
+    expect(fetch_from_escrow).not.toHaveBeenCalled();
+  });
+
+  it("opens when two key sets agree on the text", async () => {
+    const calls = second_opening((text) => text);
+
+    expect(await receive(envelope, receiver_vault, "m1")).toBe("hello");
+    expect(calls()).toBe(2);
+    expect(session_count()).toBe(1);
+    expect(session_writes()).toBe(1);
+    expect(h.deleted_one_time_ids).toEqual([ONE_TIME_KEY_ID]);
+  });
+
+  it("opens when a later key set can't read the message", async () => {
+    const calls = second_opening(() => {
+      throw new Error("authentication failed");
+    });
+
+    expect(await receive(envelope, receiver_vault, "m1")).toBe("hello");
+    expect(calls()).toBe(2);
+    expect(session_count()).toBe(1);
+    expect(session_writes()).toBe(1);
+    expect(h.deleted_one_time_ids).toEqual([ONE_TIME_KEY_ID]);
   });
 });

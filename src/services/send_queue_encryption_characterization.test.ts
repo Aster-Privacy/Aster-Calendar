@@ -82,6 +82,7 @@ vi.mock("@/services/api/keys", async (import_original) => {
 
 vi.mock("@/services/crypto/hosted_contact_route", () => ({
   external_route_status: vi.fn(async () => "open"),
+  forget_external_route: vi.fn(async () => undefined),
 }));
 
 vi.mock("@/services/crypto/ratchet_identity_pin", () => ({

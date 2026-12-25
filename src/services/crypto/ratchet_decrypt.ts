@@ -123,6 +123,13 @@ import {
 import { is_own_address } from "@/services/calendar/own_addresses";
 import { same_address_ignoring_dots } from "@/utils/address_dots";
 
+export class AmbiguousRatchetMessageError extends Error {
+  constructor() {
+    super("Message opens under more than one key");
+    this.name = "AmbiguousRatchetMessageError";
+  }
+}
+
 interface ResolvedRecipientData {
   address: string;
   data: RatchetRecipientData;
@@ -534,6 +541,10 @@ async function attempt_ratchet_decrypt(
       return { plaintext, error: null };
     }
 
+    if (decrypt_error instanceof AmbiguousRatchetMessageError) {
+      return { plaintext: null, error: decrypt_error };
+    }
+
     if (dedupe_key) {
       const escrowed = await fetch_from_escrow(dedupe_key, binding).catch(
         () => null,
@@ -585,6 +596,9 @@ export async function decrypt_ratchet_message(
   );
 
   if (primary.plaintext !== null) return primary.plaintext;
+  if (primary.error instanceof AmbiguousRatchetMessageError) {
+    throw primary.error;
+  }
 
   if (!our_data && sender_email.toLowerCase() !== our_email.toLowerCase()) {
     const alias_self_match = resolve_recipient_data(sender_email, envelope);
@@ -600,6 +614,9 @@ export async function decrypt_ratchet_message(
       );
 
       if (fallback.plaintext !== null) return fallback.plaintext;
+      if (fallback.error instanceof AmbiguousRatchetMessageError) {
+        throw fallback.error;
+      }
     }
   }
 
@@ -624,7 +641,11 @@ export async function decrypt_ratchet_message(
         );
 
         if (alias_attempt.plaintext !== null) return alias_attempt.plaintext;
+        if (alias_attempt.error instanceof AmbiguousRatchetMessageError) {
+          throw alias_attempt.error;
+        }
       } catch (caught) {
+        if (caught instanceof AmbiguousRatchetMessageError) throw caught;
         ignore_error(
           "services/crypto/ratchet_decrypt:decrypt_ratchet_message",
           caught,
@@ -811,6 +832,8 @@ async function try_recovery_lanes(
   vault: EncryptedVault,
   address: string,
 ): Promise<string | null> {
+  let opened: string | null = null;
+
   for (const lane_conversation_id of conversation_ids) {
     const recovered = await try_recovery_lane(
       data,
@@ -820,10 +843,16 @@ async function try_recovery_lanes(
       address,
     );
 
-    if (recovered !== null) return recovered;
+    if (recovered === null) continue;
+
+    if (opened === null) {
+      opened = recovered;
+    } else if (opened !== recovered) {
+      throw new AmbiguousRatchetMessageError();
+    }
   }
 
-  return null;
+  return opened;
 }
 
 async function try_recovery_lane(
@@ -878,8 +907,10 @@ async function open_recovery_lane_message_key(
     ...candidates.filter((c) => c.identity_public !== data.recovery?.rid),
   ];
 
+  let opened: string | null = null;
+
   for (const candidate of ordered) {
-    const opened = await open_recovery_lane(
+    const message_key = await open_recovery_lane(
       data.recovery,
       conversation_id,
       sender_identity_key,
@@ -891,10 +922,16 @@ async function open_recovery_lane_message_key(
       candidate.pq_identity_public,
     );
 
-    if (opened !== null) return opened;
+    if (message_key === null) continue;
+
+    if (opened === null) {
+      opened = message_key;
+    } else if (opened !== message_key) {
+      throw new AmbiguousRatchetMessageError();
+    }
   }
 
-  return null;
+  return opened;
 }
 
 type AccountFingerprints = Pick<
@@ -1250,39 +1287,57 @@ async function decrypt_ratchet_for_recipient(
       vault,
     );
 
-    for (const keys of await order_key_sets_for_signed_prekey(
-      key_sets,
-      data,
-    )) {
-      let candidate: DoubleRatchet | null = null;
+    const open_single_bootstrap = async (
+      sets: RatchetKeySet[],
+      on_failure: (err: unknown) => void,
+    ): Promise<boolean> => {
+      let opened: { candidate: DoubleRatchet; text: string } | null = null;
 
-      try {
-        candidate = await init_receiver_from_bootstrap(
-          data,
-          sender_identity_key,
-          keys,
-          conversation_id,
-          sender_email,
-          accounts,
-        );
-      } catch (err) {
+      for (const keys of sets) {
+        let candidate: DoubleRatchet | null = null;
+        let text: string;
+
+        try {
+          candidate = await init_receiver_from_bootstrap(
+            data,
+            sender_identity_key,
+            keys,
+            conversation_id,
+            sender_email,
+            accounts,
+          );
+
+          if (!candidate) continue;
+
+          text = await candidate.decrypt(message);
+        } catch (err) {
+          if (opened === null) on_failure(err);
+          continue;
+        }
+
+        if (opened === null) {
+          opened = { candidate, text };
+        } else if (opened.text !== text) {
+          throw new AmbiguousRatchetMessageError();
+        }
+      }
+
+      if (opened === null) return false;
+
+      plaintext = opened.text;
+      ratchet = opened.candidate;
+
+      return true;
+    };
+
+    const primary_open = await open_single_bootstrap(
+      await order_key_sets_for_signed_prekey(key_sets, data),
+      (err) => {
         last_error = err;
-        continue;
-      }
+      },
+    );
 
-      if (!candidate) {
-        continue;
-      }
-
-      try {
-        plaintext = await candidate.decrypt(message);
-        ratchet = candidate;
-        ratchet_origin = "bootstrap";
-        break;
-      } catch (err) {
-        last_error = err;
-      }
-    }
+    if (primary_open) ratchet_origin = "bootstrap";
 
     if (plaintext === null || !ratchet) {
       const server_sync_key = await get_sync_encryption_key();
@@ -1315,38 +1370,20 @@ async function decrypt_ratchet_for_recipient(
       if (refreshed) {
         const tried = new Set(key_sets.map(key_set_fingerprint));
 
-        for (const keys of receiver_key_sets(refreshed.vault, our_email)) {
-          if (tried.has(key_set_fingerprint(keys))) continue;
-
-          let candidate: DoubleRatchet | null = null;
-
-          try {
-            candidate = await init_receiver_from_bootstrap(
-              data,
-              sender_identity_key,
-              keys,
-              conversation_id,
-              sender_email,
-              accounts,
-            );
-          } catch {
-            continue;
-          }
-
-          if (!candidate) continue;
-
-          try {
-            plaintext = await candidate.decrypt(message);
-            ratchet = candidate;
-            ratchet_origin = "bootstrap";
-            await adopt_refreshed_vault(refreshed);
-            break;
-          } catch (caught) {
+        const refreshed_open = await open_single_bootstrap(
+          receiver_key_sets(refreshed.vault, our_email).filter(
+            (keys) => !tried.has(key_set_fingerprint(keys)),
+          ),
+          (caught) =>
             ignore_error(
               "services/crypto/ratchet_decrypt:decrypt_ratchet_for_recipient",
               caught,
-            );
-          }
+            ),
+        );
+
+        if (refreshed_open) {
+          ratchet_origin = "bootstrap";
+          await adopt_refreshed_vault(refreshed);
         }
       }
     }
@@ -1354,37 +1391,17 @@ async function decrypt_ratchet_for_recipient(
     if ((plaintext === null || !ratchet) && is_first_chain_bootstrap) {
       const recovered_vault = await recover_ratchet_keys_from_history();
 
-      for (const keys of recovered_vault
-        ? receiver_key_sets(recovered_vault, our_email)
-        : []) {
-        let candidate: DoubleRatchet | null = null;
+      if (recovered_vault) {
+        const recovered_open = await open_single_bootstrap(
+          receiver_key_sets(recovered_vault, our_email),
+          (caught) =>
+            ignore_error(
+              "services/crypto/ratchet_decrypt:recovered_key_bootstrap",
+              caught,
+            ),
+        );
 
-        try {
-          candidate = await init_receiver_from_bootstrap(
-            data,
-            sender_identity_key,
-            keys,
-            conversation_id,
-            sender_email,
-            accounts,
-          );
-        } catch {
-          continue;
-        }
-
-        if (!candidate) continue;
-
-        try {
-          plaintext = await candidate.decrypt(message);
-          ratchet = candidate;
-          ratchet_origin = "bootstrap";
-          break;
-        } catch (caught) {
-          ignore_error(
-            "services/crypto/ratchet_decrypt:recovered_key_bootstrap",
-            caught,
-          );
-        }
+        if (recovered_open) ratchet_origin = "bootstrap";
       }
     }
 

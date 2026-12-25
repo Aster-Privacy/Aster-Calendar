@@ -256,6 +256,8 @@ async function commit_bundle_owner_pin(
   const status = await check_owner_key_pin(
     pin_id,
     verification.owner_public_key,
+    true,
+    true,
   );
 
   if (status !== "changed") return;

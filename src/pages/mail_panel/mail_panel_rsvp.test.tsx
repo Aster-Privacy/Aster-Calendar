@@ -64,6 +64,12 @@ vi.mock("@/services/api/keys", async (import_original) => ({
 
 vi.mock("@/services/crypto/hosted_contact_route", () => ({
   external_route_status: async () => "open",
+  has_open_route: () => false,
+}));
+
+vi.mock("@/services/account_manager", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  get_current_account_id: async () => "acct-1",
 }));
 
 vi.mock("@/lib/i18n/context", () => ({

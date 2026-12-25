@@ -60,6 +60,7 @@ import {
 import { RsvpReplyConfirmDialog } from "@/components/calendar/rsvp_reply_confirm_dialog";
 import { EncryptionInfoDropdown } from "@/components/common/encryption_info_dropdown";
 import { PostQuantumSendPrompt } from "@/components/calendar/post_quantum_send_prompt";
+import { RecipientRoutePrompt } from "@/components/calendar/recipient_route_prompt";
 import { ActionToast } from "@/components/toast/action_toast";
 import { SimpleToast, show_toast } from "@/components/toast/simple_toast";
 import { use_auth } from "@/contexts/auth/use_auth_hook";
@@ -641,6 +642,7 @@ export default function MailPanelPage() {
       <ActionToast />
       <SimpleToast />
       <PostQuantumSendPrompt />
+      <RecipientRoutePrompt />
     </aside>
   );
 }

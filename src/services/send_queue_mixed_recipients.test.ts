@@ -66,6 +66,7 @@ vi.mock("@/services/api/keys", async (import_original) => {
 
 vi.mock("@/services/crypto/hosted_contact_route", () => ({
   external_route_status: vi.fn(async () => "open"),
+  forget_external_route: vi.fn(async () => undefined),
 }));
 
 vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
@@ -120,7 +121,9 @@ vi.mock("@/services/api/domains", () => ({
 }));
 
 import { execute_send } from "./send_queue_encryption";
-import { send_simple_email } from "./api/send";
+import { send_external_email, send_simple_email } from "./api/send";
+
+import { external_route_status } from "@/services/crypto/hosted_contact_route";
 
 import type { QueuedEmailInternal } from "./send_queue_types";
 
@@ -235,6 +238,25 @@ describe("unmixed sends are unchanged", () => {
 
     expect(request.is_e2e_encrypted).toBe(false);
     expect(request.internal_encrypted_body).toBeUndefined();
+  });
+});
+
+describe("a contact whose saved record says encrypted", () => {
+  it("holds the message when nobody has confirmed the route", async () => {
+    vi.mocked(external_route_status).mockResolvedValueOnce("blocked");
+
+    await expect(
+      execute_send(queued({ to: ["outsider@example.com"] })),
+    ).rejects.toMatchObject({ type: "encryption_failed" });
+
+    expect(send_simple_email).not.toHaveBeenCalled();
+    expect(send_external_email).not.toHaveBeenCalled();
+  });
+
+  it("sends once the route is confirmed", async () => {
+    await execute_send(queued({ to: ["outsider@example.com"] }));
+
+    expect(send_simple_email).toHaveBeenCalledTimes(1);
   });
 });
 

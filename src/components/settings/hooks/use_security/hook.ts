@@ -28,7 +28,11 @@ import { useState, useEffect, useRef } from "react";
 import { resolve_password_change_error } from "../password_change_error";
 
 import { LogoutOthersResponse, SESSION_TIMEOUT_OPTIONS } from "./options";
-import { use_security_fetchers } from "./fetchers";
+import {
+  refresh_password_rating,
+  use_security_fetchers,
+  type security_score_state,
+} from "./fetchers";
 
 import { reprotect_vault_keys_for_password_change } from "@/services/crypto/identity_key_materials";
 import { collect_vault_key_fingerprints } from "@/services/crypto/vault_key_fingerprints";
@@ -49,7 +53,7 @@ import {
   type Session,
 } from "@/services/api/sessions";
 import { type SecurityStatusResponse } from "@/services/api/account";
-import { compute_password_strength_tier } from "@/services/password_strength_score";
+import { save_password_rating } from "@/services/password_rating";
 import {
   note_vault_written,
   vault_write_iterations,
@@ -113,7 +117,6 @@ import {
   PASSWORD_CHANGE_VAULT_ERROR_KEYS,
 } from "./password_change_vault";
 import { use_key_rotation } from "@/hooks/use_key_rotation";
-import { check_password_breach } from "@/services/breach_check";
 import { use_i18n } from "@/lib/i18n/context";
 import {
   generate_auth_salt,
@@ -149,7 +152,10 @@ export function use_security() {
         ?.data ?? null,
   );
   const [totp_status_failed, set_totp_status_failed] = useState(false);
-  const [security_score_loaded, set_security_score_loaded] = useState(false);
+  const [security_score, set_security_score] = useState<security_score_state>({
+    loaded: false,
+    password_tier: null,
+  });
   const [forward_secrecy_working, set_forward_secrecy_working] =
     useState(false);
   const forward_secrecy_working_ref = useRef(false);
@@ -183,8 +189,6 @@ export function use_security() {
   const [password_success, set_password_success] = useState(false);
   const [password_unreadable_notice, set_password_unreadable_notice] =
     useState("");
-  const [password_breach_warning, set_password_breach_warning] =
-    useState(false);
   const [logout_others_loading, set_logout_others_loading] = useState(false);
   const [logout_others_result, set_logout_others_result] = useState<{
     success: boolean;
@@ -240,7 +244,8 @@ export function use_security() {
       hydrate_login_alerts_status(),
       hydrate_recovery_email_status(),
       hydrate_security_status(),
-    ]).then(() => set_security_score_loaded(true));
+      refresh_password_rating(set_security_score),
+    ]).then(() => set_security_score((prev) => ({ ...prev, loaded: true })));
     fetch_ipfs_status();
     fetch_sessions();
     fetch_login_events();
@@ -392,8 +397,6 @@ export function use_security() {
       let master_key_mode = false;
       let old_identity_key = "";
       let response!: Awaited<ReturnType<typeof change_password>>;
-      const new_password_strength_tier =
-        compute_password_strength_tier(new_password);
 
       const committed = await with_vault_write_lock(async () => {
         const loaded = await load_password_change_vault(
@@ -556,7 +559,6 @@ export function use_security() {
                   re_encrypted_domain_addresses:
                     reencrypted.re_encrypted_domain_addresses,
                   unreadable_alias_ids: reencrypted.skipped.alias_ids,
-                  new_password_strength_tier,
                   ...kdf_field,
                   ...fingerprint_field,
                   ...kept_app_lock_field(user.id),
@@ -569,7 +571,6 @@ export function use_security() {
                   new_encrypted_vault: sealed.encrypted_vault,
                   new_vault_nonce: sealed.vault_nonce,
                   vault_format: MASTER_KEY_VAULT_FORMAT,
-                  new_password_strength_tier,
                   ...kdf_field,
                   ...fingerprint_field,
                   ...kept_app_lock_field(user.id),
@@ -732,9 +733,10 @@ export function use_security() {
         two_factor_enabled: prev?.two_factor_enabled ?? false,
         recovery_email_set: prev?.recovery_email_set ?? false,
         last_password_change: new Date().toISOString(),
-        password_strength_tier: new_password_strength_tier,
       }));
       fetch_security_status();
+      await save_password_rating(user.id, new_password);
+      refresh_password_rating(set_security_score);
 
       if (unreadable_item_count > 0) {
         set_password_unreadable_notice((prev) => {
@@ -967,19 +969,6 @@ export function use_security() {
     }
   };
 
-  const handle_new_password_blur = async () => {
-    if (new_password.length >= 8) {
-      const result = await check_password_breach(new_password);
-
-      set_password_breach_warning(result.is_breached);
-    }
-  };
-
-  const handle_set_new_password = (val: string) => {
-    set_new_password(val);
-    set_password_breach_warning(false);
-  };
-
   const toggle_password_section = (show: boolean) => {
     if (show) {
       set_password_success(false);
@@ -995,8 +984,10 @@ export function use_security() {
     set_new_password("");
     set_confirm_password("");
     set_password_error("");
-    set_password_breach_warning(false);
   };
+
+  const security_score_loaded = security_score.loaded;
+  const password_strength_tier = security_score.password_tier;
 
   return {
     t,
@@ -1006,7 +997,7 @@ export function use_security() {
     recovery_email_verified,
     security_score_loaded,
     last_password_change: security_status?.last_password_change ?? null,
-    password_strength_tier: security_status?.password_strength_tier ?? null,
+    password_strength_tier,
 
     totp_status,
     totp_status_failed,
@@ -1039,9 +1030,7 @@ export function use_security() {
     current_password,
     set_current_password,
     new_password,
-    set_new_password: handle_set_new_password,
-    password_breach_warning,
-    handle_new_password_blur,
+    set_new_password,
     confirm_password,
     set_confirm_password,
     show_current_password,
