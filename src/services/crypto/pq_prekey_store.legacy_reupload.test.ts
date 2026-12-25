@@ -63,6 +63,7 @@ vi.mock("./legacy_keks", () => ({
     _derive: unknown,
     ciphertext: BufferSource,
     iv: BufferSource,
+    additional_data?: BufferSource,
   ) => {
     const key = await crypto.subtle.importKey(
       "raw",
@@ -73,7 +74,13 @@ vi.mock("./legacy_keks", () => ({
     );
 
     try {
-      return await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+      return await crypto.subtle.decrypt(
+        additional_data
+          ? { name: "AES-GCM", iv, additionalData: additional_data }
+          : { name: "AES-GCM", iv },
+        key,
+        ciphertext,
+      );
     } catch {
       return null;
     }
@@ -84,7 +91,7 @@ vi.mock("@/services/account_manager", () => ({
   get_current_account_id: async () => "u1",
 }));
 
-import { load_pq_secret } from "./pq_prekey_store";
+import { save_pq_secrets_bulk, load_pq_secret } from "./pq_prekey_store";
 
 function b64(bytes: Uint8Array): string {
   return btoa(String.fromCharCode(...bytes));
@@ -101,9 +108,36 @@ async function aes(byte: number): Promise<CryptoKey> {
   ]);
 }
 
-async function sealed_row(byte: number, key_id: number, secret: Uint8Array) {
+function shared_binding(key_id: number): Uint8Array {
+  return new TextEncoder().encode(`aster-prekey-secret:pq:v1:${key_id}`);
+}
+
+async function open_upload(
+  body: { encrypted_secret: string; secret_nonce: string },
+  additionalData?: Uint8Array,
+): Promise<Uint8Array> {
+  const iv = unb64(body.secret_nonce);
+  const opened = await crypto.subtle.decrypt(
+    additionalData ? { name: "AES-GCM", iv, additionalData } : { name: "AES-GCM", iv },
+    await aes(CURRENT_BYTE),
+    unb64(body.encrypted_secret),
+  );
+
+  return new Uint8Array(opened);
+}
+
+async function sealed_row(
+  byte: number,
+  key_id: number,
+  secret: Uint8Array,
+  additionalData?: Uint8Array,
+) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(byte), secret);
+  const ct = await crypto.subtle.encrypt(
+    additionalData ? { name: "AES-GCM", iv, additionalData } : { name: "AES-GCM", iv },
+    await aes(byte),
+    secret,
+  );
 
   return { data: { key_id, encrypted_secret: b64(new Uint8Array(ct)), secret_nonce: b64(iv) } };
 }
@@ -132,25 +166,127 @@ describe("pq secret fetch under a legacy key", () => {
     expect(uploads).toHaveLength(1);
 
     const body = uploads[0][1] as { key_id: number; encrypted_secret: string; secret_nonce: string };
-    const reopened = await crypto.subtle.decrypt(
-      { name: "AES-GCM", iv: unb64(body.secret_nonce) },
-      await aes(CURRENT_BYTE),
-      unb64(body.encrypted_secret),
-    );
 
     expect(body.key_id).toBe(4101);
-    expect(new Uint8Array(reopened)).toEqual(secret);
+    expect(await open_upload(body, shared_binding(4101))).toEqual(secret);
+  });
+
+  it("opens a secret sealed with its key id under an earlier storage key", async () => {
+    const secret = new Uint8Array(48).fill(5);
+
+    get_mock.mockResolvedValue(
+      await sealed_row(LEGACY_BYTE, 4110, secret, shared_binding(4110)),
+    );
+
+    expect(await load_pq_secret(4110)).toEqual(secret);
+    await flush();
+
+    expect(post_mock).toHaveBeenCalledTimes(1);
+
+    const body = post_mock.mock.calls[0][1] as {
+      key_id: number;
+      encrypted_secret: string;
+      secret_nonce: string;
+    };
+
+    expect(body.key_id).toBe(4110);
+    expect(await open_upload(body, shared_binding(4110))).toEqual(secret);
+  });
+
+  it("still opens a secret sealed without a key id under an earlier storage key", async () => {
+    const secret = new Uint8Array(48).fill(4);
+
+    get_mock.mockResolvedValue(await sealed_row(LEGACY_BYTE, 4111, secret));
+
+    expect(await load_pq_secret(4111)).toEqual(secret);
+    await flush();
+  });
+
+  it("returns nothing for another key id's secret under an earlier storage key", async () => {
+    get_mock.mockResolvedValue(
+      await sealed_row(LEGACY_BYTE, 4112, new Uint8Array(48).fill(3), shared_binding(4999)),
+    );
+
+    expect(await load_pq_secret(4112)).toBeNull();
+    await flush();
+
+    expect(post_mock).not.toHaveBeenCalled();
   });
 
   it("does not re-upload a secret already under the current key", async () => {
     const secret = new Uint8Array(48).fill(7);
 
-    get_mock.mockResolvedValue(await sealed_row(CURRENT_BYTE, 4102, secret));
+    get_mock.mockResolvedValue(
+      await sealed_row(CURRENT_BYTE, 4102, secret, shared_binding(4102)),
+    );
 
     expect(await load_pq_secret(4102)).toEqual(secret);
     await flush();
 
     expect(post_mock).not.toHaveBeenCalled();
+  });
+
+  it("opens a secret sealed without a key id and re-uploads it with one", async () => {
+    const secret = new Uint8Array(48).fill(6);
+
+    get_mock.mockResolvedValue(await sealed_row(CURRENT_BYTE, 4105, secret));
+
+    expect(await load_pq_secret(4105)).toEqual(secret);
+    await flush();
+
+    expect(post_mock).toHaveBeenCalledTimes(1);
+
+    const body = post_mock.mock.calls[0][1] as {
+      key_id: number;
+      encrypted_secret: string;
+      secret_nonce: string;
+    };
+
+    expect(body.key_id).toBe(4105);
+    expect(await open_upload(body, shared_binding(4105))).toEqual(secret);
+  });
+
+  it("returns nothing for a secret sealed for another key id", async () => {
+    get_mock.mockResolvedValue(
+      await sealed_row(CURRENT_BYTE, 4106, new Uint8Array(48).fill(2), shared_binding(4999)),
+    );
+
+    expect(await load_pq_secret(4106)).toBeNull();
+    await flush();
+
+    expect(post_mock).not.toHaveBeenCalled();
+  });
+
+  it("returns nothing when the server answers with another key id", async () => {
+    get_mock.mockResolvedValue(
+      await sealed_row(CURRENT_BYTE, 4999, new Uint8Array(48).fill(2)),
+    );
+
+    expect(await load_pq_secret(4107)).toBeNull();
+    await flush();
+
+    expect(post_mock).not.toHaveBeenCalled();
+  });
+
+  it("uploads new secrets in the format other clients open", async () => {
+    const secret = new Uint8Array(48).fill(8);
+
+    await save_pq_secrets_bulk([{ key_id: 4108, secret }]);
+    await flush();
+
+    const upload = post_mock.mock.calls.find(
+      ([path]) => path === "/crypto/v1/ratchet/pq-secret/bulk",
+    );
+    const [row] = (
+      upload![1] as {
+        secrets: { key_id: number; encrypted_secret: string; secret_nonce: string }[];
+      }
+    ).secrets;
+
+    expect(row.key_id).toBe(4108);
+    expect(await open_upload(row, shared_binding(4108))).toEqual(secret);
+    await expect(open_upload(row)).rejects.toThrow();
+    await expect(open_upload(row, shared_binding(4109))).rejects.toThrow();
   });
 
   it("still returns the secret when the re-upload fails", async () => {

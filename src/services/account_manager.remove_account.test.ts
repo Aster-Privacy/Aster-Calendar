@@ -58,7 +58,7 @@ vi.mock("@/services/api/client", () => ({
   },
 }));
 
-const { remove_account } = await import("./account_manager");
+const { clear_cache, remove_account } = await import("./account_manager");
 const { store_encrypted_vault, get_stored_encrypted_vault } =
   await import("@/contexts/auth/session_passphrase");
 
@@ -124,6 +124,31 @@ describe("remove_account", () => {
 
     expect(left.filter((key) => key.includes(FIRST))).toEqual([]);
     expect(left.filter((key) => key.includes(SECOND))).toHaveLength(9);
+  });
+
+  it("deletes only the removed account's prekey records", async () => {
+    clear_cache();
+    key_entries.clear();
+    for (const account of [FIRST, SECOND]) {
+      key_entries.set(`prekey_public_record_ec_${account}`, 1);
+      key_entries.set(`prekey_public_record_pq_${account}`, 1);
+      key_entries.set(`pq_prekey_secret_${account}_7`, 1);
+      key_entries.set(`ec_one_time_prekey_secret_${account}_7`, 1);
+    }
+
+    const result = await remove_account(FIRST);
+
+    expect(result.removed).toBe(true);
+    expect([...key_entries.keys()].sort()).toEqual(
+      [
+        `ec_one_time_prekey_secret_${FIRST}_7`,
+        `ec_one_time_prekey_secret_${SECOND}_7`,
+        `pq_prekey_secret_${FIRST}_7`,
+        `pq_prekey_secret_${SECOND}_7`,
+        `prekey_public_record_ec_${SECOND}`,
+        `prekey_public_record_pq_${SECOND}`,
+      ].sort(),
+    );
   });
 
   it("leaves stored material alone when the account is not on the roster", async () => {

@@ -132,19 +132,37 @@ describe("recover_ratchet_keys_from_history", () => {
     expect(store_vault_in_memory).not.toHaveBeenCalled();
   });
 
-  it("keeps a recovered identity when the prior key list is full", async () => {
-    memory_vault = vault_with(
-      "current",
-      Array.from({ length: 32 }, (_, i) => `full-${i}`),
-    );
+  it("keeps a recovered identity ahead of a long prior key list", async () => {
+    const prior = Array.from({ length: 40 }, (_, i) => `full-${i}`);
+
+    memory_vault = vault_with("current", prior);
 
     const recovered = await recover_ratchet_keys_from_history();
     const publics = recovered?.ratchet_previous_keys?.map(
       (set) => set.ratchet_identity_public,
     );
 
-    expect(publics?.[0]).toBe("lost-published");
-    expect(publics).toHaveLength(32);
+    expect(publics).toEqual(["lost-published", "older", ...prior]);
+  });
+
+  it("makes room for a recovered identity when the prior key list is full", async () => {
+    const prior = Array.from({ length: 32 }, (_, i) => `full-${i}`);
+
+    memory_vault = {
+      ...vault_with("current", []),
+      ratchet_previous_keys: prior.map((public_key) => ({
+        ...key_set(public_key),
+        ratchet_pq_identity_key: "x".repeat(20 * 1024),
+      })),
+    };
+
+    const recovered = await recover_ratchet_keys_from_history();
+    const publics = recovered?.ratchet_previous_keys?.map(
+      (set) => set.ratchet_identity_public,
+    );
+
+    expect(publics).toEqual(["lost-published", "older", ...prior.slice(0, 30)]);
+    expect(update_vault).toHaveBeenCalledTimes(1);
   });
 
   it("writes nothing when history holds no unknown identity", async () => {
