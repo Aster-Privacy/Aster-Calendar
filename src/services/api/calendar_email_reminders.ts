@@ -31,7 +31,7 @@ import {
   classify_recipients,
   is_internal_recipient,
 } from "@/services/recipient_classification";
-import { encrypt_with_private_bcc } from "@/services/send_private_bcc";
+import { seal_body_for_self } from "@/services/send_queue_body_encryption";
 import { build_subject_bundle } from "@/utils/email_crypto";
 
 const SCHEDULED_KEY_CONTEXT = "astermail-scheduled-v1";
@@ -140,18 +140,10 @@ export async function schedule_email_reminder(
 
   await classify_recipients([address]);
 
-  const sealed = await encrypt_with_private_bcc(
+  const internal_encrypted_body = await seal_body_for_self(
     build_subject_bundle(message.subject, message.body),
-    { to: [address], cc: [], bcc: [] },
     address,
   );
-  const internal_encrypted_body = sealed.is_encrypted
-    ? sealed.encrypted_body
-    : sealed.internal_encrypted_body;
-
-  if (!internal_encrypted_body) {
-    return null;
-  }
 
   const response = await api_client.post<CreateScheduledApiResponse>(
     "/mail/v1/scheduled",
