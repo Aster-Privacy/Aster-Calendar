@@ -633,7 +633,7 @@ export function CalendarSearchBar({
     ? {
         left: rect.left,
         position: "fixed" as const,
-        top: rect.bottom - 1,
+        top: rect.bottom + 6,
         width: rect.width,
         zIndex: 60,
       }
@@ -647,11 +647,7 @@ export function CalendarSearchBar({
         data-onboarding="search-bar"
       >
         <div
-          className={`flex items-center transition-colors gap-2 h-10 ps-4 pe-1.5 aster_search_field ${
-            is_panel_open
-              ? "aster_search_open shadow-lg rounded-t-[22px]"
-              : "rounded-full"
-          }`}
+          className="flex items-center transition-colors gap-2 h-10 ps-4 pe-1.5 aster_search_field rounded-full"
         >
           <MagnifyingGlassIcon className="text-[var(--text-secondary)] flex-shrink-0 w-5 h-5" />
           <input
@@ -720,7 +716,7 @@ export function CalendarSearchBar({
             ref={dropdown_ref}
             animate={{ opacity: 1 }}
             aria-label={t("calendar.search_events")}
-            className="overflow-hidden aster_search_open aster_search_open_panel search_panel_top rounded-b-[22px]"
+            className="aster_floating overflow-hidden rounded-[var(--aster-radius-floating)]"
             data-calendar-search-panel=""
             data-calendar-surface=""
             initial={reduce_motion ? false : { opacity: 0 }}

@@ -61,7 +61,7 @@ const TRIGGER_CLASS =
   "calendar_select_trigger h-9 min-w-0 shrink-0 cursor-pointer !rounded-[var(--aster-radius-field,10px)] !border-transparent !bg-[var(--aster-field-bg)] ps-3 pe-2 text-[14px] font-normal text-txt-primary hover:!bg-[var(--aster-field-hover)] data-[state=open]:!bg-[var(--aster-field-hover)] data-[placeholder]:text-txt-muted disabled:cursor-default disabled:opacity-70";
 
 const CONTENT_CLASS =
-  "calendar_select_content aster_floating aster_floating_anim !rounded-[var(--aster-radius-floating,16px)] !border-transparent p-[var(--aster-floating-pad,6px)] [&_[data-radix-select-viewport]]:!min-w-[calc(var(--radix-select-trigger-width)_-_12px)]";
+  "calendar_select_content aster_floating aster_floating_anim !rounded-[var(--aster-radius-floating,16px)] !border-transparent p-[var(--aster-floating-pad,6px)] [&_[data-radix-select-viewport]]:!p-0 [&_[data-radix-select-viewport]]:!min-w-[calc(var(--radix-select-trigger-width)_-_12px)]";
 
 const ITEM_CLASS =
   "calendar_select_item min-h-[34px] cursor-pointer !rounded-[var(--aster-radius-item,8px)] py-1.5 ps-2.5 pe-8 text-[14px] transition-colors duration-150 data-[highlighted]:bg-[var(--aster-hover)] data-[state=checked]:bg-[var(--aster-selected)]";

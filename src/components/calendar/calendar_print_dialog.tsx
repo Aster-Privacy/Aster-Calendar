@@ -373,7 +373,7 @@ export function CalendarPrintDialog({
       }}
     >
       <AlertDialogContent
-        className="calendar_form_radius bottom-0 left-0 right-0 top-0 m-auto flex h-fit max-h-[calc(100dvh-24px)] translate-x-0 translate-y-0 ![will-change:auto] w-[calc(100vw-24px)] max-w-[760px] flex-col gap-0 overflow-hidden rounded-[var(--aster-radius-floating,16px)] p-0"
+        className="bottom-0 left-0 right-0 top-0 m-auto flex h-fit max-h-[calc(100dvh-24px)] translate-x-0 translate-y-0 ![will-change:auto] w-[calc(100vw-24px)] max-w-[760px] flex-col gap-0 overflow-hidden rounded-[var(--aster-radius-floating,16px)] p-0"
         data-calendar-surface=""
         data-testid="calendar-print-dialog"
         on_overlay_click={on_cancel}

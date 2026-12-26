@@ -6,6 +6,7 @@
 @import "./account_chrome.css";
 @import "./spinner.css";
 @import "./settings.css";
+@import "./ui_tokens.css";
 @source "../../node_modules/@aster/ui/dist/index.js";
 
 @custom-variant hover {
@@ -6526,10 +6527,6 @@ html[data-input-modality="keyboard"]
   border-top: 1px solid var(--aster-floating-divider);
 }
 
-.aster_search_open_panel.search_panel_top {
-  border-top: 1px solid var(--aster-floating-divider);
-}
-
 .search_field_input {
   height: 40px;
   padding: 0;
@@ -6714,17 +6711,6 @@ html:root .aster_pill_filled:disabled {
   > svg:first-child {
   width: 20px;
   height: 20px;
-  padding: 0 6px;
-  border-radius: 6px;
-  background-color: var(--aster-hover);
-  box-shadow:
-    inset 0 -1px 0 var(--aster-floating-divider),
-    0 0 0 1px var(--aster-floating-divider);
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
 }
 
 .search_operator_row {
@@ -7121,11 +7107,6 @@ button[data-event-id][data-state="open"] {
   .calendar_option_card:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
-}
-
-.calendar_form_radius {
-  --aster-radius-control: var(--aster-radius-panel, 12px);
-  --aster-radius-field: var(--aster-radius-panel, 12px);
 }
 
 :is(.calendar_surface, [data-calendar-surface]) .aster_btn_primary {
@@ -7918,7 +7899,7 @@ svg[data-slot="icon"][stroke-width="1.5"]:is(.h-4, .w-4, .h-3\.5, .w-3\.5) {
 .color_row_swatch[data-selected="true"]::after {
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: -4px;
   border: 2px solid var(--swatch-color, var(--text-secondary));
   border-radius: 50%;
   pointer-events: none;
@@ -7979,7 +7960,7 @@ html[data-input-modality="keyboard"] .color_row_swatch:focus-visible {
 html[data-input-modality="keyboard"]
   .color_row_swatch[data-selected="true"]:focus-visible {
   outline: 2px solid var(--text-primary);
-  outline-offset: 4px;
+  outline-offset: 6px;
 }
 .storage_addon_featured.billing_upgrade_banner {
   background:

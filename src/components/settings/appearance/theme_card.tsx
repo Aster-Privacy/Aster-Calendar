@@ -96,7 +96,7 @@ export function ThemeCard({
       onClick={on_select}
     >
       <div
-        className={`${scope_class} relative w-full aspect-[4/3] rounded-lg mb-3 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[var(--accent-color)]`}
+        className={`${scope_class} theme_card_preview relative w-full aspect-[4/3] rounded-lg mb-3 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[var(--accent-color)]`}
       >
         <div
           className="w-full h-full rounded-lg overflow-hidden"
