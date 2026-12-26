@@ -69,6 +69,16 @@ vi.mock("@/services/api/keys", async (importOriginal) => {
   };
 });
 
+vi.mock("@/services/crypto/ratchet_identity_pin", async (importOriginal) => {
+  const actual = await importOriginal<Record<string, unknown>>();
+
+  return {
+    ...actual,
+    lookup_owner_key_pin: vi.fn(async () => null),
+    lookup_identity_pin_record: vi.fn(async () => null),
+  };
+});
+
 vi.mock("@/services/account_manager", () => ({
   get_current_account: vi.fn(async () => ({
     user: { id: "user-1", username: "sender", email: "sender@astermail.org" },
