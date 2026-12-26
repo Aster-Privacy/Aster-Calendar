@@ -23,6 +23,21 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   fetch: vi.fn(),
   refresh_token: "user-1.refresh-1",
+  wrap_key: null as CryptoKey | null,
+}));
+
+vi.mock("@/services/crypto/device_key_store", () => ({
+  get_device_wrap_key: async () => {
+    mocks.wrap_key ??= await crypto.subtle.generateKey(
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"],
+    );
+
+    return mocks.wrap_key;
+  },
+  clear_device_wrap_key_cache: () => undefined,
+  delete_device_wrap_key: async () => undefined,
 }));
 
 vi.mock("@/services/routing/routing_provider", () => ({
@@ -36,16 +51,6 @@ vi.mock("@/services/account_manager", () => ({
   }),
   get_all_accounts: async () => [],
 }));
-vi.mock("@/services/crypto/secure_storage", () => {
-  let stored: unknown = null;
-
-  return {
-    device_retrieve_strict: async () => stored,
-    device_store: async (_: string, value: unknown) => {
-      stored = value;
-    },
-  };
-});
 vi.mock("@/services/api/client/token_subject", () => ({
   token_subject: (token: string) => token.split(".")[0],
 }));

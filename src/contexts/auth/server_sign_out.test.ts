@@ -664,7 +664,7 @@ describe("holding a sign-out in a fresh page", () => {
     });
     await page.finish_server_sign_outs();
 
-    expect(stored_during_requests).toEqual([null, null, null, null]);
+    expect(stored_during_requests).toEqual([null, null]);
     expect(await page.read_server_sign_outs()).toEqual([]);
     expect(localStorage.getItem(SERVER_SIGN_OUT_KEY)).toBeNull();
   });
