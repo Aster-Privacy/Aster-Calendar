@@ -75,7 +75,9 @@ import {
   get_identity_change,
   get_identity_pin_record,
   get_pinned_identity_fingerprint,
+  has_unopenable_saved_key,
   lookup_identity_pin_record,
+  lookup_owner_key_pin,
   reset_identity_pin,
 } from "@/services/crypto/ratchet_identity_pin";
 import {
@@ -285,6 +287,35 @@ describe("saved contact key that cannot be opened", () => {
 
     expect(await check_and_pin_identity("alice", KEY_B)).toBe("ok");
     expect(await check_and_pin_identity("alice", KEY_A)).toBe("drift");
+  });
+
+  it("is cleared when the user accepts a contact without that key", async () => {
+    const owner_name = await pin_name("ratchet_owner_key_pin_", "alice");
+
+    h.store.set(owner_name, null);
+    await trust_recipient_keys("alice", null, null);
+
+    expect(h.store.has(name)).toBe(false);
+    expect(h.store.has(owner_name)).toBe(false);
+  });
+
+  it("is reported only once the account keys are loaded and unlocked", async () => {
+    expect(await has_unopenable_saved_key(" Alice ")).toBe(true);
+    expect(await has_unopenable_saved_key("bob")).toBe(false);
+
+    mark_account_key_load_started();
+    expect(await has_unopenable_saved_key("alice")).toBe(false);
+
+    mark_account_key_load_settled(true);
+    h.key = null;
+    expect(await has_unopenable_saved_key("alice")).toBe(false);
+  });
+
+  it("blocks sending but not receiving when it is the owner key", async () => {
+    h.store.set(await pin_name("ratchet_owner_key_pin_", "alice"), null);
+
+    expect(await lookup_owner_key_pin("alice", true)).toBe("unreadable");
+    expect(await lookup_owner_key_pin("alice")).toBeNull();
   });
 
   it("is kept while the account keys are still loading", async () => {

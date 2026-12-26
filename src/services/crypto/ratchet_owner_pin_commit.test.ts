@@ -94,6 +94,7 @@ vi.mock("@/services/api/client", () => ({
 import {
   generate_ratchet_keys,
   encrypt_for_ratchet_recipient,
+  recipient_post_quantum_status,
 } from "@/services/crypto/ratchet_manager";
 import {
   check_and_pin_identity,
@@ -284,6 +285,15 @@ describe("owner key pin when starting a session", () => {
       await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
         RecipientKeyUntrustedError,
       );
+    });
+
+    it("reports an untrusted key when the saved key differs from the session", async () => {
+      await save_another_contact_key();
+      h.bundle_verification.verdict = "tampered";
+
+      expect(
+        await recipient_post_quantum_status(SENDER, RECIPIENT, "recipient"),
+      ).toBe("untrusted");
     });
 
     it("refuses to reuse the session when the saved key cannot be opened", async () => {

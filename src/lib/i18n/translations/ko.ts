@@ -39,6 +39,9 @@ export const ko = {
     key_trust_change_message:
       "마지막 조회 이후 {{recipients}}의 암호화 키가 바뀌었습니다. 보내기 전에 다른 경로로 수신자와 새 지문을 확인하세요.",
     key_trust_change_detail: "{{email}}: 이전 {{prior}}, 현재 {{current}}.",
+    key_trust_unreadable_message:
+      "이 기기에서 {{recipients}}의 저장된 암호화 키를 읽을 수 없습니다. 보내기 전에 다른 경로로 수신자와 현재 지문을 확인하세요.",
+    key_trust_unreadable_detail: "{{email}}: 현재 {{current}}.",
     key_trust_unconfirmed_title: "암호화 키가 확인되지 않음",
     key_trust_unconfirmed_message:
       "이 기기에서 {{recipients}}의 암호화 키를 아직 확인하지 않았습니다. 계속하기 전에 다른 방법으로 상대방과 지문을 비교하세요.",
@@ -8654,6 +8657,8 @@ export const ko = {
     recipient_identity_untrusted:
       "{{email}}의 암호화 키가 변경되었으며 새 키를 확인할 수 없습니다. 이 주소로 보내려면 다른 방법으로 상대방에게 변경 사항을 확인한 다음 새 키 신뢰를 선택하세요.",
     trust_new_key: "새 키 신뢰",
+    trust_new_key_failed:
+      "암호화 키가 변경되었거나 확인할 수 없어 신뢰하지 않았습니다. 현재 키를 검토하려면 다시 시도하세요.",
     encrypted_message_unavailable:
       "이 메시지를 복호화할 수 없었습니다. 발신자가 오래된 키를 사용했을 수 있습니다.",
     pgp_password_protected_title: "비밀번호로 보호된 메일",
@@ -10255,6 +10260,8 @@ export const ko = {
       "메시지 암호가 너무 약해 메시지를 보내지 않았습니다. 12자 이상을 사용하고 숫자, 기호 또는 대문자와 소문자를 모두 포함하세요.",
     recipient_key_untrusted:
       "수신자의 암호화 키가 변경되어 메시지를 보내지 않았습니다. 보내려면 다른 방법으로 상대방에게 변경 사항을 확인한 다음 새 키 신뢰를 선택하세요.",
+    recipient_key_unreadable:
+      "이 기기에서 수신자의 저장된 암호화 키를 읽을 수 없어 메시지를 보내지 않았습니다. 보내려면 다른 방법으로 상대방에게 키를 확인한 다음 새 키 신뢰를 선택하세요.",
     key_trust_check_failed:
       "수신자의 암호화 키를 확인할 수 없어 메시지를 보내지 않았습니다. 연결을 확인하고 다시 시도하세요.",
     encryption_setting_load_failed:

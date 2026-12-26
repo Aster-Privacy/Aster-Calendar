@@ -138,6 +138,15 @@ async function get_pin_storage_key(): Promise<CryptoKey> {
   return crypto_key;
 }
 
+async function load_openable_pin<T>(
+  prefix: string,
+  storage_key: CryptoKey,
+  uid: string | null,
+  pin_id: string,
+): Promise<T | null> {
+  return scoped_get<T>(prefix, uid, pin_id, storage_key);
+}
+
 async function load_saved_pin<T>(
   prefix: string,
   storage_key: CryptoKey,
@@ -471,17 +480,17 @@ export async function get_pinned_owner_key_fingerprint(
 
 export async function lookup_owner_key_pin(
   pin_id: string,
+  refuse_unopenable: boolean = false,
 ): Promise<string | null | "unreadable"> {
   if (!pin_id) return null;
 
   try {
-    const storage_key = await get_pin_storage_key();
-    const uid = await current_account_uid();
-    const existing = await scoped_get<StoredOwnerKeyPin>(
+    const load = refuse_unopenable ? load_saved_pin : load_openable_pin;
+    const existing = await load<StoredOwnerKeyPin>(
       OWNER_KEY_PIN_PREFIX,
-      uid,
+      await get_pin_storage_key(),
+      await current_account_uid(),
       pin_id,
-      storage_key,
     );
 
     return existing?.fingerprint ?? null;
@@ -490,15 +499,40 @@ export async function lookup_owner_key_pin(
   }
 }
 
+export async function has_unopenable_saved_key(
+  recipient: string,
+): Promise<boolean> {
+  const pin_id = recipient.trim().toLowerCase();
+
+  if (!pin_id || !account_keys_fully_loaded()) return false;
+
+  try {
+    const storage_key = await get_pin_storage_key();
+    const uid = await current_account_uid();
+
+    await load_pin(storage_key, uid, pin_id);
+    await load_saved_pin<StoredOwnerKeyPin>(
+      OWNER_KEY_PIN_PREFIX,
+      storage_key,
+      uid,
+      pin_id,
+    );
+
+    return false;
+  } catch (caught) {
+    return caught instanceof KeyPinUnavailableError;
+  }
+}
+
 export async function has_hosted_owner_key(pin_id: string): Promise<boolean> {
   try {
     const storage_key = await get_pin_storage_key();
     const uid = await current_account_uid();
-    const existing = await scoped_get<StoredOwnerKeyPin>(
+    const existing = await load_saved_pin<StoredOwnerKeyPin>(
       OWNER_KEY_PIN_PREFIX,
+      storage_key,
       uid,
       pin_id,
-      storage_key,
     );
 
     return existing?.hosted === true;
@@ -560,6 +594,8 @@ export async function trust_recipient_keys(
       } satisfies StoredIdentityPin,
       storage_key,
     );
+  } else if (!existing) {
+    await scoped_delete(IDENTITY_PIN_PREFIX, uid, pin_id);
   }
 
   if (armored_public_key) {
@@ -574,6 +610,8 @@ export async function trust_recipient_keys(
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );
+  } else if (!existing_owner) {
+    await scoped_delete(OWNER_KEY_PIN_PREFIX, uid, pin_id);
   }
 
   await scoped_delete(IDENTITY_CHANGE_PREFIX, uid, pin_id);

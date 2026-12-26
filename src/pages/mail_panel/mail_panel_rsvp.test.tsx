@@ -45,6 +45,8 @@ const mocks = vi.hoisted(() => ({
   show_toast: vi.fn(),
   set_own_response: vi.fn(),
   reload: vi.fn(),
+  review_contact_key: vi.fn(),
+  key_reason: undefined as string | undefined,
   events: [] as unknown[],
 }));
 
@@ -73,6 +75,21 @@ vi.mock("@/services/api/preferences", async (import_original) => ({
 vi.mock("@/services/crypto/hosted_contact_route", () => ({
   external_route_status: async () => "open",
   has_open_route: () => false,
+}));
+
+vi.mock("@/services/post_quantum_consent", () => ({
+  ensure_post_quantum_consent: async () => ({
+    proceed: !mocks.key_reason,
+    allow_non_post_quantum: false,
+    blocked_by: mocks.key_reason,
+  }),
+  find_blocked_recipients: async () => new Map(),
+  set_post_quantum_prompt_handler: () => {},
+}));
+
+vi.mock("@/components/calendar/contact_key_review", () => ({
+  review_contact_key_with_notice: (email: string) =>
+    mocks.review_contact_key(email),
 }));
 
 vi.mock("@/services/account_manager", async (import_original) => ({
@@ -325,6 +342,9 @@ beforeEach(() => {
   });
   mocks.show_toast.mockReset();
   mocks.reload.mockReset();
+  mocks.review_contact_key.mockReset();
+  mocks.review_contact_key.mockResolvedValue("trusted");
+  mocks.key_reason = undefined;
   mocks.set_own_response.mockReset();
   mocks.set_own_response.mockImplementation(
     async (event: DecryptedCalendarEvent) => event,
@@ -364,6 +384,29 @@ describe("mail panel invite replies", () => {
       "calendar.invite_card_reply_sent",
       "success",
     );
+  });
+
+  it.each([
+    "errors.recipient_key_untrusted",
+    "errors.recipient_key_unreadable",
+  ])("offers the new key for %s and sends nothing", async (reason) => {
+    mocks.key_reason = reason;
+    await respond_to("host@astermail.org");
+    await click("rsvp-send");
+
+    expect(mocks.show_toast).toHaveBeenCalledWith(reason, expect.anything());
+    expect(mocks.review_contact_key).toHaveBeenCalledTimes(1);
+    expect(mocks.review_contact_key).toHaveBeenCalledWith("host@astermail.org");
+    expect(mocks.queue_email).not.toHaveBeenCalled();
+  });
+
+  it("offers no key when the reply is held for another reason", async () => {
+    mocks.key_reason = "errors.key_trust_check_failed";
+    await respond_to("host@astermail.org");
+    await click("rsvp-send");
+
+    expect(mocks.review_contact_key).not.toHaveBeenCalled();
+    expect(mocks.queue_email).not.toHaveBeenCalled();
   });
 
   it("keeps the saved response and sends nothing when the user cancels", async () => {

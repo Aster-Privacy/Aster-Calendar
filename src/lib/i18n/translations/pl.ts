@@ -192,6 +192,9 @@ export const pl = {
     key_trust_change_message:
       "Klucz szyfrowania dla {{recipients}} zmienił się od ostatniego sprawdzenia. Przed wysłaniem potwierdź nowy odcisk klucza z odbiorcą innym kanałem.",
     key_trust_change_detail: "{{email}}: było {{prior}}, jest {{current}}.",
+    key_trust_unreadable_message:
+      "Zapisanego klucza szyfrowania dla {{recipients}} nie można odczytać na tym urządzeniu. Przed wysłaniem potwierdź bieżący odcisk klucza z odbiorcą innym kanałem.",
+    key_trust_unreadable_detail: "{{email}}: jest {{current}}.",
     key_trust_unconfirmed_title: "Klucz szyfrowania niepotwierdzony",
     key_trust_unconfirmed_message:
       "To urządzenie nie potwierdziło klucza szyfrowania dla {{recipients}}. Zanim przejdziesz dalej, porównaj odcisk klucza z tą osobą w inny sposób.",
@@ -9236,6 +9239,8 @@ export const pl = {
     recipient_identity_untrusted:
       "Klucz szyfrowania dla {{email}} zmienił się i nie można potwierdzić nowego klucza. Aby wysłać wiadomość na ten adres, potwierdź zmianę z tą osobą w inny sposób, a następnie wybierz Zaufaj nowemu kluczowi.",
     trust_new_key: "Zaufaj nowemu kluczowi",
+    trust_new_key_failed:
+      "Klucz szyfrowania zmienił się lub nie można go było sprawdzić, więc nie został uznany za zaufany. Aby przejrzeć bieżący klucz, spróbuj ponownie.",
     encrypted_message_unavailable:
       "Nie można odszyfrować tej wiadomości. Nadawca mógł użyć nieaktualnego klucza.",
     pgp_password_protected_title: "Wiadomość chroniona hasłem",
@@ -10895,6 +10900,8 @@ export const pl = {
       "Hasło wiadomości jest zbyt słabe, więc wiadomość nie została wysłana. Użyj co najmniej 12 znaków, w tym cyfry, symbolu lub wielkich i małych liter.",
     recipient_key_untrusted:
       "Klucz szyfrowania odbiorcy zmienił się, więc wiadomość nie została wysłana. Aby ją wysłać, potwierdź zmianę z tą osobą w inny sposób, a następnie wybierz Zaufaj nowemu kluczowi.",
+    recipient_key_unreadable:
+      "Zapisanego klucza szyfrowania odbiorcy nie można odczytać na tym urządzeniu, więc wiadomość nie została wysłana. Aby ją wysłać, potwierdź klucz z tą osobą w inny sposób, a następnie wybierz Zaufaj nowemu kluczowi.",
     key_trust_check_failed:
       "Nie udało się sprawdzić kluczy szyfrowania odbiorców, więc wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie.",
     encryption_setting_load_failed:

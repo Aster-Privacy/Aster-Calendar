@@ -333,7 +333,7 @@ async function classify_scoped_entry(
       return session_identity === entry.kem_identity_key ? "entry" : "account";
     }
 
-    const owner_pin = await lookup_owner_key_pin(pin_id);
+    const owner_pin = await lookup_owner_key_pin(pin_id, true);
 
     return owner_pin === null ? "entry" : "account";
   }

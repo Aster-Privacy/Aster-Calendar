@@ -41,6 +41,9 @@ export const ja = {
       "前回の取得以降に {{recipients}} の暗号化鍵が変更されました。送信する前に、別の手段で受信者と新しいフィンガープリントを確認してください。",
     key_trust_change_detail:
       "{{email}}：以前は {{prior}}、現在は {{current}}。",
+    key_trust_unreadable_message:
+      "このデバイスで {{recipients}} の保存済み暗号鍵を読み取れません。送信する前に、別の手段で受信者と現在のフィンガープリントを確認してください。",
+    key_trust_unreadable_detail: "{{email}}：現在は {{current}}。",
     key_trust_unconfirmed_title: "暗号化鍵が未確認です",
     key_trust_unconfirmed_message:
       "このデバイスでは {{recipients}} の暗号化鍵がまだ確認されていません。続ける前に、別の方法で相手とフィンガープリントを照合してください。",
@@ -8822,6 +8825,8 @@ export const ja = {
     recipient_identity_untrusted:
       "{{email}} の暗号鍵が変更され、新しい鍵を確認できません。このアドレスに送信するには、別の方法で相手に変更を確認してから、「新しい鍵を信頼」を選択してください。",
     trust_new_key: "新しい鍵を信頼",
+    trust_new_key_failed:
+      "暗号化キーが変更されたか確認できなかったため、信頼されませんでした。現在のキーを確認するには、もう一度お試しください。",
     encrypted_message_unavailable:
       "このメッセージを復号できませんでした。送信者が古い鍵を使用した可能性があります。",
     pgp_password_protected_title: "パスワードで保護されたメール",
@@ -10464,6 +10469,8 @@ export const ja = {
       "メッセージのパスワードが弱すぎるため、メッセージは送信されませんでした。12 文字以上で、数字、記号、または大文字と小文字の両方を含めてください。",
     recipient_key_untrusted:
       "受信者の暗号鍵が変更されたため、メッセージは送信されませんでした。送信するには、別の方法で相手に変更を確認してから、「新しい鍵を信頼」を選択してください。",
+    recipient_key_unreadable:
+      "このデバイスで受信者の保存済み暗号鍵を読み取れないため、メッセージは送信されませんでした。送信するには、別の方法で相手に鍵を確認してから、「新しい鍵を信頼」を選択してください。",
     key_trust_check_failed:
       "受信者の暗号鍵を確認できなかったため、メッセージは送信されませんでした。接続を確認して、もう一度お試しください。",
     encryption_setting_load_failed:

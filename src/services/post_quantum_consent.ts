@@ -18,6 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { has_unopenable_saved_key } from "./crypto/ratchet_identity_pin";
 import { check_post_quantum_status } from "./send_queue_encryption";
 
 export type PostQuantumPromptHandler = (
@@ -26,7 +27,9 @@ export type PostQuantumPromptHandler = (
 ) => Promise<boolean>;
 
 export type PostQuantumConsentBlock =
-  "errors.recipient_key_untrusted" | "errors.key_trust_check_failed";
+  | "errors.recipient_key_untrusted"
+  | "errors.recipient_key_unreadable"
+  | "errors.key_trust_check_failed";
 
 export interface PostQuantumConsent {
   proceed: boolean;
@@ -63,6 +66,11 @@ export async function find_blocked_recipients(
   const blocked_recipients = new Map<string, PostQuantumConsentBlock>();
 
   for (const recipient of recipients) {
+    if (await has_unopenable_saved_key(recipient)) {
+      blocked_recipients.set(recipient, "errors.recipient_key_unreadable");
+      continue;
+    }
+
     try {
       const coverage = await check_post_quantum_status(
         [recipient],
@@ -84,6 +92,12 @@ export async function ensure_post_quantum_consent(
   recipients: string[],
   sender_email?: string,
 ): Promise<PostQuantumConsent> {
+  for (const recipient of recipients) {
+    if (await has_unopenable_saved_key(recipient)) {
+      return blocked("errors.recipient_key_unreadable");
+    }
+  }
+
   let missing: string[];
   let downgraded: string[];
 

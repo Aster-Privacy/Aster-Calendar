@@ -142,6 +142,15 @@ export async function fetch_ratchet_identity(
   return response.data;
 }
 
+export function is_address_identity_absent(
+  username: string,
+  email: string,
+): boolean {
+  return is_recent_ratchet_miss(
+    `/crypto/v1/ratchet/identity/${encodeURIComponent(username)}${lookup_params(email, true)}`,
+  );
+}
+
 export async function fetch_prekey_bundle(
   username: string,
   email?: string,

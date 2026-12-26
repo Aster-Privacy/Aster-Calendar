@@ -28,6 +28,7 @@ import {
   type UserPreferences,
 } from "@/services/api/preferences";
 import { get_vault_from_memory } from "@/services/crypto/memory_key_store";
+import { has_unopenable_saved_key } from "@/services/crypto/ratchet_identity_pin";
 import { pinned_guest_key } from "@/services/guest_key_pins";
 import {
   ensure_post_quantum_consent,
@@ -364,7 +365,12 @@ async function withhold_unverified_guests(
           withheld.set(address, "errors.recipient_key_untrusted");
         }
       } catch {
-        withheld.set(address, "errors.key_trust_check_failed");
+        withheld.set(
+          address,
+          (await has_unopenable_saved_key(address))
+            ? "errors.recipient_key_unreadable"
+            : "errors.key_trust_check_failed",
+        );
       }
     }),
   );

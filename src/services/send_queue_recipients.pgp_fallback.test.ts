@@ -151,6 +151,16 @@ describe("assert_pgp_fallback_allowed", () => {
   });
 });
 
+describe("owner_key_pinned_before_send", () => {
+  it("refuses when the saved owner key cannot be opened", async () => {
+    h.owner_pin = "unreadable";
+
+    await expect(recipients.owner_key_pinned_before_send(PEER)).rejects.toThrow(
+      get_active_translations().errors.key_trust_check_failed,
+    );
+  });
+});
+
 describe("a send that falls back to PGP", () => {
   it("does not encrypt to a new owner key for a pinned recipient", async () => {
     h.identity_pin = PINNED;

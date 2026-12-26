@@ -918,7 +918,13 @@ export async function recipient_post_quantum_status(
       recipient_email,
     );
 
-    if (session_status !== "renewing") {
+    if (
+      session_status !== "renewing" &&
+      !(await session_contradicts_pin(
+        recipient_email.toLowerCase(),
+        bootstrap.recipient_identity_key,
+      ))
+    ) {
       return session_status === "signed" ? "supported" : "unsupported";
     }
   }
