@@ -80,7 +80,7 @@ describe("invite reply confirmation", () => {
       const source = read(path);
       const start = source.indexOf("const confirm_rsvp_reply = useCallback");
       const delivered = source.indexOf("deliver_rsvp_reply(", start);
-      const shown = source.indexOf("show_rsvp_outcome(outcome)", start);
+      const shown = source.indexOf("show_rsvp_outcome(outcome,", start);
 
       expect(start).toBeGreaterThan(0);
       expect(delivered).toBeGreaterThan(start);
