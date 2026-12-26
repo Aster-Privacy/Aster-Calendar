@@ -23,6 +23,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   clear_csrf_cache,
   get_csrf_token_from_cookie,
+  read_csrf_cookies,
   set_csrf_token,
 } from "./csrf";
 
@@ -91,5 +92,33 @@ describe("get_csrf_token_from_cookie", () => {
   it("keeps returning unparseable tokens unchanged", () => {
     set_document_cookie("csrf_token=opaque_value");
     expect(get_csrf_token_from_cookie()).toBe("opaque_value");
+  });
+});
+
+describe("read_csrf_cookies", () => {
+  beforeEach(() => {
+    clear_csrf_cache();
+    set_document_cookie("");
+  });
+
+  it("returns every csrf cookie in order and nothing else", () => {
+    set_document_cookie(
+      "theme=dark; csrf_token=session-a%3A1.sig; csrf_token_old=x; csrf_token=session-b:2.sig",
+    );
+
+    expect(read_csrf_cookies()).toEqual(["session-a:1.sig", "session-b:2.sig"]);
+  });
+
+  it("skips an empty cookie and keeps one that cannot be decoded", () => {
+    set_document_cookie("csrf_token=; csrf_token=session-a:1.%E0%A4%A");
+
+    expect(read_csrf_cookies()).toEqual(["session-a:1.%E0%A4%A"]);
+  });
+
+  it("reads the cookies even when another token is cached", () => {
+    set_csrf_token("cached:1.sig");
+    set_document_cookie("csrf_token=session-a:1.sig");
+
+    expect(read_csrf_cookies()).toEqual(["session-a:1.sig"]);
   });
 });

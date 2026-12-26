@@ -56,6 +56,27 @@ export function get_csrf_token_from_cookie(): string | null {
   return cached_csrf_token;
 }
 
+export function read_csrf_cookies(): string[] {
+  if (typeof document === "undefined") return [];
+
+  const prefix = `${CSRF_COOKIE_NAME}=`;
+
+  return document.cookie
+    .split(";")
+    .map((cookie) => cookie.trim())
+    .filter((cookie) => cookie.length > prefix.length)
+    .filter((cookie) => cookie.startsWith(prefix))
+    .map((cookie) => {
+      const value = cookie.slice(prefix.length);
+
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return value;
+      }
+    });
+}
+
 export function clear_csrf_cache(): void {
   cached_csrf_token = null;
 }

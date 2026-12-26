@@ -20,6 +20,10 @@
 //
 import { clear_all_session_passphrases } from "./session_passphrase";
 import { clear_account_memory_stores } from "./account_memory_stores";
+import {
+  read_server_sign_outs_for_wipe,
+  restore_server_sign_outs_after_wipe,
+} from "./server_sign_out";
 
 import { purge_signed_out_reminders } from "@/lib/reminder_sign_out";
 import {
@@ -114,6 +118,8 @@ export async function purge_all_local_data(
       SERVER_SIGN_OUT_TIMEOUT_MS,
     );
   }
+
+  const unfinished_sign_outs = await read_server_sign_outs_for_wipe();
 
   try {
     await storage_logout_all();
@@ -212,6 +218,8 @@ export async function purge_all_local_data(
   } catch (e) {
     errors.push(e instanceof Error ? e : new Error(String(e)));
   }
+
+  await restore_server_sign_outs_after_wipe(unfinished_sign_outs);
 
   if (errors.length > 0 && import.meta.env.DEV) {
     errors.forEach((err) => console.error("purge_all_local_data:", err));

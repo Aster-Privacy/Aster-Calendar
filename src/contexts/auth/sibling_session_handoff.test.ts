@@ -23,6 +23,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const mocks = vi.hoisted(() => ({
   cached_user: null as { user_id: string } | null,
   csrf: "token" as string | null,
+  cookies: [] as string[],
   lock: null as { enabled: boolean } | null,
   request: vi.fn(async () => null),
   request_auto: vi.fn(async () => null),
@@ -36,6 +37,7 @@ vi.mock("@/services/api/client", () => ({
 }));
 vi.mock("@/services/api/csrf", () => ({
   get_csrf_token_from_cookie: () => mocks.csrf,
+  read_csrf_cookies: () => mocks.cookies,
 }));
 vi.mock("@/services/api/auth", () => ({
   verify_auth_status: vi.fn(async () => true),
@@ -60,6 +62,12 @@ import {
   resume_sibling_auto_sign_in,
   take_pending_handoff_grant,
 } from "./sibling_session_handoff";
+
+import {
+  clear_sign_out_marks,
+  save_sign_out_marks,
+  session_mark,
+} from "./sign_out_marker";
 
 import {
   HANDOFF_GRANT_KEY_PREFIX,
@@ -89,6 +97,7 @@ beforeEach(() => {
   mocks.cached_user = { user_id: USER_ID };
   mocks.lock = null;
   mocks.csrf = "token";
+  mocks.cookies = [];
   mocks.request.mockClear();
   mocks.request_auto.mockClear();
   window.localStorage.clear();
@@ -221,6 +230,54 @@ describe("automatic sign-in from the other app", () => {
 
     await obtain_sibling_session("/sign-in", undefined, true);
     expect(mocks.request_auto).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not sign in again while a sign-out is unfinished", async () => {
+    save_sign_out_marks([session_mark("session-old")]);
+
+    expect(await obtain_sibling_session("/sign-in", undefined, true)).toBeNull();
+    expect(mocks.request_auto).not.toHaveBeenCalled();
+
+    clear_sign_out_marks();
+
+    await obtain_sibling_session("/sign-in", undefined, true);
+    expect(mocks.request_auto).toHaveBeenCalledTimes(1);
+  });
+
+  describe("when a sign-out stays unfinished", () => {
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const start = Date.now();
+
+    async function asks_after(days: number): Promise<boolean> {
+      const clock = vi.spyOn(Date, "now").mockReturnValue(start);
+
+      save_sign_out_marks([session_mark("session-old")]);
+      clock.mockReturnValue(start + days * DAY_MS);
+      await obtain_sibling_session("/sign-in", undefined, true);
+
+      return mocks.request_auto.mock.calls.length > 0;
+    }
+
+    it("allows another session again after 30 days", async () => {
+      mocks.csrf = "session-new:3000.sig";
+      mocks.cookies = ["session-new:3000.sig"];
+
+      expect(await asks_after(29)).toBe(false);
+      expect(await asks_after(31)).toBe(true);
+    });
+
+    it.each([
+      ["the active cookie", "session-old:2000.sig", []],
+      ["a second cookie", "session-new:3000.sig", ["session-old:2000.sig"]],
+      ["an unreadable cookie", "unreadable", []],
+    ])("never brings back the session in %s", async (_, active, cookies) => {
+      mocks.csrf = active;
+      mocks.cookies = cookies;
+
+      expect(await asks_after(31)).toBe(false);
+      expect(await asks_after(400)).toBe(false);
+      expect(await asks_after(-1)).toBe(false);
+    });
   });
 
   it("tries once per tab in a short window so a failed attempt cannot loop", async () => {

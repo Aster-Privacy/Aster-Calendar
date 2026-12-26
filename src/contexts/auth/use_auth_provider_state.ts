@@ -44,6 +44,12 @@ import {
   read_pending_sign_outs,
   run_pending_sign_out,
 } from "./pending_sign_out";
+import {
+  finish_server_sign_outs,
+  finish_sign_out_online,
+  hold_every_server_sign_out,
+  hold_server_sign_out,
+} from "./server_sign_out";
 import { use_auth_account_state } from "./use_auth_account_state";
 import { pause_sibling_auto_sign_in } from "./sibling_session_handoff";
 
@@ -510,6 +516,10 @@ export function use_auth_provider_state() {
         safe_log_error(e);
       }
 
+      const held_sign_out = await hold_server_sign_out(
+        current_id ?? state.user?.id,
+      );
+
       const release_remote_session = async (): Promise<void> => {
         if (other && current_id) {
           await with_timeout(
@@ -550,7 +560,13 @@ export function use_auth_provider_state() {
           );
         }
 
-        await with_timeout(api_client.post("/core/v1/auth/logout", {}), 3000);
+        await with_timeout(
+          finish_sign_out_online(
+            held_sign_out,
+            api_client.post("/core/v1/auth/logout", {}),
+          ),
+          3000,
+        );
       };
 
       await with_timeout(release_remote_session(), SIGN_OUT_NETWORK_BUDGET_MS);
@@ -642,6 +658,10 @@ export function use_auth_provider_state() {
         safe_log_error(e);
       }
 
+      const held_sign_out = await hold_every_server_sign_out(
+        state.current_account_id ?? state.user?.id,
+      );
+
       const release_remote_sessions = async (): Promise<void> => {
         await with_timeout(clear_device_session(), 2000).catch((caught) =>
           ignore_error(
@@ -659,7 +679,13 @@ export function use_auth_provider_state() {
           );
         }
 
-        await with_timeout(api_client.post("/core/v1/auth/logout-all", {}), 3000);
+        await with_timeout(
+          finish_sign_out_online(
+            held_sign_out,
+            api_client.post("/core/v1/auth/logout-all", {}),
+          ),
+          3000,
+        );
       };
 
       await with_timeout(
@@ -676,6 +702,7 @@ export function use_auth_provider_state() {
       );
 
       await with_timeout(clear_local_auth_data(), SIGN_OUT_WIPE_BUDGET_MS);
+      void finish_server_sign_outs();
     } catch (e) {
       safe_log_error(e);
     } finally {
