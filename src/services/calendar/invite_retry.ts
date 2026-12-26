@@ -21,6 +21,8 @@
 import type { InviteSendResult, UnsentGuest } from "./invite_mail";
 import type { CalendarAttendee } from "@/types/calendar";
 
+import { is_contact_key_reason } from "@/services/contact_key_reason";
+
 export interface InvitePrompt {
   guests: CalendarAttendee[];
   unsent?: UnsentGuest[];
@@ -30,7 +32,22 @@ export function remaining_invite_prompt<T extends InvitePrompt>(
   prompt: T,
   result: InviteSendResult,
 ): T | null {
-  if (result.blocked_by) return prompt;
+  const { blocked_by } = result;
+
+  if (is_contact_key_reason(blocked_by)) {
+    return {
+      ...prompt,
+      unsent: prompt.guests.map((guest) => ({
+        guest,
+        send_id:
+          prompt.unsent?.find((entry) => entry.guest.email === guest.email)
+            ?.send_id ?? crypto.randomUUID(),
+        reason: blocked_by,
+      })),
+    };
+  }
+
+  if (blocked_by) return prompt;
   if (!result.unsent?.length) return null;
 
   return {

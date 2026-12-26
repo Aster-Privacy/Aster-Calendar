@@ -20,8 +20,10 @@
 //
 import type { UnsentGuest } from "@/services/calendar/invite_mail";
 
+import { useState } from "react";
 import { Button } from "@aster/ui";
 
+import { UnsentGuestRow } from "@/components/calendar/unsent_guest_row";
 import {
   Modal,
   ModalBody,
@@ -53,6 +55,8 @@ export function InviteSendDialog({
   on_skip,
 }: InviteSendDialogProps) {
   const { t } = use_i18n();
+  const [is_reviewing_key, set_is_reviewing_key] = useState(false);
+  const is_busy = is_sending || is_reviewing_key;
   const title =
     kind === "cancel"
       ? t("calendar.invite_cancel_title")
@@ -67,15 +71,15 @@ export function InviteSendDialog({
     unsent.length > 0 ? t("calendar.invite_unsent_guests") : first_message;
 
   const handle_close = () => {
-    if (!is_sending) {
+    if (!is_busy) {
       on_skip();
     }
   };
 
   return (
     <Modal
-      close_on_escape={!is_sending}
-      close_on_overlay={!is_sending}
+      close_on_escape={!is_busy}
+      close_on_overlay={!is_busy}
       is_open={is_open}
       show_close_button={false}
       size="sm"
@@ -88,22 +92,20 @@ export function InviteSendDialog({
         <p className="text-sm leading-5 text-txt-muted">{message}</p>
         {unsent.length > 0 && (
           <ul className="mt-3 max-h-[50vh] space-y-2 overflow-y-auto">
-            {unsent.map(({ guest, send_id, reason }) => (
-              <li key={send_id} className="text-sm leading-5">
-                <span className="block break-all text-txt-primary">
-                  {guest.email}
-                </span>
-                {reason && (
-                  <span className="block text-txt-muted">{t(reason)}</span>
-                )}
-              </li>
+            {unsent.map((entry) => (
+              <UnsentGuestRow
+                key={entry.send_id}
+                entry={entry}
+                is_busy={is_busy}
+                on_review_change={set_is_reviewing_key}
+              />
             ))}
           </ul>
         )}
       </ModalBody>
       <ModalFooter className="flex items-center justify-end gap-2">
         <Button
-          disabled={is_sending}
+          disabled={is_busy}
           size="md"
           type="button"
           variant="ghost"
@@ -112,7 +114,7 @@ export function InviteSendDialog({
           {t("calendar.invite_skip_action")}
         </Button>
         <Button
-          disabled={is_sending}
+          disabled={is_busy}
           size="md"
           type="button"
           variant="depth"

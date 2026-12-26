@@ -63,4 +63,29 @@ describe("remaining_invite_prompt", () => {
       }),
     ).toBe(prompt);
   });
+
+  it("lists every guest with the reason when a key has to be reviewed", () => {
+    const unsent = [{ guest: two, send_id: "send-two" }];
+
+    expect(
+      remaining_invite_prompt(
+        { ...prompt, unsent },
+        { sent: 0, failed: 0, blocked_by: "errors.recipient_key_untrusted" },
+      ),
+    ).toEqual({
+      ...prompt,
+      unsent: [
+        {
+          guest: one,
+          send_id: expect.any(String),
+          reason: "errors.recipient_key_untrusted",
+        },
+        {
+          guest: two,
+          send_id: "send-two",
+          reason: "errors.recipient_key_untrusted",
+        },
+      ],
+    });
+  });
 });

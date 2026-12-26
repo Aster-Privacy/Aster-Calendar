@@ -102,9 +102,19 @@ export type IdentityPinPresence = "absent" | "present" | "unreadable";
 export async function owner_key_pinned_before_send(
   recipient: string,
 ): Promise<boolean> {
-  const found = await lookup_owner_key_pin(recipient.trim().toLowerCase());
+  const found = await lookup_owner_key_pin(
+    recipient.trim().toLowerCase(),
+    true,
+  );
 
-  return found !== null && found !== "unreadable";
+  if (found === "unreadable") {
+    throw create_error(
+      "encryption_failed",
+      get_active_translations().errors.key_trust_check_failed,
+    );
+  }
+
+  return found !== null;
 }
 
 export async function identity_pin_before_send(

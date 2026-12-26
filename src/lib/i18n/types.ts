@@ -1289,6 +1289,7 @@ export interface CalendarTranslations {
   invite_reply_not_sent_toast: string;
   invite_card_reply_sent: string;
   invite_card_reply_send_failed: string;
+  invite_reply_respond_again: string;
   invite_card_guests: string;
   invite_card_you: string;
   invite_card_loading: string;
@@ -1869,6 +1870,11 @@ export interface CommonTranslations {
   key_trust_change_title: string;
   key_trust_change_message: string;
   key_trust_change_detail: string;
+  key_trust_unreadable_message: string;
+  key_trust_unreadable_detail: string;
+  key_trust_absent_title: string;
+  key_trust_absent_message: string;
+  key_trust_partial_detail: string;
   key_trust_unconfirmed_title: string;
   key_trust_unconfirmed_message: string;
   key_trust_unconfirmed_confirm: string;
@@ -8919,6 +8925,7 @@ export interface MailTranslations {
   message_password_requirements: string;
   recipient_identity_untrusted: string;
   trust_new_key: string;
+  trust_new_key_failed: string;
   encrypted_message_unavailable: string;
   pgp_password_protected_title: string;
   pgp_password_protected_description: string;
@@ -10273,6 +10280,7 @@ export interface ErrorTranslations {
   cannot_send_no_recovery_key: string;
   message_password_too_weak: string;
   recipient_key_untrusted: string;
+  recipient_key_unreadable: string;
   key_trust_check_failed: string;
   encryption_setting_load_failed: string;
   recipient_classification_unavailable: string;

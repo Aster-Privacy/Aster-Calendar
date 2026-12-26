@@ -1,0 +1,412 @@
+//
+// Aster Communications Inc.
+//
+// Copyright (c) 2026 Aster Communications Inc.
+//
+// This file is part of this project.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the AGPLv3 as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// AGPLv3 for more details.
+//
+// You should have received a copy of the AGPLv3
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import * as openpgp from "openpgp";
+
+interface PublishedIdentity {
+  kem_identity_key: string;
+  signed_prekey: string;
+  signed_prekey_signature: string;
+  pq_kem_public_key: string | null;
+}
+
+const h = vi.hoisted(() => ({
+  store: new Map<string, unknown>(),
+  key: null as Uint8Array | null,
+  identity: null as PublishedIdentity | null,
+  identity_absent: false,
+  owner_key: null as string | null,
+  owner_failure: null as { code: string; status?: number } | null,
+  lookups_cleared: 0,
+  account_id: "acct-1",
+}));
+
+vi.mock("@/services/crypto/memory_key_store", () => ({
+  get_derived_encryption_key: () => (h.key ? new Uint8Array(h.key) : null),
+}));
+
+vi.mock("@/services/crypto/encrypted_storage", async () => ({
+  ...(
+    await import("@/tests/fixtures/storage_name_support")
+  ).storage_name_support(h.store),
+  encrypted_get: async (key: string) =>
+    h.store.has(key) ? JSON.parse(JSON.stringify(h.store.get(key))) : null,
+  encrypted_set: async (key: string, value: unknown) => {
+    h.store.set(key, JSON.parse(JSON.stringify(value)));
+  },
+  encrypted_delete: async (key: string) => {
+    h.store.delete(key);
+  },
+}));
+
+vi.mock("@/services/account_manager", () => ({
+  get_current_account_id: async () => h.account_id,
+}));
+
+vi.mock("@/services/crypto/address_identity_directory", () => ({
+  resolve_recipient_bundle: async () =>
+    h.identity && { entry: h.identity, scoped: false, trust: "account" },
+  resolve_recipient_identity: async () => null,
+}));
+
+vi.mock("@/services/crypto/ratchet_prekey_bundle", () => ({
+  is_address_identity_absent: () => h.identity_absent,
+  clear_ratchet_lookup_misses: () => {
+    h.lookups_cleared += 1;
+  },
+}));
+
+vi.mock("@/services/api/keys", () => ({
+  get_recipient_public_key: async () =>
+    h.owner_key
+      ? { data: { public_key: h.owner_key } }
+      : {
+          error: "lookup failed",
+          ...(h.owner_failure ?? { code: "NOT_FOUND", status: 404 }),
+        },
+}));
+
+vi.mock("@/services/send_queue_recipients", () => ({
+  resolve_username_for_key_lookup: async (email: string) => email.split("@")[0],
+}));
+
+import {
+  review_contact_key,
+  set_contact_key_prompt_handler,
+  type ContactKeyChange,
+} from "@/services/contact_key_trust";
+import {
+  check_and_pin_identity,
+  check_owner_key_pin,
+  flag_recipient_untrusted,
+  is_recipient_flagged_untrusted,
+  lookup_identity_pin_record,
+  owner_key_fingerprint,
+} from "@/services/crypto/ratchet_identity_pin";
+import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
+import {
+  IDENTITY_PIN_PREFIX,
+  OWNER_KEY_PIN_PREFIX,
+  scoped_storage_name,
+} from "@/services/crypto/storage_key_names";
+
+const CONTACT = "alice@astermail.org";
+const SAVED_KEY = btoa("identity-key-aaaaaaaaaaaaaaaaaaaaaaaa");
+const NEW_KEY = btoa("identity-key-bbbbbbbbbbbbbbbbbbbbbbbb");
+const LATER_KEY = btoa("identity-key-cccccccccccccccccccccccc");
+
+function publish_identity(kem_identity_key: string) {
+  h.identity = {
+    kem_identity_key,
+    signed_prekey: "signed-prekey",
+    signed_prekey_signature: "signature",
+    pq_kem_public_key: null,
+  };
+}
+
+async function identity_fingerprint(key: string): Promise<string> {
+  const bytes = Uint8Array.from(atob(key), (char) => char.charCodeAt(0));
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
+async function make_owner_key(): Promise<string> {
+  const { publicKey } = await openpgp.generateKey({
+    type: "ecc",
+    curve: "curve25519Legacy",
+    userIDs: [{ email: CONTACT }],
+    format: "armored",
+  });
+
+  return publicKey;
+}
+
+describe("review_contact_key", () => {
+  let saved_owner = "";
+  let new_owner = "";
+  let shown: ContactKeyChange[] = [];
+
+  beforeAll(async () => {
+    saved_owner = await make_owner_key();
+    new_owner = await make_owner_key();
+  });
+
+  function answer(trust: boolean, before_answer: () => void = () => {}) {
+    set_contact_key_prompt_handler(async (change) => {
+      shown.push(change);
+      before_answer();
+
+      return trust;
+    });
+  }
+
+  function saved_name(prefix: string): Promise<string> {
+    return scoped_storage_name(prefix, "acct-1", CONTACT);
+  }
+
+  beforeEach(async () => {
+    h.store.clear();
+    h.key = new Uint8Array(32).fill(7);
+    h.identity_absent = false;
+    h.owner_key = saved_owner;
+    h.owner_failure = null;
+    h.lookups_cleared = 0;
+    shown = [];
+    h.account_id = "acct-1";
+    mark_account_key_load_settled(true);
+    await check_and_pin_identity(CONTACT, SAVED_KEY);
+    await check_owner_key_pin(CONTACT, saved_owner);
+    await flag_recipient_untrusted(CONTACT);
+    publish_identity(NEW_KEY);
+  });
+
+  it("trusts the exact keys it showed", async () => {
+    h.owner_key = new_owner;
+    answer(true);
+
+    expect(await review_contact_key(` ${CONTACT.toUpperCase()} `)).toBe(
+      "trusted",
+    );
+    expect(shown).toEqual([
+      {
+        email: CONTACT,
+        saved_key_unreadable: false,
+        removes_saved_key: false,
+        fingerprints: [
+          {
+            prior: await owner_key_fingerprint(saved_owner),
+            current: await owner_key_fingerprint(new_owner),
+          },
+          {
+            prior: await identity_fingerprint(SAVED_KEY),
+            current: await identity_fingerprint(NEW_KEY),
+          },
+        ],
+      },
+    ]);
+    expect(await check_and_pin_identity(CONTACT, NEW_KEY)).toBe("ok");
+    expect(await check_and_pin_identity(CONTACT, SAVED_KEY)).toBe("drift");
+    expect(await check_owner_key_pin(CONTACT, new_owner)).toBe("ok");
+    expect(await is_recipient_flagged_untrusted(CONTACT)).toBe(false);
+  });
+
+  it("trusts nothing when the identity key changes before the answer", async () => {
+    answer(true, () => publish_identity(LATER_KEY));
+    const before = new Map(h.store);
+
+    expect(await review_contact_key(CONTACT)).toBe("failed");
+    expect(shown).toHaveLength(1);
+    expect(h.store).toEqual(before);
+  });
+
+  it("trusts nothing when the owner key changes before the answer", async () => {
+    answer(true, () => {
+      h.owner_key = new_owner;
+    });
+    const before = new Map(h.store);
+
+    expect(await review_contact_key(CONTACT)).toBe("failed");
+    expect(h.store).toEqual(before);
+  });
+
+  it("trusts nothing when the account changes before the answer", async () => {
+    answer(true, () => {
+      h.account_id = "acct-2";
+    });
+    const before = new Map(h.store);
+
+    expect(await review_contact_key(CONTACT)).toBe("failed");
+    expect(h.store).toEqual(before);
+  });
+
+  it("changes nothing when the user cancels", async () => {
+    answer(false);
+    const before = new Map(h.store);
+
+    expect(await review_contact_key(CONTACT)).toBe("declined");
+    expect(h.store).toEqual(before);
+  });
+
+  it("shows no prompt and changes nothing while the vault is locked", async () => {
+    answer(true);
+    h.key = null;
+    const before = new Map(h.store);
+
+    expect(await review_contact_key(CONTACT)).toBe("failed");
+    expect(shown).toEqual([]);
+    expect(h.store).toEqual(before);
+  });
+
+  it("replaces saved entries that cannot be opened", async () => {
+    h.store.set(await saved_name(IDENTITY_PIN_PREFIX), null);
+    h.store.set(await saved_name(OWNER_KEY_PIN_PREFIX), null);
+    answer(true);
+
+    expect(await review_contact_key(CONTACT)).toBe("trusted");
+    expect(shown).toEqual([
+      {
+        email: CONTACT,
+        saved_key_unreadable: true,
+        removes_saved_key: false,
+        fingerprints: [
+          { prior: null, current: await owner_key_fingerprint(saved_owner) },
+          { prior: null, current: await identity_fingerprint(NEW_KEY) },
+        ],
+      },
+    ]);
+    expect(await check_and_pin_identity(CONTACT, NEW_KEY)).toBe("ok");
+    expect(await check_owner_key_pin(CONTACT, saved_owner)).toBe("ok");
+  });
+
+  it("clears an unopenable identity entry when the contact publishes none", async () => {
+    const name = await saved_name(IDENTITY_PIN_PREFIX);
+
+    h.store.set(name, null);
+    h.identity = null;
+    h.identity_absent = true;
+    answer(true);
+
+    expect(await review_contact_key(CONTACT)).toBe("trusted");
+    expect(shown[0].fingerprints).toHaveLength(1);
+    expect(shown[0].removes_saved_key).toBe(true);
+    expect(h.store.has(name)).toBe(false);
+  });
+
+  it("keeps an unopenable owner entry unless the user accepts its removal", async () => {
+    const name = await saved_name(OWNER_KEY_PIN_PREFIX);
+
+    h.store.set(name, null);
+    h.owner_key = null;
+    answer(false);
+
+    expect(await review_contact_key(CONTACT)).toBe("declined");
+    expect(shown[0].fingerprints).toHaveLength(1);
+    expect(shown[0].removes_saved_key).toBe(true);
+    expect(h.store.has(name)).toBe(true);
+  });
+
+  describe("when the contact publishes no key", () => {
+    beforeEach(() => {
+      h.identity = null;
+      h.identity_absent = true;
+      h.owner_key = null;
+    });
+
+    async function make_saved_entries_unopenable() {
+      h.store.set(await saved_name(IDENTITY_PIN_PREFIX), null);
+      h.store.set(await saved_name(OWNER_KEY_PIN_PREFIX), null);
+    }
+
+    it("offers to remove unopenable entries and treats the next key as a first contact", async () => {
+      await make_saved_entries_unopenable();
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown).toEqual([
+        {
+          email: CONTACT,
+          saved_key_unreadable: true,
+          removes_saved_key: true,
+          fingerprints: [],
+        },
+      ]);
+      expect(h.lookups_cleared).toBe(2);
+      expect(h.store.has(await saved_name(IDENTITY_PIN_PREFIX))).toBe(false);
+      expect(h.store.has(await saved_name(OWNER_KEY_PIN_PREFIX))).toBe(false);
+      expect(await check_and_pin_identity(CONTACT, NEW_KEY)).toBe("first");
+      expect(await lookup_identity_pin_record(CONTACT)).toMatchObject({
+        address_rooted: false,
+        rotated: false,
+      });
+    });
+
+    it("removes nothing when the user cancels", async () => {
+      await make_saved_entries_unopenable();
+      answer(false);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("declined");
+      expect(h.store).toEqual(before);
+    });
+
+    it("removes nothing when a key appears before the answer", async () => {
+      await make_saved_entries_unopenable();
+      answer(true, () => publish_identity(NEW_KEY));
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(h.store).toEqual(before);
+    });
+
+    it.each([
+      ["times out", { code: "TIMEOUT" }],
+      ["returns a server error", { code: "SERVER_ERROR", status: 503 }],
+    ])("offers no removal when the owner key lookup %s", async (_, failure) => {
+      await make_saved_entries_unopenable();
+      h.owner_failure = failure;
+      answer(true);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(shown).toEqual([]);
+      expect(h.store).toEqual(before);
+    });
+
+    it("offers no removal when the identity lookup fails", async () => {
+      await make_saved_entries_unopenable();
+      h.identity_absent = false;
+      answer(true);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(shown).toEqual([]);
+      expect(h.store).toEqual(before);
+    });
+
+    it("offers no removal of entries that can be opened", async () => {
+      answer(true);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(shown).toEqual([]);
+      expect(h.store).toEqual(before);
+    });
+  });
+
+  it("shows no prompt when the key lookup fails", async () => {
+    h.identity = null;
+    answer(true);
+
+    expect(await review_contact_key(CONTACT)).toBe("failed");
+    expect(shown).toEqual([]);
+  });
+
+  it("trusts nothing without a prompt", async () => {
+    set_contact_key_prompt_handler(null);
+    const before = new Map(h.store);
+
+    expect(await review_contact_key(CONTACT)).toBe("failed");
+    expect(h.store).toEqual(before);
+  });
+});

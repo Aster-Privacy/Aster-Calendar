@@ -94,14 +94,32 @@ vi.mock("@/services/api/client", () => ({
 import {
   generate_ratchet_keys,
   encrypt_for_ratchet_recipient,
+  recipient_post_quantum_status,
 } from "@/services/crypto/ratchet_manager";
 import {
   check_and_pin_identity,
   check_owner_key_pin,
   get_pinned_owner_key_fingerprint,
+  is_recipient_flagged_untrusted,
+  lookup_identity_pin_record,
+  trust_recipient_keys,
 } from "@/services/crypto/ratchet_identity_pin";
-import { RecipientKeyUntrustedError } from "@/services/crypto/ratchet_types";
+import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
+import { encrypted_get } from "@/services/crypto/encrypted_storage";
+import {
+  base64_to_array,
+  compute_hash,
+} from "@/services/crypto/key_manager_core";
+import {
+  KeyPinUnavailableError,
+  RecipientKeyUntrustedError,
+} from "@/services/crypto/ratchet_types";
 import { clear_ratchet_verification_status } from "@/services/crypto/ratchet_verification_status";
+import {
+  IDENTITY_PIN_PREFIX,
+  OWNER_KEY_PIN_PREFIX,
+  RATCHET_STATE_PREFIX,
+} from "@/services/crypto/storage_key_names";
 
 const SENDER = "sender@astermail.org";
 const RECIPIENT = "recipient@astermail.org";
@@ -128,8 +146,8 @@ function bundle_for(keys: Keys) {
   };
 }
 
-async function send_to(recipient: Keys) {
-  const vault = make_vault((await generate_ratchet_keys())!);
+async function send_to(recipient: Keys, sender_vault?: EncryptedVault) {
+  const vault = sender_vault ?? make_vault((await generate_ratchet_keys())!);
 
   h.vault = vault;
   h.bundle = bundle_for(recipient);
@@ -141,6 +159,22 @@ async function send_to(recipient: Keys) {
     "hello",
     vault,
   );
+}
+
+function stored_name(prefix: string): string {
+  const names = [...h.store.keys()].filter((name) => name.startsWith(prefix));
+
+  expect(names).toHaveLength(1);
+
+  return names[0];
+}
+
+function delete_stored(prefix: string) {
+  h.store.delete(stored_name(prefix));
+}
+
+function damage_stored(prefix: string) {
+  h.store.set(stored_name(prefix), null);
 }
 
 describe("owner key pin when starting a session", () => {
@@ -198,5 +232,161 @@ describe("owner key pin when starting a session", () => {
     await check_and_pin_identity(RECIPIENT, first.identity_public, true);
 
     expect(await send_to(second)).not.toBeNull();
+  });
+
+  describe("saved contact key when reusing a session", () => {
+    let recipient: Keys;
+    let sender_vault: EncryptedVault;
+
+    beforeEach(async () => {
+      recipient = (await generate_ratchet_keys())!;
+      sender_vault = make_vault((await generate_ratchet_keys())!);
+
+      const first = await send_to(recipient, sender_vault);
+
+      expect(first?.header.message_number).toBe(0);
+    });
+
+    async function save_another_contact_key() {
+      const other = (await generate_ratchet_keys())!;
+
+      expect(
+        await check_and_pin_identity(RECIPIENT, other.identity_public, true),
+      ).toBe("rotated");
+    }
+
+    it("reuses the session when the saved key matches", async () => {
+      const second = await send_to(recipient, sender_vault);
+
+      expect(second?.header.message_number).toBe(1);
+    });
+
+    it("reuses the session when no key is saved", async () => {
+      delete_stored(IDENTITY_PIN_PREFIX);
+
+      const second = await send_to(recipient, sender_vault);
+
+      expect(second?.header.message_number).toBe(1);
+    });
+
+    it("starts one new session when the owner signed a key unlike the saved one", async () => {
+      await save_another_contact_key();
+
+      const second = await send_to(recipient, sender_vault);
+      const third = await send_to(recipient, sender_vault);
+
+      expect(second?.header.message_number).toBe(0);
+      expect(third?.header.message_number).toBe(1);
+    });
+
+    it("refuses to send when the saved key differs and no owner key is pinned", async () => {
+      await save_another_contact_key();
+      delete_stored(OWNER_KEY_PIN_PREFIX);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        RecipientKeyUntrustedError,
+      );
+    });
+
+    it("reports an untrusted key when the saved key differs from the session", async () => {
+      await save_another_contact_key();
+      h.bundle_verification.verdict = "tampered";
+
+      expect(
+        await recipient_post_quantum_status(SENDER, RECIPIENT, "recipient"),
+      ).toBe("untrusted");
+    });
+
+    it("refuses to reuse the session when the saved key cannot be opened", async () => {
+      damage_stored(IDENTITY_PIN_PREFIX);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        KeyPinUnavailableError,
+      );
+    });
+
+    it("refuses a new session when the saved key cannot be opened", async () => {
+      damage_stored(IDENTITY_PIN_PREFIX);
+      delete_stored(RATCHET_STATE_PREFIX);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        KeyPinUnavailableError,
+      );
+    });
+
+    it("sends again once the user accepts the contact's key", async () => {
+      damage_stored(IDENTITY_PIN_PREFIX);
+      mark_account_key_load_settled(true);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        KeyPinUnavailableError,
+      );
+
+      await trust_recipient_keys(
+        RECIPIENT,
+        recipient.identity_public,
+        h.owner_key,
+      );
+
+      expect(await send_to(recipient, sender_vault)).not.toBeNull();
+      expect(await lookup_identity_pin_record(RECIPIENT)).toMatchObject({
+        fingerprint: await compute_hash(
+          base64_to_array(recipient.identity_public),
+        ),
+      });
+    });
+
+    it("sends under the accepted key after an untrusted key was refused", async () => {
+      await save_another_contact_key();
+      delete_stored(OWNER_KEY_PIN_PREFIX);
+      mark_account_key_load_settled(true);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        RecipientKeyUntrustedError,
+      );
+      expect(await is_recipient_flagged_untrusted(RECIPIENT)).toBe(true);
+
+      await trust_recipient_keys(
+        RECIPIENT,
+        recipient.identity_public,
+        h.owner_key,
+        bundle_for(recipient),
+      );
+
+      const sent = await send_to(recipient, sender_vault);
+
+      expect(sent).not.toBeNull();
+      expect(sent?.header.message_number).toBe(1);
+      expect(await is_recipient_flagged_untrusted(RECIPIENT)).toBe(false);
+      expect(await lookup_identity_pin_record(RECIPIENT)).toMatchObject({
+        fingerprint: await compute_hash(
+          base64_to_array(recipient.identity_public),
+        ),
+      });
+    });
+
+    it("refuses to send while the saved key cannot be read", async () => {
+      const read_stored = vi.mocked(encrypted_get).getMockImplementation()!;
+
+      vi.mocked(encrypted_get).mockImplementation(async (name, storage_key) => {
+        if (name.startsWith(IDENTITY_PIN_PREFIX)) {
+          throw new Error("storage unavailable");
+        }
+
+        return read_stored(name, storage_key);
+      });
+
+      try {
+        await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+          KeyPinUnavailableError,
+        );
+      } finally {
+        vi.mocked(encrypted_get).mockImplementation(read_stored);
+      }
+
+      const second = await send_to(recipient, sender_vault);
+
+      expect(second?.header.message_number).toBe(1);
+    });
   });
 });

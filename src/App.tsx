@@ -56,6 +56,7 @@ import { SandboxNotice } from "@/components/desktop/sandbox_notice";
 import { SharedGrantPrompt } from "@/components/settings/billing/shared_grant_prompt";
 import { PostQuantumSendPrompt } from "@/components/calendar/post_quantum_send_prompt";
 import { RecipientRoutePrompt } from "@/components/calendar/recipient_route_prompt";
+import { ContactKeyPrompt } from "@/components/calendar/contact_key_prompt";
 import { ActionToast } from "@/components/toast/action_toast";
 import { SimpleToast } from "@/components/toast/simple_toast";
 import { RefreshLoadingNotice } from "@/components/common/refresh_loading_notice";
@@ -520,6 +521,7 @@ function App() {
       <SharedGrantPrompt />
       <PostQuantumSendPrompt />
       <RecipientRoutePrompt />
+      <ContactKeyPrompt />
       <ErrorBoundary fallback={null}>
         <Suspense fallback={null}>
           <UpgradeModal />
