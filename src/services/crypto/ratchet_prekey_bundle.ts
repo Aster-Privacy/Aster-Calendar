@@ -18,6 +18,11 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import {
+  is_reauth_required,
+  to_reauth_proof,
+  type ReauthProof,
+} from "../api/step_up";
 import { api_client } from "../api/client";
 
 import { array_to_base64 } from "./base64";
@@ -30,6 +35,7 @@ import {
   verify_pinned_fingerprint,
 } from "./key_manager_core";
 import { sign_ratchet_prekey_bundle } from "./key_manager_pgp";
+import { request_bundle_step_up } from "./prekey_bundle_step_up";
 import { select_published_signing_key } from "./published_signing_key";
 import {
   get_passphrase_from_memory,
@@ -289,6 +295,7 @@ function schedule_deferred_publish(): void {
 
 export async function upload_prekey_bundle_result(
   vault: EncryptedVault,
+  proof?: ReauthProof,
 ): Promise<UploadPrekeyBundleResult> {
   if (!vault.ratchet_identity_public || !vault.ratchet_signed_prekey_public) {
     return { ok: false };
@@ -333,11 +340,37 @@ export async function upload_prekey_bundle_result(
     signed_prekey_signature: signature,
     one_time_prekeys: [],
     pq_kem_public_key: vault.ratchet_pq_identity_public ?? null,
+    ...proof,
   });
+
+  const refused = is_reauth_required(response.server_code ?? response.code);
+
+  if (refused && !proof) {
+    const identity_key = vault.ratchet_identity_public;
+
+    request_bundle_step_up(identity_key, async (credentials) => {
+      const current = get_vault_from_memory();
+
+      if (current?.ratchet_identity_public !== identity_key) return false;
+
+      const { server_vault_holds_publish_keys } = await import(
+        "./ensure_ratchet_keys"
+      );
+
+      if (!(await server_vault_holds_publish_keys(current))) return false;
+
+      const result = await upload_prekey_bundle_result(
+        current,
+        to_reauth_proof(credentials),
+      );
+
+      return result.ok;
+    });
+  }
 
   return {
     ok: !response.error,
-    code: response.code,
+    code: refused ? "STEP_UP_REQUIRED" : response.code,
     error_message: response.error,
   };
 }
