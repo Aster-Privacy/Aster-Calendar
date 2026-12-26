@@ -50,6 +50,7 @@ import { SuspendedAccountGate } from "@/components/common/suspended_account_gate
 import { Family2faDialog } from "@/components/common/family_2fa_dialog";
 import { PendingDeletionDialog } from "@/components/common/pending_deletion_dialog";
 import { PasskeyWindowHost } from "@/components/common/passkey_window_host";
+import { BundleStepUpPrompt } from "@/components/crypto/bundle_step_up_prompt";
 import { DesktopPairGate } from "@/components/common/desktop_pair_gate";
 import { UpdateBanner } from "@/components/updates/update_banner";
 import { SandboxNotice } from "@/components/desktop/sandbox_notice";
@@ -453,6 +454,7 @@ function App() {
       <SuspendedAccountGate />
       <PendingDeletionDialog />
       <PasskeyWindowHost />
+      <BundleStepUpPrompt />
       <Family2faDialog />
       <UpdateBanner />
       <SandboxNotice />
