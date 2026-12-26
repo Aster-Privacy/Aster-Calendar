@@ -42,6 +42,9 @@ import { build_pgp_rekey } from "@/services/pgp_rekey_service";
 const state = vi.hoisted(() => ({
   email: "owner@astermail.org" as string | undefined,
   published_key: undefined as string | undefined,
+  user_id: "account-a",
+  vault_owner_id: "account-a" as string | null,
+  on_fetch: () => {},
   fetch_calls: 0,
   throw_on_fetch: false,
   passphrase: "rekey-drift-passphrase" as string | null,
@@ -51,11 +54,13 @@ const state = vi.hoisted(() => ({
 
 vi.mock("@/services/account_manager", () => ({
   get_current_account: async () => ({ user: { email: state.email } }),
+  get_current_account_id: async () => state.user_id,
 }));
 
 vi.mock("@/services/api/keys", () => ({
   get_recipient_public_key: async () => {
     state.fetch_calls += 1;
+    state.on_fetch();
 
     if (state.throw_on_fetch) throw new Error("network unavailable");
 
@@ -74,6 +79,7 @@ vi.mock("./ensure_pgp_key_published", () => ({
 vi.mock("./memory_key_store", async (import_original) => ({
   ...(await import_original<typeof import("./memory_key_store")>()),
   get_passphrase_from_memory: () => state.passphrase,
+  get_vault_owner_id: () => state.vault_owner_id,
 }));
 
 const password = "rekey-drift-passphrase";
@@ -153,6 +159,9 @@ beforeEach(() => {
   reset_published_signing_key_cache();
   reset_published_key_heal_attempts();
   state.email = owner_email;
+  state.user_id = "account-a";
+  state.vault_owner_id = "account-a";
+  state.on_fetch = () => {};
   state.published_key = published_public_key;
   state.fetch_calls = 0;
   state.throw_on_fetch = false;
@@ -199,6 +208,15 @@ describe("select_published_signing_key after a pgp rekey", () => {
     expect(state.fetch_calls).toBe(1);
   });
 
+  it("does not cache a key fetched before the cache was reset", async () => {
+    state.on_fetch = reset_published_signing_key_cache;
+
+    await select_published_signing_key(rekeyed_vault);
+    await select_published_signing_key(rekeyed_vault);
+
+    expect(state.fetch_calls).toBe(2);
+  });
+
   it("falls back to identity_key when the lookup throws", async () => {
     state.throw_on_fetch = true;
 
@@ -241,6 +259,31 @@ describe("select_published_signing_key with a drifted vault", () => {
     );
     expect(state.republish_calls).toBe(1);
   });
+
+  it("republishes when the vault has no recorded owner", async () => {
+    state.vault_owner_id = null;
+
+    await expect(
+      select_published_signing_key(vault_with(old_secret_key)),
+    ).resolves.toBe(old_secret_key);
+    expect(state.republish_calls).toBe(1);
+  });
+
+  it.each(["account-a", null])(
+    "does not republish after an account switch (vault owner %s)",
+    async (vault_owner_id) => {
+      state.vault_owner_id = vault_owner_id;
+      state.on_fetch = () => {
+        state.user_id = "account-b";
+        state.vault_owner_id = vault_owner_id && "account-b";
+      };
+
+      await expect(
+        select_published_signing_key(vault_with(old_secret_key)),
+      ).resolves.toBeNull();
+      expect(state.republish_calls).toBe(0);
+    },
+  );
 
   it("skips signing when the republish fails", async () => {
     state.republish_result = false;
