@@ -45,6 +45,12 @@ export const de = {
     key_trust_unreadable_message:
       "Der gespeicherte Verschlüsselungsschlüssel von {{recipients}} kann auf diesem Gerät nicht gelesen werden. Prüfen Sie den aktuellen Fingerabdruck über einen anderen Kanal mit der Empfängerin oder dem Empfänger, bevor Sie senden.",
     key_trust_unreadable_detail: "{{email}}: jetzt {{current}}.",
+    key_trust_absent_title:
+      "Gespeicherten Verschlüsselungsschlüssel entfernen?",
+    key_trust_absent_message:
+      "Der gespeicherte Verschlüsselungsschlüssel von {{recipients}} kann auf diesem Gerät nicht gelesen werden, und für diese Adresse wurde kein Verschlüsselungsschlüssel gefunden. Wenn Sie den gespeicherten Schlüssel entfernen, wird dem nächsten Schlüssel, der für diese Adresse erscheint, bei der ersten Verwendung vertraut. Gibt es beim Senden weiterhin keinen Schlüssel, wird eine Einladung an eine Adresse außerhalb von Aster ohne Ende-zu-Ende-Verschlüsselung gesendet, sofern Ihre Einstellungen keine Verschlüsselung verlangen.",
+    key_trust_partial_detail:
+      "Ein Teil des gespeicherten Schlüssels von {{email}} kann nicht gelesen werden, und es wurde kein Ersatz gefunden. Dieser Teil wird entfernt, und dem nächsten Schlüssel, der an seiner Stelle erscheint, wird bei der ersten Verwendung vertraut.",
     key_trust_unconfirmed_title: "Verschlüsselungsschlüssel nicht bestätigt",
     key_trust_unconfirmed_message:
       "Dieses Gerät hat den Verschlüsselungsschlüssel für {{recipients}} nicht bestätigt. Vergleichen Sie den Fingerabdruck auf anderem Weg mit der Person, bevor Sie fortfahren.",
@@ -9106,7 +9112,7 @@ export const de = {
       "Der Verschlüsselungsschlüssel für {{email}} hat sich geändert, und der neue Schlüssel kann nicht bestätigt werden. Um an diese Adresse zu senden, bestätigen Sie die Änderung auf anderem Weg und wählen Sie dann „Neuem Schlüssel vertrauen“.",
     trust_new_key: "Neuem Schlüssel vertrauen",
     trust_new_key_failed:
-      "Der Verschlüsselungsschlüssel hat sich geändert oder konnte nicht geprüft werden, daher wurde ihm nicht vertraut. Versuche es erneut, um den aktuellen Schlüssel zu prüfen.",
+      "Der Verschlüsselungsschlüssel hat sich geändert oder konnte nicht geprüft werden, daher wurde ihm nicht vertraut. Versuchen Sie es erneut, um den aktuellen Schlüssel zu prüfen.",
     encrypted_message_unavailable:
       "Diese Nachricht konnte nicht entschlüsselt werden. Der Absender hat möglicherweise einen veralteten Schlüssel verwendet.",
     pgp_password_protected_title: "Passwortgeschützte Nachricht",
@@ -12848,6 +12854,8 @@ export const de = {
     invite_card_reply_sent: "Deine Antwort wurde an den Organisator gesendet.",
     invite_card_reply_send_failed:
       "Deine Antwort wurde gespeichert, aber nicht gesendet.",
+    invite_reply_respond_again:
+      "Deine Antwort wurde noch nicht gesendet. Um sie zu senden, antworte erneut auf die Einladung.",
     invite_card_guests: "Gäste",
     invite_card_you: "Du",
     invite_card_loading: "Einladung wird gelesen...",

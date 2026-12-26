@@ -62,9 +62,12 @@ export function ContactKeyPrompt(): React.ReactElement {
   use_escape_layer(change !== null, () => settle(false), "contact_key_prompt");
 
   const email = change?.email ?? "";
-  const summary = change?.saved_key_unreadable
-    ? t("common.key_trust_unreadable_message", { recipients: email })
-    : t("common.key_trust_change_message", { recipients: email });
+  const no_key_found = change?.fingerprints.length === 0;
+  const summary = no_key_found
+    ? t("common.key_trust_absent_message", { recipients: email })
+    : change?.saved_key_unreadable
+      ? t("common.key_trust_unreadable_message", { recipients: email })
+      : t("common.key_trust_change_message", { recipients: email });
   const details = (change?.fingerprints ?? []).map(({ prior, current }) =>
     prior
       ? t("common.key_trust_change_detail", {
@@ -78,10 +81,16 @@ export function ContactKeyPrompt(): React.ReactElement {
         }),
   );
 
+  if (change?.removes_saved_key && !no_key_found) {
+    details.push(t("common.key_trust_partial_detail", { email }));
+  }
+
   return (
     <ConfirmModal
       hide_dont_ask
-      confirm_text={t("common.key_trust_change_confirm")}
+      confirm_text={t(
+        no_key_found ? "common.remove" : "common.key_trust_change_confirm",
+      )}
       confirm_variant="destructive"
       description={[summary, ...details].join(" ")}
       dont_ask={false}
@@ -89,7 +98,11 @@ export function ContactKeyPrompt(): React.ReactElement {
       on_confirm={() => settle(true)}
       on_dont_ask_change={() => {}}
       show={change !== null}
-      title={t("common.key_trust_change_title")}
+      title={t(
+        no_key_found
+          ? "common.key_trust_absent_title"
+          : "common.key_trust_change_title",
+      )}
     />
   );
 }

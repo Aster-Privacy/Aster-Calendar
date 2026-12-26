@@ -22,7 +22,10 @@ import {
   resolve_recipient_bundle,
   resolve_recipient_identity,
 } from "./crypto/address_identity_directory";
-import { is_address_identity_absent } from "./crypto/ratchet_prekey_bundle";
+import {
+  clear_ratchet_lookup_misses,
+  is_address_identity_absent,
+} from "./crypto/ratchet_prekey_bundle";
 import { base64_to_array, compute_hash } from "./crypto/key_manager_core";
 import {
   has_unopenable_saved_key,
@@ -45,6 +48,7 @@ export interface ContactKeyFingerprint {
 export interface ContactKeyChange {
   email: string;
   saved_key_unreadable: boolean;
+  removes_saved_key: boolean;
   fingerprints: ContactKeyFingerprint[];
 }
 
@@ -72,6 +76,8 @@ async function fetch_published_keys(
   username: string,
   pin_id: string,
 ): Promise<PublishedContactKeys> {
+  clear_ratchet_lookup_misses();
+
   const published =
     (await resolve_recipient_bundle(username, pin_id)) ??
     (await resolve_recipient_identity(username, pin_id));
@@ -162,7 +168,14 @@ async function describe_change(
     );
   }
 
-  return { email: pin_id, saved_key_unreadable, fingerprints };
+  return {
+    email: pin_id,
+    saved_key_unreadable,
+    removes_saved_key:
+      (saved_identity === "unreadable" && !published.bundle) ||
+      (saved_owner === "unreadable" && !published.owner_public_key),
+    fingerprints,
+  };
 }
 
 export async function review_contact_key(
@@ -178,7 +191,10 @@ export async function review_contact_key(
     const shown = await fetch_published_keys(username, pin_id);
     const change = await describe_change(pin_id, shown);
 
-    if (change.fingerprints.length === 0) return "failed";
+    if (change.fingerprints.length === 0 && !change.removes_saved_key) {
+      return "failed";
+    }
+
     if (!(await prompt_handler(change))) return "declined";
 
     const current = await fetch_published_keys(username, pin_id);

@@ -42,6 +42,11 @@ export const ko = {
     key_trust_unreadable_message:
       "이 기기에서 {{recipients}}의 저장된 암호화 키를 읽을 수 없습니다. 보내기 전에 다른 경로로 수신자와 현재 지문을 확인하세요.",
     key_trust_unreadable_detail: "{{email}}: 현재 {{current}}.",
+    key_trust_absent_title: "저장된 암호화 키를 삭제할까요?",
+    key_trust_absent_message:
+      "이 기기에서 {{recipients}}의 저장된 암호화 키를 읽을 수 없으며 이 주소의 암호화 키를 찾지 못했습니다. 저장된 키를 삭제하면 이 주소에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다. 보낼 때도 키가 없으면 Aster 외부 주소로 보내는 초대는 설정에서 암호화를 필수로 지정하지 않은 한 종단 간 암호화 없이 전송됩니다.",
+    key_trust_partial_detail:
+      "{{email}}의 저장된 키 일부를 읽을 수 없으며 대체할 키를 찾지 못했습니다. 해당 부분은 삭제되고 그 자리에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다.",
     key_trust_unconfirmed_title: "암호화 키가 확인되지 않음",
     key_trust_unconfirmed_message:
       "이 기기에서 {{recipients}}의 암호화 키를 아직 확인하지 않았습니다. 계속하기 전에 다른 방법으로 상대방과 지문을 비교하세요.",
@@ -12140,6 +12145,8 @@ export const ko = {
       "응답을 저장했습니다. 주최자에게는 알리지 않았습니다.",
     invite_card_reply_sent: "주최자에게 응답을 보냈습니다.",
     invite_card_reply_send_failed: "응답은 저장되었지만 보내지 못했습니다.",
+    invite_reply_respond_again:
+      "응답을 아직 보내지 않았습니다. 보내려면 초대에 다시 응답하세요.",
     invite_card_guests: "게스트",
     invite_card_you: "나",
     invite_card_loading: "초대를 읽는 중...",

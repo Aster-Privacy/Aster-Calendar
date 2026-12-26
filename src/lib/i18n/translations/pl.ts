@@ -195,6 +195,11 @@ export const pl = {
     key_trust_unreadable_message:
       "Zapisanego klucza szyfrowania dla {{recipients}} nie można odczytać na tym urządzeniu. Przed wysłaniem potwierdź bieżący odcisk klucza z odbiorcą innym kanałem.",
     key_trust_unreadable_detail: "{{email}}: jest {{current}}.",
+    key_trust_absent_title: "Usunąć zapisany klucz szyfrowania?",
+    key_trust_absent_message:
+      "Zapisanego klucza szyfrowania dla {{recipients}} nie można odczytać na tym urządzeniu i nie znaleziono żadnego klucza szyfrowania dla tego adresu. Jeśli usuniesz zapisany klucz, następny klucz, który pojawi się dla tego adresu, zostanie uznany za zaufany przy pierwszym użyciu. Jeśli podczas wysyłania nadal nie będzie klucza, zaproszenie na adres spoza Aster zostanie wysłane bez szyfrowania end-to-end, chyba że Twoje ustawienia wymagają szyfrowania.",
+    key_trust_partial_detail:
+      "Części zapisanego klucza dla {{email}} nie można odczytać i nie znaleziono zamiennika. Ta część zostanie usunięta, a następny klucz, który pojawi się w jej miejscu, zostanie uznany za zaufany przy pierwszym użyciu.",
     key_trust_unconfirmed_title: "Klucz szyfrowania niepotwierdzony",
     key_trust_unconfirmed_message:
       "To urządzenie nie potwierdziło klucza szyfrowania dla {{recipients}}. Zanim przejdziesz dalej, porównaj odcisk klucza z tą osobą w inny sposób.",
@@ -12917,6 +12922,8 @@ export const pl = {
     invite_card_reply_sent: "Twoja odpowiedź trafiła do organizatora.",
     invite_card_reply_send_failed:
       "Twoja odpowiedź została zapisana, ale nie wysłana.",
+    invite_reply_respond_again:
+      "Twoja odpowiedź nie została jeszcze wysłana. Aby ją wysłać, odpowiedz ponownie na zaproszenie.",
     invite_card_guests: "Goście",
     invite_card_you: "Ty",
     invite_card_loading: "Odczytywanie zaproszenia...",

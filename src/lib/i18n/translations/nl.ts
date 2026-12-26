@@ -45,6 +45,11 @@ export const nl = {
     key_trust_unreadable_message:
       "De opgeslagen versleutelingssleutel van {{recipients}} kan op dit apparaat niet worden gelezen. Controleer de huidige vingerafdruk via een ander kanaal bij de ontvanger voordat je verzendt.",
     key_trust_unreadable_detail: "{{email}}: nu {{current}}.",
+    key_trust_absent_title: "Opgeslagen versleutelingssleutel verwijderen?",
+    key_trust_absent_message:
+      "De opgeslagen versleutelingssleutel van {{recipients}} kan op dit apparaat niet worden gelezen en er is geen versleutelingssleutel gevonden voor dit adres. Als je de opgeslagen sleutel verwijdert, wordt de volgende sleutel die voor dit adres verschijnt bij het eerste gebruik vertrouwd. Als er bij het verzenden nog steeds geen sleutel is, wordt een uitnodiging naar een adres buiten Aster zonder end-to-end-versleuteling verzonden, tenzij je instellingen versleuteling vereisen.",
+    key_trust_partial_detail:
+      "Een deel van de opgeslagen sleutel van {{email}} kan niet worden gelezen en er is geen vervanging gevonden. Dat deel wordt verwijderd en de volgende sleutel die ervoor in de plaats komt, wordt bij het eerste gebruik vertrouwd.",
     key_trust_unconfirmed_title: "Versleutelingssleutel niet bevestigd",
     key_trust_unconfirmed_message:
       "Dit apparaat heeft de versleutelingssleutel van {{recipients}} niet bevestigd. Vergelijk de vingerafdruk op een andere manier met deze persoon voordat je doorgaat.",
@@ -12674,6 +12679,8 @@ export const nl = {
     invite_card_reply_sent: "Je antwoord is naar de organisator verstuurd.",
     invite_card_reply_send_failed:
       "Je antwoord is opgeslagen maar niet verstuurd.",
+    invite_reply_respond_again:
+      "Je antwoord is nog niet verstuurd. Reageer opnieuw op de uitnodiging om het te versturen.",
     invite_card_guests: "Gasten",
     invite_card_you: "Jij",
     invite_card_loading: "Uitnodiging lezen...",

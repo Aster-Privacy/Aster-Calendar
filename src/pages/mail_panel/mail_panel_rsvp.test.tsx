@@ -397,7 +397,24 @@ describe("mail panel invite replies", () => {
     expect(mocks.show_toast).toHaveBeenCalledWith(reason, expect.anything());
     expect(mocks.review_contact_key).toHaveBeenCalledTimes(1);
     expect(mocks.review_contact_key).toHaveBeenCalledWith("host@astermail.org");
+    expect(mocks.show_toast).toHaveBeenLastCalledWith(
+      "calendar.invite_reply_respond_again",
+      "info",
+    );
     expect(mocks.queue_email).not.toHaveBeenCalled();
+  });
+
+  it("does not ask for another response when the new key is declined", async () => {
+    mocks.key_reason = "errors.recipient_key_untrusted";
+    mocks.review_contact_key.mockResolvedValue("declined");
+    await respond_to("host@astermail.org");
+    await click("rsvp-send");
+
+    expect(mocks.review_contact_key).toHaveBeenCalledTimes(1);
+    expect(mocks.show_toast).not.toHaveBeenCalledWith(
+      "calendar.invite_reply_respond_again",
+      "info",
+    );
   });
 
   it("offers no key when the reply is held for another reason", async () => {

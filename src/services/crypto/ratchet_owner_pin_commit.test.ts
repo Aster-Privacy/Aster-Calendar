@@ -100,6 +100,7 @@ import {
   check_and_pin_identity,
   check_owner_key_pin,
   get_pinned_owner_key_fingerprint,
+  is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
   trust_recipient_keys,
 } from "@/services/crypto/ratchet_identity_pin";
@@ -328,6 +329,35 @@ describe("owner key pin when starting a session", () => {
       );
 
       expect(await send_to(recipient, sender_vault)).not.toBeNull();
+      expect(await lookup_identity_pin_record(RECIPIENT)).toMatchObject({
+        fingerprint: await compute_hash(
+          base64_to_array(recipient.identity_public),
+        ),
+      });
+    });
+
+    it("sends under the accepted key after an untrusted key was refused", async () => {
+      await save_another_contact_key();
+      delete_stored(OWNER_KEY_PIN_PREFIX);
+      mark_account_key_load_settled(true);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        RecipientKeyUntrustedError,
+      );
+      expect(await is_recipient_flagged_untrusted(RECIPIENT)).toBe(true);
+
+      await trust_recipient_keys(
+        RECIPIENT,
+        recipient.identity_public,
+        h.owner_key,
+        bundle_for(recipient),
+      );
+
+      const sent = await send_to(recipient, sender_vault);
+
+      expect(sent).not.toBeNull();
+      expect(sent?.header.message_number).toBe(0);
+      expect(await is_recipient_flagged_untrusted(RECIPIENT)).toBe(false);
       expect(await lookup_identity_pin_record(RECIPIENT)).toMatchObject({
         fingerprint: await compute_hash(
           base64_to_array(recipient.identity_public),

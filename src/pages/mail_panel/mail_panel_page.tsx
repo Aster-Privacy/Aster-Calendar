@@ -416,7 +416,13 @@ export function PanelBody({
       show_toast(t(rsvp_outcome_message(outcome)), rsvp_outcome_tone(outcome));
 
       if (is_contact_key_reason(outcome)) {
-        void review_contact_key_with_notice(organizer_email, t);
+        void review_contact_key_with_notice(organizer_email, t).then(
+          (review) => {
+            if (review === "trusted") {
+              show_toast(t("calendar.invite_reply_respond_again"), "info");
+            }
+          },
+        );
       }
     },
     [t],

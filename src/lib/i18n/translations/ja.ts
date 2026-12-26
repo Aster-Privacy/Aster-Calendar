@@ -44,6 +44,11 @@ export const ja = {
     key_trust_unreadable_message:
       "このデバイスで {{recipients}} の保存済み暗号鍵を読み取れません。送信する前に、別の手段で受信者と現在のフィンガープリントを確認してください。",
     key_trust_unreadable_detail: "{{email}}：現在は {{current}}。",
+    key_trust_absent_title: "保存済みの暗号鍵を削除しますか？",
+    key_trust_absent_message:
+      "このデバイスで {{recipients}} の保存済み暗号鍵を読み取れず、このアドレスの暗号鍵も見つかりませんでした。保存済みの鍵を削除すると、このアドレスに次に現れる鍵が初回使用時に信頼されます。送信時にも鍵がない場合、Aster 外のアドレスへの招待は、設定で暗号化を必須にしていない限り、エンドツーエンド暗号化なしで送信されます。",
+    key_trust_partial_detail:
+      "{{email}} の保存済みの鍵の一部を読み取れず、代わりの鍵も見つかりませんでした。その部分は削除され、代わりに次に現れる鍵が初回使用時に信頼されます。",
     key_trust_unconfirmed_title: "暗号化鍵が未確認です",
     key_trust_unconfirmed_message:
       "このデバイスでは {{recipients}} の暗号化鍵がまだ確認されていません。続ける前に、別の方法で相手とフィンガープリントを照合してください。",
@@ -12381,6 +12386,8 @@ export const ja = {
     invite_card_reply_sent: "返答を主催者に送信しました。",
     invite_card_reply_send_failed:
       "返答は保存されましたが送信できませんでした。",
+    invite_reply_respond_again:
+      "返答はまだ送信されていません。送信するには、招待にもう一度返答してください。",
     invite_card_guests: "ゲスト",
     invite_card_you: "自分",
     invite_card_loading: "招待を読み込んでいます...",

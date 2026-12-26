@@ -28,7 +28,10 @@ import {
   type UserPreferences,
 } from "@/services/api/preferences";
 import { get_vault_from_memory } from "@/services/crypto/memory_key_store";
-import { has_unopenable_saved_key } from "@/services/crypto/ratchet_identity_pin";
+import {
+  has_unopenable_saved_key,
+  is_recipient_flagged_untrusted,
+} from "@/services/crypto/ratchet_identity_pin";
 import { pinned_guest_key } from "@/services/guest_key_pins";
 import {
   ensure_post_quantum_consent,
@@ -622,6 +625,16 @@ function request_body(options: SendInvitationsOptions): string {
   return lines.join("\n");
 }
 
+async function failed_send_reason(
+  email: string,
+): Promise<InviteSendBlock | undefined> {
+  const untrusted = await is_recipient_flagged_untrusted(
+    guest_address(email),
+  ).catch(() => false);
+
+  return untrusted ? "errors.recipient_key_untrusted" : undefined;
+}
+
 export async function send_invitations(
   options: SendInvitationsOptions,
 ): Promise<InviteSendResult> {
@@ -700,7 +713,11 @@ export async function send_invitations(
       if (await deliver(guest, send_id).catch(() => false)) {
         sent += 1;
       } else {
-        unsent.push({ guest, send_id });
+        unsent.push({
+          guest,
+          send_id,
+          reason: await failed_send_reason(guest.email),
+        });
       }
     }
   } finally {
@@ -855,7 +872,9 @@ export async function send_reply(
       options.sender,
     );
 
-    return sent ? "sent" : "failed";
+    if (sent) return "sent";
+
+    return (await failed_send_reason(recipient)) ?? "failed";
   } finally {
     await approval.release_routes();
   }

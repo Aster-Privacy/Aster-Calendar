@@ -34,6 +34,8 @@ const h = vi.hoisted(() => ({
   identity: null as PublishedIdentity | null,
   identity_absent: false,
   owner_key: null as string | null,
+  owner_failure: null as { code: string; status?: number } | null,
+  lookups_cleared: 0,
 }));
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
@@ -66,13 +68,19 @@ vi.mock("@/services/crypto/address_identity_directory", () => ({
 
 vi.mock("@/services/crypto/ratchet_prekey_bundle", () => ({
   is_address_identity_absent: () => h.identity_absent,
+  clear_ratchet_lookup_misses: () => {
+    h.lookups_cleared += 1;
+  },
 }));
 
 vi.mock("@/services/api/keys", () => ({
   get_recipient_public_key: async () =>
     h.owner_key
       ? { data: { public_key: h.owner_key } }
-      : { error: "User not found", code: "NOT_FOUND", status: 404 },
+      : {
+          error: "lookup failed",
+          ...(h.owner_failure ?? { code: "NOT_FOUND", status: 404 }),
+        },
 }));
 
 vi.mock("@/services/send_queue_recipients", () => ({
@@ -89,6 +97,7 @@ import {
   check_owner_key_pin,
   flag_recipient_untrusted,
   is_recipient_flagged_untrusted,
+  lookup_identity_pin_record,
   owner_key_fingerprint,
 } from "@/services/crypto/ratchet_identity_pin";
 import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
@@ -160,6 +169,8 @@ describe("review_contact_key", () => {
     h.key = new Uint8Array(32).fill(7);
     h.identity_absent = false;
     h.owner_key = saved_owner;
+    h.owner_failure = null;
+    h.lookups_cleared = 0;
     shown = [];
     mark_account_key_load_settled(true);
     await check_and_pin_identity(CONTACT, SAVED_KEY);
@@ -179,6 +190,7 @@ describe("review_contact_key", () => {
       {
         email: CONTACT,
         saved_key_unreadable: false,
+        removes_saved_key: false,
         fingerprints: [
           {
             prior: await owner_key_fingerprint(saved_owner),
@@ -244,6 +256,7 @@ describe("review_contact_key", () => {
       {
         email: CONTACT,
         saved_key_unreadable: true,
+        removes_saved_key: false,
         fingerprints: [
           { prior: null, current: await owner_key_fingerprint(saved_owner) },
           { prior: null, current: await identity_fingerprint(NEW_KEY) },
@@ -264,7 +277,108 @@ describe("review_contact_key", () => {
 
     expect(await review_contact_key(CONTACT)).toBe("trusted");
     expect(shown[0].fingerprints).toHaveLength(1);
+    expect(shown[0].removes_saved_key).toBe(true);
     expect(h.store.has(name)).toBe(false);
+  });
+
+  it("keeps an unopenable owner entry unless the user accepts its removal", async () => {
+    const name = await saved_name(OWNER_KEY_PIN_PREFIX);
+
+    h.store.set(name, null);
+    h.owner_key = null;
+    answer(false);
+
+    expect(await review_contact_key(CONTACT)).toBe("declined");
+    expect(shown[0].fingerprints).toHaveLength(1);
+    expect(shown[0].removes_saved_key).toBe(true);
+    expect(h.store.has(name)).toBe(true);
+  });
+
+  describe("when the contact publishes no key", () => {
+    beforeEach(() => {
+      h.identity = null;
+      h.identity_absent = true;
+      h.owner_key = null;
+    });
+
+    async function make_saved_entries_unopenable() {
+      h.store.set(await saved_name(IDENTITY_PIN_PREFIX), null);
+      h.store.set(await saved_name(OWNER_KEY_PIN_PREFIX), null);
+    }
+
+    it("offers to remove unopenable entries and treats the next key as a first contact", async () => {
+      await make_saved_entries_unopenable();
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown).toEqual([
+        {
+          email: CONTACT,
+          saved_key_unreadable: true,
+          removes_saved_key: true,
+          fingerprints: [],
+        },
+      ]);
+      expect(h.lookups_cleared).toBe(2);
+      expect(h.store.has(await saved_name(IDENTITY_PIN_PREFIX))).toBe(false);
+      expect(h.store.has(await saved_name(OWNER_KEY_PIN_PREFIX))).toBe(false);
+      expect(await check_and_pin_identity(CONTACT, NEW_KEY)).toBe("first");
+      expect(await lookup_identity_pin_record(CONTACT)).toMatchObject({
+        verified: false,
+      });
+    });
+
+    it("removes nothing when the user cancels", async () => {
+      await make_saved_entries_unopenable();
+      answer(false);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("declined");
+      expect(h.store).toEqual(before);
+    });
+
+    it("removes nothing when a key appears before the answer", async () => {
+      await make_saved_entries_unopenable();
+      answer(true, () => publish_identity(NEW_KEY));
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(h.store).toEqual(before);
+    });
+
+    it.each([
+      ["times out", { code: "TIMEOUT" }],
+      ["returns a server error", { code: "SERVER_ERROR", status: 503 }],
+    ])("offers no removal when the owner key lookup %s", async (_, failure) => {
+      await make_saved_entries_unopenable();
+      h.owner_failure = failure;
+      answer(true);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(shown).toEqual([]);
+      expect(h.store).toEqual(before);
+    });
+
+    it("offers no removal when the identity lookup fails", async () => {
+      await make_saved_entries_unopenable();
+      h.identity_absent = false;
+      answer(true);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(shown).toEqual([]);
+      expect(h.store).toEqual(before);
+    });
+
+    it("offers no removal of entries that can be opened", async () => {
+      answer(true);
+      const before = new Map(h.store);
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+      expect(shown).toEqual([]);
+      expect(h.store).toEqual(before);
+    });
   });
 
   it("shows no prompt when the key lookup fails", async () => {

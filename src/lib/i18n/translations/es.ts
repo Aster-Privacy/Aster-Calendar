@@ -44,6 +44,11 @@ export const es = {
     key_trust_unreadable_message:
       "La clave de cifrado guardada de {{recipients}} no se puede leer en este dispositivo. Comprueba la huella actual con el destinatario por otro canal antes de enviar.",
     key_trust_unreadable_detail: "{{email}}: ahora {{current}}.",
+    key_trust_absent_title: "¿Eliminar la clave de cifrado guardada?",
+    key_trust_absent_message:
+      "La clave de cifrado guardada de {{recipients}} no se puede leer en este dispositivo y no se encontró ninguna clave de cifrado para esta dirección. Si eliminas la clave guardada, se confiará en la próxima clave que aparezca para esta dirección la primera vez que se use. Si al enviar sigue sin haber una clave, una invitación a una dirección externa a Aster se envía sin cifrado de extremo a extremo, salvo que tu configuración exija el cifrado.",
+    key_trust_partial_detail:
+      "Una parte de la clave guardada de {{email}} no se puede leer y no se encontró ningún reemplazo. Esa parte se elimina y se confiará en la próxima clave que aparezca en su lugar la primera vez que se use.",
     key_trust_unconfirmed_title: "Clave de cifrado sin confirmar",
     key_trust_unconfirmed_message:
       "Este dispositivo no ha confirmado la clave de cifrado de {{recipients}}. Antes de continuar, compara la huella con esa persona por otro medio.",
@@ -12686,6 +12691,8 @@ export const es = {
       "Tu respuesta se guardó. No se avisó al organizador.",
     invite_card_reply_sent: "Tu respuesta se envió al organizador.",
     invite_card_reply_send_failed: "Tu respuesta se guardó, pero no se envió.",
+    invite_reply_respond_again:
+      "Tu respuesta aún no se ha enviado. Para enviarla, responde de nuevo a la invitación.",
     invite_card_guests: "Invitados",
     invite_card_you: "Tú",
     invite_card_loading: "Leyendo la invitación...",

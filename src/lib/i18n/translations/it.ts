@@ -46,6 +46,11 @@ export const it = {
     key_trust_unreadable_message:
       "La chiave di crittografia salvata di {{recipients}} non può essere letta su questo dispositivo. Verifica l’impronta attuale con il destinatario su un altro canale prima di inviare.",
     key_trust_unreadable_detail: "{{email}}: ora {{current}}.",
+    key_trust_absent_title: "Rimuovere la chiave di crittografia salvata?",
+    key_trust_absent_message:
+      "La chiave di crittografia salvata di {{recipients}} non può essere letta su questo dispositivo e non è stata trovata alcuna chiave di crittografia per questo indirizzo. Se rimuovi la chiave salvata, la prossima chiave che compare per questo indirizzo viene considerata attendibile al primo utilizzo. Se al momento dell’invio non c’è ancora una chiave, un invito a un indirizzo esterno ad Aster viene inviato senza crittografia end-to-end, a meno che le tue impostazioni non richiedano la crittografia.",
+    key_trust_partial_detail:
+      "Una parte della chiave salvata di {{email}} non può essere letta e non è stata trovata una chiave sostitutiva. Quella parte viene rimossa e la prossima chiave che compare al suo posto viene considerata attendibile al primo utilizzo.",
     key_trust_unconfirmed_title: "Chiave di crittografia non confermata",
     key_trust_unconfirmed_message:
       "Questo dispositivo non ha confermato la chiave di crittografia di {{recipients}}. Prima di continuare, confronta l'impronta con questa persona in un altro modo.",
@@ -12746,6 +12751,8 @@ export const it = {
       "La tua risposta è stata inviata all'organizzatore.",
     invite_card_reply_send_failed:
       "La tua risposta è stata salvata ma non inviata.",
+    invite_reply_respond_again:
+      "La tua risposta non è ancora stata inviata. Per inviarla, rispondi di nuovo all'invito.",
     invite_card_guests: "Ospiti",
     invite_card_you: "Tu",
     invite_card_loading: "Lettura dell'invito...",

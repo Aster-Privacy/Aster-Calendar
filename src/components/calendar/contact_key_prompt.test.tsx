@@ -54,12 +54,14 @@ vi.mock("@/components/ui/confirm_modal", () => ({
     show,
     title,
     description,
+    confirm_text,
     on_confirm,
     on_cancel,
   }: {
     show: boolean;
     title: string;
     description: string;
+    confirm_text: string;
     on_confirm: () => void;
     on_cancel: () => void;
   }) =>
@@ -67,7 +69,9 @@ vi.mock("@/components/ui/confirm_modal", () => ({
       <div data-testid="key-dialog">
         <h2>{title}</h2>
         <p>{description}</p>
-        <button data-testid="confirm" onClick={on_confirm} />
+        <button data-testid="confirm" onClick={on_confirm}>
+          {confirm_text}
+        </button>
         <button data-testid="cancel" onClick={on_cancel} />
       </div>
     ) : null,
@@ -81,6 +85,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const CHANGE: ContactKeyChange = {
   email: "alice@astermail.org",
   saved_key_unreadable: false,
+  removes_saved_key: false,
   fingerprints: [{ prior: "aaaa", current: "bbbb" }],
 };
 
@@ -154,6 +159,36 @@ describe("ContactKeyPrompt", () => {
     click("cancel");
 
     expect(await answer).toBe(false);
+  });
+
+  it("offers removal when no key was found", async () => {
+    const { answer } = await open({
+      ...CHANGE,
+      saved_key_unreadable: true,
+      removes_saved_key: true,
+      fingerprints: [],
+    });
+
+    expect(container.textContent).toContain("common.key_trust_absent_title");
+    expect(container.textContent).toContain("common.key_trust_absent_message");
+    expect(container.textContent).toContain("common.remove");
+    expect(container.textContent).not.toContain("common.key_trust_change");
+
+    click("confirm");
+
+    expect(await answer).toBe(true);
+  });
+
+  it("says when part of the saved key is removed", async () => {
+    await open({
+      ...CHANGE,
+      saved_key_unreadable: true,
+      removes_saved_key: true,
+      fingerprints: [{ prior: null, current: "bbbb" }],
+    });
+
+    expect(container.textContent).toContain("common.key_trust_partial_detail");
+    expect(container.textContent).toContain("common.key_trust_change_confirm");
   });
 
   it("resolves false when the user presses Escape", async () => {

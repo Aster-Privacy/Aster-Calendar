@@ -45,6 +45,11 @@ export const fr = {
     key_trust_unreadable_message:
       "La clé de chiffrement enregistrée de {{recipients}} est illisible sur cet appareil. Vérifiez l’empreinte actuelle avec le destinataire par un autre canal avant d’envoyer.",
     key_trust_unreadable_detail: "{{email}} : maintenant {{current}}.",
+    key_trust_absent_title: "Supprimer la clé de chiffrement enregistrée ?",
+    key_trust_absent_message:
+      "La clé de chiffrement enregistrée de {{recipients}} est illisible sur cet appareil et aucune clé de chiffrement n’a été trouvée pour cette adresse. Si vous supprimez la clé enregistrée, la prochaine clé qui apparaît pour cette adresse est approuvée à la première utilisation. S’il n’y a toujours pas de clé au moment de l’envoi, une invitation à une adresse extérieure à Aster est envoyée sans chiffrement de bout en bout, sauf si vos paramètres exigent le chiffrement.",
+    key_trust_partial_detail:
+      "Une partie de la clé enregistrée de {{email}} est illisible et aucun remplacement n’a été trouvé. Cette partie est supprimée et la prochaine clé qui apparaît à sa place est approuvée à la première utilisation.",
     key_trust_unconfirmed_title: "Clé de chiffrement non confirmée",
     key_trust_unconfirmed_message:
       "Cet appareil n'a pas confirmé la clé de chiffrement de {{recipients}}. Avant de continuer, comparez l'empreinte avec cette personne par un autre moyen.",
@@ -12847,6 +12852,8 @@ export const fr = {
     invite_card_reply_sent: "Votre réponse a été envoyée à l'organisateur.",
     invite_card_reply_send_failed:
       "Votre réponse a été enregistrée mais n'a pas été envoyée.",
+    invite_reply_respond_again:
+      "Votre réponse n'a pas encore été envoyée. Pour l'envoyer, répondez à nouveau à l'invitation.",
     invite_card_guests: "Invités",
     invite_card_you: "Vous",
     invite_card_loading: "Lecture de l'invitation...",

@@ -46,6 +46,11 @@ export const en: Translations = {
     key_trust_unreadable_message:
       "The saved encryption key for {{recipients}} can't be read on this device. Check the current fingerprint with the recipient over another channel before you send.",
     key_trust_unreadable_detail: "{{email}}: now {{current}}.",
+    key_trust_absent_title: "Remove the saved encryption key?",
+    key_trust_absent_message:
+      "The saved encryption key for {{recipients}} can't be read on this device, and no encryption key was found for this address. If you remove the saved key, the next key that appears for this address is trusted on first use. If there's still no key when you send, an invitation to an address outside Aster goes out without end-to-end encryption, unless your settings require encryption.",
+    key_trust_partial_detail:
+      "Part of the saved key for {{email}} can't be read, and no replacement was found. That part is removed, and the next key that appears in its place is trusted on first use.",
     key_trust_unconfirmed_title: "Encryption key not confirmed",
     key_trust_unconfirmed_message:
       "This device hasn't confirmed the encryption key for {{recipients}}. Before you continue, compare the fingerprint with them another way.",
@@ -12352,6 +12357,8 @@ export const en: Translations = {
       "Your response is saved. The organizer wasn't notified.",
     invite_card_reply_sent: "Your reply went to the organizer.",
     invite_card_reply_send_failed: "Your reply was saved but did not send.",
+    invite_reply_respond_again:
+      "Your reply hasn't been sent yet. To send it, respond to the invitation again.",
     invite_card_guests: "Guests",
     invite_card_you: "You",
     invite_card_loading: "Reading the invitation...",

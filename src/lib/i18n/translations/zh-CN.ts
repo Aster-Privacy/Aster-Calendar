@@ -42,6 +42,11 @@ export const zh_CN = {
     key_trust_unreadable_message:
       "此设备无法读取 {{recipients}} 的已保存加密密钥。发送前请通过其他渠道与收件人核对当前的指纹。",
     key_trust_unreadable_detail: "{{email}}：现为 {{current}}。",
+    key_trust_absent_title: "要移除已保存的加密密钥吗？",
+    key_trust_absent_message:
+      "此设备无法读取 {{recipients}} 的已保存加密密钥，并且未找到此地址的加密密钥。如果移除已保存的密钥，此地址下次出现的密钥将在首次使用时被信任。如果发送时仍没有密钥，发往 Aster 以外地址的邀请将在没有端到端加密的情况下发送，除非您的设置要求加密。",
+    key_trust_partial_detail:
+      "{{email}} 的已保存密钥有一部分无法读取，并且未找到替代密钥。该部分将被移除，之后在其位置出现的下一个密钥将在首次使用时被信任。",
     key_trust_unconfirmed_title: "加密密钥未确认",
     key_trust_unconfirmed_message:
       "此设备尚未确认 {{recipients}} 的加密密钥。继续之前，请通过其他方式与对方核对指纹。",
@@ -11273,6 +11278,7 @@ export const zh_CN = {
     invite_reply_not_sent_toast: "您的答复已保存，未通知组织者。",
     invite_card_reply_sent: "您的答复已发送给组织者。",
     invite_card_reply_send_failed: "您的答复已保存，但未能发送。",
+    invite_reply_respond_again: "您的答复尚未发送。要发送，请再次答复该邀请。",
     invite_card_guests: "宾客",
     invite_card_you: "您",
     invite_card_loading: "正在读取邀请...",

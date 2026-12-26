@@ -45,6 +45,11 @@ export const tr = {
     key_trust_unreadable_message:
       "{{recipients}} için kayıtlı şifreleme anahtarı bu cihazda okunamıyor. Göndermeden önce geçerli parmak izini alıcıyla başka bir kanaldan doğrulayın.",
     key_trust_unreadable_detail: "{{email}}: şimdi {{current}}.",
+    key_trust_absent_title: "Kayıtlı şifreleme anahtarı kaldırılsın mı?",
+    key_trust_absent_message:
+      "{{recipients}} için kayıtlı şifreleme anahtarı bu cihazda okunamıyor ve bu adres için bir şifreleme anahtarı bulunamadı. Kayıtlı anahtarı kaldırırsanız bu adres için ortaya çıkan bir sonraki anahtara ilk kullanımda güvenilir. Gönderirken hâlâ anahtar yoksa Aster dışındaki bir adrese giden davet, ayarlarınız şifrelemeyi zorunlu kılmıyorsa uçtan uca şifreleme olmadan gönderilir.",
+    key_trust_partial_detail:
+      "{{email}} için kayıtlı anahtarın bir bölümü okunamıyor ve yerine geçecek bir anahtar bulunamadı. Bu bölüm kaldırılır ve yerine ortaya çıkan bir sonraki anahtara ilk kullanımda güvenilir.",
     key_trust_unconfirmed_title: "Şifreleme anahtarı doğrulanmadı",
     key_trust_unconfirmed_message:
       "Bu cihaz, {{recipients}} için şifreleme anahtarını doğrulamadı. Devam etmeden önce parmak izini bu kişiyle başka bir yoldan karşılaştırın.",
@@ -12521,6 +12526,8 @@ export const tr = {
       "Yanıtınız kaydedildi. Düzenleyene bildirim gönderilmedi.",
     invite_card_reply_sent: "Yanıtınız düzenleyene gönderildi.",
     invite_card_reply_send_failed: "Yanıtınız kaydedildi ancak gönderilemedi.",
+    invite_reply_respond_again:
+      "Yanıtınız henüz gönderilmedi. Göndermek için daveti yeniden yanıtlayın.",
     invite_card_guests: "Konuklar",
     invite_card_you: "Siz",
     invite_card_loading: "Davet okunuyor...",
