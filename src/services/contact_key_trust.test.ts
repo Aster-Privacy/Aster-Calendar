@@ -324,7 +324,8 @@ describe("review_contact_key", () => {
       expect(h.store.has(await saved_name(OWNER_KEY_PIN_PREFIX))).toBe(false);
       expect(await check_and_pin_identity(CONTACT, NEW_KEY)).toBe("first");
       expect(await lookup_identity_pin_record(CONTACT)).toMatchObject({
-        verified: false,
+        address_rooted: false,
+        rotated: false,
       });
     });
 

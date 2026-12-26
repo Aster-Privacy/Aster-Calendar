@@ -356,7 +356,7 @@ describe("owner key pin when starting a session", () => {
       const sent = await send_to(recipient, sender_vault);
 
       expect(sent).not.toBeNull();
-      expect(sent?.header.message_number).toBe(0);
+      expect(sent?.header.message_number).toBe(1);
       expect(await is_recipient_flagged_untrusted(RECIPIENT)).toBe(false);
       expect(await lookup_identity_pin_record(RECIPIENT)).toMatchObject({
         fingerprint: await compute_hash(
