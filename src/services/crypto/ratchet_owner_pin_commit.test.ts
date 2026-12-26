@@ -99,8 +99,15 @@ import {
   check_and_pin_identity,
   check_owner_key_pin,
   get_pinned_owner_key_fingerprint,
+  lookup_identity_pin_record,
+  trust_recipient_keys,
 } from "@/services/crypto/ratchet_identity_pin";
+import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
 import { encrypted_get } from "@/services/crypto/encrypted_storage";
+import {
+  base64_to_array,
+  compute_hash,
+} from "@/services/crypto/key_manager_core";
 import {
   KeyPinUnavailableError,
   RecipientKeyUntrustedError,
@@ -109,6 +116,7 @@ import { clear_ratchet_verification_status } from "@/services/crypto/ratchet_ver
 import {
   IDENTITY_PIN_PREFIX,
   OWNER_KEY_PIN_PREFIX,
+  RATCHET_STATE_PREFIX,
 } from "@/services/crypto/storage_key_names";
 
 const SENDER = "sender@astermail.org";
@@ -151,11 +159,20 @@ async function send_to(recipient: Keys, sender_vault?: EncryptedVault) {
   );
 }
 
-function delete_stored(prefix: string) {
+function stored_name(prefix: string): string {
   const names = [...h.store.keys()].filter((name) => name.startsWith(prefix));
 
   expect(names).toHaveLength(1);
-  h.store.delete(names[0]);
+
+  return names[0];
+}
+
+function delete_stored(prefix: string) {
+  h.store.delete(stored_name(prefix));
+}
+
+function damage_stored(prefix: string) {
+  h.store.set(stored_name(prefix), null);
 }
 
 describe("owner key pin when starting a session", () => {
@@ -267,6 +284,45 @@ describe("owner key pin when starting a session", () => {
       await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
         RecipientKeyUntrustedError,
       );
+    });
+
+    it("refuses to reuse the session when the saved key cannot be opened", async () => {
+      damage_stored(IDENTITY_PIN_PREFIX);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        KeyPinUnavailableError,
+      );
+    });
+
+    it("refuses a new session when the saved key cannot be opened", async () => {
+      damage_stored(IDENTITY_PIN_PREFIX);
+      delete_stored(RATCHET_STATE_PREFIX);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        KeyPinUnavailableError,
+      );
+    });
+
+    it("sends again once the user accepts the contact's key", async () => {
+      damage_stored(IDENTITY_PIN_PREFIX);
+      mark_account_key_load_settled(true);
+
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        KeyPinUnavailableError,
+      );
+
+      await trust_recipient_keys(
+        RECIPIENT,
+        recipient.identity_public,
+        h.owner_key,
+      );
+
+      expect(await send_to(recipient, sender_vault)).not.toBeNull();
+      expect(await lookup_identity_pin_record(RECIPIENT)).toMatchObject({
+        fingerprint: await compute_hash(
+          base64_to_array(recipient.identity_public),
+        ),
+      });
     });
 
     it("refuses to send while the saved key cannot be read", async () => {
