@@ -30,6 +30,7 @@ import {
 import { array_to_base64, base64_to_array } from "./base64";
 import { DoubleRatchet, type BootstrapData } from "./double_ratchet";
 import { type EncryptedVault } from "./key_manager";
+import { compute_hash } from "./key_manager_core";
 import { verify_ratchet_prekey_bundle_detailed } from "./key_manager_pgp";
 import { is_strict_recipient_bundle_enforced } from "./crypto_enforcement_policy";
 import {
@@ -56,6 +57,7 @@ import {
   remembered_peer_x3dh_version,
   is_recipient_bundle_accepted,
   is_recipient_flagged_untrusted,
+  lookup_identity_pin_record,
   type OwnerKeyPinStatus,
 } from "./ratchet_identity_pin";
 import {
@@ -464,6 +466,23 @@ async function start_sender_session(
   }
 }
 
+async function session_contradicts_pin(
+  pin_id: string,
+  session_identity: string | undefined,
+): Promise<boolean> {
+  if (!session_identity) return false;
+
+  const pinned = await lookup_identity_pin_record(pin_id);
+
+  if (!pinned) return false;
+  if (pinned === "unreadable") throw new KeyPinUnavailableError(pin_id);
+
+  return (
+    pinned.fingerprint !==
+    (await compute_hash(base64_to_array(session_identity)))
+  );
+}
+
 async function encrypt_for_ratchet_recipient_unlocked(
   conversation_id: string,
   recipient_email: string,
@@ -517,6 +536,14 @@ async function encrypt_for_ratchet_recipient_unlocked(
         bundle = local_bundle;
         recipient_changed =
           bootstrap?.recipient_identity_key !== local_bundle.kem_identity_key;
+      } else if (
+        !sender_changed &&
+        (await session_contradicts_pin(
+          (recipient_email ?? recipient_username).toLowerCase(),
+          bootstrap?.recipient_identity_key,
+        ))
+      ) {
+        recipient_changed = true;
       } else if (!sender_changed) {
         const session_identity = bootstrap?.recipient_identity_key;
         const identity = await resolve_recipient_identity(
