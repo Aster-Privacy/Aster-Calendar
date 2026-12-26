@@ -84,6 +84,12 @@ vi.mock(
   }),
 );
 
+vi.mock("@/services/crypto/published_signing_key", () => ({
+  reset_published_signing_key_cache: record(
+    "reset_published_signing_key_cache",
+  ),
+}));
+
 vi.mock("@/services/recipient_classification", () => ({
   clear_recipient_classification_cache: record(
     "clear_recipient_classification_cache",
@@ -199,6 +205,7 @@ describe("clearing account state held in memory", () => {
       "clear_sender_identity_authentication_cache",
       "clear_address_key_set_cache",
       "clear_address_identity_directory_state",
+      "reset_published_signing_key_cache",
       "clear_recipient_classification_cache",
       "reset_account_key_capabilities_cache",
     ]);
