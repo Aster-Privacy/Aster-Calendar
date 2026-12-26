@@ -142,6 +142,22 @@ export async function sign_ratchet_prekey_bundle(
   signed_prekey: string,
   pq_identity_key?: string | null,
 ): Promise<string> {
+  const text = pq_identity_key
+    ? build_ratchet_prekey_canonical_v2(
+        kem_identity_key,
+        signed_prekey,
+        pq_identity_key,
+      )
+    : build_ratchet_prekey_canonical(kem_identity_key, signed_prekey);
+
+  return sign_cleartext(identity_secret_key, passphrase, text);
+}
+
+export async function sign_cleartext(
+  identity_secret_key: string,
+  passphrase: string,
+  text: string,
+): Promise<string> {
   const openpgp = await load_openpgp();
 
   const identity_key = await openpgp.decryptKey({
@@ -150,14 +166,6 @@ export async function sign_ratchet_prekey_bundle(
     }),
     passphrase,
   });
-
-  const text = pq_identity_key
-    ? build_ratchet_prekey_canonical_v2(
-        kem_identity_key,
-        signed_prekey,
-        pq_identity_key,
-      )
-    : build_ratchet_prekey_canonical(kem_identity_key, signed_prekey);
   const message = await openpgp.createCleartextMessage({ text });
   const signed = await openpgp.sign({
     message,

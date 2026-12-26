@@ -231,7 +231,7 @@ async function legacy_prekey_signature(
   return array_to_base64(new Uint8Array(signature_hash));
 }
 
-async function select_bundle_signing_key(
+export async function select_bundle_signing_key(
   vault: EncryptedVault,
 ): Promise<string> {
   return (await select_published_signing_key(vault)) ?? vault.identity_key;
