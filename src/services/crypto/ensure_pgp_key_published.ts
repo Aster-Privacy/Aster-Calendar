@@ -29,6 +29,10 @@ import {
   get_passphrase_from_memory,
   is_vault_owned_by,
 } from "@/services/crypto/memory_key_store";
+import {
+  capture_publish_owner_check,
+  type PublishOwnerCheck,
+} from "@/services/crypto/publish_owner";
 
 const PGP_PRIVATE_KEY_HEADER = "-----BEGIN PGP PRIVATE KEY";
 
@@ -44,6 +48,7 @@ export type PgpPublishHealResult =
 export async function ensure_pgp_key_published(options?: {
   force?: boolean;
 }): Promise<PgpPublishHealResult> {
+  const owner_is_current = await capture_publish_owner_check();
   const account = await get_current_account().catch(() => null);
   const account_id = account?.user?.id;
 
@@ -95,7 +100,11 @@ export async function ensure_pgp_key_published(options?: {
 
   const healed =
     state === "publishable"
-      ? await republish_identity_key(vault.identity_key, passphrase)
+      ? await republish_identity_key(
+          vault.identity_key,
+          passphrase,
+          owner_is_current,
+        )
       : await rekey_unpublishable_identity_key(
           account?.user?.email ?? null,
           account?.user?.display_name ?? null,
@@ -189,6 +198,7 @@ async function identity_key_state(
 export async function republish_identity_key(
   armored_identity_key: string,
   passphrase: string,
+  owner_is_current: PublishOwnerCheck,
 ): Promise<boolean> {
   const openpgp = await load_openpgp();
 
@@ -209,6 +219,8 @@ export async function republish_identity_key(
       },
       passphrase,
     );
+
+    if (!(await owner_is_current())) return false;
 
     const result = await republish_pgp_key(
       pgp_key_data as unknown as Record<string, unknown>,
