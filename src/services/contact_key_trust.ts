@@ -22,6 +22,7 @@ import {
   resolve_recipient_bundle,
   resolve_recipient_identity,
 } from "./crypto/address_identity_directory";
+import { get_current_account_id } from "./account_manager";
 import {
   clear_ratchet_lookup_misses,
   is_address_identity_absent,
@@ -188,6 +189,7 @@ export async function review_contact_key(
 
     if (!username || !prompt_handler) return "failed";
 
+    const account_id = await get_current_account_id();
     const shown = await fetch_published_keys(username, pin_id);
     const change = await describe_change(pin_id, shown);
 
@@ -200,6 +202,7 @@ export async function review_contact_key(
     const current = await fetch_published_keys(username, pin_id);
 
     if (!same_published_keys(shown, current)) return "failed";
+    if ((await get_current_account_id()) !== account_id) return "failed";
 
     await trust_recipient_keys(
       pin_id,

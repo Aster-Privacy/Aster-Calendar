@@ -36,6 +36,7 @@ const h = vi.hoisted(() => ({
   owner_key: null as string | null,
   owner_failure: null as { code: string; status?: number } | null,
   lookups_cleared: 0,
+  account_id: "acct-1",
 }));
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
@@ -57,7 +58,7 @@ vi.mock("@/services/crypto/encrypted_storage", async () => ({
 }));
 
 vi.mock("@/services/account_manager", () => ({
-  get_current_account_id: async () => "acct-1",
+  get_current_account_id: async () => h.account_id,
 }));
 
 vi.mock("@/services/crypto/address_identity_directory", () => ({
@@ -172,6 +173,7 @@ describe("review_contact_key", () => {
     h.owner_failure = null;
     h.lookups_cleared = 0;
     shown = [];
+    h.account_id = "acct-1";
     mark_account_key_load_settled(true);
     await check_and_pin_identity(CONTACT, SAVED_KEY);
     await check_owner_key_pin(CONTACT, saved_owner);
@@ -221,6 +223,16 @@ describe("review_contact_key", () => {
   it("trusts nothing when the owner key changes before the answer", async () => {
     answer(true, () => {
       h.owner_key = new_owner;
+    });
+    const before = new Map(h.store);
+
+    expect(await review_contact_key(CONTACT)).toBe("failed");
+    expect(h.store).toEqual(before);
+  });
+
+  it("trusts nothing when the account changes before the answer", async () => {
+    answer(true, () => {
+      h.account_id = "acct-2";
     });
     const before = new Map(h.store);
 
