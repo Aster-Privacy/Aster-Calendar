@@ -407,15 +407,23 @@ async function end_session(entry: ServerSignOut): Promise<Outcome> {
     if (!is_refused(response)) return "keep";
   }
 
-  if (!entry.refresh_token) return "keep";
+  const refresh_token = owned_token(entry.refresh_token, entry.account_id);
 
-  const refreshed = await post_detached(REFRESH_PATH, {
-    refresh_token: entry.refresh_token,
-    expected_user_id: entry.account_id,
-  });
+  if (!refresh_token) return "keep";
+
+  const saved = { refresh_token, expected_user_id: entry.account_id };
+  const direct = await post_detached(SIGN_OUT_PATH, saved);
+
+  if (direct.ok) return "ended";
+  if (!is_refused(direct)) return "keep";
+
+  const refreshed = await post_detached(REFRESH_PATH, saved);
 
   if (!refreshed.ok) {
-    return (await is_session_over(refreshed)) ? "ended" : "keep";
+    const is_over =
+      direct.status !== 403 && (await is_session_over(refreshed));
+
+    return is_over ? "ended" : "keep";
   }
 
   const session = (await refreshed.json()) as RefreshedSession;
@@ -423,7 +431,7 @@ async function end_session(entry: ServerSignOut): Promise<Outcome> {
   const csrf_token = session.csrf_token || null;
 
   await save_renewed_session(entry.id, {
-    refresh_token: session.refresh_token || entry.refresh_token,
+    refresh_token: session.refresh_token || refresh_token,
     access_token,
     csrf_token,
   });

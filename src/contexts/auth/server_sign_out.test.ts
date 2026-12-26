@@ -135,20 +135,25 @@ function hold_live_session(): Promise<string | null> {
 function respond_with(
   refresh: () => Response,
   sign_out: () => Response = () => answer(200),
+  saved_sign_out: () => Response = () => answer(401),
 ): void {
   mocks.fetch.mockImplementation(async (url: string, init: RequestInit) => {
     const held = await read_server_sign_outs();
 
+    const body = JSON.parse(String(init.body));
+
     requests.push({
       path: url.slice(url.indexOf("/core/v1/")),
-      body: JSON.parse(String(init.body)),
+      body,
       headers: init.headers as Record<string, string>,
       credentials: init.credentials,
       stored_token: held[0]?.refresh_token,
       stored_access: held[0]?.access_token,
     });
 
-    return url.endsWith("/auth/refresh") ? refresh() : sign_out();
+    if (url.endsWith("/auth/refresh")) return refresh();
+
+    return body.refresh_token ? saved_sign_out() : sign_out();
   });
 }
 
@@ -187,12 +192,16 @@ describe("finishing a sign-out on the server", () => {
     respond_with(() => answer(200, REFRESHED));
     await finish_server_sign_outs();
 
-    expect(paths()).toEqual(["/core/v1/auth/refresh", "/core/v1/auth/logout"]);
-    expect(requests[0].body).toMatchObject({
+    expect(paths()).toEqual([
+      "/core/v1/auth/logout",
+      "/core/v1/auth/refresh",
+      "/core/v1/auth/logout",
+    ]);
+    expect(requests[1].body).toMatchObject({
       refresh_token: "user-1.refresh-1",
       expected_user_id: "user-1",
     });
-    expect(requests[1].headers).toMatchObject({
+    expect(requests[2].headers).toMatchObject({
       Authorization: "Bearer user-1.access-2",
       "X-CSRF-Token": "csrf-2",
     });
@@ -220,16 +229,16 @@ describe("finishing a sign-out on the server", () => {
     );
 
     await finish_server_sign_outs();
-    expect(requests[1].stored_token).toBe("user-1.refresh-2");
-    expect(requests[1].stored_access).toBe("user-1.access-2");
+    expect(requests[2].stored_token).toBe("user-1.refresh-2");
+    expect(requests[2].stored_access).toBe("user-1.access-2");
 
     respond_with(
       () => answer(503),
       () => answer(401),
     );
     await finish_server_sign_outs();
-    expect(requests[2].headers.Authorization).toBe("Bearer user-1.access-2");
-    expect(requests[3].body.refresh_token).toBe("user-1.refresh-2");
+    expect(requests[3].headers.Authorization).toBe("Bearer user-1.access-2");
+    expect(requests[4].body.refresh_token).toBe("user-1.refresh-2");
   });
 
   it("forgets the sign-out when the server no longer knows the session", async () => {
@@ -238,7 +247,10 @@ describe("finishing a sign-out on the server", () => {
 
     await finish_server_sign_outs();
 
-    expect(paths()).toEqual(["/core/v1/auth/refresh"]);
+    expect(paths()).toEqual([
+      "/core/v1/auth/logout",
+      "/core/v1/auth/refresh",
+    ]);
     expect(await read_server_sign_outs()).toEqual([]);
   });
 
@@ -272,6 +284,7 @@ describe("finishing a sign-out on the server", () => {
     await finish_server_sign_outs();
 
     expect(requests.map((request) => request.credentials)).toEqual([
+      "omit",
       "omit",
       "omit",
     ]);
@@ -319,10 +332,11 @@ describe("finishing a sign-out on the server", () => {
 
     expect(paths()).toEqual([
       "/core/v1/auth/logout",
+      "/core/v1/auth/logout",
       "/core/v1/auth/refresh",
       "/core/v1/auth/logout",
     ]);
-    expect(requests[2].stored_token).toBe("user-1.refresh-2");
+    expect(requests[3].stored_token).toBe("user-1.refresh-2");
     expect(await read_server_sign_outs()).toEqual([]);
   });
 
@@ -348,7 +362,7 @@ describe("finishing a sign-out on the server", () => {
 
     await finish_server_sign_outs();
 
-    expect(requests).toHaveLength(3);
+    expect(requests).toHaveLength(4);
     expect(await read_server_sign_outs()).toHaveLength(1);
   });
 
@@ -384,8 +398,8 @@ describe("finishing a sign-out on the server", () => {
       clock = REUSE_WINDOW_MS - 1;
       await finish_server_sign_outs();
 
-      expect(requests[1].body.refresh_token).toBe("user-1.refresh-1");
-      expect(paths()[2]).toBe("/core/v1/auth/logout");
+      expect(requests[3].body.refresh_token).toBe("user-1.refresh-1");
+      expect(paths()[4]).toBe("/core/v1/auth/logout");
       expect(await read_server_sign_outs()).toEqual([]);
     });
 
@@ -399,7 +413,9 @@ describe("finishing a sign-out on the server", () => {
       await finish_server_sign_outs();
 
       expect(paths()).toEqual([
+        "/core/v1/auth/logout",
         "/core/v1/auth/refresh",
+        "/core/v1/auth/logout",
         "/core/v1/auth/refresh",
       ]);
       expect(await read_server_sign_outs()).toEqual([]);
@@ -450,8 +466,12 @@ describe("finishing a sign-out on the server", () => {
 
     await finish_server_sign_outs();
 
-    expect(paths()).toEqual(["/core/v1/auth/refresh", "/core/v1/auth/logout"]);
-    expect(requests[1].headers).toMatchObject({
+    expect(paths()).toEqual([
+      "/core/v1/auth/logout",
+      "/core/v1/auth/refresh",
+      "/core/v1/auth/logout",
+    ]);
+    expect(requests[2].headers).toMatchObject({
       Authorization: "Bearer user-1.access-2",
       "X-CSRF-Token": "csrf-2",
     });
@@ -466,7 +486,11 @@ describe("finishing a sign-out on the server", () => {
     respond_with(() => answer(200, REFRESHED));
     await finish_server_sign_outs();
 
-    expect(paths()).toEqual(["/core/v1/auth/refresh", "/core/v1/auth/logout"]);
+    expect(paths()).toEqual([
+      "/core/v1/auth/logout",
+      "/core/v1/auth/refresh",
+      "/core/v1/auth/logout",
+    ]);
     expect(paths()).not.toContain("/core/v1/auth/logout-all");
   });
 
