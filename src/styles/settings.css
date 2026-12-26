@@ -12,6 +12,7 @@
     var(--bg-primary)
   );
   --aster-island-radius: 20px;
+  --aster-island-stack-gap: 3px;
   --aster-island-row-pad-x: clamp(16px, 2vw, 24px);
   --aster-island-row-pad-y: 14px;
   --aster-island-row-min-height: 60px;
