@@ -506,7 +506,7 @@ function SettingsContentInner(props: SettingsContentProps) {
           </div>
         </nav>
         <div className="flex-shrink-0 px-3 pt-2 pb-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <UpNextCard on_open={open_up_next_event} />
+          <UpNextCard className="px-2.5" on_open={open_up_next_event} />
         </div>
       </aside>
 

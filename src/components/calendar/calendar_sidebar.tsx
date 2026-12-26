@@ -764,7 +764,7 @@ export function CalendarSidebar({
         </div>
         {mini_rows.map((row, row_index) => (
           <div
-            className="grid grid-cols-7 gap-y-0.5"
+            className="mt-0.5 grid grid-cols-7"
             key={row_index}
             role="row"
           >
@@ -1655,7 +1655,7 @@ export function CalendarSidebar({
           )}
 
           {!calendars_collapsed && (
-            <div className={is_collapsed ? undefined : "py-1"}>
+            <div className={is_collapsed ? "mt-0.5" : "py-1"}>
               {calendar_rows}
               {calendars.length > 0 && !birthdays_removed && birthday_row}
               {holiday_rows}

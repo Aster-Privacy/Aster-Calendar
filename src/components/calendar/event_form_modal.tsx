@@ -1222,7 +1222,7 @@ export function EventFormModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         aria-labelledby={heading_id}
         aria-modal="true"
-        className="aster_floating aster_dialog_surface calendar_form_radius relative flex max-h-[calc(100dvh-24px)] w-full max-w-[600px] flex-col overflow-hidden"
+        className="aster_floating aster_dialog_surface relative flex max-h-[calc(100dvh-24px)] w-full max-w-[600px] flex-col overflow-hidden"
         data-calendar-surface=""
         initial={reduce_motion ? false : { opacity: 0, scale: 0.98, y: 6 }}
         role="dialog"
@@ -1754,6 +1754,7 @@ export function EventFormModal({
               )}
 
               <FieldRow
+                align_top
                 icon={<BellIcon className="h-4 w-4" strokeWidth={1.75} />}
               >
                 <EventReminderEditor

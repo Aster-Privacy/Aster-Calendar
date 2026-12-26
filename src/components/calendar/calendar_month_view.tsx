@@ -1249,7 +1249,7 @@ export const CalendarMonthView = memo(function CalendarMonthView({
                   </button>
                 )}
 
-                <div className="group/working relative flex flex-shrink-0 items-center justify-center gap-1.5 pt-1 pb-0.5">
+                <div className={`group/working relative flex flex-shrink-0 items-center justify-center gap-1.5 pb-0.5 ${is_phone && show_week_numbers ? "pt-6" : "pt-1"}`}>
                   {working_location && (
                     <span
                       className="absolute end-1 top-1 z-[3]"

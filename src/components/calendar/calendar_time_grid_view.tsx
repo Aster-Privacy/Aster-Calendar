@@ -2424,7 +2424,7 @@ export const CalendarTimeGridView = memo(function CalendarTimeGridView({
               return (
                 <span
                   key={hour}
-                  className={`absolute leading-none tabular-nums text-txt-muted -translate-y-1/2 whitespace-nowrap ${is_phone ? "end-2 text-[10px]" : "end-3.5 text-[11px]"}`}
+                  className={`absolute leading-none tabular-nums text-txt-muted -translate-y-1/2 whitespace-nowrap ${is_phone ? "end-1.5 text-[10px]" : "end-3.5 text-[11px]"}`}
                   dir="ltr"
                   style={{ top: hour * HOUR_HEIGHT_PX }}
                 >
@@ -2779,7 +2779,7 @@ export const CalendarTimeGridView = memo(function CalendarTimeGridView({
                           {...(is_active || is_any_drag
                             ? {}
                             : event_tooltip.bind(tooltip_content_of(event)))}
-                          className="absolute flex flex-col items-stretch justify-start text-start overflow-hidden leading-tight hover:z-30 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-color)] focus-visible:z-30 touch-pan-y select-none [-webkit-touch-callout:none]"
+                          className={`absolute flex flex-col items-stretch ${chip_height < 34 ? "justify-center" : "justify-start"} text-start overflow-hidden leading-tight hover:z-30 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-color)] focus-visible:z-30 touch-pan-y select-none [-webkit-touch-callout:none]`}
                           style={{
                             top: Math.max(
                               0,

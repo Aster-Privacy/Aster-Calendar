@@ -185,7 +185,7 @@ export function CalendarHeader({
         <CalendarOfflinePill />
 
         {can_page && view_mode !== "agenda" && (
-          <div className="-mx-0.5 flex flex-shrink-0 items-center">
+          <div className="flex flex-shrink-0 items-center gap-0.5">
             <button
               aria-label={t("calendar.previous_period")}
               className={PHONE_ICON_BUTTON}
@@ -264,7 +264,7 @@ export function CalendarHeader({
         </PillButton>
 
         <div
-          className={`flex-shrink-0 items-center ${can_page ? "flex" : "hidden"}`}
+          className={`flex-shrink-0 items-center gap-1 ${can_page ? "flex" : "hidden"}`}
         >
           <Tooltip tip={`${t("calendar.previous_period")} (K)`}>
             <button
@@ -407,7 +407,7 @@ export function CalendarHeader({
           </button>
         </Tooltip>
 
-        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center">
+        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center [&_button]:gap-0">
           <EncryptionInfoDropdown
             description_key="calendar.only_you_can_read_calendar"
             e2e_verified={true}
