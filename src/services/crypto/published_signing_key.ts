@@ -24,6 +24,10 @@ import {
   select_private_key_matching_public,
   verify_ratchet_prekey_bundle_detailed,
 } from "./key_manager_pgp";
+import {
+  capture_publish_owner_check,
+  type PublishOwnerCheck,
+} from "./publish_owner";
 
 import { load_openpgp } from "@/services/crypto/openpgp_loader";
 
@@ -38,9 +42,11 @@ interface CacheEntry {
 }
 
 let cache: CacheEntry | null = null;
+let cache_generation = 0;
 
 export function reset_published_signing_key_cache(): void {
   cache = null;
+  cache_generation += 1;
 }
 
 export function reset_published_key_heal_attempts(): void {
@@ -61,6 +67,7 @@ async function fetch_published_public_key(): Promise<string | null> {
     return cache.public_key;
   }
 
+  const generation = cache_generation;
   const email = await current_account_email();
 
   if (!email) return null;
@@ -71,7 +78,7 @@ async function fetch_published_public_key(): Promise<string | null> {
 
   if (!public_key) return null;
 
-  cache = { public_key, fetched_at: now };
+  if (generation === cache_generation) cache = { public_key, fetched_at: now };
 
   return public_key;
 }
@@ -85,6 +92,7 @@ export function signing_key_candidates(vault: EncryptedVault): string[] {
 export async function select_published_signing_key(
   vault: EncryptedVault,
 ): Promise<string | null> {
+  const owner_is_current = await capture_publish_owner_check();
   const candidates = signing_key_candidates(vault);
 
   if (candidates.length === 0) return vault.identity_key;
@@ -112,7 +120,7 @@ export async function select_published_signing_key(
     return vault.identity_key;
   }
 
-  const healed = await heal_published_key_mismatch(vault);
+  const healed = await heal_published_key_mismatch(vault, owner_is_current);
 
   return healed ? vault.identity_key : null;
 }
@@ -166,6 +174,7 @@ export async function published_bundle_needs_resigning(
 
 async function heal_published_key_mismatch(
   vault: EncryptedVault,
+  owner_is_current: PublishOwnerCheck,
 ): Promise<boolean> {
   if (!vault.identity_key.trimStart().startsWith(PGP_PRIVATE_KEY_HEADER)) {
     return false;
@@ -179,13 +188,19 @@ async function heal_published_key_mismatch(
   const passphrase = get_passphrase_from_memory();
 
   if (!passphrase) return false;
+  if (!(await owner_is_current())) return false;
 
   heal_attempted_account_ids.add(email);
 
   const { republish_identity_key } = await import("./ensure_pgp_key_published");
-  const healed = await republish_identity_key(vault.identity_key, passphrase);
+  const healed = await republish_identity_key(
+    vault.identity_key,
+    passphrase,
+    owner_is_current,
+  );
 
   if (healed) reset_published_signing_key_cache();
+  else if (!(await owner_is_current())) heal_attempted_account_ids.delete(email);
 
   return healed;
 }

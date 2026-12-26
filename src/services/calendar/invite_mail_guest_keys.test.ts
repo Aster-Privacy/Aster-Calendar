@@ -44,6 +44,7 @@ const get_recipient_public_key = vi.fn();
 const external_route_status = vi.fn();
 const accept_external_route = vi.fn();
 const withdraw_route = vi.fn();
+const is_recipient_flagged_untrusted = vi.fn();
 const route_prompt = vi.fn();
 const preferences = { require_encryption: false };
 const get_preferences = vi.fn();
@@ -76,6 +77,12 @@ vi.mock("@/services/crypto/hosted_contact_route", () => ({
   accept_external_route: (...args: unknown[]) => accept_external_route(...args),
   forget_external_route: async () => undefined,
   has_open_route: () => false,
+}));
+
+vi.mock("@/services/crypto/ratchet_identity_pin", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  is_recipient_flagged_untrusted: (...args: unknown[]) =>
+    is_recipient_flagged_untrusted(...args),
 }));
 
 vi.mock("@/services/account_manager", async (import_original) => ({
@@ -224,6 +231,8 @@ beforeEach(() => {
   withdraw_route.mockImplementation(() => {
     external_route_status.mockResolvedValue("blocked");
   });
+  is_recipient_flagged_untrusted.mockReset();
+  is_recipient_flagged_untrusted.mockResolvedValue(false);
   route_prompt.mockReset();
   route_prompt.mockResolvedValue(true);
   set_recipient_route_prompt_handler(null);
@@ -410,6 +419,41 @@ describe("guest keys on invitations", () => {
 
     expect(queue_email).not.toHaveBeenCalled();
     expect(result).toEqual({ sent: 0, failed: 0, declined: true });
+  });
+
+  describe("when the key turns out to be untrusted during the send", () => {
+    beforeEach(() => {
+      queue_email.mockImplementation((email: QueuedEmail) => {
+        is_recipient_flagged_untrusted.mockImplementation(
+          async (address: string) => address === email.to[0].toLowerCase(),
+        );
+        email.on_cancel();
+
+        return "queued-1";
+      });
+    });
+
+    it("gives the reason for the invitation on the first try", async () => {
+      const result = await invite_result(["Friend@astermail.org"]);
+
+      expect(result).toMatchObject({ sent: 0, failed: 1 });
+      expect(unsent_guests(result)).toEqual([
+        ["Friend@astermail.org", "errors.recipient_key_untrusted"],
+      ]);
+    });
+
+    it("gives the reason for the reply on the first try", async () => {
+      expect(
+        await send_reply({
+          event: make_event(["me@astermail.org"]),
+          organizer: HOST,
+          attendee: { email: "me@astermail.org", display_name: "Me" },
+          response: "accepted",
+          t,
+          language: "en-US",
+        }),
+      ).toBe("errors.recipient_key_untrusted");
+    });
   });
 
   it("blocks the send when a guest key is untrusted", async () => {

@@ -30,8 +30,10 @@ import { api_client } from "@/services/api/client";
 import { republish_pgp_key } from "@/services/api/key_rotation";
 import { rekey_pgp_if_needed } from "@/services/pgp_rekey_service";
 import { install_missing_identity_key } from "@/services/crypto/install_missing_identity_key";
+import { get_current_account_id } from "@/services/account_manager";
 import {
   get_vault_from_memory,
+  get_vault_owner_id,
   get_passphrase_from_memory,
   is_vault_owned_by,
 } from "@/services/crypto/memory_key_store";
@@ -48,6 +50,7 @@ vi.mock("@/services/api/key_rotation", () => ({
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
   get_vault_from_memory: vi.fn(),
+  get_vault_owner_id: vi.fn(),
   get_passphrase_from_memory: vi.fn(),
   is_vault_owned_by: vi.fn(),
 }));
@@ -60,6 +63,7 @@ vi.mock("@/services/account_manager", () => ({
       display_name: "test_user",
     },
   })),
+  get_current_account_id: vi.fn(),
 }));
 
 vi.mock("@/services/pgp_rekey_service", () => ({
@@ -102,6 +106,8 @@ describe("ensure_pgp_key_published", () => {
     reset_pgp_publish_attempt();
     vi.mocked(get_passphrase_from_memory).mockReturnValue(PASSPHRASE);
     vi.mocked(is_vault_owned_by).mockReturnValue(true);
+    vi.mocked(get_vault_owner_id).mockReturnValue("test-account-id");
+    vi.mocked(get_current_account_id).mockResolvedValue("test-account-id");
     vi.mocked(rekey_pgp_if_needed).mockResolvedValue(true);
   });
 
@@ -134,6 +140,24 @@ describe("ensure_pgp_key_published", () => {
     );
     expect(payload.encrypted_private_key.length).toBeGreaterThan(0);
     expect(payload.private_key_nonce.length).toBeGreaterThan(0);
+  });
+
+  it("publishes nothing when the account changes during the heal", async () => {
+    vi.mocked(get_vault_from_memory).mockReturnValue({
+      identity_key: await generate_armored_private_key(),
+    } as never);
+    vi.mocked(republish_pgp_key).mockResolvedValue({
+      data: { fingerprint: "ABC", success: true },
+    });
+    vi.mocked(api_client.get).mockImplementation(async () => {
+      vi.mocked(get_vault_owner_id).mockReturnValue("other-account-id");
+      vi.mocked(get_current_account_id).mockResolvedValue("other-account-id");
+
+      return { error: "PGP key not found", code: "NOT_FOUND" };
+    });
+
+    expect(await ensure_pgp_key_published()).toBe("failed");
+    expect(republish_pgp_key).not.toHaveBeenCalled();
   });
 
   it("does nothing when the server already has a key", async () => {

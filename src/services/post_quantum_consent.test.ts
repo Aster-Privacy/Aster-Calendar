@@ -27,6 +27,13 @@ vi.mock("@/services/send_queue_encryption", () => ({
     check_post_quantum_status(...args),
 }));
 
+const has_unopenable_saved_key = vi.fn();
+
+vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
+  has_unopenable_saved_key: (...args: unknown[]) =>
+    has_unopenable_saved_key(...args),
+}));
+
 const {
   ensure_post_quantum_consent,
   find_blocked_recipients,
@@ -48,6 +55,8 @@ function coverage(
 beforeEach(() => {
   check_post_quantum_status.mockReset();
   check_post_quantum_status.mockResolvedValue(coverage());
+  has_unopenable_saved_key.mockReset();
+  has_unopenable_saved_key.mockResolvedValue(false);
   set_post_quantum_prompt_handler(null);
 });
 
@@ -123,6 +132,21 @@ describe("ensure_post_quantum_consent", () => {
       (await ensure_post_quantum_consent(["a@astermail.org"], SENDER))
         .blocked_by,
     ).toBe("errors.key_trust_check_failed");
+  });
+
+  it("blocks a saved key that cannot be opened with its own reason", async () => {
+    has_unopenable_saved_key.mockResolvedValue(true);
+
+    expect(
+      await ensure_post_quantum_consent(["a@astermail.org"], SENDER),
+    ).toEqual({
+      proceed: false,
+      allow_non_post_quantum: false,
+      blocked_by: "errors.recipient_key_unreadable",
+    });
+    expect(await find_blocked_recipients(["a@astermail.org"], SENDER)).toEqual(
+      new Map([["a@astermail.org", "errors.recipient_key_unreadable"]]),
+    );
   });
 });
 

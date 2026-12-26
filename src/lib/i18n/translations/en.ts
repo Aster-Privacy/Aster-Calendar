@@ -43,6 +43,14 @@ export const en: Translations = {
     key_trust_change_message:
       "The encryption key for {{recipients}} changed since the last lookup. Check the new fingerprint with the recipient over another channel before you send.",
     key_trust_change_detail: "{{email}}: was {{prior}}, now {{current}}.",
+    key_trust_unreadable_message:
+      "The saved encryption key for {{recipients}} can't be read on this device. Check the current fingerprint with the recipient over another channel before you send.",
+    key_trust_unreadable_detail: "{{email}}: now {{current}}.",
+    key_trust_absent_title: "Remove the saved encryption key?",
+    key_trust_absent_message:
+      "The saved encryption key for {{recipients}} can't be read on this device, and no encryption key was found for this address. If you remove the saved key, the next key that appears for this address is trusted on first use. If there's still no key when you send, an invitation to an address outside Aster goes out without end-to-end encryption, unless your settings require encryption.",
+    key_trust_partial_detail:
+      "Part of the saved key for {{email}} can't be read, and no replacement was found. That part is removed, and the next key that appears in its place is trusted on first use.",
     key_trust_unconfirmed_title: "Encryption key not confirmed",
     key_trust_unconfirmed_message:
       "This device hasn't confirmed the encryption key for {{recipients}}. Before you continue, compare the fingerprint with them another way.",
@@ -8768,6 +8776,8 @@ export const en: Translations = {
     recipient_identity_untrusted:
       "The encryption key for {{email}} changed, and the new key can't be confirmed. To send to this address, confirm the change with them another way, then choose Trust new key.",
     trust_new_key: "Trust new key",
+    trust_new_key_failed:
+      "The encryption key changed or couldn't be checked, so it wasn't trusted. To review the current key, try again.",
     encrypted_message_unavailable:
       "This message could not be decrypted. The sender may have used an outdated key.",
     pgp_password_protected_title: "Password protected message",
@@ -10412,6 +10422,8 @@ export const en: Translations = {
       "The message password is too weak, so the message wasn't sent. Use at least 12 characters, and include a number, a symbol, or both uppercase and lowercase letters.",
     recipient_key_untrusted:
       "A recipient's encryption key changed, so the message wasn't sent. To send it, confirm the change with them another way, then choose Trust new key.",
+    recipient_key_unreadable:
+      "A recipient's saved encryption key can't be read on this device, so the message wasn't sent. To send it, confirm their key with them another way, then choose Trust new key.",
     key_trust_check_failed:
       "Couldn't check the recipients' encryption keys, so the message wasn't sent. Check your connection and try again.",
     encryption_setting_load_failed:
@@ -12345,6 +12357,8 @@ export const en: Translations = {
       "Your response is saved. The organizer wasn't notified.",
     invite_card_reply_sent: "Your reply went to the organizer.",
     invite_card_reply_send_failed: "Your reply was saved but did not send.",
+    invite_reply_respond_again:
+      "Your reply hasn't been sent yet. To send it, respond to the invitation again.",
     invite_card_guests: "Guests",
     invite_card_you: "You",
     invite_card_loading: "Reading the invitation...",

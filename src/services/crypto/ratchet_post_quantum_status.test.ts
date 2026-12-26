@@ -46,6 +46,7 @@ vi.mock("./ratchet_identity_pin", async (import_original) => ({
   is_recipient_flagged_untrusted: vi.fn(async () => false),
   is_recipient_bundle_accepted: vi.fn(async () => h.accepted),
   has_peer_signed_pq: vi.fn(async () => h.signed_pq_seen),
+  lookup_identity_pin_record: vi.fn(async () => null),
 }));
 
 vi.mock("./key_manager_pgp", () => ({

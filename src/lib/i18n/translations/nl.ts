@@ -42,6 +42,14 @@ export const nl = {
     key_trust_change_message:
       "De versleutelingssleutel van {{recipients}} is sinds de vorige opvraging gewijzigd. Controleer de nieuwe vingerafdruk via een ander kanaal bij de ontvanger voordat je verzendt.",
     key_trust_change_detail: "{{email}}: was {{prior}}, nu {{current}}.",
+    key_trust_unreadable_message:
+      "De opgeslagen versleutelingssleutel van {{recipients}} kan op dit apparaat niet worden gelezen. Controleer de huidige vingerafdruk via een ander kanaal bij de ontvanger voordat je verzendt.",
+    key_trust_unreadable_detail: "{{email}}: nu {{current}}.",
+    key_trust_absent_title: "Opgeslagen versleutelingssleutel verwijderen?",
+    key_trust_absent_message:
+      "De opgeslagen versleutelingssleutel van {{recipients}} kan op dit apparaat niet worden gelezen en er is geen versleutelingssleutel gevonden voor dit adres. Als je de opgeslagen sleutel verwijdert, wordt de volgende sleutel die voor dit adres verschijnt bij het eerste gebruik vertrouwd. Als er bij het verzenden nog steeds geen sleutel is, wordt een uitnodiging naar een adres buiten Aster zonder end-to-end-versleuteling verzonden, tenzij je instellingen versleuteling vereisen.",
+    key_trust_partial_detail:
+      "Een deel van de opgeslagen sleutel van {{email}} kan niet worden gelezen en er is geen vervanging gevonden. Dat deel wordt verwijderd en de volgende sleutel die ervoor in de plaats komt, wordt bij het eerste gebruik vertrouwd.",
     key_trust_unconfirmed_title: "Versleutelingssleutel niet bevestigd",
     key_trust_unconfirmed_message:
       "Dit apparaat heeft de versleutelingssleutel van {{recipients}} niet bevestigd. Vergelijk de vingerafdruk op een andere manier met deze persoon voordat je doorgaat.",
@@ -8978,6 +8986,8 @@ export const nl = {
     recipient_identity_untrusted:
       "De versleutelingssleutel voor {{email}} is gewijzigd en de nieuwe sleutel kan niet worden bevestigd. Bevestig de wijziging op een andere manier en kies daarna Nieuwe sleutel vertrouwen om naar dit adres te versturen.",
     trust_new_key: "Nieuwe sleutel vertrouwen",
+    trust_new_key_failed:
+      "De versleutelingssleutel is gewijzigd of kon niet worden gecontroleerd, dus deze is niet vertrouwd. Probeer het opnieuw om de huidige sleutel te bekijken.",
     encrypted_message_unavailable:
       "Dit bericht kon niet worden ontsleuteld. De afzender heeft mogelijk een verouderde sleutel gebruikt.",
     pgp_password_protected_title: "Bericht met wachtwoordbeveiliging",
@@ -10662,6 +10672,8 @@ export const nl = {
       "Het berichtwachtwoord is te zwak, dus het bericht is niet verstuurd. Gebruik minstens 12 tekens met een cijfer, een symbool of hoofdletters en kleine letters.",
     recipient_key_untrusted:
       "De versleutelingssleutel van een ontvanger is gewijzigd, dus het bericht is niet verstuurd. Bevestig de wijziging op een andere manier en kies daarna Nieuwe sleutel vertrouwen.",
+    recipient_key_unreadable:
+      "De opgeslagen versleutelingssleutel van een ontvanger kan op dit apparaat niet worden gelezen, dus het bericht is niet verstuurd. Bevestig de sleutel op een andere manier en kies daarna Nieuwe sleutel vertrouwen.",
     key_trust_check_failed:
       "De versleutelingssleutels van de ontvangers konden niet worden gecontroleerd, dus het bericht is niet verstuurd. Controleer je verbinding en probeer het opnieuw.",
     encryption_setting_load_failed:
@@ -12667,6 +12679,8 @@ export const nl = {
     invite_card_reply_sent: "Je antwoord is naar de organisator verstuurd.",
     invite_card_reply_send_failed:
       "Je antwoord is opgeslagen maar niet verstuurd.",
+    invite_reply_respond_again:
+      "Je antwoord is nog niet verstuurd. Reageer opnieuw op de uitnodiging om het te versturen.",
     invite_card_guests: "Gasten",
     invite_card_you: "Jij",
     invite_card_loading: "Uitnodiging lezen...",

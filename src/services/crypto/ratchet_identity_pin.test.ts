@@ -75,6 +75,9 @@ import {
   get_identity_change,
   get_identity_pin_record,
   get_pinned_identity_fingerprint,
+  has_unopenable_saved_key,
+  lookup_identity_pin_record,
+  lookup_owner_key_pin,
   reset_identity_pin,
 } from "@/services/crypto/ratchet_identity_pin";
 import {
@@ -82,6 +85,12 @@ import {
   get_peer_identity_event,
 } from "@/services/crypto/ratchet_verification_status";
 import { scoped_storage_name } from "@/services/crypto/storage_key_names";
+import { encrypted_get } from "@/services/crypto/encrypted_storage";
+import {
+  mark_account_key_load_settled,
+  mark_account_key_load_started,
+} from "@/services/crypto/account_key_events";
+import { KeyPinUnavailableError } from "@/services/crypto/ratchet_types";
 
 const KEY_A = btoa("identity-key-aaaaaaaaaaaaaaaaaaaaaaaa");
 const KEY_B = btoa("identity-key-bbbbbbbbbbbbbbbbbbbbbbbb");
@@ -251,6 +260,104 @@ describe("ratchet identity pin", () => {
   });
 });
 
+describe("saved contact key that cannot be opened", () => {
+  let name = "";
+
+  beforeEach(async () => {
+    h.store.clear();
+    h.key = new Uint8Array(32).fill(7);
+    mark_account_key_load_settled(true);
+    await check_and_pin_identity("alice", KEY_A);
+    name = await pin_name("ratchet_identity_pin_", "alice");
+    h.store.set(name, null);
+  });
+
+  it("is unreadable, while a contact without a saved key has none", async () => {
+    expect(await lookup_identity_pin_record("alice")).toBe("unreadable");
+    expect(await lookup_identity_pin_record("bob")).toBeNull();
+  });
+
+  it("is not replaced by a key the user has not accepted", async () => {
+    expect(await check_and_pin_identity("alice", KEY_B, true)).toBe("unknown");
+    expect(h.store.get(name)).toBeNull();
+  });
+
+  it("is replaced by the key the user accepts", async () => {
+    await trust_recipient_keys("alice", KEY_B, null);
+
+    expect(await check_and_pin_identity("alice", KEY_B)).toBe("ok");
+    expect(await check_and_pin_identity("alice", KEY_A)).toBe("drift");
+  });
+
+  it("is cleared when the user accepts a contact without that key", async () => {
+    const owner_name = await pin_name("ratchet_owner_key_pin_", "alice");
+
+    h.store.set(owner_name, null);
+    await trust_recipient_keys("alice", null, null);
+
+    expect(h.store.has(name)).toBe(false);
+    expect(h.store.has(owner_name)).toBe(false);
+  });
+
+  it("is reported only once the account keys are loaded and unlocked", async () => {
+    expect(await has_unopenable_saved_key(" Alice ")).toBe(true);
+    expect(await has_unopenable_saved_key("bob")).toBe(false);
+
+    mark_account_key_load_started();
+    expect(await has_unopenable_saved_key("alice")).toBe(false);
+
+    mark_account_key_load_settled(true);
+    h.key = null;
+    expect(await has_unopenable_saved_key("alice")).toBe(false);
+  });
+
+  it("blocks sending but not receiving when it is the owner key", async () => {
+    h.store.set(await pin_name("ratchet_owner_key_pin_", "alice"), null);
+
+    expect(await lookup_owner_key_pin("alice", true)).toBe("unreadable");
+    expect(await lookup_owner_key_pin("alice")).toBeNull();
+  });
+
+  it("is kept while the account keys are still loading", async () => {
+    mark_account_key_load_started();
+
+    await expect(
+      trust_recipient_keys("alice", KEY_B, null),
+    ).rejects.toBeInstanceOf(KeyPinUnavailableError);
+    expect(h.store.get(name)).toBeNull();
+  });
+
+  it("is kept while the vault is locked", async () => {
+    h.key = null;
+
+    await expect(trust_recipient_keys("alice", KEY_B, null)).rejects.toThrow();
+    expect(h.store.get(name)).toBeNull();
+  });
+
+  it("is kept when storage fails for a moment", async () => {
+    const read_stored = vi.mocked(encrypted_get).getMockImplementation()!;
+
+    vi.mocked(encrypted_get).mockImplementation(async (key, storage_key) => {
+      if (key === name) throw new Error("storage unavailable");
+
+      return read_stored(key, storage_key);
+    });
+
+    try {
+      await expect(
+        trust_recipient_keys("alice", KEY_B, null, ACCEPTED_BUNDLE),
+      ).rejects.toThrow("storage unavailable");
+    } finally {
+      vi.mocked(encrypted_get).mockImplementation(read_stored);
+    }
+
+    expect(h.store.get(name)).toBeNull();
+    expect(await is_recipient_bundle_accepted("alice", ACCEPTED_BUNDLE)).toBe(
+      false,
+    );
+  });
+});
+
 async function make_public_key(email: string): Promise<string> {
   const { publicKey } = await openpgp.generateKey({
     type: "ecc",
@@ -296,6 +403,29 @@ describe("owner key pin", () => {
     expect(await check_owner_key_pin("alice", owner_b)).toBe("changed");
     expect(await check_owner_key_pin("alice", owner_b)).toBe("changed");
     expect(await get_pinned_owner_key_fingerprint("alice")).toBe(pinned);
+  });
+
+  it("replaces an owner key that cannot be opened only when the user accepts one", async () => {
+    await check_owner_key_pin("alice", owner_a);
+
+    const name = await pin_name("ratchet_owner_key_pin_", "alice");
+
+    h.store.set(name, null);
+    mark_account_key_load_started();
+
+    await expect(check_owner_key_pin("alice", owner_b)).rejects.toBeInstanceOf(
+      KeyPinUnavailableError,
+    );
+    await expect(
+      trust_recipient_keys("alice", KEY_B, owner_b),
+    ).rejects.toBeInstanceOf(KeyPinUnavailableError);
+    expect(h.store.get(name)).toBeNull();
+
+    mark_account_key_load_settled(true);
+    await trust_recipient_keys("alice", KEY_B, owner_b);
+
+    expect(await check_owner_key_pin("alice", owner_b)).toBe("ok");
+    expect(await check_owner_key_pin("alice", owner_a)).toBe("changed");
   });
 
   it("returns unknown for a key it cannot parse", async () => {

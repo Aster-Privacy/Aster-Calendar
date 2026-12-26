@@ -43,6 +43,14 @@ export const it = {
     key_trust_change_message:
       "La chiave di crittografia di {{recipients}} è cambiata dall’ultima ricerca. Verifica la nuova impronta con il destinatario su un altro canale prima di inviare.",
     key_trust_change_detail: "{{email}}: prima {{prior}}, ora {{current}}.",
+    key_trust_unreadable_message:
+      "La chiave di crittografia salvata di {{recipients}} non può essere letta su questo dispositivo. Verifica l’impronta attuale con il destinatario su un altro canale prima di inviare.",
+    key_trust_unreadable_detail: "{{email}}: ora {{current}}.",
+    key_trust_absent_title: "Rimuovere la chiave di crittografia salvata?",
+    key_trust_absent_message:
+      "La chiave di crittografia salvata di {{recipients}} non può essere letta su questo dispositivo e non è stata trovata alcuna chiave di crittografia per questo indirizzo. Se rimuovi la chiave salvata, la prossima chiave che compare per questo indirizzo viene considerata attendibile al primo utilizzo. Se al momento dell’invio non c’è ancora una chiave, un invito a un indirizzo esterno ad Aster viene inviato senza crittografia end-to-end, a meno che le tue impostazioni non richiedano la crittografia.",
+    key_trust_partial_detail:
+      "Una parte della chiave salvata di {{email}} non può essere letta e non è stata trovata una chiave sostitutiva. Quella parte viene rimossa e la prossima chiave che compare al suo posto viene considerata attendibile al primo utilizzo.",
     key_trust_unconfirmed_title: "Chiave di crittografia non confermata",
     key_trust_unconfirmed_message:
       "Questo dispositivo non ha confermato la chiave di crittografia di {{recipients}}. Prima di continuare, confronta l'impronta con questa persona in un altro modo.",
@@ -9044,6 +9052,8 @@ export const it = {
     recipient_identity_untrusted:
       "La chiave di crittografia di {{email}} è cambiata e la nuova chiave non può essere confermata. Per scrivere a questo indirizzo, conferma la modifica con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
     trust_new_key: "Considera attendibile la nuova chiave",
+    trust_new_key_failed:
+      "La chiave di crittografia è cambiata o non è stato possibile verificarla, quindi non è stata considerata attendibile. Per esaminare la chiave attuale, riprova.",
     encrypted_message_unavailable:
       "Impossibile decifrare questo messaggio. Il mittente potrebbe aver utilizzato una chiave obsoleta.",
     pgp_password_protected_title: "Messaggio protetto da password",
@@ -10734,6 +10744,8 @@ export const it = {
       "La password del messaggio è troppo debole, quindi il messaggio non è stato inviato. Usa almeno 12 caratteri e includi un numero, un simbolo oppure lettere maiuscole e minuscole.",
     recipient_key_untrusted:
       "La chiave di crittografia di un destinatario è cambiata, quindi il messaggio non è stato inviato. Per inviarlo, conferma la modifica con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
+    recipient_key_unreadable:
+      "La chiave di crittografia salvata di un destinatario non può essere letta su questo dispositivo, quindi il messaggio non è stato inviato. Per inviarlo, conferma la chiave con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
     key_trust_check_failed:
       "Impossibile verificare le chiavi di crittografia dei destinatari, quindi il messaggio non è stato inviato. Controlla la connessione e riprova.",
     encryption_setting_load_failed:
@@ -12739,6 +12751,8 @@ export const it = {
       "La tua risposta è stata inviata all'organizzatore.",
     invite_card_reply_send_failed:
       "La tua risposta è stata salvata ma non inviata.",
+    invite_reply_respond_again:
+      "La tua risposta non è ancora stata inviata. Per inviarla, rispondi di nuovo all'invito.",
     invite_card_guests: "Ospiti",
     invite_card_you: "Tu",
     invite_card_loading: "Lettura dell'invito...",

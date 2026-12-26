@@ -41,6 +41,14 @@ export const pt_br = {
     key_trust_change_message:
       "A chave de criptografia de {{recipients}} mudou desde a última consulta. Confirme a nova impressão digital com o destinatário por outro canal antes de enviar.",
     key_trust_change_detail: "{{email}}: antes {{prior}}, agora {{current}}.",
+    key_trust_unreadable_message:
+      "A chave de criptografia salva de {{recipients}} não pode ser lida neste dispositivo. Confirme a impressão digital atual com o destinatário por outro canal antes de enviar.",
+    key_trust_unreadable_detail: "{{email}}: agora {{current}}.",
+    key_trust_absent_title: "Remover a chave de criptografia salva?",
+    key_trust_absent_message:
+      "A chave de criptografia salva de {{recipients}} não pode ser lida neste dispositivo, e nenhuma chave de criptografia foi encontrada para este endereço. Se você remover a chave salva, a próxima chave que aparecer para este endereço será considerada confiável no primeiro uso. Se ainda não houver uma chave no momento do envio, um convite para um endereço fora do Aster será enviado sem criptografia de ponta a ponta, a menos que suas configurações exijam criptografia.",
+    key_trust_partial_detail:
+      "Parte da chave salva de {{email}} não pode ser lida, e nenhuma substituta foi encontrada. Essa parte será removida, e a próxima chave que aparecer no lugar dela será considerada confiável no primeiro uso.",
     key_trust_unconfirmed_title: "Chave de criptografia não confirmada",
     key_trust_unconfirmed_message:
       "Este dispositivo não confirmou a chave de criptografia de {{recipients}}. Antes de continuar, compare a impressão digital com essa pessoa por outro meio.",
@@ -9038,6 +9046,8 @@ export const pt_br = {
     recipient_identity_untrusted:
       "A chave de criptografia de {{email}} mudou e não é possível confirmar a nova chave. Para enviar para este endereço, confirme a mudança com essa pessoa por outro meio e escolha Confiar na nova chave.",
     trust_new_key: "Confiar na nova chave",
+    trust_new_key_failed:
+      "A chave de criptografia mudou ou não pôde ser verificada, então ela não foi marcada como confiável. Para revisar a chave atual, tente novamente.",
     encrypted_message_unavailable:
       "Não foi possível descriptografar esta mensagem. O remetente pode ter usado uma chave desatualizada.",
     pgp_password_protected_title: "Mensagem protegida por senha",
@@ -10731,6 +10741,8 @@ export const pt_br = {
       "A senha da mensagem é fraca demais, então a mensagem não foi enviada. Use pelo menos 12 caracteres e inclua um número, um símbolo ou letras maiúsculas e minúsculas.",
     recipient_key_untrusted:
       "A chave de criptografia de um destinatário mudou, então a mensagem não foi enviada. Para enviá-la, confirme a mudança com essa pessoa por outro meio e escolha Confiar na nova chave.",
+    recipient_key_unreadable:
+      "A chave de criptografia salva de um destinatário não pode ser lida neste dispositivo, então a mensagem não foi enviada. Para enviá-la, confirme a chave com essa pessoa por outro meio e escolha Confiar na nova chave.",
     key_trust_check_failed:
       "Não foi possível verificar as chaves de criptografia dos destinatários, então a mensagem não foi enviada. Verifique sua conexão e tente novamente.",
     encryption_setting_load_failed:
@@ -12720,6 +12732,8 @@ export const pt_br = {
     invite_card_reply_sent: "Sua resposta foi enviada ao organizador.",
     invite_card_reply_send_failed:
       "Sua resposta foi salva, mas não foi enviada.",
+    invite_reply_respond_again:
+      "Sua resposta ainda não foi enviada. Para enviá-la, responda ao convite novamente.",
     invite_card_guests: "Convidados",
     invite_card_you: "Você",
     invite_card_loading: "Lendo o convite...",

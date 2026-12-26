@@ -61,6 +61,7 @@ import { RsvpReplyConfirmDialog } from "@/components/calendar/rsvp_reply_confirm
 import { EncryptionInfoDropdown } from "@/components/common/encryption_info_dropdown";
 import { PostQuantumSendPrompt } from "@/components/calendar/post_quantum_send_prompt";
 import { RecipientRoutePrompt } from "@/components/calendar/recipient_route_prompt";
+import { ContactKeyPrompt } from "@/components/calendar/contact_key_prompt";
 import { ActionToast } from "@/components/toast/action_toast";
 import { SimpleToast, show_toast } from "@/components/toast/simple_toast";
 import { use_auth } from "@/contexts/auth/use_auth_hook";
@@ -83,6 +84,8 @@ import {
   type RsvpReplyOutcome,
   type RsvpReplyRequest,
 } from "@/services/calendar/rsvp_reply";
+import { review_contact_key_with_notice } from "@/components/calendar/contact_key_review";
+import { is_contact_key_reason } from "@/services/contact_key_reason";
 import { is_own_address } from "@/services/calendar/own_addresses";
 import {
   calendar_now,
@@ -409,8 +412,18 @@ export function PanelBody({
     useState<RsvpReplyRequest | null>(null);
 
   const show_rsvp_outcome = useCallback(
-    (outcome: RsvpReplyOutcome) => {
+    (outcome: RsvpReplyOutcome, organizer_email: string) => {
       show_toast(t(rsvp_outcome_message(outcome)), rsvp_outcome_tone(outcome));
+
+      if (is_contact_key_reason(outcome)) {
+        void review_contact_key_with_notice(organizer_email, t).then(
+          (review) => {
+            if (review === "trusted") {
+              show_toast(t("calendar.invite_reply_respond_again"), "info");
+            }
+          },
+        );
+      }
     },
     [t],
   );
@@ -476,7 +489,7 @@ export function PanelBody({
           return;
         }
 
-        show_rsvp_outcome(outcome);
+        show_rsvp_outcome(outcome, request.organizer_email);
       } catch {
         show_toast(t("calendar.invite_save_failed"), "error");
       }
@@ -497,9 +510,9 @@ export function PanelBody({
         confirmed_organizer: true,
       });
 
-      show_rsvp_outcome(outcome);
+      show_rsvp_outcome(outcome, request.organizer_email);
     } catch {
-      show_rsvp_outcome("failed");
+      show_rsvp_outcome("failed", request.organizer_email);
     }
   }, [pending_rsvp_reply, show_rsvp_outcome]);
 
@@ -643,6 +656,7 @@ export default function MailPanelPage() {
       <SimpleToast />
       <PostQuantumSendPrompt />
       <RecipientRoutePrompt />
+      <ContactKeyPrompt />
     </aside>
   );
 }

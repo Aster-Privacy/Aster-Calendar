@@ -42,7 +42,10 @@ export async function guest_key_status(
 ): Promise<GuestEncryptionStatus> {
   if (!info.will_encrypt || !info.found || !info.public_key) return "transit";
 
-  const saved = await lookup_owner_key_pin(info.email.trim().toLowerCase());
+  const saved = await lookup_owner_key_pin(
+    info.email.trim().toLowerCase(),
+    true,
+  );
 
   if (saved === "unreadable") return "unknown";
   if (saved === null) return "encrypted";

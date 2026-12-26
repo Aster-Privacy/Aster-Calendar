@@ -45,7 +45,7 @@ export async function fetch_confirmed_member_key(
 
   const public_key = await fetch_member_public_key(username, email);
   const fingerprint = await owner_key_fingerprint(public_key);
-  const previous = await lookup_owner_key_pin(email.toLowerCase());
+  const previous = await lookup_owner_key_pin(email.toLowerCase(), true);
 
   if (!fingerprint || previous === "unreadable") throw unconfirmed();
 

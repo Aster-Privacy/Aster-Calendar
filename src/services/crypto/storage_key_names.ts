@@ -335,6 +335,17 @@ export async function scoped_get<T>(
   return encrypted_get<T>(name, storage_key);
 }
 
+export async function scoped_entry_exists(
+  prefix: string,
+  uid: string | null,
+  rest: string,
+): Promise<boolean> {
+  return (
+    (await encrypted_has(await scoped_storage_name(prefix, uid, rest))) ||
+    (await encrypted_has(plain_name(prefix, uid, rest)))
+  );
+}
+
 export async function scoped_set(
   prefix: string,
   uid: string | null,

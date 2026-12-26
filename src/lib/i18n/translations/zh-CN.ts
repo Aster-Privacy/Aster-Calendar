@@ -39,6 +39,14 @@ export const zh_CN = {
     key_trust_change_message:
       "自上次查询以来，{{recipients}} 的加密密钥已变更。发送前请通过其他渠道与收件人核对新的指纹。",
     key_trust_change_detail: "{{email}}：原为 {{prior}}，现为 {{current}}。",
+    key_trust_unreadable_message:
+      "此设备无法读取 {{recipients}} 的已保存加密密钥。发送前请通过其他渠道与收件人核对当前的指纹。",
+    key_trust_unreadable_detail: "{{email}}：现为 {{current}}。",
+    key_trust_absent_title: "要移除已保存的加密密钥吗？",
+    key_trust_absent_message:
+      "此设备无法读取 {{recipients}} 的已保存加密密钥，并且未找到此地址的加密密钥。如果移除已保存的密钥，此地址下次出现的密钥将在首次使用时被信任。如果发送时仍没有密钥，发往 Aster 以外地址的邀请将在没有端到端加密的情况下发送，除非您的设置要求加密。",
+    key_trust_partial_detail:
+      "{{email}} 的已保存密钥有一部分无法读取，并且未找到替代密钥。该部分将被移除，之后在其位置出现的下一个密钥将在首次使用时被信任。",
     key_trust_unconfirmed_title: "加密密钥未确认",
     key_trust_unconfirmed_message:
       "此设备尚未确认 {{recipients}} 的加密密钥。继续之前，请通过其他方式与对方核对指纹。",
@@ -8008,6 +8016,8 @@ export const zh_CN = {
     recipient_identity_untrusted:
       "{{email}} 的加密密钥已更改，且无法确认新密钥。要发送到此地址，请通过其他方式与对方确认此更改，然后选择“信任新密钥”。",
     trust_new_key: "信任新密钥",
+    trust_new_key_failed:
+      "加密密钥已更改或无法检查，因此未将其设为可信。要查看当前密钥，请重试。",
     encrypted_message_unavailable:
       "无法解密这封邮件。发件人可能使用了过期的密钥。",
     pgp_password_protected_title: "密码保护的邮件",
@@ -9512,6 +9522,8 @@ export const zh_CN = {
       "邮件密码太弱，因此未发送邮件。请使用至少 12 个字符，并包含数字、符号或大小写字母。",
     recipient_key_untrusted:
       "某位收件人的加密密钥已更改，因此未发送邮件。要发送，请通过其他方式与对方确认此更改，然后选择“信任新密钥”。",
+    recipient_key_unreadable:
+      "此设备无法读取某位收件人的已保存加密密钥，因此未发送邮件。要发送，请通过其他方式与对方确认密钥，然后选择“信任新密钥”。",
     key_trust_check_failed:
       "无法检查收件人的加密密钥，因此未发送邮件。请检查网络连接后重试。",
     encryption_setting_load_failed:
@@ -11266,6 +11278,7 @@ export const zh_CN = {
     invite_reply_not_sent_toast: "您的答复已保存，未通知组织者。",
     invite_card_reply_sent: "您的答复已发送给组织者。",
     invite_card_reply_send_failed: "您的答复已保存，但未能发送。",
+    invite_reply_respond_again: "您的答复尚未发送。要发送，请再次答复该邀请。",
     invite_card_guests: "宾客",
     invite_card_you: "您",
     invite_card_loading: "正在读取邀请...",

@@ -22,6 +22,7 @@ import type { EncryptedVault } from "./key_manager";
 
 import { api_client } from "../api/client";
 
+import { sign_entry_owner } from "./address_entry_owner_binding";
 import {
   address_entry_forms,
   matches_local_address_keys,
@@ -124,6 +125,7 @@ async function upload_address_entry(
       signed_prekey: entry.signed_prekey,
       signed_prekey_signature: entry.signed_prekey_signature,
       pq_kem_public_key: entry.pq_kem_public_key ?? null,
+      owner_signature: await sign_entry_owner(vault, entry),
     },
   );
 
@@ -333,7 +335,7 @@ async function classify_scoped_entry(
       return session_identity === entry.kem_identity_key ? "entry" : "account";
     }
 
-    const owner_pin = await lookup_owner_key_pin(pin_id);
+    const owner_pin = await lookup_owner_key_pin(pin_id, true);
 
     return owner_pin === null ? "entry" : "account";
   }
