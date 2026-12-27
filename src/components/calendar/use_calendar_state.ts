@@ -2650,7 +2650,11 @@ export function use_calendar_state() {
   }, []);
 
   const handle_form_submit = useCallback(
-    async (draft: CalendarEventDraft) => {
+    async (
+      draft: CalendarEventDraft,
+    ): Promise<DecryptedCalendarEvent | null> => {
+      let saved: DecryptedCalendarEvent;
+
       if (editing_event) {
         if (has_recurrence(editing_event)) {
           set_pending_scope_edit({
@@ -2659,7 +2663,7 @@ export function use_calendar_state() {
           });
           handle_form_close();
 
-          return;
+          return null;
         }
 
         const result = await update_event(
@@ -2671,7 +2675,9 @@ export function use_calendar_state() {
           throw new Error("event_update_failed");
         }
 
-        const updated = shift_event_to_view(result.data);
+        saved = result.data;
+
+        const updated = shift_event_to_view(saved);
 
         apply_saved_event(updated);
         set_selected_event(updated);
@@ -2684,7 +2690,8 @@ export function use_calendar_state() {
           throw new Error("event_create_failed");
         }
 
-        apply_saved_event(shift_event_to_view(result.data));
+        saved = result.data;
+        apply_saved_event(shift_event_to_view(saved));
       }
 
       if (draft.event_kind === "birthday" && !show_birthdays) {
@@ -2696,6 +2703,8 @@ export function use_calendar_state() {
 
       handle_form_close();
       reload();
+
+      return saved;
     },
     [
       apply_saved_event,
@@ -3066,9 +3075,11 @@ export function use_calendar_state() {
   }, [pending_scope_edit]);
 
   const handle_scope_edit_confirm = useCallback(
-    async (scope: RecurrenceEditScope) => {
+    async (
+      scope: RecurrenceEditScope,
+    ): Promise<DecryptedCalendarEvent | null> => {
       if (!pending_scope_edit) {
-        return;
+        return null;
       }
 
       const result = await update_event_occurrence(
@@ -3085,6 +3096,8 @@ export function use_calendar_state() {
       set_pending_scope_edit(null);
       set_selected_event(null);
       reload();
+
+      return result.data;
     },
     [apply_saved_event, pending_scope_edit, reload],
   );

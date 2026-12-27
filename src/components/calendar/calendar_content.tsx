@@ -71,7 +71,10 @@ import {
   start_of_day,
   event_occurrence_key,
 } from "@/components/calendar/calendar_utils";
-import { calendar_now } from "@/services/calendar/view_zone";
+import {
+  calendar_now,
+  unshift_event_from_view,
+} from "@/services/calendar/view_zone";
 import { is_read_only_event } from "@/services/calendar/display_colors";
 import { NoDuplicateTargetError } from "@/services/calendar/duplicate_event";
 import { build_event_link } from "@/components/calendar/event_link";
@@ -188,23 +191,6 @@ function is_editable_target(target: EventTarget | null): boolean {
     tag === "select" ||
     target.getAttribute("role") === "textbox"
   );
-}
-
-function event_from_draft(
-  draft: CalendarEventDraft,
-  previous: DecryptedCalendarEvent | null,
-): DecryptedCalendarEvent {
-  const now = new Date().toISOString();
-
-  return {
-    ...(previous ?? {}),
-    ...draft,
-    id: previous?.id ?? draft.uid ?? "",
-    recurrence_master_id: previous?.recurrence_master_id ?? null,
-    occurrence_start: previous?.occurrence_start ?? null,
-    created_at: previous?.created_at ?? now,
-    updated_at: now,
-  };
 }
 
 function show_undoable_toast(options: {
@@ -856,8 +842,10 @@ export function CalendarContent({
       previous !== null &&
       (previous.recurrence !== null || previous.recurrence_master_id !== null);
 
+    let saved: DecryptedCalendarEvent | null;
+
     try {
-      await state.handle_form_submit(prepared);
+      saved = await state.handle_form_submit(prepared);
 
       if (goes_through_scope_dialog) {
         return;
@@ -879,14 +867,12 @@ export function CalendarContent({
       return;
     }
 
-    if (!is_organizer || guests_after.length === 0) {
+    if (!saved || !is_organizer || guests_after.length === 0) {
       return;
     }
 
-    const sent_event = event_from_draft(prepared, previous);
-
     if (!previous) {
-      prompt_invites("request", sent_event, guests_after, 0);
+      prompt_invites("request", saved, guests_after, 0);
 
       return;
     }
@@ -898,14 +884,9 @@ export function CalendarContent({
     );
 
     if (details_changed) {
-      prompt_invites(
-        "update",
-        sent_event,
-        guests_after,
-        prepared.sequence ?? 0,
-      );
+      prompt_invites("update", saved, guests_after, prepared.sequence ?? 0);
     } else if (new_guests.length > 0) {
-      prompt_invites("request", sent_event, new_guests, prepared.sequence ?? 0);
+      prompt_invites("request", saved, new_guests, prepared.sequence ?? 0);
     }
   };
 
@@ -1027,6 +1008,7 @@ export function CalendarContent({
 
   const handle_confirm_delete = async (scope: RecurrenceEditScope) => {
     const deleted = state.event_to_delete;
+    const canceled = deleted && unshift_event_from_view(deleted);
     const is_restorable =
       deleted !== null &&
       deleted.recurrence === null &&
@@ -1041,12 +1023,12 @@ export function CalendarContent({
     try {
       await state.handle_confirm_delete(scope);
 
-      if (deleted && cancel_guests.length > 0) {
+      if (canceled && cancel_guests.length > 0) {
         prompt_invites(
           "cancel",
-          deleted,
+          canceled,
           cancel_guests,
-          next_sequence(deleted),
+          next_sequence(canceled),
         );
       }
 
@@ -1071,9 +1053,10 @@ export function CalendarContent({
 
   const handle_scope_edit_confirm = async (scope: RecurrenceEditScope) => {
     const pending = state.pending_scope_edit;
+    let saved: DecryptedCalendarEvent | null;
 
     try {
-      await state.handle_scope_edit_confirm(scope);
+      saved = await state.handle_scope_edit_confirm(scope);
       show_toast(state.t("calendar.event_updated"), "success");
     } catch {
       show_toast(state.t("calendar.event_save_failed"), "error");
@@ -1081,7 +1064,7 @@ export function CalendarContent({
       return;
     }
 
-    if (!pending) {
+    if (!pending || !saved) {
       return;
     }
 
@@ -1102,22 +1085,14 @@ export function CalendarContent({
       },
       self_email,
     );
-    const occurrence_start =
-      pending.event.occurrence_start ?? pending.event.starts_at;
-    const sent_draft: CalendarEventDraft =
-      scope === "single"
-        ? {
-            ...pending.draft,
-            recurrence: null,
-            recurrence_exceptions: [],
-            recurrence_id: occurrence_start,
-          }
-        : pending.draft;
-    const sent_event = event_from_draft(sent_draft, pending.event);
 
     prompt_invites(
       "update",
-      scope === "series" ? sent_event : { ...sent_event, id: "" },
+      {
+        ...saved,
+        uid: saved.uid ?? pending.draft.uid,
+        organizer_email: saved.organizer_email ?? pending_organizer,
+      },
       guests,
       pending.draft.sequence ?? 0,
     );

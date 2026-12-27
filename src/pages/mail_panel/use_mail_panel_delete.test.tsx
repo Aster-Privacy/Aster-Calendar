@@ -77,6 +77,11 @@ vi.mock("@/components/ui/modal", () => {
 
 import { use_mail_panel_delete } from "./use_mail_panel_delete";
 
+import {
+  set_active_view_zone,
+  shift_event_to_view,
+} from "@/services/calendar/view_zone";
+
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;
 }
@@ -147,12 +152,15 @@ const options = {
   reload: () => {},
 };
 
-function Panel() {
+function Panel({ target = event }: { target?: DecryptedCalendarEvent }) {
   const { request_delete, dialogs } = use_mail_panel_delete(options);
 
   return (
     <>
-      <button data-testid="delete" onClick={() => request_delete(event)} />
+      <button
+        data-testid="delete"
+        onClick={() => request_delete(shift_event_to_view(target))}
+      />
       {dialogs}
     </>
   );
@@ -163,6 +171,14 @@ describe("cancellation notices", () => {
   let root: Root;
 
   const dialog = () => container.querySelector('[data-testid="dialog"]');
+
+  async function press_delete() {
+    await act(async () =>
+      container
+        .querySelector<HTMLButtonElement>('[data-testid="delete"]')
+        ?.click(),
+    );
+  }
 
   async function press_send() {
     const button = [...container.querySelectorAll("button")].find(
@@ -178,16 +194,13 @@ describe("cancellation notices", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     await act(async () => root.render(<Panel />));
-    await act(async () =>
-      container
-        .querySelector<HTMLButtonElement>('[data-testid="delete"]')
-        ?.click(),
-    );
+    await press_delete();
   });
 
   afterEach(async () => {
     await act(async () => root.unmount());
     container.remove();
+    set_active_view_zone(null);
   });
 
   it("names the unsent guest and retries only that guest", async () => {
@@ -232,5 +245,24 @@ describe("cancellation notices", () => {
     await press_send();
 
     expect(dialog()).toBeNull();
+  });
+
+  it.each([
+    { is_all_day: false, zone: "Asia/Kolkata" },
+    { is_all_day: false, zone: null },
+    { is_all_day: true, zone: "Asia/Kolkata" },
+  ])("cancels at the saved time for %j", async ({ is_all_day, zone }) => {
+    const saved = { ...event, is_all_day };
+
+    set_active_view_zone(zone);
+    await act(async () => root.render(<Panel target={saved} />));
+    await press_delete();
+    send_invitations.mockResolvedValueOnce({ sent: 2, failed: 0 });
+    await press_send();
+
+    expect(send_invitations.mock.calls[0][0].event).toMatchObject({
+      starts_at: event.starts_at,
+      ends_at: event.ends_at,
+    });
   });
 });
