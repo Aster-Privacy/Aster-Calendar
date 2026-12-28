@@ -11956,6 +11956,8 @@ export const pt = {
     locked_state_title: "Ainda não é possível abrir os itens do teu calendário",
     locked_state_body:
       "As tuas chaves atuais não conseguem abrir estes itens. Tenta novamente ou remove os calendários ilegíveis para começar um novo calendário.",
+    locked_state_retry_body:
+      "Os teus itens continuam guardados, mas não é possível abri-los agora. Tenta novamente dentro de momentos. Se continuarem sem abrir, contacta o suporte.",
     locked_state_recoverable_body:
       "Estes itens usam uma chave anterior à reposição da tua palavra-passe. Para os abrir, recupera os teus dados com a palavra-passe anterior, um código de recuperação ou um ficheiro de chave.",
     sync_conflict_title: "Este evento foi alterado noutro dispositivo",

@@ -11698,6 +11698,8 @@ export const tr = {
     locked_state_title: "Takvim öğeleriniz henüz açılamıyor",
     locked_state_body:
       "Geçerli anahtarlarınız bu öğeleri açamıyor. Yeniden deneyin veya yeni bir takvim başlatmak için okunamayan takvimleri kaldırın.",
+    locked_state_retry_body:
+      "Öğeleriniz hâlâ kayıtlı ancak şu anda açılamıyor. Birazdan tekrar deneyin. Yine açılmazlarsa destek ile iletişime geçin.",
     locked_state_recoverable_body:
       "Bu öğeler, parolanızı sıfırlamadan önceki bir anahtarı kullanıyor. Bunları açmak için önceki parolanız, bir kurtarma kodu veya bir anahtar dosyasıyla verilerinizi kurtarın.",
     sync_conflict_title: "Bu etkinlik başka bir cihazda değiştirildi",

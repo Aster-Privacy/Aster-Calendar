@@ -12005,6 +12005,8 @@ export const de = {
       "Deine Kalendereinträge können noch nicht geöffnet werden",
     locked_state_body:
       "Deine aktuellen Schlüssel können diese Einträge nicht öffnen. Versuche es erneut oder entferne die unlesbaren Kalender, um einen neuen Kalender zu beginnen.",
+    locked_state_retry_body:
+      "Deine Einträge sind weiterhin gespeichert, können aber gerade nicht geöffnet werden. Versuche es gleich noch einmal. Wenn sie sich dann immer noch nicht öffnen lassen, kontaktiere den Support.",
     locked_state_recoverable_body:
       "Diese Einträge verwenden einen Schlüssel aus der Zeit vor dem Zurücksetzen deines Passworts. Stelle deine Daten mit deinem vorherigen Passwort, einem Wiederherstellungscode oder einer Schlüsseldatei wieder her, um sie zu öffnen.",
     sync_conflict_title: "Dieser Termin wurde auf einem anderen Gerät geändert",

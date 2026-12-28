@@ -11831,6 +11831,8 @@ export const nl = {
     locked_state_title: "Je agenda-items kunnen nog niet worden geopend",
     locked_state_body:
       "Je huidige sleutels kunnen deze items niet openen. Probeer het opnieuw of verwijder de onleesbare agenda's om een nieuwe agenda te beginnen.",
+    locked_state_retry_body:
+      "Je items zijn nog steeds opgeslagen, maar kunnen nu niet worden geopend. Probeer het zo opnieuw. Neem contact op met support als ze dan nog niet opengaan.",
     locked_state_recoverable_body:
       "Deze items gebruiken een sleutel van voordat je je wachtwoord opnieuw hebt ingesteld. Herstel je gegevens met je vorige wachtwoord, een herstelcode of een sleutelbestand om ze te openen.",
     sync_conflict_title: "Deze afspraak is op een ander apparaat gewijzigd",
