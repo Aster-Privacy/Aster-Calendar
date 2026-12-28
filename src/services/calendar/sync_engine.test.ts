@@ -716,6 +716,97 @@ describe("calendar sync engine", () => {
     ]);
   });
 
+  it("keeps events saved while a full sync is on its way", async () => {
+    const imported = server_event("evt-new", "Imported");
+
+    await store.apply_page(ACCOUNT, {
+      events: [cached_event("evt-stale", "Stale")],
+    });
+
+    let answer: (value: unknown) => void = () => {};
+    const events_answer = new Promise((resolve) => {
+      answer = resolve;
+    });
+
+    get
+      .mockResolvedValueOnce(empty_calendars())
+      .mockReturnValueOnce(events_answer);
+
+    const load = calendar_sync_engine.initial_load();
+
+    await vi.waitFor(() => expect(get).toHaveBeenCalledTimes(2));
+    await calendar_sync_engine.upsert_event_local(imported);
+    answer(
+      ok({
+        events: [],
+        total: 0,
+        server_time: "2026-10-09T12:00:00.000Z",
+        has_more: false,
+      }),
+    );
+    await load;
+
+    const titles = () =>
+      calendar_sync_engine.get_events().map((event) => event.title);
+
+    expect(titles()).toEqual(["Imported"]);
+
+    get.mockReset();
+    get.mockImplementation(async (url: string) =>
+      url.startsWith("/calendar/v1/events")
+        ? ok({
+            events: [imported],
+            total: 1,
+            server_time: "2026-10-09T12:05:00.000Z",
+            has_more: false,
+          })
+        : empty_calendars(),
+    );
+    await calendar_sync_engine.pull_delta();
+
+    expect(titles()).toEqual(["Imported"]);
+    expect(calendar_sync_engine.decrypt_failure_count()).toBe(0);
+  });
+
+  it("keeps calendars saved while a full sync is on its way", async () => {
+    let answer: (value: unknown) => void = () => {};
+    const calendars_answer = new Promise((resolve) => {
+      answer = resolve;
+    });
+
+    get.mockReturnValueOnce(calendars_answer).mockResolvedValue(
+      ok({
+        events: [],
+        total: 0,
+        server_time: "2026-10-09T12:00:00.000Z",
+        has_more: false,
+      }),
+    );
+
+    const load = calendar_sync_engine.initial_load();
+
+    await vi.waitFor(() => expect(get).toHaveBeenCalledTimes(1));
+    await calendar_sync_engine.upsert_calendar_local({
+      id: "cal-new",
+      encrypted_blob: JSON.stringify({
+        name: "Imported",
+        color: "#123456",
+        description: "",
+      }),
+      blob_nonce: "nonce-cal-new",
+      is_visible: true,
+      is_default: false,
+      updated_at: "2026-10-09T08:00:00.000Z",
+      version: 1,
+    });
+    answer(empty_calendars());
+    await load;
+
+    expect(
+      calendar_sync_engine.get_calendars().map((calendar) => calendar.name),
+    ).toEqual(["Imported"]);
+  });
+
   it("ignores realtime frames from its own session", async () => {
     get.mockResolvedValue(empty_calendars());
     await calendar_sync_engine.initial_load();

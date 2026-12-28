@@ -1305,6 +1305,7 @@ export class CalendarSyncEngine {
     if (!this.is_current(account_id, generation)) return "stop";
     let cursor = meta.calendars_cursor;
     const full_sync = cursor_expired(cursor);
+    const known_ids = this.settled_ids(this.calendar_rows);
     const seen = new Set<string>();
 
     for (let page_index = 0; page_index < MAX_PAGES; page_index += 1) {
@@ -1341,9 +1342,7 @@ export class CalendarSyncEngine {
       }
 
       if (full_sync && !page.has_more) {
-        for (const id of this.calendar_rows.keys()) {
-          if (!seen.has(id) && !this.pending_lookup(id)) deletes.push(id);
-        }
+        deletes.push(...this.missing_ids(this.calendar_rows, known_ids, seen));
       }
 
       const new_cursor = next_cursor(page);
@@ -1408,6 +1407,22 @@ export class CalendarSyncEngine {
     return "done";
   }
 
+  private settled_ids(rows: ReadonlyMap<string, unknown>): Set<string> {
+    return new Set(
+      Array.from(rows.keys()).filter((id) => !this.pending_lookup(id)),
+    );
+  }
+
+  private missing_ids(
+    rows: ReadonlyMap<string, unknown>,
+    known_ids: ReadonlySet<string>,
+    seen: ReadonlySet<string>,
+  ): string[] {
+    return Array.from(rows.keys()).filter(
+      (id) => known_ids.has(id) && !seen.has(id) && !this.pending_lookup(id),
+    );
+  }
+
   private collect_event_rows(
     rows: ServerEventRow[],
     upserts: CachedEventRow[],
@@ -1437,6 +1452,7 @@ export class CalendarSyncEngine {
     account_id: string,
     generation: number,
   ): Promise<"done" | "retry" | "stop"> {
+    const known_ids = this.settled_ids(this.event_rows);
     const seen = new Set<string>();
     let page_cursor: string | null = null;
     let snapshot: string | null = null;
@@ -1482,9 +1498,7 @@ export class CalendarSyncEngine {
           : null;
 
       if (!next) {
-        for (const id of this.event_rows.keys()) {
-          if (!seen.has(id) && !this.pending_lookup(id)) deletes.push(id);
-        }
+        deletes.push(...this.missing_ids(this.event_rows, known_ids, seen));
         await this.apply_event_page(account_id, upserts, deletes, {
           server_time: snapshot,
           cursor_id: null,

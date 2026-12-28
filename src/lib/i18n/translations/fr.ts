@@ -11994,6 +11994,8 @@ export const fr = {
       "Vos éléments de calendrier ne peuvent pas encore être ouverts",
     locked_state_body:
       "Vos clés actuelles ne peuvent pas ouvrir ces éléments. Réessayez ou supprimez les calendriers illisibles pour commencer un nouveau calendrier.",
+    locked_state_retry_body:
+      "Vos éléments sont toujours enregistrés, mais ils ne peuvent pas être ouverts pour le moment. Réessayez dans un instant. S'ils ne s'ouvrent toujours pas, contactez l'assistance.",
     locked_state_recoverable_body:
       "Ces éléments utilisent une clé antérieure à la réinitialisation de votre mot de passe. Pour les ouvrir, récupérez vos données avec votre ancien mot de passe, un code de récupération ou un fichier de clé.",
     sync_conflict_title: "Cet événement a été modifié sur un autre appareil",

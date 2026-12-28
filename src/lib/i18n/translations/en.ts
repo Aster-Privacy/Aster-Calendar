@@ -11537,6 +11537,8 @@ export const en: Translations = {
     locked_state_title: "Your calendar items can't be opened yet",
     locked_state_body:
       "Your current keys can't open these items. Try again, or remove the unreadable calendars to start a new calendar.",
+    locked_state_retry_body:
+      "Your items are still saved, but they can't be opened right now. Try again in a moment. If they still don't open, contact support.",
     locked_state_recoverable_body:
       "These items use a key from before you reset your password. To open them, recover your data with your previous password, a recovery code, or a key file.",
     sync_conflict_title: "This event changed on another device",
