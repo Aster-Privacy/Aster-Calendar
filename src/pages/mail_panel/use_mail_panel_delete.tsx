@@ -41,6 +41,7 @@ import {
 } from "@/services/api/calendar";
 import { is_booking_event } from "@/services/calendar/appointments";
 import { send_invitations } from "@/services/calendar/invite_mail";
+import { unshift_event_from_view } from "@/services/calendar/view_zone";
 import {
   remaining_invite_prompt,
   type InvitePrompt,
@@ -116,6 +117,8 @@ export function use_mail_panel_delete({
 
       if (!deleted || busy_ref.current) return;
 
+      const canceled = unshift_event_from_view(deleted);
+
       busy_ref.current = true;
       set_event_to_delete(null);
 
@@ -152,9 +155,9 @@ export function use_mail_panel_delete({
 
       if (cancel_guests.length > 0 && self_email) {
         set_pending_cancel({
-          event: deleted,
+          event: canceled,
           guests: cancel_guests,
-          sequence: next_sequence(deleted),
+          sequence: next_sequence(canceled),
         });
       }
 
