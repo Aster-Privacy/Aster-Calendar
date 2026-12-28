@@ -11357,6 +11357,8 @@ export const ko = {
     locked_state_title: "캘린더 항목을 아직 열 수 없습니다",
     locked_state_body:
       "현재 키로는 이 항목을 열 수 없습니다. 다시 시도하거나, 읽을 수 없는 캘린더를 제거하고 새 캘린더를 시작하세요.",
+    locked_state_retry_body:
+      "항목은 그대로 저장되어 있지만 지금은 열 수 없습니다. 잠시 후 다시 시도하세요. 그래도 열리지 않으면 지원팀에 문의하세요.",
     locked_state_recoverable_body:
       "이 항목은 비밀번호를 재설정하기 전의 키를 사용합니다. 열려면 이전 비밀번호, 복구 코드 또는 키 파일로 데이터를 복구하세요.",
     sync_conflict_title: "이 일정이 다른 기기에서 변경되었습니다",

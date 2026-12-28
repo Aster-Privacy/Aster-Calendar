@@ -10534,6 +10534,8 @@ export const zh_CN = {
     locked_state_title: "暂时无法打开你的日历项目",
     locked_state_body:
       "你当前的密钥无法打开这些项目。请重试，或移除无法读取的日历以开始使用新日历。",
+    locked_state_retry_body:
+      "你的项目仍已保存，但目前无法打开。请稍后重试。如果仍然无法打开，请联系支持团队。",
     locked_state_recoverable_body:
       "这些项目使用的是你重置密码之前的密钥。要打开它们，请使用之前的密码、恢复代码或密钥文件恢复你的数据。",
     sync_conflict_title: "此日程已在其他设备上更改",

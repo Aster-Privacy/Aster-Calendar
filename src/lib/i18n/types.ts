@@ -565,6 +565,7 @@ export interface CalendarTranslations {
   unreadable_recoverable: string;
   locked_state_title: string;
   locked_state_body: string;
+  locked_state_retry_body: string;
   locked_state_recoverable_body: string;
   sync_conflict_title: string;
   sync_conflict_calendar_title: string;

@@ -55,6 +55,12 @@ export function CalendarLockedState({
   const { dismiss } = use_unreadable_notice_dismissal();
   const is_busy = is_retrying || is_removing;
   const can_remove = keys_ready && unreadable_calendar_count > 0;
+  const without_recovery_key = can_remove
+    ? "calendar.locked_state_body"
+    : "calendar.locked_state_retry_body";
+  const body_key = restorable
+    ? "calendar.locked_state_recoverable_body"
+    : without_recovery_key;
 
   return (
     <>
@@ -96,11 +102,7 @@ export function CalendarLockedState({
             )}
           </div>
         }
-        body={t(
-          restorable
-            ? "calendar.locked_state_recoverable_body"
-            : "calendar.locked_state_body",
-        )}
+        body={t(body_key)}
         className={className}
         close_label={t("common.dismiss")}
         compact={compact}

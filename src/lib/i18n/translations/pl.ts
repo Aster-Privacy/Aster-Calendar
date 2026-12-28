@@ -12078,6 +12078,8 @@ export const pl = {
     locked_state_title: "Elementów kalendarza nie można jeszcze otworzyć",
     locked_state_body:
       "Twoje obecne klucze nie mogą otworzyć tych elementów. Spróbuj ponownie lub usuń nieczytelne kalendarze, aby zacząć nowy kalendarz.",
+    locked_state_retry_body:
+      "Twoje elementy są nadal zapisane, ale nie można ich teraz otworzyć. Spróbuj ponownie za chwilę. Jeśli nadal się nie otworzą, skontaktuj się z pomocą.",
     locked_state_recoverable_body:
       "Te elementy używają klucza sprzed zresetowania hasła. Aby je otworzyć, odzyskaj dane za pomocą poprzedniego hasła, kodu odzyskiwania lub pliku klucza.",
     sync_conflict_title: "To wydarzenie zostało zmienione na innym urządzeniu",

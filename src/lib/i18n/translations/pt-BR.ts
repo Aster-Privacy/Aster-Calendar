@@ -11891,6 +11891,8 @@ export const pt_br = {
     locked_state_title: "Ainda não é possível abrir os itens da sua agenda",
     locked_state_body:
       "Suas chaves atuais não conseguem abrir esses itens. Tente novamente ou remova as agendas ilegíveis para começar uma nova agenda.",
+    locked_state_retry_body:
+      "Seus itens continuam salvos, mas não podem ser abertos agora. Tente novamente em instantes. Se ainda não abrirem, entre em contato com o suporte.",
     locked_state_recoverable_body:
       "Esses itens usam uma chave anterior à redefinição da sua senha. Para abri-los, recupere seus dados com sua senha anterior, um código de recuperação ou um arquivo de chave.",
     sync_conflict_title: "Este evento foi alterado em outro dispositivo",

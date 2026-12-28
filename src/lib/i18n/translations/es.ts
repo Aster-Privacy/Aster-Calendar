@@ -11845,6 +11845,8 @@ export const es = {
       "Todavía no se pueden abrir los elementos de tu calendario",
     locked_state_body:
       "Tus claves actuales no pueden abrir estos elementos. Vuelve a intentarlo o elimina los calendarios ilegibles para empezar un calendario nuevo.",
+    locked_state_retry_body:
+      "Tus elementos siguen guardados, pero ahora mismo no se pueden abrir. Vuelve a intentarlo en un momento. Si siguen sin abrirse, contacta con soporte.",
     locked_state_recoverable_body:
       "Estos elementos usan una clave anterior al restablecimiento de tu contraseña. Para abrirlos, recupera tus datos con tu contraseña anterior, un código de recuperación o un archivo de clave.",
     sync_conflict_title: "Este evento cambió en otro dispositivo",
