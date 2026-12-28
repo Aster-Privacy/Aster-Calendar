@@ -57,7 +57,7 @@
     "@radix-ui/react-slot": "^1.5.2",
     "@radix-ui/react-tooltip": "^1.4.3",
     "@stripe/react-stripe-js": "^5.6.1",
-    "@stripe/stripe-js": "^8.11.0",
+    "@stripe/stripe-js": "^10.5.1",
     "@tauri-apps/api": "2.12.4",
     "@tauri-apps/plugin-notification": "2.8.1",
     "@tauri-apps/plugin-process": "^2.4.0",
