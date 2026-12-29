@@ -24,6 +24,11 @@ export const PAYMENT_HOSTS: ReadonlySet<string> = new Set([
   "billing.stripe.com",
 ]);
 
+export const INVOICE_PDF_HOSTS: ReadonlySet<string> = new Set([
+  "pay.stripe.com",
+  "invoice.stripe.com",
+]);
+
 export function exact_host_https_url(
   url: string | null | undefined,
   hosts: ReadonlySet<string>,
@@ -46,6 +51,18 @@ export function exact_host_https_url(
 
 export function is_https_payment_url(url: string): boolean {
   return exact_host_https_url(url, PAYMENT_HOSTS) !== null;
+}
+
+export function checked_payment_url(
+  url: string | null | undefined,
+): string | null {
+  return exact_host_https_url(url, PAYMENT_HOSTS)?.toString() ?? null;
+}
+
+export function checked_invoice_pdf_url(
+  url: string | null | undefined,
+): string | null {
+  return exact_host_https_url(url, INVOICE_PDF_HOSTS)?.toString() ?? null;
 }
 
 export function payment_url_or_throw(url: string): string {

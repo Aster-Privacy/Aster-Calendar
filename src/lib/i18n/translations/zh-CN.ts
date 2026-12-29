@@ -170,6 +170,8 @@ export const zh_CN = {
     display_name_visible: "工作区中其他人看到的名称",
     recovery_email: "恢复邮箱地址",
     recovery_email_description: "用于恢复账户的邮箱",
+    recovery_email_readable_notice:
+      "为了向此地址发送验证邮件和密码重置邮件，Aster Calendar 会在服务器上保存该地址的可读副本。",
     recovery_email_modal_description:
       "如果您无法访问账户，将使用此邮箱进行恢复。",
     enter_recovery_email: "输入恢复邮箱",
@@ -9142,6 +9144,12 @@ export const zh_CN = {
     password_max_length_register: "请使用少于 128 个字符。",
     password_invalid_chars: "可使用的字符是标准键盘字符。",
     password_error_length: "密码至少需要 8 个字符。",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar 无法为此帐户使用增强登录保护，因此你尚未登录。如果你在另一台设备上更改了密码，请重新登录以继续使用标准保护。",
+    sign_in_older_method_requested:
+      "服务器要求此设备为你的账户使用旧版登录方式，因此你尚未登录。除非你在另一台设备上更改了密码，否则不应出现这种情况。如果你更改了密码，请重新登录以继续。如果没有更改，请不要在此设备上登录，并联系支持团队。",
+    sign_in_enhanced_required:
+      "Aster Calendar 无法使用增强的登录保护，因此你尚未登录。此设备仅使用增强保护登录此帐户。请几分钟后重试。",
     password_error_length_register: "密码至少需要 12 个字符。",
     complete_captcha_first: "完成安全验证后继续。",
     password_error_uppercase: "至少包含一个大写字母。",

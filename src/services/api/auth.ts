@@ -25,7 +25,12 @@ import { api_client, ApiResponse } from "./client";
 import { clear_csrf_cache } from "./csrf";
 import { is_totp_required_response } from "./totp";
 
-import { sign_in_v3, take_pending_login_v3 } from "@/services/crypto/login_v3";
+import {
+  is_login_v3_pinned,
+  sign_in_v3,
+  take_pending_login_v3_entry,
+  unpin_login_v3,
+} from "@/services/crypto/login_v3";
 
 interface RecoveryShareData {
   code_hash: string;
@@ -290,16 +295,99 @@ export async function get_retired_login_salts(): Promise<string[]> {
   return salts.filter((entry): entry is string => typeof entry === "string");
 }
 
+const STANDARD_SIGN_IN_CONSENT_MS = 5 * 60 * 1000;
+export const LOGIN_V3_UNAVAILABLE = "LOGIN_V3_UNAVAILABLE";
+export const LOGIN_V3_REQUIRED = "LOGIN_V3_REQUIRED";
+
+let standard_sign_in_consent: { user_hash: string; until: number } | null =
+  null;
+
+function take_standard_sign_in_consent(user_hash: string): boolean {
+  const consent = standard_sign_in_consent;
+
+  standard_sign_in_consent = null;
+
+  return (
+    !!consent && consent.user_hash === user_hash && Date.now() < consent.until
+  );
+}
+
+export function forget_standard_sign_in_consent(): void {
+  standard_sign_in_consent = null;
+}
+
+async function enhanced_sign_in_unavailable<T>(
+  user_hash: string,
+  older_method_requested: boolean,
+): Promise<ApiResponse<T>> {
+  standard_sign_in_consent = {
+    user_hash,
+    until: Date.now() + STANDARD_SIGN_IN_CONSENT_MS,
+  };
+
+  const { get_active_translations } = await import("@/lib/i18n/translations");
+  const auth_strings = get_active_translations().auth;
+
+  return {
+    error: older_method_requested
+      ? auth_strings.sign_in_older_method_requested
+      : auth_strings.sign_in_enhanced_unavailable,
+    code: "CONFLICT",
+    status: 409,
+    server_code: LOGIN_V3_UNAVAILABLE,
+  };
+}
+
+async function enhanced_sign_in_required<T>(): Promise<ApiResponse<T>> {
+  forget_standard_sign_in_consent();
+
+  const { get_active_translations } = await import("@/lib/i18n/translations");
+
+  return {
+    error: get_active_translations().auth.sign_in_enhanced_required,
+    code: "CONFLICT",
+    status: 409,
+    server_code: LOGIN_V3_REQUIRED,
+  };
+}
+
 export async function login_user(
   request: LoginRequest,
 ): Promise<ApiResponse<LoginResponse>> {
-  const v1_proof = take_pending_login_v3(request.user_hash);
+  const pending_v3 = take_pending_login_v3_entry(request.user_hash);
+  const v1_proof = pending_v3?.v1_proof ?? null;
+  const v3_response = v1_proof
+    ? await sign_in_v3<LoginResponse>(request, v1_proof)
+    : null;
+
+  if (!v3_response && pending_v3?.required) {
+    return enhanced_sign_in_required<LoginResponse>();
+  }
+
+  const expects_enhanced =
+    !v3_response && (!!v1_proof || is_login_v3_pinned(request.user_hash));
+
+  if (expects_enhanced && !take_standard_sign_in_consent(request.user_hash)) {
+    return enhanced_sign_in_unavailable<LoginResponse>(
+      request.user_hash,
+      !v1_proof,
+    );
+  }
+
+  if (v3_response) forget_standard_sign_in_consent();
+
+  const left_pinned_method =
+    !v3_response && is_login_v3_pinned(request.user_hash);
   const response =
-    (v1_proof ? await sign_in_v3<LoginResponse>(request, v1_proof) : null) ??
+    v3_response ??
     (await api_client.post<LoginResponse>("/core/v1/auth/login", {
       ...request,
       device_label: default_guard_device_name(),
     }));
+
+  if (left_pinned_method && response.data && !response.error) {
+    unpin_login_v3(request.user_hash);
+  }
 
   if (response.data && !is_totp_required_response(response.data)) {
     clear_csrf_cache();
@@ -325,6 +413,7 @@ export async function get_user_info(): Promise<ApiResponse<UserInfoResponse>> {
 }
 
 export async function logout_user(): Promise<void> {
+  forget_standard_sign_in_consent();
   try {
     await api_client.post("/core/v1/auth/logout", {});
   } finally {

@@ -20,7 +20,12 @@
 //
 import { describe, expect, it } from "vitest";
 
-import { is_https_payment_url, payment_url_or_throw } from "@/lib/payment_url";
+import {
+  checked_invoice_pdf_url,
+  checked_payment_url,
+  is_https_payment_url,
+  payment_url_or_throw,
+} from "@/lib/payment_url";
 
 const accepted = [
   "https://checkout.stripe.com/c/pay/cs_live_a1b2c3#fidkdWxOYHwnPyd1blpxYHZxWjA0",
@@ -56,5 +61,21 @@ describe("payment_url_or_throw", () => {
     expect(
       payment_url_or_throw("https://CHECKOUT.STRIPE.COM/c/pay/cs_live_a1b2c3"),
     ).toBe("https://checkout.stripe.com/c/pay/cs_live_a1b2c3");
+  });
+});
+
+describe("billing link checks", () => {
+  it("accepts only invoice hosts for invoice files", () => {
+    expect(checked_invoice_pdf_url("https://pay.stripe.com/x.pdf")).toBe(
+      "https://pay.stripe.com/x.pdf",
+    );
+    expect(checked_invoice_pdf_url("https://example.com/x.pdf")).toBeNull();
+  });
+
+  it("accepts only payment hosts for the billing portal", () => {
+    expect(checked_payment_url("https://billing.stripe.com/p")).toBe(
+      "https://billing.stripe.com/p",
+    );
+    expect(checked_payment_url("https://example.com/p")).toBeNull();
   });
 });

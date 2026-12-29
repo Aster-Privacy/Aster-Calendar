@@ -73,6 +73,7 @@ import { LoadFailedNotice } from "@/components/settings/load_failed_notice";
 import { checkout_error_text } from "@/components/settings/billing/checkout_error_text";
 import { is_desktop } from "@/native/invoke_bridge";
 import { open_external } from "@/utils/open_link";
+import { checked_payment_url } from "@/lib/payment_url";
 
 function get_pm_icon(pm_type: string) {
   switch (pm_type) {
@@ -436,9 +437,9 @@ export function PaymentMethodsModal({
     if (is_desktop()) {
       try {
         const portal_response = await create_portal_session();
-        const portal_url = portal_response.data?.url;
+        const portal_url = checked_payment_url(portal_response.data?.url);
 
-        if (!portal_url || !portal_url.startsWith("https://")) {
+        if (!portal_url) {
           const message = checkout_error_text(t, portal_response.server_code);
 
           set_add_error(message);

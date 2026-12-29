@@ -23,7 +23,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@aster/ui";
 
-import { copy_text_or_throw } from "@/utils/copy_text";
+import { copy_secret_text_or_throw } from "@/utils/copy_text";
 import { show_toast } from "@/components/toast/simple_toast";
 import { useTheme } from "@/contexts/theme_context";
 import { use_should_reduce_motion } from "@/provider";
@@ -72,6 +72,7 @@ import {
 } from "@/services/crypto/recovery_pdf";
 import {
   clamp_password,
+  PASSWORD_MIN_LENGTH,
   PASSWORD_RULE_MESSAGE_KEYS,
   timing_safe_delay,
   validate_password_strength,
@@ -182,11 +183,9 @@ const PasswordStrengthIndicator = ({ password }: { password: string }) => {
     const suggestions: string[] = [];
 
     if (password.length >= 8) score++;
-    else suggestions.push(t("auth.use_8_characters"));
 
-    if (password.length >= 12) score++;
-    else if (password.length >= 8)
-      suggestions.push(t("auth.try_12_characters"));
+    if (password.length >= PASSWORD_MIN_LENGTH) score++;
+    else suggestions.push(t("auth.password_error_length_register"));
 
     if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
     else suggestions.push(t("auth.mix_case"));
@@ -722,7 +721,7 @@ export default function ResetPasswordPage() {
     const codes_text = new_recovery_codes.join("\n");
 
     try {
-      await copy_text_or_throw(codes_text);
+      await copy_secret_text_or_throw(codes_text);
       show_toast(t("common.copied"), "success");
     } catch {
       show_toast(t("common.failed_to_copy"), "error");

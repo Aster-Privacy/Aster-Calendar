@@ -174,6 +174,8 @@ export const ja = {
     recovery_email: "復旧用メールアドレス",
     recovery_email_description:
       "アカウントの復旧に使用されるメールアドレスです",
+    recovery_email_readable_notice:
+      "このアドレスに確認メッセージとパスワードのリセットメッセージを送信するため、Aster Calendar はサーバー上にこのアドレスの読み取り可能なコピーを保持します。",
     recovery_email_modal_description:
       "アクセスできなくなった場合にアカウントを復旧するために使用されます。",
     enter_recovery_email: "復旧用メールアドレスを入力",
@@ -10042,6 +10044,12 @@ export const ja = {
     password_max_length_register: "128 文字未満で入力してください。",
     password_invalid_chars: "使用できるのは標準的なキーボード文字です。",
     password_error_length: "パスワードは 8 文字以上にしてください。",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar はこのアカウントで強化されたサインイン保護を使用できなかったため、まだサインインしていません。別のデバイスでパスワードを変更した場合は、もう一度サインインすると標準の保護で続行できます。",
+    sign_in_older_method_requested:
+      "サーバーがこのデバイスに、アカウントで以前のサインイン方法を使うよう求めたため、まだサインインしていません。別のデバイスでパスワードを変更した場合を除き、これは起こらないはずです。パスワードを変更した場合は、もう一度サインインして続行してください。変更していない場合は、このデバイスでサインインせず、サポートにお問い合わせください。",
+    sign_in_enhanced_required:
+      "Aster Calendar は強化されたサインイン保護を使用できなかったため、サインインしていません。このデバイスは、このアカウントに強化された保護でのみサインインします。数分後にもう一度お試しください。",
     password_error_length_register: "パスワードは 12 文字以上にしてください。",
     complete_captcha_first:
       "続行するにはセキュリティチェックを完了してください。",

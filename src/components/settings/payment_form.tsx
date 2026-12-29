@@ -73,6 +73,7 @@ import {
 } from "@/components/settings/billing/checkout_terms";
 import { server_error_text } from "@/components/settings/billing/server_error_text";
 import { show_toast } from "@/components/toast/simple_toast";
+import { payment_url_or_throw } from "@/lib/payment_url";
 import { use_i18n } from "@/lib/i18n/context";
 import {
   use_stripe_theme_tokens,
@@ -562,17 +563,15 @@ export function PaymentForm({
 
         if (response.data?.url) {
           try {
-            const parsed = new URL(response.data.url);
+            const checked = payment_url_or_throw(response.data.url);
 
-            if (parsed.protocol !== "https:")
-              throw new Error("invalid_protocol");
             if (is_tauri_env()) {
-              await open_payment_url(parsed.toString());
+              await open_payment_url(checked);
               set_phase("ready");
 
               return;
             }
-            window.location.href = parsed.toString();
+            window.location.href = checked;
           } catch {
             set_error_message(t("settings.failed_checkout"));
             set_phase("ready");

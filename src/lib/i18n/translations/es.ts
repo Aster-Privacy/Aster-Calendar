@@ -177,6 +177,8 @@ export const es = {
     recovery_email: "Correo de recuperación",
     recovery_email_description:
       "Este es el correo usado para recuperar tu cuenta",
+    recovery_email_readable_notice:
+      "Para enviar mensajes de verificación y de restablecimiento de contraseña a esta dirección, Aster Calendar guarda una copia legible de ella en el servidor.",
     recovery_email_modal_description:
       "Este correo se usará para recuperar tu cuenta si pierdes acceso.",
     enter_recovery_email: "Ingresa el correo de recuperación",
@@ -10263,6 +10265,12 @@ export const es = {
     password_max_length_register: "Usa menos de 128 caracteres.",
     password_invalid_chars: "Usa solo caracteres estándar del teclado.",
     password_error_length: "Usa 8 caracteres o más en tu contraseña.",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar no pudo usar la protección de inicio de sesión mejorada para esta cuenta, así que aún no has iniciado sesión. Si cambiaste tu contraseña en otro dispositivo, vuelve a iniciar sesión para continuar con la protección estándar.",
+    sign_in_older_method_requested:
+      "El servidor pidió a este dispositivo que use el método de inicio de sesión anterior para tu cuenta, así que aún no has iniciado sesión. Esto no debería ocurrir a menos que hayas cambiado tu contraseña en otro dispositivo. Si la cambiaste, vuelve a iniciar sesión para continuar. Si no la cambiaste, no inicies sesión en este dispositivo y contacta con el soporte.",
+    sign_in_enhanced_required:
+      "Aster Calendar no pudo usar la protección de inicio de sesión mejorada, así que no has iniciado sesión. Este dispositivo solo inicia sesión en esta cuenta con protección mejorada. Vuelve a intentarlo en unos minutos.",
     password_error_length_register: "Usa 12 caracteres o más en tu contraseña.",
     complete_captcha_first:
       "Completa la verificación de seguridad para continuar.",

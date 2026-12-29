@@ -327,6 +327,8 @@ export const pl = {
     recovery_email: "Adres e-mail do odzyskiwania",
     recovery_email_description:
       "To jest adres e-mail używany do odzyskiwania konta",
+    recovery_email_readable_notice:
+      "Aby wysyłać na ten adres wiadomości weryfikacyjne i wiadomości resetowania hasła, Aster Calendar przechowuje jego czytelną kopię na serwerze.",
     recovery_email_modal_description:
       "Ten adres e-mail zostanie użyty do odzyskania konta w przypadku utraty dostępu.",
     enter_recovery_email: "Wprowadź e-mail do odzyskiwania",
@@ -10473,6 +10475,12 @@ export const pl = {
     password_max_length_register: "Użyj mniej niż 128 znaków.",
     password_invalid_chars: "Standardowe znaki klawiatury to dozwolony zestaw.",
     password_error_length: "Użyj co najmniej 8 znaków w haśle.",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar nie mógł użyć rozszerzonej ochrony logowania dla tego konta, więc nie zalogowano Cię jeszcze. Jeśli zmieniono hasło na innym urządzeniu, zaloguj się ponownie, aby kontynuować ze standardową ochroną.",
+    sign_in_older_method_requested:
+      "Serwer poprosił to urządzenie o użycie starszej metody logowania do Twojego konta, więc nie jesteś jeszcze zalogowany. Nie powinno się to zdarzyć, chyba że zmieniłeś hasło na innym urządzeniu. Jeśli je zmieniłeś, zaloguj się ponownie, aby kontynuować. Jeśli nie, nie loguj się na tym urządzeniu i skontaktuj się z pomocą techniczną.",
+    sign_in_enhanced_required:
+      "Aster Calendar nie mógł użyć rozszerzonej ochrony logowania, więc nie jesteś zalogowany. To urządzenie loguje się do tego konta tylko z rozszerzoną ochroną. Spróbuj ponownie za kilka minut.",
     password_error_length_register: "Użyj co najmniej 12 znaków w haśle.",
     complete_captcha_first: "Ukończ weryfikację zabezpieczeń, aby kontynuować.",
     password_error_uppercase: "Dodaj co najmniej jedną wielką literę.",

@@ -24,7 +24,7 @@ import { useEffect, useRef, useState } from "react";
 import { RecoveryStep } from "./shared";
 import { recovery_error_message } from "./recovery_error";
 
-import { copy_text_or_throw } from "@/utils/copy_text";
+import { copy_secret_text_or_throw } from "@/utils/copy_text";
 import { show_toast } from "@/components/toast/simple_toast";
 import { COPY_FEEDBACK_MS } from "@/constants/timings";
 import { useTheme } from "@/contexts/theme_context";
@@ -719,7 +719,7 @@ export function use_recovery_flow() {
     const codes_text = new_recovery_codes.join("\n");
 
     try {
-      await copy_text_or_throw(codes_text);
+      await copy_secret_text_or_throw(codes_text);
       set_copy_success(true);
 
       if (copy_timer_ref.current !== null) {

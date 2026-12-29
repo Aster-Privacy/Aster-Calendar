@@ -117,6 +117,7 @@ import {
   PASSWORD_CHANGE_VAULT_ERROR_KEYS,
 } from "./password_change_vault";
 import { use_key_rotation } from "@/hooks/use_key_rotation";
+import { get_new_password_error } from "@/services/sanitize";
 import { use_i18n } from "@/lib/i18n/context";
 import {
   generate_auth_salt,
@@ -131,6 +132,7 @@ import {
   record_current_account_login_salt,
   user_hash_pin_key,
 } from "@/services/crypto/login_proof";
+import { unpin_login_v3 } from "@/services/crypto/login_v3";
 
 export function use_security() {
   const { t } = use_i18n();
@@ -348,20 +350,13 @@ export function use_security() {
       return;
     }
 
-    if (new_password !== confirm_password) {
-      set_password_error(t("settings.passwords_do_not_match"));
+    const new_password_error = get_new_password_error(
+      new_password,
+      confirm_password,
+    );
 
-      return;
-    }
-
-    if (new_password.length < 8) {
-      set_password_error(t("settings.password_min_length"));
-
-      return;
-    }
-
-    if (new_password.length > 128) {
-      set_password_error(t("settings.password_max_length"));
+    if (new_password_error) {
+      set_password_error(t(new_password_error));
 
       return;
     }
@@ -584,6 +579,7 @@ export function use_security() {
 
         if (!response.error) {
           note_vault_written(written.sealed, written.iterations);
+          unpin_login_v3(user_hash);
         }
 
         if (response.error) {

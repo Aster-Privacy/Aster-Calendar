@@ -31,6 +31,7 @@ import { derive_password_hash, hash_email } from "./key_manager";
 import {
   clear_pending_login_v3,
   enroll_login_v3,
+  is_login_v3_pinned,
   read_login_v3_flag,
   set_pending_login_v3,
 } from "./login_v3";
@@ -711,6 +712,7 @@ let pending_login_enrollment: {
   salt: Uint8Array | null;
   rotation: Promise<LoginSaltRotation | null> | null;
   enroll_v3: boolean;
+  user_hash?: string;
   created_at: number;
 } | null = null;
 
@@ -720,6 +722,7 @@ export function set_pending_login_enrollment(
   salt: Uint8Array | null = null,
   rotation: Promise<LoginSaltRotation | null> | null = null,
   enroll_v3 = false,
+  user_hash?: string,
 ): void {
   pending_login_enrollment = {
     proof,
@@ -727,6 +730,7 @@ export function set_pending_login_enrollment(
     salt,
     rotation,
     enroll_v3,
+    user_hash,
     created_at: Date.now(),
   };
 }
@@ -782,6 +786,7 @@ export async function flush_pending_login_enrollment(
     await enroll_login_v3(
       rotated ? rotated.hash : pending.proof.v1_proof,
       rotated ? rotated.hash_v2 : pending.proof.password_hash,
+      pending.user_hash,
     );
   }
 
@@ -798,6 +803,9 @@ export async function derive_sign_in_proof(
   convert_stored_login_records();
 
   const pin_keys = [user_hash_pin_key(user_hash)];
+  const login_v3_required =
+    is_login_v3_pinned(user_hash) &&
+    match_login_salt_record(pin_keys, salt) === "match";
   const proof = await derive_account_proof(
     password,
     salt,
@@ -817,11 +825,14 @@ export async function derive_sign_in_proof(
     pin_keys,
     salt,
     rotation,
-    !has_login_v3 && read_login_v3_flag(signals.login_v3_enroll),
+    !has_login_v3 &&
+      !login_v3_required &&
+      read_login_v3_flag(signals.login_v3_enroll),
+    user_hash,
   );
 
-  if (has_login_v3) {
-    set_pending_login_v3(user_hash, proof.v1_proof);
+  if (has_login_v3 || login_v3_required) {
+    set_pending_login_v3(user_hash, proof.v1_proof, login_v3_required);
   } else {
     clear_pending_login_v3();
   }

@@ -170,6 +170,8 @@ export const ko = {
     display_name_visible: "워크스페이스의 다른 사용자에게 표시되는 이름",
     recovery_email: "복구 이메일 주소",
     recovery_email_description: "이 이메일은 계정 복구에 사용됩니다",
+    recovery_email_readable_notice:
+      "이 주소로 인증 메시지와 비밀번호 재설정 메시지를 보내기 위해 Aster Calendar은 서버에 이 주소의 읽을 수 있는 사본을 보관합니다.",
     recovery_email_modal_description:
       "이 이메일은 계정에 접근할 수 없을 때 복구하는 데 사용됩니다.",
     enter_recovery_email: "복구 이메일 입력",
@@ -9849,6 +9851,12 @@ export const ko = {
     password_max_length_register: "128자 미만으로 입력하세요.",
     password_invalid_chars: "사용 가능한 문자는 표준 키보드 문자입니다.",
     password_error_length: "비밀번호는 8자 이상이어야 합니다.",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar에서 이 계정에 강화된 로그인 보호를 사용할 수 없어 아직 로그인되지 않았습니다. 다른 기기에서 암호를 변경했다면 다시 로그인하여 표준 보호로 계속하세요.",
+    sign_in_older_method_requested:
+      "서버가 이 기기에 계정의 이전 로그인 방법을 사용하도록 요청했기 때문에 아직 로그인되지 않았습니다. 다른 기기에서 비밀번호를 변경한 경우가 아니라면 이런 일은 일어나지 않아야 합니다. 비밀번호를 변경했다면 다시 로그인하여 계속하세요. 변경하지 않았다면 이 기기에서 로그인하지 말고 지원팀에 문의하세요.",
+    sign_in_enhanced_required:
+      "Aster Calendar에서 강화된 로그인 보호를 사용할 수 없어 로그인되지 않았습니다. 이 기기는 강화된 보호로만 이 계정에 로그인합니다. 몇 분 후에 다시 시도하세요.",
     password_error_length_register: "비밀번호는 12자 이상이어야 합니다.",
     complete_captcha_first: "계속하려면 보안 확인을 완료하세요.",
     password_error_uppercase: "대문자를 하나 이상 포함하세요.",
