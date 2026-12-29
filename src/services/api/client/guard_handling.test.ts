@@ -118,6 +118,29 @@ describe("guard response handling", () => {
     expect(sent_headers(1)[GUARD_HEADER]).toBe("1");
   });
 
+  it("does not report a 202 held reply as done", async () => {
+    vi.mocked(routed_fetch).mockResolvedValue(
+      reply(202, held_body("password_change")),
+    );
+
+    const result = await api_client.post("/core/v1/auth/password?case=202", {});
+
+    expect(result.data).toBeUndefined();
+    expect(result.error).toBeTruthy();
+    expect(result.server_code).toBe("GUARD_HELD");
+    expect(result.held?.kind).toBe("password_change");
+    expect(seen[GUARD_HELD_EVENT]).toHaveLength(1);
+  });
+
+  it("keeps an ordinary 202 reply as data", async () => {
+    vi.mocked(routed_fetch).mockResolvedValue(reply(202, { queued: true }));
+
+    const result = await api_client.post("/core/v1/jobs?case=202", {});
+
+    expect(result.data).toEqual({ queued: true });
+    expect(result.error).toBeUndefined();
+  });
+
   it("returns an error plus held info on a 409 held reply", async () => {
     vi.mocked(routed_fetch).mockResolvedValue(
       reply(409, held_body("password_change", { error: "held" })),

@@ -81,7 +81,11 @@ import {
   write_last_auth_ms,
 } from "./helpers";
 import { should_show_server_message } from "./server_message";
-import { guard_error_response } from "./guard_response";
+import {
+  guard_error_response,
+  guard_held_from_success,
+  type GuardErrorBody,
+} from "./guard_response";
 import {
   MAX_PREEMPTIONS_PER_REQUEST,
   track_background_request,
@@ -2652,6 +2656,18 @@ export class ApiClient {
         extend_passphrase_timeout();
         write_last_auth_ms(Date.now());
         background?.settle(Date.now() - started_at);
+
+        if (guard_held_from_success(response.status, data)) {
+          const held_result = guard_error_response<T>(
+            endpoint,
+            response.status,
+            data as GuardErrorBody,
+            get_active_translations().guard.error_held_soon,
+            undefined,
+          );
+
+          if (held_result) return held_result;
+        }
 
         return { data };
       } catch (error) {
