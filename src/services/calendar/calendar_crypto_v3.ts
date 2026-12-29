@@ -29,6 +29,7 @@ import {
   get_account_data_base_keys,
   get_account_data_write_base_key,
 } from "@/services/crypto/legacy_keks";
+import { get_vault_owner_id } from "@/services/crypto/memory_key_store";
 import { resolve_pq_identity_secret } from "@/services/crypto/ratchet_keys";
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
 
@@ -329,6 +330,7 @@ async function build_keyring(
 }
 
 let retained_read = new Map<string, CalendarV3Key>();
+let retained_owner: string | null = null;
 
 async function with_retained_keys(
   pending: Promise<CalendarV3Keyring>,
@@ -344,6 +346,7 @@ async function with_retained_keys(
 
 export function clear_calendar_v3_keyring(): void {
   retained_read = new Map();
+  retained_owner = null;
   cached_keyring = null;
   cached_signature = null;
 }
@@ -351,6 +354,16 @@ export function clear_calendar_v3_keyring(): void {
 export function calendar_v3_keyring(
   vault: EncryptedVault,
 ): Promise<CalendarV3Keyring> {
+  const owner = get_vault_owner_id();
+
+  if (owner === null || owner !== retained_owner) {
+    if (retained_read.size > 0 || retained_owner !== null) {
+      retained_read = new Map();
+      cached_keyring = null;
+    }
+    retained_owner = owner;
+  }
+
   const pq = vault_pq_secrets(vault);
   const write_base = get_account_data_write_base_key(CALENDAR_V3_CONTEXT);
   const bases = get_account_data_base_keys(CALENDAR_V3_CONTEXT);

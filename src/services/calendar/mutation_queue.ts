@@ -829,6 +829,98 @@ export class CalendarMutationQueue {
       return { ok: false, queued: false, id_map: {}, acks: {} };
     }
 
+    return this.enqueue(account_id, prepared);
+  }
+
+  async submit_rewrite(
+    op: QueuedEventBatch | QueuedCalendarUpdate,
+    planned_from: ReadonlyArray<CachedEventRow | CachedCalendarRow>,
+  ): Promise<number> {
+    await this.ensure_loaded();
+
+    const account_id = this.account_id;
+
+    if (!account_id) return 0;
+
+    const sources = new Map(planned_from.map((row) => [row.id, row]));
+    const is_untouched = (
+      id: string,
+      current: CachedEventRow | CachedCalendarRow | undefined,
+    ): boolean => {
+      const source = sources.get(id);
+
+      return (
+        !!source &&
+        !!current &&
+        current.version === source.version &&
+        current.blob_nonce === source.blob_nonce &&
+        current.encrypted_blob === source.encrypted_blob &&
+        !this.is_pending(id) &&
+        !Array.from(this.applying_ops).some((other) =>
+          operation_ids(other).includes(id),
+        )
+      );
+    };
+    const updated_at = new Date().toISOString();
+    const applied: Promise<void>[] = [];
+    let prepared: QueuedOperation;
+    let count = 1;
+
+    if (op.kind === "calendar_update") {
+      const row = calendar_sync_engine.get_calendar_row(op.calendar_id);
+
+      if (!row || !is_untouched(op.calendar_id, row)) return 0;
+      prepared = op;
+      applied.push(
+        calendar_sync_engine.upsert_calendar_local({
+          ...row,
+          encrypted_blob: op.encrypted_blob,
+          blob_nonce: op.blob_nonce,
+          updated_at,
+        }),
+      );
+    } else {
+      const operations = op.operations.filter(
+        (item) =>
+          item.op === "update" &&
+          is_untouched(
+            item.event_id,
+            calendar_sync_engine.get_event_row(item.event_id),
+          ),
+      );
+
+      if (operations.length === 0) return 0;
+      for (const item of operations) {
+        if (item.op !== "update") continue;
+
+        const row = calendar_sync_engine.get_event_row(item.event_id);
+
+        if (!row) continue;
+        applied.push(
+          calendar_sync_engine.upsert_event_local({
+            ...row,
+            encrypted_blob: item.encrypted_blob,
+            blob_nonce: item.blob_nonce,
+            updated_at,
+          }),
+        );
+      }
+      prepared = { kind: "event_batch", operations };
+      count = operations.length;
+    }
+
+    const sent = this.enqueue(account_id, prepared);
+
+    await Promise.all(applied);
+    await sent;
+
+    return count;
+  }
+
+  private async enqueue(
+    account_id: string,
+    prepared: QueuedOperation,
+  ): Promise<SubmitResult> {
     const entry: QueueEntry = {
       id: generate_temp_id(),
       account_id,

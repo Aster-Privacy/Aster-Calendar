@@ -28,6 +28,13 @@ const key_state: {
   aes: CryptoKey[];
 } = { write: null, bases: [], aes: [] };
 
+const session = vi.hoisted(() => ({ owner: "owner-a" }));
+
+vi.mock("@/services/crypto/memory_key_store", async (import_original) => ({
+  ...(await import_original<object>()),
+  get_vault_owner_id: () => session.owner,
+}));
+
 vi.mock("@/services/crypto/legacy_keks", () => ({
   get_account_data_write_base_key: () => key_state.write,
   get_account_data_base_keys: () => key_state.bases,
@@ -436,6 +443,26 @@ describe("calendar v3 payload encryption", () => {
 });
 
 describe("calendar v3 keys after the vault is replaced", () => {
+  it("does not carry earlier keys over to another account", async () => {
+    clear_calendar_v3_keyring();
+    session.owner = "owner-a";
+
+    const record = await encrypt_calendar_payload(
+      { a: 9 },
+      make_vault(pq_secret(21)),
+      binding,
+    );
+
+    session.owner = "owner-b";
+
+    const keyring = await calendar_v3_keyring(make_vault(pq_secret(22)));
+
+    session.owner = "owner-a";
+    await expect(
+      decrypt_calendar_payload_v3(record, keyring, binding),
+    ).rejects.toBeInstanceOf(CalendarKeyMissingError);
+  });
+
   async function sealed_under(secret: Uint8Array) {
     key_state.write = await base_key(vector_base_raw());
     key_state.bases = [key_state.write];

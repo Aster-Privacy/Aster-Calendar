@@ -149,10 +149,12 @@ async function run_migration(account_id: string): Promise<number> {
   if (key.format === CALENDAR_BLOB_FORMAT_V3) {
     const previous = seen_write_key;
 
-    if (previous?.account_id === account_id && previous.key_id !== key.key.id) {
-      await calendar_sync_engine.mark_rows_for_reseal();
+    const changed =
+      previous?.account_id === account_id && previous.key_id !== key.key.id;
+
+    if (!changed || (await calendar_sync_engine.mark_rows_for_reseal())) {
+      seen_write_key = { account_id, key_id: key.key.id };
     }
-    seen_write_key = { account_id, key_id: key.key.id };
   }
 
   const event_rows = calendar_sync_engine
@@ -166,25 +168,35 @@ async function run_migration(account_id: string): Promise<number> {
 
   let migrated = 0;
 
-  for (const operation of await plan_calendar_migration(
-    calendar_rows,
-    vault,
-    key,
-  )) {
+  for (const { id } of calendar_rows) {
     if (calendar_sync_engine.current_account_id() !== account_id) break;
-    await calendar_mutation_queue.submit(operation);
-    migrated += 1;
+
+    const current = calendar_sync_engine
+      .legacy_calendar_rows()
+      .filter((row) => row.id === id);
+    const [operation] = await plan_calendar_migration(current, vault, key);
+
+    if (!operation) continue;
+    migrated += await calendar_mutation_queue.submit_rewrite(
+      operation,
+      current,
+    );
   }
 
-  const operations = await plan_event_migration(event_rows, vault, key);
-
-  for (const chunk of chunk_operations(operations, MIGRATION_BATCH_SIZE)) {
+  for (const chunk of chunk_operations(event_rows, MIGRATION_BATCH_SIZE)) {
     if (calendar_sync_engine.current_account_id() !== account_id) break;
-    await calendar_mutation_queue.submit({
-      kind: "event_batch",
-      operations: chunk,
-    });
-    migrated += chunk.length;
+
+    const wanted = new Set(chunk.map((row) => row.id));
+    const current = calendar_sync_engine
+      .legacy_event_rows()
+      .filter((row) => wanted.has(row.id));
+    const operations = await plan_event_migration(current, vault, key);
+
+    if (operations.length === 0) continue;
+    migrated += await calendar_mutation_queue.submit_rewrite(
+      { kind: "event_batch", operations },
+      current,
+    );
   }
 
   return migrated;

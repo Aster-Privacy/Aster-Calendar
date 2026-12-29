@@ -26,8 +26,8 @@ const state = vi.hoisted(() => ({
   base: null as CryptoKey | null,
   vault: null as unknown,
   account: "account-a",
-  mark: vi.fn(async () => {}),
-  submit: vi.fn(async () => {}),
+  mark: vi.fn(async () => true),
+  submit: vi.fn(async () => 0),
 }));
 
 vi.mock("@/services/crypto/legacy_keks", () => ({
@@ -39,6 +39,7 @@ vi.mock("@/services/crypto/legacy_keks", () => ({
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
   get_vault_from_memory: () => state.vault,
+  get_vault_owner_id: () => state.account,
 }));
 
 vi.mock("@/services/calendar/sync_engine", () => ({
@@ -51,7 +52,7 @@ vi.mock("@/services/calendar/sync_engine", () => ({
 }));
 
 vi.mock("@/services/calendar/mutation_queue", () => ({
-  calendar_mutation_queue: { submit: state.submit },
+  calendar_mutation_queue: { submit_rewrite: state.submit },
 }));
 
 const { migrate_legacy_calendar_blobs, reset_blob_migration_state } =
@@ -96,6 +97,20 @@ describe("resealing after the calendar key changes", () => {
     await migrate_legacy_calendar_blobs();
 
     expect(state.mark).toHaveBeenCalledTimes(1);
+  });
+
+  it("tries again when the rows could not be marked", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    state.vault = make_vault(1);
+    await migrate_legacy_calendar_blobs();
+    state.mark.mockResolvedValueOnce(false);
+    state.vault = make_vault(2);
+    await migrate_legacy_calendar_blobs();
+    vi.advanceTimersByTime(61_000);
+    await migrate_legacy_calendar_blobs();
+    vi.useRealTimers();
+
+    expect(state.mark).toHaveBeenCalledTimes(2);
   });
 
   it("does nothing while the key stays the same", async () => {
