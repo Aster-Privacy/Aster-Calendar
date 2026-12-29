@@ -1993,6 +1993,7 @@ export interface CommonTranslations {
   display_name_visible: string;
   recovery_email: string;
   recovery_email_description: string;
+  recovery_email_readable_notice: string;
   recovery_email_modal_description: string;
   enter_recovery_email: string;
   enter_valid_email: string;
@@ -9980,6 +9981,9 @@ export interface AuthTranslations {
   password_max_length_register: string;
   password_invalid_chars: string;
   password_error_length: string;
+  sign_in_enhanced_unavailable: string;
+  sign_in_older_method_requested: string;
+  sign_in_enhanced_required: string;
   password_error_length_register: string;
   complete_captcha_first: string;
   password_error_uppercase: string;

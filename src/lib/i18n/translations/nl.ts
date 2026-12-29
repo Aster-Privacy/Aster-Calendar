@@ -176,6 +176,8 @@ export const nl = {
     recovery_email: "Herstel-e-mailadres",
     recovery_email_description:
       "Dit is het e-mailadres dat wordt gebruikt om je account te herstellen",
+    recovery_email_readable_notice:
+      "Om verificatie- en wachtwoordherstelberichten naar dit adres te sturen, bewaart Aster Calendar een leesbare kopie ervan op de server.",
     recovery_email_modal_description:
       "Dit e-mailadres wordt gebruikt om je account te herstellen als je de toegang verliest.",
     enter_recovery_email: "Voer herstel-e-mailadres in",
@@ -10233,6 +10235,12 @@ export const nl = {
     password_invalid_chars:
       "Standaard toetsenbordtekens zijn de toegestane set.",
     password_error_length: "Gebruik minimaal 8 tekens voor je wachtwoord.",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar kon de uitgebreide aanmeldbeveiliging voor dit account niet gebruiken, dus je bent nog niet aangemeld. Als je je wachtwoord op een ander apparaat hebt gewijzigd, meld je dan opnieuw aan om verder te gaan met standaardbeveiliging.",
+    sign_in_older_method_requested:
+      "De server heeft dit apparaat gevraagd de oudere inlogmethode voor je account te gebruiken, dus je bent nog niet ingelogd. Dit hoort alleen te gebeuren als je je wachtwoord op een ander apparaat hebt gewijzigd. Als je het hebt gewijzigd, log je opnieuw in om door te gaan. Als je dat niet hebt gedaan, log dan niet in op dit apparaat en neem contact op met support.",
+    sign_in_enhanced_required:
+      "Aster Calendar kon de uitgebreide aanmeldbeveiliging niet gebruiken, dus je bent niet aangemeld. Dit apparaat meldt zich bij dit account alleen aan met uitgebreide beveiliging. Probeer het over een paar minuten opnieuw.",
     password_error_length_register:
       "Gebruik minimaal 12 tekens voor je wachtwoord.",
     complete_captcha_first: "Voltooi de beveiligingscontrole om door te gaan.",

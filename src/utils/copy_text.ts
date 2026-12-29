@@ -50,6 +50,37 @@ export async function copy_text(value: string): Promise<boolean> {
   }
 }
 
+export const SECRET_CLIPBOARD_CLEAR_MS = 60_000;
+
+async function clear_if_unchanged(value: string): Promise<void> {
+  try {
+    const current = await navigator.clipboard.readText();
+
+    if (current === value) await navigator.clipboard.writeText("");
+  } catch {
+    return;
+  }
+}
+
+export async function copy_secret_text(value: string): Promise<boolean> {
+  const copied = await copy_text(value);
+
+  if (copied && "__TAURI_INTERNALS__" in window) {
+    window.setTimeout(
+      () => void clear_if_unchanged(value),
+      SECRET_CLIPBOARD_CLEAR_MS,
+    );
+  }
+
+  return copied;
+}
+
+export async function copy_secret_text_or_throw(value: string): Promise<void> {
+  const copied = await copy_secret_text(value);
+
+  if (!copied) throw new Error("clipboard_unavailable");
+}
+
 export async function copy_text_or_throw(value: string): Promise<void> {
   const copied = await copy_text(value);
 

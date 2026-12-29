@@ -178,6 +178,8 @@ export const fr = {
     recovery_email: "Adresse e-mail de récupération",
     recovery_email_description:
       "C'est l'adresse e-mail utilisée pour récupérer votre compte",
+    recovery_email_readable_notice:
+      "Pour envoyer des messages de vérification et de réinitialisation du mot de passe à cette adresse, Aster Calendar en conserve une copie lisible sur le serveur.",
     recovery_email_modal_description:
       "Cette adresse e-mail sera utilisée pour récupérer votre compte si vous perdez l'accès.",
     enter_recovery_email: "Saisir l'e-mail de récupération",
@@ -10381,6 +10383,12 @@ export const fr = {
       "Les caractères standard du clavier sont l'ensemble autorisé.",
     password_error_length:
       "Utilisez au moins 8 caractères pour votre mot de passe.",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar n'a pas pu utiliser la protection de connexion renforcée pour ce compte, vous n'êtes donc pas encore connecté. Si vous avez changé votre mot de passe sur un autre appareil, reconnectez-vous pour continuer avec la protection standard.",
+    sign_in_older_method_requested:
+      "Le serveur a demandé à cet appareil d'utiliser l'ancienne méthode de connexion pour votre compte, vous n'êtes donc pas encore connecté. Cela ne devrait se produire que si vous avez modifié votre mot de passe sur un autre appareil. Si vous l'avez modifié, reconnectez-vous pour continuer. Sinon, ne vous connectez pas sur cet appareil et contactez l'assistance.",
+    sign_in_enhanced_required:
+      "Aster Calendar n'a pas pu utiliser la protection de connexion renforcée, vous n'êtes donc pas connecté. Cet appareil se connecte à ce compte uniquement avec la protection renforcée. Réessayez dans quelques minutes.",
     password_error_length_register:
       "Utilisez au moins 12 caractères pour votre mot de passe.",
     complete_captcha_first:

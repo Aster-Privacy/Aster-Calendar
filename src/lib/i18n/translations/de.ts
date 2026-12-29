@@ -177,6 +177,8 @@ export const de = {
     recovery_email: "Wiederherstellungs-E-Mail-Adresse",
     recovery_email_description:
       "Diese E-Mail wird zur Wiederherstellung Ihres Kontos verwendet",
+    recovery_email_readable_notice:
+      "Um Bestätigungs- und Passwortzurücksetzungsnachrichten an diese Adresse zu senden, speichert Aster Calendar eine lesbare Kopie davon auf dem Server.",
     recovery_email_modal_description:
       "Diese E-Mail wird zur Wiederherstellung Ihres Kontos verwendet, falls Sie den Zugang verlieren.",
     enter_recovery_email: "Wiederherstellungs-E-Mail eingeben",
@@ -10372,6 +10374,12 @@ export const de = {
       "Übliche Tastaturzeichen sind die erlaubte Auswahl.",
     password_error_length:
       "Verwenden Sie mindestens 8 Zeichen für Ihr Passwort.",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar konnte den erweiterten Anmeldeschutz für dieses Konto nicht verwenden, daher sind Sie noch nicht angemeldet. Wenn Sie Ihr Passwort auf einem anderen Gerät geändert haben, melden Sie sich erneut an, um mit dem Standardschutz fortzufahren.",
+    sign_in_older_method_requested:
+      "Der Server hat dieses Gerät aufgefordert, für Ihr Konto die ältere Anmeldemethode zu verwenden, daher sind Sie noch nicht angemeldet. Das sollte nur passieren, wenn Sie Ihr Passwort auf einem anderen Gerät geändert haben. Wenn Sie es geändert haben, melden Sie sich erneut an, um fortzufahren. Wenn nicht, melden Sie sich auf diesem Gerät nicht an und wenden Sie sich an den Support.",
+    sign_in_enhanced_required:
+      "Aster Calendar konnte den erweiterten Anmeldeschutz nicht verwenden, daher sind Sie nicht angemeldet. Dieses Gerät meldet sich bei diesem Konto nur mit erweitertem Schutz an. Versuchen Sie es in einigen Minuten erneut.",
     password_error_length_register:
       "Verwenden Sie mindestens 12 Zeichen für Ihr Passwort.",
     complete_captcha_first:

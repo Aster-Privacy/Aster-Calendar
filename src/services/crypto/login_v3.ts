@@ -32,6 +32,7 @@ import { api_client, type ApiResponse } from "@/services/api/client";
 const LOGIN_V3_INFO = "aster-login-v3";
 const LOGIN_V3_INPUT_BYTES = 32;
 const PENDING_SIGN_IN_TTL_MS = 5 * 60 * 1000;
+export const LOGIN_V3_PIN_PREFIX = "astermail_login_v3_pin:";
 const START_PATH = "/core/v1/auth/login/v3/start";
 const FINISH_PATH = "/core/v1/auth/login/v3/finish";
 const ENROLL_START_PATH = "/core/v1/auth/me/password-v3/start";
@@ -75,18 +76,64 @@ export async function derive_login_v3_input(
 let pending_sign_in: {
   user_hash: string;
   v1_proof: string;
+  required: boolean;
   created_at: number;
 } | null = null;
 
-export function set_pending_login_v3(user_hash: string, v1_proof: string): void {
-  pending_sign_in = { user_hash, v1_proof, created_at: Date.now() };
+function login_v3_pin_key(user_hash: string): string {
+  return LOGIN_V3_PIN_PREFIX + user_hash;
+}
+
+export function is_login_v3_pinned(user_hash: string): boolean {
+  if (!user_hash) return false;
+
+  try {
+    return localStorage.getItem(login_v3_pin_key(user_hash)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function pin_login_v3(user_hash: string): void {
+  if (!user_hash) return;
+
+  try {
+    localStorage.setItem(login_v3_pin_key(user_hash), "1");
+  } catch {
+    return;
+  }
+}
+
+export function unpin_login_v3(user_hash: string): void {
+  if (!user_hash) return;
+
+  try {
+    localStorage.removeItem(login_v3_pin_key(user_hash));
+  } catch {
+    return;
+  }
+}
+
+export function set_pending_login_v3(
+  user_hash: string,
+  v1_proof: string,
+  required = false,
+): void {
+  pending_sign_in = { user_hash, v1_proof, required, created_at: Date.now() };
 }
 
 export function clear_pending_login_v3(): void {
   pending_sign_in = null;
 }
 
-export function take_pending_login_v3(user_hash: string): string | null {
+export interface PendingLoginV3 {
+  v1_proof: string;
+  required: boolean;
+}
+
+export function take_pending_login_v3_entry(
+  user_hash: string,
+): PendingLoginV3 | null {
   const pending = pending_sign_in;
 
   pending_sign_in = null;
@@ -99,7 +146,7 @@ export function take_pending_login_v3(user_hash: string): string | null {
     return null;
   }
 
-  return pending.v1_proof;
+  return { v1_proof: pending.v1_proof, required: pending.required };
 }
 
 export interface LoginV3Request {
@@ -189,11 +236,15 @@ export async function sign_in_v3<T>(
       started.state.fill(0);
     }
 
-    return await api_client.post<T>(FINISH_PATH, {
+    const finished = await api_client.post<T>(FINISH_PATH, {
       state_id,
       credential_finalization: array_to_base64(finalization),
       device_label: default_guard_device_name(),
     });
+
+    if (finished.data && !finished.error) pin_login_v3(request.user_hash);
+
+    return finished;
   } finally {
     input.fill(0);
   }
@@ -210,6 +261,7 @@ interface EnrollFinishResponse {
 export async function enroll_login_v3(
   v1_proof: string,
   password_proof: string,
+  user_hash?: string,
 ): Promise<boolean> {
   let input: Uint8Array | null = null;
 
@@ -244,7 +296,11 @@ export async function enroll_login_v3(
         },
       );
 
-      return finish_response.data?.login_version === LOGIN_VERSION;
+      const enrolled = finish_response.data?.login_version === LOGIN_VERSION;
+
+      if (enrolled && user_hash) pin_login_v3(user_hash);
+
+      return enrolled;
     } finally {
       started.state.fill(0);
     }

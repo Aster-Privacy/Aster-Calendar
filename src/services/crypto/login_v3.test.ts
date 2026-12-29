@@ -50,7 +50,7 @@ import {
   enroll_login_v3,
   set_pending_login_v3,
   sign_in_v3,
-  take_pending_login_v3,
+  take_pending_login_v3_entry,
 } from "@/services/crypto/login_v3";
 import {
   create_opaque_client,
@@ -59,6 +59,10 @@ import {
   set_opaque_module_source,
   type OpaqueClient,
 } from "@/services/crypto/opaque_wasm";
+
+function take_pending_login_v3(user_hash: string): string | null {
+  return take_pending_login_v3_entry(user_hash)?.v1_proof ?? null;
+}
 
 const SERVER_MODULE = readFileSync(
   resolve(__dirname, "../../tests/fixtures/aster_opaque_server.wasm"),

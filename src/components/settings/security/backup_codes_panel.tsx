@@ -28,7 +28,7 @@ import { Button } from "@/components/ui/button";
 import { trigger_download } from "@/utils/download_blob";
 import { show_toast } from "@/components/toast/simple_toast";
 import { use_i18n } from "@/lib/i18n/context";
-import { copy_text } from "@/utils/copy_text";
+import { copy_secret_text } from "@/utils/copy_text";
 
 interface BackupCodesPanelProps {
   backup_codes: string[];
@@ -38,7 +38,7 @@ export function BackupCodesPanel({ backup_codes }: BackupCodesPanelProps) {
   const { t } = use_i18n();
 
   const copy = async (value: string) => {
-    if (await copy_text(value)) {
+    if (await copy_secret_text(value)) {
       show_toast(t("common.copied_to_clipboard"), "success");
     } else {
       show_toast(t("common.failed_to_copy"), "error");

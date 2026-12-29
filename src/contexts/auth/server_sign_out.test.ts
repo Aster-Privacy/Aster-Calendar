@@ -752,9 +752,9 @@ describe("server sign-out call sites", () => {
 
     expect(memory).toBeGreaterThan(0);
     expect(hold).toBeGreaterThan(memory);
-    expect(hold).toBeLessThan(lock.indexOf("await purge_all_local_data()"));
+    expect(hold).toBeLessThan(lock.indexOf("await erase_device_data()"));
     expect(finish).toBeGreaterThan(
-      lock.lastIndexOf("await purge_all_local_data()"),
+      lock.lastIndexOf("await erase_device_data()"),
     );
     expect(finish).toBeLessThan(lock.indexOf('window.location.href = "/"'));
   });

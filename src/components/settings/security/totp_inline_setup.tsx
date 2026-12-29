@@ -46,7 +46,7 @@ import { use_i18n } from "@/lib/i18n/context";
 import { marketing_url } from "@/lib/site_hosts";
 import { Spinner } from "@/components/ui/spinner";
 import calendar_logo_url from "@/assets/app_icons/calendar.png";
-import { copy_text } from "@/utils/copy_text";
+import { copy_secret_text } from "@/utils/copy_text";
 import {
   clear_totp_setup_cache,
   read_cached_totp_setup,
@@ -185,7 +185,7 @@ export function TotpInlineSetup({
 
   const copy_secret = async () => {
     if (!setup_data) return;
-    if (await copy_text(setup_data.secret)) {
+    if (await copy_secret_text(setup_data.secret)) {
       show_toast(t("common.copied_to_clipboard"), "success");
     } else {
       show_toast(t("common.failed_to_copy"), "error");

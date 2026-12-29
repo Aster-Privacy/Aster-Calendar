@@ -44,7 +44,7 @@ import {
   unlock_with_password,
   wipe_unlocked_secrets,
 } from "@/services/app_lock_unlock";
-import { purge_all_local_data } from "@/contexts/auth/purge_local_data";
+import { erase_device_data } from "@/contexts/auth/erase_device_data";
 import { with_timeout } from "@/contexts/auth/auth_helpers";
 import {
   current_session_marks,
@@ -157,9 +157,7 @@ function WebPinOverlay({
         release_app_lock(account_id).catch(() => undefined),
         WIPE_NETWORK_BUDGET_MS,
       );
-      const purged = await purge_all_local_data();
-
-      if (!purged) await purge_all_local_data();
+      await erase_device_data();
       save_sign_out_marks(marks);
       await with_timeout(finish_marked_sign_out(), WIPE_NETWORK_BUDGET_MS);
       await with_timeout(finish_server_sign_outs(), WIPE_NETWORK_BUDGET_MS);

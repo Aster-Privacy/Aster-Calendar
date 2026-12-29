@@ -177,6 +177,8 @@ export const tr = {
     recovery_email: "Kurtarma e-posta adresi",
     recovery_email_description:
       "Bu, hesabınızı kurtarmak için kullanılan e-posta adresidir",
+    recovery_email_readable_notice:
+      "Bu adrese doğrulama ve şifre sıfırlama iletileri göndermek için Aster Calendar, adresin okunabilir bir kopyasını sunucuda tutar.",
     recovery_email_modal_description:
       "Erişiminizi kaybederseniz hesabınızı kurtarmak için bu e-posta kullanılacaktır.",
     enter_recovery_email: "Kurtarma e-postasını girin",
@@ -10140,6 +10142,12 @@ export const tr = {
     password_max_length_register: "128 karakterden az kullanın.",
     password_invalid_chars: "Standart klavye karakterleri izin verilen settir.",
     password_error_length: "Parolan için en az 8 karakter kullan.",
+    sign_in_enhanced_unavailable:
+      "Aster Calendar bu hesap için gelişmiş oturum açma korumasını kullanamadı, bu nedenle henüz oturum açmadınız. Parolanızı başka bir cihazda değiştirdiyseniz standart korumayla devam etmek için yeniden oturum açın.",
+    sign_in_older_method_requested:
+      "Sunucu bu cihazdan hesabınız için eski oturum açma yöntemini kullanmasını istedi, bu nedenle henüz oturum açmadınız. Şifrenizi başka bir cihazda değiştirmediyseniz bu durum yaşanmamalıdır. Değiştirdiyseniz devam etmek için tekrar oturum açın. Değiştirmediyseniz bu cihazda oturum açmayın ve destek ekibiyle iletişime geçin.",
+    sign_in_enhanced_required:
+      "Aster Calendar gelişmiş oturum açma korumasını kullanamadı, bu nedenle oturum açmadınız. Bu cihaz bu hesapta yalnızca gelişmiş korumayla oturum açar. Birkaç dakika sonra yeniden deneyin.",
     password_error_length_register: "Parolan için en az 12 karakter kullan.",
     complete_captcha_first: "Devam etmek için güvenlik denetimini tamamla.",
     password_error_uppercase: "En az bir büyük harf ekleyin.",

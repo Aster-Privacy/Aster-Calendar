@@ -175,6 +175,8 @@ export const pt_br = {
     recovery_email: "Endereço de e-mail de recuperação",
     recovery_email_description:
       "Este é o e-mail usado para recuperar sua conta",
+    recovery_email_readable_notice:
+      "Para enviar mensagens de verificação e de redefinição de senha para este endereço, o Aster Calendar mantém uma cópia legível dele no servidor.",
     recovery_email_modal_description:
       "Este e-mail será usado para recuperar sua conta caso você perca o acesso.",
     enter_recovery_email: "Digite o e-mail de recuperação",
@@ -10296,6 +10298,12 @@ export const pt_br = {
     password_max_length_register: "Use menos de 128 caracteres.",
     password_invalid_chars: "Use apenas caracteres padrão do teclado.",
     password_error_length: "Use 8 caracteres ou mais na sua senha.",
+    sign_in_enhanced_unavailable:
+      "O Aster Calendar não conseguiu usar a proteção de login aprimorada nesta conta, então você ainda não entrou. Se você alterou sua senha em outro dispositivo, entre novamente para continuar com a proteção padrão.",
+    sign_in_older_method_requested:
+      "O servidor pediu a este dispositivo que use o método de login anterior para sua conta, então você ainda não entrou. Isso só deveria acontecer se você tivesse alterado sua senha em outro dispositivo. Se você a alterou, entre novamente para continuar. Se não alterou, não entre neste dispositivo e fale com o suporte.",
+    sign_in_enhanced_required:
+      "O Aster Calendar não conseguiu usar a proteção de login reforçada, então você não entrou. Este dispositivo só entra nesta conta com proteção reforçada. Tente novamente em alguns minutos.",
     password_error_length_register: "Use 12 caracteres ou mais na sua senha.",
     complete_captcha_first:
       "Conclua a verificação de segurança para continuar.",

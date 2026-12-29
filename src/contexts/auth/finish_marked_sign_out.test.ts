@@ -390,8 +390,8 @@ describe("marked sign-out call sites", () => {
     const from = lock.indexOf("const handle_duress_confirm");
     const body = lock.slice(from, lock.indexOf("const reject_input", from));
     const collect = body.indexOf("current_session_marks()");
-    const first_wipe = body.indexOf("await purge_all_local_data()");
-    const last_wipe = body.lastIndexOf("await purge_all_local_data()");
+    const first_wipe = body.indexOf("await erase_device_data()");
+    const last_wipe = body.lastIndexOf("await erase_device_data()");
     const saved = body.lastIndexOf("save_sign_out_marks(marks)");
     const finish = body.indexOf("with_timeout(finish_marked_sign_out()");
 
