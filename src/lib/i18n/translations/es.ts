@@ -10392,9 +10392,9 @@ export const es = {
     recovery_previous_password_use:
       "Introducir mi contraseña anterior",
     recovery_previous_password_skipped_warning:
-      "Tu contraseña se restablece y tus claves de cifrado se conservan, pero siguen bloqueadas con tu contraseña anterior. No podrás leer tu correo hasta que introduzcas esa contraseña desde el aviso Recuperar datos.",
+      "Tu contraseña se ha restablecido y tus claves de cifrado se conservan, pero siguen bloqueadas con tu contraseña anterior. No podrás leer tu correo hasta que introduzcas esa contraseña desde el aviso Recuperar datos de Aster Mail, y hasta entonces no podrás cambiar la contraseña.",
     review_keys_left_locked:
-      "Tus claves de cifrado se conservan, pero siguen bloqueadas con tu contraseña anterior. Para leer tu correo, selecciona Recuperar datos en el aviso e introduce esa contraseña.",
+      "Tus claves de cifrado se conservan, pero siguen bloqueadas con tu contraseña anterior. Para leer tu correo, abre Aster Mail, selecciona Recuperar datos en el aviso e introduce esa contraseña. Hasta entonces, no podrás cambiar la contraseña.",
     reset_current_password_optional: "Contraseña actual (opcional)",
     reset_current_password_hint:
       "Si recuerdas tu contraseña actual, introdúcela aquí y tu correo anterior seguirá disponible en cuanto inicies sesión. Si la dejas en blanco, podrás desbloquear tu correo anterior más tarde con un código de recuperación.",

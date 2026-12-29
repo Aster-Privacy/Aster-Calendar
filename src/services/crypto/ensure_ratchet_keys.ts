@@ -59,7 +59,10 @@ import {
 } from "./vault_key_recovery";
 import { open_vault_for_write, write_vault_merged } from "./vault_cas_write";
 import { published_bundle_needs_resigning } from "./published_signing_key";
-import { is_rolled_back_vault } from "./vault_generation";
+import {
+  is_rolled_back_vault,
+  note_recovery_report,
+} from "./vault_generation";
 
 import { ignore_error } from "@/lib/ignore_error";
 
@@ -466,6 +469,7 @@ interface ServerVaultView {
   vault_nonce?: string;
   vault_sha256?: string;
   vault_format?: number;
+  vault_recovered_write_count?: number;
 }
 
 export type VaultFreshness =
@@ -479,6 +483,7 @@ type ServerVaultFetch =
       encrypted_vault: string;
       vault_nonce: string;
       vault_sha256?: string;
+      vault_recovered_write_count?: number;
     }
   | { kind: "missing" }
   | { kind: "error" };
@@ -506,6 +511,7 @@ async function fetch_server_vault(): Promise<ServerVaultFetch> {
       encrypted_vault: response.data.encrypted_vault,
       vault_nonce: response.data.vault_nonce,
       vault_sha256: response.data.vault_sha256,
+      vault_recovered_write_count: response.data.vault_recovered_write_count,
     };
   } catch {
     return { kind: "error" };
@@ -565,6 +571,8 @@ export async function sync_vault_with_server(): Promise<VaultFreshness> {
   } catch {
     return { status: "unverified" };
   }
+
+  note_recovery_report(user_id, server_vault.vault_recovered_write_count);
 
   if (is_rolled_back_vault(user_id, server_copy)) {
     return { status: "unverified" };

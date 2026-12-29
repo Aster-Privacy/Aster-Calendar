@@ -43,12 +43,43 @@ function pin_key(user_id: string): string {
   return `astermail_vault_generation_${user_id}`;
 }
 
+const reported_recoveries = new Map<string, number>();
+
+function recovery_seen_key(user_id: string): string {
+  return `astermail_vault_recovery_seen_${user_id}`;
+}
+
 function lineage_key(user_id: string): string {
   return `astermail_vault_lineage_${user_id}`;
 }
 
 function retired_key(user_id: string): string {
   return `astermail_vault_retired_lineage_${user_id}`;
+}
+
+function read_recovery_seen(user_id: string): number {
+  try {
+    return trusted_generation_floor(
+      Number(localStorage.getItem(recovery_seen_key(user_id))),
+    );
+  } catch {
+    return 0;
+  }
+}
+
+export function note_recovery_report(
+  user_id: string | null | undefined,
+  server_recovered_write_count: unknown,
+): void {
+  const reported = trusted_generation_floor(server_recovered_write_count);
+
+  if (user_id && reported > read_recovery_seen(user_id)) {
+    reported_recoveries.set(user_id, reported);
+  }
+}
+
+export function forget_recovery_reports(): void {
+  reported_recoveries.clear();
 }
 
 export function vault_generation(vault: GenerationVault): number {
@@ -158,6 +189,12 @@ export function pin_vault_generation(
   if (is_retired_identity(user_id, vault)) return;
 
   const retired = union(read_retired(user_id), carried);
+  const recovery = reported_recoveries.get(user_id);
+
+  if (recovery) {
+    reported_recoveries.delete(user_id);
+    write_store({ [recovery_seen_key(user_id)]: String(recovery) });
+  }
 
   if (is_new_lineage(user_id, vault)) {
     const replaced = read_lineage(user_id).filter(
@@ -173,10 +210,9 @@ export function pin_vault_generation(
     return;
   }
 
-  const generation = Math.max(
-    vault_generation(vault),
-    read_vault_generation_pin(user_id),
-  );
+  const generation = recovery
+    ? vault_generation(vault)
+    : Math.max(vault_generation(vault), read_vault_generation_pin(user_id));
 
   write_store({
     [retired_key(user_id)]: JSON.stringify(retired),
@@ -192,6 +228,7 @@ export function is_rolled_back_vault(
   vault: GenerationVault,
 ): boolean {
   if (is_retired_identity(user_id, vault)) return true;
+  if (reported_recoveries.has(user_id)) return false;
 
   const generation = vault_generation(vault);
 

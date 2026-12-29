@@ -10425,9 +10425,9 @@ export const pt_br = {
     recovery_previous_password_use:
       "Digitar minha senha anterior",
     recovery_previous_password_skipped_warning:
-      "Sua senha é redefinida e suas chaves de criptografia são mantidas, mas continuam bloqueadas com a senha anterior. Você não poderá ler seus e-mails até digitar essa senha no aviso Recuperar dados.",
+      "Sua senha foi redefinida e suas chaves de criptografia foram mantidas, mas continuam bloqueadas com sua senha anterior. Não é possível ler seus e-mails até você digitar essa senha no aviso Recuperar dados do Aster Mail, e até lá a alteração de senha falha.",
     review_keys_left_locked:
-      "Suas chaves de criptografia foram mantidas, mas continuam bloqueadas com a senha anterior. Para ler seus e-mails, selecione Recuperar dados no aviso e digite essa senha.",
+      "Suas chaves de criptografia foram mantidas, mas continuam bloqueadas com sua senha anterior. Para ler seus e-mails, abra o Aster Mail, selecione Recuperar dados no aviso e digite essa senha. Até lá, a alteração de senha falha.",
     reset_current_password_optional: "Senha atual (opcional)",
     reset_current_password_hint:
       "Se você lembra sua senha atual, digite-a aqui e seus e-mails anteriores continuam disponíveis assim que você entrar. Se deixar em branco, você pode desbloquear seus e-mails anteriores depois com um código de recuperação.",

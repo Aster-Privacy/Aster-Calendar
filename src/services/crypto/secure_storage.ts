@@ -481,6 +481,7 @@ const PRESERVED_LOCAL_KEY_PREFIXES: readonly string[] = [
   "astermail_vault_generation_",
   "astermail_vault_lineage_",
   "astermail_vault_retired_lineage_",
+  "astermail_vault_recovery_seen_",
   "astermail_account_key_floor:",
   "aster_calendar_v3_floor:",
   "aster_calendar_prefs_floor:",

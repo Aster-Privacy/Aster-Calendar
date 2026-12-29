@@ -32,7 +32,7 @@ interface ServerVault {
 }
 
 const server: {
-  vault: ServerVault | null;
+  vault: (ServerVault & { vault_recovered_write_count?: number }) | null;
   puts: number;
   conflicts: number;
   legacy: boolean;
@@ -501,6 +501,26 @@ describe("write_vault_merged", () => {
 
     expect(result).toEqual({ status: "failed", error: VAULT_ROLLED_BACK });
     expect(server.puts).toBe(0);
+  });
+
+  it("writes onto a lower generation when the server reports a recovery", LONG_TEST, async () => {
+    pin_vault_generation(USER_ID, {
+      ...stale_local_vault(),
+      vault_generation: 9,
+    });
+    await put_server_vault({ ...stale_local_vault(), vault_generation: 1 });
+    server.vault = { ...server.vault!, vault_recovered_write_count: 11 };
+
+    const local = stale_local_vault();
+    const result = await write_vault_merged({
+      next: { ...local, recovery_codes: ["c6"] },
+      base: local,
+      passphrase: PASSWORD,
+      user_id: USER_ID,
+    });
+
+    expect(result.status).toBe("written");
+    expect((await read_server_vault()).vault_generation).toBe(10);
   });
 
   it("refuses a server copy holding keys the account replaced", LONG_TEST, async () => {

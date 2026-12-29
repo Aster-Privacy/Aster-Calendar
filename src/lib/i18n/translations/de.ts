@@ -10507,9 +10507,9 @@ export const de = {
     recovery_previous_password_use:
       "Vorheriges Passwort eingeben",
     recovery_previous_password_skipped_warning:
-      "Dein Passwort wird zurückgesetzt und deine Verschlüsselungsschlüssel bleiben erhalten, sind aber weiterhin mit deinem vorherigen Passwort gesperrt. Deine E-Mails sind erst lesbar, wenn du dieses Passwort über das Banner Daten wiederherstellen eingibst.",
+      "Dein Passwort ist zurückgesetzt und deine Verschlüsselungsschlüssel bleiben erhalten, sind aber weiterhin mit deinem bisherigen Passwort gesperrt. Deine E-Mails sind erst lesbar, wenn du dieses Passwort über das Banner Daten wiederherstellen in Aster Mail eingibst, und bis dahin schlägt eine Passwortänderung fehl.",
     review_keys_left_locked:
-      "Deine Verschlüsselungsschlüssel bleiben erhalten, sind aber noch mit deinem vorherigen Passwort gesperrt. Um deine E-Mails zu lesen, wähle im Banner Daten wiederherstellen und gib dieses Passwort ein.",
+      "Deine Verschlüsselungsschlüssel bleiben erhalten, sind aber noch mit deinem bisherigen Passwort gesperrt. Um deine E-Mails zu lesen, öffne Aster Mail, wähle im Banner Daten wiederherstellen und gib dieses Passwort ein. Bis dahin schlägt eine Passwortänderung fehl.",
     reset_current_password_optional: "Aktuelles Passwort (optional)",
     reset_current_password_hint:
       "Wenn Sie Ihr aktuelles Passwort noch kennen, geben Sie es hier ein. Ihre früheren E-Mails sind dann sofort nach der Anmeldung verfügbar. Lassen Sie das Feld leer, können Sie Ihre früheren E-Mails später mit einem Wiederherstellungscode entsperren.",

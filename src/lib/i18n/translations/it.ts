@@ -10434,9 +10434,9 @@ export const it = {
     recovery_previous_password_use:
       "Inserisci la password precedente",
     recovery_previous_password_skipped_warning:
-      "La password viene reimpostata e le chiavi di crittografia vengono conservate, ma restano bloccate con la password precedente. Non potrai leggere la posta finché non inserisci quella password dal banner Recupera dati.",
+      "La password è stata reimpostata e le chiavi di cifratura sono conservate, ma restano bloccate con la password precedente. La posta non è leggibile finché non inserisci quella password dal banner Recupera dati in Aster Mail e fino ad allora la modifica della password non riesce.",
     review_keys_left_locked:
-      "Le chiavi di crittografia vengono conservate, ma restano bloccate con la password precedente. Per leggere la posta, seleziona Recupera dati nel banner e inserisci quella password.",
+      "Le tue chiavi di cifratura sono conservate, ma restano bloccate con la password precedente. Per leggere la posta, apri Aster Mail, seleziona Recupera dati nel banner e inserisci quella password. Fino ad allora, la modifica della password non riesce.",
     reset_current_password_optional: "Password attuale (facoltativa)",
     reset_current_password_hint:
       "Se ricordi la password attuale, inseriscila qui e la tua posta precedente resterà disponibile appena accedi. Se lasci il campo vuoto, potrai sbloccare la posta precedente in seguito con un codice di recupero.",

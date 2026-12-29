@@ -28,6 +28,7 @@ import {
 } from "../csrf";
 import { request_cache } from "../request_cache";
 import { token_subject } from "./token_subject";
+import { note_served_recovery } from "./served_recovery";
 import { native_token_store } from "./native_token_store";
 import {
   is_app_network_locked,
@@ -2668,6 +2669,8 @@ export class ApiClient {
 
           if (held_result) return held_result;
         }
+
+        note_served_recovery(data);
 
         return { data };
       } catch (error) {

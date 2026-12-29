@@ -73,6 +73,8 @@ const MAIL_PRODUCT_KEYS = new Set([
   "common.share_aster_mail_label",
   "common.check_out_aster_mail",
   "common.recovery_pdf_footer",
+  "auth.review_keys_left_locked",
+  "auth.recovery_previous_password_skipped_warning",
   "guard.sign_in_where_to_approve",
   "common.tray_show",
   "guard.sign_in_waiting_description",
