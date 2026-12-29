@@ -30,7 +30,10 @@ import {
   store_vault_in_memory,
 } from "./memory_key_store";
 import { carry_displaced_ratchet_keys } from "./ratchet_key_continuity";
-import { is_rolled_back_vault } from "./vault_generation";
+import {
+  is_rolled_back_vault,
+  note_recovery_report,
+} from "./vault_generation";
 import { with_vault_write_lock } from "./vault_write_lock";
 
 import { ignore_error } from "@/lib/ignore_error";
@@ -100,6 +103,7 @@ async function run(): Promise<RefreshedVault | null> {
     const response = await api_client.get<{
       encrypted_vault: string;
       vault_nonce: string;
+      vault_recovered_write_count?: number;
     }>("/core/v1/auth/vault");
 
     if (
@@ -117,6 +121,8 @@ async function run(): Promise<RefreshedVault | null> {
       response.data.vault_nonce,
       passphrase,
     );
+
+    note_recovery_report(user_id, response.data.vault_recovered_write_count);
 
     if (is_rolled_back_vault(user_id, vault)) {
       last_failure_at = Date.now();

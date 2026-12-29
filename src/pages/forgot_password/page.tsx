@@ -135,6 +135,12 @@ export default function ForgotPasswordPage() {
     handle_resend_reset_link,
     handle_code_submit,
     handle_password_submit,
+    previous_password,
+    set_previous_password,
+    needs_previous_password,
+    previous_password_skipped,
+    handle_skip_previous_password,
+    handle_use_previous_password,
     handle_copy_codes,
     handle_download_pdf,
     handle_download_txt,
@@ -524,6 +530,50 @@ export default function ForgotPasswordPage() {
                   e["key"] === "Enter" && handle_password_submit()
                 }
               />
+
+              {needs_previous_password &&
+                (previous_password_skipped ? (
+                  <div>
+                    <p className="text-xs leading-relaxed text-txt-muted">
+                      {t("auth.recovery_previous_password_skipped_warning")}
+                    </p>
+                    <button
+                      className="mt-2 text-sm transition-colors hover:opacity-80 text-txt-tertiary"
+                      type="button"
+                      onClick={handle_use_previous_password}
+                    >
+                      {t("auth.recovery_previous_password_use")}
+                    </button>
+                  </div>
+                ) : (
+                  <div>
+                    <p className="mb-2 text-xs leading-relaxed text-txt-muted">
+                      {t("auth.recovery_previous_password_body")}
+                    </p>
+                    <Input
+                      autoComplete="current-password"
+                      maxLength={128}
+                      placeholder={t(
+                        "auth.recovery_previous_password_placeholder",
+                      )}
+                      type="password"
+                      value={previous_password}
+                      onChange={(e) =>
+                        set_previous_password(clamp_password(e.target.value))
+                      }
+                      onKeyDown={(e) =>
+                        e["key"] === "Enter" && handle_password_submit()
+                      }
+                    />
+                    <button
+                      className="mt-2 text-sm transition-colors hover:opacity-80 text-txt-tertiary"
+                      type="button"
+                      onClick={handle_skip_previous_password}
+                    >
+                      {t("auth.recovery_previous_password_forgot")}
+                    </button>
+                  </div>
+                ))}
             </div>
 
             <AnimatePresence>
@@ -718,6 +768,9 @@ export default function ForgotPasswordPage() {
                     : t("auth.review_no_recovery_email")
                 }
               />
+              {review.keys_left_locked && (
+                <ReviewRow label={t("auth.review_keys_left_locked")} />
+              )}
               <ReviewRow
                 label={t("auth.review_codes_left", {
                   count: review.codes_remaining,

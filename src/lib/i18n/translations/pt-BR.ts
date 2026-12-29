@@ -10396,6 +10396,38 @@ export const pt_br = {
     sending_reset_link: "Enviando link de redefinição...",
     reset_your_password: "Redefina sua senha",
     reset_choose_new_password: "Escolha uma nova senha para sua conta.",
+    reset_current_password:
+      "Senha atual",
+    reset_current_password_keeps_keys:
+      "Digite sua senha atual para manter suas chaves de criptografia e deixar seus e-mails legíveis. Se não souber, use um código de recuperação.",
+    reset_current_password_required:
+      "Digite sua senha atual ou use um código de recuperação.",
+    reset_lost_everything:
+      "Perdi minha senha e meus códigos de recuperação",
+    reset_remember_password:
+      "Lembro minha senha",
+    reset_lost_everything_warning:
+      "Sem sua senha ou um código de recuperação, o Aster não consegue desbloquear suas chaves de criptografia. A redefinição cria chaves novas, e os e-mails que você já tem ficam ilegíveis, a menos que depois você encontre a senha anterior ou um código de recuperação.",
+    reset_lost_everything_confirm:
+      "Entendo que meus e-mails existentes ficarão ilegíveis",
+    reset_lost_everything_confirm_required:
+      "Para redefinir sem sua senha, confirme que entende que seus e-mails existentes ficarão ilegíveis.",
+    recovery_previous_password_placeholder:
+      "Digite sua senha anterior",
+    recovery_previous_password_body:
+      "Suas chaves de criptografia ainda estão protegidas pela senha que você usava antes desta redefinição. Para manter seus e-mails legíveis, digite essa senha anterior. Suas chaves continuam as mesmas e passam a ser protegidas pela nova senha.",
+    recovery_previous_password_required:
+      "Digite sua senha anterior ou selecione Não lembro.",
+    recovery_previous_password_incorrect:
+      "Essa senha não desbloqueia suas chaves de criptografia. Verifique e tente novamente.",
+    recovery_previous_password_forgot:
+      "Não lembro",
+    recovery_previous_password_use:
+      "Digitar minha senha anterior",
+    recovery_previous_password_skipped_warning:
+      "Sua senha foi redefinida e suas chaves de criptografia foram mantidas, mas continuam bloqueadas com sua senha anterior. Não é possível ler seus e-mails até você digitar essa senha no aviso Recuperar dados do Aster Mail, e até lá a alteração de senha falha.",
+    review_keys_left_locked:
+      "Suas chaves de criptografia foram mantidas, mas continuam bloqueadas com sua senha anterior. Para ler seus e-mails, abra o Aster Mail, selecione Recuperar dados no aviso e digite essa senha. Até lá, a alteração de senha falha.",
     reset_current_password_optional: "Senha atual (opcional)",
     reset_current_password_hint:
       "Se você lembra sua senha atual, digite-a aqui e seus e-mails anteriores continuam disponíveis assim que você entrar. Se deixar em branco, você pode desbloquear seus e-mails anteriores depois com um código de recuperação.",

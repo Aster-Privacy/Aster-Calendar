@@ -26,7 +26,10 @@ import {
   decrypt_vault,
   type EncryptedVault,
 } from "@/services/crypto/key_manager";
-import { is_rolled_back_vault } from "@/services/crypto/vault_generation";
+import {
+  is_rolled_back_vault,
+  note_recovery_report,
+} from "@/services/crypto/vault_generation";
 
 export type PasswordChangeVaultFailure =
   | "session_expired"
@@ -110,6 +113,7 @@ export async function load_password_change_vault(
     response = await api_client.get<{
       encrypted_vault: string;
       vault_nonce: string;
+      vault_recovered_write_count?: number;
     }>("/core/v1/auth/vault");
   } catch {
     return { kind: "error", reason: "unavailable" };
@@ -136,6 +140,8 @@ export async function load_password_change_vault(
       vault_nonce,
       current_password,
     );
+
+    note_recovery_report(user_id, response.data?.vault_recovered_write_count);
 
     if (is_rolled_back_vault(user_id, vault)) {
       return { kind: "error", reason: "rolled_back" };

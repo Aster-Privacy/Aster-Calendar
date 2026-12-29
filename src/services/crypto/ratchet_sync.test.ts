@@ -46,6 +46,9 @@ vi.mock("./double_ratchet", () => ({
 }));
 
 vi.mock("./ratchet_state_store", () => ({
+  bind_ratchet_owner: vi.fn(),
+  current_ratchet_owner: vi.fn(async () => "user-1"),
+  ratchet_owner_of: vi.fn(() => null),
   save_ratchet_state: vi.fn(),
   load_ratchet_state: vi.fn(),
   list_ratchet_conversations: vi.fn(),

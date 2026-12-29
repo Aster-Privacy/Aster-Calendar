@@ -37,9 +37,16 @@ type GenerationVault = Pick<
 
 const LINEAGE_DOMAIN = "aster-vault-lineage-v1:";
 const MAX_LINEAGE_ENTRIES = 64;
+const MAX_SERVER_WRITE_COUNT = 2 ** 40;
 
 function pin_key(user_id: string): string {
   return `astermail_vault_generation_${user_id}`;
+}
+
+const reported_recoveries = new Map<string, number>();
+
+function recovery_seen_key(user_id: string): string {
+  return `astermail_vault_recovery_seen_${user_id}`;
 }
 
 function lineage_key(user_id: string): string {
@@ -48,6 +55,31 @@ function lineage_key(user_id: string): string {
 
 function retired_key(user_id: string): string {
   return `astermail_vault_retired_lineage_${user_id}`;
+}
+
+function read_recovery_seen(user_id: string): number {
+  try {
+    return trusted_generation_floor(
+      Number(localStorage.getItem(recovery_seen_key(user_id))),
+    );
+  } catch {
+    return 0;
+  }
+}
+
+export function note_recovery_report(
+  user_id: string | null | undefined,
+  server_recovered_write_count: unknown,
+): void {
+  const reported = trusted_generation_floor(server_recovered_write_count);
+
+  if (user_id && reported > read_recovery_seen(user_id)) {
+    reported_recoveries.set(user_id, reported);
+  }
+}
+
+export function forget_recovery_reports(): void {
+  reported_recoveries.clear();
 }
 
 export function vault_generation(vault: GenerationVault): number {
@@ -157,6 +189,12 @@ export function pin_vault_generation(
   if (is_retired_identity(user_id, vault)) return;
 
   const retired = union(read_retired(user_id), carried);
+  const recovery = reported_recoveries.get(user_id);
+
+  if (recovery) {
+    reported_recoveries.delete(user_id);
+    write_store({ [recovery_seen_key(user_id)]: String(recovery) });
+  }
 
   if (is_new_lineage(user_id, vault)) {
     const replaced = read_lineage(user_id).filter(
@@ -172,10 +210,9 @@ export function pin_vault_generation(
     return;
   }
 
-  const generation = Math.max(
-    vault_generation(vault),
-    read_vault_generation_pin(user_id),
-  );
+  const generation = recovery
+    ? vault_generation(vault)
+    : Math.max(vault_generation(vault), read_vault_generation_pin(user_id));
 
   write_store({
     [retired_key(user_id)]: JSON.stringify(retired),
@@ -190,7 +227,12 @@ export function is_rolled_back_vault(
   user_id: string,
   vault: GenerationVault,
 ): boolean {
-  return is_retired_identity(user_id, vault);
+  if (is_retired_identity(user_id, vault)) return true;
+  if (reported_recoveries.has(user_id)) return false;
+
+  const generation = vault_generation(vault);
+
+  return generation > 0 && generation < read_vault_generation_pin(user_id);
 }
 
 export const VAULT_ROLLED_BACK = "vault_rolled_back";
@@ -240,6 +282,29 @@ export function next_vault_generation(
   return (
     Math.max(
       read_vault_generation_pin(user_id),
+      ...vaults.map((vault) => vault_generation(vault)),
+    ) + 1
+  );
+}
+
+function trusted_generation_floor(value: unknown): number {
+  return typeof value === "number" &&
+    Number.isSafeInteger(value) &&
+    value > 0 &&
+    value <= MAX_SERVER_WRITE_COUNT
+    ? value
+    : 0;
+}
+
+export function recovered_vault_generation(
+  server_write_count: unknown,
+  device_pin: unknown,
+  ...vaults: GenerationVault[]
+): number {
+  return (
+    Math.max(
+      trusted_generation_floor(server_write_count),
+      trusted_generation_floor(device_pin),
       ...vaults.map((vault) => vault_generation(vault)),
     ) + 1
   );

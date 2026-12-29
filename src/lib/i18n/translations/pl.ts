@@ -10571,6 +10571,38 @@ export const pl = {
     sending_reset_link: "Wysyłanie linku resetującego...",
     reset_your_password: "Zresetuj swoje hasło",
     reset_choose_new_password: "Wybierz nowe hasło do swojego konta.",
+    reset_current_password:
+      "Obecne hasło",
+    reset_current_password_keeps_keys:
+      "Wpisz obecne hasło, aby klucze szyfrowania pozostały takie same, a poczta czytelna. Jeśli go nie znasz, użyj kodu odzyskiwania.",
+    reset_current_password_required:
+      "Wpisz obecne hasło lub użyj kodu odzyskiwania.",
+    reset_lost_everything:
+      "Zgubiłem hasło i kody odzyskiwania",
+    reset_remember_password:
+      "Pamiętam hasło",
+    reset_lost_everything_warning:
+      "Bez hasła lub kodu odzyskiwania Aster nie może odblokować Twoich kluczy szyfrowania. Reset tworzy nowe klucze, a istniejąca poczta stanie się nieczytelna, chyba że później odnajdziesz poprzednie hasło lub kod odzyskiwania.",
+    reset_lost_everything_confirm:
+      "Rozumiem, że moja istniejąca poczta stanie się nieczytelna",
+    reset_lost_everything_confirm_required:
+      "Aby zresetować bez hasła, potwierdź, że rozumiesz, iż istniejąca poczta stanie się nieczytelna.",
+    recovery_previous_password_placeholder:
+      "Wpisz poprzednie hasło",
+    recovery_previous_password_body:
+      "Twoje klucze szyfrowania są nadal chronione hasłem używanym przed tym resetem. Aby Twoja poczta pozostała czytelna, wpisz to poprzednie hasło. Klucze pozostają takie same i od teraz chroni je nowe hasło.",
+    recovery_previous_password_required:
+      "Wpisz poprzednie hasło lub wybierz Nie pamiętam go.",
+    recovery_previous_password_incorrect:
+      "To hasło nie odblokowuje Twoich kluczy szyfrowania. Sprawdź je i spróbuj ponownie.",
+    recovery_previous_password_forgot:
+      "Nie pamiętam go",
+    recovery_previous_password_use:
+      "Wpisz moje poprzednie hasło",
+    recovery_previous_password_skipped_warning:
+      "Hasło zostało zresetowane, a klucze szyfrowania zachowane, ale pozostają zablokowane poprzednim hasłem. Poczty nie da się odczytać, dopóki nie wpiszesz tego hasła na banerze Odzyskaj dane w Aster Mail, i do tego czasu zmiana hasła się nie powiedzie.",
+    review_keys_left_locked:
+      "Twoje klucze szyfrowania zostały zachowane, ale nadal są zablokowane poprzednim hasłem. Aby czytać pocztę, otwórz Aster Mail, wybierz na banerze opcję Odzyskaj dane i wpisz to hasło. Do tego czasu zmiana hasła się nie powiedzie.",
     reset_current_password_optional: "Obecne hasło (opcjonalnie)",
     reset_current_password_hint:
       "Jeśli pamiętasz obecne hasło, wpisz je tutaj, a wcześniejsza poczta będzie dostępna od razu po zalogowaniu. Jeśli zostawisz to pole puste, możesz później odblokować wcześniejszą pocztę kodem odzyskiwania.",

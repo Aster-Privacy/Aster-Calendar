@@ -56,6 +56,7 @@ import { generate_identity_keypair } from "./crypto/key_manager_pgp_keygen";
 import {
   MASTER_KEY_VAULT_FORMAT,
   STORAGE_KDF_VERSION_STRETCHED,
+  get_vault_from_memory,
   store_vault_in_memory,
 } from "./crypto/memory_key_store";
 import { import_identity_key_file } from "./identity_key_file_import";
@@ -285,7 +286,7 @@ describe("import_identity_key_file", () => {
   );
 
   it(
-    "fails without writing when the vault is full of older keys",
+    "keeps every older key when the vault already holds many",
     async () => {
       const filler = Array.from({ length: 32 }, (_, i) => `legacy-${i}`);
 
@@ -297,8 +298,10 @@ describe("import_identity_key_file", () => {
 
       const result = await import_identity_key_file(old_key, "");
 
-      expect(result.status).toBe("failed");
-      expect(push_vault_to_server).not.toHaveBeenCalled();
+      expect(result.status).toBe("imported");
+      expect(get_vault_from_memory()?.legacy_identity_keys).toEqual(
+        expect.arrayContaining(filler),
+      );
     },
     LONG_TEST,
   );

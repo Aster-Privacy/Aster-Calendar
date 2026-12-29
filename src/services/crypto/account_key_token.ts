@@ -189,9 +189,35 @@ export async function seal_account_key_token(
   );
 }
 
+export interface AccountKeyTokenRank {
+  version: number;
+  serial: number;
+}
+
+export function compare_account_key_token_rank(
+  a: AccountKeyTokenRank,
+  b: AccountKeyTokenRank,
+): number {
+  return a.version - b.version || a.serial - b.serial;
+}
+
 export interface OpenedAccountKeyToken {
   account_key: Uint8Array;
   needs_recertified_key: boolean;
+  rank: AccountKeyTokenRank;
+}
+
+interface OpenedPayload {
+  account_key: Uint8Array;
+  rank: AccountKeyTokenRank;
+}
+
+function read_token_rank(plaintext: string): AccountKeyTokenRank {
+  const payload = JSON.parse(plaintext) as Partial<AccountKeyTokenPayload>;
+
+  return payload.version === ACCOUNT_KEY_TOKEN_VERSION
+    ? { version: ACCOUNT_KEY_TOKEN_VERSION, serial: payload.serial ?? 1 }
+    : { version: LEGACY_ACCOUNT_KEY_TOKEN_VERSION, serial: 0 };
 }
 
 async function open_with_policy(
@@ -200,7 +226,7 @@ async function open_with_policy(
   passphrase: string,
   verification_keys: string[],
   accept_recertified_keys: boolean,
-): Promise<Uint8Array | null> {
+): Promise<OpenedPayload | null> {
   try {
     const result = await decrypt_message_verified_with_any_key(
       token,
@@ -212,10 +238,14 @@ async function open_with_policy(
 
     if (result.verification !== "verified") return null;
 
-    return parse_account_key_token_payload(
+    const account_key = parse_account_key_token_payload(
       result.plaintext,
       await own_fingerprints(own_private_keys),
     );
+
+    return account_key
+      ? { account_key, rank: read_token_rank(result.plaintext) }
+      : null;
   } catch {
     return null;
   }
@@ -238,7 +268,7 @@ export async function open_account_key_token_detailed(
     false,
   );
 
-  if (strict) return { account_key: strict, needs_recertified_key: false };
+  if (strict) return { ...strict, needs_recertified_key: false };
 
   const relaxed = await open_with_policy(
     token,
@@ -250,7 +280,7 @@ export async function open_account_key_token_detailed(
 
   if (!relaxed) return null;
 
-  return { account_key: relaxed, needs_recertified_key: true };
+  return { ...relaxed, needs_recertified_key: true };
 }
 
 export async function open_account_key_token(

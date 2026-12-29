@@ -32,6 +32,7 @@ const h = vi.hoisted(() => ({
     account_id: "user-A",
   },
   put_calls: [] as Array<{ encrypted_vault: string; vault_nonce: string }>,
+  published: vi.fn(),
 }));
 
 vi.mock("./memory_key_store", () => ({
@@ -57,7 +58,9 @@ vi.mock("./ratchet_manager", () => ({
 }));
 
 vi.mock("../account_manager", () => ({
-  get_current_account: async () => ({ user: { id: h.state.account_id } }),
+  get_current_account: async () => ({
+    user: { id: h.state.account_id, email: "user-a@example.test" },
+  }),
 }));
 
 vi.mock("./ratchet_prekey_bundle", () => ({
@@ -77,7 +80,9 @@ vi.mock("../api/client", () => ({
 
       return {};
     },
-    get: async () => {
+    get: async (url: string) => {
+      if (url.includes("/ratchet/identity/")) return h.published(url);
+
       const last = h.put_calls.length
         ? h.put_calls[h.put_calls.length - 1]
         : null;
@@ -135,6 +140,11 @@ function authoritative_server_vault(): {
 describe("ratchet backfill vault corruption", () => {
   beforeEach(async () => {
     h.put_calls.length = 0;
+    h.published.mockReset();
+    h.published.mockResolvedValue({
+      error: "Resource not found",
+      code: "NOT_FOUND",
+    });
     h.state.account_id = "user-A";
     localStorage.clear();
     await seed_login_vault();
@@ -168,6 +178,23 @@ describe("ratchet backfill vault corruption", () => {
 
     expect(decrypted.identity_key).toBe("identity-A");
     expect(decrypted.ratchet_identity_key).toBeTruthy();
+  });
+
+  it("writes nothing when the published key lookup fails", async () => {
+    const before = authoritative_server_vault();
+
+    h.published.mockResolvedValue({
+      error: "Network error",
+      code: "NETWORK_ERROR",
+    });
+    h.state.vault = base_vault();
+    h.state.passphrase = REAL_PASSWORD;
+
+    await ensure_ratchet_keys();
+
+    expect(h.published).toHaveBeenCalled();
+    expect(h.put_calls).toEqual([]);
+    expect(authoritative_server_vault()).toEqual(before);
   });
 
   it("adopts a newer server vault instead of overwriting it from a stale client", async () => {

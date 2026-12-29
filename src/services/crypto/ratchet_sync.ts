@@ -21,6 +21,9 @@
 import { array_to_base64, base64_to_array } from "./base64";
 import {
   save_ratchet_state,
+  bind_ratchet_owner,
+  current_ratchet_owner,
+  ratchet_owner_of,
   load_ratchet_state,
   archive_ratchet_state,
 } from "./ratchet_state_store";
@@ -585,7 +588,7 @@ async function absorb_server_state(
     );
 
     if (merge_discards_local_epoch(local, remote.state, remote.versioned)) {
-      await archive_ratchet_state(local);
+      await archive_ratchet_state(local, ratchet_owner_of(ratchet));
     }
 
     ratchet.adopt_state(
@@ -890,7 +893,7 @@ async function absorb_listed_into_local(
   );
 
   if (merge_discards_local_epoch(local, remote.state, remote.versioned)) {
-    await archive_ratchet_state(local);
+    await archive_ratchet_state(local, ratchet_owner_of(local_ratchet));
   }
 
   local_ratchet.adopt_state(
@@ -934,6 +937,10 @@ export async function sync_all_ratchet_states(
   const result: SyncResult = { synced: [], conflicts: [], errors: [] };
 
   try {
+    const owner = await current_ratchet_owner();
+    const account_switched = async () =>
+      (await current_ratchet_owner()) !== owner;
+
     const server_states = await list_server_ratchet_states(encryption_key);
     const server_map = new Map(
       server_states.map((s) => [s.conversation_id, s]),
@@ -944,10 +951,13 @@ export async function sync_all_ratchet_states(
     );
 
     for (const conversation_id of local_states) {
+      if (await account_switched()) return result;
+
       try {
         const local_ratchet = await load_ratchet_state(conversation_id);
 
         if (!local_ratchet) continue;
+        bind_ratchet_owner(local_ratchet, owner);
 
         const server_info = server_map.get(conversation_id);
 
@@ -964,6 +974,7 @@ export async function sync_all_ratchet_states(
                 state_nonce: server_info.state_nonce,
               });
             }
+            if (await account_switched()) return result;
             await sync_ratchet_to_server(
               local_ratchet,
               encryption_key,
@@ -1006,13 +1017,16 @@ export async function sync_all_ratchet_states(
     }
 
     for (const [conversation_id, server_info] of server_map) {
+      if (await account_switched()) return result;
+
       try {
         const loaded = await load_listed_ratchet_state(
           server_info,
           encryption_key,
         );
 
-        if (loaded) {
+        if (loaded && !(await account_switched())) {
+          bind_ratchet_owner(loaded.ratchet, owner);
           loaded.ratchet.mark_synced();
           await save_ratchet_state(loaded.ratchet);
           result.synced.push(conversation_id);

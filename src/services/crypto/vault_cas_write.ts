@@ -39,6 +39,7 @@ import { collect_vault_key_fingerprints } from "./vault_key_fingerprints";
 import {
   apply_generation_markers,
   is_rolled_back_vault,
+  note_recovery_report,
   next_vault_generation,
   VAULT_ROLLED_BACK,
 } from "./vault_generation";
@@ -70,6 +71,7 @@ interface ServerVaultView {
   encrypted_vault?: string;
   vault_nonce?: string;
   vault_sha256?: string;
+  vault_recovered_write_count?: number;
 }
 
 export interface ServerVaultSnapshot {
@@ -82,6 +84,7 @@ export interface FetchedVault {
   encrypted_vault: string;
   vault_nonce: string;
   vault_sha256: string | null;
+  vault_recovered_write_count?: number;
 }
 
 export type FetchResult =
@@ -311,6 +314,7 @@ export async function fetch_latest_vault(): Promise<FetchResult> {
         encrypted_vault: data.encrypted_vault,
         vault_nonce: data.vault_nonce,
         vault_sha256: data.vault_sha256 ?? null,
+        vault_recovered_write_count: data.vault_recovered_write_count,
       },
     };
   } catch {
@@ -423,6 +427,13 @@ async function write_once(
   if (fetched.kind === "ok") {
     server = await open_snapshot(fetched.snapshot, passphrase);
     if (!server) return { status: "failed", error: "vault_unreadable" };
+  }
+
+  if (fetched.kind === "ok") {
+    note_recovery_report(
+      user_id,
+      fetched.snapshot.vault_recovered_write_count,
+    );
   }
 
   if (server && is_rolled_back_vault(user_id, server)) {

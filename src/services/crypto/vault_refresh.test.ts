@@ -169,13 +169,12 @@ describe("vault refresh", () => {
     expect(read_vault_generation_pin("user-refresh")).toBe(5);
   });
 
-  it("adopts an older copy restored with a recovery code", async () => {
+  it("ignores an older copy of the same account", async () => {
     state.server_vault = vault_at(2, "old-identity");
 
     const refreshed = await fetch_refreshed_vault();
 
-    expect(refreshed?.vault).toBe(state.server_vault);
-    await expect(adopt_refreshed_vault(refreshed as NonNullable<typeof refreshed>)).resolves.toBe(true);
-    expect(state.stored).toHaveLength(1);
+    expect(refreshed).toBeFalsy();
+    expect(state.stored).toHaveLength(0);
   });
 });

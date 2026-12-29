@@ -105,7 +105,7 @@ describe("vault rollback check at unlock", () => {
     expect(store_spy).not.toHaveBeenCalled();
   });
 
-  it("opens an older vault of the current keys written by another app", async () => {
+  it("opens a copy without a generation and refuses an older one", async () => {
     pin_vault_generation(USER_ID, vault_at(7));
     decrypt_spy.mockResolvedValue(vault_at(undefined));
 
@@ -117,8 +117,8 @@ describe("vault rollback check at unlock", () => {
 
     await expect(
       decrypt_vault_with_lock("sealed", "nonce", "passphrase", USER_ID),
-    ).resolves.toEqual(vault_at(3));
-    expect(store_spy).toHaveBeenCalledTimes(2);
+    ).rejects.toThrow("vault_rolled_back");
+    expect(store_spy).toHaveBeenCalledTimes(1);
   });
 
   it("opens the vault on a device that has no pin yet", async () => {

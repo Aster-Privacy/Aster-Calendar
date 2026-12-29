@@ -10405,6 +10405,38 @@ export const it = {
     sending_reset_link: "Invio del link di reimpostazione...",
     reset_your_password: "Reimposta la tua password",
     reset_choose_new_password: "Scegli una nuova password per il tuo account.",
+    reset_current_password:
+      "Password attuale",
+    reset_current_password_keeps_keys:
+      "Inserisci la password attuale così le chiavi di crittografia restano le stesse e la posta resta leggibile. Se non la conosci, usa invece un codice di recupero.",
+    reset_current_password_required:
+      "Inserisci la password attuale oppure usa un codice di recupero.",
+    reset_lost_everything:
+      "Ho perso la password e i codici di recupero",
+    reset_remember_password:
+      "Ricordo la mia password",
+    reset_lost_everything_warning:
+      "Senza la password o un codice di recupero, Aster non può sbloccare le tue chiavi di crittografia. Il ripristino crea nuove chiavi e la posta esistente diventa illeggibile, a meno che in seguito tu non ritrovi la password precedente o un codice di recupero.",
+    reset_lost_everything_confirm:
+      "Capisco che la mia posta esistente diventa illeggibile",
+    reset_lost_everything_confirm_required:
+      "Per ripristinare senza password, conferma di aver capito che la posta esistente diventa illeggibile.",
+    recovery_previous_password_placeholder:
+      "Inserisci la password precedente",
+    recovery_previous_password_body:
+      "Le tue chiavi di crittografia sono ancora protette dalla password che usavi prima di questo ripristino. Per mantenere leggibile la tua posta, inserisci quella password precedente. Le tue chiavi restano le stesse e da ora sono protette dalla nuova password.",
+    recovery_previous_password_required:
+      "Inserisci la password precedente o seleziona Non la ricordo.",
+    recovery_previous_password_incorrect:
+      "Questa password non sblocca le tue chiavi di crittografia. Controllala e riprova.",
+    recovery_previous_password_forgot:
+      "Non la ricordo",
+    recovery_previous_password_use:
+      "Inserisci la password precedente",
+    recovery_previous_password_skipped_warning:
+      "La password è stata reimpostata e le chiavi di cifratura sono conservate, ma restano bloccate con la password precedente. La posta non è leggibile finché non inserisci quella password dal banner Recupera dati in Aster Mail e fino ad allora la modifica della password non riesce.",
+    review_keys_left_locked:
+      "Le tue chiavi di cifratura sono conservate, ma restano bloccate con la password precedente. Per leggere la posta, apri Aster Mail, seleziona Recupera dati nel banner e inserisci quella password. Fino ad allora, la modifica della password non riesce.",
     reset_current_password_optional: "Password attuale (facoltativa)",
     reset_current_password_hint:
       "Se ricordi la password attuale, inseriscila qui e la tua posta precedente resterà disponibile appena accedi. Se lasci il campo vuoto, potrai sbloccare la posta precedente in seguito con un codice di recupero.",

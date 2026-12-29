@@ -24,7 +24,9 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import {
   apply_generation_markers,
+  forget_recovery_reports,
   is_rolled_back_vault,
+  note_recovery_report,
   next_vault_generation,
   pin_vault_generation,
   read_vault_generation_pin,
@@ -60,6 +62,7 @@ function replace_keys_with(identity_key: string): void {
 
 afterEach(() => {
   localStorage.clear();
+  forget_recovery_reports();
 });
 
 describe("vault generation pin", () => {
@@ -78,6 +81,49 @@ describe("vault generation pin", () => {
     pin_vault_generation(USER_ID, at());
 
     expect(read_vault_generation_pin(USER_ID)).toBe(0);
+  });
+});
+
+describe("vaults stored after a reset or recovery", () => {
+  it("opens a vault with new keys and a lower generation after a reset", () => {
+    pin_vault_generation(USER_ID, at(10));
+    note_recovery_report(USER_ID, 12);
+
+    const reset = at(1, "identity-new");
+
+    expect(is_rolled_back_vault(USER_ID, reset)).toBe(false);
+
+    pin_vault_generation(USER_ID, reset);
+
+    expect(read_vault_generation_pin(USER_ID)).toBe(1);
+  });
+
+  it("opens a vault with a lower generation after a recovery", () => {
+    pin_vault_generation(USER_ID, at(10));
+    note_recovery_report(USER_ID, 12);
+
+    expect(is_rolled_back_vault(USER_ID, at(3))).toBe(false);
+
+    pin_vault_generation(USER_ID, at(3));
+
+    expect(read_vault_generation_pin(USER_ID)).toBe(3);
+  });
+
+  it("applies each recovery report once", () => {
+    pin_vault_generation(USER_ID, at(10));
+    note_recovery_report(USER_ID, 12);
+    pin_vault_generation(USER_ID, at(11));
+    note_recovery_report(USER_ID, 12);
+
+    expect(is_rolled_back_vault(USER_ID, at(3))).toBe(true);
+  });
+
+  it("ignores a report without a recovery", () => {
+    pin_vault_generation(USER_ID, at(10));
+    note_recovery_report(USER_ID, 0);
+    note_recovery_report(USER_ID, undefined);
+
+    expect(is_rolled_back_vault(USER_ID, at(3))).toBe(true);
   });
 });
 
@@ -101,13 +147,14 @@ describe("vaults written by other apps", () => {
     pin_vault_generation(USER_ID, at(9));
     pin_vault_generation(USER_ID, at(12));
 
-    expect(is_rolled_back_vault(USER_ID, at(9))).toBe(false);
+    expect(is_rolled_back_vault(USER_ID, at(12))).toBe(false);
   });
 
-  it("accepts an older copy restored with a recovery code", () => {
+  it("refuses an older copy of the same account", () => {
     pin_vault_generation(USER_ID, at(40));
 
-    expect(is_rolled_back_vault(USER_ID, at(25))).toBe(false);
+    expect(is_rolled_back_vault(USER_ID, at(25))).toBe(true);
+    expect(is_rolled_back_vault(USER_ID, at(40))).toBe(false);
     expect(is_rolled_back_vault(USER_ID, at(undefined))).toBe(false);
   });
 

@@ -9235,6 +9235,38 @@ export const zh_CN = {
     sending_reset_link: "正在发送重置链接...",
     reset_your_password: "重置您的密码",
     reset_choose_new_password: "为您的账户选择一个新密码。",
+    reset_current_password:
+      "当前密码",
+    reset_current_password_keeps_keys:
+      "输入你的当前密码，这样你的加密密钥保持不变，邮件也能继续阅读。如果你不知道当前密码，请改用恢复码。",
+    reset_current_password_required:
+      "请输入你的当前密码，或改用恢复码。",
+    reset_lost_everything:
+      "我丢失了密码和恢复码",
+    reset_remember_password:
+      "我记得密码",
+    reset_lost_everything_warning:
+      "没有密码或恢复码，Aster 无法解锁你的加密密钥。重置会创建新的密钥，除非你之后找到之前的密码或恢复码，否则现有邮件将无法阅读。",
+    reset_lost_everything_confirm:
+      "我了解现有邮件将无法阅读",
+    reset_lost_everything_confirm_required:
+      "要在没有密码的情况下重置，请确认你了解现有邮件将无法阅读。",
+    recovery_previous_password_placeholder:
+      "输入你之前的密码",
+    recovery_previous_password_body:
+      "你的加密密钥仍受重置前所用密码的保护。要让你的邮件保持可读，请输入之前的密码。你的密钥保持不变，今后将由新密码保护。",
+    recovery_previous_password_required:
+      "请输入之前的密码，或选择“我不记得了”。",
+    recovery_previous_password_incorrect:
+      "该密码无法解锁你的加密密钥。请检查后重试。",
+    recovery_previous_password_forgot:
+      "我不记得了",
+    recovery_previous_password_use:
+      "输入我之前的密码",
+    recovery_previous_password_skipped_warning:
+      "您的密码已重置，加密密钥已保留，但仍由之前的密码锁定。在您通过 Aster Mail 的“恢复数据”横幅输入该密码之前，无法阅读邮件，更改密码也会失败。",
+    review_keys_left_locked:
+      "您的加密密钥已保留，但仍由之前的密码锁定。要阅读邮件，请打开 Aster Mail，在横幅中选择“恢复数据”并输入该密码。在此之前，更改密码会失败。",
     reset_current_password_optional: "当前密码（可选）",
     reset_current_password_hint:
       "如果您记得当前密码，请在此输入，登录后即可继续使用之前的邮件。如果留空，您可以稍后使用恢复代码解锁之前的邮件。",

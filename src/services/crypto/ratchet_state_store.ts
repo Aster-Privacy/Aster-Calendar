@@ -102,12 +102,32 @@ async function add_conversation_to_index(
   }
 }
 
+const state_owners = new WeakMap<DoubleRatchet, string>();
+
+export async function current_ratchet_owner(): Promise<string | null> {
+  return current_account_uid();
+}
+
+export function bind_ratchet_owner(
+  ratchet: DoubleRatchet,
+  owner: string | null,
+): void {
+  if (owner && !state_owners.has(ratchet)) state_owners.set(ratchet, owner);
+}
+
+export function ratchet_owner_of(ratchet: DoubleRatchet): string | null {
+  return state_owners.get(ratchet) ?? null;
+}
+
 export async function save_ratchet_state(
   ratchet: DoubleRatchet,
 ): Promise<void> {
   const serialized = await ratchet.serialize();
   const storage_key = await get_storage_encryption_key();
   const uid = await current_account_uid();
+  const owner = state_owners.get(ratchet);
+
+  if (owner && uid !== owner) return;
 
   await scoped_set(
     RATCHET_STATE_PREFIX,
@@ -143,9 +163,12 @@ export async function load_archived_ratchet_states(
 
 export async function archive_ratchet_state(
   state: SerializedState,
+  owner: string | null = null,
 ): Promise<void> {
   const storage_key = await get_storage_encryption_key();
   const uid = await current_account_uid();
+
+  if (owner && uid !== owner) return;
   const name = archive_name(state.conversation_id);
   const stored =
     (await scoped_get<SerializedState[]>(

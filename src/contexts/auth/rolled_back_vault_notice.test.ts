@@ -55,15 +55,24 @@ describe("refused vault at sign-in", () => {
     expect(notify).toHaveBeenCalledTimes(1);
   });
 
-  it("stays quiet for any vault of the current keys", () => {
+  it("stays quiet for current, newer and unnumbered copies", () => {
     pin_vault_generation(USER_ID, at(7));
     const notify = vi.fn();
 
     refuse_rolled_back_vault_with_notice(USER_ID, at(7), notify);
     refuse_rolled_back_vault_with_notice(USER_ID, at(9), notify);
-    refuse_rolled_back_vault_with_notice(USER_ID, at(3), notify);
     refuse_rolled_back_vault_with_notice(USER_ID, at(undefined), notify);
 
     expect(notify).not.toHaveBeenCalled();
+  });
+
+  it("refuses an older copy of the current keys", () => {
+    pin_vault_generation(USER_ID, at(7));
+    const notify = vi.fn();
+
+    expect(() =>
+      refuse_rolled_back_vault_with_notice(USER_ID, at(3), notify),
+    ).toThrow(VaultRolledBackError);
+    expect(notify).toHaveBeenCalledTimes(1);
   });
 });
