@@ -275,6 +275,7 @@ export async function execute_send(
     forward_original_mail_id: email.forward_original_mail_id,
     in_reply_to: email.in_reply_to,
     ...(email.is_plain_text ? { plain_text: true } : {}),
+    primary_only_signing: true,
     ...(client_copies
       ? {
           external_pgp_bodies: client_copies,
@@ -637,6 +638,7 @@ export async function execute_external_send(
     secure_message,
     force_pgp: is_secure_external ? undefined : email.force_pgp,
     in_reply_to: email.in_reply_to,
+    primary_only_signing: true,
   };
 
   if (signed_mime_attached) {

@@ -32,6 +32,7 @@ import {
   type ProtectedMimeAttachment,
 } from "./pgp_protected_mime";
 import { select_published_signing_key } from "./crypto/published_signing_key";
+import { is_primary_address } from "./crypto/address_identity_entry";
 
 import { outgoing_html_to_plain_text } from "@/lib/outgoing_plain_text";
 
@@ -74,7 +75,8 @@ export type SigningSkipReason =
   | "vault_identity_key_unavailable"
   | "vault_passphrase_unavailable"
   | "published_key_mismatch_unhealed"
-  | "detached_signature_failed";
+  | "detached_signature_failed"
+  | "sender_has_no_signing_key";
 
 let last_signing_skip_reason: SigningSkipReason | undefined;
 
@@ -121,12 +123,87 @@ export function should_attach_signed_mime(params: {
   return attachment_bytes === 0;
 }
 
+function sender_address(from: string): string {
+  const bracketed = from.match(/<([^<>]+)>\s*$/);
+
+  return (bracketed ? bracketed[1] : from).trim().toLowerCase();
+}
+
+export function is_primary_sender(
+  from: string,
+  primary_address: string | null | undefined,
+): boolean {
+  if (!primary_address?.trim()) return false;
+
+  return is_primary_address(sender_address(from), primary_address);
+}
+
+function plus_tag(address: string): string {
+  const normalized = address.trim().toLowerCase();
+  const local = normalized.slice(0, Math.max(normalized.lastIndexOf("@"), 0));
+  const plus = local.indexOf("+");
+
+  return plus < 0 ? "" : local.slice(plus);
+}
+
+export function is_tagged_primary_sender(
+  from: string,
+  primary_address: string | null | undefined,
+): boolean {
+  if (!is_primary_sender(from, primary_address)) return false;
+
+  return plus_tag(sender_address(from)) !== plus_tag(primary_address ?? "");
+}
+
+async function alias_pgp_allowed(): Promise<boolean> {
+  try {
+    const { api_client } = await import("@/services/api/client");
+    const response = await api_client.get<{ alias_pgp_enabled?: boolean }>(
+      "/settings/v1/encryption",
+    );
+
+    if (response.error || !response.data) return false;
+
+    return response.data.alias_pgp_enabled !== false;
+  } catch {
+    return false;
+  }
+}
+
+async function resolve_primary_address(): Promise<string | null> {
+  try {
+    const { get_current_account } = await import("@/services/account_manager");
+    const account = await get_current_account();
+
+    return account?.user?.email ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function build_signed_mime_payload(
   params: SignedMimeParams,
 ): Promise<SignedMimePayload | undefined> {
   const all_recipients = [...params.to, ...params.cc, ...(params.bcc ?? [])];
 
   if (!has_external_recipient(all_recipients)) return undefined;
+
+  const primary_address = await resolve_primary_address();
+
+  if (!is_primary_sender(params.from, primary_address)) {
+    last_signing_skip_reason = "sender_has_no_signing_key";
+
+    return undefined;
+  }
+
+  if (
+    is_tagged_primary_sender(params.from, primary_address) &&
+    !(await alias_pgp_allowed())
+  ) {
+    last_signing_skip_reason = "sender_has_no_signing_key";
+
+    return undefined;
+  }
 
   const vault = get_vault_from_memory();
   const passphrase = get_passphrase_from_memory();

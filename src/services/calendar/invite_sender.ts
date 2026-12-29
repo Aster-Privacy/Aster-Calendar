@@ -194,7 +194,7 @@ function sending_identity(
   if (match) {
     return {
       reply_email: match.email,
-      display_name: match.display_name?.trim() || primary_name,
+      display_name: match.display_name?.trim() || null,
       sender: { email: match.email, address_hash: match.address_hash },
     };
   }
@@ -202,7 +202,7 @@ function sending_identity(
   if (is_catch_all_sending_enabled() && is_catch_all_own_address(wanted)) {
     return {
       reply_email: wanted,
-      display_name: primary_name,
+      display_name: null,
       sender: { email: wanted },
     };
   }
@@ -230,7 +230,7 @@ function routed_identity(
       ? { reply_email: sendable.email, display_name: primary_name, sender: null }
       : {
           reply_email: sendable.email,
-          display_name: sendable.display_name?.trim() || primary_name,
+          display_name: sendable.display_name?.trim() || null,
           sender: { email: sendable.email, address_hash: sendable.address_hash },
         };
   }

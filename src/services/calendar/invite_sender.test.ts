@@ -292,3 +292,34 @@ describe("reply_identity", () => {
     expect(identity.resolved).toBe(false);
   });
 });
+
+describe("alias without a display name", () => {
+  const nameless = options.map((option) =>
+    option.type === "primary" ? option : { ...option, display_name: undefined },
+  );
+
+  it("does not borrow the account name on a chosen reply address", () => {
+    const identity = reply_identity(
+      nameless,
+      ["friend@example.com"],
+      "me@astermail.org",
+      "Me",
+      { chosen: "work@astermail.org" },
+    );
+
+    expect(identity.reply_email).toBe("work@astermail.org");
+    expect(identity.display_name).toBeNull();
+  });
+
+  it("does not borrow the account name on an invited alias", () => {
+    const identity = reply_identity(
+      nameless,
+      ["work@astermail.org"],
+      "me@astermail.org",
+      "Me",
+    );
+
+    expect(identity.reply_email).toBe("work@astermail.org");
+    expect(identity.display_name).toBeNull();
+  });
+});

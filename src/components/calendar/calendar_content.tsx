@@ -723,7 +723,7 @@ export function CalendarContent({
         method: pending_invite.kind === "cancel" ? "CANCEL" : "REQUEST",
         organizer: {
           email: sender.email,
-          display_name: sender.display_name ?? user?.display_name ?? null,
+          display_name: sender.display_name,
         },
         sender: sender.is_primary
           ? null
