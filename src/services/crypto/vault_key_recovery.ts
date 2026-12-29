@@ -186,6 +186,28 @@ function known_ratchet_identities(vault: EncryptedVault): Set<string> {
   return known;
 }
 
+export async function fetch_history_vaults(
+  passphrase: string,
+): Promise<EncryptedVault[] | null> {
+  const response = await get_vault_history();
+
+  if (response.error || !response.data) return null;
+
+  const archived: EncryptedVault[] = [];
+
+  for (const entry of response.data.entries ?? []) {
+    try {
+      archived.push(
+        await decrypt_vault(entry.encrypted_vault, entry.vault_nonce, passphrase),
+      );
+    } catch {
+      continue;
+    }
+  }
+
+  return archived;
+}
+
 export async function recover_ratchet_keys_from_history_locked(): Promise<EncryptedVault | null> {
   const vault = get_vault_from_memory();
   const passphrase = get_passphrase_from_memory();

@@ -74,6 +74,7 @@ const text_encoder = new TextEncoder();
 export type SigningSkipReason =
   | "vault_identity_key_unavailable"
   | "vault_passphrase_unavailable"
+  | "sender_has_no_signing_key"
   | "published_key_mismatch_unhealed"
   | "detached_signature_failed"
   | "sender_has_no_signing_key";

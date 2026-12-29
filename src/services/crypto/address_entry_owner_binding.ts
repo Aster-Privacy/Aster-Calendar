@@ -22,15 +22,23 @@ import type { EncryptedVault } from "./key_manager";
 
 import { bytesToHex } from "@noble/hashes/utils.js";
 
+import { get_recipient_public_key } from "../api/keys";
+
 import {
+  address_entry_forms,
   entry_digest,
   type SignedAddressEntry,
 } from "./address_identity_entry";
-import { sign_cleartext } from "./key_manager_pgp_signing";
+import { base64_to_array } from "./base64";
+import {
+  sign_cleartext,
+  verify_prekey_signature,
+} from "./key_manager_pgp_signing";
 import {
   get_passphrase_from_memory,
   get_vault_from_memory,
 } from "./memory_key_store";
+import { check_owner_key_pin } from "./ratchet_identity_pin";
 import { select_bundle_signing_key } from "./ratchet_prekey_bundle";
 
 const OWNER_BINDING_LABEL = "aster/ratchet/address-owner/v1";
@@ -65,4 +73,41 @@ export async function sign_entry_owner(
   } catch {
     return null;
   }
+}
+
+export async function is_entry_signed_by_account(
+  pin_id: string,
+  username: string,
+  entry: EntryKeys & { owner_signature?: string | null },
+): Promise<boolean> {
+  if (!entry.owner_signature) return false;
+
+  const owner_key = await get_recipient_public_key(username, pin_id);
+  const owner_public_key = owner_key.data?.public_key;
+
+  if (!owner_public_key) return false;
+
+  let armored: string;
+
+  try {
+    armored = new TextDecoder().decode(base64_to_array(entry.owner_signature));
+  } catch {
+    return false;
+  }
+
+  for (const form of address_entry_forms(pin_id)) {
+    const signed = await verify_prekey_signature(
+      address_owner_binding_text(form, entry),
+      armored,
+      owner_public_key,
+    );
+
+    if (!signed) continue;
+
+    return (
+      (await check_owner_key_pin(pin_id, owner_public_key, false)) !== "changed"
+    );
+  }
+
+  return false;
 }

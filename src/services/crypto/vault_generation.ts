@@ -37,6 +37,7 @@ type GenerationVault = Pick<
 
 const LINEAGE_DOMAIN = "aster-vault-lineage-v1:";
 const MAX_LINEAGE_ENTRIES = 64;
+const MAX_SERVER_WRITE_COUNT = 2 ** 40;
 
 function pin_key(user_id: string): string {
   return `astermail_vault_generation_${user_id}`;
@@ -190,7 +191,11 @@ export function is_rolled_back_vault(
   user_id: string,
   vault: GenerationVault,
 ): boolean {
-  return is_retired_identity(user_id, vault);
+  if (is_retired_identity(user_id, vault)) return true;
+
+  const generation = vault_generation(vault);
+
+  return generation > 0 && generation < read_vault_generation_pin(user_id);
 }
 
 export const VAULT_ROLLED_BACK = "vault_rolled_back";
@@ -240,6 +245,29 @@ export function next_vault_generation(
   return (
     Math.max(
       read_vault_generation_pin(user_id),
+      ...vaults.map((vault) => vault_generation(vault)),
+    ) + 1
+  );
+}
+
+function trusted_generation_floor(value: unknown): number {
+  return typeof value === "number" &&
+    Number.isSafeInteger(value) &&
+    value > 0 &&
+    value <= MAX_SERVER_WRITE_COUNT
+    ? value
+    : 0;
+}
+
+export function recovered_vault_generation(
+  server_write_count: unknown,
+  device_pin: unknown,
+  ...vaults: GenerationVault[]
+): number {
+  return (
+    Math.max(
+      trusted_generation_floor(server_write_count),
+      trusted_generation_floor(device_pin),
       ...vaults.map((vault) => vault_generation(vault)),
     ) + 1
   );

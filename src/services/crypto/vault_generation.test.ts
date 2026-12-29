@@ -101,13 +101,14 @@ describe("vaults written by other apps", () => {
     pin_vault_generation(USER_ID, at(9));
     pin_vault_generation(USER_ID, at(12));
 
-    expect(is_rolled_back_vault(USER_ID, at(9))).toBe(false);
+    expect(is_rolled_back_vault(USER_ID, at(12))).toBe(false);
   });
 
-  it("accepts an older copy restored with a recovery code", () => {
+  it("refuses an older copy of the same account", () => {
     pin_vault_generation(USER_ID, at(40));
 
-    expect(is_rolled_back_vault(USER_ID, at(25))).toBe(false);
+    expect(is_rolled_back_vault(USER_ID, at(25))).toBe(true);
+    expect(is_rolled_back_vault(USER_ID, at(40))).toBe(false);
     expect(is_rolled_back_vault(USER_ID, at(undefined))).toBe(false);
   });
 

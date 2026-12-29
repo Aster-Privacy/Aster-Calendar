@@ -392,7 +392,7 @@ export function negotiate_x3dh_version(
 ): number {
   return Math.max(
     bounded_x3dh_version(advertised, X3DH_VERSION_MAX),
-    bounded_x3dh_version(remembered, X3DH_VERSION_TRANSCRIPT_BOUND),
+    bounded_x3dh_version(remembered, X3DH_VERSION_MAX),
   );
 }
 

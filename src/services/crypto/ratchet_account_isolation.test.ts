@@ -52,6 +52,7 @@ vi.mock("@/services/account_manager", () => ({
 
 import {
   save_ratchet_state,
+  bind_ratchet_owner,
   load_ratchet_state,
   delete_ratchet_state,
   list_ratchet_conversations,
@@ -95,6 +96,22 @@ describe("ratchet storage account isolation", () => {
     };
 
     expect(kept.state.marker).toBe(1);
+  });
+
+  it("does not save a conversation bound to another account", async () => {
+    const ratchet = fake_ratchet("cid1", 1);
+
+    bind_ratchet_owner(ratchet, "acct-a");
+    h.state.uid = "acct-b";
+    await save_ratchet_state(ratchet);
+
+    expect(h.store.has(await state_name("acct-a", "cid1"))).toBe(false);
+    expect(h.store.has(await state_name("acct-b", "cid1"))).toBe(false);
+
+    h.state.uid = "acct-a";
+    await save_ratchet_state(ratchet);
+
+    expect(h.store.has(await state_name("acct-a", "cid1"))).toBe(true);
   });
 
   it("writes ratchet state under the account namespace, not the global key", async () => {

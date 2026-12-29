@@ -22,7 +22,10 @@ import type { EncryptedVault } from "./key_manager";
 
 import { api_client } from "../api/client";
 
-import { sign_entry_owner } from "./address_entry_owner_binding";
+import {
+  is_entry_signed_by_account,
+  sign_entry_owner,
+} from "./address_entry_owner_binding";
 import {
   address_entry_forms,
   matches_local_address_keys,
@@ -52,6 +55,7 @@ export type DirectoryTrust =
 
 export interface DirectoryEntry extends AddressEntryKeys {
   address_scoped?: boolean | null;
+  owner_signature?: string | null;
 }
 
 export interface ResolvedDirectoryEntry<T extends DirectoryEntry> {
@@ -317,6 +321,7 @@ async function is_address_rooted(pin_id: string): Promise<boolean> {
 
 async function classify_scoped_entry(
   pin_id: string,
+  username: string,
   entry: DirectoryEntry,
   session_identity: string | undefined,
 ): Promise<DirectoryTrust | "unreadable"> {
@@ -331,6 +336,10 @@ async function classify_scoped_entry(
   }
 
   if (pin === null) {
+    if (!(await is_entry_signed_by_account(pin_id, username, entry))) {
+      return "account";
+    }
+
     if (session_identity) {
       return session_identity === entry.kem_identity_key ? "entry" : "account";
     }
@@ -354,6 +363,7 @@ async function classify_scoped_entry(
 }
 
 async function resolve_directory_entry<T extends DirectoryEntry>(
+  username: string,
   email: string | undefined,
   fetch_entry: (address_scope: boolean) => Promise<T | null>,
   session_identity?: string,
@@ -381,7 +391,12 @@ async function resolve_directory_entry<T extends DirectoryEntry>(
   let trust: DirectoryTrust | "unreadable";
 
   try {
-    trust = await classify_scoped_entry(pin_id, first, session_identity);
+    trust = await classify_scoped_entry(
+      pin_id,
+      username,
+      first,
+      session_identity,
+    );
   } catch {
     trust = "unreadable";
   }
@@ -403,6 +418,7 @@ export function resolve_recipient_identity(
   session_identity?: string,
 ) {
   return resolve_directory_entry(
+    username,
     email,
     (address_scope) => fetch_ratchet_identity(username, email, address_scope),
     session_identity,
@@ -415,6 +431,7 @@ export function resolve_recipient_bundle(
   session_identity?: string,
 ): Promise<ResolvedDirectoryEntry<PrekeyBundle> | null> {
   return resolve_directory_entry(
+    username,
     email,
     (address_scope) => fetch_prekey_bundle(username, email, address_scope),
     session_identity,

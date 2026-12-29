@@ -180,14 +180,14 @@ describe("sync_vault_with_server generation check", () => {
     expect(read_vault_generation_pin(USER_ID)).toBe(7);
   });
 
-  it("adopts an older server vault restored with a recovery code", async () => {
+  it("refuses an older server copy of the same account", async () => {
     await signed_in_at(vault_at(7, "current"));
 
     await serve(vault_at(3, "recovered"));
     const result = await sync_vault_with_server();
 
-    expect(result.status).toBe("adopted");
-    expect(h.state.vault?.ratchet_identity_public).toBe("ipub-recovered");
+    expect(result.status).toBe("unverified");
+    expect(h.state.vault?.ratchet_identity_public).not.toBe("ipub-recovered");
     expect(read_vault_generation_pin(USER_ID)).toBe(7);
   });
 });

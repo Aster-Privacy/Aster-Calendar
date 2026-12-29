@@ -35,6 +35,7 @@ export interface InitiateRecoveryResponse {
   encrypted_recovery_key: string;
   recovery_key_nonce: string;
   code_salt: string;
+  vault_write_count?: number | null;
   recovery_token: string;
   encrypted_recovery_email?: string;
   recovery_email_nonce?: string;
@@ -446,6 +447,7 @@ export interface InactiveKeySetCodeUnlock {
   encrypted_recovery_key: string;
   recovery_key_nonce: string;
   code_salt: string;
+  vault_write_count?: number | null;
 }
 
 export async function unlock_inactive_key_sets_with_code(

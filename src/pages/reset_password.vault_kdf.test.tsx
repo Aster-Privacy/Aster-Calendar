@@ -318,7 +318,7 @@ async function reset_with_current_password() {
 
   await vi.waitFor(() => input_with("auth.new_password_placeholder"));
 
-  await type_into("auth.reset_current_password_optional", CURRENT_PASSWORD);
+  await type_into("auth.reset_current_password", CURRENT_PASSWORD);
   await type_into("auth.new_password_placeholder", NEW_PASSWORD);
   await type_into("auth.confirm_password_placeholder", NEW_PASSWORD);
 

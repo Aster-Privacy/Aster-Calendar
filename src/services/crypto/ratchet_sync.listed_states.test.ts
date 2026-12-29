@@ -44,6 +44,9 @@ vi.mock("./double_ratchet", () => ({
 }));
 
 vi.mock("./ratchet_state_store", () => ({
+  bind_ratchet_owner: vi.fn(),
+  current_ratchet_owner: vi.fn(async () => "user-1"),
+  ratchet_owner_of: vi.fn(() => null),
   save_ratchet_state: vi.fn(),
   load_ratchet_state: vi.fn(),
   list_ratchet_conversations: vi.fn(),
@@ -53,6 +56,7 @@ vi.mock("./ratchet_state_store", () => ({
 import { sync_all_ratchet_states, type RatchetSyncKey } from "./ratchet_sync";
 import { DoubleRatchet } from "./double_ratchet";
 import {
+  current_ratchet_owner,
   list_ratchet_conversations,
   load_ratchet_state,
   save_ratchet_state,
@@ -291,5 +295,24 @@ describe("sync_all_ratchet_states with listed states", () => {
     expect(result.errors.map((e) => e.conversation_id)).toEqual(["conv-bad"]);
     expect(result.synced).toEqual(["conv-good"]);
     expect(mock_save).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops when another account opens during the sync", async () => {
+    let owner = "user-1";
+
+    vi.mocked(current_ratchet_owner).mockImplementation(async () => owner);
+    mock_get.mockResolvedValue({
+      data: [await listed("conv-1", 1), await listed("conv-2", 1)],
+    });
+    mock_list_local.mockResolvedValue([]);
+    mock_save.mockImplementationOnce(async () => {
+      owner = "user-2";
+    });
+
+    const result = await sync_all_ratchet_states(await make_key());
+
+    expect(mock_save).toHaveBeenCalledTimes(1);
+    expect(result.synced).toEqual(["conv-1"]);
+    vi.mocked(current_ratchet_owner).mockImplementation(async () => "user-1");
   });
 });

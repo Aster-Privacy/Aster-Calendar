@@ -10363,6 +10363,38 @@ export const es = {
     sending_reset_link: "Enviando enlace de restablecimiento...",
     reset_your_password: "Restablece tu contraseña",
     reset_choose_new_password: "Elige una contraseña nueva para tu cuenta.",
+    reset_current_password:
+      "Contraseña actual",
+    reset_current_password_keeps_keys:
+      "Introduce tu contraseña actual para que tus claves de cifrado no cambien y tu correo siga siendo legible. Si no la sabes, usa un código de recuperación.",
+    reset_current_password_required:
+      "Introduce tu contraseña actual o usa un código de recuperación.",
+    reset_lost_everything:
+      "He perdido mi contraseña y mis códigos de recuperación",
+    reset_remember_password:
+      "Recuerdo mi contraseña",
+    reset_lost_everything_warning:
+      "Sin tu contraseña o un código de recuperación, Aster no puede desbloquear tus claves de cifrado. Al restablecer se crean claves nuevas y el correo que ya tienes dejará de poder leerse, salvo que más adelante encuentres tu contraseña anterior o un código de recuperación.",
+    reset_lost_everything_confirm:
+      "Entiendo que mi correo actual dejará de poder leerse",
+    reset_lost_everything_confirm_required:
+      "Para restablecer sin tu contraseña, confirma que entiendes que tu correo actual dejará de poder leerse.",
+    recovery_previous_password_placeholder:
+      "Introduce tu contraseña anterior",
+    recovery_previous_password_body:
+      "Tus claves de cifrado siguen protegidas con la contraseña que usabas antes de este restablecimiento. Para que tu correo siga siendo legible, introduce esa contraseña anterior. Tus claves no cambian y, a partir de ahora, las protege tu nueva contraseña.",
+    recovery_previous_password_required:
+      "Introduce tu contraseña anterior o selecciona No la recuerdo.",
+    recovery_previous_password_incorrect:
+      "Esa contraseña no desbloquea tus claves de cifrado. Compruébala e inténtalo de nuevo.",
+    recovery_previous_password_forgot:
+      "No la recuerdo",
+    recovery_previous_password_use:
+      "Introducir mi contraseña anterior",
+    recovery_previous_password_skipped_warning:
+      "Tu contraseña se restablece y tus claves de cifrado se conservan, pero siguen bloqueadas con tu contraseña anterior. No podrás leer tu correo hasta que introduzcas esa contraseña desde el aviso Recuperar datos.",
+    review_keys_left_locked:
+      "Tus claves de cifrado se conservan, pero siguen bloqueadas con tu contraseña anterior. Para leer tu correo, selecciona Recuperar datos en el aviso e introduce esa contraseña.",
     reset_current_password_optional: "Contraseña actual (opcional)",
     reset_current_password_hint:
       "Si recuerdas tu contraseña actual, introdúcela aquí y tu correo anterior seguirá disponible en cuanto inicies sesión. Si la dejas en blanco, podrás desbloquear tu correo anterior más tarde con un código de recuperación.",

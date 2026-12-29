@@ -27,7 +27,11 @@ import {
   merge_previous_ratchet_keys,
   retain_previous_ratchet_keys,
 } from "./key_manager_core";
-import { append_keks_to_list, serialize_kek_for_vault } from "./legacy_keks";
+import {
+  append_keks_keeping_all,
+  serialize_kek_for_vault,
+  without_public_constant_keks,
+} from "./legacy_keks";
 import {
   carries_master_key,
   harvest_storage_keys,
@@ -53,10 +57,12 @@ export async function carry_vault_through_reset(
   const entries = harvested
     .filter((raw) => array_to_base64(raw) !== data_kek)
     .map((raw) => serialize_kek_for_vault(raw));
-  const legacy_keks = append_keks_to_list(
-    [...(old_vault.legacy_keks ?? []), ...(fresh_vault.legacy_keks ?? [])],
-    entries,
-  ).list;
+  const legacy_keks = without_public_constant_keks(
+    append_keks_keeping_all(
+      [...(old_vault.legacy_keks ?? []), ...(fresh_vault.legacy_keks ?? [])],
+      entries,
+    ),
+  );
 
   for (const raw of harvested) zero_uint8_array(raw);
 

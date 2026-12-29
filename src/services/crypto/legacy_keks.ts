@@ -140,6 +140,23 @@ export function prepend_kek_to_list(
   return list;
 }
 
+export function append_keks_keeping_all(
+  existing: LegacyDerivedKek[],
+  new_entries: LegacyDerivedKek[],
+): LegacyDerivedKek[] {
+  const list = [...existing];
+  const held = new Set(list.map((entry) => entry.k));
+
+  for (const entry of new_entries) {
+    if (held.has(entry.k)) continue;
+
+    held.add(entry.k);
+    list.push(entry);
+  }
+
+  return list;
+}
+
 export function append_keks_to_list(
   existing: LegacyDerivedKek[] | undefined,
   new_entries: LegacyDerivedKek[],

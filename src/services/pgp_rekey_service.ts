@@ -25,6 +25,11 @@ import type {
 
 import { user_facing_error } from "@/utils/user_facing_error";
 import {
+  MAX_PREVIOUS_KEYS,
+  PreviousKeysFullError,
+  ensure_previous_keys_fit,
+} from "@/services/crypto/identity_key_materials";
+import {
   generate_identity_keypair,
   prepare_pgp_key_data,
   encrypt_vault,
@@ -40,8 +45,6 @@ import { with_vault_write_lock } from "@/services/crypto/vault_write_lock";
 import { get_current_account } from "@/services/account_manager";
 import { ignore_error } from "@/lib/ignore_error";
 
-const PREVIOUS_KEYS_LIMIT = 10;
-
 let rekey_in_progress = false;
 
 export interface RekeyBuild {
@@ -55,17 +58,22 @@ export async function build_pgp_rekey(
   user_email: string,
   user_name: string,
 ): Promise<RekeyBuild> {
+  const existing_previous = current_vault.previous_keys ?? [];
+
+  if (existing_previous.length >= MAX_PREVIOUS_KEYS) {
+    throw new PreviousKeysFullError();
+  }
+
   const new_keypair = await generate_identity_keypair(
     user_name,
     user_email,
     password,
   );
 
-  const existing_previous = current_vault.previous_keys ?? [];
-  const deduped = [
+  const deduped = ensure_previous_keys_fit([
     new_keypair.secret_key,
     ...existing_previous.filter((k) => k !== new_keypair.secret_key),
-  ].slice(0, PREVIOUS_KEYS_LIMIT);
+  ]);
 
   const new_vault: EncryptedVault = {
     ...current_vault,

@@ -484,7 +484,7 @@ describe("write_vault_merged", () => {
     expect(written.vault_generation).toBe(10);
   });
 
-  it("writes onto an older server copy restored with a recovery code", LONG_TEST, async () => {
+  it("refuses to write onto an older server copy of the same account", LONG_TEST, async () => {
     pin_vault_generation(USER_ID, {
       ...stale_local_vault(),
       vault_generation: 9,
@@ -499,8 +499,8 @@ describe("write_vault_merged", () => {
       user_id: USER_ID,
     });
 
-    expect(result.status).toBe("written");
-    expect((await read_server_vault()).vault_generation).toBe(10);
+    expect(result).toEqual({ status: "failed", error: VAULT_ROLLED_BACK });
+    expect(server.puts).toBe(0);
   });
 
   it("refuses a server copy holding keys the account replaced", LONG_TEST, async () => {
