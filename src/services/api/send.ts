@@ -68,7 +68,6 @@ interface SimpleSendRequest {
   external_pgp_bodies?: Record<string, string>;
   primary_only_signing?: boolean;
   obscure_subject?: boolean;
-  primary_only_signing?: boolean;
 }
 
 interface SimpleSendResponse {
@@ -143,7 +142,6 @@ interface ExternalSendRequest {
   signed_mime_micalg?: string;
   primary_only_signing?: boolean;
   in_reply_to?: string;
-  primary_only_signing?: boolean;
 }
 
 const SEND_TIMEOUT_MS = 15 * 60_000;

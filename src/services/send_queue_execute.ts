@@ -282,7 +282,6 @@ export async function execute_send(
           obscure_subject: email.obscure_subject === true,
         }
       : {}),
-    primary_only_signing: true,
   };
 
   const result = await send_simple_email(request);

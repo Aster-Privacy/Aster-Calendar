@@ -207,9 +207,12 @@ async function load_account(
   api.get_account_key_token_history.mockResolvedValue([]);
   api.put_account_key_token_if_absent.mockResolvedValue(null);
 
+  localStorage.clear();
+
   return load_account_keys_for_session(
     { identity_key, previous_keys: [] } as unknown as EncryptedVault,
     PASS,
+    "shared-vector-user",
   );
 }
 

@@ -25,8 +25,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { refuse_rolled_back_vault_with_notice } from "./rolled_back_vault_notice";
 
 import {
+  forget_recovery_reports,
   is_rolled_back_vault,
   next_vault_generation,
+  note_recovery_report,
   pin_vault_generation,
   read_vault_generation_pin,
   VaultRolledBackError,
@@ -57,11 +59,13 @@ function pinned_browser(generation: number): void {
 
 afterEach(() => {
   localStorage.clear();
+  forget_recovery_reports();
 });
 
 describe("sign-in after a change on another app", () => {
   it("accepts an older vault restored with a recovery code elsewhere", () => {
     pinned_browser(40);
+    note_recovery_report(USER_ID, 50);
     const notify = vi.fn();
 
     expect(() =>
@@ -71,8 +75,8 @@ describe("sign-in after a change on another app", () => {
 
     pin_vault_generation(USER_ID, at(25));
 
-    expect(read_vault_generation_pin(USER_ID)).toBe(40);
-    expect(next_vault_generation(USER_ID, at(25))).toBe(41);
+    expect(read_vault_generation_pin(USER_ID)).toBe(25);
+    expect(next_vault_generation(USER_ID, at(25))).toBe(26);
   });
 
   it("accepts a vault another app rewrote without generation fields", () => {
@@ -89,6 +93,7 @@ describe("sign-in after a change on another app", () => {
 
   it("accepts the same older vault on every later sign-in", () => {
     pinned_browser(40);
+    note_recovery_report(USER_ID, 50);
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
       refuse_rolled_back_vault_with_notice(USER_ID, at(10), vi.fn());
