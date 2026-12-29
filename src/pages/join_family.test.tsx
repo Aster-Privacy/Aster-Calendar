@@ -19,7 +19,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 
 import JoinFamilyPage from "@/pages/join_family";
@@ -37,19 +38,33 @@ vi.mock("@/contexts/auth/use_auth_hook", () => ({
   use_auth: () => ({ is_authenticated: true, is_loading: false }),
 }));
 
+declare global {
+  var IS_REACT_ACT_ENVIRONMENT: boolean;
+}
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
 describe("family join page", () => {
   it("hands the link to Aster Mail instead of joining here", () => {
-    render(
-      <MemoryRouter initialEntries={["/join/family?token=a%26b"]}>
-        <JoinFamilyPage />
-      </MemoryRouter>,
-    );
+    const container = document.createElement("div");
+    const root = createRoot(container);
 
-    fireEvent.click(screen.getByRole("button", { name: "calendar.open_mail" }));
+    act(() => {
+      root.render(
+        <MemoryRouter initialEntries={["/join/family?token=a%26b"]}>
+          <JoinFamilyPage />
+        </MemoryRouter>,
+      );
+    });
 
+    const buttons = [...container.querySelectorAll("button")];
+
+    expect(buttons.map((button) => button.textContent)).toEqual([
+      "calendar.open_mail",
+    ]);
+    act(() => buttons[0].click());
     expect(opened).toHaveBeenCalledWith(
       "https://app.astermail.org/join/family?token=a%26b",
     );
-    expect(screen.queryByText("settings.family_join_accept")).toBeNull();
+    act(() => root.unmount());
   });
 });
