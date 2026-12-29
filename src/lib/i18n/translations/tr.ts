@@ -5890,7 +5890,7 @@ export const tr = {
     client_side_encryption: "İstemci Tarafı Şifreleme",
     client_side_encryption_description:
       "Tüm şifreleme, veriler cihazınızdan ayrılmadan önce tarayıcınızda gerçekleşir",
-    zero_knowledge_storage: "Sıfır Bilgi Depolama",
+    zero_knowledge_storage: "Sıfır Erişimli Depolama",
     zero_knowledge_storage_description:
       "Saklanan verilerinizi okuyamayız. Anahtarları yalnızca siz tutarsınız.",
     email_content_attachments: "E-posta içeriği ve ekler",
@@ -5929,7 +5929,7 @@ export const tr = {
     feature_daily_send_limit: "Günlük gönderim sınırı",
     feature_email_retention: "E-posta saklama",
     feature_e2e_encryption: "Uçtan uca şifreleme",
-    feature_zero_knowledge: "Sıfır bilgi mimarisi",
+    feature_zero_knowledge: "Sıfır erişim mimarisi",
     feature_email_aliases: "E-posta takma adları",
     feature_custom_domains: "Özel alan adları",
     feature_scheduled_sending: "Zamanlanmış gönderim",
@@ -7454,7 +7454,7 @@ export const tr = {
     cal_cancel_plan_warning:
       "Premium özellikleri bu fatura döneminin sonuna kadar kullanırsınız, ardından planınız Free'ye geçer. Takvimleriniz, etkinlikleriniz ve ayarlarınız sizde kalır.",
     cal_plan_every_plan_includes:
-      "Her plan uçtan uca şifreleme ve sıfır bilgi depolama içerir.",
+      "Her plan uçtan uca şifreleme ve sıfır erişimli depolama içerir.",
     cal_upgrade_perk_storage:
       "Takvimleriniz ve etkinlikleriniz için daha fazla depolama alanı",
     cal_upgrade_perk_calendars:

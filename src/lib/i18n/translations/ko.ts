@@ -5746,7 +5746,7 @@ export const ko = {
     client_side_encryption: "클라이언트 측 암호화",
     client_side_encryption_description:
       "모든 암호화는 데이터가 기기를 떠나기 전에 브라우저에서 수행됩니다",
-    zero_knowledge_storage: "제로 지식 저장소",
+    zero_knowledge_storage: "제로 액세스 저장소",
     zero_knowledge_storage_description:
       "우리는 저장된 당신의 데이터를 읽을 수 없습니다. 키는 오직 당신만 보유합니다.",
     email_content_attachments: "이메일 내용 및 첨부 파일",
@@ -5785,7 +5785,7 @@ export const ko = {
     feature_daily_send_limit: "일일 전송 제한",
     feature_email_retention: "이메일 보존 기간",
     feature_e2e_encryption: "종단간 암호화",
-    feature_zero_knowledge: "제로 지식 아키텍처",
+    feature_zero_knowledge: "제로 액세스 아키텍처",
     feature_email_aliases: "이메일 별칭",
     feature_custom_domains: "사용자 정의 도메인",
     feature_scheduled_sending: "예약 전송",
@@ -7253,7 +7253,7 @@ export const ko = {
     cal_cancel_plan_warning:
       "이 결제 기간이 끝날 때까지 프리미엄 기능을 유지하며, 이후 요금제는 Free로 전환됩니다. 캘린더, 일정, 설정은 그대로 유지됩니다.",
     cal_plan_every_plan_includes:
-      "모든 요금제에 종단 간 암호화와 제로 지식 저장소가 포함됩니다.",
+      "모든 요금제에 종단 간 암호화와 제로 액세스 저장소가 포함됩니다.",
     cal_upgrade_perk_storage: "캘린더와 일정을 위한 더 많은 저장 공간",
     cal_upgrade_perk_calendars:
       "초대와 알림을 지원하는 암호화된 캘린더 최대 50개",

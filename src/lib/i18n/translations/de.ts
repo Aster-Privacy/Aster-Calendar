@@ -7599,7 +7599,7 @@ export const de = {
     cal_cancel_plan_warning:
       "Sie behalten die Premium-Funktionen bis zum Ende dieses Abrechnungszeitraums, danach wechselt Ihr Tarif zu Free. Ihre Kalender, Termine und Einstellungen bleiben erhalten.",
     cal_plan_every_plan_includes:
-      "Jeder Tarif umfasst Ende-zu-Ende-Verschlüsselung und Zero-Knowledge-Speicher.",
+      "Jeder Tarif umfasst Ende-zu-Ende-Verschlüsselung und Zero-Access-Speicher.",
     cal_upgrade_perk_storage: "Mehr Speicher für Ihre Kalender und Termine",
     cal_upgrade_perk_calendars:
       "Bis zu 50 verschlüsselte Kalender mit Einladungen und Erinnerungen",

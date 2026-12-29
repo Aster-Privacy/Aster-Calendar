@@ -7750,7 +7750,7 @@ export const pl = {
     cal_cancel_plan_warning:
       "Zachowujesz funkcje premium do końca tego okresu rozliczeniowego, a potem Twój plan zmienia się na Free. Twoje kalendarze, wydarzenia i ustawienia zostają z Tobą.",
     cal_plan_every_plan_includes:
-      "Każdy plan obejmuje szyfrowanie od końca do końca i przechowywanie zero-knowledge.",
+      "Każdy plan obejmuje szyfrowanie od końca do końca i przechowywanie zero-access.",
     cal_upgrade_perk_storage: "Więcej miejsca na Twoje kalendarze i wydarzenia",
     cal_upgrade_perk_calendars:
       "Do 50 zaszyfrowanych kalendarzy z zaproszeniami i przypomnieniami",

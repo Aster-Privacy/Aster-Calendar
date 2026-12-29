@@ -7558,7 +7558,7 @@ export const it = {
     cal_cancel_plan_warning:
       "Mantieni le funzioni premium fino alla fine di questo periodo di fatturazione, poi il tuo piano passa a Free. I tuoi calendari, eventi e impostazioni restano con te.",
     cal_plan_every_plan_includes:
-      "Ogni piano include crittografia end-to-end e archiviazione zero-knowledge.",
+      "Ogni piano include crittografia end-to-end e archiviazione zero-access.",
     cal_upgrade_perk_storage: "Più spazio per i tuoi calendari ed eventi",
     cal_upgrade_perk_calendars:
       "Fino a 50 calendari crittografati con inviti e promemoria",
