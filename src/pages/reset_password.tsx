@@ -703,6 +703,9 @@ export default function ResetPasswordPage() {
 
           return;
         }
+        if (response.server_code === "GUARD_HELD") {
+          throw new Error(response.error);
+        }
         throw new Error(t("auth.recovery_failed"));
       }
 
