@@ -19,7 +19,6 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import type { DecryptedCalendarEvent } from "@/types/calendar";
-
 import type { BackgroundReminder } from "@/lib/calendar_reminder_messages";
 
 import {
@@ -467,6 +466,43 @@ export function desktop_reminders_allowed(): boolean {
   }
 }
 
+const shown_notifications = new Map<string, Notification>();
+
+function belongs_to_live_event(tag: string, live_ids: string[]): boolean {
+  return live_ids.some((id) => tag.includes(`${id}:`));
+}
+
+export async function dismiss_shown_reminders(
+  live_event_ids?: Iterable<string>,
+): Promise<void> {
+  const live_ids = live_event_ids ? Array.from(live_event_ids) : null;
+  const is_stale = (tag: string) =>
+    !live_ids || !belongs_to_live_event(tag, live_ids);
+
+  for (const [tag, notification] of shown_notifications) {
+    if (!is_stale(tag)) continue;
+
+    notification.close?.();
+    shown_notifications.delete(tag);
+  }
+
+  try {
+    const registration = await navigator.serviceWorker?.getRegistration();
+    const background = (await registration?.getNotifications?.()) ?? [];
+
+    for (const notification of background) {
+      if (
+        notification.tag.startsWith(CALENDAR_NOTIFICATION_TAG_PREFIX) &&
+        is_stale(notification.tag)
+      ) {
+        notification.close();
+      }
+    }
+  } catch {
+    return;
+  }
+}
+
 export function show_desktop_reminder(
   title: string,
   body: string,
@@ -477,10 +513,14 @@ export function show_desktop_reminder(
       return false;
     }
 
-    new Notification(title, {
-      body,
-      tag: `${CALENDAR_NOTIFICATION_TAG_PREFIX}${key}`,
-    });
+    const tag = `${CALENDAR_NOTIFICATION_TAG_PREFIX}${key}`;
+    const notification = new Notification(title, { body, tag });
+
+    shown_notifications.set(tag, notification);
+    notification.onclick = () => {
+      window.focus();
+      notification.close();
+    };
 
     return true;
   } catch {
