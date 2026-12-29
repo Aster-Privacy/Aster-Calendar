@@ -5325,7 +5325,7 @@ export const zh_CN = {
     client_side_encryption: "客户端加密",
     client_side_encryption_description:
       "所有加密均在浏览器中完成，数据离开设备前即已加密",
-    zero_knowledge_storage: "零知识存储",
+    zero_knowledge_storage: "零访问存储",
     zero_knowledge_storage_description:
       "我们无法读取您存储的数据。只有您持有密钥。",
     email_content_attachments: "邮件内容和附件",
@@ -5360,7 +5360,7 @@ export const zh_CN = {
     feature_daily_send_limit: "每日发送限制",
     feature_email_retention: "邮件保留期",
     feature_e2e_encryption: "端到端加密",
-    feature_zero_knowledge: "零知识架构",
+    feature_zero_knowledge: "零访问架构",
     feature_email_aliases: "邮箱别名",
     feature_custom_domains: "自定义域名",
     feature_scheduled_sending: "定时发送",
@@ -6555,7 +6555,7 @@ export const zh_CN = {
     attachments_suffix: "MB 附件",
     mail_rules_suffix: "条邮件规则",
     f_e2ee: "端到端加密",
-    f_zero_knowledge: "零知识架构",
+    f_zero_knowledge: "零访问架构",
     f_tracker_protection_long: "追踪保护（间谍像素、字体、CSS）",
     f_auto_forward: "自动转发",
     f_folder_lock: "文件夹锁定",
@@ -6709,7 +6709,7 @@ export const zh_CN = {
       "您的存储空间已满。添加更多空间以继续保存日程。",
     cal_cancel_plan_warning:
       "您可以继续使用高级功能直到本计费周期结束，之后您的套餐将变为免费版。您的日历、日程和设置都会保留。",
-    cal_plan_every_plan_includes: "每个套餐都包含端到端加密和零知识存储。",
+    cal_plan_every_plan_includes: "每个套餐都包含端到端加密和零访问存储。",
     cal_upgrade_perk_storage: "为您的日历和日程提供更多存储空间",
     cal_upgrade_perk_calendars: "最多 50 个加密日历，支持邀请和提醒",
     cal_upgrade_perk_booking: "更多预约页面，且不带 Aster 标识",

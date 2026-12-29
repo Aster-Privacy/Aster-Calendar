@@ -7339,7 +7339,7 @@ export const en: Translations = {
     cal_cancel_plan_warning:
       "You keep premium features until the end of this billing period, and then your plan moves to Free. Your calendars, events, and settings stay with you.",
     cal_plan_every_plan_includes:
-      "Every plan includes end-to-end encryption and zero-knowledge storage.",
+      "Every plan includes end-to-end encryption and zero-access storage.",
     cal_upgrade_perk_storage: "More storage for your calendars and events",
     cal_upgrade_perk_calendars:
       "Up to 50 encrypted calendars with invites and reminders",

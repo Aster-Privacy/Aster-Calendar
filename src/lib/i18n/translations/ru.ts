@@ -6152,7 +6152,7 @@ export const ru = {
     client_side_encryption: "Шифрование на стороне клиента",
     client_side_encryption_description:
       "Всё шифрование происходит в вашем браузере до того, как данные покинут ваше устройство",
-    zero_knowledge_storage: "Хранение с нулевым разглашением",
+    zero_knowledge_storage: "Хранение с нулевым доступом",
     zero_knowledge_storage_description:
       "Мы не можем прочитать ваши сохранённые данные. Только вы владеете ключами.",
     email_content_attachments: "Содержимое писем и вложения",
@@ -6191,7 +6191,7 @@ export const ru = {
     feature_daily_send_limit: "Дневной лимит отправки",
     feature_email_retention: "Срок хранения писем",
     feature_e2e_encryption: "Сквозное шифрование",
-    feature_zero_knowledge: "Архитектура с нулевым разглашением",
+    feature_zero_knowledge: "Архитектура нулевого доступа",
     feature_email_aliases: "Псевдонимы электронной почты",
     feature_custom_domains: "Пользовательские домены",
     feature_scheduled_sending: "Отложенная отправка",
@@ -7721,7 +7721,7 @@ export const ru = {
     cal_cancel_plan_warning:
       "Премиум-функции сохраняются до конца текущего расчетного периода, после чего тариф меняется на Free. Ваши календари, события и настройки остаются с вами.",
     cal_plan_every_plan_includes:
-      "Каждый тариф включает сквозное шифрование и хранилище с нулевым разглашением.",
+      "Каждый тариф включает сквозное шифрование и хранилище с нулевым доступом.",
     cal_upgrade_perk_storage: "Больше места для ваших календарей и событий",
     cal_upgrade_perk_calendars:
       "До 50 зашифрованных календарей с приглашениями и напоминаниями",

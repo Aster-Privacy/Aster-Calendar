@@ -7380,7 +7380,7 @@ export const es = {
     attachments_suffix: "archivo(s) adjunto(s)",
     mail_rules_suffix: "regla(s) de correo",
     f_e2ee: "Cifrado de extremo a extremo",
-    f_zero_knowledge: "Conocimiento cero",
+    f_zero_knowledge: "Arquitectura de acceso cero",
     f_tracker_protection_long: "Protección contra rastreo",
     f_auto_forward: "Reenvío automático",
     f_folder_lock: "Bloqueo de carpeta",
@@ -7547,7 +7547,7 @@ export const es = {
     cal_cancel_plan_warning:
       "Conservas las funciones premium hasta el final de este periodo de facturación y después tu plan pasa a Free. Tus calendarios, eventos y ajustes se quedan contigo.",
     cal_plan_every_plan_includes:
-      "Todos los planes incluyen cifrado de extremo a extremo y almacenamiento de conocimiento cero.",
+      "Todos los planes incluyen cifrado de extremo a extremo y almacenamiento de acceso cero.",
     cal_upgrade_perk_storage:
       "Más almacenamiento para tus calendarios y eventos",
     cal_upgrade_perk_calendars:

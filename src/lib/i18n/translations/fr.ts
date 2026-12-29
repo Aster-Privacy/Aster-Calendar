@@ -6025,7 +6025,7 @@ export const fr = {
     client_side_encryption: "Chiffrement côté client",
     client_side_encryption_description:
       "Tout le chiffrement se fait dans votre navigateur avant que les données ne quittent votre appareil",
-    zero_knowledge_storage: "Stockage à connaissance nulle",
+    zero_knowledge_storage: "Stockage à accès zéro",
     zero_knowledge_storage_description:
       "Nous ne pouvons pas lire vos données stockées. Seul vous détenez les clés.",
     email_content_attachments: "Contenu des e-mails et pièces jointes",
@@ -6065,7 +6065,7 @@ export const fr = {
     feature_daily_send_limit: "Limite d'envoi quotidienne",
     feature_email_retention: "Conservation des e-mails",
     feature_e2e_encryption: "Chiffrement de bout en bout",
-    feature_zero_knowledge: "Architecture à connaissance nulle",
+    feature_zero_knowledge: "Architecture zéro accès",
     feature_email_aliases: "Alias e-mail",
     feature_custom_domains: "Domaines personnalisés",
     feature_scheduled_sending: "Envoi programmé",
@@ -7456,7 +7456,7 @@ export const fr = {
     attachments_suffix: "pièce(s) jointe(s)",
     mail_rules_suffix: "règle(s) de messagerie",
     f_e2ee: "Chiffrement de bout en bout",
-    f_zero_knowledge: "Connaissance nulle",
+    f_zero_knowledge: "Architecture zéro accès",
     f_tracker_protection_long: "Protection contre le suivi",
     f_auto_forward: "Transfert automatique",
     f_folder_lock: "Verrouillage de dossier",
@@ -7627,7 +7627,7 @@ export const fr = {
     cal_cancel_plan_warning:
       "Vous conservez les fonctionnalités premium jusqu'à la fin de cette période de facturation, puis votre forfait passe à Free. Vos calendriers, événements et réglages restent à vous.",
     cal_plan_every_plan_includes:
-      "Chaque forfait inclut le chiffrement de bout en bout et un stockage à connaissance nulle.",
+      "Chaque forfait inclut le chiffrement de bout en bout et un stockage à accès zéro.",
     cal_upgrade_perk_storage:
       "Plus de stockage pour vos calendriers et vos événements",
     cal_upgrade_perk_calendars:

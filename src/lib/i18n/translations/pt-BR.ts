@@ -7555,7 +7555,7 @@ export const pt_br = {
     cal_cancel_plan_warning:
       "Você mantém os recursos premium até o fim deste período de cobrança e, depois, seu plano passa para o Free. Seus calendários, eventos e configurações ficam com você.",
     cal_plan_every_plan_includes:
-      "Todos os planos incluem criptografia de ponta a ponta e armazenamento de conhecimento zero.",
+      "Todos os planos incluem criptografia de ponta a ponta e armazenamento de acesso zero.",
     cal_upgrade_perk_storage:
       "Mais armazenamento para seus calendários e eventos",
     cal_upgrade_perk_calendars:

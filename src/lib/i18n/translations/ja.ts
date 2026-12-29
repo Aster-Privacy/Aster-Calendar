@@ -5841,7 +5841,7 @@ export const ja = {
     client_side_encryption: "クライアントサイド暗号化",
     client_side_encryption_description:
       "すべての暗号化はデータがデバイスから送信される前にブラウザ内で行われます",
-    zero_knowledge_storage: "ゼロ知識ストレージ",
+    zero_knowledge_storage: "ゼロアクセスストレージ",
     zero_knowledge_storage_description:
       "私たちは保存されたあなたのデータを読むことができません。キーを持っているのはあなただけです。",
     email_content_attachments: "メール本文と添付ファイル",
@@ -5880,7 +5880,7 @@ export const ja = {
     feature_daily_send_limit: "1日の送信制限",
     feature_email_retention: "メール保持期間",
     feature_e2e_encryption: "エンドツーエンド暗号化",
-    feature_zero_knowledge: "ゼロ知識アーキテクチャ",
+    feature_zero_knowledge: "ゼロアクセスアーキテクチャ",
     feature_email_aliases: "メールエイリアス",
     feature_custom_domains: "カスタムドメイン",
     feature_scheduled_sending: "予約送信",
@@ -7381,7 +7381,7 @@ export const ja = {
     cal_cancel_plan_warning:
       "プレミアム機能はこの請求期間の終了まで利用でき、その後プランは Free に移行します。カレンダー、予定、設定はそのまま残ります。",
     cal_plan_every_plan_includes:
-      "すべてのプランに、エンドツーエンド暗号化とゼロ知識ストレージが含まれます。",
+      "すべてのプランに、エンドツーエンド暗号化とゼロアクセスストレージが含まれます。",
     cal_upgrade_perk_storage: "カレンダーと予定のためのより多くのストレージ",
     cal_upgrade_perk_calendars:
       "招待とリマインダー付きの暗号化カレンダーを最大 50 件",

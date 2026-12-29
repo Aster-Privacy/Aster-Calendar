@@ -7514,7 +7514,7 @@ export const nl = {
     cal_cancel_plan_warning:
       "Je behoudt de premiumfuncties tot het einde van deze factureringsperiode, daarna gaat je abonnement over naar Free. Je agenda's, afspraken en instellingen blijven van jou.",
     cal_plan_every_plan_includes:
-      "Elk abonnement bevat end-to-end versleuteling en zero-knowledge opslag.",
+      "Elk abonnement bevat end-to-end versleuteling en zero-access-opslag.",
     cal_upgrade_perk_storage: "Meer opslag voor je agenda's en afspraken",
     cal_upgrade_perk_calendars:
       "Tot 50 versleutelde agenda's met uitnodigingen en herinneringen",
