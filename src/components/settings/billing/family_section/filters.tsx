@@ -18,6 +18,8 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import { PUBLIC_WEB_APP_ORIGIN } from "@/lib/public_origin";
+import { open_external } from "@/utils/open_link";
 import { useState, useEffect, useCallback } from "react";
 import { PlusIcon } from "@heroicons/react/16/solid";
 import {
@@ -306,19 +308,14 @@ export function MemberConsentPanel() {
     load_requests();
   }, [load_requests]);
 
-  const respond = async (id: string, accepted: boolean) => {
+  const respond = async (id: string) => {
     set_responding(id);
     try {
-      const r = await respond_consent_request(id, accepted);
+      const r = await respond_consent_request(id, false);
 
       if (!r.error) {
         set_requests((prev) => prev.filter((req) => req.id !== id));
-        show_toast(
-          accepted
-            ? t("settings.fam_consent_member_accepted_toast")
-            : t("settings.fam_consent_member_declined_toast"),
-          "success",
-        );
+        show_toast(t("settings.fam_consent_member_declined_toast"), "success");
       } else {
         show_toast(t("settings.fam_consent_send_failed"), "error");
       }
@@ -351,20 +348,19 @@ export function MemberConsentPanel() {
           tone="warning"
         >
           <PillButton
+            size="sm"
+            type="button"
+            onClick={() => open_external(PUBLIC_WEB_APP_ORIGIN)}
+          >
+            {t("calendar.open_mail")}
+          </PillButton>
+          <PillButton
             disabled={responding === req.id}
             leading={responding === req.id ? <ButtonSpinner /> : undefined}
             size="sm"
             type="button"
-            onClick={() => respond(req.id, true)}
-          >
-            {t("settings.fam_consent_member_accept")}
-          </PillButton>
-          <PillButton
-            disabled={responding === req.id}
-            size="sm"
-            type="button"
             variant="tonal"
-            onClick={() => respond(req.id, false)}
+            onClick={() => respond(req.id)}
           >
             {t("settings.fam_consent_member_decline")}
           </PillButton>
