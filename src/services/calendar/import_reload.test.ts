@@ -268,6 +268,10 @@ vi.mock("@/services/calendar/identity_guard", () => ({
   reset_calendar_identity: () => undefined,
 }));
 
+vi.mock("@/contexts/auth/vault_decryption", () => ({
+  decrypt_vault_with_lock: async () => null,
+}));
+
 vi.mock("@/services/account_manager", () => ({
   get_current_account_id: () => "acct-1",
 }));

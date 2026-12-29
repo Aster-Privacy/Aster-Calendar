@@ -42,6 +42,8 @@ vi.mock("@/services/api/client", () => ({
 vi.mock("@/services/api/client/helpers", () => ({ API_BASE_URL: "/api" }));
 vi.mock("@/services/api/csrf", () => ({
   get_csrf_token_from_cookie: () => cookie.csrf,
+  set_csrf_token: () => undefined,
+  clear_csrf_cache: () => undefined,
 }));
 vi.mock("@/services/api/auth", () => ({
   verify_auth_status: vi.fn(async () => false),
