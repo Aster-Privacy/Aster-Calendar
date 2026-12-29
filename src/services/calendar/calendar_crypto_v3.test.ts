@@ -28,6 +28,13 @@ const key_state: {
   aes: CryptoKey[];
 } = { write: null, bases: [], aes: [] };
 
+const session = vi.hoisted(() => ({ owner: "owner-a" }));
+
+vi.mock("@/services/crypto/memory_key_store", async (import_original) => ({
+  ...(await import_original<object>()),
+  get_vault_owner_id: () => session.owner,
+}));
+
 vi.mock("@/services/crypto/legacy_keks", () => ({
   get_account_data_write_base_key: () => key_state.write,
   get_account_data_base_keys: () => key_state.bases,
@@ -53,6 +60,7 @@ const {
   CalendarKeyMissingError,
   calendar_pq_salt,
   calendar_v3_keyring,
+  clear_calendar_v3_keyring,
   decrypt_calendar_payload_v3,
   derive_calendar_v3_key_from_raw,
   encode_binding_v3,
@@ -271,6 +279,8 @@ describe("calendar v3 payload encryption", () => {
     const other = make_vault(pq_secret(3));
     const record = await encrypt_calendar_payload({ a: 3 }, other, binding);
 
+    clear_calendar_v3_keyring();
+
     await expect(
       decrypt_calendar_payload_v3(
         record,
@@ -429,5 +439,61 @@ describe("calendar v3 payload encryption", () => {
     });
 
     expect(record.format).toBe(CALENDAR_BLOB_FORMAT_V2);
+  });
+});
+
+describe("calendar v3 keys after the vault is replaced", () => {
+  it("does not carry earlier keys over to another account", async () => {
+    clear_calendar_v3_keyring();
+    session.owner = "owner-a";
+
+    const record = await encrypt_calendar_payload(
+      { a: 9 },
+      make_vault(pq_secret(21)),
+      binding,
+    );
+
+    session.owner = "owner-b";
+
+    const keyring = await calendar_v3_keyring(make_vault(pq_secret(22)));
+
+    session.owner = "owner-a";
+    await expect(
+      decrypt_calendar_payload_v3(record, keyring, binding),
+    ).rejects.toBeInstanceOf(CalendarKeyMissingError);
+  });
+
+  async function sealed_under(secret: Uint8Array) {
+    key_state.write = await base_key(vector_base_raw());
+    key_state.bases = [key_state.write];
+
+    const keyring = await calendar_v3_keyring(make_vault(secret));
+
+    return encrypt_calendar_payload(
+      { title: "kept" },
+      make_vault(secret),
+      binding,
+    ).then((record) => ({ record, id: keyring.write!.id }));
+  }
+
+  it("still opens an item sealed under the earlier key and marks it stale", async () => {
+    clear_calendar_v3_keyring();
+    const { record } = await sealed_under(pq_secret(1));
+    const keyring = await calendar_v3_keyring(make_vault(pq_secret(2)));
+    const opened = await decrypt_calendar_payload_v3(record, keyring, binding);
+
+    expect(opened.current).toBe(false);
+  });
+
+  it("forgets the earlier key once the account is cleared", async () => {
+    clear_calendar_v3_keyring();
+    const { record } = await sealed_under(pq_secret(1));
+
+    clear_calendar_v3_keyring();
+    const keyring = await calendar_v3_keyring(make_vault(pq_secret(2)));
+
+    await expect(
+      decrypt_calendar_payload_v3(record, keyring, binding),
+    ).rejects.toThrow(CalendarKeyMissingError);
   });
 });

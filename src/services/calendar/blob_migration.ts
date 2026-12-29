@@ -52,6 +52,8 @@ export const MIGRATION_RERUN_INTERVAL_MS = 60_000;
 let migrated_account: string | null = null;
 let migrated_at_ms = 0;
 let migration_promise: Promise<number> | null = null;
+let migrated_pq_secret: string | undefined;
+let seen_write_key: { account_id: string; key_id: string } | null = null;
 
 export async function plan_event_migration(
   rows: CachedEventRow[],
@@ -144,6 +146,17 @@ async function run_migration(account_id: string): Promise<number> {
     return 0;
   }
 
+  if (key.format === CALENDAR_BLOB_FORMAT_V3) {
+    const previous = seen_write_key;
+
+    const changed =
+      previous?.account_id === account_id && previous.key_id !== key.key.id;
+
+    if (!changed || (await calendar_sync_engine.mark_rows_for_reseal())) {
+      seen_write_key = { account_id, key_id: key.key.id };
+    }
+  }
+
   const event_rows = calendar_sync_engine
     .legacy_event_rows()
     .filter((row) => is_server_row(row.id));
@@ -155,25 +168,35 @@ async function run_migration(account_id: string): Promise<number> {
 
   let migrated = 0;
 
-  for (const operation of await plan_calendar_migration(
-    calendar_rows,
-    vault,
-    key,
-  )) {
+  for (const { id } of calendar_rows) {
     if (calendar_sync_engine.current_account_id() !== account_id) break;
-    await calendar_mutation_queue.submit(operation);
-    migrated += 1;
+
+    const current = calendar_sync_engine
+      .legacy_calendar_rows()
+      .filter((row) => row.id === id);
+    const [operation] = await plan_calendar_migration(current, vault, key);
+
+    if (!operation) continue;
+    migrated += await calendar_mutation_queue.submit_rewrite(
+      operation,
+      current,
+    );
   }
 
-  const operations = await plan_event_migration(event_rows, vault, key);
-
-  for (const chunk of chunk_operations(operations, MIGRATION_BATCH_SIZE)) {
+  for (const chunk of chunk_operations(event_rows, MIGRATION_BATCH_SIZE)) {
     if (calendar_sync_engine.current_account_id() !== account_id) break;
-    await calendar_mutation_queue.submit({
-      kind: "event_batch",
-      operations: chunk,
-    });
-    migrated += chunk.length;
+
+    const wanted = new Set(chunk.map((row) => row.id));
+    const current = calendar_sync_engine
+      .legacy_event_rows()
+      .filter((row) => wanted.has(row.id));
+    const operations = await plan_event_migration(current, vault, key);
+
+    if (operations.length === 0) continue;
+    migrated += await calendar_mutation_queue.submit_rewrite(
+      { kind: "event_batch", operations },
+      current,
+    );
   }
 
   return migrated;
@@ -204,9 +227,11 @@ export function migrate_legacy_calendar_blobs(): Promise<number> {
   if (migration_promise) return migration_promise;
 
   const now_ms = Date.now();
+  const pq_secret = get_vault_from_memory()?.ratchet_pq_identity_key;
 
   if (
     migrated_account === account_id &&
+    migrated_pq_secret === pq_secret &&
     now_ms - migrated_at_ms < MIGRATION_RERUN_INTERVAL_MS
   ) {
     return Promise.resolve(0);
@@ -214,6 +239,7 @@ export function migrate_legacy_calendar_blobs(): Promise<number> {
 
   migrated_account = account_id;
   migrated_at_ms = now_ms;
+  migrated_pq_secret = pq_secret;
   migration_promise = run_migration(account_id)
     .catch(() => {
       migrated_account = null;
@@ -228,6 +254,7 @@ export function migrate_legacy_calendar_blobs(): Promise<number> {
 }
 
 export function reset_blob_migration_state(): void {
+  seen_write_key = null;
   migrated_account = null;
   migrated_at_ms = 0;
   migration_promise = null;

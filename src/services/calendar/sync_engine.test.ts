@@ -55,11 +55,19 @@ const key_store = vi.hoisted(() => ({
   listeners: new Set<() => void>(),
   account_key_load: Promise.resolve(),
   missing_key_ids: new Set<string>(),
+  pq_secret: undefined as string | undefined,
+  write_key_id: "first",
+  on_encrypt: null as null | ((title: string) => Promise<void>),
 }));
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
   get_vault_from_memory: () =>
-    key_store.vault_present ? { identity_key: "test-identity" } : null,
+    key_store.vault_present
+      ? {
+          identity_key: "test-identity",
+          ratchet_pq_identity_key: key_store.pq_secret,
+        }
+      : null,
   on_keys_ready: (callback: () => void) => {
     key_store.listeners.add(callback);
 
@@ -98,12 +106,20 @@ vi.mock("@/services/calendar/calendar_crypto", () => ({
   CALENDAR_BLOB_FORMAT_V3: 3,
   calendar_v3_floor: (account_id?: string | null) =>
     floor_state.accounts.has(account_id ?? ""),
-  encrypt_calendar_payload: async (payload: unknown) => ({
-    ciphertext: JSON.stringify(payload),
-    nonce: "nonce",
-    format: 2,
-    bound: true,
+  calendar_write_key: async () => ({
+    format: 3,
+    key: { id: key_store.write_key_id },
   }),
+  encrypt_calendar_payload: async (payload: { title?: string }) => {
+    await key_store.on_encrypt?.(payload.title ?? "");
+
+    return {
+      ciphertext: JSON.stringify(payload),
+      nonce: "nonce",
+      format: 2,
+      bound: true,
+    };
+  },
   decrypt_calendar_payload: async (record: { ciphertext: string }) => {
     const payload = JSON.parse(record.ciphertext);
 
@@ -212,6 +228,9 @@ beforeEach(() => {
   key_store.vault_present = true;
   key_store.account_key_load = Promise.resolve();
   key_store.missing_key_ids.clear();
+  key_store.pq_secret = undefined;
+  key_store.write_key_id = "first";
+  key_store.on_encrypt = null;
   floor_state.accounts.clear();
   vault_refresh.server_key_ids.clear();
   vault_refresh.calls = 0;
@@ -1779,5 +1798,147 @@ describe("calendar sync engine vault refresh", () => {
 
     expect(calendar_names()).toEqual(["Home"]);
     expect(vault_refresh.calls).toBe(0);
+  });
+});
+
+describe("calendar resealing after a key change", () => {
+  function row(id: string, key_id = "default") {
+    return {
+      ...server_event(id, id),
+      encrypted_blob: JSON.stringify({
+        ...JSON.parse(event_blob(id)),
+        rev_at: 2000,
+        test_key_id: key_id,
+      }),
+    };
+  }
+
+  async function load(events: ReturnType<typeof row>[]) {
+    get.mockImplementation(async (url: unknown) =>
+      String(url).includes("events")
+        ? ok({
+            events,
+            total: events.length,
+            server_time: "2026-10-09T12:00:00.000Z",
+            has_more: false,
+          })
+        : empty_calendars(),
+    );
+    await calendar_sync_engine.initial_load();
+    await wait(10);
+  }
+
+  function replace_keys() {
+    key_store.pq_secret = btoa(String.fromCharCode(...new Uint8Array(2400)));
+    key_store.write_key_id = "second";
+  }
+
+  function marked_ids() {
+    return calendar_sync_engine
+      .legacy_event_rows()
+      .map((item) => item.id)
+      .sort();
+  }
+
+  function batch_ids() {
+    return post.mock.calls
+      .filter((call) => String(call[0]).endsWith("/batch"))
+      .flatMap((call) =>
+        (call[1] as { operations: { event_id: string }[] }).operations.map(
+          (item) => item.event_id,
+        ),
+      )
+      .sort();
+  }
+
+  async function migrate() {
+    const { migrate_legacy_calendar_blobs } = await import(
+      "@/services/calendar/blob_migration"
+    );
+
+    return migrate_legacy_calendar_blobs();
+  }
+
+  beforeEach(async () => {
+    const { reset_blob_migration_state } = await import(
+      "@/services/calendar/blob_migration"
+    );
+    const { calendar_mutation_queue } = await import(
+      "@/services/calendar/mutation_queue"
+    );
+
+    reset_blob_migration_state();
+    calendar_mutation_queue.reset();
+    post.mockResolvedValue(ok({ results: [] }));
+    put.mockResolvedValue(
+      ok({ id: "evt-1", version: 2, updated_at: "2026-10-09T13:00:00.000Z" }),
+    );
+  });
+
+  it("marks readable rows and skips failed and rolled back ones", async () => {
+    key_store.missing_key_ids.add("lost");
+    await load([row("evt-1"), row("evt-2", "lost"), row("evt-3")]);
+    apply_synced_tombstones({ event: { "evt-3": 2000 }, calendar: {} });
+
+    expect(marked_ids()).toEqual([]);
+
+    replace_keys();
+
+    expect(await calendar_sync_engine.mark_rows_for_reseal()).toBe(true);
+    expect(marked_ids()).toEqual(["evt-1"]);
+  });
+
+  it("stops marking when the account is reset", async () => {
+    await load([row("evt-1")]);
+    replace_keys();
+
+    const marking = calendar_sync_engine.mark_rows_for_reseal();
+
+    calendar_sync_engine.reset();
+
+    expect(await marking).toBe(false);
+    expect(marked_ids()).toEqual([]);
+  });
+
+  it("saves loaded rows again after the key changes", async () => {
+    await load([row("evt-1"), row("evt-2")]);
+    await migrate();
+
+    expect(batch_ids()).toEqual([]);
+
+    replace_keys();
+    await migrate();
+
+    expect(batch_ids()).toEqual(["evt-1", "evt-2"]);
+  });
+
+  it("leaves out a row edited while the batch was being prepared", async () => {
+    await load([row("evt-1"), row("evt-2")]);
+    await migrate();
+
+    const { calendar_mutation_queue } = await import(
+      "@/services/calendar/mutation_queue"
+    );
+    const edited = row("evt-1").encrypted_blob.replace("evt-1", "Edited");
+
+    key_store.on_encrypt = async (title) => {
+      if (title !== "evt-2") return;
+      key_store.on_encrypt = null;
+      await calendar_mutation_queue.submit({
+        kind: "event_update",
+        event_id: "evt-1",
+        calendar_id: "cal-1",
+        encrypted_blob: edited,
+        blob_nonce: "nonce-edit",
+        expected_version: 1,
+      });
+    };
+    replace_keys();
+    await migrate();
+
+    expect(batch_ids()).toEqual(["evt-2"]);
+    expect(
+      calendar_sync_engine.get_event_row("evt-1")?.encrypted_blob,
+    ).toBe(edited);
   });
 });
