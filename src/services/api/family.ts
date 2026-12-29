@@ -76,12 +76,6 @@ export interface InviteMemberResponse {
   expires_at: string;
 }
 
-export interface JoinFamilyResponse {
-  family_group_id: string;
-  plan_code: string;
-  allocated_storage_bytes: number;
-}
-
 // Warm the shared request_cache so opening the Family tab is instant. We rely
 // on api_client's request_cache (deduped + auto-invalidated on any mutation to
 // /payments/v1/family) rather than a bespoke cache, so post-mutation reads are
@@ -165,14 +159,6 @@ export function revoke_invite(
   invite_id: string,
 ): Promise<ApiResponse<unknown>> {
   return api_client.delete<unknown>(`/payments/v1/family/invites/${invite_id}`);
-}
-
-export function join_family(
-  token: string,
-): Promise<ApiResponse<JoinFamilyResponse>> {
-  return api_client.post<JoinFamilyResponse>("/payments/v1/family/join", {
-    token,
-  });
 }
 
 export function remove_family_member(
