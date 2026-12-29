@@ -328,7 +328,22 @@ async function build_keyring(
   return { has_pq: pq.all.length > 0, write, read };
 }
 
+let retained_read = new Map<string, CalendarV3Key>();
+
+async function with_retained_keys(
+  pending: Promise<CalendarV3Keyring>,
+  retained: Map<string, CalendarV3Key>,
+): Promise<CalendarV3Keyring> {
+  const keyring = await pending;
+
+  for (const [id, key] of keyring.read) retained.set(id, key);
+  for (const [id, key] of retained) keyring.read.set(id, key);
+
+  return keyring;
+}
+
 export function clear_calendar_v3_keyring(): void {
+  retained_read = new Map();
   cached_keyring = null;
   cached_signature = null;
 }
@@ -347,7 +362,10 @@ export function calendar_v3_keyring(
 
   if (cached_keyring && cached_signature === signature) return cached_keyring;
 
-  const pending = build_keyring(pq, write_base, bases);
+  const pending = with_retained_keys(
+    build_keyring(pq, write_base, bases),
+    retained_read,
+  );
 
   cached_signature = signature;
   cached_keyring = pending;

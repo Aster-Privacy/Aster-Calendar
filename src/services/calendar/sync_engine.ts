@@ -645,6 +645,34 @@ export class CalendarSyncEngine {
     }, delay_ms);
   }
 
+  async mark_rows_for_reseal(): Promise<void> {
+    const vault = get_vault_from_memory();
+    const generation = this.generation;
+
+    if (!vault) return;
+
+    for (const row of this.calendar_rows.values()) {
+      if (this.failed_calendar_ids.has(row.id)) continue;
+
+      const decoded = await this.decode_server_calendar(row, false);
+
+      if (generation !== this.generation) return;
+      if (decoded && needs_rewrite(decoded, vault)) {
+        this.legacy_calendar_ids.add(row.id);
+      }
+    }
+    for (const row of this.event_rows.values()) {
+      if (this.failed_event_ids.has(row.id)) continue;
+
+      const decoded = await this.decode_server_event(row, false);
+
+      if (generation !== this.generation) return;
+      if (decoded && needs_rewrite(decoded, vault)) {
+        this.legacy_event_ids.add(row.id);
+      }
+    }
+  }
+
   private async decode_failed_rows(): Promise<number> {
     const event_ids = Array.from(this.failed_event_ids);
     const calendar_ids = Array.from(this.failed_calendar_ids);
