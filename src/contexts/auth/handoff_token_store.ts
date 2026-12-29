@@ -25,6 +25,7 @@ import {
 } from "@/lib/safe_storage";
 
 const HANDOFF_TOKEN_KEY_PREFIX = "aster_handoff_token_";
+const HANDOFF_CSRF_KEY_PREFIX = "aster_handoff_csrf_";
 
 export function save_handoff_token(
   user_id: string,
@@ -39,4 +40,13 @@ export function read_handoff_token(user_id: string): string | null {
 
 export function clear_handoff_token(user_id: string): void {
   safe_session_remove(HANDOFF_TOKEN_KEY_PREFIX + user_id);
+  safe_session_remove(HANDOFF_CSRF_KEY_PREFIX + user_id);
+}
+
+export function save_handoff_csrf(user_id: string, csrf_token: string): void {
+  safe_session_set(HANDOFF_CSRF_KEY_PREFIX + user_id, csrf_token);
+}
+
+export function read_handoff_csrf(user_id: string): string | null {
+  return safe_session_get(HANDOFF_CSRF_KEY_PREFIX + user_id);
 }

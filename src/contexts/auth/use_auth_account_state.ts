@@ -36,6 +36,7 @@ import {
 import { decrypt_vault_with_lock } from "./vault_decryption";
 import {
   obtain_sibling_session,
+  adopt_handoff_csrf,
   resume_sibling_auto_sign_in,
   resume_handoff_session,
   start_handoff_renewal,
@@ -222,6 +223,9 @@ export function use_auth_account_state() {
           undefined,
           handoff.user.id,
         );
+        if (handoff.csrf_token) {
+          adopt_handoff_csrf(handoff.user.id, handoff.csrf_token);
+        }
       }
 
       try {
@@ -242,6 +246,10 @@ export function use_auth_account_state() {
 
       if (handoff.access_token) {
         const renewed_email = handoff.user.email;
+
+        if (handoff.csrf_token) {
+          adopt_handoff_csrf(handoff.user.id, handoff.csrf_token);
+        }
 
         start_handoff_renewal(handoff.user.id, handoff.access_token, () =>
           report_lost_handoff(renewed_email),

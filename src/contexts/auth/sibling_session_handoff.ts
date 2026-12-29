@@ -25,7 +25,9 @@ import {
 } from "./session_renewal";
 import {
   clear_handoff_token,
+  read_handoff_csrf,
   read_handoff_token,
+  save_handoff_csrf,
   save_handoff_token,
 } from "./handoff_token_store";
 import type { EncryptedVault } from "@/services/crypto/key_manager";
@@ -68,6 +70,8 @@ import { API_BASE_URL } from "@/services/api/client/helpers";
 import {
   get_csrf_token_from_cookie,
   read_csrf_cookies,
+  set_csrf_token,
+  clear_csrf_cache,
 } from "@/services/api/csrf";
 import { verify_auth_status } from "@/services/api/auth";
 import { get_app_lock_config } from "@/services/app_lock_store";
@@ -102,6 +106,7 @@ export interface SiblingSessionLogin {
   encrypted_vault: string;
   vault_nonce: string;
   access_token?: string;
+  csrf_token?: string;
 }
 
 export function can_attempt_sibling_handoff(pathname: string): boolean {
@@ -380,6 +385,8 @@ async function verify_server_session(
 
 let active_renewal: SessionRenewal | null = null;
 
+const renewed_csrf = new Map<string, string>();
+
 export async function renew_handoff_token(
   user_id: string,
   access_token: string,
@@ -397,7 +404,23 @@ export async function renew_handoff_token(
     access_token,
   );
 
+  if (session?.access_token && session.csrf_token) {
+    renewed_csrf.set(session.access_token, session.csrf_token);
+  }
+
   return session?.access_token ?? null;
+}
+
+function adopt_renewed_csrf(user_id: string, access_token: string): void {
+  const csrf_token = renewed_csrf.get(access_token);
+
+  renewed_csrf.clear();
+  if (csrf_token) adopt_handoff_csrf(user_id, csrf_token);
+}
+
+export function adopt_handoff_csrf(user_id: string, csrf_token: string): void {
+  set_csrf_token(csrf_token);
+  save_handoff_csrf(user_id, csrf_token);
 }
 
 export function stop_handoff_renewal(): void {
@@ -431,6 +454,7 @@ export function start_handoff_renewal(
       is_active_user: (id) => api_client.get_expected_user_id() === id,
       apply_token: (token, id) => {
         save_handoff_token(id, token);
+        adopt_renewed_csrf(id, token);
         api_client.set_dev_token(token, undefined, id);
       },
       on_failure: () => {
@@ -471,6 +495,9 @@ export async function resume_handoff_session(
   }
 
   let token: string | null = stored;
+  const stored_csrf = read_handoff_csrf(user_id);
+
+  if (stored_csrf) set_csrf_token(stored_csrf);
 
   if (renewal_delay_ms(stored, Date.now()) === 0) {
     try {
@@ -485,11 +512,13 @@ export async function resume_handoff_session(
 
   if (!token) {
     clear_handoff_token(user_id);
+    clear_csrf_cache();
 
     return false;
   }
 
   api_client.set_dev_token(token, undefined, user_id);
+  adopt_renewed_csrf(user_id, token);
   start_handoff_renewal(user_id, token, on_failure);
 
   return true;
@@ -566,5 +595,6 @@ export async function obtain_sibling_session(
     encrypted_vault: session.encrypted_vault,
     vault_nonce: session.vault_nonce,
     access_token: session.access_token,
+    csrf_token: session.csrf_token,
   };
 }
