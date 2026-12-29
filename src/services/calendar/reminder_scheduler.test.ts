@@ -20,7 +20,7 @@
 //
 import type { DecryptedCalendarEvent } from "@/types/calendar";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   create_memory_shown_store,
@@ -32,8 +32,10 @@ import {
   build_reminder_targets,
   claim_reminder,
   clear_fired_reminders,
+  dismiss_shown_reminders,
   has_fired,
   mark_fired,
+  show_desktop_reminder,
 } from "@/services/calendar/reminder_scheduler";
 
 const NOW = new Date("2026-03-04T09:00:00.000Z").getTime();
@@ -637,5 +639,53 @@ describe("claim_reminder", () => {
 
     expect(await pending).toBe(false);
     expect(has_fired("evt-3:a:30")).toBe(false);
+  });
+});
+
+describe("dismiss_shown_reminders", () => {
+  class FakeNotification {
+    static permission = "granted";
+    static created: FakeNotification[] = [];
+    closed = false;
+    onclick: (() => void) | null = null;
+    constructor() {
+      FakeNotification.created.push(this);
+    }
+    close() {
+      this.closed = true;
+    }
+  }
+
+  beforeEach(async () => {
+    FakeNotification.created = [];
+    vi.stubGlobal("Notification", FakeNotification);
+    await dismiss_shown_reminders();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("closes reminders only for events that no longer exist", async () => {
+    show_desktop_reminder("Kept", "09:00", "kept:2030-01-01T09:00:00Z:10");
+    show_desktop_reminder("Gone", "09:00", "gone:2030-01-01T09:00:00Z:10");
+
+    await dismiss_shown_reminders(["kept"]);
+
+    expect(FakeNotification.created.map((item) => item.closed)).toEqual([
+      false,
+      true,
+    ]);
+  });
+
+  it("closes a reminder when it is clicked or the app is opened", async () => {
+    show_desktop_reminder("One", "09:00", "one:2030-01-01T09:00:00Z:10");
+    show_desktop_reminder("Two", "09:00", "two:2030-01-01T09:00:00Z:10");
+
+    FakeNotification.created[0].onclick?.();
+    expect(FakeNotification.created[0].closed).toBe(true);
+
+    await dismiss_shown_reminders();
+    expect(FakeNotification.created[1].closed).toBe(true);
   });
 });

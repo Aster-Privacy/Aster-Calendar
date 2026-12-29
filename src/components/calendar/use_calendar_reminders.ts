@@ -38,6 +38,7 @@ import {
   claim_reminder,
   clear_background_reminders,
   desktop_reminders_allowed,
+  dismiss_shown_reminders,
   has_fired,
   mark_fired,
   play_reminder_sound,
@@ -338,6 +339,14 @@ export function use_calendar_reminders(): void {
 
         clear_timers();
 
+        if (calendar_sync_engine.has_settled_first_sync()) {
+          void dismiss_shown_reminders(
+            data
+              .filter((event) => !event.is_completed)
+              .map((event) => event.id),
+          );
+        }
+
         const options = {
           default_all_day_reminder_minutes: default_all_day_reminder,
           default_reminder_minutes: default_reminder,
@@ -373,12 +382,21 @@ export function use_calendar_reminders(): void {
     const interval = window.setInterval(() => void refresh(), REFRESH_INTERVAL_MS);
     const unsubscribe = subscribe_calendar_changes(() => void refresh());
     const handle_local_change = () => void refresh();
+    const dismiss_when_seen = () => {
+      if (document.visibilityState === "visible") {
+        void dismiss_shown_reminders();
+      }
+    };
     const handle_visibility_change = () => {
+      dismiss_when_seen();
+
       if (document.visibilityState === "hidden" && should_conceal()) {
         hand_to_service_worker(pending_targets);
       }
     };
 
+    dismiss_when_seen();
+    window.addEventListener("focus", dismiss_when_seen);
     window.addEventListener("aster-calendar-changed", handle_local_change);
     window.addEventListener(LOCKDOWN_CHANGED_EVENT, handle_local_change);
     document.addEventListener("visibilitychange", handle_visibility_change);
@@ -394,6 +412,7 @@ export function use_calendar_reminders(): void {
       clear_background_reminders();
       window.clearInterval(interval);
       unsubscribe();
+      window.removeEventListener("focus", dismiss_when_seen);
       window.removeEventListener("aster-calendar-changed", handle_local_change);
       window.removeEventListener(LOCKDOWN_CHANGED_EVENT, handle_local_change);
       document.removeEventListener(
