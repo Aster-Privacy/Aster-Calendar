@@ -34,8 +34,8 @@ export function initial_second_factor_method(
   const has_webauthn = has_second_factor_method(available_methods, "webauthn");
   const has_totp = has_second_factor_method(available_methods, "totp");
 
-  if (has_webauthn && webauthn_usable) return "webauthn";
   if (has_totp) return "totp";
+  if (has_webauthn && webauthn_usable) return "webauthn";
   if (has_webauthn) return "backup";
 
   return "totp";
