@@ -9204,7 +9204,7 @@ export const zh_CN = {
     recovery_failed: "找回未能完成，重新开始通常可以。您的账户没有变化。",
     add_special_characters: "添加特殊字符（!@#$%）",
     recovery_codes_start_with_aster:
-      "恢复代码的格式为 ASTER-XXXX-XXXX-XXXX-XXXX。请检查代码后重新输入。",
+      "恢复代码的格式为 ASTER-XXXX-XXXX-XXXX-XXXX。旧版代码的格式为 ASTER-XXXX-XXXX-XXXX。请检查代码后重新输入。",
     recovery_locked_out:
       "这个账户的恢复尝试次数过多。请在 {{time}} 后重试。您的验证码一个都没有被使用，因此它们都还在。",
     verifying_recovery_code: "验证恢复代码中...",
@@ -9257,7 +9257,7 @@ export const zh_CN = {
     recovery_email_label: "Aster 地址",
     recovery_code_label: "恢复代码",
     recovery_code_hint:
-      "每个代码只能使用一次。代码格式为 ASTER-XXXX-XXXX-XXXX-XXXX。",
+      "每个代码只能使用一次。代码格式为 ASTER-XXXX-XXXX-XXXX-XXXX。旧版代码的格式为 ASTER-XXXX-XXXX-XXXX。",
     change_account: "使用其他地址",
     change_account_desc: "恢复其他 Aster 账户。",
     support_step_title: "联系支持团队",

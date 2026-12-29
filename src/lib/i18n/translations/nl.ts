@@ -10299,7 +10299,7 @@ export const nl = {
       "Herstel is niet voltooid. Opnieuw beginnen lost dit meestal op. Je account is ongewijzigd.",
     add_special_characters: "Voeg speciale tekens toe (!@#$%)",
     recovery_codes_start_with_aster:
-      "Een herstelcode ziet er zo uit: ASTER-XXXX-XXXX-XXXX-XXXX. Controleer de code en voer hem opnieuw in.",
+      "Een herstelcode ziet er zo uit: ASTER-XXXX-XXXX-XXXX-XXXX. Oudere codes zien eruit als ASTER-XXXX-XXXX-XXXX. Controleer de code en voer hem opnieuw in.",
     recovery_locked_out:
       "Deze account heeft te veel herstelpogingen gehad. Je kunt het over {{time}} opnieuw proberen. Geen van je codes is gebruikt, dus je hebt ze nog allemaal.",
     verifying_recovery_code: "Herstelcode verifiëren...",
@@ -10357,7 +10357,7 @@ export const nl = {
     recovery_email_label: "Aster-adres",
     recovery_code_label: "Herstelcode",
     recovery_code_hint:
-      "Elke code werkt één keer. Codes zien er zo uit: ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "Elke code werkt één keer. Codes zien er zo uit: ASTER-XXXX-XXXX-XXXX-XXXX. Oudere codes zien eruit als ASTER-XXXX-XXXX-XXXX.",
     change_account: "Een ander adres gebruiken",
     change_account_desc: "Herstel een ander Aster-account.",
     support_step_title: "Contact opnemen met support",

@@ -9914,7 +9914,7 @@ export const ko = {
       "복구가 완료되지 않았습니다. 처음부터 다시 시도하면 보통 해결됩니다. 계정은 그대로입니다.",
     add_special_characters: "특수 문자를 추가하세요 (!@#$%)",
     recovery_codes_start_with_aster:
-      "복구 코드는 ASTER-XXXX-XXXX-XXXX-XXXX 형식입니다. 코드를 확인하고 다시 입력하세요.",
+      "복구 코드는 ASTER-XXXX-XXXX-XXXX-XXXX 형식입니다. 이전 코드는 ASTER-XXXX-XXXX-XXXX 형식입니다. 코드를 확인하고 다시 입력하세요.",
     recovery_locked_out:
       "이 계정에서 복구 시도가 너무 많았습니다. {{time}} 후에 다시 시도할 수 있습니다. 코드는 하나도 사용되지 않았으므로 모두 그대로 남아 있습니다.",
     verifying_recovery_code: "복구 코드 확인 중...",
@@ -9969,7 +9969,7 @@ export const ko = {
     recovery_email_label: "Aster 주소",
     recovery_code_label: "복구 코드",
     recovery_code_hint:
-      "각 코드는 한 번만 사용할 수 있습니다. 코드 형식은 ASTER-XXXX-XXXX-XXXX-XXXX입니다.",
+      "각 코드는 한 번만 사용할 수 있습니다. 코드 형식은 ASTER-XXXX-XXXX-XXXX-XXXX입니다. 이전 코드는 ASTER-XXXX-XXXX-XXXX 형식입니다.",
     change_account: "다른 주소 사용",
     change_account_desc: "다른 Aster 계정을 복구합니다.",
     support_step_title: "고객 지원에 문의",

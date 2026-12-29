@@ -9807,7 +9807,7 @@ export const hi = {
       "रिकवरी पूरी नहीं हुई। दोबारा शुरू करने से आमतौर पर काम बन जाता है। आपका खाता जस का तस है।",
     add_special_characters: "विशेष वर्ण जोड़ें (!@#$%)",
     recovery_codes_start_with_aster:
-      "रिकवरी कोड ASTER-XXXX-XXXX-XXXX-XXXX जैसा दिखता है। कोड जांचें और उसे फिर से डालें।",
+      "रिकवरी कोड ASTER-XXXX-XXXX-XXXX-XXXX जैसा दिखता है। पुराने कोड ऐसे दिखते हैं: ASTER-XXXX-XXXX-XXXX. कोड जांचें और उसे फिर से डालें।",
     recovery_locked_out:
       "इस खाते पर बहुत सारी रिकवरी कोशिशें हो चुकी हैं। आप {{time}} बाद फिर कोशिश कर सकते हैं। आपका कोई भी कोड इस्तेमाल नहीं हुआ, इसलिए वे सभी आपके पास हैं।",
     verifying_recovery_code: "रिकवरी कोड सत्यापित किया जा रहा है...",
@@ -9863,7 +9863,7 @@ export const hi = {
     recovery_email_label: "Aster पता",
     recovery_code_label: "रिकवरी कोड",
     recovery_code_hint:
-      "हर कोड एक बार काम करता है। कोड ऐसे दिखते हैं: ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "हर कोड एक बार काम करता है। कोड ऐसे दिखते हैं: ASTER-XXXX-XXXX-XXXX-XXXX. पुराने कोड ऐसे दिखते हैं: ASTER-XXXX-XXXX-XXXX.",
     change_account: "दूसरा पता इस्तेमाल करें",
     change_account_desc: "कोई दूसरा Aster खाता पुनर्प्राप्त करें।",
     support_step_title: "सहायता से संपर्क करें",

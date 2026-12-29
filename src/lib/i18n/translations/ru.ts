@@ -10510,7 +10510,7 @@ export const ru = {
       "Восстановление не завершилось. Начать сначала обычно помогает. Учётная запись остаётся без изменений.",
     add_special_characters: "Добавьте специальные символы (!@#$%)",
     recovery_codes_start_with_aster:
-      "Код восстановления выглядит так: ASTER-XXXX-XXXX-XXXX-XXXX. Проверьте код и введите его снова.",
+      "Код восстановления выглядит так: ASTER-XXXX-XXXX-XXXX-XXXX. Старые коды выглядят так: ASTER-XXXX-XXXX-XXXX. Проверьте код и введите его снова.",
     recovery_locked_out:
       "С этим аккаунтом было слишком много попыток восстановления. Вы сможете повторить попытку через {{time}}. Ни один из ваших кодов не был использован, поэтому все они у вас остались.",
     verifying_recovery_code: "Проверка кода восстановления...",
@@ -10569,7 +10569,7 @@ export const ru = {
     recovery_email_label: "Адрес Aster",
     recovery_code_label: "Код восстановления",
     recovery_code_hint:
-      "Каждый код работает один раз. Коды выглядят так: ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "Каждый код работает один раз. Коды выглядят так: ASTER-XXXX-XXXX-XXXX-XXXX. Старые коды выглядят так: ASTER-XXXX-XXXX-XXXX.",
     change_account: "Указать другой адрес",
     change_account_desc: "Восстановите другой аккаунт Aster.",
     support_step_title: "Связаться с поддержкой",

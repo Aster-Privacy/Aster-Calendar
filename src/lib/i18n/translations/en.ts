@@ -10057,7 +10057,7 @@ export const en: Translations = {
       "Recovery did not finish. Starting over usually does it. Your account is unchanged.",
     add_special_characters: "Add special characters (!@#$%)",
     recovery_codes_start_with_aster:
-      "A recovery code looks like ASTER-XXXX-XXXX-XXXX-XXXX. Check the code and enter it again.",
+      "A recovery code looks like ASTER-XXXX-XXXX-XXXX-XXXX. Older codes look like ASTER-XXXX-XXXX-XXXX. Check the code and enter it again.",
     recovery_locked_out:
       "This account has had too many recovery attempts. You can try again in {{time}}. None of your codes were used, so you still have all of them.",
     verifying_recovery_code: "Verifying recovery code...",
@@ -10114,7 +10114,7 @@ export const en: Translations = {
     recovery_email_label: "Aster address",
     recovery_code_label: "Recovery code",
     recovery_code_hint:
-      "Each code works once. Codes look like ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "Each code works once. Codes look like ASTER-XXXX-XXXX-XXXX-XXXX. Older codes look like ASTER-XXXX-XXXX-XXXX.",
     change_account: "Use a different address",
     change_account_desc: "Recover a different Aster account.",
     support_step_title: "Contact support",

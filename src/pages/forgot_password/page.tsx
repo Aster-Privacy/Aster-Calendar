@@ -411,7 +411,7 @@ export default function ForgotPasswordPage() {
               <Input
                 autoComplete="off"
                 className="font-mono tracking-wider"
-                placeholder="ASTER-XXXX-XXXX-XXXX-XXXX"
+                placeholder="ASTER-XXXX-XXXX-…"
                 status={error ? "error" : "default"}
                 type="text"
                 value={recovery_code}

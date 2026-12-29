@@ -10079,7 +10079,7 @@ export const ar = {
       "الاسترداد لم يكتمل. البدء من جديد غالبًا ما يحل الأمر. حسابك لم يتغير.",
     add_special_characters: "أضف أحرفًا خاصة (!@#$%)",
     recovery_codes_start_with_aster:
-      "يبدو رمز الاسترداد هكذا: ASTER-XXXX-XXXX-XXXX-XXXX. تحقق من الرمز وأدخله مجددًا.",
+      "يبدو رمز الاسترداد هكذا: ASTER-XXXX-XXXX-XXXX-XXXX. الرموز الأقدم تبدو هكذا: ASTER-XXXX-XXXX-XXXX. تحقق من الرمز وأدخله مجددًا.",
     recovery_locked_out:
       "جرت محاولات استعادة كثيرة جدًا على هذا الحساب. يمكنك المحاولة مرة أخرى بعد {{time}}. لم يُستخدم أي من رموزك، لذا ما زالت جميعها لديك.",
     verifying_recovery_code: "جارٍ التحقق من رمز الاسترداد...",
@@ -10134,7 +10134,7 @@ export const ar = {
     recovery_email_label: "عنوان Aster",
     recovery_code_label: "رمز الاسترداد",
     recovery_code_hint:
-      "يعمل كل رمز مرة واحدة. تبدو الرموز هكذا: ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "يعمل كل رمز مرة واحدة. تبدو الرموز هكذا: ASTER-XXXX-XXXX-XXXX-XXXX. الرموز الأقدم تبدو هكذا: ASTER-XXXX-XXXX-XXXX.",
     change_account: "استخدام عنوان آخر",
     change_account_desc: "استعد حسابًا آخر في Aster.",
     support_step_title: "التواصل مع الدعم",

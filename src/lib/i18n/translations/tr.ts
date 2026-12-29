@@ -10206,7 +10206,7 @@ export const tr = {
       "Kurtarma tamamlanmadı. Baştan başlamak çoğunlukla bunu çözer. Hesabınız olduğu gibi.",
     add_special_characters: "Özel karakterler ekleyin (!@#$%)",
     recovery_codes_start_with_aster:
-      "Kurtarma kodları ASTER-XXXX-XXXX-XXXX-XXXX biçimindedir. Kodu kontrol edip yeniden girin.",
+      "Kurtarma kodları ASTER-XXXX-XXXX-XXXX-XXXX biçimindedir. Eski kodlar ASTER-XXXX-XXXX-XXXX biçimindedir. Kodu kontrol edip yeniden girin.",
     recovery_locked_out:
       "Bu hesapta çok fazla kurtarma denemesi yapıldı. {{time}} sonra yeniden deneyebilirsiniz. Kodlarınızdan hiçbiri kullanılmadı, bu yüzden hepsi hâlâ sizde.",
     verifying_recovery_code: "Kurtarma kodu doğrulanıyor...",
@@ -10262,7 +10262,7 @@ export const tr = {
     recovery_email_label: "Aster adresi",
     recovery_code_label: "Kurtarma kodu",
     recovery_code_hint:
-      "Her kod bir kez çalışır. Kodlar şöyle görünür: ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "Her kod bir kez çalışır. Kodlar şöyle görünür: ASTER-XXXX-XXXX-XXXX-XXXX. Eski kodlar ASTER-XXXX-XXXX-XXXX biçimindedir.",
     change_account: "Başka bir adres kullan",
     change_account_desc: "Başka bir Aster hesabını kurtarın.",
     support_step_title: "Destek ile iletişime geçin",
