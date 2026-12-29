@@ -910,9 +910,7 @@ export function use_sign_in_page() {
 
         set_available_2fa_methods(methods);
         set_active_2fa_method(
-          methods.includes("webauthn") && is_webauthn_supported()
-            ? "webauthn"
-            : "totp",
+          initial_second_factor_method(methods, is_webauthn_supported()),
         );
         set_totp_required(true);
         set_is_loading(false);

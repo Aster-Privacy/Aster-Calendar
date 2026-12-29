@@ -28,17 +28,17 @@ import {
 } from "./second_factor_methods";
 
 describe("initial_second_factor_method", () => {
-  it("starts on the passkey when it is usable", () => {
-    expect(initial_second_factor_method(["webauthn"], true)).toBe("webauthn");
+  it("asks for the authenticator code first when a key is also enrolled", () => {
     expect(initial_second_factor_method(["totp", "webauthn"], true)).toBe(
-      "webauthn",
+      "totp",
     );
-  });
-
-  it("starts on the authenticator code when the passkey cannot run here", () => {
     expect(initial_second_factor_method(["totp", "webauthn"], false)).toBe(
       "totp",
     );
+  });
+
+  it("starts on the passkey when it is the only factor", () => {
+    expect(initial_second_factor_method(["webauthn"], true)).toBe("webauthn");
   });
 
   it("never lands a passkey-only account on the authenticator screen", () => {
