@@ -25,7 +25,7 @@ import {
   create_event,
   create_events_batch,
   delete_events_batch,
-  list_events,
+  list_event_masters,
 } from "@/services/api/calendar";
 import { BIRTHDAY_CALENDAR_ID } from "@/services/calendar/birthdays";
 import {
@@ -93,7 +93,6 @@ export async function import_ics_text(
 export const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
 export const MAX_IMPORT_FILES = 20;
 const MAX_IMPORT_TOTAL_EVENTS = 5000;
-const PREVIEW_SPAN_PADDING_MS = 24 * 60 * 60 * 1000;
 
 export function is_ics_file(file: File): boolean {
   const name = file.name.toLowerCase();
@@ -381,15 +380,11 @@ export async function read_import_preview(
     parsed.push(...parse_ics_events(await file.text()).slice(0, remaining));
   }
 
-  const span = import_span(parsed);
   let existing = new Set<string>();
 
-  if (span) {
+  if (parsed.some((entry) => import_entry_key(entry) !== null)) {
     try {
-      const result = await list_events(
-        new Date(span.start.getTime() - PREVIEW_SPAN_PADDING_MS),
-        new Date(span.end.getTime() + PREVIEW_SPAN_PADDING_MS),
-      );
+      const result = await list_event_masters();
 
       existing = existing_import_keys(result.data);
     } catch {

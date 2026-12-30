@@ -617,29 +617,41 @@ export async function list_events(
 export async function list_event_masters(
   range_start: Date,
   range_end: Date,
+): Promise<{ data: DecryptedCalendarEvent[] }>;
+export async function list_event_masters(): Promise<{
+  data: DecryptedCalendarEvent[];
+}>;
+export async function list_event_masters(
+  range_start?: Date,
+  range_end?: Date,
 ): Promise<{ data: DecryptedCalendarEvent[] }> {
   require_vault();
   await calendar_mutation_queue.ensure_loaded();
 
+  const active = calendar_sync_engine
+    .get_events()
+    .filter((event) => !event.trashed_at && !is_undated_task(event));
+
+  if (!range_start || !range_end) {
+    return { data: active };
+  }
+
   const start_ms = range_start.getTime();
   const end_ms = range_end.getTime();
 
-  const events = calendar_sync_engine
-    .get_events()
-    .filter((event) => !event.trashed_at && !is_undated_task(event))
-    .filter((event) => {
-      const event_start = new Date(event.starts_at).getTime();
-      const event_end = new Date(event.ends_at).getTime();
+  const events = active.filter((event) => {
+    const event_start = new Date(event.starts_at).getTime();
+    const event_end = new Date(event.ends_at).getTime();
 
-      if (event_end >= start_ms && event_start <= end_ms) {
-        return true;
-      }
+    if (event_end >= start_ms && event_start <= end_ms) {
+      return true;
+    }
 
-      return (
-        event.recurrence !== null &&
-        occurrence_starts(event, range_start, range_end).length > 0
-      );
-    });
+    return (
+      event.recurrence !== null &&
+      occurrence_starts(event, range_start, range_end).length > 0
+    );
+  });
 
   return { data: events };
 }
