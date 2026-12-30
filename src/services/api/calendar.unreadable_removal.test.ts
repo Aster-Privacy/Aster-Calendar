@@ -94,6 +94,7 @@ vi.mock("@/services/calendar/sync_engine", () => ({
 
 vi.mock("@/services/calendar/mutation_queue", () => ({
   calendar_mutation_queue: {
+    ensure_loaded: async () => undefined,
     submit: async (op: Record<string, unknown>) => {
       state.submitted.push(op);
 

@@ -310,7 +310,7 @@ async function ensure_seeded(vault: EncryptedVault): Promise<boolean> {
 export async function list_calendars(): Promise<{ data: DecryptedCalendar[] }> {
   const vault = require_vault();
 
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
 
   try {
     if (await ensure_seeded(vault)) {
@@ -448,7 +448,7 @@ export async function remove_unreadable_calendars(
   outcome: RemoveUnreadableOutcome;
   removed: number;
 }> {
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
   await calendar_sync_engine.pull_delta();
 
   const before = calendar_sync_engine.unreadable_calendar_rows().length;
@@ -514,7 +514,7 @@ export async function remove_unreadable_events(
   outcome: RemoveUnreadableOutcome;
   removed: number;
 }> {
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
   await calendar_sync_engine.pull_delta();
 
   const before = calendar_sync_engine.unreadable_event_rows().length;
@@ -591,7 +591,7 @@ export async function list_events(
   range_end: Date,
 ): Promise<{ data: DecryptedCalendarEvent[] }> {
   require_vault();
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
 
   const start_ms = range_start.getTime();
   const end_ms = range_end.getTime();
@@ -619,7 +619,7 @@ export async function list_event_masters(
   range_end: Date,
 ): Promise<{ data: DecryptedCalendarEvent[] }> {
   require_vault();
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
 
   const start_ms = range_start.getTime();
   const end_ms = range_end.getTime();
@@ -646,7 +646,7 @@ export async function list_event_masters(
 
 export async function list_trashed_events(): Promise<DecryptedCalendarEvent[]> {
   require_vault();
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
 
   return calendar_sync_engine
     .get_events()
@@ -681,7 +681,7 @@ export async function get_event_master(
   master_id: string,
 ): Promise<DecryptedCalendarEvent | null> {
   require_vault();
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
 
   const cached = calendar_sync_engine.get_event(master_id);
 
@@ -1416,7 +1416,7 @@ export async function list_calendar_event_ids(
   calendar_id: string,
 ): Promise<string[]> {
   require_vault();
-  await calendar_sync_engine.ensure_loaded();
+  await calendar_mutation_queue.ensure_loaded();
   await calendar_sync_engine.pull_delta().catch(() => false);
 
   const readable_ids = calendar_sync_engine
