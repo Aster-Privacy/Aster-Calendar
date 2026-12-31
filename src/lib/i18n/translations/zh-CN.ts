@@ -10278,6 +10278,7 @@ export const zh_CN = {
     up_next_tomorrow: "明天",
     up_next_empty: "未来 7 天内没有活动",
     panel_beta: "测试版",
+    change_not_saved: "此更改未保存。",
     panel_open_calendar: "打开日历",
     panel_open_in_calendar: "在日历中打开",
     panel_signed_out: "要在此处查看日程，请登录 Aster Calendar。",

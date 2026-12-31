@@ -11233,6 +11233,7 @@ export const en: Translations = {
     up_next_tomorrow: "Tomorrow",
     up_next_empty: "No events in the next 7 days",
     panel_beta: "Beta",
+    change_not_saved: "This change wasn't saved.",
     panel_open_calendar: "Open Calendar",
     panel_open_in_calendar: "Open in Calendar",
     panel_signed_out: "To see your schedule here, sign in to Aster Calendar.",

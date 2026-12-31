@@ -11077,6 +11077,7 @@ export const ko = {
     up_next_tomorrow: "내일",
     up_next_empty: "앞으로 7일 동안 일정이 없습니다",
     panel_beta: "베타",
+    change_not_saved: "이 변경사항이 저장되지 않았습니다.",
     panel_open_calendar: "캘린더 열기",
     panel_open_in_calendar: "캘린더에서 열기",
     panel_signed_out: "여기에서 일정을 보려면 Aster Calendar에 로그인하세요.",

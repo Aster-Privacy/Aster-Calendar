@@ -11728,6 +11728,7 @@ export const ru = {
     up_next_tomorrow: "Завтра",
     up_next_empty: "Нет событий в ближайшие 7 дней",
     panel_beta: "Бета",
+    change_not_saved: "Это изменение не сохранено.",
     panel_open_calendar: "Открыть Календарь",
     panel_open_in_calendar: "Открыть в Календаре",
     panel_signed_out:
