@@ -150,7 +150,7 @@ describe("recovery_key_escrow", () => {
 
   it("refuses an entry sealed to the published key without the seed", async () => {
     const keys = fresh_keys();
-    const forged_with_guess = await seal_account_key_to_escrow(
+    const other_current_entry = await seal_account_key_to_escrow(
       account_key(9),
       {
         public_key: keys.public_key,
@@ -159,7 +159,7 @@ describe("recovery_key_escrow", () => {
       USER_ID,
       5,
     );
-    const forged_legacy_style = await seal_legacy_escrow_entry(
+    const other_legacy_entry = await seal_legacy_escrow_entry(
       account_key(9),
       keys.public_key,
       USER_ID,
@@ -167,10 +167,10 @@ describe("recovery_key_escrow", () => {
     );
 
     expect(
-      await open_account_key_from_escrow(forged_with_guess, keys, USER_ID, 5),
+      await open_account_key_from_escrow(other_current_entry, keys, USER_ID, 5),
     ).toBeNull();
     expect(
-      await open_account_key_from_escrow(forged_legacy_style, keys, USER_ID, 5),
+      await open_account_key_from_escrow(other_legacy_entry, keys, USER_ID, 5),
     ).toBeNull();
   });
 
