@@ -1277,7 +1277,11 @@ export class CalendarMutationQueue {
     target_id: string,
     row: Record<string, unknown> | undefined,
   ): Promise<boolean> {
-    if (!row || row.deleted === true || typeof row.encrypted_blob !== "string") {
+    if (
+      !row ||
+      row.deleted === true ||
+      typeof row.encrypted_blob !== "string"
+    ) {
       return false;
     }
 
