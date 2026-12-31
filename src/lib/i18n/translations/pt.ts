@@ -11637,6 +11637,7 @@ export const pt = {
     up_next_tomorrow: "Amanhã",
     up_next_empty: "Nenhum evento nos próximos 7 dias",
     panel_beta: "Beta",
+    change_not_saved: "Esta alteração não foi guardada.",
     panel_open_calendar: "Abrir Calendário",
     panel_open_in_calendar: "Abrir no Calendário",
     panel_signed_out:

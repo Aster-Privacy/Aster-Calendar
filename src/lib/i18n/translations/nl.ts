@@ -11508,6 +11508,7 @@ export const nl = {
     up_next_tomorrow: "Morgen",
     up_next_empty: "Geen afspraken in de komende 7 dagen",
     panel_beta: "Bèta",
+    change_not_saved: "Deze wijziging is niet opgeslagen.",
     panel_open_calendar: "Agenda openen",
     panel_open_in_calendar: "Openen in Agenda",
     panel_signed_out: "Log in bij Aster Calendar om je planning hier te zien.",

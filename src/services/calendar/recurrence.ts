@@ -983,6 +983,23 @@ export function expand_event(
   );
 }
 
+export function find_occurrence(
+  event: DecryptedCalendarEvent,
+  starts_at: string = event.starts_at,
+): DecryptedCalendarEvent | null {
+  const start = new Date(starts_at);
+
+  if (Number.isNaN(start.getTime())) {
+    return null;
+  }
+
+  return (
+    expand_event(event, start, start).find(
+      (entry) => new Date(entry.starts_at).getTime() === start.getTime(),
+    ) ?? null
+  );
+}
+
 export interface ExpandEventsOptions {
   candidate_budget?: number;
 }

@@ -170,7 +170,7 @@ import {
   list_bookings,
 } from "@/services/calendar/appointments";
 import { calendar_booking_available } from "@/lib/app_kind";
-import { expand_events } from "@/services/calendar/recurrence";
+import { expand_events, find_occurrence } from "@/services/calendar/recurrence";
 import {
   calendar_now,
   from_view_date,
@@ -250,6 +250,15 @@ function is_readonly_event(event: DecryptedCalendarEvent): boolean {
 
 function has_recurrence(event: DecryptedCalendarEvent): boolean {
   return event.recurrence !== null || event.recurrence_master_id !== null;
+}
+
+function saved_occurrence(
+  saved: DecryptedCalendarEvent,
+  occurrence_start?: string | null,
+): DecryptedCalendarEvent | null {
+  const occurrence = find_occurrence(saved, occurrence_start ?? undefined);
+
+  return occurrence && shift_event_to_view(occurrence);
 }
 
 function is_declined_by(
@@ -579,13 +588,16 @@ export function use_calendar_state() {
       saved: DecryptedCalendarEvent,
       patch?: Partial<DecryptedCalendarEvent>,
     ) => {
+      const replacement =
+        saved_occurrence(unshift_event_from_view(saved)) ?? saved;
+
       set_events((current) => {
         let matched = false;
         const next = current.map((item) => {
           if (item.id === saved.id) {
             matched = true;
 
-            return saved;
+            return replacement;
           }
 
           if (patch && item.recurrence_master_id === saved.id) {
@@ -2282,7 +2294,7 @@ export function use_calendar_state() {
         }
 
         apply_saved_event(updated);
-        set_selected_event(updated);
+        set_selected_event(saved_occurrence(updated, event.occurrence_start));
         reload();
 
         const organizer = event_organizer_email(updated);
@@ -2677,10 +2689,8 @@ export function use_calendar_state() {
 
         saved = result.data;
 
-        const updated = shift_event_to_view(saved);
-
-        apply_saved_event(updated);
-        set_selected_event(updated);
+        apply_saved_event(shift_event_to_view(saved));
+        set_selected_event(saved_occurrence(saved));
       } else {
         const result = await create_event(
           stamp_draft_zone(unshift_draft_from_view(draft)),
@@ -2745,7 +2755,7 @@ export function use_calendar_state() {
       const created = shift_event_to_view(result.data);
 
       apply_saved_event(created);
-      set_selected_event(created);
+      set_selected_event(saved_occurrence(result.data));
       reload();
 
       return created;
@@ -2819,9 +2829,11 @@ export function use_calendar_state() {
         throw new Error("event_update_failed");
       }
 
-      const updated = shift_event_to_view(result.data);
+      const saved = shift_event_to_view(result.data);
+      const updated =
+        saved_occurrence(result.data, event.occurrence_start) ?? saved;
 
-      apply_saved_event(updated, { color: updated.color });
+      apply_saved_event(saved, { color: saved.color });
       set_selected_event((current) =>
         current && current.id === event.id ? updated : current,
       );
@@ -2882,9 +2894,11 @@ export function use_calendar_state() {
         throw new Error("event_update_failed");
       }
 
-      const updated = shift_event_to_view(result.data);
+      const saved = shift_event_to_view(result.data);
+      const updated =
+        saved_occurrence(result.data, event.occurrence_start) ?? saved;
 
-      apply_saved_event(updated, { calendar_id: updated.calendar_id });
+      apply_saved_event(saved, { calendar_id: saved.calendar_id });
       set_selected_event((current) =>
         current && current.id === event.id ? updated : current,
       );
@@ -2923,7 +2937,12 @@ export function use_calendar_state() {
                 )
               ).data,
             )
-          : (await delete_event_occurrence(event_to_delete, scope)).success;
+          : (
+              await delete_event_occurrence(
+                unshift_event_from_view(event_to_delete),
+                scope,
+              )
+            ).success;
       } finally {
         if (!succeeded) {
           reload();

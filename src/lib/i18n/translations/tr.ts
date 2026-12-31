@@ -11384,6 +11384,7 @@ export const tr = {
     up_next_tomorrow: "Yarın",
     up_next_empty: "Önümüzdeki 7 gün içinde etkinlik yok",
     panel_beta: "Beta",
+    change_not_saved: "Bu değişiklik kaydedilmedi.",
     panel_open_calendar: "Takvimi aç",
     panel_open_in_calendar: "Takvimde aç",
     panel_signed_out:

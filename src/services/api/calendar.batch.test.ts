@@ -91,8 +91,14 @@ const {
   update_event_occurrence,
 } = await import("./calendar");
 const { calendar_sync_engine } = await import("@/services/calendar/sync_engine");
-const { MemorySyncStore, set_sync_store_adapter } =
-  await import("@/services/calendar/sync_store");
+const { calendar_mutation_queue } =
+  await import("@/services/calendar/mutation_queue");
+const { reset_revisions } = await import("@/services/calendar/revision_ledger");
+const {
+  MemorySyncStore,
+  clear_calendar_sync_cache,
+  set_sync_store_adapter,
+} = await import("@/services/calendar/sync_store");
 
 const SERVER_TIME = new Date().toISOString();
 const MASTER_START = "2026-10-05T09:00:00.000Z";
@@ -741,6 +747,94 @@ describe("delete_event_occurrence", () => {
     expect(post).toHaveBeenCalledTimes(1);
     expect(post.mock.calls[0][0]).toBe("/calendar/v1/events/batch");
     expect(del).not.toHaveBeenCalled();
+  });
+
+  async function serve(master: DecryptedCalendarEvent) {
+    calendar_mutation_queue.reset();
+    calendar_sync_engine.reset();
+    reset_revisions();
+    await clear_calendar_sync_cache();
+    get.mockResolvedValue({
+      data: {
+        events: [master_row(master)],
+        total: 1,
+        server_time: SERVER_TIME,
+      },
+    });
+    post.mockResolvedValue({
+      data: { results: [{ event_id: "master-1", updated_at: MASTER_START }] },
+    });
+    put.mockResolvedValue({
+      data: { id: "master-1", success: true, updated_at: MASTER_START },
+    });
+    del.mockResolvedValue({ data: { success: true } });
+  }
+
+  it("single on a series master records an exception", async () => {
+    const master = build_master();
+
+    await serve(master);
+
+    const result = await delete_event_occurrence(master, "single");
+    const [operation] = post.mock.calls[0][1].operations;
+
+    expect(result.success).toBe(true);
+    expect(del).not.toHaveBeenCalled();
+    expect(operation).toMatchObject({ op: "update", event_id: "master-1" });
+    expect(JSON.parse(operation.encrypted_blob).recurrence_exceptions).toEqual([
+      ...master.recurrence_exceptions,
+      MASTER_START,
+    ]);
+  });
+
+  it("following on a series master moves the series to the trash", async () => {
+    const master = build_master();
+
+    await serve(master);
+
+    const result = await delete_event_occurrence(master, "following");
+
+    expect(result.success).toBe(true);
+    expect(del).not.toHaveBeenCalled();
+    expect(post).not.toHaveBeenCalled();
+    expect(
+      JSON.parse(put.mock.calls[0][1].encrypted_blob).trashed_at,
+    ).toBeTruthy();
+  });
+
+  it.each([
+    ["an unreadable start", { starts_at: "not-a-date" }],
+    ["a start outside the series", { starts_at: "2026-10-05T09:30:00.000Z" }],
+    ["an already removed start", { starts_at: "2026-10-06T09:00:00.000Z" }],
+  ])("writes nothing for a series master with %s", async (_label, change) => {
+    const master = build_master();
+
+    await serve(master);
+
+    for (const scope of ["single", "following"] as const) {
+      const result = await delete_event_occurrence(
+        { ...master, ...change },
+        scope,
+      );
+
+      expect(result.success).toBe(false);
+    }
+
+    expect(del).not.toHaveBeenCalled();
+    expect(post).not.toHaveBeenCalled();
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["all events of a series", build_master(), "series"],
+    ["a one-off event", build_master({ recurrence: null }), "single"],
+  ] as const)("still deletes %s", async (_label, master, scope) => {
+    await serve(master);
+
+    const result = await delete_event_occurrence(master, scope);
+
+    expect(result.success).toBe(true);
+    expect(del).toHaveBeenCalledTimes(1);
   });
 });
 

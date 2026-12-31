@@ -10953,6 +10953,7 @@ export const hi = {
     up_next_tomorrow: "कल",
     up_next_empty: "अगले 7 दिनों में कोई इवेंट नहीं",
     panel_beta: "बीटा",
+    change_not_saved: "यह बदलाव सहेजा नहीं गया।",
     panel_open_calendar: "कैलेंडर खोलें",
     panel_open_in_calendar: "कैलेंडर में खोलें",
     panel_signed_out: "अपना शेड्यूल यहाँ देखने के लिए Aster Calendar में साइन इन करें।",

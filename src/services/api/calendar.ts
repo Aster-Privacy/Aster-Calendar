@@ -56,6 +56,7 @@ import {
 } from "@/services/calendar/mutation_queue";
 import {
   expand_events,
+  find_occurrence,
   normalize_recurrence,
   occurrence_starts,
 } from "@/services/calendar/recurrence";
@@ -1342,28 +1343,36 @@ export async function delete_event_occurrence(
   occurrence: DecryptedCalendarEvent,
   scope: RecurrenceEditScope,
 ): Promise<{ success: boolean }> {
-  const master_id = occurrence.recurrence_master_id;
-  const occurrence_start = occurrence.occurrence_start;
+  const master_id = occurrence.recurrence_master_id ?? occurrence.id;
+  const is_single_event =
+    !occurrence.recurrence_master_id && !occurrence.recurrence;
 
-  if (!master_id || !occurrence_start) {
-    return delete_event(occurrence.id);
-  }
-
-  if (scope === "series") {
+  if (scope === "series" || is_single_event) {
     return delete_event(master_id);
   }
 
   const vault = require_vault();
   const master = await get_event_master(master_id);
 
-  if (!master) {
+  const occurrence_start =
+    occurrence.occurrence_start ??
+    (master && find_occurrence(master, occurrence.starts_at)?.occurrence_start);
+
+  if (!master || !occurrence_start) {
     return { success: false };
   }
 
-  const results = await run_plan(
-    plan_occurrence_delete(master, occurrence, scope),
-    vault,
+  const operations = plan_occurrence_delete(
+    master,
+    { ...occurrence, occurrence_start },
+    scope,
   );
+
+  if (operations.some((operation) => operation.op === "delete")) {
+    return { success: Boolean((await trash_event(master.id)).data) };
+  }
+
+  const results = await run_plan(operations, vault);
 
   return { success: results !== null };
 }
