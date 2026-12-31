@@ -94,8 +94,11 @@ const { calendar_sync_engine } = await import("@/services/calendar/sync_engine")
 const { calendar_mutation_queue } =
   await import("@/services/calendar/mutation_queue");
 const { reset_revisions } = await import("@/services/calendar/revision_ledger");
-const { clear_calendar_sync_cache } =
-  await import("@/services/calendar/sync_store");
+const {
+  MemorySyncStore,
+  clear_calendar_sync_cache,
+  set_sync_store_adapter,
+} = await import("@/services/calendar/sync_store");
 
 const SERVER_TIME = new Date().toISOString();
 const MASTER_START = "2026-10-05T09:00:00.000Z";
@@ -503,6 +506,66 @@ describe("list_event_masters", () => {
       starts_at: MASTER_START,
       recurrence: { count: 10 },
     });
+  });
+
+  it("returns all active masters and detached overrides when called without a range", async () => {
+    set_sync_store_adapter(new MemorySyncStore());
+    calendar_sync_engine.reset();
+
+    try {
+      const master = build_master({
+        id: "master-exdate",
+        recurrence_exceptions: [MASTER_START],
+      });
+      const detached = build_master({
+        id: "detached-far",
+        recurrence: null,
+        recurrence_exceptions: [],
+        recurrence_id: "2026-10-08T09:00:00.000Z",
+        starts_at: "2027-06-01T14:00:00.000Z",
+        ends_at: "2027-06-01T15:00:00.000Z",
+      });
+      const trashed = build_master({
+        id: "trashed-1",
+        trashed_at: SERVER_TIME,
+      });
+      const undated_task = build_master({
+        id: "undated-task-1",
+        event_kind: "task",
+        recurrence: null,
+        task_meta: {
+          key: "task-1",
+          list_id: "list-1",
+          parent_id: null,
+          position: 0,
+          starred: false,
+          has_date: false,
+          completed_at: null,
+          source_ref: null,
+        },
+      });
+
+      get.mockResolvedValue({
+        data: {
+          events: [
+            master_row(master),
+            master_row(detached),
+            master_row(trashed),
+            master_row(undated_task),
+          ],
+          total: 4,
+          server_time: SERVER_TIME,
+        },
+      });
+
+      const result = await list_event_masters();
+      const ids = result.data.map((event) => event.id).sort();
+
+      expect(ids).toEqual(["detached-far", "master-exdate"]);
+    } finally {
+      calendar_sync_engine.reset();
+      set_sync_store_adapter(null);
+    }
   });
 });
 
