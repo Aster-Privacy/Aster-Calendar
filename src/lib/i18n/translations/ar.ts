@@ -11239,6 +11239,7 @@ export const ar = {
     up_next_tomorrow: "غدًا",
     up_next_empty: "لا توجد أحداث خلال الأيام السبعة القادمة",
     panel_beta: "تجريبي",
+    change_not_saved: "لم يُحفظ هذا التغيير.",
     panel_open_calendar: "فتح التقويم",
     panel_open_in_calendar: "فتح في التقويم",
     panel_signed_out: "لعرض جدولك هنا، سجّل الدخول إلى Aster Calendar.",

@@ -11299,6 +11299,7 @@ export const ja = {
     up_next_tomorrow: "明日",
     up_next_empty: "今後 7 日間に予定はありません",
     panel_beta: "ベータ",
+    change_not_saved: "この変更は保存されませんでした。",
     panel_open_calendar: "カレンダーを開く",
     panel_open_in_calendar: "カレンダーで開く",
     panel_signed_out:

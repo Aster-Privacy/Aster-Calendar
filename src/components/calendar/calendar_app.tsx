@@ -40,6 +40,7 @@ import { CalendarConflictDialog } from "@/components/calendar/calendar_conflict_
 import { CalendarDecryptBanner } from "@/components/calendar/calendar_decrypt_banner";
 import { CalendarNotificationPermissionBanner } from "@/components/calendar/calendar_notification_permission_banner";
 import { use_calendar_sync_status } from "@/components/calendar/use_calendar_sync_status";
+import { UnsentCalendarChanges } from "@/components/calendar/unsent_calendar_changes";
 import { TopBar } from "@/components/layout/top_bar";
 import { CalendarQuickSettingsRows } from "@/components/calendar/calendar_quick_settings_rows";
 import { QuickSettingsPanel } from "@/components/settings/quick_settings_panel";
@@ -389,6 +390,7 @@ export function CalendarApp({ on_open_settings }: CalendarAppProps) {
             />
 
             <div className="flex-1 px-1 pb-1 md:px-2 md:pb-2 min-h-0 min-w-0 flex flex-col overflow-hidden">
+              <UnsentCalendarChanges />
               <div className="flex-1 flex min-h-0 min-w-0 overflow-hidden relative">
                 <div
                   className="flex-1 min-w-0 rounded-[var(--aster-island-radius)] overflow-hidden"

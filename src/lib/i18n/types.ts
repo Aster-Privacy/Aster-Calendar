@@ -281,6 +281,7 @@ export interface CalendarTranslations {
   up_next_tomorrow: string;
   up_next_empty: string;
   panel_beta: string;
+  change_not_saved: string;
   panel_open_calendar: string;
   panel_open_in_calendar: string;
   panel_signed_out: string;
