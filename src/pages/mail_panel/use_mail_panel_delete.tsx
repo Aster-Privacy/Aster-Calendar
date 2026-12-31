@@ -137,7 +137,7 @@ export function use_mail_panel_delete({
               (await trash_event(deleted.recurrence_master_id ?? deleted.id))
                 .data,
             )
-          : (await delete_event_occurrence(deleted, scope)).success;
+          : (await delete_event_occurrence(canceled, scope)).success;
       } catch {
         succeeded = false;
       } finally {
