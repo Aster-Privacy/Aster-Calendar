@@ -170,6 +170,7 @@ export interface EncryptedVault {
   retired_storage_kek_ids?: string[];
   data_kek?: string;
   escrow_seed?: string;
+  escrow_format?: number;
   vault_format?: number;
   kdf_version?: number;
   mk_created_at?: string;

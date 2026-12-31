@@ -103,6 +103,12 @@ export async function carry_vault_through_reset(
 
   if (old_vault.escrow_seed && !fresh_vault.escrow_seed) {
     carried.escrow_seed = old_vault.escrow_seed;
+
+    if (old_vault.escrow_format === undefined) {
+      delete carried.escrow_format;
+    } else {
+      carried.escrow_format = old_vault.escrow_format;
+    }
   }
 
   return carried;
