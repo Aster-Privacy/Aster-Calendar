@@ -61,10 +61,14 @@ import {
   reseal_recovery_vault,
 } from "@/services/crypto/recovery_vault_reseal";
 import {
+  ESCROW_FORMAT,
   encode_escrow_seed,
   generate_escrow_seed,
 } from "@/services/crypto/recovery_key_escrow";
-import { rescue_account_key_from_escrow } from "@/services/crypto/recovery_escrow_rescue";
+import {
+  ESCROW_RESCUE_DEFERRED,
+  rescue_account_key_from_escrow,
+} from "@/services/crypto/recovery_escrow_rescue";
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
 import {
   is_master_key_vault,
@@ -455,7 +459,10 @@ export function use_recovery_flow() {
     const vault_uses_master_key = is_master_key_vault(source_vault);
     const old_data_kek = source_vault.data_kek ?? null;
     const old_identity_key = source_vault.identity_key;
-    const old_escrow_seed = source_vault.escrow_seed;
+    const old_escrow = {
+      escrow_seed: source_vault.escrow_seed,
+      escrow_format: source_vault.escrow_format,
+    };
     const old_vault: EncryptedVault = { ...source_vault };
 
     set_processing_status(t("auth.recovering_account_data"));
@@ -475,10 +482,22 @@ export function use_recovery_flow() {
       hash_v2: password_hash_v2,
     } = await derive_password_hash(password, salt);
 
-    const fresh_escrow_seed = generate_escrow_seed();
+    const rescue = await rescue_account_key_from_escrow(
+      recovery_token,
+      old_escrow,
+      vault.identity_key,
+      password,
+    );
+    const rescued_account_key =
+      rescue === ESCROW_RESCUE_DEFERRED ? null : rescue;
 
-    vault.escrow_seed = encode_escrow_seed(fresh_escrow_seed);
-    zero_uint8_array(fresh_escrow_seed);
+    if (rescue !== ESCROW_RESCUE_DEFERRED) {
+      const fresh_escrow_seed = generate_escrow_seed();
+
+      vault.escrow_seed = encode_escrow_seed(fresh_escrow_seed);
+      vault.escrow_format = ESCROW_FORMAT;
+      zero_uint8_array(fresh_escrow_seed);
+    }
 
     set_processing_status(t("auth.creating_new_recovery_codes"));
     const new_codes = generate_recovery_codes(RECOVERY_CODE_SET_SIZE);
@@ -507,13 +526,6 @@ export function use_recovery_flow() {
     );
 
     clear_recovery_key(new_recovery_key);
-
-    const rescued_account_key = await rescue_account_key_from_escrow(
-      recovery_token,
-      old_escrow_seed,
-      vault.identity_key,
-      password,
-    );
 
     let new_recovery_email: RecoveryEmailReencryption | undefined;
 
@@ -552,6 +564,7 @@ export function use_recovery_flow() {
           password_hash_v2,
           kdf_field.vault_kdf_iterations,
           vault.vault_generation,
+          rescued_account_key?.history,
         ),
     );
 

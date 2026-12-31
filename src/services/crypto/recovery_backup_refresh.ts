@@ -114,9 +114,16 @@ export async function refresh_recovery_backup(
       previous = base.recovery_backup_generation ?? 0;
 
       const binding = next ? { user_id: owner, generation: next } : null;
-      const updated = binding
-        ? { ...base, recovery_backup_generation: next, recovery_backup_v2: true }
+      const carried = vault.escrow_format
+        ? { ...base, escrow_format: vault.escrow_format }
         : base;
+      const updated = binding
+        ? {
+            ...carried,
+            recovery_backup_generation: next,
+            recovery_backup_v2: true,
+          }
+        : carried;
       const recovery_key = generate_recovery_key();
 
       try {
