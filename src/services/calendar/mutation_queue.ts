@@ -178,7 +178,7 @@ interface StoredEntry {
   op: QueuedOperation;
   maybe_sent: boolean;
   queued_offline: boolean;
-  rejected_title?: string;
+  rejected?: boolean;
 }
 
 export interface RejectedChange {
@@ -743,6 +743,7 @@ export class CalendarMutationQueue {
     this.next_seq += 1;
     this.entries.push(entry);
     await this.persist(entry);
+    if (!this.owns(entry)) return;
     await this.apply_optimistic(entry.op);
     this.emit({ type: "rejected_changed" });
     this.emit({ type: "pending_changed", count: this.entries.length });
@@ -816,8 +817,11 @@ export class CalendarMutationQueue {
         queued_offline: stored.queued_offline === true,
       };
 
-      if (typeof stored.rejected_title === "string") {
-        this.rejected.push({ entry, title: stored.rejected_title });
+      if (stored.rejected === true) {
+        const title = await this.read_title(entry);
+
+        if (this.account_id !== account_id) return;
+        this.rejected.push({ entry, title });
       } else {
         this.entries.push(entry);
       }
@@ -1145,10 +1149,7 @@ export class CalendarMutationQueue {
     );
   }
 
-  private async persist(
-    entry: QueueEntry,
-    rejected_title?: string,
-  ): Promise<void> {
+  private async persist(entry: QueueEntry, rejected?: boolean): Promise<void> {
     const record: QueueRecord = {
       id: entry.id,
       seq: entry.seq,
@@ -1156,7 +1157,7 @@ export class CalendarMutationQueue {
         op: entry.op,
         maybe_sent: entry.maybe_sent,
         queued_offline: entry.queued_offline,
-        rejected_title,
+        rejected,
       } satisfies StoredEntry,
     };
 
@@ -1172,9 +1173,16 @@ export class CalendarMutationQueue {
   }
 
   private async set_aside(entry: QueueEntry, title: string): Promise<void> {
+    if (!this.owns(entry)) return;
+    await this.persist(entry, true);
+    if (!this.owns(entry)) {
+      await remove_queue_record(entry.account_id, entry.id);
+
+      return;
+    }
+
     const index = this.entries.indexOf(entry);
 
-    await this.persist(entry, title);
     if (index !== -1) this.entries.splice(index, 1);
     this.rejected.push({ entry, title });
     this.emit({ type: "rejected_changed" });
@@ -2049,6 +2057,65 @@ export class CalendarMutationQueue {
       if (remap_op(entry.op, temp_id, real_id, version)) {
         void this.persist(entry);
       }
+    }
+    for (const { entry } of this.rejected) {
+      if (remap_op(entry.op, temp_id, real_id, version)) {
+        void this.persist(entry, true);
+      }
+    }
+  }
+
+  private async read_title(entry: QueueEntry): Promise<string> {
+    const op = entry.op;
+    const content =
+      op.kind === "event_batch"
+        ? op.operations.find((item) => item.op !== "delete")
+        : op;
+
+    if (!content || !("encrypted_blob" in content)) return "";
+
+    const id =
+      "temp_id" in content
+        ? content.temp_id
+        : "event_id" in content
+          ? content.event_id
+          : content.calendar_id;
+    const sealed = {
+      id,
+      encrypted_blob: content.encrypted_blob,
+      blob_nonce: content.blob_nonce,
+      version: 0,
+      created_at: now_iso(),
+      updated_at: now_iso(),
+    };
+
+    try {
+      if (conflict_target(op) === "calendar") {
+        const calendar = await calendar_sync_engine.read_server_calendar(
+          {
+            ...sealed,
+            is_visible: true,
+            is_default: false,
+          } as unknown as ServerCalendarRowLike,
+          true,
+        );
+
+        return calendar?.name ?? "";
+      }
+
+      const event = await calendar_sync_engine.read_server_event(
+        {
+          ...sealed,
+          calendar_id: "calendar_id" in content ? content.calendar_id : "",
+        } as unknown as ServerEventRowLike,
+        true,
+      );
+
+      return event?.title ?? "";
+    } catch (error) {
+      if (import.meta.env.DEV) console.error(error);
+
+      return "";
     }
   }
 
