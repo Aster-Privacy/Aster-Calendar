@@ -10450,7 +10450,7 @@ export const de = {
       "Die Wiederherstellung wurde nicht abgeschlossen. Ein Neustart klärt das meist. Ihr Konto bleibt unverändert.",
     add_special_characters: "Fügen Sie Sonderzeichen hinzu (!@#$%)",
     recovery_codes_start_with_aster:
-      "Ein Wiederherstellungscode sieht so aus: ASTER-XXXX-XXXX-XXXX-XXXX. Prüfen Sie den Code und geben Sie ihn erneut ein.",
+      "Ein Wiederherstellungscode sieht so aus: ASTER-XXXX-XXXX-XXXX-XXXX. Ältere Codes sehen so aus: ASTER-XXXX-XXXX-XXXX. Prüfen Sie den Code und geben Sie ihn erneut ein.",
     recovery_locked_out:
       "Für dieses Konto gab es zu viele Wiederherstellungsversuche. Sie können es in {{time}} erneut versuchen. Keiner Ihrer Codes wurde verwendet, Sie haben also weiterhin alle.",
     verifying_recovery_code: "Wiederherstellungscode wird überprüft...",
@@ -10544,7 +10544,7 @@ export const de = {
     recovery_email_label: "Aster-Adresse",
     recovery_code_label: "Wiederherstellungscode",
     recovery_code_hint:
-      "Jeder Code funktioniert einmal. Codes sehen so aus: ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "Jeder Code funktioniert einmal. Codes sehen so aus: ASTER-XXXX-XXXX-XXXX-XXXX. Ältere Codes sehen so aus: ASTER-XXXX-XXXX-XXXX.",
     change_account: "Andere Adresse verwenden",
     change_account_desc: "Stelle ein anderes Aster-Konto wieder her.",
     support_step_title: "Support kontaktieren",

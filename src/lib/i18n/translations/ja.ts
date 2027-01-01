@@ -10117,7 +10117,7 @@ export const ja = {
       "リカバリーが完了しませんでした。やり直すと通ることが多いです。アカウントには変更ありません。",
     add_special_characters: "特殊文字を追加してください（!@#$%）",
     recovery_codes_start_with_aster:
-      "リカバリーコードは ASTER-XXXX-XXXX-XXXX-XXXX の形式です。コードを確認して、もう一度入力してください。",
+      "リカバリーコードは ASTER-XXXX-XXXX-XXXX-XXXX の形式です。以前のコードは ASTER-XXXX-XXXX-XXXX の形式です。コードを確認して、もう一度入力してください。",
     recovery_locked_out:
       "このアカウントでは復元の試行が多すぎました。{{time}}後に再度お試しください。コードはどれも使用されていないため、すべて残っています。",
     verifying_recovery_code: "リカバリーコードを確認中...",
@@ -10207,7 +10207,7 @@ export const ja = {
     recovery_email_label: "Aster のアドレス",
     recovery_code_label: "リカバリーコード",
     recovery_code_hint:
-      "各コードは 1 回だけ使えます。コードの形式は ASTER-XXXX-XXXX-XXXX-XXXX です。",
+      "各コードは 1 回だけ使えます。コードの形式は ASTER-XXXX-XXXX-XXXX-XXXX です。以前のコードは ASTER-XXXX-XXXX-XXXX の形式です。",
     change_account: "別のアドレスを使う",
     change_account_desc: "別の Aster アカウントを復元します。",
     support_step_title: "サポートに問い合わせる",

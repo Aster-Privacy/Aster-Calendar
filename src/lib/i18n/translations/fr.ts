@@ -10458,7 +10458,7 @@ export const fr = {
       "La récupération ne s'est pas terminée. Recommencer suffit en général. Votre compte est inchangé.",
     add_special_characters: "Ajoutez des caractères spéciaux (!@#$%)",
     recovery_codes_start_with_aster:
-      "Un code de récupération a ce format : ASTER-XXXX-XXXX-XXXX-XXXX. Vérifiez le code et saisissez-le à nouveau.",
+      "Un code de récupération a ce format : ASTER-XXXX-XXXX-XXXX-XXXX. Les anciens codes ressemblent à ASTER-XXXX-XXXX-XXXX. Vérifiez le code et saisissez-le à nouveau.",
     recovery_locked_out:
       "Ce compte a fait l'objet de trop de tentatives de récupération. Vous pouvez réessayer dans {{time}}. Aucun de vos codes n'a été utilisé, vous les avez donc tous encore.",
     verifying_recovery_code: "Vérification du code de récupération...",
@@ -10553,7 +10553,7 @@ export const fr = {
     recovery_email_label: "Adresse Aster",
     recovery_code_label: "Code de récupération",
     recovery_code_hint:
-      "Chaque code fonctionne une seule fois. Les codes ressemblent à ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "Chaque code fonctionne une seule fois. Les codes ressemblent à ASTER-XXXX-XXXX-XXXX-XXXX. Les anciens codes ressemblent à ASTER-XXXX-XXXX-XXXX.",
     change_account: "Utiliser une autre adresse",
     change_account_desc: "Récupérez un autre compte Aster.",
     support_step_title: "Contacter le support",

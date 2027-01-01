@@ -10547,7 +10547,7 @@ export const pl = {
       "Odzyskiwanie nie zostało zakończone. Rozpoczęcie od nowa zwykle to załatwia. Konto pozostaje bez zmian.",
     add_special_characters: "Dodaj znaki specjalne (!@#$%)",
     recovery_codes_start_with_aster:
-      "Kod odzyskiwania wygląda tak: ASTER-XXXX-XXXX-XXXX-XXXX. Sprawdź kod i wpisz go ponownie.",
+      "Kod odzyskiwania wygląda tak: ASTER-XXXX-XXXX-XXXX-XXXX. Starsze kody mają format ASTER-XXXX-XXXX-XXXX. Sprawdź kod i wpisz go ponownie.",
     recovery_locked_out:
       "To konto miało zbyt wiele prób odzyskiwania. Możesz spróbować ponownie za {{time}}. Żaden z Twoich kodów nie został użyty, więc nadal masz je wszystkie.",
     verifying_recovery_code: "Weryfikowanie kodu odzyskiwania...",
@@ -10635,7 +10635,7 @@ export const pl = {
     recovery_email_label: "Adres Aster",
     recovery_code_label: "Kod odzyskiwania",
     recovery_code_hint:
-      "Każdy kod działa raz. Kody wyglądają tak: ASTER-XXXX-XXXX-XXXX-XXXX.",
+      "Każdy kod działa raz. Kody wyglądają tak: ASTER-XXXX-XXXX-XXXX-XXXX. Starsze kody mają format ASTER-XXXX-XXXX-XXXX.",
     change_account: "Użyj innego adresu",
     change_account_desc: "Odzyskaj inne konto Aster.",
     support_step_title: "Skontaktuj się z pomocą",
