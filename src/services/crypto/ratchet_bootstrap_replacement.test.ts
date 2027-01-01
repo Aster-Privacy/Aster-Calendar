@@ -154,6 +154,17 @@ import {
   decrypt_ratchet_message,
 } from "@/services/crypto/ratchet_manager";
 import { RecipientKeyUntrustedError } from "@/services/crypto/ratchet_types";
+import {
+  derive_conversation_id,
+  get_sync_encryption_key,
+} from "@/services/crypto/ratchet_conversation";
+import { load_ratchet_state } from "@/services/crypto/ratchet_state_store";
+import {
+  DoubleRatchet,
+  type SerializedState,
+} from "@/services/crypto/double_ratchet";
+import { sync_ratchet_to_server } from "@/services/crypto/ratchet_sync";
+import { api_client } from "@/services/api/client";
 import { clear_sender_identity_authentication_cache } from "@/services/crypto/sender_identity_authentication";
 
 const SENDER = "davidw@astermail.org";
@@ -350,6 +361,98 @@ describe("bootstrap message for an established session", () => {
       receiver_store,
     };
   }
+
+  async function reopen_on_new_device(restarted: boolean) {
+    const receiver_vault = make_vault((await generate_ratchet_keys())!);
+    const sender_vault = make_vault((await generate_ratchet_keys())!);
+
+    receiver_vault.data_kek = btoa(
+      String.fromCharCode(...new Uint8Array(32).fill(5)),
+    );
+    receiver_vault.data_kek_random = true;
+    publish("hello", receiver_vault);
+    publish("davidw", sender_vault);
+
+    restore(new Map());
+    const first = await send("first", sender_vault);
+
+    restore(new Map());
+    expect(await receive(first, receiver_vault, "m1")).toBe("first");
+    const synced = (await (await load_ratchet_state(
+      await derive_conversation_id(RECIPIENT, SENDER),
+    ))!.serialize()) as SerializedState;
+
+    synced.state.received_chains = [
+      { dh_public: synced.state.dh_remote_public!, next: 1 },
+    ];
+    synced.state.dh_remote_public = receiver_vault.ratchet_identity_public!;
+    synced.state.root_key = btoa(
+      String.fromCharCode(...new Uint8Array(32).fill(9)),
+    );
+    h.vault = receiver_vault;
+    vi.mocked(api_client.put).mockClear();
+    vi.mocked(api_client.post).mockClear();
+    await sync_ratchet_to_server(
+      DoubleRatchet.deserialize(synced),
+      (await get_sync_encryption_key())!,
+    );
+    const uploaded = [
+      ...vi.mocked(api_client.post).mock.calls,
+      ...vi.mocked(api_client.put).mock.calls,
+    ].at(-1)![1] as object;
+
+    restore(new Map());
+    const opening = restarted ? await send("restarted", sender_vault) : first;
+
+    restore(new Map());
+    localStorage.clear();
+
+    const later = Date.now() + 60 * 60 * 1000;
+    const clock = vi.spyOn(Date, "now").mockReturnValue(later);
+    const answer_get = vi.mocked(api_client.get).getMockImplementation()!;
+
+    vi.mocked(api_client.get).mockImplementation((async (
+      ...args: Parameters<typeof answer_get>
+    ) =>
+      args[0].includes("/ratchet/state/")
+        ? { data: { ...uploaded, state_version: 1 } }
+        : answer_get(...args)) as never);
+    vi.mocked(api_client.put).mockClear();
+    vi.mocked(api_client.post).mockClear();
+
+    try {
+      const shown = await receive(
+        opening,
+        receiver_vault,
+        restarted ? "m2" : "m1",
+      );
+      const writes = [
+        ...vi.mocked(api_client.put).mock.calls,
+        ...vi.mocked(api_client.post).mock.calls,
+      ].filter(([url]) => String(url).endsWith("/ratchet/state"));
+
+      return { shown, writes, local: stored_ratchet_states() };
+    } finally {
+      vi.mocked(api_client.get).mockImplementation(answer_get);
+      clock.mockRestore();
+    }
+  }
+
+  it("keeps the server session when a new device reopens its opening message", async () => {
+    const { shown, writes, local } = await reopen_on_new_device(false);
+
+    expect(shown).toBe("first");
+    expect(writes).toHaveLength(0);
+    expect(local).toHaveLength(0);
+  });
+
+  it("saves a new session that the server copy has never received", async () => {
+    const { shown, writes, local } = await reopen_on_new_device(true);
+
+    expect(shown).toBe("restarted");
+    expect(writes.length).toBeGreaterThan(0);
+    expect(local.length).toBeGreaterThan(0);
+  });
 
   it("keeps the established session when an unconfirmed identity bootstraps", async () => {
     const { receiver_vault, sender_vault, sender_store, receiver_store } =

@@ -1163,6 +1163,36 @@ async function bootstrap_may_replace_session(
   );
 }
 
+async function server_session_holds_chain(
+  conversation_id: string,
+  dh_public: string,
+): Promise<boolean> {
+  const sync_key = await get_sync_encryption_key();
+
+  if (!sync_key) return false;
+
+  try {
+    const server = await load_ratchet_from_server(conversation_id, sync_key);
+
+    if (!server) return false;
+
+    const { state } = await server.ratchet.serialize();
+
+    return (
+      state.dh_remote_public === dh_public ||
+      (state.received_chains ?? []).some((c) => c.dh_public === dh_public) ||
+      state.skipped_message_keys.some((k) => k.dh_public === dh_public)
+    );
+  } catch (caught) {
+    ignore_error(
+      "services/crypto/ratchet_decrypt:server_session_holds_chain",
+      caught,
+    );
+
+    return false;
+  }
+}
+
 async function decrypt_ratchet_for_recipient(
   our_email: string,
   sender_email: string,
@@ -1522,11 +1552,16 @@ async function decrypt_ratchet_for_recipient(
     await archive_ratchet_state(loaded_snapshot);
   }
 
-  await save_ratchet_state(ratchet);
+  const held_on_server =
+    ratchet_origin === "bootstrap" &&
+    !loaded_snapshot &&
+    (await server_session_holds_chain(conversation_id, data.header.dh_public));
+
+  if (!held_on_server) await save_ratchet_state(ratchet);
 
   const sync_key_recv = await get_sync_encryption_key();
 
-  if (sync_key_recv) {
+  if (sync_key_recv && !held_on_server) {
     try {
       await sync_ratchet_to_server(ratchet, sync_key_recv);
     } catch {

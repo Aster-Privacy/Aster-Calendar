@@ -86,6 +86,7 @@ export interface RatchetState {
   remote_identity_key?: string;
   header_bound?: boolean;
   session_binding?: string;
+  received_chains?: { dh_public: string; next: number }[];
 }
 
 export interface SerializedState {
@@ -177,6 +178,7 @@ function clone_state(state: RatchetState): RatchetState {
     remote_identity_key: state.remote_identity_key,
     header_bound: state.header_bound,
     session_binding: state.session_binding,
+    received_chains: state.received_chains?.map((c) => ({ ...c })),
   };
 }
 
