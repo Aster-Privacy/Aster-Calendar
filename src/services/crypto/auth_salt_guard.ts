@@ -24,12 +24,15 @@ export const VAULT_SALT_BYTES = 16;
 export const AUTH_SALT_BYTES = 32;
 export const MIN_AUTH_SALT_BYTES = 16;
 export const MAX_REMEMBERED_VAULT_SALTS = 32;
+export const MAX_KNOWN_LOGIN_SALTS = 32;
+export const LOGIN_SALT_RECORDS_KEY = "aster:login_salt_records";
 export const AUTH_SALT_COLLISION_TRANSLATION_KEY = "errors.auth_salt_collision";
 export const LEGACY_LOGIN_SALT_NEW_DEVICE_TRANSLATION_KEY =
   "errors.legacy_login_salt_new_device";
 export const INCORRECT_PASSWORD_TRANSLATION_KEY = "errors.incorrect_password";
 
 const REMEMBERED_VAULT_SALTS_KEY = "aster:auth_salt_guard:vault_salts";
+const KNOWN_LOGIN_SALTS_KEY = "aster:auth_salt_guard:login_salts";
 
 const auth_salts_used_this_session = new Set<string>();
 
@@ -228,8 +231,65 @@ function save_remembered_vault_salts(entries: string[]): void {
     .catch(() => undefined);
 }
 
+function read_stored_list(key: string): unknown[] {
+  if (!has_local_storage()) {
+    return [];
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function read_known_login_salts(): string[] {
+  return read_stored_list(KNOWN_LOGIN_SALTS_KEY).filter(
+    (entry): entry is string => typeof entry === "string",
+  );
+}
+
+function read_recorded_login_salts(): string[] {
+  return read_stored_list(LOGIN_SALT_RECORDS_KEY).flatMap((entry) => {
+    const salt = (entry as { salt?: unknown } | null)?.salt;
+
+    return typeof salt === "string" ? [salt] : [];
+  });
+}
+
+function remember_known_login_salt(auth_salt: Uint8Array): void {
+  if (auth_salt.length !== VAULT_SALT_BYTES || !has_local_storage()) {
+    return;
+  }
+
+  try {
+    localStorage.setItem(
+      KNOWN_LOGIN_SALTS_KEY,
+      JSON.stringify(
+        remember_salt_entry(
+          read_known_login_salts(),
+          auth_salt,
+          MAX_KNOWN_LOGIN_SALTS,
+        ),
+      ),
+    );
+  } catch {
+    return;
+  }
+}
+
 export function note_auth_salt_used(auth_salt: Uint8Array): void {
   auth_salts_used_this_session.add(array_to_base64(auth_salt));
+  remember_known_login_salt(auth_salt);
+}
+
+function is_saved_login_salt(salt: Uint8Array): boolean {
+  return collides_with_remembered_salts(salt, [
+    ...read_known_login_salts(),
+    ...read_recorded_login_salts(),
+  ]);
 }
 
 export function clear_auth_salt_session_state(): void {
@@ -267,6 +327,14 @@ export async function assert_vault_salt_not_auth_salt(
   }
 
   const remembered = await load_remembered_vault_salts();
+
+  if (
+    !collides_with_remembered_salts(prefix, remembered) &&
+    is_saved_login_salt(prefix)
+  ) {
+    throw new AuthSaltCollisionError();
+  }
+
   const updated = remember_salt_entry(remembered, prefix);
 
   if (

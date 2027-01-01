@@ -21,6 +21,7 @@
 import {
   AuthSaltCollisionError,
   IncorrectCurrentPasswordError,
+  LOGIN_SALT_RECORDS_KEY,
   LegacyLoginSaltError,
   constant_time_equals,
   generate_auth_salt,
@@ -47,7 +48,6 @@ export type KdfVersion = 1 | 2;
 
 const PINNED_ACCOUNTS_KEY = "aster:login_v2_accounts";
 const MAX_PINNED_ACCOUNTS = 64;
-const LOGIN_SALT_RECORDS_KEY = "aster:login_salt_records";
 const MAX_LOGIN_SALT_RECORDS = 64;
 const RETIRED_KNOWN_LOGIN_ACCOUNTS_KEY = "aster:login_known_accounts";
 
