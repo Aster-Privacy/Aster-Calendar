@@ -69,7 +69,11 @@ import {
   record_peer_identity_event,
   type SenderIdentityStatus,
 } from "./ratchet_verification_status";
-import { open_recovery_lane } from "./ratchet_recovery_lane";
+import {
+  open_recovery_lane,
+  recovery_lane_sent_at,
+  recovery_lane_transcript,
+} from "./ratchet_recovery_lane";
 import {
   decrypt_with_peer_session,
   peer_conversation_ids,
@@ -907,6 +911,10 @@ async function open_recovery_lane_message_key(
     ...candidates.filter((c) => c.identity_public !== data.recovery?.rid),
   ];
 
+  const sent_at = recovery_lane_sent_at(data.recovery);
+  const transcript =
+    sent_at === null ? null : recovery_lane_transcript(data, sent_at);
+
   let opened: string | null = null;
 
   for (const candidate of ordered) {
@@ -920,6 +928,7 @@ async function open_recovery_lane_message_key(
         pq_identity_secret: candidate.pq_identity_secret,
       },
       candidate.pq_identity_public,
+      transcript,
     );
 
     if (message_key === null) continue;
