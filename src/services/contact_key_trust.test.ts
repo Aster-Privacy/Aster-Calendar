@@ -208,6 +208,7 @@ describe("review_contact_key", () => {
             current: await identity_fingerprint(NEW_KEY),
           },
         ],
+        unsigned: true,
       },
     ]);
     expect(await check_and_pin_identity(CONTACT, NEW_KEY)).toBe("ok");
