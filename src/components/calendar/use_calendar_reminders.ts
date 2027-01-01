@@ -90,9 +90,6 @@ export function use_calendar_reminders(): void {
   const mode = preferences.calendar_notifications_mode;
   const play_sound = preferences.calendar_notification_sound;
   const only_accepted = preferences.calendar_notify_only_accepted;
-  const default_reminder = preferences.calendar_default_reminder_minutes;
-  const default_all_day_reminder =
-    preferences.calendar_default_all_day_reminder_minutes;
   const time_format = preferences.time_format;
 
   const latest = useRef({
@@ -348,8 +345,6 @@ export function use_calendar_reminders(): void {
         }
 
         const options = {
-          default_all_day_reminder_minutes: default_all_day_reminder,
-          default_reminder_minutes: default_reminder,
           now,
           only_accepted: latest.current.only_accepted,
           self_email: user?.email,
@@ -426,8 +421,6 @@ export function use_calendar_reminders(): void {
     };
   }, [
     current_account_id,
-    default_all_day_reminder,
-    default_reminder,
     language,
     mode,
     only_accepted,

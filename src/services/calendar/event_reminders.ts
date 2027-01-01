@@ -102,11 +102,8 @@ export function effective_reminders(source: ReminderFields): number[] | null {
 
 export function scheduled_reminder_minutes(
   explicit: readonly number[] | null,
-  fallback: number,
 ): number[] {
-  const list = explicit ?? (fallback >= 0 ? [fallback] : []);
-
-  return list.filter(is_valid_minutes);
+  return (explicit ?? []).filter(is_valid_minutes);
 }
 
 export function reminder_fields(list: readonly number[]): {

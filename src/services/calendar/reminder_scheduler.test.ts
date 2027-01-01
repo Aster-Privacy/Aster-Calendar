@@ -69,7 +69,7 @@ function make_event(
     recurrence_exceptions: [],
     recurrence_master_id: null,
     occurrence_start: null,
-    reminder_minutes: null,
+    reminder_minutes: 30,
     created_at: "2026-03-01T00:00:00.000Z",
     updated_at: "2026-03-01T00:00:00.000Z",
     ...overrides,
@@ -77,7 +77,6 @@ function make_event(
 }
 
 const BASE = {
-  default_reminder_minutes: 30,
   now: NOW,
   only_accepted: false,
 };
@@ -91,7 +90,7 @@ describe("build_reminder_targets", () => {
     expect(targets[0].event_id).toBe("evt-1");
   });
 
-  it("prefers the event reminder over the default", () => {
+  it("uses the reminder saved on the event", () => {
     const targets = build_reminder_targets(
       [make_event({ reminder_minutes: 10 })],
       BASE,
@@ -100,34 +99,7 @@ describe("build_reminder_targets", () => {
     expect(targets[0].fire_at).toBe(NOW + 50 * 60 * 1000);
   });
 
-  it("uses the all-day default for all-day events", () => {
-    const all_day = make_event({
-      is_all_day: true,
-      starts_at: new Date(NOW + 8 * 60 * 60 * 1000).toISOString(),
-      ends_at: new Date(NOW + 32 * 60 * 60 * 1000).toISOString(),
-    });
-
-    const targets = build_reminder_targets([all_day], {
-      ...BASE,
-      default_all_day_reminder_minutes: 420,
-    });
-
-    expect(targets[0].fire_at).toBe(NOW + 60 * 60 * 1000);
-  });
-
-  it("keeps the timed default when no all-day default is set", () => {
-    const all_day = make_event({
-      is_all_day: true,
-      starts_at: new Date(NOW + 8 * 60 * 60 * 1000).toISOString(),
-      ends_at: new Date(NOW + 32 * 60 * 60 * 1000).toISOString(),
-    });
-
-    const targets = build_reminder_targets([all_day], BASE);
-
-    expect(targets[0].fire_at).toBe(NOW + 8 * 60 * 60 * 1000 - 30 * 60 * 1000);
-  });
-
-  it("still prefers a per-event reminder on all-day events", () => {
+  it("uses the reminder saved on an all-day event", () => {
     const all_day = make_event({
       is_all_day: true,
       reminder_minutes: 60,
@@ -135,10 +107,7 @@ describe("build_reminder_targets", () => {
       ends_at: new Date(NOW + 32 * 60 * 60 * 1000).toISOString(),
     });
 
-    const targets = build_reminder_targets([all_day], {
-      ...BASE,
-      default_all_day_reminder_minutes: 420,
-    });
+    const targets = build_reminder_targets([all_day], BASE);
 
     expect(targets[0].fire_at).toBe(NOW + 7 * 60 * 60 * 1000);
   });
@@ -152,12 +121,6 @@ describe("build_reminder_targets", () => {
   it("skips events when reminders are disabled", () => {
     expect(
       build_reminder_targets([make_event({ reminder_minutes: -1 })], BASE),
-    ).toEqual([]);
-    expect(
-      build_reminder_targets([make_event()], {
-        ...BASE,
-        default_reminder_minutes: -1,
-      }),
     ).toEqual([]);
   });
 
@@ -350,6 +313,34 @@ describe("build_reminder_targets with several reminders", () => {
 
     expect(targets).toHaveLength(1);
     expect(targets[0].fire_at).toBe(NOW - 40 * 60 * 1000);
+  });
+});
+
+describe("events without a reminder", () => {
+  it("never fall back to the default reminder", () => {
+    const timed = make_event({ id: "timed", reminder_minutes: null });
+    const all_day = make_event({
+      id: "all-day",
+      is_all_day: true,
+      reminder_minutes: null,
+      starts_at: new Date(NOW + 8 * 60 * 60 * 1000).toISOString(),
+      ends_at: new Date(NOW + 32 * 60 * 60 * 1000).toISOString(),
+    });
+    const options = {
+      ...BASE,
+      default_all_day_reminder_minutes: 420,
+      default_reminder_minutes: 10,
+    };
+
+    expect(build_reminder_targets([timed, all_day], options)).toEqual([]);
+    expect(
+      build_missed_reminder_targets(
+        [
+          { ...timed, starts_at: new Date(NOW - 60 * 60 * 1000).toISOString() },
+        ],
+        options,
+      ),
+    ).toEqual([]);
   });
 });
 
