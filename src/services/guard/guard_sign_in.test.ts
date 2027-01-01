@@ -29,6 +29,7 @@ import type { MockedObject } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { base64url_encode } from "@/lib/crypto/device_envelope";
+import { fingerprint_of_encoded_device_keys } from "@/lib/crypto/device_fingerprint";
 import { number_hash } from "@/lib/crypto/guard_action";
 import { set_server_time_offset_for_tests } from "@/lib/server_clock";
 import * as api from "@/services/api/guard";
@@ -697,6 +698,11 @@ describe("GuardSignInController reload", () => {
 
     expect(stored?.request_id).toBe(REQUEST_ID);
     expect(stored?.number).toBe(first.controller.get_state().number);
+    const sent = mock(api.guard_sign_in_begin).mock.calls[0][1].device;
+    const fingerprint = first.controller.get_state().device_fingerprint;
+
+    expect(fingerprint).toBeTruthy();
+    expect(fingerprint).toBe(fingerprint_of_encoded_device_keys(sent));
     vi.clearAllMocks();
     const second = make({ kind: "stored", stored: stored! });
 
@@ -705,6 +711,7 @@ describe("GuardSignInController reload", () => {
     expect(api.guard_sign_in_begin).not.toHaveBeenCalled();
     expect(api.guard_sign_in_status).toHaveBeenCalledTimes(1);
     expect(second.controller.get_state().number).toBe(stored?.number);
+    expect(second.controller.get_state().device_fingerprint).toBe(fingerprint);
     second.controller.stop();
   });
 
