@@ -369,6 +369,17 @@ export function GuardWaitingScreen({
         <p className="text-sm text-center text-txt-muted">
           {t("guard.sign_in_match_number")}
         </p>
+        {state.device_fingerprint && (
+          <div
+            className="text-center text-sm"
+            data-testid="guard_device_fingerprint"
+          >
+            <p className="text-txt-muted">{t("auth.device_fingerprint")}</p>
+            <code className="select-all break-words" dir="ltr">
+              {state.device_fingerprint}
+            </code>
+          </div>
+        )}
         {state.phase === "paused" && (
           <StatusAlert tone="error">
             {paused_until

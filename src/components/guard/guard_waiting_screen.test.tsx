@@ -107,6 +107,16 @@ describe("GuardWaitingScreen", () => {
     expect(container.textContent).toContain("guard.sign_in_match_number");
   });
 
+  it("shows the device fingerprint next to the number", () => {
+    render(state({ number: 7, device_fingerprint: "1234 ABCD" }));
+    const block = container.querySelector(
+      '[data-testid="guard_device_fingerprint"]',
+    );
+
+    expect(block?.textContent).toContain("auth.device_fingerprint");
+    expect(block?.textContent).toContain("1234 ABCD");
+  });
+
   it("shows a starting note before the number exists", () => {
     render(state({ phase: "starting", number: null }));
     expect(container.querySelector('[data-testid="guard_number"]')).toBeNull();

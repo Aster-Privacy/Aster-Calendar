@@ -43,6 +43,7 @@ import {
 } from "@/lib/crypto/guard_action";
 import { ALL_GUARD_SIGN_IN_METHODS } from "@/services/api/client/helpers";
 import { GUARD_ALPHABET, GUARD_CODE_LENGTH } from "@/lib/crypto/guard_code";
+import { device_key_fingerprint } from "@/lib/crypto/device_fingerprint";
 import { normalize_rescue_code } from "@/lib/crypto/guard_rescue_code";
 import { server_now } from "@/lib/server_clock";
 import { default_guard_device_name } from "@/services/guard/guard_device_label";
@@ -89,6 +90,7 @@ export type GuardRescueError =
   | "failed";
 
 export interface GuardSignInState {
+  device_fingerprint?: string;
   phase: GuardSignInPhase;
   number: number | null;
   expires_at: string | null;
@@ -136,6 +138,7 @@ export function rescue_error_for(
 }
 
 export interface StoredGuardSignIn {
+  device_fingerprint?: string;
   request_id: string;
   guard_token: string;
   expires_at: string;
@@ -200,6 +203,8 @@ function is_stored(value: unknown): value is StoredGuardSignIn {
     typeof v.expires_at === "string" &&
     typeof v.number === "number" &&
     typeof v.device_key === "string" &&
+    (v.device_fingerprint === undefined ||
+      typeof v.device_fingerprint === "string") &&
     (v.user_hash === null || typeof v.user_hash === "string") &&
     (v.user_id === undefined ||
       v.user_id === null ||
@@ -305,6 +310,8 @@ export class GuardSignInController {
         : [...ALL_GUARD_SIGN_IN_METHODS];
     }
     this.state = {
+      device_fingerprint:
+        start.kind === "stored" ? start.stored.device_fingerprint : undefined,
       phase: start.kind === "fresh" ? "starting" : "waiting",
       number: this.number,
       expires_at: this.expires_at,
@@ -366,11 +373,12 @@ export class GuardSignInController {
     return Date.parse(this.expires_at) <= this.deps.now();
   }
 
-  private save(): void {
+  private save(device_fingerprint: string): void {
     const storage = this.deps.storage();
 
     if (!storage || this.device_key === null || this.number === null) return;
     const value: StoredGuardSignIn = {
+      device_fingerprint,
       request_id: this.request_id,
       guard_token: this.token,
       expires_at: this.expires_at,
@@ -544,8 +552,16 @@ export class GuardSignInController {
         return;
       }
       if (response.data.expires_at) this.expires_at = response.data.expires_at;
-      this.save();
+      const device_fingerprint = device_key_fingerprint(
+        pub.ed25519_pk,
+        pub.mlkem_pk,
+        pub.x25519_pk,
+        pub.action_pk,
+      );
+
+      this.save(device_fingerprint);
       this.update({
+        device_fingerprint,
         phase: "waiting",
         number: this.number,
         expires_at: this.expires_at,
