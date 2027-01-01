@@ -164,6 +164,7 @@ export async function load_archived_ratchet_states(
 export async function archive_ratchet_state(
   state: SerializedState,
   owner: string | null = null,
+  keep_existing = false,
 ): Promise<void> {
   const storage_key = await get_storage_encryption_key();
   const uid = await current_account_uid();
@@ -179,6 +180,11 @@ export async function archive_ratchet_state(
       { include_unscoped: false },
     )) || [];
   const id = archived_entry_id(state);
+
+  if (keep_existing && stored.some((entry) => archived_entry_id(entry) === id)) {
+    return;
+  }
+
   const kept = stored.filter((entry) => archived_entry_id(entry) !== id);
 
   kept.push(state);

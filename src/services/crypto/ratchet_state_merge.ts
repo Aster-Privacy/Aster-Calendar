@@ -30,6 +30,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 
 const MAX_MERGED_SKIPPED_KEYS = 2000;
+const MAX_CREATED_AT_LEAD_MS = 24 * 60 * 60 * 1000;
 const MAX_RETIRED_SEND_CATCH_UP = 1000;
 const SESSION_BINDING_LEN = 32;
 
@@ -109,6 +110,20 @@ function created_at_or_zero(state: RatchetState): number {
     : 0;
 }
 
+function newer_session(a: RatchetState, b: RatchetState): RatchetState | null {
+  const first = created_at_or_zero(a);
+  const second = created_at_or_zero(b);
+
+  if (first === 0 || second === 0 || first === second) return null;
+  if (a.session_binding && a.session_binding === b.session_binding) return null;
+  if (Math.max(first, second) > Date.now() + MAX_CREATED_AT_LEAD_MS) return null;
+
+  const newer = first > second ? a : b;
+  const older = newer === a ? b : a;
+
+  return older.updated_at < newer.created_at ? newer : null;
+}
+
 function is_session_binding(value: unknown): value is string {
   return (
     typeof value === "string" &&
@@ -152,6 +167,10 @@ function pick_winner(
   remote: RatchetState,
   remote_versioned: boolean,
 ): RatchetState {
+  const newer = newer_session(local, remote);
+
+  if (newer) return newer;
+
   if (remote_versioned) return pick_newer_epoch(local, remote);
 
   if (created_at_or_zero(remote) < created_at_or_zero(local)) {
@@ -180,6 +199,20 @@ export function merge_discards_local_epoch(
   return (
     pick_winner(local.state, remote.state, remote_versioned) !== local.state
   );
+}
+
+export function session_dropped_by_merge(
+  local: SerializedState,
+  remote: SerializedState,
+  remote_versioned = true,
+): SerializedState | null {
+  if (!remote_versioned) return null;
+  if (local.conversation_id !== remote.conversation_id) return null;
+  if (same_epoch(local.state, remote.state)) return null;
+
+  return newer_session(local.state, remote.state) === local.state
+    ? remote
+    : null;
 }
 
 export function merge_ratchet_states(

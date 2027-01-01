@@ -54,6 +54,7 @@ vi.mock("./ratchet_sync_floor", () => ({
 }));
 
 vi.mock("./ratchet_state_merge", () => ({
+  session_dropped_by_merge: vi.fn(() => null),
   merge_discards_local_epoch: vi.fn(() => false),
   merge_ratchet_states: vi.fn(
     (
