@@ -104,6 +104,7 @@ import {
   owner_key_fingerprint,
 } from "@/services/crypto/ratchet_identity_pin";
 import { address_owner_binding_text } from "@/services/crypto/address_entry_owner_binding";
+import { sign_ratchet_prekey_bundle } from "@/services/crypto/key_manager_pgp_signing";
 import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
 import {
   IDENTITY_PIN_PREFIX,
@@ -382,6 +383,41 @@ describe("review_contact_key", () => {
 
       expect(await review_contact_key(CONTACT)).toBe("trusted");
       expect(shown[0].unsigned).toBe(true);
+    });
+
+    it("says so when the new key is published without the address mark", async () => {
+      await publish_entry(await make_entry_key(), null);
+      h.scoped = false;
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBe(true);
+    });
+
+    it("says nothing when the known account key signed the new account bundle", async () => {
+      const identity = await make_entry_key();
+      const locked = await openpgp.encryptKey({
+        privateKey: await openpgp.readPrivateKey({
+          armoredKey: account.privateKey,
+        }),
+        passphrase: "passphrase",
+      });
+
+      await publish_entry(identity, null);
+      h.scoped = false;
+      h.identity = {
+        ...h.identity!,
+        signed_prekey_signature: await sign_ratchet_prekey_bundle(
+          locked.armor(),
+          "passphrase",
+          identity,
+          h.identity!.signed_prekey,
+        ),
+      };
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBeUndefined();
     });
 
     it("says nothing when the known account key signed the new key", async () => {

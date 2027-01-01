@@ -18,11 +18,14 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import type { DirectoryEntry } from "./crypto/address_identity_directory";
+
 import {
   resolve_recipient_bundle,
   resolve_recipient_identity,
 } from "./crypto/address_identity_directory";
 import { get_current_account_id } from "./account_manager";
+import { verify_ratchet_prekey_bundle_detailed } from "./crypto/key_manager_pgp_signing";
 import {
   clear_ratchet_lookup_misses,
   is_address_identity_absent,
@@ -76,6 +79,24 @@ export function set_contact_key_prompt_handler(
   prompt_handler = handler;
 }
 
+async function is_signed_by_owner(
+  pin_id: string,
+  { entry, scoped }: { entry: DirectoryEntry; scoped: boolean },
+  owner_public_key: string,
+): Promise<boolean> {
+  if (scoped) return is_entry_signed_by_owner(pin_id, entry, owner_public_key);
+
+  const { verdict } = await verify_ratchet_prekey_bundle_detailed(
+    entry.signed_prekey_signature,
+    entry.kem_identity_key,
+    entry.signed_prekey,
+    owner_public_key,
+    entry.pq_kem_public_key ?? null,
+  );
+
+  return verdict === "verified";
+}
+
 async function fetch_published_keys(
   username: string,
   pin_id: string,
@@ -108,13 +129,9 @@ async function fetch_published_keys(
     address_rooted: published?.scoped ?? false,
     owner_public_key,
     owner_signed:
-      published?.scoped === true &&
+      published !== null &&
       owner_public_key !== null &&
-      (await is_entry_signed_by_owner(
-        pin_id,
-        published.entry,
-        owner_public_key,
-      )),
+      (await is_signed_by_owner(pin_id, published, owner_public_key)),
   };
 }
 
@@ -141,7 +158,7 @@ function base64_to_hex(value: string): string {
 }
 
 function lacks_known_account_signature(
-  published: PublishedContactKeys,
+  owner_signed: boolean,
   saved_owner_key: string | null,
   owner_changed: boolean,
   identity_changed: boolean,
@@ -149,9 +166,7 @@ function lacks_known_account_signature(
   if (!saved_owner_key) return false;
   if (owner_changed) return true;
 
-  return (
-    published.address_rooted && identity_changed && !published.owner_signed
-  );
+  return identity_changed && !owner_signed;
 }
 
 async function describe_change(
@@ -209,7 +224,7 @@ async function describe_change(
       (saved_identity === "unreadable" && !published.bundle) ||
       (saved_owner === "unreadable" && !published.owner_public_key),
     ...(lacks_known_account_signature(
-      published,
+      published.owner_signed,
       saved_owner_key,
       owner_changed,
       identity_changed,
