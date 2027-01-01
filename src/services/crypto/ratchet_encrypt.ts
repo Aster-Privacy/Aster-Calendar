@@ -60,6 +60,7 @@ import {
   lookup_identity_pin_record,
   type OwnerKeyPinStatus,
 } from "./ratchet_identity_pin";
+import { first_send_differs_from_received } from "./received_identity_check";
 import {
   detect_identity_pin_drift,
   fetch_prekey_bundle,
@@ -599,7 +600,14 @@ async function encrypt_for_ratchet_recipient_unlocked(
         }
       }
 
-      if (sender_changed || recipient_changed) {
+      if (
+        sender_changed ||
+        recipient_changed ||
+        (!local_bundle &&
+          (await is_recipient_flagged_untrusted(
+            (recipient_email ?? recipient_username).toLowerCase(),
+          )))
+      ) {
         ratchet = null;
       }
     }
@@ -692,6 +700,11 @@ async function encrypt_for_ratchet_recipient_unlocked(
         }
 
         return null;
+      }
+
+      if (await first_send_differs_from_received(bundle_peer, bundle)) {
+        await flag_recipient_untrusted(bundle_peer);
+        throw new RecipientKeyUntrustedError(recipient_email);
       }
 
       const identity_pin_status = await check_and_pin_identity(
@@ -921,8 +934,13 @@ export async function recipient_post_quantum_status(
 
   const existing = await load_ratchet_state(conversation_id);
   const bootstrap = existing?.get_bootstrap();
+  const peer = (recipient_email ?? recipient_username).toLowerCase();
+  const is_self = peer === sender_email.toLowerCase();
 
-  if (bootstrap) {
+  if (
+    bootstrap &&
+    (is_self || !(await is_recipient_flagged_untrusted(peer)))
+  ) {
     const session_status = await session_post_quantum_status(
       bootstrap,
       recipient_username,
@@ -956,9 +974,17 @@ export async function recipient_post_quantum_status(
   );
 
   if (is_bundle_untrusted(verification)) {
-    await flag_recipient_untrusted(
-      (recipient_email ?? recipient_username).toLowerCase(),
-    );
+    await flag_recipient_untrusted(peer);
+
+    return "untrusted";
+  }
+
+  if (
+    !is_self &&
+    !is_bundle_verification_rejected(verification) &&
+    (await first_send_differs_from_received(peer, bundle))
+  ) {
+    await flag_recipient_untrusted(peer);
 
     return "untrusted";
   }
@@ -982,11 +1008,7 @@ export async function recipient_post_quantum_status(
 
   if (!vouched) return "unsupported";
 
-  return (await has_peer_signed_pq(
-    (recipient_email ?? recipient_username).toLowerCase(),
-  ))
-    ? "downgraded"
-    : "unsupported";
+  return (await has_peer_signed_pq(peer)) ? "downgraded" : "unsupported";
 }
 
 export async function recipient_supports_post_quantum(

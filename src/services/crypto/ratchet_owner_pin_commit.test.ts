@@ -99,6 +99,7 @@ import {
 import {
   check_and_pin_identity,
   check_owner_key_pin,
+  flag_recipient_untrusted,
   get_pinned_owner_key_fingerprint,
   is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
@@ -114,11 +115,14 @@ import {
   KeyPinUnavailableError,
   RecipientKeyUntrustedError,
 } from "@/services/crypto/ratchet_types";
+import { clear_sender_identity_authentication_cache } from "@/services/crypto/sender_identity_authentication";
 import { clear_ratchet_verification_status } from "@/services/crypto/ratchet_verification_status";
 import {
   IDENTITY_PIN_PREFIX,
   OWNER_KEY_PIN_PREFIX,
   RATCHET_STATE_PREFIX,
+  SENDER_HISTORY_PREFIX,
+  scoped_set,
 } from "@/services/crypto/storage_key_names";
 
 const SENDER = "sender@astermail.org";
@@ -192,6 +196,7 @@ describe("owner key pin when starting a session", () => {
   beforeEach(() => {
     h.store.clear();
     h.bundle_verification = { verdict: "verified", format: "v2", strict: true };
+    clear_sender_identity_authentication_cache();
     clear_ratchet_verification_status();
   });
 
@@ -234,6 +239,66 @@ describe("owner key pin when starting a session", () => {
     expect(await send_to(second)).not.toBeNull();
   });
 
+  describe("first send to a contact known from received mail", () => {
+    let received: Keys;
+    let other: Keys;
+
+    beforeEach(async () => {
+      received = (await generate_ratchet_keys())!;
+      other = (await generate_ratchet_keys())!;
+      await scoped_set(
+        SENDER_HISTORY_PREFIX,
+        null,
+        RECIPIENT,
+        [received.identity_public],
+        {} as CryptoKey,
+      );
+    });
+
+    it("sends when the published identity matches the received one", async () => {
+      expect(await send_to(received)).not.toBeNull();
+      expect(await is_recipient_flagged_untrusted(RECIPIENT)).toBe(false);
+    });
+
+    it("keeps following an identity the owner key signs after that", async () => {
+      expect(await send_to(received)).not.toBeNull();
+      expect(await send_to(other)).not.toBeNull();
+    });
+
+    it.each([false, true])(
+      "asks before a different identity, owner key saved: %s",
+      async (owner_saved) => {
+        if (owner_saved) await check_owner_key_pin(RECIPIENT, h.owner_key);
+
+        await expect(send_to(other)).rejects.toBeInstanceOf(
+          RecipientKeyUntrustedError,
+        );
+        expect(await lookup_identity_pin_record(RECIPIENT)).toBeNull();
+        expect(await is_recipient_flagged_untrusted(RECIPIENT)).toBe(true);
+      },
+    );
+
+    it("reports a different identity before the send", async () => {
+      h.vault = make_vault((await generate_ratchet_keys())!);
+      h.bundle = bundle_for(other);
+
+      expect(
+        await recipient_post_quantum_status(SENDER, RECIPIENT, "recipient"),
+      ).toBe("untrusted");
+    });
+
+    it("sends once the different identity is accepted", async () => {
+      await send_to(other).catch(() => null);
+      await trust_recipient_keys(RECIPIENT, other.identity_public, h.owner_key);
+
+      expect(await send_to(other)).not.toBeNull();
+    });
+
+    it("sends to another address of the same account after its keys changed", async () => {
+      expect(await send_to(other, make_vault(other))).not.toBeNull();
+    });
+  });
+
   describe("saved contact key when reusing a session", () => {
     let recipient: Keys;
     let sender_vault: EncryptedVault;
@@ -256,6 +321,30 @@ describe("owner key pin when starting a session", () => {
     }
 
     it("reuses the session when the saved key matches", async () => {
+      const second = await send_to(recipient, sender_vault);
+
+      expect(second?.header.message_number).toBe(1);
+    });
+
+    it("refuses to reuse the session while the contact is marked for review", async () => {
+      await flag_recipient_untrusted(RECIPIENT);
+
+      expect(
+        await recipient_post_quantum_status(SENDER, RECIPIENT, "recipient"),
+      ).toBe("untrusted");
+      await expect(send_to(recipient, sender_vault)).rejects.toBeInstanceOf(
+        RecipientKeyUntrustedError,
+      );
+    });
+
+    it("sends again once the marked contact's key is accepted", async () => {
+      await flag_recipient_untrusted(RECIPIENT);
+      await trust_recipient_keys(
+        RECIPIENT,
+        recipient.identity_public,
+        h.owner_key,
+      );
+
       const second = await send_to(recipient, sender_vault);
 
       expect(second?.header.message_number).toBe(1);

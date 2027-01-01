@@ -34,6 +34,10 @@ const h = vi.hoisted(() => ({
   signed_pq_seen: false,
 }));
 
+vi.mock("@/services/crypto/received_identity_check", () => ({
+  first_send_differs_from_received: async () => false,
+}));
+
 vi.mock("../api/keys", () => ({
   get_recipient_public_key: vi.fn(async () => ({
     data: { public_key: "pgp-public-key" },
