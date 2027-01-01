@@ -363,6 +363,7 @@ async function attempt_ratchet_decrypt(
   vault: EncryptedVault,
   data: RatchetRecipientData | null,
   message_id?: string,
+  sent_at?: number,
 ): Promise<RatchetDecryptAttempt> {
   const dedupe_key = message_id
     ? build_dedupe_key(message_id, data)
@@ -417,6 +418,7 @@ async function attempt_ratchet_decrypt(
           envelope.sender_identity_key,
           vault,
           dedupe_key ?? "",
+          sent_at,
         );
       } catch (err) {
         decrypt_error = err;
@@ -582,6 +584,7 @@ export async function decrypt_ratchet_message(
   envelope: RatchetEnvelope,
   vault: EncryptedVault,
   message_id?: string,
+  sent_at?: number,
 ): Promise<string | null> {
   const our_match = resolve_recipient_data(our_email, envelope);
   const our_data = our_match?.data ?? null;
@@ -593,6 +596,7 @@ export async function decrypt_ratchet_message(
     vault,
     our_data,
     message_id,
+    sent_at,
   );
 
   if (primary.plaintext !== null) return primary.plaintext;
@@ -611,6 +615,7 @@ export async function decrypt_ratchet_message(
         vault,
         alias_self_match.data,
         message_id,
+        sent_at,
       );
 
       if (fallback.plaintext !== null) return fallback.plaintext;
@@ -638,6 +643,7 @@ export async function decrypt_ratchet_message(
           vault,
           alias_data,
           message_id,
+          sent_at,
         );
 
         if (alias_attempt.plaintext !== null) return alias_attempt.plaintext;
@@ -1019,6 +1025,7 @@ async function init_receiver_from_bootstrap(
   conversation_id: string,
   sender_email: string,
   accounts: AccountFingerprints | null,
+  opened_message_at?: number,
 ): Promise<DoubleRatchet | null> {
   if (
     !keys.ratchet_identity_key ||
@@ -1083,6 +1090,7 @@ async function init_receiver_from_bootstrap(
     conversation_id,
     sender_identity_key,
     session_binding,
+    opened_message_at,
   );
 
   shared_secret.fill(0);
@@ -1170,6 +1178,7 @@ async function decrypt_ratchet_for_recipient(
   sender_identity_key: string,
   vault: EncryptedVault,
   message_key = "",
+  sent_at?: number,
 ): Promise<RatchetSessionPlaintext | null> {
   const key_sets = receiver_key_sets(vault, our_email);
 
@@ -1189,6 +1198,7 @@ async function decrypt_ratchet_for_recipient(
       sender_identity_key,
       refreshed.vault,
       message_key,
+      sent_at,
     );
   }
 
@@ -1305,6 +1315,7 @@ async function decrypt_ratchet_for_recipient(
             conversation_id,
             sender_email,
             accounts,
+            sent_at,
           );
 
           if (!candidate) continue;
