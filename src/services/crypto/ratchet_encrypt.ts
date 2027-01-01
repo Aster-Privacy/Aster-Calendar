@@ -74,6 +74,7 @@ import {
 import {
   merge_discards_local_epoch,
   merge_ratchet_states,
+  session_dropped_by_merge,
 } from "./ratchet_state_merge";
 import {
   archive_ratchet_state,
@@ -123,6 +124,16 @@ async function adopt_server_state_before_send(
 
     if (merge_discards_local_epoch(local, server.state, server.versioned)) {
       await archive_ratchet_state(local);
+    }
+
+    const dropped = session_dropped_by_merge(
+      local,
+      server.state,
+      server.versioned,
+    );
+
+    if (dropped) {
+      await archive_ratchet_state(dropped, null, true);
     }
 
     ratchet.adopt_state(

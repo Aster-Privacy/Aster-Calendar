@@ -31,6 +31,7 @@ import { DoubleRatchet, type SerializedState } from "./double_ratchet";
 import {
   merge_discards_local_epoch,
   merge_ratchet_states,
+  session_dropped_by_merge,
   merge_retired_ratchet_state,
   retired_send_target,
   shares_ratchet_epoch,
@@ -591,6 +592,16 @@ async function absorb_server_state(
       await archive_ratchet_state(local, ratchet_owner_of(ratchet));
     }
 
+    const dropped = session_dropped_by_merge(
+      local,
+      remote.state,
+      remote.versioned,
+    );
+
+    if (dropped) {
+      await archive_ratchet_state(dropped, ratchet_owner_of(ratchet), true);
+    }
+
     ratchet.adopt_state(
       merge_ratchet_states(local, remote.state, remote.versioned),
     );
@@ -894,6 +905,20 @@ async function absorb_listed_into_local(
 
   if (merge_discards_local_epoch(local, remote.state, remote.versioned)) {
     await archive_ratchet_state(local, ratchet_owner_of(local_ratchet));
+  }
+
+  const dropped = session_dropped_by_merge(
+    local,
+    remote.state,
+    remote.versioned,
+  );
+
+  if (dropped) {
+    await archive_ratchet_state(
+      dropped,
+      ratchet_owner_of(local_ratchet),
+      true,
+    );
   }
 
   local_ratchet.adopt_state(

@@ -25,6 +25,7 @@ import { describe, it, expect } from "vitest";
 import {
   merge_discards_local_epoch,
   merge_ratchet_states,
+  session_dropped_by_merge,
 } from "./ratchet_state_merge";
 
 const CONVERSATION = "conversation-token-abc";
@@ -544,5 +545,22 @@ describe("session binding in a merge", () => {
           .state.session_binding,
       ).toBeUndefined();
     }
+  });
+});
+
+describe("ratchet state merge of different sessions", () => {
+  it("prefers a newer session and hands back the older one", () => {
+    const older = make_state({ root_key: "root-old", epoch: 5 });
+    const newer = make_state({
+      root_key: "root-new",
+      epoch: 1,
+      created_at: 2_000,
+    });
+
+    expect(merge_ratchet_states(newer, older).state.root_key).toBe("root-new");
+    expect(merge_ratchet_states(older, newer).state.root_key).toBe("root-new");
+    expect(session_dropped_by_merge(newer, older)).toBe(older);
+    expect(session_dropped_by_merge(older, newer)).toBeNull();
+    expect(session_dropped_by_merge(newer, older, false)).toBeNull();
   });
 });
