@@ -131,11 +131,11 @@ describe("reminder_fields", () => {
 });
 
 describe("scheduled_reminder_minutes", () => {
-  it("uses the default only when the event has no reminder setting", () => {
-    expect(scheduled_reminder_minutes(null, 30)).toEqual([30]);
-    expect(scheduled_reminder_minutes(null, -1)).toEqual([]);
-    expect(scheduled_reminder_minutes([], 30)).toEqual([]);
-    expect(scheduled_reminder_minutes([10, 10080], 30)).toEqual([10, 10080]);
+  it("schedules only the reminders saved on the event", () => {
+    expect(scheduled_reminder_minutes(null)).toEqual([]);
+    expect(scheduled_reminder_minutes([])).toEqual([]);
+    expect(scheduled_reminder_minutes([10, 10080])).toEqual([10, 10080]);
+    expect(scheduled_reminder_minutes([-1, 10])).toEqual([10]);
   });
 });
 

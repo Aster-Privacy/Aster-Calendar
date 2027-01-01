@@ -308,8 +308,6 @@ function self_response(
 }
 
 interface ReminderOptions {
-  default_reminder_minutes: number;
-  default_all_day_reminder_minutes?: number;
   now: number;
   only_accepted: boolean;
   self_email?: string;
@@ -323,14 +321,7 @@ function reminder_targets_for(
     return [];
   }
 
-  const fallback_minutes =
-    event.is_all_day && options.default_all_day_reminder_minutes !== undefined
-      ? options.default_all_day_reminder_minutes
-      : options.default_reminder_minutes;
-  const minutes_list = scheduled_reminder_minutes(
-    effective_reminders(event),
-    fallback_minutes,
-  );
+  const minutes_list = scheduled_reminder_minutes(effective_reminders(event));
 
   if (minutes_list.length === 0) {
     return [];
