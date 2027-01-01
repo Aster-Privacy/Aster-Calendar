@@ -48,6 +48,8 @@ export const fr = {
     key_trust_absent_title: "Supprimer la clé de chiffrement enregistrée ?",
     key_trust_absent_message:
       "La clé de chiffrement enregistrée de {{recipients}} est illisible sur cet appareil et aucune clé de chiffrement n’a été trouvée pour cette adresse. Si vous supprimez la clé enregistrée, la prochaine clé qui apparaît pour cette adresse est approuvée à la première utilisation. S’il n’y a toujours pas de clé au moment de l’envoi, une invitation à une adresse extérieure à Aster est envoyée sans chiffrement de bout en bout, sauf si vos paramètres exigent le chiffrement.",
+    key_trust_unsigned_detail:
+      "La clé du compte connue de {{email}} n’a pas signé cette clé de chiffrement. Une autre personne l’a peut-être publiée.",
     key_trust_partial_detail:
       "Une partie de la clé enregistrée de {{email}} est illisible et aucun remplacement n’a été trouvé. Cette partie est supprimée et la prochaine clé qui apparaît à sa place est approuvée à la première utilisation.",
     key_trust_unconfirmed_title: "Clé de chiffrement non confirmée",

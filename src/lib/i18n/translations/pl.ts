@@ -198,6 +198,8 @@ export const pl = {
     key_trust_absent_title: "Usunąć zapisany klucz szyfrowania?",
     key_trust_absent_message:
       "Zapisanego klucza szyfrowania dla {{recipients}} nie można odczytać na tym urządzeniu i nie znaleziono żadnego klucza szyfrowania dla tego adresu. Jeśli usuniesz zapisany klucz, następny klucz, który pojawi się dla tego adresu, zostanie uznany za zaufany przy pierwszym użyciu. Jeśli podczas wysyłania nadal nie będzie klucza, zaproszenie na adres spoza Aster zostanie wysłane bez szyfrowania end-to-end, chyba że Twoje ustawienia wymagają szyfrowania.",
+    key_trust_unsigned_detail:
+      "Znany klucz konta {{email}} nie podpisał tego klucza szyfrowania, więc mógł go opublikować ktoś inny.",
     key_trust_partial_detail:
       "Części zapisanego klucza dla {{email}} nie można odczytać i nie znaleziono zamiennika. Ta część zostanie usunięta, a następny klucz, który pojawi się w jej miejscu, zostanie uznany za zaufany przy pierwszym użyciu.",
     key_trust_unconfirmed_title: "Klucz szyfrowania niepotwierdzony",

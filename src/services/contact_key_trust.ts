@@ -27,6 +27,7 @@ import {
   clear_ratchet_lookup_misses,
   is_address_identity_absent,
 } from "./crypto/ratchet_prekey_bundle";
+import { is_entry_signed_by_owner } from "./crypto/address_entry_owner_binding";
 import { base64_to_array, compute_hash } from "./crypto/key_manager_core";
 import {
   has_unopenable_saved_key,
@@ -50,6 +51,7 @@ export interface ContactKeyChange {
   email: string;
   saved_key_unreadable: boolean;
   removes_saved_key: boolean;
+  unsigned?: boolean;
   fingerprints: ContactKeyFingerprint[];
 }
 
@@ -63,6 +65,7 @@ interface PublishedContactKeys {
   bundle: RecipientBundleBinding | null;
   address_rooted: boolean;
   owner_public_key: string | null;
+  owner_signed: boolean;
 }
 
 let prompt_handler: ContactKeyPromptHandler | null = null;
@@ -104,6 +107,14 @@ async function fetch_published_keys(
     },
     address_rooted: published?.scoped ?? false,
     owner_public_key,
+    owner_signed:
+      published?.scoped === true &&
+      owner_public_key !== null &&
+      (await is_entry_signed_by_owner(
+        pin_id,
+        published.entry,
+        owner_public_key,
+      )),
   };
 }
 
@@ -114,6 +125,7 @@ function same_published_keys(
   return (
     shown.owner_public_key === current.owner_public_key &&
     shown.address_rooted === current.address_rooted &&
+    shown.owner_signed === current.owner_signed &&
     shown.bundle?.kem_identity_key === current.bundle?.kem_identity_key &&
     shown.bundle?.signed_prekey === current.bundle?.signed_prekey &&
     shown.bundle?.signed_prekey_signature ===
@@ -126,6 +138,18 @@ function base64_to_hex(value: string): string {
   return Array.from(base64_to_array(value), (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
+}
+
+function lacks_known_account_signature(
+  published: PublishedContactKeys,
+  owner_prior: string | null,
+  keeps_identity: boolean,
+): boolean {
+  if (!published.address_rooted) return false;
+  if (!published.owner_public_key && !owner_prior) return false;
+  if (!published.owner_signed) return true;
+
+  return owner_prior !== null && !keeps_identity;
 }
 
 async function describe_change(
@@ -143,6 +167,9 @@ async function describe_change(
     throw new KeyPinUnavailableError(pin_id);
   }
 
+  const saved_owner_key = saved_owner === "unreadable" ? null : saved_owner;
+  let owner_prior = saved_owner_key;
+  let keeps_identity = false;
   const fingerprints: ContactKeyFingerprint[] = [];
   const add_fingerprint = (saved: string | null, current: string) => {
     fingerprints.push({ prior: saved === current ? null : saved, current });
@@ -150,10 +177,10 @@ async function describe_change(
 
   if (published.owner_public_key) {
     await load_openpgp();
-    add_fingerprint(
-      saved_owner === "unreadable" ? null : saved_owner,
-      await owner_key_fingerprint(published.owner_public_key),
-    );
+    const current = await owner_key_fingerprint(published.owner_public_key);
+
+    add_fingerprint(saved_owner_key, current);
+    if (saved_owner_key === current) owner_prior = null;
   }
 
   if (published.bundle) {
@@ -161,6 +188,10 @@ async function describe_change(
       base64_to_array(published.bundle.kem_identity_key),
     );
 
+    keeps_identity =
+      saved_identity !== null &&
+      saved_identity !== "unreadable" &&
+      saved_identity.fingerprint === current;
     add_fingerprint(
       saved_identity && saved_identity !== "unreadable"
         ? base64_to_hex(saved_identity.fingerprint)
@@ -175,6 +206,9 @@ async function describe_change(
     removes_saved_key:
       (saved_identity === "unreadable" && !published.bundle) ||
       (saved_owner === "unreadable" && !published.owner_public_key),
+    ...(lacks_known_account_signature(published, owner_prior, keeps_identity)
+      ? { unsigned: true }
+      : {}),
     fingerprints,
   };
 }

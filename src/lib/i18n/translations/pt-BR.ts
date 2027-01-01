@@ -47,6 +47,8 @@ export const pt_br = {
     key_trust_absent_title: "Remover a chave de criptografia salva?",
     key_trust_absent_message:
       "A chave de criptografia salva de {{recipients}} não pode ser lida neste dispositivo, e nenhuma chave de criptografia foi encontrada para este endereço. Se você remover a chave salva, a próxima chave que aparecer para este endereço será considerada confiável no primeiro uso. Se ainda não houver uma chave no momento do envio, um convite para um endereço fora do Aster será enviado sem criptografia de ponta a ponta, a menos que suas configurações exijam criptografia.",
+    key_trust_unsigned_detail:
+      "A chave da conta conhecida de {{email}} não assinou esta chave de criptografia, então outra pessoa pode tê-la publicado.",
     key_trust_partial_detail:
       "Parte da chave salva de {{email}} não pode ser lida, e nenhuma substituta foi encontrada. Essa parte será removida, e a próxima chave que aparecer no lugar dela será considerada confiável no primeiro uso.",
     key_trust_unconfirmed_title: "Chave de criptografia não confirmada",

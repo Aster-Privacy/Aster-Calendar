@@ -49,6 +49,8 @@ export const de = {
       "Gespeicherten Verschlüsselungsschlüssel entfernen?",
     key_trust_absent_message:
       "Der gespeicherte Verschlüsselungsschlüssel von {{recipients}} kann auf diesem Gerät nicht gelesen werden, und für diese Adresse wurde kein Verschlüsselungsschlüssel gefunden. Wenn Sie den gespeicherten Schlüssel entfernen, wird dem nächsten Schlüssel, der für diese Adresse erscheint, bei der ersten Verwendung vertraut. Gibt es beim Senden weiterhin keinen Schlüssel, wird eine Einladung an eine Adresse außerhalb von Aster ohne Ende-zu-Ende-Verschlüsselung gesendet, sofern Ihre Einstellungen keine Verschlüsselung verlangen.",
+    key_trust_unsigned_detail:
+      "Der bekannte Kontoschlüssel von {{email}} hat diesen Verschlüsselungsschlüssel nicht signiert. Er könnte also von jemand anderem veröffentlicht worden sein.",
     key_trust_partial_detail:
       "Ein Teil des gespeicherten Schlüssels von {{email}} kann nicht gelesen werden, und es wurde kein Ersatz gefunden. Dieser Teil wird entfernt, und dem nächsten Schlüssel, der an seiner Stelle erscheint, wird bei der ersten Verwendung vertraut.",
     key_trust_unconfirmed_title: "Verschlüsselungsschlüssel nicht bestätigt",

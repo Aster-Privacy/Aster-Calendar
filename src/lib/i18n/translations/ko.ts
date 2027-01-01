@@ -45,6 +45,8 @@ export const ko = {
     key_trust_absent_title: "저장된 암호화 키를 삭제할까요?",
     key_trust_absent_message:
       "이 기기에서 {{recipients}}의 저장된 암호화 키를 읽을 수 없으며 이 주소의 암호화 키를 찾지 못했습니다. 저장된 키를 삭제하면 이 주소에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다. 보낼 때도 키가 없으면 Aster 외부 주소로 보내는 초대는 설정에서 암호화를 필수로 지정하지 않은 한 종단 간 암호화 없이 전송됩니다.",
+    key_trust_unsigned_detail:
+      "{{email}}의 알려진 계정 키가 이 암호화 키에 서명하지 않았으므로 다른 사람이 게시했을 수 있습니다.",
     key_trust_partial_detail:
       "{{email}}의 저장된 키 일부를 읽을 수 없으며 대체할 키를 찾지 못했습니다. 해당 부분은 삭제되고 그 자리에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다.",
     key_trust_unconfirmed_title: "암호화 키가 확인되지 않음",
