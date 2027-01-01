@@ -45,6 +45,8 @@ export const zh_CN = {
     key_trust_absent_title: "要移除已保存的加密密钥吗？",
     key_trust_absent_message:
       "此设备无法读取 {{recipients}} 的已保存加密密钥，并且未找到此地址的加密密钥。如果移除已保存的密钥，此地址下次出现的密钥将在首次使用时被信任。如果发送时仍没有密钥，发往 Aster 以外地址的邀请将在没有端到端加密的情况下发送，除非您的设置要求加密。",
+    key_trust_unsigned_detail:
+      "无法使用你为 {{email}} 保存的账户密钥确认这个新密钥。联系人重置账户或更新账户密钥时会出现这种情况，但密钥也可能是由其他人发布的。信任它之前，请通过其他方式联系 {{email}} 并比较密钥。",
     key_trust_partial_detail:
       "{{email}} 的已保存密钥有一部分无法读取，并且未找到替代密钥。该部分将被移除，之后在其位置出现的下一个密钥将在首次使用时被信任。",
     key_trust_unconfirmed_title: "加密密钥未确认",

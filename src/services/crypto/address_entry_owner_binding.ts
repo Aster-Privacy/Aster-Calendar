@@ -75,17 +75,14 @@ export async function sign_entry_owner(
   }
 }
 
-export async function is_entry_signed_by_account(
+type OwnedEntry = EntryKeys & { owner_signature?: string | null };
+
+export async function is_entry_signed_by_owner(
   pin_id: string,
-  username: string,
-  entry: EntryKeys & { owner_signature?: string | null },
+  entry: OwnedEntry,
+  owner_public_key: string,
 ): Promise<boolean> {
   if (!entry.owner_signature) return false;
-
-  const owner_key = await get_recipient_public_key(username, pin_id);
-  const owner_public_key = owner_key.data?.public_key;
-
-  if (!owner_public_key) return false;
 
   let armored: string;
 
@@ -102,12 +99,26 @@ export async function is_entry_signed_by_account(
       owner_public_key,
     );
 
-    if (!signed) continue;
-
-    return (
-      (await check_owner_key_pin(pin_id, owner_public_key, false)) !== "changed"
-    );
+    if (signed) return true;
   }
 
   return false;
+}
+
+export async function is_entry_signed_by_account(
+  pin_id: string,
+  username: string,
+  entry: OwnedEntry,
+): Promise<boolean> {
+  if (!entry.owner_signature) return false;
+
+  const owner_key = await get_recipient_public_key(username, pin_id);
+  const owner_public_key = owner_key.data?.public_key;
+
+  if (!owner_public_key) return false;
+
+  return (
+    (await is_entry_signed_by_owner(pin_id, entry, owner_public_key)) &&
+    (await check_owner_key_pin(pin_id, owner_public_key, false)) !== "changed"
+  );
 }

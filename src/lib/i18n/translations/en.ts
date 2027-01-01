@@ -49,6 +49,8 @@ export const en: Translations = {
     key_trust_absent_title: "Remove the saved encryption key?",
     key_trust_absent_message:
       "The saved encryption key for {{recipients}} can't be read on this device, and no encryption key was found for this address. If you remove the saved key, the next key that appears for this address is trusted on first use. If there's still no key when you send, an invitation to an address outside Aster goes out without end-to-end encryption, unless your settings require encryption.",
+    key_trust_unsigned_detail:
+      "This new key couldn't be confirmed with the account key you saved for {{email}}. This happens when a contact resets their account or renews their account keys, but someone else might also have published the key. Before you trust it, contact {{email}} another way and compare the key.",
     key_trust_partial_detail:
       "Part of the saved key for {{email}} can't be read, and no replacement was found. That part is removed, and the next key that appears in its place is trusted on first use.",
     key_trust_unconfirmed_title: "Encryption key not confirmed",

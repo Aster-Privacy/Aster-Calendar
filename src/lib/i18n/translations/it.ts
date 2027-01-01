@@ -49,6 +49,8 @@ export const it = {
     key_trust_absent_title: "Rimuovere la chiave di crittografia salvata?",
     key_trust_absent_message:
       "La chiave di crittografia salvata di {{recipients}} non può essere letta su questo dispositivo e non è stata trovata alcuna chiave di crittografia per questo indirizzo. Se rimuovi la chiave salvata, la prossima chiave che compare per questo indirizzo viene considerata attendibile al primo utilizzo. Se al momento dell’invio non c’è ancora una chiave, un invito a un indirizzo esterno ad Aster viene inviato senza crittografia end-to-end, a meno che le tue impostazioni non richiedano la crittografia.",
+    key_trust_unsigned_detail:
+      "Non è stato possibile confermare questa nuova chiave con la chiave dell'account che hai salvato per {{email}}. Succede quando un contatto reimposta il proprio account o rinnova le chiavi dell'account, ma la chiave potrebbe anche essere stata pubblicata da qualcun altro. Prima di considerarla attendibile, contatta {{email}} in un altro modo e confronta la chiave.",
     key_trust_partial_detail:
       "Una parte della chiave salvata di {{email}} non può essere letta e non è stata trovata una chiave sostitutiva. Quella parte viene rimossa e la prossima chiave che compare al suo posto viene considerata attendibile al primo utilizzo.",
     key_trust_unconfirmed_title: "Chiave di crittografia non confermata",
