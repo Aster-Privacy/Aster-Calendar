@@ -142,14 +142,16 @@ function base64_to_hex(value: string): string {
 
 function lacks_known_account_signature(
   published: PublishedContactKeys,
-  owner_prior: string | null,
-  keeps_identity: boolean,
+  saved_owner_key: string | null,
+  owner_changed: boolean,
+  identity_changed: boolean,
 ): boolean {
-  if (!published.address_rooted) return false;
-  if (!published.owner_public_key && !owner_prior) return false;
-  if (!published.owner_signed) return true;
+  if (!saved_owner_key) return false;
+  if (owner_changed) return true;
 
-  return owner_prior !== null && !keeps_identity;
+  return (
+    published.address_rooted && identity_changed && !published.owner_signed
+  );
 }
 
 async function describe_change(
@@ -168,8 +170,8 @@ async function describe_change(
   }
 
   const saved_owner_key = saved_owner === "unreadable" ? null : saved_owner;
-  let owner_prior = saved_owner_key;
-  let keeps_identity = false;
+  let owner_changed = false;
+  let identity_changed = false;
   const fingerprints: ContactKeyFingerprint[] = [];
   const add_fingerprint = (saved: string | null, current: string) => {
     fingerprints.push({ prior: saved === current ? null : saved, current });
@@ -180,7 +182,7 @@ async function describe_change(
     const current = await owner_key_fingerprint(published.owner_public_key);
 
     add_fingerprint(saved_owner_key, current);
-    if (saved_owner_key === current) owner_prior = null;
+    owner_changed = saved_owner_key !== current;
   }
 
   if (published.bundle) {
@@ -188,10 +190,10 @@ async function describe_change(
       base64_to_array(published.bundle.kem_identity_key),
     );
 
-    keeps_identity =
-      saved_identity !== null &&
-      saved_identity !== "unreadable" &&
-      saved_identity.fingerprint === current;
+    identity_changed =
+      saved_identity === null ||
+      saved_identity === "unreadable" ||
+      saved_identity.fingerprint !== current;
     add_fingerprint(
       saved_identity && saved_identity !== "unreadable"
         ? base64_to_hex(saved_identity.fingerprint)
@@ -206,7 +208,12 @@ async function describe_change(
     removes_saved_key:
       (saved_identity === "unreadable" && !published.bundle) ||
       (saved_owner === "unreadable" && !published.owner_public_key),
-    ...(lacks_known_account_signature(published, owner_prior, keeps_identity)
+    ...(lacks_known_account_signature(
+      published,
+      saved_owner_key,
+      owner_changed,
+      identity_changed,
+    )
       ? { unsigned: true }
       : {}),
     fingerprints,

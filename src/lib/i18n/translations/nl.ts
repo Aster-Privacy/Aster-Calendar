@@ -49,7 +49,7 @@ export const nl = {
     key_trust_absent_message:
       "De opgeslagen versleutelingssleutel van {{recipients}} kan op dit apparaat niet worden gelezen en er is geen versleutelingssleutel gevonden voor dit adres. Als je de opgeslagen sleutel verwijdert, wordt de volgende sleutel die voor dit adres verschijnt bij het eerste gebruik vertrouwd. Als er bij het verzenden nog steeds geen sleutel is, wordt een uitnodiging naar een adres buiten Aster zonder end-to-end-versleuteling verzonden, tenzij je instellingen versleuteling vereisen.",
     key_trust_unsigned_detail:
-      "De bekende accountsleutel van {{email}} heeft deze versleutelingssleutel niet ondertekend, dus mogelijk heeft iemand anders de sleutel gepubliceerd.",
+      "De accountsleutel die je voor {{email}} hebt opgeslagen, heeft deze nieuwe sleutel niet ondertekend. Dit gebeurt wanneer een contact het account opnieuw instelt, maar iemand anders kan de sleutel ook hebben gepubliceerd. Neem op een andere manier contact op met {{email}} en vergelijk de sleutel voordat je deze vertrouwt.",
     key_trust_partial_detail:
       "Een deel van de opgeslagen sleutel van {{email}} kan niet worden gelezen en er is geen vervanging gevonden. Dat deel wordt verwijderd en de volgende sleutel die ervoor in de plaats komt, wordt bij het eerste gebruik vertrouwd.",
     key_trust_unconfirmed_title: "Versleutelingssleutel niet bevestigd",

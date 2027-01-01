@@ -48,7 +48,7 @@ export const es = {
     key_trust_absent_message:
       "La clave de cifrado guardada de {{recipients}} no se puede leer en este dispositivo y no se encontró ninguna clave de cifrado para esta dirección. Si eliminas la clave guardada, se confiará en la próxima clave que aparezca para esta dirección la primera vez que se use. Si al enviar sigue sin haber una clave, una invitación a una dirección externa a Aster se envía sin cifrado de extremo a extremo, salvo que tu configuración exija el cifrado.",
     key_trust_unsigned_detail:
-      "La clave de la cuenta conocida de {{email}} no firmó esta clave de cifrado, así que es posible que la haya publicado otra persona.",
+      "La clave de cuenta que guardaste de {{email}} no firmó esta clave nueva. Esto ocurre cuando un contacto restablece su cuenta, pero también es posible que otra persona haya publicado la clave. Antes de confiar en ella, contacta con {{email}} por otro medio y compara la clave.",
     key_trust_partial_detail:
       "Una parte de la clave guardada de {{email}} no se puede leer y no se encontró ningún reemplazo. Esa parte se elimina y se confiará en la próxima clave que aparezca en su lugar la primera vez que se use.",
     key_trust_unconfirmed_title: "Clave de cifrado sin confirmar",

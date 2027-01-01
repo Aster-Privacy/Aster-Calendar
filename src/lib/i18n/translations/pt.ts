@@ -48,7 +48,7 @@ export const pt = {
     key_trust_absent_message:
       "A chave de encriptação guardada de {{recipients}} não pode ser lida neste dispositivo e não foi encontrada nenhuma chave de encriptação para este endereço. Se remover a chave guardada, a próxima chave que aparecer para este endereço é considerada fidedigna na primeira utilização. Se continuar a não haver uma chave no momento do envio, um convite para um endereço fora do Aster é enviado sem encriptação ponto a ponto, a menos que as suas definições exijam encriptação.",
     key_trust_unsigned_detail:
-      "A chave da conta conhecida de {{email}} não assinou esta chave de encriptação, pelo que outra pessoa pode tê-la publicado.",
+      "A chave da conta que guardou para {{email}} não assinou esta nova chave. Isto acontece quando um contacto repõe a conta, mas outra pessoa também pode ter publicado a chave. Antes de confiar nela, contacte {{email}} por outro meio e compare a chave.",
     key_trust_partial_detail:
       "Parte da chave guardada de {{email}} não pode ser lida e não foi encontrada nenhuma substituta. Essa parte é removida e a próxima chave que aparecer no seu lugar é considerada fidedigna na primeira utilização.",
     key_trust_unconfirmed_title: "Chave de encriptação não confirmada",

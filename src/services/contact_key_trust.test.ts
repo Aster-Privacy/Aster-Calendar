@@ -404,9 +404,27 @@ describe("review_contact_key", () => {
       );
     });
 
-    it("says nothing when only the account key changed", async () => {
+    it("says so when only the account key changed", async () => {
       await publish_entry(saved_entry_key, reset_account.privateKey);
       h.owner_key = reset_account.publicKey;
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBe(true);
+    });
+
+    it("says nothing when the same key is published without a signature", async () => {
+      await publish_entry(saved_entry_key, null);
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBeUndefined();
+    });
+
+    it("says nothing when no account key is saved", async () => {
+      h.store.clear();
+      await check_and_pin_identity(CONTACT, saved_entry_key);
+      await publish_entry(await make_entry_key(), null);
       answer(true);
 
       expect(await review_contact_key(CONTACT)).toBe("trusted");
