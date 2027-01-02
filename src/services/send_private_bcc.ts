@@ -116,9 +116,12 @@ export async function encrypt_with_private_bcc(
     allow_non_post_quantum,
   );
 
-  const recipient_bodies: Record<string, string> = {
-    ...shared.recipient_bodies,
-  };
+  const listed = new Set(shared_internal.map((r) => r.trim().toLowerCase()));
+  const recipient_bodies: Record<string, string> = Object.fromEntries(
+    Object.entries(shared.recipient_bodies ?? {}).filter(([address]) =>
+      listed.has(address.trim().toLowerCase()),
+    ),
+  );
 
   for (const recipient of hidden) {
     const own = await encrypt_for_recipients(

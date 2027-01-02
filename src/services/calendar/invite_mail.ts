@@ -67,6 +67,7 @@ import {
   type ItipMethod,
   type ItipParty,
 } from "./itip";
+import { find_own_recipients } from "./own_addresses";
 import { sanitize_calendar_email, sanitize_calendar_text } from "./sanitize";
 
 export type Translate = (
@@ -495,7 +496,13 @@ async function guest_consent(
   sender_email: string,
   withheld: WithheldGuests,
 ): Promise<PostQuantumConsent> {
-  const internal = addresses.filter(is_internal_recipient);
+  const own_guests = await find_own_recipients(addresses, sender_email).catch(
+    () => new Set<string>(),
+  );
+  const internal = addresses.filter(
+    (address) =>
+      is_internal_recipient(address) && !own_guests.has(guest_address(address)),
+  );
   const nothing_to_ask = { proceed: true, allow_non_post_quantum: false };
 
   if (internal.length === 0) return nothing_to_ask;

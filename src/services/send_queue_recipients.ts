@@ -23,6 +23,7 @@ import {
   extract_username_from_email,
   get_recipient_public_key,
 } from "./api/keys";
+import { find_own_recipients } from "./calendar/own_addresses";
 import { is_internal_recipient } from "./recipient_classification";
 import { has_session } from "./saved_session";
 import { create_error } from "./send_queue_types";
@@ -50,6 +51,7 @@ import {
   looks_like_unregistered_ghost_email,
 } from "@/stores/ghost_alias_store";
 import { get_active_translations } from "@/lib/i18n/translations";
+import { derive_own_public_key } from "@/utils/email_crypto";
 
 export function plain_text_to_html(text: string): string {
   return text
@@ -329,7 +331,29 @@ export async function fetch_internal_public_keys(
   const internal_recipients = recipients.filter(is_internal_recipient);
   const public_keys: string[] = [];
 
+  if (internal_recipients.length === 0) return public_keys;
+
+  const own_recipients = await find_own_recipients(
+    internal_recipients,
+    sender_email,
+  );
+
+  if (own_recipients.size > 0) {
+    const own_key = await derive_own_public_key();
+
+    if (!own_key) {
+      throw create_error(
+        "encryption_failed",
+        get_active_translations().errors.cannot_send_no_recipient_keys,
+      );
+    }
+
+    public_keys.push(own_key);
+  }
+
   for (const recipient of internal_recipients) {
+    if (own_recipients.has(recipient.trim().toLowerCase())) continue;
+
     const username = await resolve_username_for_key_lookup(recipient);
 
     if (!username) {

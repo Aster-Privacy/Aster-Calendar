@@ -48,7 +48,10 @@ const is_recipient_flagged_untrusted = vi.fn();
 const route_prompt = vi.fn();
 const preferences = { require_encryption: false };
 const get_preferences = vi.fn();
-const session = vi.hoisted(() => ({ account_id: "user-1" }));
+const session = vi.hoisted(() => ({
+  account_id: "user-1",
+  email: "host@astermail.org",
+}));
 let cached_preferences: { require_encryption: boolean } | null = preferences;
 
 vi.mock("@/services/send_queue", () => ({
@@ -88,6 +91,9 @@ vi.mock("@/services/crypto/ratchet_identity_pin", async (import_original) => ({
 vi.mock("@/services/account_manager", async (import_original) => ({
   ...(await import_original<Record<string, unknown>>()),
   get_current_account_id: async () => "acct-1",
+  get_current_account: async () => ({
+    user: { username: "host", email: session.email },
+  }),
 }));
 
 vi.mock("@/services/api/preferences", async (import_original) => ({
@@ -103,6 +109,8 @@ const { set_post_quantum_prompt_handler } =
   await import("@/services/post_quantum_consent");
 const { set_recipient_route_prompt_handler } =
   await import("@/services/recipient_route_consent");
+const { clear_own_addresses, set_own_addresses } =
+  await import("@/services/calendar/own_addresses");
 const { clear_recipient_classification_cache } =
   await import("@/services/recipient_classification");
 const { clear_guest_key_pins, pin_guest_key } =
@@ -200,6 +208,8 @@ function invite_result(emails: string[]) {
 }
 
 beforeEach(() => {
+  session.email = "host@astermail.org";
+  clear_own_addresses();
   clear_guest_key_pins();
   clear_recipient_classification_cache();
   preferences.require_encryption = false;
@@ -573,6 +583,7 @@ describe("guest keys on invitations", () => {
   });
 
   it("asks before a reply downgrades and holds it when declined", async () => {
+    session.email = "me@astermail.org";
     check_post_quantum_status.mockResolvedValue(
       coverage({ missing: [HOST.email] }),
     );
@@ -594,6 +605,7 @@ describe("guest keys on invitations", () => {
   });
 
   it("reports a blocked reply and sends with consent otherwise", async () => {
+    session.email = "me@astermail.org";
     const attendee = { email: "me@astermail.org", display_name: null };
     const reply = () =>
       send_reply({
@@ -619,6 +631,33 @@ describe("guest keys on invitations", () => {
     expect(
       (queue_email.mock.calls[0][0] as QueuedEmail).allow_non_post_quantum,
     ).toBe(true);
+  });
+
+  it("asks nothing about one of your own addresses", async () => {
+    check_post_quantum_status.mockImplementation(async (list: string[]) =>
+      coverage({ missing: list }),
+    );
+
+    const [email] = await invite(["Ho.st+team@astermail.org"]);
+
+    expect(email.to).toEqual(["Ho.st+team@astermail.org"]);
+    expect(email.allow_non_post_quantum).toBe(false);
+    expect(prompt).not.toHaveBeenCalled();
+  });
+
+  it("asks about another person on your own domain", async () => {
+    set_own_addresses([], ["shared.example"]);
+    get_recipient_public_key.mockResolvedValue({
+      data: { internal: true, public_key: "MEMBER-KEY" },
+    });
+    check_post_quantum_status.mockImplementation(async (list: string[]) =>
+      coverage({ missing: list }),
+    );
+
+    const [email] = await invite(["bob@shared.example"]);
+
+    expect(email.to).toEqual(["bob@shared.example"]);
+    expect(prompt).toHaveBeenCalledWith(["bob@shared.example"], []);
   });
 
   it("leaves internal guests on the existing path", async () => {
