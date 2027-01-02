@@ -231,7 +231,7 @@ function keep_monotonic_fields(
 function keep_added_history(
   merged: VaultRecord,
   server: EncryptedVault,
-  base: EncryptedVault,
+  base: EncryptedVault | null,
   next: EncryptedVault,
 ): void {
   const added = <T>(
@@ -247,10 +247,10 @@ function keep_added_history(
     return (stored ?? []).filter((entry) => !known.has(JSON.stringify(entry)));
   };
 
-  if (!same(next.previous_keys, base.previous_keys)) {
+  if (!same(next.previous_keys, base?.previous_keys)) {
     const keys = added(
       server.previous_keys,
-      base.previous_keys,
+      base?.previous_keys,
       next.previous_keys,
     );
 
@@ -259,10 +259,10 @@ function keep_added_history(
     }
   }
 
-  if (!same(next.legacy_identity_keys, base.legacy_identity_keys)) {
+  if (!same(next.legacy_identity_keys, base?.legacy_identity_keys)) {
     const keys = added(
       server.legacy_identity_keys,
-      base.legacy_identity_keys,
+      base?.legacy_identity_keys,
       next.legacy_identity_keys,
     );
 
@@ -274,10 +274,10 @@ function keep_added_history(
     }
   }
 
-  if (!same(next.ratchet_previous_keys, base.ratchet_previous_keys)) {
+  if (!same(next.ratchet_previous_keys, base?.ratchet_previous_keys)) {
     const sets = added(
       server.ratchet_previous_keys,
-      base.ratchet_previous_keys,
+      base?.ratchet_previous_keys,
       next.ratchet_previous_keys,
     );
 
@@ -289,6 +289,46 @@ function keep_added_history(
       );
     }
   }
+}
+
+const FIELDS_WRITTEN_WITHOUT_BASE: ReadonlySet<string> = new Set<
+  keyof EncryptedVault
+>([
+  "identity_key",
+  "previous_keys",
+  "legacy_identity_keys",
+  "signed_prekey",
+  "signed_prekey_private",
+  "recovery_codes",
+  "ratchet_identity_key",
+  "ratchet_identity_public",
+  "ratchet_signed_prekey",
+  "ratchet_signed_prekey_public",
+  "ratchet_pq_identity_key",
+  "ratchet_pq_identity_public",
+  "ratchet_pq_identity_seed",
+  "ratchet_previous_keys",
+  "ratchet_regen_v4_done",
+  "data_kek",
+  "data_kek_random",
+  "storage_rekey",
+  "mk_created_at",
+  "kdf_version",
+]);
+
+function keep_replaced_identity(
+  merged: VaultRecord,
+  server: EncryptedVault,
+  base: EncryptedVault | null,
+): void {
+  const replaced = server.identity_key;
+  const previous = (merged.previous_keys as string[] | undefined) ?? [];
+
+  if (!replaced || replaced === merged.identity_key) return;
+  if (base && base.identity_key === replaced) return;
+  if (previous.includes(replaced)) return;
+
+  merged.previous_keys = [replaced, ...previous];
 }
 
 export function merge_vault_for_write(
@@ -308,6 +348,9 @@ export function merge_vault_for_write(
   for (const key of keys) {
     if (key === "legacy_keks" || key === "vault_format") continue;
     if (is_storage_key_field(key) && !owns_storage_key) continue;
+    if (!base && key in merged && !FIELDS_WRITTEN_WITHOUT_BASE.has(key)) {
+      continue;
+    }
 
     const changed = base_record
       ? !same(next_record[key], base_record[key])
@@ -322,7 +365,8 @@ export function merge_vault_for_write(
     }
   }
 
-  if (base) keep_added_history(merged, server, base, next);
+  keep_added_history(merged, server, base, next);
+  keep_replaced_identity(merged, server, base);
 
   const legacy_keks = merge_legacy_keks(
     server.legacy_keks,
@@ -364,14 +408,28 @@ export function merge_vault_for_write(
   );
 }
 
-export function is_vault_conflict(response: {
+const DROPPED_KEY_CODE = "identity_continuity_required";
+
+interface VaultWriteError {
   status?: number;
   code?: string;
-}): boolean {
+  server_code?: string;
+  error?: string;
+}
+
+function drops_published_key(response: VaultWriteError): boolean {
+  return [response.server_code, response.code, response.error].some((text) =>
+    text?.toLowerCase().includes(DROPPED_KEY_CODE),
+  );
+}
+
+export function is_vault_conflict(response: VaultWriteError): boolean {
   return is_conflict(response);
 }
 
-function is_conflict(response: { status?: number; code?: string }): boolean {
+function is_conflict(response: VaultWriteError): boolean {
+  if (drops_published_key(response)) return false;
+
   return response.status === 409 || response.code === "CONFLICT";
 }
 
