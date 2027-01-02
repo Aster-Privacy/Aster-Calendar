@@ -10269,9 +10269,9 @@ export const tr = {
     recovery_previous_password_use:
       "Önceki şifremi gir",
     recovery_previous_password_skipped_warning:
-      "Parolanız sıfırlandı ve şifreleme anahtarlarınız korunuyor, ancak önceki parolanızla kilitli kalıyor. Bu parolayı Aster Mail uygulamasındaki Verileri kurtar başlığından girene kadar postanız okunamaz ve parola değiştirme işlemi başarısız olur.",
+      "Yeni bir şifreleme anahtarı alırsınız ve bundan sonra gelen postaları okuyabilirsiniz. Önceki postalarınız, Verileri kurtar seçeneğini seçip önceki parolanızı girene kadar kilitli kalır.",
     review_keys_left_locked:
-      "Şifreleme anahtarlarınız korunuyor ancak hâlâ önceki parolanızla kilitli. Postanızı okumak için Aster Mail uygulamasını açın, başlıktaki Verileri kurtar seçeneğini belirleyin ve o parolayı girin. Bunu yapana kadar parola değiştirme işlemi başarısız olur.",
+      "Hesabınızın yeni bir şifreleme anahtarı var. Önceki postalarınızı okumak için başlıktaki Verileri kurtar seçeneğini seçin ve önceki parolanızı girin.",
     reset_current_password_optional: "Mevcut parola (isteğe bağlı)",
     reset_current_password_hint:
       "Mevcut parolanızı hatırlıyorsanız buraya girin; önceki postalarınız oturum açar açmaz kullanılabilir olur. Boş bırakırsanız önceki postalarınızı daha sonra bir kurtarma koduyla açabilirsiniz.",

@@ -69,6 +69,7 @@ import {
   ESCROW_RESCUE_DEFERRED,
   rescue_account_key_from_escrow,
 } from "@/services/crypto/recovery_escrow_rescue";
+import { replace_locked_identity } from "@/services/crypto/recovery_identity_replace";
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
 import {
   is_master_key_vault,
@@ -237,7 +238,10 @@ export function use_recovery_flow() {
   const [stored_recovery_email, set_stored_recovery_email] =
     useState<StoredRecoveryEmail | null>(null);
 
-  const resolve_username = (): { name: string; domain: SignupDomain } | null => {
+  const resolve_username = (): {
+    name: string;
+    domain: SignupDomain;
+  } | null => {
     const typed = username.trim();
     const at_index = typed.indexOf("@");
     const typed_domain =
@@ -265,7 +269,10 @@ export function use_recovery_flow() {
       set_email_domain(typed_account_domain);
     }
 
-    return { name: clean_username, domain: typed_account_domain ?? email_domain };
+    return {
+      name: clean_username,
+      domain: typed_account_domain ?? email_domain,
+    };
   };
 
   const handle_email_next = () => {
@@ -314,10 +321,7 @@ export function use_recovery_flow() {
     set_step("processing");
     set_processing_status(t("auth.sending_reset_link"));
 
-    const send_error = await request_reset_link(
-      resolved.name,
-      resolved.domain,
-    );
+    const send_error = await request_reset_link(resolved.name, resolved.domain);
 
     if (send_error) {
       set_error(send_error);
@@ -466,7 +470,7 @@ export function use_recovery_flow() {
     const old_vault: EncryptedVault = { ...source_vault };
 
     set_processing_status(t("auth.recovering_account_data"));
-    const { vault, identity_locked } = await reseal_recovery_vault(
+    const resealed = await reseal_recovery_vault(
       source_vault,
       unlocked_keys,
       password,
@@ -474,6 +478,12 @@ export function use_recovery_flow() {
       server_write_count,
       email,
     );
+    const identity_locked = resealed.identity_locked;
+    const replaced = identity_locked
+      ? await replace_locked_identity(resealed.vault, password, email)
+      : null;
+    const vault = replaced?.vault ?? resealed.vault;
+    const fresh_keys = replaced?.fresh_keys;
 
     const salt = crypto.getRandomValues(new Uint8Array(32));
     const {
@@ -553,10 +563,10 @@ export function use_recovery_flow() {
           new_backup.encrypted_data,
           new_backup.nonce,
           new_backup.salt,
-          undefined,
-          undefined,
-          undefined,
-          undefined,
+          fresh_keys?.identity_key,
+          fresh_keys?.signed_prekey,
+          fresh_keys?.signed_prekey_signature,
+          fresh_keys?.pgp_key,
           vault_uses_master_key ? MASTER_KEY_VAULT_FORMAT : undefined,
           rescued_account_key?.token,
           rescued_account_key?.fingerprint,

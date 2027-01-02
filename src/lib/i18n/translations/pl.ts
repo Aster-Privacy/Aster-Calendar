@@ -10602,9 +10602,9 @@ export const pl = {
     recovery_previous_password_use:
       "Wpisz moje poprzednie hasło",
     recovery_previous_password_skipped_warning:
-      "Hasło zostało zresetowane, a klucze szyfrowania zachowane, ale pozostają zablokowane poprzednim hasłem. Poczty nie da się odczytać, dopóki nie wpiszesz tego hasła na banerze Odzyskaj dane w Aster Mail, i do tego czasu zmiana hasła się nie powiedzie.",
+      "Otrzymasz nowy klucz szyfrowania, więc odczytasz pocztę, która przyjdzie od teraz. Wcześniejsza poczta pozostanie zablokowana, dopóki nie wybierzesz opcji Odzyskaj dane i nie wpiszesz poprzedniego hasła.",
     review_keys_left_locked:
-      "Twoje klucze szyfrowania zostały zachowane, ale nadal są zablokowane poprzednim hasłem. Aby czytać pocztę, otwórz Aster Mail, wybierz na banerze opcję Odzyskaj dane i wpisz to hasło. Do tego czasu zmiana hasła się nie powiedzie.",
+      "Twoje konto ma nowy klucz szyfrowania. Aby odczytać wcześniejszą pocztę, wybierz Odzyskaj dane na banerze i wpisz poprzednie hasło.",
     reset_current_password_optional: "Obecne hasło (opcjonalnie)",
     reset_current_password_hint:
       "Jeśli pamiętasz obecne hasło, wpisz je tutaj, a wcześniejsza poczta będzie dostępna od razu po zalogowaniu. Jeśli zostawisz to pole puste, możesz później odblokować wcześniejszą pocztę kodem odzyskiwania.",
