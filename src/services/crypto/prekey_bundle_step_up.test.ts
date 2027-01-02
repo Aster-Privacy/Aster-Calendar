@@ -22,6 +22,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   decline_bundle_step_up,
+  note_bundle_step_up_shown,
   register_bundle_step_up,
 } from "@/services/crypto/prekey_bundle_step_up";
 
@@ -82,6 +83,19 @@ describe("prekey bundle publish confirmation", () => {
     register_bundle_step_up(prompt);
   });
 
+  it("uploads nothing for an account that is no longer signed in", async () => {
+    put.mockResolvedValue({ data: {} });
+
+    const result = await upload_prekey_bundle_result(
+      vault_for("c2lnbmVkb3V0"),
+      undefined,
+      "earlier-user",
+    );
+
+    expect(result).toEqual({ ok: false, code: "account_changed" });
+    expect(put).not.toHaveBeenCalled();
+  });
+
   it("does not ask when the server accepts a first upload", async () => {
     put.mockResolvedValue({ data: {} });
 
@@ -112,6 +126,35 @@ describe("prekey bundle publish confirmation", () => {
     await upload_prekey_bundle_result(vault_for("dGhpcmQ="));
 
     expect(prompt).toHaveBeenCalledTimes(1);
+  });
+
+  it("counts a prompt as shown only while the page is visible", async () => {
+    const visibility = vi
+      .spyOn(document, "visibilityState", "get")
+      .mockReturnValue("hidden");
+    const ask = async (identity: string) => {
+      vi.resetModules();
+      const restarted = await import("@/services/crypto/prekey_bundle_step_up");
+
+      restarted.register_bundle_step_up(prompt);
+      restarted.request_bundle_step_up(identity, async () => true);
+    };
+
+    const stop_hidden = note_bundle_step_up_shown("aGlkZGVu");
+
+    stop_hidden();
+    visibility.mockReturnValue("visible");
+    document.dispatchEvent(new Event("visibilitychange"));
+    await ask("aGlkZGVu");
+    expect(prompt).toHaveBeenCalledTimes(1);
+
+    visibility.mockReturnValue("hidden");
+    note_bundle_step_up_shown("c2Vlbg==");
+    visibility.mockReturnValue("visible");
+    document.dispatchEvent(new Event("visibilitychange"));
+    await ask("c2Vlbg==");
+    expect(prompt).toHaveBeenCalledTimes(1);
+    visibility.mockRestore();
   });
 
   it("waits a day after a canceled prompt, also after a restart", async () => {

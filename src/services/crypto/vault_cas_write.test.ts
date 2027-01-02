@@ -942,6 +942,79 @@ describe("vault writes from two writers", () => {
   });
 
   it(
+    "goes past the full history only by the set a save replaces",
+    LONG_TEST,
+    async () => {
+      const current = (name: string) => ({
+        ...key_set(name),
+        ratchet_identity_key: `${name}-key`.padEnd(5500, "."),
+        ratchet_signed_prekey: `${name}-prekey`,
+      });
+      const base = {
+        ...base_vault(),
+        ...current("current"),
+        ratchet_previous_keys: large_sets("held", 87),
+      } as unknown as EncryptedVault;
+      const replaced = (...added: unknown[]) =>
+        ({
+          ...base,
+          ...current("renewed"),
+          ratchet_previous_keys: [
+            current("current"),
+            ...added,
+            ...(base.ratchet_previous_keys ?? []),
+          ],
+        }) as unknown as EncryptedVault;
+
+      await put_server_vault(base);
+      server.bodies = [];
+
+      expect(
+        await write_vault_merged({
+          next: replaced(current("unrelated")),
+          base,
+          passphrase: PASSWORD,
+        }),
+      ).toEqual({ status: "failed", error: "key_history_full" });
+      expect(server.bodies).toHaveLength(0);
+
+      const written = await write_vault_merged({
+        next: replaced(),
+        base,
+        passphrase: PASSWORD,
+      });
+
+      expect(written.status).toBe("written");
+      expect(
+        written.status === "written" &&
+          written.vault.ratchet_previous_keys?.length,
+      ).toBe(88);
+
+      const huge = {
+        ...base,
+        ratchet_previous_keys: large_sets("held", 135),
+      } as unknown as EncryptedVault;
+
+      await put_server_vault(huge);
+
+      expect(
+        await write_vault_merged({
+          next: {
+            ...huge,
+            ...current("renewed"),
+            ratchet_previous_keys: [
+              current("current"),
+              ...(huge.ratchet_previous_keys ?? []),
+            ],
+          } as unknown as EncryptedVault,
+          base: huge,
+          passphrase: PASSWORD,
+        }),
+      ).toEqual({ status: "failed", error: "key_history_full" });
+    },
+  );
+
+  it(
     "refuses a merge that outgrows the history and still saves the rest",
     LONG_TEST,
     async () => {

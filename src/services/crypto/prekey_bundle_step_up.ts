@@ -64,6 +64,22 @@ export function decline_bundle_step_up(identity_key: string): void {
   }
 }
 
+export function note_bundle_step_up_shown(identity_key: string): () => void {
+  const stop = () => document.removeEventListener("visibilitychange", save);
+
+  function save(): void {
+    if (document.visibilityState !== "visible") return;
+
+    stop();
+    decline_bundle_step_up(identity_key);
+  }
+
+  document.addEventListener("visibilitychange", save);
+  save();
+
+  return stop;
+}
+
 function declined_recently(identity_key: string): boolean {
   try {
     const declined_at = Number(

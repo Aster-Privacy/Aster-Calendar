@@ -26,6 +26,7 @@ import { StepUpModal } from "@/components/settings/step_up_modal";
 import { use_i18n } from "@/lib/i18n/context";
 import {
   decline_bundle_step_up,
+  note_bundle_step_up_shown,
   register_bundle_step_up,
   type BundleStepUpRequest,
 } from "@/services/crypto/prekey_bundle_step_up";
@@ -35,6 +36,11 @@ export function BundleStepUpPrompt(): React.ReactElement | null {
   const [request, set_request] = useState<BundleStepUpRequest | null>(null);
 
   useEffect(() => register_bundle_step_up(set_request), []);
+
+  useEffect(
+    () => (request ? note_bundle_step_up_shown(request.identity_key) : undefined),
+    [request],
+  );
 
   const confirm = async (credentials: StepUpCredentials) => {
     if (!request) return;
