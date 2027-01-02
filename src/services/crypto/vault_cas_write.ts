@@ -23,6 +23,7 @@ import type { EncryptedVault } from "./key_manager";
 import type { ApiResponse } from "@/services/api/client/helpers";
 
 import { decrypt_vault, encrypt_vault } from "./key_manager";
+import { stored_ratchet_key_set } from "./key_manager_core";
 import {
   get_passphrase_bytes,
   get_passphrase_from_memory,
@@ -62,6 +63,9 @@ import { ignore_error } from "@/lib/ignore_error";
 
 export const VAULT_PATH = "/crypto/v1/keys/vault";
 export const MAX_VAULT_CONFLICT_RETRIES = 3;
+export const VAULT_TOO_LARGE = "vault_too_large";
+export const VAULT_JSON_LIMIT_BYTES =
+  ((1024 * 1024 - 8 * 1024) * 3) / 4 - 32;
 
 export const STORAGE_KEY_FIELDS = [
   "data_kek",
@@ -316,6 +320,50 @@ const FIELDS_WRITTEN_WITHOUT_BASE: ReadonlySet<string> = new Set<
   "kdf_version",
 ]);
 
+const CURRENT_KEY_FIELDS: readonly (readonly (keyof EncryptedVault)[])[] = [
+  ["identity_key", "signed_prekey", "signed_prekey_private"],
+  [
+    "ratchet_identity_key",
+    "ratchet_identity_public",
+    "ratchet_signed_prekey",
+    "ratchet_signed_prekey_public",
+    "ratchet_pq_identity_key",
+    "ratchet_pq_identity_public",
+    "ratchet_pq_identity_seed",
+  ],
+];
+
+function held_current_fields(server: EncryptedVault): ReadonlySet<string> {
+  return new Set(
+    CURRENT_KEY_FIELDS.filter(([private_key]) => server[private_key]).flat(),
+  );
+}
+
+function keep_unused_keys(merged: VaultRecord, next: EncryptedVault): void {
+  const vault = merged as unknown as EncryptedVault;
+  const previous = vault.previous_keys ?? [];
+
+  if (
+    next.identity_key &&
+    next.identity_key !== vault.identity_key &&
+    !previous.includes(next.identity_key)
+  ) {
+    merged.previous_keys = [next.identity_key, ...previous];
+  }
+
+  const unused = stored_ratchet_key_set(next);
+
+  if (!unused) return;
+
+  const history = merge_ratchet_key_history(
+    current_ratchet_key_set(vault),
+    vault.ratchet_previous_keys,
+    [unused],
+  );
+
+  if (history.length > 0) merged.ratchet_previous_keys = history;
+}
+
 function keep_replaced_identity(
   merged: VaultRecord,
   server: EncryptedVault,
@@ -344,10 +392,12 @@ export function merge_vault_for_write(
     ...Object.keys(next_record),
     ...Object.keys(base_record ?? {}),
   ]);
+  const held_fields = base ? null : held_current_fields(server);
 
   for (const key of keys) {
     if (key === "legacy_keks" || key === "vault_format") continue;
     if (is_storage_key_field(key) && !owns_storage_key) continue;
+    if (held_fields?.has(key)) continue;
     if (!base && key in merged && !FIELDS_WRITTEN_WITHOUT_BASE.has(key)) {
       continue;
     }
@@ -367,6 +417,7 @@ export function merge_vault_for_write(
 
   keep_added_history(merged, server, base, next);
   keep_replaced_identity(merged, server, base);
+  if (!base) keep_unused_keys(merged, next);
 
   const legacy_keks = merge_legacy_keks(
     server.legacy_keks,
@@ -551,6 +602,19 @@ async function sealed_matches(
   );
 }
 
+function json_bytes(vault: EncryptedVault): number {
+  return new TextEncoder().encode(JSON.stringify(vault)).length;
+}
+
+function outgrows_limit(
+  merged: EncryptedVault,
+  server: EncryptedVault,
+): boolean {
+  const bytes = json_bytes(merged);
+
+  return bytes > VAULT_JSON_LIMIT_BYTES && bytes > json_bytes(server);
+}
+
 async function write_once(
   request: VaultWriteRequest,
   base: EncryptedVault | null,
@@ -597,6 +661,10 @@ async function write_once(
         request.owns_storage_key === true,
       )
     : { ...request.next };
+
+  if (server && outgrows_limit(merged, server)) {
+    return { status: "failed", error: VAULT_TOO_LARGE };
+  }
 
   merged.vault_generation = next_vault_generation(
     user_id,

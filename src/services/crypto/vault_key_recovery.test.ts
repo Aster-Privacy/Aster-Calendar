@@ -132,7 +132,7 @@ describe("recover_ratchet_keys_from_history", () => {
     expect(store_vault_in_memory).not.toHaveBeenCalled();
   });
 
-  it("keeps a recovered identity ahead of a long prior key list", async () => {
+  it("adds a recovered identity after a long prior key list", async () => {
     const prior = Array.from({ length: 40 }, (_, i) => `full-${i}`);
 
     memory_vault = vault_with("current", prior);
@@ -142,10 +142,10 @@ describe("recover_ratchet_keys_from_history", () => {
       (set) => set.ratchet_identity_public,
     );
 
-    expect(publics).toEqual(["lost-published", "older", ...prior]);
+    expect(publics).toEqual([...prior, "lost-published", "older"]);
   });
 
-  it("makes room for a recovered identity when the prior key list is full", async () => {
+  it("keeps every held set when the prior key list is full", async () => {
     const prior = Array.from({ length: 32 }, (_, i) => `full-${i}`);
 
     memory_vault = {
@@ -161,11 +161,42 @@ describe("recover_ratchet_keys_from_history", () => {
       (set) => set.ratchet_identity_public,
     );
 
-    expect(publics).toEqual(["lost-published", "older", ...prior.slice(0, 30)]);
-    expect(update_vault).toHaveBeenCalledTimes(1);
+    expect(publics).toBeUndefined();
+    expect(update_vault).not.toHaveBeenCalled();
   });
 
-  it("keeps the replaced post-quantum secret of the current identity", async () => {
+  it.each([
+    { held: 87, added: 0 },
+    { held: 84, added: 2 },
+  ])(
+    "keeps $held held sets in place and adds $added of 5 archived ones",
+    async ({ held, added }) => {
+      const sized = (name: string) => ({
+        ...key_set(name),
+        ratchet_identity_key: `private-${name}`.padEnd(5500, "."),
+      });
+      const names = Array.from({ length: held }, (_, i) => `held-${i}`);
+
+      memory_vault = {
+        ...vault_with("current", []),
+        ratchet_previous_keys: names.map(sized),
+      };
+      archived_vault = {
+        ...vault_with("current", []),
+        ratchet_previous_keys: [0, 1, 2, 3, 4].map((i) => sized(`lost-${i}`)),
+      };
+
+      const recovered = await recover_ratchet_keys_from_history();
+      const kept = (recovered ?? memory_vault).ratchet_previous_keys?.map(
+        (set) => set.ratchet_identity_public,
+      );
+
+      expect(kept).toEqual([...names, ...["lost-0", "lost-1"].slice(0, added)]);
+      expect(update_vault).toHaveBeenCalledTimes(added > 0 ? 1 : 0);
+    },
+  );
+
+  it("leaves a full history with a replaced post-quantum secret unchanged", async () => {
     const only_copy = {
       ...key_set("current"),
       ratchet_signed_prekey_public: "earlier-spk-pub",
@@ -183,8 +214,8 @@ describe("recover_ratchet_keys_from_history", () => {
 
     const recovered = await recover_ratchet_keys_from_history();
 
-    expect(recovered?.ratchet_previous_keys).toHaveLength(32);
-    expect(recovered?.ratchet_previous_keys).toContainEqual(only_copy);
+    expect(recovered).toBeNull();
+    expect(update_vault).not.toHaveBeenCalled();
   });
 
   it("restores a post-quantum secret that only an archived vault holds", async () => {
