@@ -51,6 +51,8 @@ vi.mock("./memory_key_store", () => ({
   get_vault_owner_id: () => null,
   get_vault_from_memory: () => h.state.vault,
   get_passphrase_from_memory: () => h.state.passphrase,
+  get_passphrase_bytes: () => new Uint8Array(32).fill(1),
+  wait_for_keys_ready: async () => {},
   store_vault_in_memory: async (vault: EncryptedVault) => {
     h.state.vault = vault;
   },
@@ -150,7 +152,10 @@ vi.mock("../api/client", () => ({
   },
 }));
 
+import { decrypt_mail_envelope } from "./decrypt_envelope";
 import { ensure_ratchet_keys } from "./ensure_ratchet_keys";
+
+import vectors from "@/tests/fixtures/inbound_envelope_vectors.json";
 
 const PASSWORD = "account-password";
 
@@ -563,6 +568,62 @@ describe("sign-in with a vault that has no identity", () => {
     expect(saved.ratchet_previous_keys).toContainEqual(
       expect.objectContaining({ ratchet_pq_identity_seed: "other-pq-seed" }),
     );
+  });
+
+  it("opens an earlier hybrid message after it replaces an incomplete set", async () => {
+    const identity_jwk = JSON.stringify({
+      kty: "EC",
+      crv: "P-256",
+      d: vectors.recipient_p256_private_scalar_b64
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, ""),
+    });
+
+    for (const identity_public of [
+      vectors.recipient_p256_public_sec1_b64,
+      undefined,
+    ]) {
+      reset_server();
+      await seed_signed_in_vault({
+        ...(await complete_vault()),
+        ratchet_identity_key: identity_jwk,
+        ratchet_identity_public: identity_public,
+        ratchet_signed_prekey: undefined,
+        ratchet_signed_prekey_public: undefined,
+        ratchet_pq_identity_key:
+          vectors.recipient_ml_kem768_decapsulation_key_b64,
+        ratchet_pq_identity_public: undefined,
+        ratchet_pq_identity_seed: undefined,
+      });
+
+      expect(await ensure_ratchet_keys()).toBe(true);
+
+      const saved = await server_vault();
+
+      expect(saved.ratchet_pq_identity_key).toBe("added-pq-secret");
+      expect(saved.ratchet_previous_keys).toContainEqual(
+        expect.objectContaining({
+          ratchet_identity_key: identity_jwk,
+          ratchet_identity_public: vectors.recipient_p256_public_sec1_b64,
+          ratchet_pq_identity_key:
+            vectors.recipient_ml_kem768_decapsulation_key_b64,
+        }),
+      );
+
+      h.state.vault = {
+        ...saved,
+        ...(await complete_vault()),
+        ratchet_previous_keys: saved.ratchet_previous_keys,
+      };
+
+      expect(
+        await decrypt_mail_envelope(
+          vectors.pq_hybrid.envelope_b64,
+          vectors.pq_hybrid.nonce_b64,
+        ),
+      ).toMatchObject(JSON.parse(vectors.plaintext_utf8));
+    }
   });
 
   it("creates an identity when no saved copy matches", async () => {

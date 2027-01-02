@@ -23,6 +23,7 @@ import type { EncryptedVault, RatchetKeySet } from "./key_manager_core";
 import {
   cap_ratchet_history,
   merge_ratchet_key_sets,
+  stored_ratchet_key_set,
 } from "./key_manager_core";
 import { pq_texts_are_held } from "./pq_secret_copies";
 
@@ -49,23 +50,11 @@ export function current_ratchet_key_set(
   };
 }
 
-export function pq_only_key_set(vault: EncryptedVault): RatchetKeySet | null {
-  if (!vault.ratchet_pq_identity_key && !vault.ratchet_pq_identity_seed) {
-    return null;
-  }
-
-  return {
-    ratchet_pq_identity_key: vault.ratchet_pq_identity_key,
-    ratchet_pq_identity_public: vault.ratchet_pq_identity_public,
-    ratchet_pq_identity_seed: vault.ratchet_pq_identity_seed,
-  } as RatchetKeySet;
-}
-
 export function retain_replaced_pq_secret(
   replaced: EncryptedVault,
   next: EncryptedVault,
 ): RatchetKeySet[] | undefined {
-  const held = pq_only_key_set(replaced);
+  const held = stored_ratchet_key_set(replaced);
   const previous = next.ratchet_previous_keys;
 
   if (!held || pq_texts_are_held(held, [next, ...(previous ?? [])])) {
@@ -224,6 +213,35 @@ export function retain_replaced_ratchet_keys(
   );
 
   return merged.length ? merged : next.ratchet_previous_keys;
+}
+
+const PRIVATE_KEY_FIELDS = [
+  "ratchet_identity_key",
+  "ratchet_signed_prekey",
+  "ratchet_pq_identity_key",
+  "ratchet_pq_identity_seed",
+] as const;
+
+export function retain_overwritten_ratchet_keys(
+  stored: EncryptedVault,
+  written: EncryptedVault,
+): EncryptedVault {
+  const overwritten = PRIVATE_KEY_FIELDS.some(
+    (field) => stored[field] && stored[field] !== written[field],
+  );
+
+  if (!overwritten) return written;
+
+  const stored_set = stored_ratchet_key_set(stored);
+  const ratchet_previous_keys = merge_ratchet_key_history(
+    current_ratchet_key_set(written),
+    stored_set ? [stored_set] : undefined,
+    written.ratchet_previous_keys,
+  );
+
+  if (!ratchet_previous_keys.length) return written;
+
+  return { ...written, ratchet_previous_keys };
 }
 
 function vaults_share_account(

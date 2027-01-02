@@ -157,7 +157,7 @@ export async function push_vault_to_server(
 
 let in_flight: Promise<boolean> | null = null;
 
-async function report_capability(): Promise<void> {
+export async function report_capability(): Promise<void> {
   try {
     const account = await get_current_account();
     const user_id = account?.user?.id;
@@ -923,8 +923,18 @@ async function run_locked_with_vault(
       clear_states = true;
     }
 
+    const replaced_identity =
+      (await usable_private_key(vault.ratchet_identity_key)) ??
+      (kept_identity?.public_b64 === vault.ratchet_identity_public
+        ? kept_identity
+        : null);
+
     next_vault.ratchet_previous_keys = retain_replaced_pq_secret(
-      vault,
+      {
+        ...vault,
+        ratchet_identity_key: replaced_identity?.jwk,
+        ratchet_identity_public: replaced_identity?.public_b64,
+      },
       next_vault,
     );
     next_vault.ratchet_regen_v4_done = true;

@@ -226,6 +226,50 @@ describe("merge_vault_for_write", () => {
     ]);
   });
 
+  it("keeps the stored ratchet keys that a write replaces", () => {
+    const set = (name: string) => ({
+      ratchet_identity_key: `${name}-identity`,
+      ratchet_identity_public: `${name}-identity-public`,
+      ratchet_signed_prekey: `${name}-prekey`,
+      ratchet_signed_prekey_public: `${name}-prekey-public`,
+      ratchet_pq_identity_key: `${name}-pq-secret`,
+      ratchet_pq_identity_public: `${name}-pq-public`,
+    });
+    const local = stale_local_vault();
+    const complete = set("stored");
+    const incomplete = {
+      ...complete,
+      ratchet_signed_prekey: undefined,
+      ratchet_signed_prekey_public: undefined,
+    };
+
+    for (const stored of [complete, incomplete]) {
+      const merged = merge_vault_for_write(
+        { ...random_server_vault(), ...stored },
+        local,
+        { ...local, ...set("written") },
+      );
+
+      expect(merged.ratchet_identity_key).toBe("written-identity");
+      expect(merged.ratchet_previous_keys).toEqual([
+        expect.objectContaining({
+          ratchet_identity_key: "stored-identity",
+          ratchet_identity_public: "stored-identity-public",
+          ratchet_pq_identity_key: "stored-pq-secret",
+        }),
+      ]);
+    }
+
+    const unchanged = { ...random_server_vault(), ...complete };
+
+    expect(
+      merge_vault_for_write(unchanged, unchanged, {
+        ...unchanged,
+        recovery_codes: ["a"],
+      }).ratchet_previous_keys,
+    ).toBeUndefined();
+  });
+
   it("only applies fields the caller changed", () => {
     const local = stale_local_vault();
     const server_copy = {

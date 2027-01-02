@@ -218,6 +218,26 @@ describe("recover_ratchet_keys_from_history", () => {
     }
   });
 
+  it("restores the identity with a post-quantum secret from an incomplete set", async () => {
+    archived_vault = {
+      ...vault_with("lost", []),
+      ratchet_signed_prekey: "",
+      ratchet_signed_prekey_public: "",
+      ratchet_pq_identity_key: "lost-secret",
+      ratchet_pq_identity_public: "lost-public",
+    } as SavedVault;
+
+    const recovered = await recover_ratchet_keys_from_history();
+
+    expect(recovered?.ratchet_previous_keys).toContainEqual(
+      expect.objectContaining({
+        ratchet_identity_key: "private-lost",
+        ratchet_identity_public: "lost",
+        ratchet_pq_identity_key: "lost-secret",
+      }),
+    );
+  });
+
   it("writes nothing when an archived post-quantum secret is already held", async () => {
     const pq = {
       ratchet_pq_identity_key: "held-secret",

@@ -337,9 +337,13 @@ function collect_inbound_ratchet_key_sets(
     });
   }
   for (const prev of vault.ratchet_previous_keys ?? []) {
-    if (prev.ratchet_identity_key) {
+    if (
+      prev.ratchet_identity_key ||
+      prev.ratchet_pq_identity_key ||
+      prev.ratchet_pq_identity_seed
+    ) {
       key_sets.push({
-        ecdh: prev.ratchet_identity_key,
+        ecdh: prev.ratchet_identity_key ?? "",
         pq_secret: prev.ratchet_pq_identity_key,
         pq_seed: prev.ratchet_pq_identity_seed,
       });
@@ -363,6 +367,8 @@ async function decrypt_inbound_with_key_sets(
   const is_pq = is_inbound_pq_marker(marker);
 
   for (const key_set of key_sets) {
+    if (!key_set.ecdh) continue;
+
     let plain: Uint8Array | null = null;
     const pq = is_pq ? await resolve_inbound_pq(key_set) : undefined;
 
@@ -428,6 +434,8 @@ async function decrypt_inbound_hybrid_across_key_sets(
   });
 
   for (const key_set of key_sets) {
+    if (!key_set.ecdh) continue;
+
     for (const pq of pq_secrets) {
       if (!pq) continue;
 

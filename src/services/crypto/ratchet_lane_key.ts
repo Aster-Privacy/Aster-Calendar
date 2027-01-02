@@ -134,6 +134,28 @@ function identity_scalar(identity_jwk: string): Uint8Array {
   return scalar;
 }
 
+export function signed_lane_key(
+  record: string,
+  identity_public: string,
+): LaneKeyPublic | null {
+  const parsed = parse_lane_key_record(record);
+
+  if (!parsed || parsed.key.identity_public !== identity_public) return null;
+
+  try {
+    const valid = p256.verify(
+      parsed.signature,
+      sha256(parsed.message),
+      base64_to_array(identity_public),
+      { prehash: false, lowS: true },
+    );
+
+    return valid ? parsed.key : null;
+  } catch {
+    return null;
+  }
+}
+
 async function storage_key(
   identity_jwk: string,
   message: Uint8Array,

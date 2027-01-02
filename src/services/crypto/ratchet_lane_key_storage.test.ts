@@ -64,13 +64,17 @@ const state = vi.hoisted(() => ({
   posts: [] as Record<string, unknown>[],
   refreshes: 0,
   refresh_fails: false,
+  rows_fail: false,
   derivations: 0,
   cleared: [] as (() => void)[],
 }));
 
 vi.mock("@/services/api/client", () => ({
   api_client: {
-    get: async () => ({ data: { keys: state.rows } }),
+    get: async () =>
+      state.rows_fail
+        ? { error: "Service unavailable" }
+        : { data: { keys: state.rows } },
     post: async (_path: string, body: Record<string, unknown>) => {
       state.posts.push(body);
 
@@ -169,6 +173,7 @@ beforeEach(() => {
   state.rows = [];
   state.refreshes = 0;
   state.refresh_fails = false;
+  state.rows_fail = false;
   state.derivations = 0;
 });
 
@@ -447,6 +452,54 @@ describe("own rows sealed with the account post-quantum secret", () => {
     state.served = vault_of(account_case);
 
     expect(await own_secret(account_case)).not.toBeNull();
+  });
+
+  it("keeps the last reported format when the rows cannot be loaded", async () => {
+    const report = async (vault: EncryptedVault, rows_fail: boolean) => {
+      serve(account_case, vault);
+      state.rows_fail = rows_fail;
+      state.cleared.forEach((wipe) => wipe());
+      state.posts = [];
+      await report_envelope_capability_if_due("user-1", true);
+
+      return state.posts.map((post) => post.recovery_lane_version);
+    };
+    const vault = vault_of(account_case);
+
+    localStorage.clear();
+    expect(await report(vault, true)).toEqual([2]);
+    expect(await report(vault, false)).toEqual([3]);
+    expect(await report(vault, true)).toEqual([3]);
+    expect(await report(await with_replaced_pq_pair(vault), true)).toEqual([2]);
+  });
+
+  it("lowers the report after an address row does not open", async () => {
+    const vault = vault_of(address_case);
+
+    serve(
+      address_case,
+      vault_of(address_case, {
+        ratchet_pq_identity_key: address_case.lane_pq_secret,
+        ratchet_pq_identity_seed: undefined,
+      }),
+    );
+    expect(await own_secret(address_case)).toBeNull();
+
+    serve(address_case, vault);
+    state.rows = [];
+    expect(await readable_lane_version()).toBe(2);
+  });
+
+  it("reports the newer format when an unsigned row does not open", async () => {
+    const changed = base64_to_array(account_case.record);
+
+    changed[changed.length - 65] ^= 1;
+    serve(
+      { ...account_case, record: array_to_base64(changed) },
+      vault_of(account_case),
+    );
+
+    expect(await readable_lane_version()).toBe(3);
   });
 
   it("reports the newer format only when it can open every stored row", async () => {

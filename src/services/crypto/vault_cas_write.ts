@@ -30,6 +30,7 @@ import {
   MASTER_KEY_VAULT_FORMAT,
   store_vault_in_memory,
 } from "./memory_key_store";
+import { retain_overwritten_ratchet_keys } from "./ratchet_key_continuity";
 import { is_retired_kek } from "./retired_identity_keks";
 import {
   merge_retired_storage_kek_ids,
@@ -279,7 +280,12 @@ export function merge_vault_for_write(
     }
   }
 
-  return strip_retired_storage_keks(merged as unknown as EncryptedVault);
+  return strip_retired_storage_keks(
+    retain_overwritten_ratchet_keys(
+      server,
+      merged as unknown as EncryptedVault,
+    ),
+  );
 }
 
 export function is_vault_conflict(response: {

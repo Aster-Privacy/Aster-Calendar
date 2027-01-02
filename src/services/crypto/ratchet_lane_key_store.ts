@@ -32,6 +32,7 @@ import {
   is_seal_key_sealed_private,
   open_lane_key_private,
   parse_lane_key_record,
+  signed_lane_key,
   type LaneKeySecret,
 } from "./ratchet_lane_key";
 import { fetch_refreshed_vault } from "./vault_refresh";
@@ -211,17 +212,14 @@ async function open_own_row(
 
   if (held) {
     unreadable_rows.delete(row_id);
-  } else if (
-    parse_lane_key_record(row.record)?.key.identity_public ===
-    own.identity_public
-  ) {
+  } else if (signed_lane_key(row.record, own.identity_public)) {
     unreadable_rows.add(row_id);
   }
 
   return held;
 }
 
-export async function readable_lane_version(): Promise<number> {
+export async function readable_lane_version(): Promise<number | null> {
   const vault = get_vault_from_memory();
 
   if (
@@ -250,7 +248,7 @@ export async function readable_lane_version(): Promise<number> {
       secret?.pq_secret.fill(0);
     }
   } catch {
-    return KEYED_LANE_CAPABILITY_VERSION;
+    return unreadable_rows.size === 0 ? null : KEYED_LANE_CAPABILITY_VERSION;
   }
 
   return unreadable_rows.size === 0

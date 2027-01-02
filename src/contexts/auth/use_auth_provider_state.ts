@@ -107,6 +107,7 @@ import {
   resolve_max_accounts,
   UNLIMITED_ACCOUNTS,
 } from "@/services/plan_limits";
+import { report_capability_when_ready } from "@/services/crypto/capability_report_start";
 import { preload_openpgp } from "@/services/crypto/openpgp_loader";
 import { show_toast } from "@/components/toast/simple_toast";
 import { hard_redirect } from "@/lib/hard_redirect";
@@ -1000,6 +1001,12 @@ export function use_auth_provider_state() {
   useEffect(() => {
     if (state.has_keys) preload_openpgp();
   }, [state.has_keys]);
+
+  useEffect(() => {
+    if (!state.has_keys) return;
+
+    return report_capability_when_ready();
+  }, [state.has_keys, signed_in_account_id]);
 
   useEffect(() => {
     if (!state.is_authenticated) return;

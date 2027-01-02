@@ -32,6 +32,7 @@ import {
 } from "./ratchet_keys";
 import {
   KEYED_LANE_CAPABILITY_VERSION,
+  RECOVERY_LANE_CAPABILITY_VERSION,
   readable_lane_version,
 } from "./ratchet_lane_key_store";
 
@@ -74,7 +75,7 @@ export interface EnvelopeCapabilityDeps {
   platform: () => string;
   identity_fingerprint: () => Promise<string | null>;
   pq_identity_fingerprint: () => Promise<string | null>;
-  recovery_lane_version: () => Promise<number>;
+  recovery_lane_version: () => Promise<number | null>;
   one_time_prekeys_readable?: () => Promise<boolean>;
 }
 
@@ -231,6 +232,12 @@ const default_deps: EnvelopeCapabilityDeps = {
   one_time_prekeys_readable: current_one_time_prekeys_readable,
 };
 
+function last_lane_version(marker: string): number {
+  return marker === String(RECOVERY_LANE_CAPABILITY_VERSION)
+    ? RECOVERY_LANE_CAPABILITY_VERSION
+    : KEYED_LANE_CAPABILITY_VERSION;
+}
+
 export async function report_envelope_capability_if_due(
   user_id: string,
   force = false,
@@ -256,10 +263,9 @@ export async function report_envelope_capability_if_due(
   );
   const bound_marker = String(ENVELOPE_CAPABILITY_BOUND_VERSION);
   const stored_field_marker = String(ENVELOPE_CAPABILITY_STORED_FIELD_VERSION);
-  const recovery_lane_version = await deps
+  const checked_lane_version = await deps
     .recovery_lane_version()
-    .catch(() => KEYED_LANE_CAPABILITY_VERSION);
-  const lane_marker = String(recovery_lane_version);
+    .catch(() => null);
   const [
     last_at,
     last_fingerprint = "",
@@ -269,6 +275,14 @@ export async function report_envelope_capability_if_due(
     last_stored_field = "",
     last_lane = "",
   ] = (deps.read(LAST_REPORTED_PREFIX + user_id) ?? "").split("|");
+  const recovery_lane_version =
+    checked_lane_version ??
+    last_lane_version(
+      fingerprint === last_fingerprint && pq_fingerprint === last_pq_fingerprint
+        ? last_lane
+        : "",
+    );
+  const lane_marker = String(recovery_lane_version);
   const last = Number(last_at);
   const elapsed = now - last;
 
