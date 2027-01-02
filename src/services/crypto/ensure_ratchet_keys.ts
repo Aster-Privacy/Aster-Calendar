@@ -51,7 +51,11 @@ import {
   vault_holds_ratchet_keys,
 } from "./ratchet_key_continuity";
 import { clear_all_ratchet_states } from "./ratchet_state_store";
-import { report_envelope_capability_if_due } from "./envelope_capability";
+import {
+  ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS,
+  report_again_after,
+  report_envelope_capability_if_due,
+} from "./envelope_capability";
 import { with_vault_write_lock } from "./vault_write_lock";
 import { complete_p256_private_jwk } from "./p256_jwk";
 import {
@@ -157,6 +161,8 @@ export async function push_vault_to_server(
 
 let in_flight: Promise<boolean> | null = null;
 
+const REPAIR_RETRY_MS = 10 * 60 * 1000;
+
 async function report_capability(): Promise<void> {
   try {
     const account = await get_current_account();
@@ -168,18 +174,24 @@ async function report_capability(): Promise<void> {
 
     if (!result || result.identity_verified) return;
 
-    await with_vault_write_lock(async () => {
+    report_again_after(user_id, REPAIR_RETRY_MS);
+
+    const is_repaired = await with_vault_write_lock(async () => {
       const freshness = await sync_vault_with_server();
 
-      if (freshness.status === "unverified") return;
+      if (freshness.status === "unverified") return false;
 
       const vault =
         freshness.status === "adopted"
           ? freshness.vault
           : get_vault_from_memory();
 
-      if (vault) await upload_prekey_bundle_with_retry(vault);
+      return vault ? upload_prekey_bundle_with_retry(vault) : false;
     });
+
+    if (is_repaired) {
+      report_again_after(user_id, ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS);
+    }
   } catch {
     return;
   }

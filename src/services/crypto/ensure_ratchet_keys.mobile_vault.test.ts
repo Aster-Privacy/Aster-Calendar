@@ -34,6 +34,8 @@ const h = vi.hoisted(() => ({
   put_calls: [] as Array<{ encrypted_vault: string; vault_nonce: string }>,
   identity_regenerations: 0,
   uploaded: [] as EncryptedVault[],
+  upload_works: true,
+  reports: 0,
   history: [] as Array<{ encrypted_vault: string; vault_nonce: string }>,
   history_reachable: true,
   published: null as Record<string, string> | null,
@@ -96,7 +98,7 @@ vi.mock("./ratchet_prekey_bundle", () => ({
   upload_prekey_bundle_result: async (vault: EncryptedVault) => {
     h.uploaded.push(vault);
 
-    return { ok: true };
+    return { ok: h.upload_works };
   },
 }));
 
@@ -113,7 +115,12 @@ vi.mock("../api/client", () => ({
 
       return {};
     },
-    post: async () => ({ data: {} }),
+    post: async (url: string) => {
+      if (!url.endsWith("/envelope-capability")) return { data: {} };
+      h.reports += 1;
+
+      return { data: { success: true, identity_verified: false } };
+    },
     get: async (url: string) => {
       if (url.endsWith("/keys/vault/history")) {
         return h.history_reachable
@@ -699,4 +706,41 @@ describe("sign-in with a vault that has no identity", () => {
       );
     });
   }
+});
+
+describe("a repair after a report the server could not verify", () => {
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 300));
+  const sign_in = async (wait_ms: number) => {
+    vi.useFakeTimers({ now: Date.now() + wait_ms, toFake: ["Date"] });
+    try {
+      await ensure_ratchet_keys();
+      await settle();
+    } finally {
+      vi.useRealTimers();
+    }
+  };
+
+  beforeEach(() => {
+    reset_server();
+    h.reports = 0;
+    h.upload_works = true;
+  });
+
+  it("repeats the repair after a wait when the upload failed", async () => {
+    await seed_signed_in_vault(await complete_vault());
+    await sign_in(0);
+
+    h.reports = 0;
+    localStorage.removeItem("astermail_envelope_capability_reported_user-A");
+    h.upload_works = false;
+    await sign_in(0);
+    await sign_in(60_000);
+    expect(h.reports).toBe(1);
+
+    h.upload_works = true;
+    await sign_in(11 * 60_000);
+    expect(h.reports).toBe(2);
+    await sign_in(30 * 60_000);
+    expect(h.reports).toBe(2);
+  });
 });
