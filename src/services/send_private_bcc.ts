@@ -23,6 +23,7 @@ import type { Attachment } from "@/types/attachment";
 import { encrypt_for_recipients } from "./send_queue_body_encryption";
 import {
   flag_recipient_untrusted,
+  is_first_owner_key_awaiting_proof,
   is_owner_key_held,
 } from "./crypto/ratchet_identity_pin";
 import { sent_body_lists_files } from "./listed_file_support";
@@ -186,7 +187,11 @@ async function recipient_keys_for_attachments(
       body_lists_files,
     );
 
-    if (found.length === 0 || !(await is_owner_key_held(pin_id))) {
+    const is_listed_only =
+      (await is_owner_key_held(pin_id)) ||
+      (body_lists_files && (await is_first_owner_key_awaiting_proof(pin_id)));
+
+    if (found.length === 0 || !is_listed_only) {
       keys.push(...found);
       continue;
     }

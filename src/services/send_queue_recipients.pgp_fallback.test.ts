@@ -35,6 +35,11 @@ const h = vi.hoisted(() => ({
   encrypted: vi.fn(),
 }));
 
+vi.mock("@/services/crypto/ratchet_state_store", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  has_ratchet_state: async () => false,
+}));
+
 vi.mock("@/services/crypto/ratchet_identity_pin", async (import_original) => ({
   ...(await import_original<Record<string, unknown>>()),
   check_owner_key_pin: vi.fn(async () => "first"),

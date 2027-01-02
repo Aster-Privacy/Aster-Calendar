@@ -26,6 +26,12 @@ const h = vi.hoisted(() => ({
   discovery_error: undefined as string | undefined,
 }));
 
+vi.mock("@/services/crypto/ratchet_state_store", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  has_ratchet_state: async () => false,
+  load_ratchet_state: async () => null,
+}));
+
 vi.mock("@/services/crypto/memory_key_store", () => ({
   get_vault_from_memory: () => ({
     identity_key: "identity-secret",
@@ -80,6 +86,7 @@ vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
   lookup_identity_pin_record: vi.fn(async () => null),
   lookup_owner_key_pin: vi.fn(async () => null),
   is_owner_key_held: vi.fn(async () => false),
+  is_first_owner_key_awaiting_proof: vi.fn(async () => false),
 }));
 
 vi.mock("@/services/crypto/key_manager", () => ({

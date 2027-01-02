@@ -53,6 +53,7 @@ interface StoredOwnerKeyPin {
   pinned_at: number;
   hosted?: boolean;
   held?: true;
+  first?: true;
 }
 
 interface StoredUntrustedFlag {
@@ -459,6 +460,24 @@ async function first_owner_key_proof(
 }
 
 export async function is_owner_key_held(pin_id: string): Promise<boolean> {
+  return lacks_owner_key_proof(pin_id, "held");
+}
+
+export async function is_first_owner_key_awaiting_proof(
+  pin_id: string,
+): Promise<boolean> {
+  if (!(await lacks_owner_key_proof(pin_id, "first"))) return false;
+
+  const { read_identity_history } =
+    await import("./sender_identity_authentication");
+
+  return (await read_identity_history(pin_id))?.length !== 0;
+}
+
+async function lacks_owner_key_proof(
+  pin_id: string,
+  mark: "held" | "first",
+): Promise<boolean> {
   const storage_key = await get_pin_storage_key();
   const uid = await current_account_uid();
   const owner = await load_saved_pin<StoredOwnerKeyPin>(
@@ -468,7 +487,7 @@ export async function is_owner_key_held(pin_id: string): Promise<boolean> {
     pin_id,
   );
 
-  if (!owner?.held) return false;
+  if (!owner?.[mark]) return false;
 
   const identity = await load_pin(storage_key, uid, pin_id);
 
@@ -554,6 +573,7 @@ export async function check_owner_key_pin(
         ...(existing?.held || proof === "unproven"
           ? { held: true as const }
           : {}),
+        ...(existing?.first || proof === "new" ? { first: true as const } : {}),
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );

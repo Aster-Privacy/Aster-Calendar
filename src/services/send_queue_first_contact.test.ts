@@ -108,7 +108,9 @@ vi.mock("@/services/crypto/encrypted_storage", async () => ({
   encrypted_get: vi.fn(async (key: string) => {
     if (h.broken && key.startsWith(h.broken)) throw new Error("unreadable");
 
-    return h.store.has(key) ? JSON.parse(JSON.stringify(h.store.get(key))) : null;
+    return h.store.has(key)
+      ? JSON.parse(JSON.stringify(h.store.get(key)))
+      : null;
   }),
   encrypted_set: vi.fn(async (key: string, value: unknown) => {
     h.store.set(key, JSON.parse(JSON.stringify(value)));
@@ -829,6 +831,40 @@ describe("an account key first seen after mail from the guest", () => {
     expect(await find_first_contacts([GUEST], SENDER)).toEqual(new Set());
   });
 
+  it.each([
+    [3, [GUEST]],
+    [2, []],
+  ])(
+    "goes unasked at %i once the guest has replied",
+    async (version, listed) => {
+      h.store.clear();
+      clear_sender_identity_authentication_cache();
+
+      const first_contacts = await find_first_contacts([GUEST], SENDER);
+
+      await reach(account, version);
+      expect((await seal_file(first_contacts)).sealed).not.toHaveProperty(
+        "recipient_metas",
+      );
+      expect((await seal_file()).sealed).not.toHaveProperty("recipient_metas");
+
+      await scoped_set(
+        SENDER_HISTORY_PREFIX,
+        "user-1",
+        GUEST,
+        [guest_keys.identity_public],
+        {} as CryptoKey,
+      );
+      clear_sender_identity_authentication_cache();
+      expect(
+        Object.keys((await seal_file()).sealed.recipient_metas ?? {}),
+      ).toEqual(listed);
+
+      await name_account(account);
+      expect((await seal_file()).sealed).not.toHaveProperty("recipient_metas");
+    },
+  );
+
   it("isn't asked about when the saved address key signed the next one", async () => {
     await save_from_address_entry();
     await check_owner_key_pin(GUEST, other_account.publicKey);
@@ -854,6 +890,27 @@ describe("an account key first seen after mail from the guest", () => {
     expect(await review_contact_key(GUEST)).toBe("trusted");
     clear_ratchet_lookup_misses();
     await expect(send(false)).resolves.toBeDefined();
+  });
+
+  it("isn't replaced by another key when no keys are published", async () => {
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+    h.owner_key = account.publicKey;
+
+    const first_contacts = await find_first_contacts([GUEST], SENDER);
+
+    expect([...first_contacts]).toEqual([GUEST]);
+    await send(false);
+
+    const { sealed, key } = await seal_file(first_contacts);
+
+    expect(
+      await read_copy(sealed.recipient_encrypted_meta!, account),
+    ).toContain(key);
+
+    h.owner_key = other_account.publicKey;
+    clear_ratchet_lookup_misses();
+    await expect(seal_file(new Set([GUEST]))).rejects.toThrow(refused);
   });
 
   it("gets no review for a saved guest while the lookup fails", async () => {
