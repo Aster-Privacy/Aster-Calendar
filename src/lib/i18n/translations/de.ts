@@ -13282,7 +13282,7 @@ export const de = {
       "Melde dich erneut an, um eine neue Anfrage an deine Geräte zu senden.",
     sign_in_expired_title: "Anfrage abgelaufen",
     sign_in_match_number:
-      "Wenn dein anderes Gerät danach fragt, gib diese Zahl ein, um zu bestätigen.",
+      "Öffne Aster Mail auf deinem Smartphone oder einem anderen bestätigten Gerät und gib dort diese Zahl ein.",
     sign_in_number_label: "Deine Zahl",
     sign_in_paused:
       "Es gab zu viele Versuche, deshalb ist die Anfrage pausiert. Sie geht gleich weiter.",
@@ -13297,7 +13297,6 @@ export const de = {
     sign_in_starting: "Anfrage wird gestartet…",
     sign_in_use_code: "Stattdessen einen Guard-Code verwenden",
     sign_in_use_rescue: "Rettungscode verwenden",
-    sign_in_waiting_chip: "Warten auf Bestätigung",
     sign_in_waiting_description:
       "Öffne Aster Mail auf einem Gerät, auf dem du bereits angemeldet bist, und bestätige diese Anfrage.",
     sign_in_waiting_title: "Diese Anmeldung bestätigen",
@@ -13364,8 +13363,6 @@ export const de = {
       "Keines deiner Geräte kann diese Anmeldung bestätigen. Gib deinen Rettungscode ein, um wieder Zugang zu erhalten.",
     sign_in_rescue_paused:
       "Zu viele Versuche. Warte 15 Minuten und gib deinen Rettungscode dann erneut ein.",
-    sign_in_where_to_approve:
-      "Die Anfrage erscheint in Aster Mail auf deinen bestätigten Geräten, zum Beispiel auf deinem Smartphone. Öffne dort Aster Mail, um sie zu bestätigen. Wenn du gerade dieses Smartphone verwendest, wechsle zu Aster Mail, um sie zu bestätigen, und kehre dann hierher zurück.",
   },
   plan_pricing: {
     title: "Ein Tarif für alle Aster-Dienste",

@@ -75,7 +75,7 @@ const MAIL_PRODUCT_KEYS = new Set([
   "common.recovery_pdf_footer",
   "auth.review_keys_left_locked",
   "auth.recovery_previous_password_skipped_warning",
-  "guard.sign_in_where_to_approve",
+  "guard.sign_in_match_number",
   "common.tray_show",
   "guard.sign_in_waiting_description",
   "settings.push_subscribe_failed",

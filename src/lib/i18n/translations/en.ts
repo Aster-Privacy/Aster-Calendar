@@ -12778,7 +12778,7 @@ export const en: Translations = {
     sign_in_expired: "Sign in again to send a new request to your devices.",
     sign_in_expired_title: "Request expired",
     sign_in_match_number:
-      "When your other device asks, enter this number to approve.",
+      "Open Aster Mail on your phone or another approved device, then enter this number.",
     sign_in_number_label: "Your number",
     sign_in_paused:
       "There were too many attempts, so this request is paused. It continues in a moment.",
@@ -12793,7 +12793,6 @@ export const en: Translations = {
     sign_in_starting: "Starting the request…",
     sign_in_use_code: "Use a Guard code instead",
     sign_in_use_rescue: "Use your rescue code",
-    sign_in_waiting_chip: "Waiting for approval",
     sign_in_waiting_description:
       "Open Aster Mail on a device that's already signed in and approve this request.",
     sign_in_waiting_title: "Approve this sign-in",
@@ -12860,8 +12859,6 @@ export const en: Translations = {
       "None of your devices can approve this sign-in, so enter your rescue code to get back in.",
     sign_in_rescue_paused:
       "Too many tries. Wait 15 minutes, then enter your rescue code again.",
-    sign_in_where_to_approve:
-      "The request appears in Aster Mail on your approved devices, such as your phone. Open Aster Mail there to approve it. If you're on that phone now, switch to Aster Mail to approve it, then come back here.",
   },
   plan_pricing: {
     title: "One plan for all of Aster.",

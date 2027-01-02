@@ -10557,7 +10557,6 @@ export interface GuardTranslations {
   sign_in_starting: string;
   sign_in_use_code: string;
   sign_in_use_rescue: string;
-  sign_in_waiting_chip: string;
   sign_in_waiting_description: string;
   sign_in_waiting_title: string;
   approve_number_rejected: string;
@@ -10594,7 +10593,6 @@ export interface GuardTranslations {
   sign_in_rescue_not_allowed: string;
   sign_in_rescue_only: string;
   sign_in_rescue_paused: string;
-  sign_in_where_to_approve: string;
 }
 
 export type TranslationKey =
