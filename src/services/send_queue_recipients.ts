@@ -28,6 +28,7 @@ import { create_error } from "./send_queue_types";
 import {
   check_owner_key_pin,
   flag_recipient_untrusted,
+  is_owner_key_held,
   is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
   lookup_owner_key_pin,
@@ -177,7 +178,16 @@ export async function assert_pgp_fallback_allowed(
   const owner_pinned =
     owner_pinned_before_send ?? (await owner_key_pinned_before_send(recipient));
 
-  if (owner_pinned) return;
+  if (owner_pinned) {
+    if (await is_owner_key_held(recipient.trim().toLowerCase())) {
+      throw create_error(
+        "encryption_failed",
+        get_active_translations().errors.key_trust_check_failed,
+      );
+    }
+
+    return;
+  }
 
   const presence =
     identity_before_send ?? (await identity_pin_before_send(recipient));

@@ -23,6 +23,7 @@ import type { SharedMailboxInfo } from "./api/shared_mailboxes";
 import { get_current_account_id } from "./account_manager";
 import { fetch_member_public_key } from "./crypto/shared_mailbox";
 import {
+  is_owner_key_held,
   lookup_owner_key_pin,
   owner_key_fingerprint,
 } from "./crypto/ratchet_identity_pin";
@@ -49,7 +50,10 @@ export async function fetch_confirmed_member_key(
 
   if (!fingerprint || previous === "unreadable") throw unconfirmed();
 
-  if (previous !== fingerprint) {
+  if (
+    previous !== fingerprint ||
+    (await is_owner_key_held(email.toLowerCase()))
+  ) {
     const accepted = await review_shared_member({
       viewer_id,
       mailbox_user_id: mailbox.mailbox_user_id,

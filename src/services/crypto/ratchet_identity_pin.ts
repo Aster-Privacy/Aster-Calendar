@@ -37,6 +37,11 @@ import {
   record_peer_identity_event,
 } from "./ratchet_verification_status";
 import { KeyPinUnavailableError } from "./ratchet_types";
+import {
+  prove_owner_key,
+  store_owner_key_evidence,
+  type OwnerKeyProof,
+} from "./owner_key_evidence";
 
 import { load_openpgp } from "@/services/crypto/openpgp_loader";
 import { zero_uint8_array } from "@/services/crypto/secure_memory";
@@ -47,6 +52,7 @@ interface StoredOwnerKeyPin {
   fingerprint: string;
   pinned_at: number;
   hosted?: boolean;
+  held?: true;
 }
 
 interface StoredUntrustedFlag {
@@ -241,7 +247,7 @@ export async function check_and_pin_identity(
     }
 
     if (existing.fingerprint !== fingerprint) {
-      if (!verified) {
+      if (!verified || (await is_owner_key_held(pin_id))) {
         return "drift";
       }
 
@@ -398,11 +404,82 @@ export async function owner_key_fingerprint(
   return key.getFingerprint().toLowerCase();
 }
 
+export async function note_owner_key_evidence(
+  peer: string,
+  identity_key: string | null | undefined,
+  owner_fingerprint: string | undefined,
+): Promise<void> {
+  if (!identity_key || !owner_fingerprint) return;
+
+  try {
+    await store_owner_key_evidence(
+      await get_pin_storage_key(),
+      await current_account_uid(),
+      peer.trim().toLowerCase(),
+      identity_key,
+      owner_fingerprint,
+    );
+  } catch {
+    return;
+  }
+}
+
+async function first_owner_key_proof(
+  storage_key: CryptoKey,
+  uid: string | null,
+  pin_id: string,
+  identity_key: string | undefined,
+  owner_fingerprint: string,
+): Promise<OwnerKeyProof> {
+  const { read_identity_history } =
+    await import("./sender_identity_authentication");
+  const received = await read_identity_history(pin_id);
+  const keys = identity_key ? [identity_key] : (received ?? []);
+  const proof = await prove_owner_key(
+    storage_key,
+    uid,
+    pin_id,
+    await Promise.all(keys.map((key) => compute_hash(base64_to_array(key)))),
+    owner_fingerprint,
+  );
+
+  if (proof !== "unproven") return proof;
+
+  return received?.length === 0 ? "new" : "unproven";
+}
+
+export async function is_owner_key_held(pin_id: string): Promise<boolean> {
+  const storage_key = await get_pin_storage_key();
+  const uid = await current_account_uid();
+  const owner = await load_saved_pin<StoredOwnerKeyPin>(
+    OWNER_KEY_PIN_PREFIX,
+    storage_key,
+    uid,
+    pin_id,
+  );
+
+  if (!owner?.held) return false;
+
+  const identity = await load_pin(storage_key, uid, pin_id);
+
+  return (
+    !identity ||
+    (await prove_owner_key(
+      storage_key,
+      uid,
+      pin_id,
+      [identity.fingerprint],
+      owner.fingerprint,
+    )) !== "matched"
+  );
+}
+
 export async function check_owner_key_pin(
   pin_id: string,
   armored_public_key: string,
   commit: boolean = true,
   hosted: boolean = false,
+  identity_key?: string,
 ): Promise<OwnerKeyPinStatus> {
   if (!pin_id || !armored_public_key) return "unknown";
 
@@ -438,6 +515,17 @@ export async function check_owner_key_pin(
     if (!commit || !hosted || existing.hosted) return "ok";
   }
 
+  const proof = existing
+    ? null
+    : await first_owner_key_proof(
+        storage_key,
+        uid,
+        pin_id,
+        identity_key,
+        fingerprint,
+      );
+
+  if (proof === "conflict") return "changed";
   if (!commit) return "first";
 
   try {
@@ -449,6 +537,9 @@ export async function check_owner_key_pin(
         fingerprint,
         pinned_at: existing?.pinned_at ?? Date.now(),
         ...hosted_field(hosted),
+        ...(existing?.held || proof === "unproven"
+          ? { held: true as const }
+          : {}),
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );

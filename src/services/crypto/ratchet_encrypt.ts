@@ -52,6 +52,7 @@ import {
   check_and_pin_identity,
   check_owner_key_pin,
   flag_recipient_untrusted,
+  is_owner_key_held,
   has_peer_advertised_pq,
   has_peer_signed_pq,
   remembered_peer_x3dh_version,
@@ -233,7 +234,13 @@ async function verify_recipient_bundle(
   const owner_public_key = owner_key.data?.public_key ?? null;
   const pin_id = (recipient_email ?? recipient_username).toLowerCase();
   const owner_pin = owner_public_key
-    ? await check_owner_key_pin(pin_id, owner_public_key, false)
+    ? await check_owner_key_pin(
+        pin_id,
+        owner_public_key,
+        false,
+        false,
+        bundle.kem_identity_key,
+      )
     : "unknown";
   const flagged_untrusted = await is_recipient_flagged_untrusted(pin_id);
 
@@ -262,6 +269,7 @@ async function commit_bundle_owner_pin(
   pin_id: string,
   verification: BundleVerification,
   recipient_email: string,
+  identity_key: string,
 ): Promise<void> {
   if (verification.verdict !== "verified" || !verification.owner_public_key) {
     return;
@@ -272,6 +280,7 @@ async function commit_bundle_owner_pin(
     verification.owner_public_key,
     true,
     true,
+    identity_key,
   );
 
   if (status !== "changed") return;
@@ -687,6 +696,11 @@ async function encrypt_for_ratchet_recipient_unlocked(
       const bundle_rejected =
         pq_downgraded || is_bundle_verification_rejected(bundle_verification);
 
+      if (bundle_rejected && (await is_owner_key_held(bundle_peer))) {
+        await flag_recipient_untrusted(bundle_peer);
+        throw new RecipientKeyUntrustedError(recipient_email);
+      }
+
       if (bundle_rejected) {
         if (pq_downgraded) {
           record_peer_identity_event(bundle_peer, "downgraded");
@@ -731,6 +745,7 @@ async function encrypt_for_ratchet_recipient_unlocked(
         bundle_peer,
         bundle_verification,
         recipient_email,
+        bundle.kem_identity_key,
       );
 
       const started = await start_sender_session(

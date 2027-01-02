@@ -1,0 +1,500 @@
+//
+// Aster Communications Inc.
+//
+// Copyright (c) 2026 Aster Communications Inc.
+//
+// This file is part of this project.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the AGPLv3 as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// AGPLv3 for more details.
+//
+// You should have received a copy of the AGPLv3
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import * as openpgp from "openpgp";
+
+const h = vi.hoisted(() => ({
+  vault: null as unknown,
+  bundle: null as unknown,
+  owner_key: "",
+  store: new Map<string, unknown>(),
+}));
+
+const PASSPHRASE = "test passphrase";
+
+vi.mock("@/services/api/keys", async (import_original) => ({
+  ...(await import_original<typeof import("@/services/api/keys")>()),
+  get_recipient_public_key: async () => ({
+    data: { public_key: h.owner_key },
+  }),
+}));
+
+vi.mock("@/services/account_manager", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  get_current_account_id: vi.fn(async () => "user-1"),
+  get_current_account: vi.fn(async () => ({
+    user: { id: "user-1", username: "sender", email: "sender@astermail.org" },
+  })),
+}));
+
+vi.mock("@/services/crypto/ensure_ratchet_keys", () => ({
+  ensure_ratchet_keys: vi.fn(async () => {}),
+}));
+
+vi.mock("@/services/crypto/memory_key_store", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  get_vault_from_memory: () => h.vault,
+  get_passphrase_from_memory: () => PASSPHRASE,
+  get_passphrase_bytes: () => new TextEncoder().encode(PASSPHRASE),
+  get_derived_encryption_key: () => new Uint8Array(32).fill(7),
+  has_vault_in_memory: () => h.vault !== null,
+  has_passphrase_in_memory: () => true,
+}));
+
+vi.mock("@/services/crypto/encrypted_storage", async () => ({
+  ...(
+    await import("@/tests/fixtures/storage_name_support")
+  ).storage_name_support(h.store),
+  encrypted_get: vi.fn(async (key: string) =>
+    h.store.has(key) ? JSON.parse(JSON.stringify(h.store.get(key))) : null,
+  ),
+  encrypted_set: vi.fn(async (key: string, value: unknown) => {
+    h.store.set(key, JSON.parse(JSON.stringify(value)));
+  }),
+  encrypted_delete: vi.fn(async (key: string) => {
+    h.store.delete(key);
+  }),
+}));
+
+vi.mock("@/services/crypto/ratchet_plaintext_cache", () => ({
+  get_cached_ratchet_plaintext: vi.fn(async () => null),
+  get_cached_ratchet_sender_key: vi.fn(async () => null),
+  set_cached_ratchet_plaintext: vi.fn(async () => {}),
+}));
+
+vi.mock("@/services/api/client", () => ({
+  api_client: {
+    get: vi.fn(async (url: string) =>
+      (url.includes("prekey-bundle") || url.includes("/identity/")) && h.bundle
+        ? { data: h.bundle }
+        : { code: "NOT_FOUND", status: 404 },
+    ),
+    put: vi.fn(async () => ({ data: { state_version: 1 } })),
+    post: vi.fn(async () => ({ data: { state_version: 1 } })),
+    delete: vi.fn(async () => ({})),
+  },
+}));
+
+import {
+  review_contact_key,
+  set_contact_key_prompt_handler,
+} from "./contact_key_trust";
+import { generate_ratchet_keys } from "./crypto/ratchet_manager";
+import { clear_ratchet_lookup_misses } from "./crypto/ratchet_prekey_bundle";
+import {
+  check_owner_key_pin,
+  lookup_identity_pin_record,
+  lookup_owner_key_pin,
+  note_owner_key_evidence,
+  owner_key_fingerprint,
+} from "./crypto/ratchet_identity_pin";
+import { sign_ratchet_prekey_bundle } from "./crypto/key_manager_pgp_signing";
+import { decrypt_message } from "./crypto/key_manager";
+import { plan_sealed_attachments } from "./crypto/attachment_crypto";
+import { clear_ratchet_verification_status } from "./crypto/ratchet_verification_status";
+import {
+  clear_sender_identity_authentication_cache,
+  read_identity_history,
+} from "./crypto/sender_identity_authentication";
+import { SENDER_HISTORY_PREFIX, scoped_set } from "./crypto/storage_key_names";
+import {
+  encrypt_attachments_with_private_bcc,
+  encrypt_with_private_bcc,
+} from "./send_private_bcc";
+
+import { get_active_translations } from "@/lib/i18n/translations";
+
+const SENDER = "sender@astermail.org";
+const GUEST = "guest@astermail.org";
+
+type Keys = NonNullable<Awaited<ReturnType<typeof generate_ratchet_keys>>>;
+
+let sender_vault: unknown;
+let guest_keys: Keys;
+let account_key: string;
+let account: Awaited<ReturnType<typeof make_account_key>>;
+let other_account: Awaited<ReturnType<typeof make_account_key>>;
+let later_keys: Keys;
+
+
+async function make_account_key(email: string) {
+  return openpgp.generateKey({
+    type: "ecc",
+    curve: "curve25519Legacy",
+    userIDs: [{ email }],
+    passphrase: PASSPHRASE,
+    format: "armored",
+  });
+}
+
+async function send(with_attachment: boolean) {
+  const recipients = { to: [GUEST] };
+  const sealed = await encrypt_with_private_bcc(
+    "body",
+    recipients,
+    SENDER,
+    true,
+  );
+  const files = with_attachment
+    ? await encrypt_attachments_with_private_bcc(
+        [
+          {
+            id: "1",
+            name: "invite.ics",
+            size: "3 B",
+            size_bytes: 3,
+            mime_type: "text/calendar",
+            data: new Uint8Array([1, 2, 3]).buffer,
+          },
+        ],
+        recipients,
+        true,
+      )
+    : [];
+
+  return { sealed, files };
+}
+
+beforeAll(async () => {
+  const own = (await generate_ratchet_keys())!;
+
+  sender_vault = {
+    identity_key: (await make_account_key(SENDER)).privateKey,
+    ratchet_identity_key: own.identity_jwk,
+    ratchet_identity_public: own.identity_public,
+    ratchet_signed_prekey: own.signed_prekey_jwk,
+    ratchet_signed_prekey_public: own.signed_prekey_public,
+    ratchet_pq_identity_key: own.pq_identity_secret,
+    ratchet_pq_identity_public: own.pq_identity_public,
+  };
+  guest_keys = (await generate_ratchet_keys())!;
+  later_keys = (await generate_ratchet_keys())!;
+  account = await make_account_key(GUEST);
+  other_account = await make_account_key(GUEST);
+  account_key = account.publicKey;
+}, 30000);
+
+beforeEach(async () => {
+  h.vault = sender_vault;
+  h.bundle = null;
+  h.owner_key = account_key;
+  h.store.clear();
+  clear_ratchet_lookup_misses();
+  clear_sender_identity_authentication_cache();
+  clear_ratchet_verification_status();
+  set_contact_key_prompt_handler(null);
+  await scoped_set(
+    SENDER_HISTORY_PREFIX,
+    "user-1",
+    GUEST,
+    [guest_keys.identity_public],
+    {} as CryptoKey,
+  );
+  expect(await read_identity_history(GUEST)).toEqual([
+    guest_keys.identity_public,
+  ]);
+});
+
+describe.each([
+  ["without a file", false],
+  ["with a file", true],
+])("a first message %s to a guest known only from mail", (_name, file) => {
+  const refused = get_active_translations().errors.recipient_key_untrusted;
+
+  it("keeps waiting after a send that couldn't use unsigned keys", async () => {
+    h.bundle = {
+      kem_identity_key: guest_keys.identity_public,
+      signed_prekey: guest_keys.signed_prekey_public,
+      signed_prekey_signature: btoa("unsigned"),
+      one_time_prekey: null,
+      pq_prekey: null,
+      pq_kem_public_key: guest_keys.pq_identity_public,
+    };
+    await expect(send(file)).rejects.toThrow(refused);
+    await expect(send(file)).rejects.toThrow(refused);
+
+    h.bundle = null;
+    clear_ratchet_lookup_misses();
+    await expect(send(file)).rejects.toThrow(refused);
+    expect(await lookup_identity_pin_record(GUEST)).toBeNull();
+    expect(await lookup_owner_key_pin(GUEST)).toBeNull();
+  });
+
+  it("goes out after the review, and so does the next one", async () => {
+    await expect(send(file)).rejects.toThrow(refused);
+
+    const prompt = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(prompt);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    expect(prompt).toHaveBeenCalledWith(
+      expect.objectContaining({ account_only: true }),
+    );
+
+    for (let turn = 0; turn < 2; turn += 1) {
+      const { sealed, files } = await send(file);
+
+      expect(sealed.encrypted_body).toContain("BEGIN PGP MESSAGE");
+      expect(files).toHaveLength(file ? 1 : 0);
+    }
+  });
+});
+
+describe("an account key first seen after mail from the guest", () => {
+  const { errors } = get_active_translations();
+  const refused = errors.recipient_key_untrusted;
+  const file = {
+    id: "1",
+    name: "invite.ics",
+    size: "3 B",
+    size_bytes: 3,
+    mime_type: "text/calendar",
+    data: new Uint8Array([1, 2, 3]).buffer,
+  };
+
+  async function publish(
+    signer: typeof account,
+    keys: Keys = guest_keys,
+    signature?: string,
+  ): Promise<void> {
+    clear_ratchet_lookup_misses();
+    h.owner_key = signer.publicKey;
+    h.bundle = {
+      kem_identity_key: keys.identity_public,
+      signed_prekey: keys.signed_prekey_public,
+      signed_prekey_signature:
+        signature ??
+        (await sign_ratchet_prekey_bundle(
+          signer.privateKey,
+          PASSPHRASE,
+          keys.identity_public,
+          keys.signed_prekey_public,
+          keys.pq_identity_public,
+        )),
+      one_time_prekey: null,
+      pq_prekey: null,
+      pq_kem_public_key: keys.pq_identity_public,
+      x3dh_max_version: 3,
+    };
+  }
+
+  function forget_session(): void {
+    for (const name of [...h.store.keys()]) {
+      if (name.includes("ratchet_state_")) h.store.delete(name);
+    }
+  }
+
+  async function name_account(
+    signer: typeof account,
+    change = (value: string) => value,
+  ): Promise<void> {
+    await note_owner_key_evidence(
+      GUEST,
+      guest_keys.identity_public,
+      change(await owner_key_fingerprint(signer.publicKey)),
+    );
+  }
+
+  async function seal_file() {
+    const plan = await plan_sealed_attachments([file]);
+    const [sealed] = await encrypt_attachments_with_private_bcc(
+      [file],
+      { to: [GUEST] },
+      true,
+      false,
+      plan.session_keys,
+      SENDER,
+    );
+
+    return { sealed, key: plan.manifest[0].key };
+  }
+
+  function read_copy(copy: string, reader: typeof account): Promise<string> {
+    return decrypt_message(atob(copy), reader.privateKey, PASSPHRASE);
+  }
+
+  it("is reviewed before a later key it signed is used", async () => {
+    await publish(other_account);
+    await send(false);
+    forget_session();
+    await publish(other_account, later_keys);
+    await expect(send(false)).rejects.toThrow(refused);
+    await expect(send(true)).rejects.toThrow(refused);
+
+    set_contact_key_prompt_handler(async () => true);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    expect((await send(false)).sealed.encrypted_body).toContain(
+      "double_ratchet",
+    );
+  });
+
+  it.each([
+    ["before the first send", true],
+    ["after the first send", false],
+  ])("is followed when a message named it %s", async (_name, early) => {
+    const upper = (value: string) => value.toUpperCase();
+
+    if (early) await name_account(account, upper);
+    await publish(account);
+    await send(false);
+    if (!early) await name_account(account, upper);
+    forget_session();
+    await publish(account, later_keys);
+    expect((await send(false)).sealed.encrypted_body).toContain(
+      "double_ratchet",
+    );
+  });
+
+  it("is reviewed first when a message named another key", async () => {
+    await name_account(account);
+    await publish(other_account);
+    await expect(send(false)).rejects.toThrow(refused);
+    expect(await lookup_owner_key_pin(GUEST)).toBeNull();
+  });
+
+  it("is followed for a guest who never wrote", async () => {
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+    await publish(account);
+    await send(false);
+    forget_session();
+    await publish(account, later_keys);
+    expect((await send(false)).sealed.encrypted_body).toContain(
+      "double_ratchet",
+    );
+  });
+
+  it("needs one review when the published keys stop verifying", async () => {
+    await publish(other_account);
+    await send(false);
+    forget_session();
+    await publish(other_account, guest_keys, btoa("unsigned"));
+    await expect(send(false)).rejects.toThrow(refused);
+    set_contact_key_prompt_handler(async () => true);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    await expect(send(false)).resolves.toBeDefined();
+    await expect(send(true)).resolves.toBeDefined();
+  });
+
+  it("isn't questioned or used when no bundle is found", async () => {
+    await publish(other_account);
+    await send(false);
+    forget_session();
+    h.bundle = null;
+    clear_ratchet_lookup_misses();
+    await expect(send(false)).rejects.toThrow(errors.key_trust_check_failed);
+    await publish(other_account);
+    await expect(send(false)).resolves.toBeDefined();
+  });
+
+  it("gets no file key of its own until it is proven", async () => {
+    await publish(other_account);
+    await send(false);
+
+    const held = await seal_file();
+    const copies = held.sealed.recipient_metas!;
+
+    expect(Object.keys(copies)).toEqual([GUEST]);
+    expect(JSON.parse(await read_copy(copies[GUEST], other_account))).toEqual({
+      data_version: 2,
+      filename: "",
+      content_type: "",
+      session_key: "",
+    });
+    await expect(
+      read_copy(held.sealed.recipient_encrypted_meta, other_account),
+    ).rejects.toThrow();
+
+    await name_account(other_account);
+
+    const proven = await seal_file();
+
+    expect(proven.sealed).not.toHaveProperty("recipient_metas");
+    expect(
+      JSON.parse(
+        await read_copy(proven.sealed.recipient_encrypted_meta, other_account),
+      ),
+    ).toMatchObject({ filename: "invite.ics", session_key: proven.key });
+  });
+
+  async function reach(signer: typeof account, version: number) {
+    await publish(signer);
+    h.bundle = { ...(h.bundle as object), x3dh_max_version: version };
+    await send(false);
+  }
+
+  it("keeps the file list on a conversation that continues at 3", async () => {
+    await reach(other_account, 3);
+    await reach(other_account, 3);
+
+    const { sealed, key } = await seal_file();
+    const copy = await read_copy(sealed.recipient_metas![GUEST], other_account);
+
+    expect(copy).not.toContain(key);
+  });
+
+  it.each([
+    ["new", 2],
+    ["continuing", 3],
+  ])(
+    "waits for one review with a file on a %s conversation below 3",
+    async (_name, later_version) => {
+      await reach(other_account, 2);
+      await reach(other_account, later_version);
+      await expect(seal_file()).rejects.toThrow(refused);
+
+      const prompt = vi.fn(async () => true);
+
+      set_contact_key_prompt_handler(prompt);
+      expect(await review_contact_key(GUEST)).toBe("trusted");
+      expect(prompt).toHaveBeenCalledTimes(1);
+      await reach(other_account, later_version);
+
+      const { sealed, key } = await seal_file();
+
+      expect(sealed).not.toHaveProperty("recipient_metas");
+      expect(
+        await read_copy(sealed.recipient_encrypted_meta, other_account),
+      ).toContain(key);
+    },
+  );
+
+  it("keeps a proven guest's own copy below 3", async () => {
+    await name_account(account);
+    await reach(account, 2);
+
+    const { sealed, key } = await seal_file();
+
+    expect(sealed).not.toHaveProperty("recipient_metas");
+    expect(
+      await read_copy(sealed.recipient_encrypted_meta, account),
+    ).toContain(key);
+  });
+
+  it("stays unproven after it is checked again", async () => {
+    await publish(other_account);
+    await send(false);
+    await check_owner_key_pin(GUEST, other_account.publicKey, true, true);
+    forget_session();
+    await publish(other_account, later_keys);
+    await expect(send(false)).rejects.toThrow(refused);
+  });
+});

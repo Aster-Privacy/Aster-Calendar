@@ -138,13 +138,87 @@ async function own_key_seal_when_enabled(
   return { identity_key, passphrase };
 }
 
+export interface SealedAttachmentManifestEntry {
+  seq: number;
+  key: string;
+  size: number;
+  sha256: string;
+  filename: string;
+  content_type: string;
+  content_id?: string;
+  is_inline: boolean;
+}
+
+export interface SealedAttachmentPlan {
+  session_keys: Uint8Array[];
+  manifest: SealedAttachmentManifestEntry[];
+}
+
+async function sha256_hex(data: ArrayBuffer): Promise<string> {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join(
+    "",
+  );
+}
+
+export async function plan_sealed_attachments(
+  attachments: Attachment[],
+): Promise<SealedAttachmentPlan> {
+  const session_keys: Uint8Array[] = [];
+  const manifest: SealedAttachmentManifestEntry[] = [];
+
+  for (const [seq, attachment] of attachments.entries()) {
+    const raw_key = crypto.getRandomValues(new Uint8Array(32));
+
+    session_keys.push(raw_key);
+    manifest.push({
+      seq,
+      key: array_to_base64(raw_key),
+      size: attachment.data.byteLength,
+      sha256: await sha256_hex(attachment.data),
+      filename: attachment.name,
+      content_type: attachment.mime_type || "application/octet-stream",
+      ...(attachment.content_id ? { content_id: attachment.content_id } : {}),
+      is_inline: attachment.is_inline === true,
+    });
+  }
+
+  return { session_keys, manifest };
+}
+
+export function wipe_sealed_attachment_plan(plan: SealedAttachmentPlan): void {
+  for (const key of plan.session_keys) zero_uint8_array(key);
+}
+
+function empty_recipient_meta(): string {
+  return JSON.stringify({
+    data_version: 2,
+    filename: "",
+    content_type: "",
+    session_key: "",
+  });
+}
+
 export async function encrypt_attachments_for_send(
   attachments: Attachment[],
   recipient_public_keys?: string[],
   require_recipient_encryption = false,
   private_recipient_keys: Record<string, string[]> = {},
   sealed_copy_recipients: string[] | null = null,
+  session_keys: Uint8Array[] | null = null,
+  listed_only_keys: Record<string, string> = {},
 ): Promise<EncryptedAttachmentForSend[]> {
+  const listed_only = Object.entries(listed_only_keys);
+
+  if (listed_only.length > 0 && !session_keys) {
+    throw new Error("attachment keys are not listed in the message");
+  }
+
+  if (session_keys && session_keys.length !== attachments.length) {
+    throw new Error("attachment key plan does not match the attachments");
+  }
+
   const has_recipient_keys = !!(
     recipient_public_keys && recipient_public_keys.length > 0
   );
@@ -172,7 +246,9 @@ export async function encrypt_attachments_for_send(
     let seq = 0;
 
     for (const attachment of attachments) {
-      const raw_key = crypto.getRandomValues(new Uint8Array(32));
+      const raw_key = session_keys
+        ? session_keys[seq].slice()
+        : crypto.getRandomValues(new Uint8Array(32));
 
       const session_key = await crypto.subtle.importKey(
         "raw",
@@ -250,6 +326,14 @@ export async function encrypt_attachments_for_send(
         recipient_metas[recipient] = array_to_base64(
           new TextEncoder().encode(
             await encrypt_message_multi(JSON.stringify(meta), keys),
+          ),
+        );
+      }
+
+      for (const [recipient, key] of listed_only) {
+        recipient_metas[recipient] = array_to_base64(
+          new TextEncoder().encode(
+            await encrypt_message_multi(empty_recipient_meta(), [key]),
           ),
         );
       }
