@@ -163,6 +163,10 @@ let in_flight: Promise<boolean> | null = null;
 
 const REPAIR_RETRY_MS = 10 * 60 * 1000;
 
+async function is_current_account(user_id: string): Promise<boolean> {
+  return (await get_current_account())?.user?.id === user_id;
+}
+
 async function report_capability(): Promise<void> {
   try {
     const account = await get_current_account();
@@ -177,6 +181,8 @@ async function report_capability(): Promise<void> {
     report_again_after(user_id, REPAIR_RETRY_MS);
 
     const is_repaired = await with_vault_write_lock(async () => {
+      if (!(await is_current_account(user_id))) return false;
+
       const freshness = await sync_vault_with_server();
 
       if (freshness.status === "unverified") return false;
@@ -189,7 +195,7 @@ async function report_capability(): Promise<void> {
       return vault ? upload_prekey_bundle_with_retry(vault) : false;
     });
 
-    if (is_repaired) {
+    if (is_repaired && (await is_current_account(user_id))) {
       report_again_after(user_id, ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS);
     }
   } catch {

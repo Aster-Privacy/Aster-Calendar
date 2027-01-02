@@ -35,6 +35,8 @@ const h = vi.hoisted(() => ({
   identity_regenerations: 0,
   uploaded: [] as EncryptedVault[],
   upload_works: true,
+  on_upload: null as (() => void) | null,
+  account: "user-A",
   reports: 0,
   history: [] as Array<{ encrypted_vault: string; vault_nonce: string }>,
   history_reachable: true,
@@ -90,13 +92,14 @@ vi.mock("./ratchet_manager", () => ({
 
 vi.mock("../account_manager", () => ({
   get_current_account: async () => ({
-    user: { id: "user-A", email: "user-a@example.test" },
+    user: { id: h.account, email: "user-a@example.test" },
   }),
 }));
 
 vi.mock("./ratchet_prekey_bundle", () => ({
   upload_prekey_bundle_result: async (vault: EncryptedVault) => {
     h.uploaded.push(vault);
+    h.on_upload?.();
 
     return { ok: h.upload_works };
   },
@@ -741,6 +744,24 @@ describe("a repair after a report the server could not verify", () => {
     await sign_in(11 * 60_000);
     expect(h.reports).toBe(2);
     await sign_in(30 * 60_000);
+    expect(h.reports).toBe(2);
+  });
+
+  it("keeps the mark of the first account when the account changes", async () => {
+    await seed_signed_in_vault(await complete_vault());
+    await sign_in(0);
+
+    h.reports = 0;
+    localStorage.removeItem("astermail_envelope_capability_reported_user-A");
+    h.on_upload = () => {
+      h.account = "user-B";
+    };
+    await sign_in(0);
+    h.on_upload = null;
+    h.account = "user-A";
+    expect(h.reports).toBe(1);
+
+    await sign_in(11 * 60_000);
     expect(h.reports).toBe(2);
   });
 });
