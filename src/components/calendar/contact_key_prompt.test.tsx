@@ -133,6 +133,35 @@ describe("ContactKeyPrompt", () => {
     expect(container.textContent).toContain("common.key_trust_unsigned_detail");
   });
 
+  it("names a first file as a first check", async () => {
+    await open({
+      ...CHANGE,
+      unconfirmed: true,
+      first_files: true,
+      fingerprints: [{ prior: null, current: "bbbb" }],
+    });
+
+    expect(container.textContent).toContain(
+      "common.key_trust_first_files_title",
+    );
+    expect(container.textContent).toContain(
+      "common.key_trust_first_files_message",
+    );
+    expect(container.textContent).toContain("[bbbb]");
+    expect(container.textContent).toContain(
+      "common.key_trust_unconfirmed_confirm",
+    );
+    expect(container.textContent).not.toContain("common.key_trust_change");
+  });
+
+  it("says when only an account key is published", async () => {
+    await open({ ...CHANGE, account_only: true });
+
+    expect(container.textContent).toContain(
+      "common.key_trust_account_only_detail",
+    );
+  });
+
   it("shows the address and both fingerprints and resolves true on confirm", async () => {
     const { answer } = await open(CHANGE);
 

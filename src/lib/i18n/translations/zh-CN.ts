@@ -45,10 +45,15 @@ export const zh_CN = {
     key_trust_absent_title: "要移除已保存的加密密钥吗？",
     key_trust_absent_message:
       "此设备无法读取 {{recipients}} 的已保存加密密钥，并且未找到此地址的加密密钥。如果移除已保存的密钥，此地址下次出现的密钥将在首次使用时被信任。如果发送时仍没有密钥，发往 Aster 以外地址的邀请将在没有端到端加密的情况下发送，除非您的设置要求加密。",
+    key_trust_account_only_detail:
+      "在你收到的邮件中，{{email}} 使用了 Aster 加密，但现在只发布了账户密钥。",
     key_trust_unsigned_detail:
       "无法使用你为 {{email}} 保存的账户密钥确认这个新密钥。联系人重置账户或更新账户密钥时会出现这种情况，但密钥也可能是由其他人发布的。信任它之前，请通过其他方式联系 {{email}} 并比较密钥。",
     key_trust_partial_detail:
       "{{email}} 的已保存密钥有一部分无法读取，并且未找到替代密钥。该部分将被移除，之后在其位置出现的下一个密钥将在首次使用时被信任。",
+    key_trust_first_files_title: "首次发送文件",
+    key_trust_first_files_message:
+      "你尚未从此设备向 {{recipients}} 发送过文件。如需先核对加密密钥，请通过其他方式与对方核对指纹。你也可以不核对，直接继续。",
     key_trust_unconfirmed_title: "加密密钥未确认",
     key_trust_unconfirmed_message:
       "此设备尚未确认 {{recipients}} 的加密密钥。继续之前，请通过其他方式与对方核对指纹。",
@@ -9566,6 +9571,8 @@ export const zh_CN = {
       "邮件密码太弱，因此未发送邮件。请使用至少 12 个字符，并包含数字、符号或大小写字母。",
     recipient_key_untrusted:
       "某位收件人的加密密钥已更改，因此未发送邮件。要发送，请通过其他方式与对方确认此更改，然后选择“信任新密钥”。",
+    recipient_key_unconfirmed:
+      "此设备尚未确认收件人的加密密钥，因此邮件未发送。要发送邮件，请重试，通过其他方式与对方核对指纹，然后选择“信任密钥”。",
     recipient_key_unreadable:
       "此设备无法读取某位收件人的已保存加密密钥，因此未发送邮件。要发送，请通过其他方式与对方确认密钥，然后选择“信任新密钥”。",
     key_trust_check_failed:
@@ -11325,7 +11332,6 @@ export const zh_CN = {
     invite_reply_not_sent_toast: "您的答复已保存，未通知组织者。",
     invite_card_reply_sent: "您的答复已发送给组织者。",
     invite_card_reply_send_failed: "您的答复已保存，但未能发送。",
-    invite_reply_respond_again: "您的答复尚未发送。要发送，请再次答复该邀请。",
     invite_card_guests: "宾客",
     invite_card_you: "您",
     invite_card_loading: "正在读取邀请...",

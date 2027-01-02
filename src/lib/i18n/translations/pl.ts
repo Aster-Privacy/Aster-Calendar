@@ -198,10 +198,15 @@ export const pl = {
     key_trust_absent_title: "Usunąć zapisany klucz szyfrowania?",
     key_trust_absent_message:
       "Zapisanego klucza szyfrowania dla {{recipients}} nie można odczytać na tym urządzeniu i nie znaleziono żadnego klucza szyfrowania dla tego adresu. Jeśli usuniesz zapisany klucz, następny klucz, który pojawi się dla tego adresu, zostanie uznany za zaufany przy pierwszym użyciu. Jeśli podczas wysyłania nadal nie będzie klucza, zaproszenie na adres spoza Aster zostanie wysłane bez szyfrowania end-to-end, chyba że Twoje ustawienia wymagają szyfrowania.",
+    key_trust_account_only_detail:
+      "{{email}}: w otrzymanych wiadomościach używano szyfrowania Aster, ale teraz opublikowany jest tylko klucz konta.",
     key_trust_unsigned_detail:
       "Nie udało się potwierdzić tego nowego klucza za pomocą klucza konta zapisanego dla {{email}}. Dzieje się tak, gdy kontakt resetuje swoje konto lub odnawia klucze konta, ale klucz mógł też opublikować ktoś inny. Zanim mu zaufasz, skontaktuj się z {{email}} w inny sposób i porównaj klucz.",
     key_trust_partial_detail:
       "Części zapisanego klucza dla {{email}} nie można odczytać i nie znaleziono zamiennika. Ta część zostanie usunięta, a następny klucz, który pojawi się w jej miejscu, zostanie uznany za zaufany przy pierwszym użyciu.",
+    key_trust_first_files_title: "Pierwsze wysyłanie plików",
+    key_trust_first_files_message:
+      "Z tego urządzenia nie wysłano jeszcze plików do {{recipients}}. Aby najpierw sprawdzić klucz szyfrowania, porównaj odcisk klucza z tą osobą w inny sposób. Możesz też kontynuować bez porównywania.",
     key_trust_unconfirmed_title: "Klucz szyfrowania niepotwierdzony",
     key_trust_unconfirmed_message:
       "To urządzenie nie potwierdziło klucza szyfrowania dla {{recipients}}. Zanim przejdziesz dalej, porównaj odcisk klucza z tą osobą w inny sposób.",
@@ -10949,6 +10954,8 @@ export const pl = {
       "Hasło wiadomości jest zbyt słabe, więc wiadomość nie została wysłana. Użyj co najmniej 12 znaków, w tym cyfry, symbolu lub wielkich i małych liter.",
     recipient_key_untrusted:
       "Klucz szyfrowania odbiorcy zmienił się, więc wiadomość nie została wysłana. Aby ją wysłać, potwierdź zmianę z tą osobą w inny sposób, a następnie wybierz Zaufaj nowemu kluczowi.",
+    recipient_key_unconfirmed:
+      "To urządzenie nie potwierdziło klucza szyfrowania odbiorcy, więc wiadomość nie została wysłana. Aby ją wysłać, spróbuj ponownie, porównaj odcisk klucza z tą osobą w inny sposób, a następnie wybierz Zaufaj kluczowi.",
     recipient_key_unreadable:
       "Zapisanego klucza szyfrowania odbiorcy nie można odczytać na tym urządzeniu, więc wiadomość nie została wysłana. Aby ją wysłać, potwierdź klucz z tą osobą w inny sposób, a następnie wybierz Zaufaj nowemu kluczowi.",
     key_trust_check_failed:
@@ -12969,8 +12976,6 @@ export const pl = {
     invite_card_reply_sent: "Twoja odpowiedź trafiła do organizatora.",
     invite_card_reply_send_failed:
       "Twoja odpowiedź została zapisana, ale nie wysłana.",
-    invite_reply_respond_again:
-      "Twoja odpowiedź nie została jeszcze wysłana. Aby ją wysłać, odpowiedz ponownie na zaproszenie.",
     invite_card_guests: "Goście",
     invite_card_you: "Ty",
     invite_card_loading: "Odczytywanie zaproszenia...",

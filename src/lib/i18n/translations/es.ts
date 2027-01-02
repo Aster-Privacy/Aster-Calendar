@@ -47,10 +47,15 @@ export const es = {
     key_trust_absent_title: "¿Eliminar la clave de cifrado guardada?",
     key_trust_absent_message:
       "La clave de cifrado guardada de {{recipients}} no se puede leer en este dispositivo y no se encontró ninguna clave de cifrado para esta dirección. Si eliminas la clave guardada, se confiará en la próxima clave que aparezca para esta dirección la primera vez que se use. Si al enviar sigue sin haber una clave, una invitación a una dirección externa a Aster se envía sin cifrado de extremo a extremo, salvo que tu configuración exija el cifrado.",
+    key_trust_account_only_detail:
+      "{{email}} usó el cifrado de Aster en correos que recibiste, pero ahora solo hay publicada una clave de cuenta.",
     key_trust_unsigned_detail:
       "No se pudo confirmar esta clave nueva con la clave de cuenta que guardaste de {{email}}. Esto ocurre cuando un contacto restablece su cuenta o renueva las claves de la cuenta, pero también es posible que otra persona haya publicado la clave. Antes de confiar en ella, contacta con {{email}} por otro medio y compara la clave.",
     key_trust_partial_detail:
       "Una parte de la clave guardada de {{email}} no se puede leer y no se encontró ningún reemplazo. Esa parte se elimina y se confiará en la próxima clave que aparezca en su lugar la primera vez que se use.",
+    key_trust_first_files_title: "Primer envío de archivos",
+    key_trust_first_files_message:
+      "Todavía no has enviado archivos a {{recipients}} desde este dispositivo. Para comprobar antes la clave de cifrado, compara la huella con esa persona por otro medio. También puedes continuar sin compararla.",
     key_trust_unconfirmed_title: "Clave de cifrado sin confirmar",
     key_trust_unconfirmed_message:
       "Este dispositivo no ha confirmado la clave de cifrado de {{recipients}}. Antes de continuar, compara la huella con esa persona por otro medio.",
@@ -10744,6 +10749,8 @@ export const es = {
       "La contraseña del mensaje es demasiado débil, así que el mensaje no se envió. Usa al menos 12 caracteres e incluye un número, un símbolo o letras mayúsculas y minúsculas.",
     recipient_key_untrusted:
       "La clave de cifrado de un destinatario cambió, así que el mensaje no se envió. Para enviarlo, confirma el cambio con esa persona por otro medio y elige Confiar en la nueva clave.",
+    recipient_key_unconfirmed:
+      "Este dispositivo no ha confirmado la clave de cifrado de un destinatario, así que el mensaje no se envió. Para enviarlo, inténtalo de nuevo, compara la huella con esa persona por otro medio y luego elige Confiar en la clave.",
     recipient_key_unreadable:
       "La clave de cifrado guardada de un destinatario no se puede leer en este dispositivo, así que el mensaje no se envió. Para enviarlo, confirma la clave con esa persona por otro medio y elige Confiar en la nueva clave.",
     key_trust_check_failed:
@@ -12738,8 +12745,6 @@ export const es = {
       "Tu respuesta se guardó. No se avisó al organizador.",
     invite_card_reply_sent: "Tu respuesta se envió al organizador.",
     invite_card_reply_send_failed: "Tu respuesta se guardó, pero no se envió.",
-    invite_reply_respond_again:
-      "Tu respuesta aún no se ha enviado. Para enviarla, responde de nuevo a la invitación.",
     invite_card_guests: "Invitados",
     invite_card_you: "Tú",
     invite_card_loading: "Leyendo la invitación...",

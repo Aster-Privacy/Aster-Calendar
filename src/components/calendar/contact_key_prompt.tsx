@@ -65,9 +65,13 @@ export function ContactKeyPrompt(): React.ReactElement {
   const no_key_found = change?.fingerprints.length === 0;
   const summary = no_key_found
     ? t("common.key_trust_absent_message", { recipients: email })
-    : change?.saved_key_unreadable
-      ? t("common.key_trust_unreadable_message", { recipients: email })
-      : t("common.key_trust_change_message", { recipients: email });
+    : change?.first_files
+      ? t("common.key_trust_first_files_message", { recipients: email })
+      : change?.unconfirmed
+        ? t("common.key_trust_unconfirmed_message", { recipients: email })
+        : change?.saved_key_unreadable
+          ? t("common.key_trust_unreadable_message", { recipients: email })
+          : t("common.key_trust_change_message", { recipients: email });
   const details = (change?.fingerprints ?? []).map(({ prior, current }) =>
     prior
       ? t("common.key_trust_change_detail", {
@@ -85,28 +89,40 @@ export function ContactKeyPrompt(): React.ReactElement {
     details.push(t("common.key_trust_partial_detail", { email }));
   }
 
+  if (change?.account_only) {
+    details.unshift(t("common.key_trust_account_only_detail", { email }));
+  }
+
   if (change?.unsigned) {
     details.unshift(t("common.key_trust_unsigned_detail", { email }));
   }
+
+  const title = no_key_found
+    ? "common.key_trust_absent_title"
+    : change?.first_files
+      ? "common.key_trust_first_files_title"
+      : change?.unconfirmed
+        ? "common.key_trust_unconfirmed_title"
+        : "common.key_trust_change_title";
 
   return (
     <ConfirmModal
       hide_dont_ask
       confirm_text={t(
-        no_key_found ? "common.remove" : "common.key_trust_change_confirm",
+        no_key_found
+          ? "common.remove"
+          : change?.unconfirmed
+            ? "common.key_trust_unconfirmed_confirm"
+            : "common.key_trust_change_confirm",
       )}
-      confirm_variant="destructive"
+      confirm_variant={change?.first_files ? "default" : "destructive"}
       description={[summary, ...details].join(" ")}
       dont_ask={false}
       on_cancel={() => settle(false)}
       on_confirm={() => settle(true)}
       on_dont_ask_change={() => {}}
       show={change !== null}
-      title={t(
-        no_key_found
-          ? "common.key_trust_absent_title"
-          : "common.key_trust_change_title",
-      )}
+      title={t(title)}
     />
   );
 }

@@ -55,6 +55,7 @@ import { detect_identity_pin_drift } from "./ratchet_prekey_bundle";
 import {
   has_peer_advertised_pq,
   lookup_owner_key_pin,
+  note_owner_key_evidence,
   owner_key_fingerprint,
 } from "./ratchet_identity_pin";
 import { select_published_signing_key } from "./published_signing_key";
@@ -1375,6 +1376,14 @@ async function decrypt_ratchet_for_recipient(
 
       plaintext = opened.text;
       ratchet = opened.candidate;
+
+      if (accounts) {
+        await note_owner_key_evidence(
+          sender_email,
+          sender_identity_key,
+          data.ifp,
+        );
+      }
 
       return true;
     };

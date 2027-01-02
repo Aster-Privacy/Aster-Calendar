@@ -49,10 +49,15 @@ export const it = {
     key_trust_absent_title: "Rimuovere la chiave di crittografia salvata?",
     key_trust_absent_message:
       "La chiave di crittografia salvata di {{recipients}} non può essere letta su questo dispositivo e non è stata trovata alcuna chiave di crittografia per questo indirizzo. Se rimuovi la chiave salvata, la prossima chiave che compare per questo indirizzo viene considerata attendibile al primo utilizzo. Se al momento dell’invio non c’è ancora una chiave, un invito a un indirizzo esterno ad Aster viene inviato senza crittografia end-to-end, a meno che le tue impostazioni non richiedano la crittografia.",
+    key_trust_account_only_detail:
+      "{{email}} ha usato la crittografia Aster nelle email che hai ricevuto, ma ora è pubblicata solo una chiave dell'account.",
     key_trust_unsigned_detail:
       "Non è stato possibile confermare questa nuova chiave con la chiave dell'account che hai salvato per {{email}}. Succede quando un contatto reimposta il proprio account o rinnova le chiavi dell'account, ma la chiave potrebbe anche essere stata pubblicata da qualcun altro. Prima di considerarla attendibile, contatta {{email}} in un altro modo e confronta la chiave.",
     key_trust_partial_detail:
       "Una parte della chiave salvata di {{email}} non può essere letta e non è stata trovata una chiave sostitutiva. Quella parte viene rimossa e la prossima chiave che compare al suo posto viene considerata attendibile al primo utilizzo.",
+    key_trust_first_files_title: "Primo invio di file",
+    key_trust_first_files_message:
+      "Non hai ancora inviato file a {{recipients}} da questo dispositivo. Per controllare prima la chiave di crittografia, confronta l'impronta con questa persona in un altro modo. Puoi anche continuare senza confrontarla.",
     key_trust_unconfirmed_title: "Chiave di crittografia non confermata",
     key_trust_unconfirmed_message:
       "Questo dispositivo non ha confermato la chiave di crittografia di {{recipients}}. Prima di continuare, confronta l'impronta con questa persona in un altro modo.",
@@ -10788,6 +10793,8 @@ export const it = {
       "La password del messaggio è troppo debole, quindi il messaggio non è stato inviato. Usa almeno 12 caratteri e includi un numero, un simbolo oppure lettere maiuscole e minuscole.",
     recipient_key_untrusted:
       "La chiave di crittografia di un destinatario è cambiata, quindi il messaggio non è stato inviato. Per inviarlo, conferma la modifica con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
+    recipient_key_unconfirmed:
+      "Questo dispositivo non ha confermato la chiave di crittografia di un destinatario, quindi il messaggio non è stato inviato. Per inviarlo, riprova, confronta l'impronta con questa persona in un altro modo e poi scegli Considera attendibile la chiave.",
     recipient_key_unreadable:
       "La chiave di crittografia salvata di un destinatario non può essere letta su questo dispositivo, quindi il messaggio non è stato inviato. Per inviarlo, conferma la chiave con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
     key_trust_check_failed:
@@ -12798,8 +12805,6 @@ export const it = {
       "La tua risposta è stata inviata all'organizzatore.",
     invite_card_reply_send_failed:
       "La tua risposta è stata salvata ma non inviata.",
-    invite_reply_respond_again:
-      "La tua risposta non è ancora stata inviata. Per inviarla, rispondi di nuovo all'invito.",
     invite_card_guests: "Ospiti",
     invite_card_you: "Tu",
     invite_card_loading: "Lettura dell'invito...",

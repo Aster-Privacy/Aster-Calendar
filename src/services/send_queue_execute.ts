@@ -34,6 +34,7 @@ import {
   encrypt_attachments_with_private_bcc,
   encrypt_with_private_bcc,
 } from "./send_private_bcc";
+import { find_first_contacts } from "./send_queue_recipients";
 import { create_sent_envelope } from "./send_queue_envelope";
 import { encrypt_with_ephemeral_key } from "./send_queue_ephemeral";
 import {
@@ -154,6 +155,11 @@ export async function execute_send(
     body_for_recipient,
   );
 
+  const first_contacts =
+    all_attachments.length > 0
+      ? await find_first_contacts(all_recipients)
+      : new Set<string>();
+
   const {
     encrypted_body,
     is_encrypted,
@@ -243,6 +249,8 @@ export async function execute_send(
       { to: email.to, cc: email.cc, bcc: email.bcc },
       internal_copy_is_encrypted,
       client_copies !== undefined,
+      sender_email,
+      first_contacts,
     );
   }
 
@@ -298,7 +306,6 @@ export async function execute_send(
       result.status,
     );
   }
-
 
   return result.data.mail_item_id;
 }
@@ -692,7 +699,6 @@ export async function execute_external_send(
       smtp_attachments,
     );
   }
-
 
   return result.data.mail_item_id;
 }

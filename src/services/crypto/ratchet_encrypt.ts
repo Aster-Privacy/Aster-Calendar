@@ -52,6 +52,7 @@ import {
   check_and_pin_identity,
   check_owner_key_pin,
   flag_recipient_untrusted,
+  is_owner_key_held,
   has_peer_advertised_pq,
   has_peer_signed_pq,
   remembered_peer_x3dh_version,
@@ -79,6 +80,7 @@ import {
 } from "./ratchet_state_merge";
 import {
   archive_ratchet_state,
+  has_ratchet_state,
   load_ratchet_state,
   save_ratchet_state,
 } from "./ratchet_state_store";
@@ -233,7 +235,13 @@ async function verify_recipient_bundle(
   const owner_public_key = owner_key.data?.public_key ?? null;
   const pin_id = (recipient_email ?? recipient_username).toLowerCase();
   const owner_pin = owner_public_key
-    ? await check_owner_key_pin(pin_id, owner_public_key, false)
+    ? await check_owner_key_pin(
+        pin_id,
+        owner_public_key,
+        false,
+        false,
+        bundle.kem_identity_key,
+      )
     : "unknown";
   const flagged_untrusted = await is_recipient_flagged_untrusted(pin_id);
 
@@ -262,6 +270,9 @@ async function commit_bundle_owner_pin(
   pin_id: string,
   verification: BundleVerification,
   recipient_email: string,
+  identity_key: string,
+  opens_contact: boolean,
+  reuses_session: boolean,
 ): Promise<void> {
   if (verification.verdict !== "verified" || !verification.owner_public_key) {
     return;
@@ -272,12 +283,41 @@ async function commit_bundle_owner_pin(
     verification.owner_public_key,
     true,
     true,
+    identity_key,
+    opens_contact,
+    reuses_session,
   );
 
   if (status !== "changed") return;
 
   await flag_recipient_untrusted(pin_id);
   throw new RecipientKeyUntrustedError(recipient_email);
+}
+
+async function save_first_entry_owner_pin(
+  pin_id: string,
+  recipient_username: string,
+  recipient_email: string,
+  identity_key: string,
+  reuses_session: boolean,
+): Promise<void> {
+  const owner_key = await get_recipient_public_key(
+    recipient_username,
+    recipient_email,
+  );
+
+  if (!owner_key.data?.public_key) return;
+
+  await check_owner_key_pin(
+    pin_id,
+    owner_key.data.public_key,
+    true,
+    true,
+    identity_key,
+    true,
+    reuses_session,
+    true,
+  );
 }
 
 export async function is_identity_bound_by_current_bundle(
@@ -495,6 +535,15 @@ async function session_contradicts_pin(
   );
 }
 
+async function refuse_held_account_key(recipient_email: string): Promise<void> {
+  const pin_id = recipient_email.toLowerCase();
+
+  if (!(await is_owner_key_held(pin_id))) return;
+
+  await flag_recipient_untrusted(pin_id);
+  throw new RecipientKeyUntrustedError(recipient_email);
+}
+
 async function encrypt_for_ratchet_recipient_unlocked(
   conversation_id: string,
   recipient_email: string,
@@ -510,6 +559,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
     }
 
     const stored_ratchet = await load_ratchet_state(conversation_id);
+    const had_session =
+      stored_ratchet !== null || (await has_ratchet_state(conversation_id));
     let ratchet = stored_ratchet;
 
     if (
@@ -688,6 +739,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
         pq_downgraded || is_bundle_verification_rejected(bundle_verification);
 
       if (bundle_rejected) {
+        await refuse_held_account_key(bundle_peer);
+
         if (pq_downgraded) {
           record_peer_identity_event(bundle_peer, "downgraded");
           console.warn(
@@ -731,7 +784,19 @@ async function encrypt_for_ratchet_recipient_unlocked(
         bundle_peer,
         bundle_verification,
         recipient_email,
+        bundle.kem_identity_key,
+        identity_pin_status === "first",
+        identity_pin_status === "first" && had_session,
       );
+      if (resolved_bundle.scoped && identity_pin_status === "first") {
+        await save_first_entry_owner_pin(
+          bundle_peer,
+          recipient_username,
+          recipient_email,
+          bundle.kem_identity_key,
+          had_session,
+        ).catch(() => undefined);
+      }
 
       const started = await start_sender_session(
         conversation_id,
@@ -775,6 +840,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
         );
       }
 
+      if (!local_bundle) await refuse_held_account_key(recipient_email);
+
       return null;
     }
 
@@ -784,6 +851,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
           "recovery lane lacks a post-quantum key; routing via PGP fallback",
         );
       }
+
+      if (!local_bundle) await refuse_held_account_key(recipient_email);
 
       return null;
     }

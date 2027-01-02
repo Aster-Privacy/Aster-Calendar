@@ -49,10 +49,15 @@ export const en: Translations = {
     key_trust_absent_title: "Remove the saved encryption key?",
     key_trust_absent_message:
       "The saved encryption key for {{recipients}} can't be read on this device, and no encryption key was found for this address. If you remove the saved key, the next key that appears for this address is trusted on first use. If there's still no key when you send, an invitation to an address outside Aster goes out without end-to-end encryption, unless your settings require encryption.",
+    key_trust_account_only_detail:
+      "{{email}} used Aster encryption in mail you received, but only an account key is published for them now.",
     key_trust_unsigned_detail:
       "This new key couldn't be confirmed with the account key you saved for {{email}}. This happens when a contact resets their account or renews their account keys, but someone else might also have published the key. Before you trust it, contact {{email}} another way and compare the key.",
     key_trust_partial_detail:
       "Part of the saved key for {{email}} can't be read, and no replacement was found. That part is removed, and the next key that appears in its place is trusted on first use.",
+    key_trust_first_files_title: "Sending files for the first time",
+    key_trust_first_files_message:
+      "You haven't sent files to {{recipients}} from this device before. To check their encryption key first, compare the fingerprint with them another way. You can also continue without comparing.",
     key_trust_unconfirmed_title: "Encryption key not confirmed",
     key_trust_unconfirmed_message:
       "This device hasn't confirmed the encryption key for {{recipients}}. Before you continue, compare the fingerprint with them another way.",
@@ -10466,6 +10471,8 @@ export const en: Translations = {
       "The message password is too weak, so the message wasn't sent. Use at least 12 characters, and include a number, a symbol, or both uppercase and lowercase letters.",
     recipient_key_untrusted:
       "A recipient's encryption key changed, so the message wasn't sent. To send it, confirm the change with them another way, then choose Trust new key.",
+    recipient_key_unconfirmed:
+      "This device hasn't confirmed a recipient's encryption key, so the message wasn't sent. To send it, try again, compare the fingerprint with them another way, and then choose Trust key.",
     recipient_key_unreadable:
       "A recipient's saved encryption key can't be read on this device, so the message wasn't sent. To send it, confirm their key with them another way, then choose Trust new key.",
     key_trust_check_failed:
@@ -12404,8 +12411,6 @@ export const en: Translations = {
       "Your response is saved. The organizer wasn't notified.",
     invite_card_reply_sent: "Your reply went to the organizer.",
     invite_card_reply_send_failed: "Your reply was saved but did not send.",
-    invite_reply_respond_again:
-      "Your reply hasn't been sent yet. To send it, respond to the invitation again.",
     invite_card_guests: "Guests",
     invite_card_you: "You",
     invite_card_loading: "Reading the invitation...",

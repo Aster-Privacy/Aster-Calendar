@@ -45,10 +45,15 @@ export const ko = {
     key_trust_absent_title: "저장된 암호화 키를 삭제할까요?",
     key_trust_absent_message:
       "이 기기에서 {{recipients}}의 저장된 암호화 키를 읽을 수 없으며 이 주소의 암호화 키를 찾지 못했습니다. 저장된 키를 삭제하면 이 주소에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다. 보낼 때도 키가 없으면 Aster 외부 주소로 보내는 초대는 설정에서 암호화를 필수로 지정하지 않은 한 종단 간 암호화 없이 전송됩니다.",
+    key_trust_account_only_detail:
+      "받은 메일에서 {{email}} 님은 Aster 암호화를 사용했지만, 지금은 계정 키만 게시되어 있습니다.",
     key_trust_unsigned_detail:
       "{{email}}에 대해 저장한 계정 키로 이 새 키를 확인할 수 없습니다. 연락처가 계정을 재설정하거나 계정 키를 갱신하면 이런 일이 생기지만, 다른 사람이 키를 게시했을 수도 있습니다. 신뢰하기 전에 다른 방법으로 {{email}}에 연락하여 키를 비교하세요.",
     key_trust_partial_detail:
       "{{email}}의 저장된 키 일부를 읽을 수 없으며 대체할 키를 찾지 못했습니다. 해당 부분은 삭제되고 그 자리에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다.",
+    key_trust_first_files_title: "첫 파일 전송",
+    key_trust_first_files_message:
+      "이 기기에서 {{recipients}}에게 파일을 보낸 적이 없습니다. 먼저 암호화 키를 확인하려면 다른 방법으로 상대방과 지문을 비교하세요. 비교하지 않고 계속할 수도 있습니다.",
     key_trust_unconfirmed_title: "암호화 키가 확인되지 않음",
     key_trust_unconfirmed_message:
       "이 기기에서 {{recipients}}의 암호화 키를 아직 확인하지 않았습니다. 계속하기 전에 다른 방법으로 상대방과 지문을 비교하세요.",
@@ -10309,6 +10314,8 @@ export const ko = {
       "메시지 암호가 너무 약해 메시지를 보내지 않았습니다. 12자 이상을 사용하고 숫자, 기호 또는 대문자와 소문자를 모두 포함하세요.",
     recipient_key_untrusted:
       "수신자의 암호화 키가 변경되어 메시지를 보내지 않았습니다. 보내려면 다른 방법으로 상대방에게 변경 사항을 확인한 다음 새 키 신뢰를 선택하세요.",
+    recipient_key_unconfirmed:
+      "이 기기에서 수신자의 암호화 키를 확인하지 않아 메시지를 보내지 않았습니다. 보내려면 다시 시도하고 다른 방법으로 상대방과 지문을 비교한 다음 키 신뢰를 선택하세요.",
     recipient_key_unreadable:
       "이 기기에서 수신자의 저장된 암호화 키를 읽을 수 없어 메시지를 보내지 않았습니다. 보내려면 다른 방법으로 상대방에게 키를 확인한 다음 새 키 신뢰를 선택하세요.",
     key_trust_check_failed:
@@ -12192,8 +12199,6 @@ export const ko = {
       "응답을 저장했습니다. 주최자에게는 알리지 않았습니다.",
     invite_card_reply_sent: "주최자에게 응답을 보냈습니다.",
     invite_card_reply_send_failed: "응답은 저장되었지만 보내지 못했습니다.",
-    invite_reply_respond_again:
-      "응답을 아직 보내지 않았습니다. 보내려면 초대에 다시 응답하세요.",
     invite_card_guests: "게스트",
     invite_card_you: "나",
     invite_card_loading: "초대를 읽는 중...",

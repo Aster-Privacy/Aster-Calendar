@@ -116,7 +116,9 @@ export async function encrypt_with_private_bcc(
     allow_non_post_quantum,
   );
 
-  const recipient_bodies: Record<string, string> = {};
+  const recipient_bodies: Record<string, string> = {
+    ...shared.recipient_bodies,
+  };
 
   for (const recipient of hidden) {
     const own = await encrypt_for_recipients(
@@ -161,14 +163,18 @@ export async function encrypt_attachments_with_private_bcc(
   recipients: PrivateBccRecipients,
   internal_copy_is_encrypted: boolean,
   seal_shared_meta: boolean = false,
+  sender_email: string | null = null,
+  first_contacts: ReadonlySet<string> = new Set(),
 ): Promise<EncryptedAttachmentForSend[]> {
+  const fetch_keys = (addresses: string[]) =>
+    fetch_internal_public_keys(addresses, first_contacts, sender_email);
   const hidden = hidden_internal_bcc(recipients);
   const targets = shared_targets(recipients);
   const has_external = targets.some((r) => !is_internal_recipient(r));
   const shared_internal = unique_lower(targets.filter(is_internal_recipient));
 
   if (seal_shared_meta) {
-    let sealing_keys = await fetch_internal_public_keys(shared_internal);
+    let sealing_keys = await fetch_keys(shared_internal);
 
     if (sealing_keys.length === 0) {
       const own_key = await derive_own_public_key();
@@ -186,9 +192,7 @@ export async function encrypt_attachments_with_private_bcc(
     const sealed_private_keys: Record<string, string[]> = {};
 
     for (const recipient of hidden) {
-      sealed_private_keys[recipient] = await fetch_internal_public_keys([
-        recipient,
-      ]);
+      sealed_private_keys[recipient] = await fetch_keys([recipient]);
     }
 
     return encrypt_attachments_for_send(
@@ -201,7 +205,7 @@ export async function encrypt_attachments_with_private_bcc(
   }
 
   const split_outside_copy = internal_copy_is_encrypted && has_external;
-  let shared_keys = await fetch_internal_public_keys(
+  let shared_keys = await fetch_keys(
     split_outside_copy ? shared_internal : targets,
   );
 
@@ -225,7 +229,7 @@ export async function encrypt_attachments_with_private_bcc(
   const private_keys: Record<string, string[]> = {};
 
   for (const recipient of hidden) {
-    private_keys[recipient] = await fetch_internal_public_keys([recipient]);
+    private_keys[recipient] = await fetch_keys([recipient]);
   }
 
   return encrypt_attachments_for_send(

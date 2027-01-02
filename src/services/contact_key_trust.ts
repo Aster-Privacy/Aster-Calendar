@@ -34,6 +34,8 @@ import { is_entry_signed_by_owner } from "./crypto/address_entry_owner_binding";
 import { base64_to_array, compute_hash } from "./crypto/key_manager_core";
 import {
   has_unopenable_saved_key,
+  is_owner_key_disputed,
+  is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
   lookup_owner_key_pin,
   owner_key_fingerprint,
@@ -43,6 +45,7 @@ import {
 import { load_openpgp } from "./crypto/openpgp_loader";
 import { KeyPinUnavailableError } from "./crypto/ratchet_types";
 import { get_recipient_public_key } from "./api/keys";
+import { read_identity_history } from "./crypto/sender_identity_authentication";
 import { resolve_username_for_key_lookup } from "./send_queue_recipients";
 
 export interface ContactKeyFingerprint {
@@ -55,6 +58,9 @@ export interface ContactKeyChange {
   saved_key_unreadable: boolean;
   removes_saved_key: boolean;
   unsigned?: boolean;
+  account_only?: boolean;
+  unconfirmed?: boolean;
+  first_files?: boolean;
   fingerprints: ContactKeyFingerprint[];
 }
 
@@ -217,20 +223,39 @@ async function describe_change(
     );
   }
 
+  const account_only =
+    !published.bundle &&
+    saved_identity === null &&
+    saved_owner === null &&
+    ((await read_identity_history(pin_id))?.length ?? 0) > 0;
+
+  const unsigned = lacks_known_account_signature(
+    published.owner_signed,
+    saved_owner_key,
+    owner_changed,
+    identity_changed,
+  );
+  const unconfirmed =
+    published.owner_public_key !== null &&
+    !saved_key_unreadable &&
+    !account_only &&
+    !unsigned &&
+    fingerprints.every(({ prior }) => prior === null) &&
+    !(await is_recipient_flagged_untrusted(pin_id));
+  const first_files =
+    unconfirmed &&
+    !(await is_owner_key_disputed(pin_id, published.owner_public_key!));
+
   return {
     email: pin_id,
     saved_key_unreadable,
     removes_saved_key:
       (saved_identity === "unreadable" && !published.bundle) ||
       (saved_owner === "unreadable" && !published.owner_public_key),
-    ...(lacks_known_account_signature(
-      published.owner_signed,
-      saved_owner_key,
-      owner_changed,
-      identity_changed,
-    )
-      ? { unsigned: true }
-      : {}),
+    ...(unsigned ? { unsigned: true } : {}),
+    ...(unconfirmed ? { unconfirmed: true } : {}),
+    ...(first_files ? { first_files: true } : {}),
+    ...(account_only ? { account_only: true } : {}),
     fingerprints,
   };
 }

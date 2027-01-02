@@ -48,10 +48,15 @@ export const tr = {
     key_trust_absent_title: "Kayıtlı şifreleme anahtarı kaldırılsın mı?",
     key_trust_absent_message:
       "{{recipients}} için kayıtlı şifreleme anahtarı bu cihazda okunamıyor ve bu adres için bir şifreleme anahtarı bulunamadı. Kayıtlı anahtarı kaldırırsanız bu adres için ortaya çıkan bir sonraki anahtara ilk kullanımda güvenilir. Gönderirken hâlâ anahtar yoksa Aster dışındaki bir adrese giden davet, ayarlarınız şifrelemeyi zorunlu kılmıyorsa uçtan uca şifreleme olmadan gönderilir.",
+    key_trust_account_only_detail:
+      "{{email}}, aldığınız e-postalarda Aster şifrelemesini kullandı, ancak şu anda yalnızca bir hesap anahtarı yayımlanmış.",
     key_trust_unsigned_detail:
       "Bu yeni anahtar, {{email}} için kaydettiğiniz hesap anahtarıyla doğrulanamadı. Bu, bir kişi hesabını sıfırladığında veya hesap anahtarlarını yenilediğinde olur, ancak anahtarı başka biri de yayımlamış olabilir. Anahtara güvenmeden önce {{email}} ile başka bir yoldan iletişime geçin ve anahtarı karşılaştırın.",
     key_trust_partial_detail:
       "{{email}} için kayıtlı anahtarın bir bölümü okunamıyor ve yerine geçecek bir anahtar bulunamadı. Bu bölüm kaldırılır ve yerine ortaya çıkan bir sonraki anahtara ilk kullanımda güvenilir.",
+    key_trust_first_files_title: "İlk kez dosya gönderme",
+    key_trust_first_files_message:
+      "Bu cihazdan {{recipients}} adresine daha önce dosya göndermediniz. Önce şifreleme anahtarını kontrol etmek için parmak izini bu kişiyle başka bir yoldan karşılaştırın. Karşılaştırmadan da devam edebilirsiniz.",
     key_trust_unconfirmed_title: "Şifreleme anahtarı doğrulanmadı",
     key_trust_unconfirmed_message:
       "Bu cihaz, {{recipients}} için şifreleme anahtarını doğrulamadı. Devam etmeden önce parmak izini bu kişiyle başka bir yoldan karşılaştırın.",
@@ -10611,6 +10616,8 @@ export const tr = {
       "İleti parolası çok zayıf, bu yüzden ileti gönderilmedi. En az 12 karakter kullanın ve bir rakam, bir sembol ya da büyük ve küçük harfler ekleyin.",
     recipient_key_untrusted:
       "Bir alıcının şifreleme anahtarı değişti, bu yüzden ileti gönderilmedi. Göndermek için değişikliği bu kişiyle başka bir yoldan doğrulayın, ardından Yeni anahtara güven seçeneğini belirleyin.",
+    recipient_key_unconfirmed:
+      "Bu cihaz bir alıcının şifreleme anahtarını doğrulamadığı için mesaj gönderilmedi. Göndermek için yeniden deneyin, parmak izini bu kişiyle başka bir yoldan karşılaştırın ve ardından Anahtara güven seçeneğini belirleyin.",
     recipient_key_unreadable:
       "Bir alıcının kayıtlı şifreleme anahtarı bu cihazda okunamıyor, bu yüzden ileti gönderilmedi. Göndermek için anahtarı bu kişiyle başka bir yoldan doğrulayın, ardından Yeni anahtara güven seçeneğini belirleyin.",
     key_trust_check_failed:
@@ -12573,8 +12580,6 @@ export const tr = {
       "Yanıtınız kaydedildi. Düzenleyene bildirim gönderilmedi.",
     invite_card_reply_sent: "Yanıtınız düzenleyene gönderildi.",
     invite_card_reply_send_failed: "Yanıtınız kaydedildi ancak gönderilemedi.",
-    invite_reply_respond_again:
-      "Yanıtınız henüz gönderilmedi. Göndermek için daveti yeniden yanıtlayın.",
     invite_card_guests: "Konuklar",
     invite_card_you: "Siz",
     invite_card_loading: "Davet okunuyor...",

@@ -107,6 +107,8 @@ function note_ratchet_lookup(path: string, status: number | undefined): void {
   else ratchet_lookup_misses.delete(path);
 }
 
+const failed_bundle_lookups = new Set<string>();
+
 export function clear_ratchet_lookup_misses(): void {
   ratchet_lookup_misses.clear();
 }
@@ -158,13 +160,40 @@ export function is_address_identity_absent(
   );
 }
 
+function bundle_path(
+  username: string,
+  email: string | undefined,
+  address_scope: boolean,
+): string {
+  return `/crypto/v1/ratchet/prekey-bundle/${encodeURIComponent(username)}${lookup_params(email, address_scope)}`;
+}
+
+export function is_prekey_bundle_absent(
+  username: string,
+  email: string,
+): boolean {
+  return is_recent_ratchet_miss(bundle_path(username, email, true));
+}
+
+export function did_prekey_bundle_lookup_fail(
+  username: string,
+  email: string,
+): boolean {
+  return [true, false].some((address_scope) =>
+    failed_bundle_lookups.has(bundle_path(username, email, address_scope)),
+  );
+}
+
 export async function fetch_prekey_bundle(
   username: string,
   email?: string,
   address_scope = false,
 ): Promise<PrekeyBundle | null> {
-  const params = lookup_params(email, address_scope);
-  const path = `/crypto/v1/ratchet/prekey-bundle/${encodeURIComponent(username)}${params}`;
+  const path = bundle_path(username, email, address_scope);
+
+  if (address_scope) {
+    failed_bundle_lookups.delete(bundle_path(username, email, false));
+  }
 
   if (is_recent_ratchet_miss(path)) return null;
 
@@ -176,7 +205,13 @@ export async function fetch_prekey_bundle(
 
   note_ratchet_lookup(path, response.status);
 
+  const is_missing = response.status === 404 || response.code === "NOT_FOUND";
+
+  failed_bundle_lookups.delete(path);
+
   if (response.error || !response.data) {
+    if (!is_missing) failed_bundle_lookups.add(path);
+
     return null;
   }
 
@@ -362,9 +397,8 @@ export async function upload_prekey_bundle_result(
 
       if (current?.ratchet_identity_public !== identity_key) return false;
 
-      const { server_vault_holds_publish_keys } = await import(
-        "./ensure_ratchet_keys"
-      );
+      const { server_vault_holds_publish_keys } =
+        await import("./ensure_ratchet_keys");
 
       if (!(await server_vault_holds_publish_keys(current))) return false;
 

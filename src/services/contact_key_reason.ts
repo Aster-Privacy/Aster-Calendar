@@ -19,13 +19,16 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 export type ContactKeyReason =
-  "errors.recipient_key_untrusted" | "errors.recipient_key_unreadable";
+  | "errors.recipient_key_untrusted"
+  | "errors.recipient_key_unconfirmed"
+  | "errors.recipient_key_unreadable";
 
 export function is_contact_key_reason(
   reason: string | undefined,
 ): reason is ContactKeyReason {
   return (
     reason === "errors.recipient_key_untrusted" ||
+    reason === "errors.recipient_key_unconfirmed" ||
     reason === "errors.recipient_key_unreadable"
   );
 }
