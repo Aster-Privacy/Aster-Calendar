@@ -28,10 +28,11 @@ import {
   type EncryptedVault,
 } from "./key_manager";
 import {
-  retain_previous_ratchet_keys,
+  list_ratchet_key_sets,
   type RatchetKeySet,
 } from "./key_manager_core";
 import {
+  get_vault_account_epoch,
   get_vault_from_memory,
   store_vault_in_memory,
   get_passphrase_from_memory,
@@ -51,14 +52,19 @@ import {
   vault_holds_ratchet_keys,
 } from "./ratchet_key_continuity";
 import { clear_all_ratchet_states } from "./ratchet_state_store";
-import { report_envelope_capability_if_due } from "./envelope_capability";
+import {
+  ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS,
+  report_again_after,
+  report_envelope_capability_if_due,
+} from "./envelope_capability";
 import { with_vault_write_lock } from "./vault_write_lock";
 import { complete_p256_private_jwk } from "./p256_jwk";
 import {
   fetch_history_vaults,
   recover_ratchet_keys_from_history_locked,
 } from "./vault_key_recovery";
-import { open_vault_for_write, write_vault_merged } from "./vault_cas_write";
+import {
+  KEY_HISTORY_FULL, open_vault_for_write, write_vault_merged } from "./vault_cas_write";
 import { published_bundle_needs_resigning } from "./published_signing_key";
 import {
   is_rolled_back_vault,
@@ -152,10 +158,56 @@ export async function push_vault_to_server(
     preserve_pq_prekeys: true,
   });
 
-  return result.status === "written" ? result.vault : null;
+  if (result.status === "written") return result.vault;
+
+  const reason = result.status === "failed" ? result.error : undefined;
+  const refused = reason === KEY_HISTORY_FULL || reason === "roundtrip_failed";
+
+  if (!refused) start_repair_wait(expected_user_id, UNREACHABLE_RETRY_MS);
+
+  ignore_error(
+    `services/crypto/ensure_ratchet_keys:push_vault:${refused ? reason : result.status}`,
+  );
+
+  return null;
 }
 
 let in_flight: Promise<boolean> | null = null;
+
+const REPAIR_RETRY_MS = 10 * 60 * 1000;
+
+const UNREACHABLE_RETRY_MS = 60 * 1000;
+
+interface RepairWait {
+  until: number;
+  account_epoch: number;
+  vault_nonce?: string;
+}
+
+const repair_waits = new Map<string, RepairWait>();
+
+function start_repair_wait(user_id: string, wait_ms: number): void {
+  repair_waits.set(user_id, {
+    until: Date.now() + wait_ms,
+    account_epoch: get_vault_account_epoch(),
+    vault_nonce: get_stored_account_vault(user_id)?.vault_nonce,
+  });
+}
+
+function repair_is_waiting(user_id: string): boolean {
+  const wait = repair_waits.get(user_id);
+
+  return (
+    !!wait &&
+    Date.now() < wait.until &&
+    wait.account_epoch === get_vault_account_epoch() &&
+    wait.vault_nonce === get_stored_account_vault(user_id)?.vault_nonce
+  );
+}
+
+async function is_current_account(user_id: string): Promise<boolean> {
+  return (await get_current_account())?.user?.id === user_id;
+}
 
 async function report_capability(): Promise<void> {
   try {
@@ -168,18 +220,26 @@ async function report_capability(): Promise<void> {
 
     if (!result || result.identity_verified) return;
 
-    await with_vault_write_lock(async () => {
+    report_again_after(user_id, REPAIR_RETRY_MS);
+
+    const is_repaired = await with_vault_write_lock(async () => {
+      if (!(await is_current_account(user_id))) return false;
+
       const freshness = await sync_vault_with_server();
 
-      if (freshness.status === "unverified") return;
+      if (freshness.status === "unverified") return false;
 
       const vault =
         freshness.status === "adopted"
           ? freshness.vault
           : get_vault_from_memory();
 
-      if (vault) await upload_prekey_bundle_with_retry(vault);
+      return vault ? upload_prekey_bundle_with_retry(vault, user_id) : false;
     });
+
+    if (is_repaired && (await is_current_account(user_id))) {
+      report_again_after(user_id, ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS);
+    }
   } catch {
     return;
   }
@@ -387,7 +447,7 @@ async function search_published_key_set(
   if (!archived) return { status: "unavailable" };
 
   const key_set = await find_in(
-    archived.flatMap((source) => retain_previous_ratchet_keys(source)),
+    archived.flatMap((source) => list_ratchet_key_sets(source)),
   );
 
   return key_set ? { status: "found", key_set } : { status: "none" };
@@ -476,7 +536,7 @@ interface ServerVaultView {
 export type VaultFreshness =
   | { status: "current"; vault_sha256?: string }
   | { status: "adopted"; vault: EncryptedVault; vault_sha256?: string }
-  | { status: "unverified" };
+  | { status: "unverified"; unreachable?: boolean };
 
 type ServerVaultFetch =
   | {
@@ -545,7 +605,9 @@ export async function sync_vault_with_server(): Promise<VaultFreshness> {
 
   if (server_vault.kind === "missing") return { status: "current" };
 
-  if (server_vault.kind === "error") return { status: "unverified" };
+  if (server_vault.kind === "error") {
+    return { status: "unverified", unreachable: true };
+  }
 
   const stored = get_stored_account_vault(user_id);
 
@@ -674,18 +736,26 @@ export function publish_vaulted_prekey_bundle(
 
 async function upload_prekey_bundle_with_retry(
   vault: EncryptedVault,
+  owner_user_id?: string,
 ): Promise<boolean> {
   try {
+    const owner =
+      owner_user_id ?? (await get_current_account())?.user?.id ?? null;
+    const upload = async (keys: EncryptedVault) =>
+      owner && (await is_current_account(owner))
+        ? upload_prekey_bundle_result(keys, undefined, owner)
+        : { ok: false, error_message: undefined };
+
     if (!(await server_vault_holds_publish_keys(vault))) return false;
 
-    const first = await upload_prekey_bundle_result(vault);
+    const first = await upload(vault);
 
     if (first.ok) return true;
 
     if (first.error_message?.includes(IDENTITY_CONTINUITY_MARKER)) {
       if (!(await refresh_vault_write_stamp())) return false;
 
-      const second = await upload_prekey_bundle_result(vault);
+      const second = await upload(vault);
 
       if (second.ok) return true;
 
@@ -699,10 +769,10 @@ async function upload_prekey_bundle_with_retry(
 
       if (!(await server_vault_holds_publish_keys(recovered))) return false;
 
-      return (await upload_prekey_bundle_result(recovered)).ok;
+      return (await upload(recovered)).ok;
     }
 
-    return (await upload_prekey_bundle_result(vault)).ok;
+    return (await upload(vault)).ok;
   } catch {
     return false;
   }
@@ -788,6 +858,10 @@ async function run_locked_with_vault(
 
     if (!user_id) return false;
 
+    if (repair_is_waiting(user_id)) return false;
+
+    start_repair_wait(user_id, REPAIR_RETRY_MS);
+
     const passphrase_ok = await passphrase_matches_account(
       user_id,
       passphrase,
@@ -798,9 +872,15 @@ async function run_locked_with_vault(
 
     const freshness = await sync_vault_with_server();
 
-    if (freshness.status === "unverified") return false;
+    if (freshness.status === "unverified") {
+      if (freshness.unreachable) repair_waits.delete(user_id);
+
+      return false;
+    }
 
     if (freshness.status === "adopted") {
+      repair_waits.delete(user_id);
+
       return allow_adoption
         ? run_locked_with_vault(freshness.vault, false)
         : false;
@@ -826,7 +906,11 @@ async function run_locked_with_vault(
     if (!kept_identity) {
       const search = await search_published_key_set(vault, passphrase);
 
-      if (search.status === "unavailable") return false;
+      if (search.status === "unavailable") {
+        start_repair_wait(user_id, UNREACHABLE_RETRY_MS);
+
+        return false;
+      }
 
       if (search.status === "found") {
         kept_set = search.key_set;
@@ -964,11 +1048,13 @@ async function run_locked_with_vault(
 
     if (!pushed) return false;
 
+    repair_waits.delete(user_id);
+
     if (clear_states) {
       await clear_all_ratchet_states();
     }
 
-    await upload_prekey_bundle_with_retry(pushed);
+    await upload_prekey_bundle_with_retry(pushed, user_id);
 
     try {
       localStorage.setItem(FORCED_REGEN_KEY, "1");

@@ -18,7 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import type { EncryptedVault } from "./key_manager_core";
+import type { EncryptedVault, RatchetKeySet } from "./key_manager_core";
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -35,6 +35,7 @@ const server: {
   vault: (ServerVault & { vault_recovered_write_count?: number }) | null;
   puts: number;
   conflicts: number;
+  dropped_key?: boolean;
   legacy: boolean;
   bodies: Record<string, unknown>[];
   before_put?: () => Promise<void>;
@@ -80,6 +81,14 @@ vi.mock("@/services/api/client", () => ({
         server.before_put = undefined;
         await hook();
       }
+      if (server.dropped_key) {
+        return {
+          error: "identity_continuity_required: the published key is missing",
+          code: "CONFLICT",
+          server_code: "IDENTITY_CONTINUITY_REQUIRED",
+          status: 409,
+        };
+      }
       if (server.conflicts > 0) {
         server.conflicts -= 1;
 
@@ -114,6 +123,7 @@ import {
   clear_vault_from_memory,
   get_vault_from_memory,
 } from "./memory_key_store";
+import { restore_key_history } from "./recovered_key_sets";
 import { all_retired_kek_values } from "./retired_identity_keks";
 import { retired_storage_kek_id } from "./retired_storage_keks";
 import {
@@ -765,4 +775,375 @@ describe("vault write routing", () => {
       true,
     );
   });
+});
+
+describe("vault writes from two writers", () => {
+  const key_set = (name: string) => ({
+    ratchet_identity_key: `${name}-key`,
+    ratchet_identity_public: `${name}-public`,
+    ratchet_signed_prekey: `${name}-prekey`,
+    ratchet_signed_prekey_public: `${name}-prekey-public`,
+  });
+
+  it("keeps the first replacement when both writers replace the identity key", () => {
+    const base = { ...base_vault(), previous_keys: ["older"] };
+    const merged = merge_vault_for_write(
+      {
+        ...base,
+        identity_key: "first",
+        previous_keys: ["identity", "older"],
+      },
+      base,
+      {
+        ...base,
+        identity_key: "second",
+        previous_keys: ["identity", "older"],
+      },
+    );
+
+    expect(merged.identity_key).toBe("second");
+    expect([...(merged.previous_keys ?? [])].sort()).toEqual([
+      "first",
+      "identity",
+      "older",
+    ]);
+  });
+
+  it("adds no history when one writer replaces the identity key", () => {
+    const base = base_vault();
+    const changed = { ...base, identity_key: "second" };
+
+    expect(
+      merge_vault_for_write(base, base, changed).previous_keys ?? [],
+    ).toEqual([]);
+    expect(
+      merge_vault_for_write(changed, base, {
+        ...base,
+        recovery_codes: ["c9"],
+      }).previous_keys ?? [],
+    ).toEqual([]);
+  });
+
+  it("keeps the server history and replay records for a copy without a base", () => {
+    const server_copy = {
+      ...base_vault(),
+      identity_key: "newer",
+      previous_keys: ["identity", "older"],
+      legacy_identity_keys: ["legacy-one"],
+      ratchet_previous_keys: [key_set("one"), key_set("two")],
+      lane_replay: "v1;server",
+    } as unknown as EncryptedVault;
+    const merged = merge_vault_for_write(server_copy, null, {
+      ...base_vault(),
+      previous_keys: ["older"],
+      legacy_identity_keys: [],
+      ratchet_previous_keys: [key_set("two")],
+      lane_replay: "v1;stale",
+    } as unknown as EncryptedVault);
+
+    expect(merged.identity_key).toBe("newer");
+    expect([...(merged.previous_keys ?? [])].sort()).toEqual([
+      "identity",
+      "older",
+    ]);
+    expect(merged.legacy_identity_keys).toEqual(["legacy-one"]);
+    expect(
+      merged.ratchet_previous_keys
+        ?.map((set) => set.ratchet_identity_public)
+        .sort(),
+    ).toEqual(["one-public", "two-public"]);
+    expect((merged as unknown as Record<string, unknown>).lane_replay).toBe(
+      "v1;server",
+    );
+  });
+
+  const large_sets = (name: string, count: number) =>
+    Array.from({ length: count }, (_, i) => ({
+      ...key_set(`${name}-${i}`),
+      ratchet_identity_key: `${name}-${i}-key`.padEnd(5500, "."),
+    }));
+  const publics = (vault: EncryptedVault) =>
+    (vault.ratchet_previous_keys ?? [])
+      .map((set) => set.ratchet_identity_public)
+      .sort();
+
+  it("keeps every key set of both writers in a large history", () => {
+    const base = {
+      ...base_vault(),
+      ratchet_previous_keys: large_sets("held", 87),
+    } as unknown as EncryptedVault;
+    const with_added = (name: string) =>
+      ({
+        ...base,
+        ratchet_previous_keys: [
+          ...large_sets(name, 3),
+          ...(base.ratchet_previous_keys ?? []),
+        ],
+      }) as unknown as EncryptedVault;
+    const merged = merge_vault_for_write(
+      with_added("server"),
+      base,
+      with_added("device"),
+    );
+
+    expect(publics(merged)).toEqual(
+      [
+        ...large_sets("held", 87),
+        ...large_sets("server", 3),
+        ...large_sets("device", 3),
+      ]
+        .map((set) => set.ratchet_identity_public)
+        .sort(),
+    );
+  });
+
+  it("keeps the overwritten key set next to a large history", () => {
+    const base = {
+      ...base_vault(),
+      ...key_set("current"),
+      ratchet_previous_keys: large_sets("held", 87),
+    } as unknown as EncryptedVault;
+    const merged = merge_vault_for_write(base, base, {
+      ...base,
+      ...key_set("next"),
+    } as unknown as EncryptedVault);
+
+    expect(merged.ratchet_identity_public).toBe("next-public");
+    expect(merged.ratchet_previous_keys).toHaveLength(88);
+    expect(publics(merged)).toContain("current-public");
+  });
+
+  it("keeps the current keys of the server for a copy without a base", () => {
+    const server_copy = {
+      ...base_vault(),
+      ...key_set("current"),
+      identity_key: "newer",
+      previous_keys: ["older"],
+    } as unknown as EncryptedVault;
+    const merged = merge_vault_for_write(server_copy, null, {
+      ...base_vault(),
+      ...key_set("stale"),
+      identity_key: "stale",
+    } as unknown as EncryptedVault);
+
+    expect(merged.identity_key).toBe("newer");
+    expect(merged.ratchet_identity_public).toBe("current-public");
+    expect(merged.ratchet_identity_key).toBe("current-key");
+    expect(merged.previous_keys).toEqual(["stale", "older"]);
+    expect(publics(merged)).toEqual(["stale-public"]);
+  });
+
+  it("takes the keys of a copy without a base when the server has none", () => {
+    const merged = merge_vault_for_write(base_vault(), null, {
+      ...base_vault(),
+      ...key_set("device"),
+    } as unknown as EncryptedVault);
+
+    expect(merged.ratchet_identity_public).toBe("device-public");
+  });
+
+  it(
+    "keeps restored key sets when another device saves later",
+    LONG_TEST,
+    async () => {
+      const base = {
+        ...base_vault(),
+        ratchet_previous_keys: large_sets("held", 84),
+      } as unknown as EncryptedVault;
+      const restored = {
+        ...base,
+        ratchet_previous_keys: restore_key_history(base, [
+          large_sets("archived", 10) as unknown as RatchetKeySet[],
+        ]).kept,
+      } as EncryptedVault;
+
+      await put_server_vault(base);
+      expect(
+        (
+          await write_vault_merged({
+            next: restored,
+            base,
+            passphrase: PASSWORD,
+          })
+        ).status,
+      ).toBe("written");
+
+      const later = await write_vault_merged({
+        next: { ...base, recovery_codes: ["c9"] },
+        base,
+        passphrase: PASSWORD,
+      });
+
+      expect(later.status).toBe("written");
+      expect(later.status === "written" && publics(later.vault)).toEqual(
+        publics(restored),
+      );
+      expect(publics(restored)).toContain("archived-0-public");
+    },
+  );
+
+  it(
+    "goes past the full history only by the set a save replaces",
+    LONG_TEST,
+    async () => {
+      const current = (name: string) => ({
+        ...key_set(name),
+        ratchet_identity_key: `${name}-key`.padEnd(5500, "."),
+        ratchet_signed_prekey: `${name}-prekey`,
+      });
+      const base = {
+        ...base_vault(),
+        ...current("current"),
+        ratchet_previous_keys: large_sets("held", 87),
+      } as unknown as EncryptedVault;
+      const replaced = (...added: unknown[]) =>
+        ({
+          ...base,
+          ...current("renewed"),
+          ratchet_previous_keys: [
+            current("current"),
+            ...added,
+            ...(base.ratchet_previous_keys ?? []),
+          ],
+        }) as unknown as EncryptedVault;
+
+      await put_server_vault(base);
+      server.bodies = [];
+
+      expect(
+        await write_vault_merged({
+          next: replaced(current("unrelated")),
+          base,
+          passphrase: PASSWORD,
+        }),
+      ).toEqual({ status: "failed", error: "key_history_full" });
+      expect(server.bodies).toHaveLength(0);
+
+      const written = await write_vault_merged({
+        next: replaced(),
+        base,
+        passphrase: PASSWORD,
+      });
+
+      expect(written.status).toBe("written");
+      expect(
+        written.status === "written" &&
+          written.vault.ratchet_previous_keys?.length,
+      ).toBe(88);
+
+      const huge = {
+        ...base,
+        ratchet_previous_keys: large_sets("held", 135),
+      } as unknown as EncryptedVault;
+
+      await put_server_vault(huge);
+
+      expect(
+        await write_vault_merged({
+          next: {
+            ...huge,
+            ...current("renewed"),
+            ratchet_previous_keys: [
+              current("current"),
+              ...(huge.ratchet_previous_keys ?? []),
+            ],
+          } as unknown as EncryptedVault,
+          base: huge,
+          passphrase: PASSWORD,
+        }),
+      ).toEqual({ status: "failed", error: "key_history_full" });
+    },
+  );
+
+  it(
+    "refuses a merge that outgrows the history and still saves the rest",
+    LONG_TEST,
+    async () => {
+      const base = {
+        ...base_vault(),
+        ratchet_previous_keys: large_sets("held", 85),
+      } as unknown as EncryptedVault;
+      const server_copy = {
+        ...base,
+        ratchet_previous_keys: [
+          ...large_sets("server", 2),
+          ...large_sets("held", 85),
+        ],
+      } as unknown as EncryptedVault;
+      const with_added = {
+        ...base,
+        ratchet_previous_keys: [
+          ...large_sets("device", 2),
+          ...(base.ratchet_previous_keys ?? []),
+        ],
+      } as unknown as EncryptedVault;
+
+      await put_server_vault(server_copy);
+      const before = server.vault;
+
+      server.bodies = [];
+
+      expect(
+        await write_vault_merged({
+          next: with_added,
+          base,
+          passphrase: PASSWORD,
+        }),
+      ).toEqual({ status: "failed", error: "key_history_full" });
+      expect(server.bodies).toHaveLength(0);
+      expect(server.vault).toBe(before);
+
+      const unrelated = await write_vault_merged({
+        next: { ...base, recovery_codes: ["c9"] },
+        base,
+        passphrase: PASSWORD,
+      });
+
+      expect(unrelated.status).toBe("written");
+      expect(
+        unrelated.status === "written" && publics(unrelated.vault),
+      ).toEqual(publics(server_copy));
+
+      const over_limit = {
+        ...base,
+        ratchet_previous_keys: large_sets("server", 95),
+      } as unknown as EncryptedVault;
+
+      await put_server_vault(over_limit);
+
+      const unchanged = await write_vault_merged({
+        next: { ...over_limit, recovery_codes: ["c10"] },
+        base: over_limit,
+        passphrase: PASSWORD,
+      });
+
+      expect(unchanged.status).toBe("written");
+    },
+  );
+
+  it(
+    "sends a write once when it would drop a published key",
+    LONG_TEST,
+    async () => {
+      const local = stale_local_vault();
+
+      await put_server_vault(local);
+      server.bodies = [];
+      server.dropped_key = true;
+
+      try {
+        const result = await write_vault_merged({
+          next: { ...local, recovery_codes: ["c4"] },
+          base: local,
+          passphrase: PASSWORD,
+          user_id: USER_ID,
+        });
+
+        expect(result.status).toBe("failed");
+        expect(server.bodies).toHaveLength(1);
+      } finally {
+        server.dropped_key = false;
+      }
+    },
+  );
 });

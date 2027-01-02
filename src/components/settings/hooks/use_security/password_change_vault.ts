@@ -26,6 +26,8 @@ import {
   decrypt_vault,
   type EncryptedVault,
 } from "@/services/crypto/key_manager";
+import { is_master_key_vault } from "@/services/crypto/memory_key_store";
+import { carry_fitting_ratchet_keys } from "@/services/crypto/recovered_key_sets";
 import {
   is_rolled_back_vault,
   note_recovery_report,
@@ -161,4 +163,34 @@ export async function load_password_change_vault(
 
     return cached;
   }
+}
+
+export function keep_device_keys(
+  vault: EncryptedVault,
+  memory_vault: EncryptedVault | null,
+): EncryptedVault {
+  if (!is_master_key_vault(vault) && is_master_key_vault(memory_vault)) {
+    vault.data_kek = memory_vault?.data_kek;
+    vault.data_kek_random = memory_vault?.data_kek_random;
+    vault.storage_rekey = memory_vault?.storage_rekey;
+    vault.vault_format = memory_vault?.vault_format;
+    vault.mk_created_at = memory_vault?.mk_created_at;
+    vault.legacy_identity_keys = memory_vault?.legacy_identity_keys
+      ? [...memory_vault.legacy_identity_keys]
+      : vault.legacy_identity_keys;
+    vault.legacy_keks = memory_vault?.legacy_keks
+      ? [...memory_vault.legacy_keks]
+      : vault.legacy_keks;
+  }
+
+  const kept = carry_fitting_ratchet_keys(vault, memory_vault);
+
+  if (
+    memory_vault?.ratchet_regen_v4_done &&
+    memory_vault.ratchet_identity_public === kept.ratchet_identity_public
+  ) {
+    return { ...kept, ratchet_regen_v4_done: true };
+  }
+
+  return kept;
 }

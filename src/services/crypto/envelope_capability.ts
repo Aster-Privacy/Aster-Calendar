@@ -33,7 +33,6 @@ import {
 import {
   KEYED_LANE_CAPABILITY_VERSION,
   RECOVERY_LANE_CAPABILITY_VERSION,
-  readable_lane_version,
 } from "./ratchet_lane_key_store";
 
 export const ENVELOPE_CAPABILITY_MAX_MARKER = 4;
@@ -229,7 +228,7 @@ const default_deps: EnvelopeCapabilityDeps = {
   platform: current_platform,
   identity_fingerprint: current_identity_fingerprint,
   pq_identity_fingerprint: current_pq_identity_fingerprint,
-  recovery_lane_version: readable_lane_version,
+  recovery_lane_version: async () => KEYED_LANE_CAPABILITY_VERSION,
   one_time_prekeys_readable: current_one_time_prekeys_readable,
 };
 
@@ -371,4 +370,16 @@ export async function report_envelope_capability_at_start(
   );
 
   return sent;
+}
+
+export function report_again_after(user_id: string, wait_ms: number): void {
+  const key = LAST_REPORTED_PREFIX + user_id;
+  const [last_at, ...fields] = (browser_read(key) ?? "").split("|");
+
+  if (!last_at) return;
+
+  const due_from =
+    Date.now() - ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS + wait_ms;
+
+  browser_write(key, [due_from, ...fields].join("|"));
 }

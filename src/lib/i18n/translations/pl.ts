@@ -1766,6 +1766,8 @@ export const pl = {
       "Ten kod nie odblokował żadnych danych. Wpisz kod zapisany przed resetowaniem.",
     recover_data_partial:
       "Część wcześniejszych danych kalendarza jest odblokowana. Aby odblokować resztę, wpisz poprzednie hasło.",
+    recover_data_no_room:
+      "Część starszych danych jest odblokowana. Na koncie nie ma miejsca na pozostałe starsze klucze, więc pozostają one zapisane, ale zablokowane.",
     recover_data_password_partial:
       "Część starszych danych jest odblokowana. Aby odblokować resztę, spróbuj innego poprzedniego hasła, kodu odzyskiwania lub pliku klucza.",
     recover_data_rate_limited:

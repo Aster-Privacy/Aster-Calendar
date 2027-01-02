@@ -21,6 +21,7 @@
 import type { EncryptedVault } from "./key_manager_core";
 
 import { array_to_base64 } from "./base64";
+import { cap_ratchet_history } from "./key_manager_core";
 import {
   current_ratchet_key_set,
   retain_replaced_ratchet_keys,
@@ -108,7 +109,11 @@ export function apply_signed_prekey_rotation(
       : undefined,
   };
 
-  next.ratchet_previous_keys = retain_replaced_ratchet_keys(vault, next);
+  const retained = retain_replaced_ratchet_keys(vault, next);
+
+  next.ratchet_previous_keys =
+    retained &&
+    cap_ratchet_history(retained, null, current_ratchet_key_set(next));
 
   return next;
 }

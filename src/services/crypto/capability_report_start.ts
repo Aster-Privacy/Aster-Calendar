@@ -18,7 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import { on_keys_ready } from "./memory_key_store";
+import { get_vault_from_memory, on_keys_ready } from "./memory_key_store";
 
 import { APP_EVENTS, on_app_events } from "@/hooks/app_events";
 import { ignore_error } from "@/lib/ignore_error";
@@ -27,7 +27,7 @@ import { get_current_account } from "@/services/account_manager";
 async function send_start_report(): Promise<boolean> {
   const user_id = (await get_current_account())?.user?.id;
 
-  if (!user_id) return false;
+  if (!user_id || !get_vault_from_memory()?.ratchet_identity_key) return false;
 
   const { report_envelope_capability_at_start } =
     await import("./envelope_capability");

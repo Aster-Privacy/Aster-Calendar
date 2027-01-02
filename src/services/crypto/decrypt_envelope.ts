@@ -27,6 +27,7 @@ import { register_envelope_attachment_keys } from "@/services/crypto/inbound_att
 import { with_cached_envelope_key } from "@/services/crypto/envelope_key_cache";
 import { array_to_base64 } from "@/services/crypto/base64";
 import { derive_pq_identity_from_seed } from "@/services/crypto/ratchet_manager";
+import { resolve_pq_identity_secret } from "@/services/crypto/ratchet_keys";
 import {
   get_passphrase_bytes,
   get_passphrase_from_memory,
@@ -255,7 +256,7 @@ function open_pq_secret(
 ): Uint8Array {
   const held = opened.get(pq_identity_secret_b64);
 
-  if (held) return held;
+  if (held) return held.slice();
 
   const shared = ml_kem768.decapsulate(
     ml_kem_ct,
@@ -264,7 +265,7 @@ function open_pq_secret(
 
   opened.set(pq_identity_secret_b64, shared);
 
-  return shared;
+  return shared.slice();
 }
 
 export async function decrypt_inbound_pq_hybrid(
@@ -329,10 +330,12 @@ interface InboundRatchetKeySet {
 async function resolve_inbound_pq(
   key_set: InboundRatchetKeySet,
 ): Promise<string | undefined> {
-  if (key_set.pq_secret) return key_set.pq_secret;
   const seed = key_set.pq_seed;
 
-  if (!seed) return undefined;
+  if (!seed) return key_set.pq_secret;
+  if (key_set.pq_secret) {
+    return resolve_pq_identity_secret(key_set.pq_secret, seed) ?? undefined;
+  }
 
   const cache_id = await inbound_key_cache_id("inbound-pq-seed", seed);
 

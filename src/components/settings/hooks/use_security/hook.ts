@@ -111,8 +111,8 @@ import {
   publish_vaulted_prekey_bundle,
   sync_vault_with_server,
 } from "@/services/crypto/ensure_ratchet_keys";
-import { carry_displaced_ratchet_keys } from "@/services/crypto/ratchet_key_continuity";
 import {
+  keep_device_keys,
   load_password_change_vault,
   PASSWORD_CHANGE_VAULT_ERROR_KEYS,
 } from "./password_change_vault";
@@ -410,30 +410,7 @@ export function use_security() {
 
         vault = loaded.vault;
 
-        const memory_vault = get_vault_from_memory();
-
-        if (!is_master_key_vault(vault) && is_master_key_vault(memory_vault)) {
-          vault.data_kek = memory_vault?.data_kek;
-          vault.data_kek_random = memory_vault?.data_kek_random;
-          vault.storage_rekey = memory_vault?.storage_rekey;
-          vault.vault_format = memory_vault?.vault_format;
-          vault.mk_created_at = memory_vault?.mk_created_at;
-          vault.legacy_identity_keys = memory_vault?.legacy_identity_keys
-            ? [...memory_vault.legacy_identity_keys]
-            : vault.legacy_identity_keys;
-          vault.legacy_keks = memory_vault?.legacy_keks
-            ? [...memory_vault.legacy_keks]
-            : vault.legacy_keks;
-        }
-
-        vault = carry_displaced_ratchet_keys(vault, memory_vault);
-
-        if (
-          memory_vault?.ratchet_regen_v4_done &&
-          memory_vault.ratchet_identity_public === vault.ratchet_identity_public
-        ) {
-          vault.ratchet_regen_v4_done = true;
-        }
+        vault = keep_device_keys(vault, get_vault_from_memory());
 
         sent_mail_conversion = await convert_before_password_change({
           identity_key: vault.identity_key,
