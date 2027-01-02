@@ -68,6 +68,7 @@ import { use_capability_report } from "./use_capability_report";
 import { emit_auth_ready } from "@/hooks/app_events";
 
 const REPORT_PATH = "/crypto/v1/ratchet/envelope-capability";
+const REPORT_WAIT_MS = 10_000;
 
 function Probe(props: { has_keys: boolean; account_id: string | null }) {
   use_capability_report(props.has_keys, props.account_id);
@@ -79,11 +80,19 @@ describe("use_capability_report", () => {
   let root: Root;
   const shown = vi.fn();
 
-  const render = async (has_keys: boolean, account_id: string | null) => {
+  const render = async (
+    has_keys: boolean,
+    account_id: string | null,
+    reports: number,
+  ) => {
     await act(async () => {
       root.render(<Probe account_id={account_id} has_keys={has_keys} />);
     });
     emit_auth_ready();
+    await vi.waitFor(
+      () => expect(h.paths.length).toBeGreaterThanOrEqual(reports),
+      { timeout: REPORT_WAIT_MS },
+    );
     await new Promise((resolve) => setTimeout(resolve, 50));
   };
 
@@ -113,15 +122,15 @@ describe("use_capability_report", () => {
       data: { success: true, identity_verified: false },
     });
 
-    await render(false, null);
+    await render(false, null, 0);
     expect(h.paths).toEqual([]);
 
-    await render(true, "user-a");
-    await render(true, "user-a");
+    await render(true, "user-a", 1);
+    await render(true, "user-a", 1);
     expect(h.paths).toEqual([REPORT_PATH]);
 
     h.account_id = "user-b";
-    await render(true, "user-b");
+    await render(true, "user-b", 2);
     expect(h.paths).toEqual([REPORT_PATH, REPORT_PATH]);
     expect(shown).not.toHaveBeenCalled();
   });
@@ -134,7 +143,7 @@ describe("use_capability_report", () => {
   ])("shows nothing when the report fails", async (reply) => {
     h.reply = reply;
 
-    await render(true, "user-a");
+    await render(true, "user-a", 1);
 
     expect(new Set(h.paths)).toEqual(new Set([REPORT_PATH]));
     expect(shown).not.toHaveBeenCalled();
