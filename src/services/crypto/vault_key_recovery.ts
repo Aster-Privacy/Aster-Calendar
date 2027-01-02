@@ -39,7 +39,11 @@ import {
 import { with_vault_write_lock } from "@/services/crypto/vault_write_lock";
 import { get_vault_history, update_vault } from "@/services/api/key_rotation";
 import { get_current_account } from "@/services/account_manager";
-import { current_ratchet_key_set } from "@/services/crypto/ratchet_key_continuity";
+import {
+  current_ratchet_key_set,
+  pq_only_key_set,
+} from "@/services/crypto/ratchet_key_continuity";
+import { pq_copy_check } from "@/services/crypto/pq_secret_copies";
 import { load_openpgp } from "@/services/crypto/openpgp_loader";
 
 async function derive_public_or_null(
@@ -229,6 +233,7 @@ export async function recover_ratchet_keys_from_history_locked(): Promise<Encryp
 
   const known = known_ratchet_identities(vault);
   const recovered: RatchetKeySet[] = [];
+  const is_held = pq_copy_check();
 
   for (const entry of entries) {
     let archived: EncryptedVault;
@@ -243,10 +248,25 @@ export async function recover_ratchet_keys_from_history_locked(): Promise<Encryp
       continue;
     }
 
-    for (const key_set of retain_previous_ratchet_keys(archived)) {
-      if (known.has(key_set.ratchet_identity_public)) continue;
+    const pq_only = pq_only_key_set(archived);
 
-      known.add(key_set.ratchet_identity_public);
+    for (const key_set of [
+      ...retain_previous_ratchet_keys(archived),
+      ...(pq_only ? [pq_only] : []),
+    ]) {
+      const identity_public = key_set.ratchet_identity_public;
+
+      if (!identity_public || known.has(identity_public)) {
+        const holders = [
+          vault,
+          ...(vault.ratchet_previous_keys ?? []),
+          ...recovered,
+        ];
+
+        if (is_held(key_set, holders)) continue;
+      }
+
+      if (identity_public) known.add(identity_public);
       recovered.push(key_set);
     }
   }

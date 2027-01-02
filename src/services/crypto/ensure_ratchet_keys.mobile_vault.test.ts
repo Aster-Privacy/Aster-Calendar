@@ -76,12 +76,12 @@ vi.mock("./ratchet_manager", () => ({
     pq_identity_seed: "added-pq-seed",
   }),
   derive_pq_identity_from_seed: (seed: string) =>
-    seed === "existing-pq-seed"
-      ? {
-          pq_identity_secret: "existing-pq-secret",
-          pq_identity_public: "existing-pq-public",
-        }
-      : null,
+    ["existing", "other"]
+      .filter((name) => seed === `${name}-pq-seed`)
+      .map((name) => ({
+        pq_identity_secret: `${name}-pq-secret`,
+        pq_identity_public: `${name}-pq-public`,
+      }))[0] ?? null,
 }));
 
 vi.mock("../account_manager", () => ({
@@ -526,6 +526,43 @@ describe("sign-in with a vault that has no identity", () => {
     expect(saved.ratchet_identity_public).toBe(first.ratchet_identity_public);
     expect(saved.ratchet_signed_prekey).toBe(first.ratchet_signed_prekey);
     expect(saved.ratchet_pq_identity_public).toBe("existing-pq-public");
+  });
+
+  it("keeps a post-quantum secret that has no identity when it creates one", async () => {
+    await seed_signed_in_vault({
+      ...without_identity(await complete_vault()),
+      ratchet_pq_identity_key: "held-pq-secret",
+      ratchet_pq_identity_public: "held-pq-public",
+    });
+
+    expect(await ensure_ratchet_keys()).toBe(true);
+    expect(h.identity_regenerations).toBe(1);
+    expect((await server_vault()).ratchet_previous_keys).toContainEqual(
+      expect.objectContaining({ ratchet_pq_identity_key: "held-pq-secret" }),
+    );
+  });
+
+  it("keeps a seed-only post-quantum secret when it restores another set", async () => {
+    const first = await complete_vault();
+
+    await publish_from_first_client(first);
+    await seed_signed_in_vault({
+      ...first,
+      ratchet_identity_key: "{}",
+      ratchet_pq_identity_key: undefined,
+      ratchet_pq_identity_public: undefined,
+      ratchet_pq_identity_seed: "other-pq-seed",
+    });
+
+    expect(await ensure_ratchet_keys()).toBe(true);
+
+    const saved = await server_vault();
+
+    expect(saved.ratchet_identity_key).toBe(first.ratchet_identity_key);
+    expect(saved.ratchet_pq_identity_seed).toBe("existing-pq-seed");
+    expect(saved.ratchet_previous_keys).toContainEqual(
+      expect.objectContaining({ ratchet_pq_identity_seed: "other-pq-seed" }),
+    );
   });
 
   it("creates an identity when no saved copy matches", async () => {

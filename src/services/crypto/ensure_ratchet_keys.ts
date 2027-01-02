@@ -46,6 +46,7 @@ import {
   carry_displaced_ratchet_keys,
   current_ratchet_key_set,
   merge_ratchet_key_history,
+  retain_replaced_pq_secret,
   retain_replaced_ratchet_keys,
   vault_holds_ratchet_keys,
 } from "./ratchet_key_continuity";
@@ -922,6 +923,10 @@ async function run_locked_with_vault(
       clear_states = true;
     }
 
+    next_vault.ratchet_previous_keys = retain_replaced_pq_secret(
+      vault,
+      next_vault,
+    );
     next_vault.ratchet_regen_v4_done = true;
 
     const { encrypted_vault, vault_nonce } = await encrypt_vault(

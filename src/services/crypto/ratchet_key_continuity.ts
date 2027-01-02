@@ -49,6 +49,34 @@ export function current_ratchet_key_set(
   };
 }
 
+export function pq_only_key_set(vault: EncryptedVault): RatchetKeySet | null {
+  if (!vault.ratchet_pq_identity_key && !vault.ratchet_pq_identity_seed) {
+    return null;
+  }
+
+  return {
+    ratchet_pq_identity_key: vault.ratchet_pq_identity_key,
+    ratchet_pq_identity_public: vault.ratchet_pq_identity_public,
+    ratchet_pq_identity_seed: vault.ratchet_pq_identity_seed,
+  } as RatchetKeySet;
+}
+
+export function retain_replaced_pq_secret(
+  replaced: EncryptedVault,
+  next: EncryptedVault,
+): RatchetKeySet[] | undefined {
+  const held = pq_only_key_set(replaced);
+  const previous = next.ratchet_previous_keys;
+
+  if (!held || pq_texts_are_held(held, [next, ...(previous ?? [])])) {
+    return previous;
+  }
+
+  return merge_ratchet_key_history(current_ratchet_key_set(next), previous, [
+    held,
+  ]);
+}
+
 function key_set_id(set: {
   ratchet_identity_public?: string;
   ratchet_signed_prekey_public?: string;

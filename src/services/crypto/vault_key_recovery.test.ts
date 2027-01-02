@@ -187,6 +187,53 @@ describe("recover_ratchet_keys_from_history", () => {
     expect(recovered?.ratchet_previous_keys).toContainEqual(only_copy);
   });
 
+  it("restores a post-quantum secret that only an archived vault holds", async () => {
+    const pq = (name: string) => ({
+      ratchet_pq_identity_key: `${name}-secret`,
+      ratchet_pq_identity_public: `${name}-public`,
+    });
+    const archives = [
+      { ...vault_with("current", []), ...pq("replaced") },
+      {
+        ...vault_with("current", []),
+        ratchet_previous_keys: [pq("unnamed")],
+      },
+      {
+        ...vault_with("current", []),
+        ratchet_identity_key: "",
+        ...pq("partial"),
+      },
+    ];
+
+    for (const [index, name] of ["replaced", "unnamed", "partial"].entries()) {
+      reset_ratchet_key_recovery_state();
+      memory_vault = { ...vault_with("current", []), ...pq("held") };
+      archived_vault = archives[index] as unknown as SavedVault;
+
+      const recovered = await recover_ratchet_keys_from_history();
+
+      expect(recovered?.ratchet_previous_keys).toEqual([
+        expect.objectContaining(pq(name)),
+      ]);
+    }
+  });
+
+  it("writes nothing when an archived post-quantum secret is already held", async () => {
+    const pq = {
+      ratchet_pq_identity_key: "held-secret",
+      ratchet_pq_identity_public: "held-public",
+    };
+
+    memory_vault = { ...vault_with("current", []), ...pq };
+    archived_vault = {
+      ...vault_with("current", []),
+      ratchet_previous_keys: [pq],
+    } as unknown as SavedVault;
+
+    expect(await recover_ratchet_keys_from_history()).toBeNull();
+    expect(update_vault).not.toHaveBeenCalled();
+  });
+
   it("writes nothing when history holds no unknown identity", async () => {
     archived_vault = vault_with("older", []);
 
