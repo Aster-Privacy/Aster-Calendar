@@ -12580,8 +12580,6 @@ export const tr = {
       "Yanıtınız kaydedildi. Düzenleyene bildirim gönderilmedi.",
     invite_card_reply_sent: "Yanıtınız düzenleyene gönderildi.",
     invite_card_reply_send_failed: "Yanıtınız kaydedildi ancak gönderilemedi.",
-    invite_reply_respond_again:
-      "Yanıtınız henüz gönderilmedi. Göndermek için daveti yeniden yanıtlayın.",
     invite_card_guests: "Konuklar",
     invite_card_you: "Siz",
     invite_card_loading: "Davet okunuyor...",

@@ -195,8 +195,7 @@ import {
   type RsvpReplyOutcome,
   type RsvpReplyRequest,
 } from "@/services/calendar/rsvp_reply";
-import { review_contact_key_with_notice } from "@/components/calendar/contact_key_review";
-import { is_contact_key_reason } from "@/services/contact_key_reason";
+import { settle_rsvp_outcome } from "@/components/calendar/settle_rsvp_outcome";
 import { sanitize_calendar_email } from "@/services/calendar/sanitize";
 import { set_own_response } from "@/services/calendar/invite_store";
 import { event_organizer_email } from "@/services/calendar/itip";
@@ -2246,18 +2245,10 @@ export function use_calendar_state() {
     useState<RsvpReplyRequest | null>(null);
 
   const show_rsvp_outcome = useCallback(
-    (outcome: RsvpReplyOutcome, organizer_email: string) => {
-      show_toast(t(rsvp_outcome_message(outcome)), rsvp_outcome_tone(outcome));
+    async (outcome: RsvpReplyOutcome, request: RsvpReplyRequest) => {
+      const settled = await settle_rsvp_outcome(outcome, request);
 
-      if (is_contact_key_reason(outcome)) {
-        void review_contact_key_with_notice(organizer_email, t).then(
-          (review) => {
-            if (review === "trusted") {
-              show_toast(t("calendar.invite_reply_respond_again"), "info");
-            }
-          },
-        );
-      }
+      show_toast(t(rsvp_outcome_message(settled)), rsvp_outcome_tone(settled));
     },
     [t],
   );
@@ -2327,7 +2318,7 @@ export function use_calendar_state() {
           return;
         }
 
-        show_rsvp_outcome(outcome, request.organizer_email);
+        await show_rsvp_outcome(outcome, request);
       } catch {
         show_toast(t("calendar.invite_save_failed"), "error");
       }
@@ -2353,14 +2344,15 @@ export function use_calendar_state() {
     }
 
     try {
-      const outcome = await deliver_rsvp_reply({
+      const confirmed = {
         ...request,
         confirmed_organizer: true,
-      });
+      };
+      const outcome = await deliver_rsvp_reply(confirmed);
 
-      show_rsvp_outcome(outcome, request.organizer_email);
+      await show_rsvp_outcome(outcome, confirmed);
     } catch {
-      show_rsvp_outcome("failed", request.organizer_email);
+      await show_rsvp_outcome("failed", request);
     }
   }, [pending_rsvp_reply, show_rsvp_outcome]);
 

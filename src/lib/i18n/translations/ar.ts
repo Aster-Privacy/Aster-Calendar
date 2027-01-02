@@ -12394,8 +12394,6 @@ export const ar = {
     invite_reply_not_sent_toast: "تم حفظ ردك. لم يتم إخطار المنظم.",
     invite_card_reply_sent: "تم إرسال ردك إلى المنظم.",
     invite_card_reply_send_failed: "تم حفظ ردك لكن لم يتم إرساله.",
-    invite_reply_respond_again:
-      "لم يتم إرسال ردك بعد. لإرساله، قم بالرد على الدعوة مرة أخرى.",
     invite_card_guests: "الضيوف",
     invite_card_you: "أنت",
     invite_card_loading: "جارٍ قراءة الدعوة...",

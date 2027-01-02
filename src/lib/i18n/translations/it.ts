@@ -12805,8 +12805,6 @@ export const it = {
       "La tua risposta è stata inviata all'organizzatore.",
     invite_card_reply_send_failed:
       "La tua risposta è stata salvata ma non inviata.",
-    invite_reply_respond_again:
-      "La tua risposta non è ancora stata inviata. Per inviarla, rispondi di nuovo all'invito.",
     invite_card_guests: "Ospiti",
     invite_card_you: "Tu",
     invite_card_loading: "Lettura dell'invito...",

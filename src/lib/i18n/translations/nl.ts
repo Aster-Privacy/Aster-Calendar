@@ -12733,8 +12733,6 @@ export const nl = {
     invite_card_reply_sent: "Je antwoord is naar de organisator verstuurd.",
     invite_card_reply_send_failed:
       "Je antwoord is opgeslagen maar niet verstuurd.",
-    invite_reply_respond_again:
-      "Je antwoord is nog niet verstuurd. Reageer opnieuw op de uitnodiging om het te versturen.",
     invite_card_guests: "Gasten",
     invite_card_you: "Jij",
     invite_card_loading: "Uitnodiging lezen...",

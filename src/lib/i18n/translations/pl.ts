@@ -12976,8 +12976,6 @@ export const pl = {
     invite_card_reply_sent: "Twoja odpowiedź trafiła do organizatora.",
     invite_card_reply_send_failed:
       "Twoja odpowiedź została zapisana, ale nie wysłana.",
-    invite_reply_respond_again:
-      "Twoja odpowiedź nie została jeszcze wysłana. Aby ją wysłać, odpowiedz ponownie na zaproszenie.",
     invite_card_guests: "Goście",
     invite_card_you: "Ty",
     invite_card_loading: "Odczytywanie zaproszenia...",

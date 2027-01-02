@@ -12440,8 +12440,6 @@ export const ja = {
     invite_card_reply_sent: "返答を主催者に送信しました。",
     invite_card_reply_send_failed:
       "返答は保存されましたが送信できませんでした。",
-    invite_reply_respond_again:
-      "返答はまだ送信されていません。送信するには、招待にもう一度返答してください。",
     invite_card_guests: "ゲスト",
     invite_card_you: "自分",
     invite_card_loading: "招待を読み込んでいます...",

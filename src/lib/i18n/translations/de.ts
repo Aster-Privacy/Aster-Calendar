@@ -12908,8 +12908,6 @@ export const de = {
     invite_card_reply_sent: "Deine Antwort wurde an den Organisator gesendet.",
     invite_card_reply_send_failed:
       "Deine Antwort wurde gespeichert, aber nicht gesendet.",
-    invite_reply_respond_again:
-      "Deine Antwort wurde noch nicht gesendet. Um sie zu senden, antworte erneut auf die Einladung.",
     invite_card_guests: "Gäste",
     invite_card_you: "Du",
     invite_card_loading: "Einladung wird gelesen...",

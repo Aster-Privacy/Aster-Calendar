@@ -12411,8 +12411,6 @@ export const en: Translations = {
       "Your response is saved. The organizer wasn't notified.",
     invite_card_reply_sent: "Your reply went to the organizer.",
     invite_card_reply_send_failed: "Your reply was saved but did not send.",
-    invite_reply_respond_again:
-      "Your reply hasn't been sent yet. To send it, respond to the invitation again.",
     invite_card_guests: "Guests",
     invite_card_you: "You",
     invite_card_loading: "Reading the invitation...",

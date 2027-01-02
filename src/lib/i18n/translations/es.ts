@@ -12745,8 +12745,6 @@ export const es = {
       "Tu respuesta se guardó. No se avisó al organizador.",
     invite_card_reply_sent: "Tu respuesta se envió al organizador.",
     invite_card_reply_send_failed: "Tu respuesta se guardó, pero no se envió.",
-    invite_reply_respond_again:
-      "Tu respuesta aún no se ha enviado. Para enviarla, responde de nuevo a la invitación.",
     invite_card_guests: "Invitados",
     invite_card_you: "Tú",
     invite_card_loading: "Leyendo la invitación...",

@@ -12199,8 +12199,6 @@ export const ko = {
       "응답을 저장했습니다. 주최자에게는 알리지 않았습니다.",
     invite_card_reply_sent: "주최자에게 응답을 보냈습니다.",
     invite_card_reply_send_failed: "응답은 저장되었지만 보내지 못했습니다.",
-    invite_reply_respond_again:
-      "응답을 아직 보내지 않았습니다. 보내려면 초대에 다시 응답하세요.",
     invite_card_guests: "게스트",
     invite_card_you: "나",
     invite_card_loading: "초대를 읽는 중...",

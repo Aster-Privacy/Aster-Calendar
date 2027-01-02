@@ -12097,8 +12097,6 @@ export const hi = {
     invite_card_reply_sent: "आपका जवाब आयोजक को भेज दिया गया।",
     invite_card_reply_send_failed:
       "आपका जवाब सहेज लिया गया लेकिन भेजा नहीं जा सका।",
-    invite_reply_respond_again:
-      "आपका जवाब अभी तक भेजा नहीं गया है। इसे भेजने के लिए, आमंत्रण का फिर से जवाब दें।",
     invite_card_guests: "मेहमान",
     invite_card_you: "आप",
     invite_card_loading: "न्योता पढ़ा जा रहा है...",

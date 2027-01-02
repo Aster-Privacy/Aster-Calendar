@@ -12786,8 +12786,6 @@ export const pt_br = {
     invite_card_reply_sent: "Sua resposta foi enviada ao organizador.",
     invite_card_reply_send_failed:
       "Sua resposta foi salva, mas não foi enviada.",
-    invite_reply_respond_again:
-      "Sua resposta ainda não foi enviada. Para enviá-la, responda ao convite novamente.",
     invite_card_guests: "Convidados",
     invite_card_you: "Você",
     invite_card_loading: "Lendo o convite...",

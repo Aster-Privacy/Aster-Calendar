@@ -12926,8 +12926,6 @@ export const ru = {
       "Ваш ответ сохранен. Организатор не получил уведомление.",
     invite_card_reply_sent: "Ваш ответ отправлен организатору.",
     invite_card_reply_send_failed: "Ваш ответ сохранён, но не отправлен.",
-    invite_reply_respond_again:
-      "Ваш ответ ещё не отправлен. Чтобы отправить его, ответьте на приглашение ещё раз.",
     invite_card_guests: "Гости",
     invite_card_you: "Вы",
     invite_card_loading: "Чтение приглашения...",

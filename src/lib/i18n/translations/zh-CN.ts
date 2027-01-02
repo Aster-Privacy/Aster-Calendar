@@ -11332,7 +11332,6 @@ export const zh_CN = {
     invite_reply_not_sent_toast: "您的答复已保存，未通知组织者。",
     invite_card_reply_sent: "您的答复已发送给组织者。",
     invite_card_reply_send_failed: "您的答复已保存，但未能发送。",
-    invite_reply_respond_again: "您的答复尚未发送。要发送，请再次答复该邀请。",
     invite_card_guests: "宾客",
     invite_card_you: "您",
     invite_card_loading: "正在读取邀请...",
