@@ -9266,9 +9266,9 @@ export const zh_CN = {
     recovery_previous_password_use:
       "输入我之前的密码",
     recovery_previous_password_skipped_warning:
-      "您的密码已重置，加密密钥已保留，但仍由之前的密码锁定。在您通过 Aster Mail 的“恢复数据”横幅输入该密码之前，无法阅读邮件，更改密码也会失败。",
+      "你会获得新的加密密钥，因此可以阅读从现在起收到的邮件。之前的邮件会保持锁定，直到你选择“恢复数据”并输入以前的密码。",
     review_keys_left_locked:
-      "您的加密密钥已保留，但仍由之前的密码锁定。要阅读邮件，请打开 Aster Mail，在横幅中选择“恢复数据”并输入该密码。在此之前，更改密码会失败。",
+      "你的账户有了新的加密密钥。要阅读之前的邮件，请在横幅中选择“恢复数据”，然后输入以前的密码。",
     reset_current_password_optional: "当前密码（可选）",
     reset_current_password_hint:
       "如果您记得当前密码，请在此输入，登录后即可继续使用之前的邮件。如果留空，您可以稍后使用恢复代码解锁之前的邮件。",

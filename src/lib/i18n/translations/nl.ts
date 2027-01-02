@@ -10363,9 +10363,9 @@ export const nl = {
     recovery_previous_password_use:
       "Mijn vorige wachtwoord invoeren",
     recovery_previous_password_skipped_warning:
-      "Je wachtwoord is opnieuw ingesteld en je versleutelingssleutels blijven bewaard, maar ze blijven vergrendeld met je vorige wachtwoord. Je e-mail is pas leesbaar als je dat wachtwoord invoert via de banner Gegevens herstellen in Aster Mail, en tot die tijd mislukt het wijzigen van je wachtwoord.",
+      "Je krijgt een nieuwe versleutelingssleutel, zodat je de e-mail kunt lezen die je vanaf nu ontvangt. Je eerdere e-mail blijft vergrendeld tot je Gegevens herstellen selecteert en je vorige wachtwoord invoert.",
     review_keys_left_locked:
-      "Je versleutelingssleutels blijven bewaard, maar zijn nog vergrendeld met je vorige wachtwoord. Open Aster Mail om je e-mail te lezen, kies Gegevens herstellen in de banner en voer dat wachtwoord in. Tot die tijd mislukt het wijzigen van je wachtwoord.",
+      "Je account heeft een nieuwe versleutelingssleutel. Als je je eerdere e-mail wilt lezen, selecteer je Gegevens herstellen in de banner en voer je je vorige wachtwoord in.",
     reset_current_password_optional: "Huidig wachtwoord (optioneel)",
     reset_current_password_hint:
       "Als je je huidige wachtwoord nog weet, voer het dan hier in. Je eerdere e-mail blijft dan direct na het inloggen beschikbaar. Laat je het veld leeg, dan kun je je eerdere e-mail later ontgrendelen met een herstelcode.",
