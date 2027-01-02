@@ -41,6 +41,7 @@ const h = vi.hoisted(() => ({
   account: "user-A",
   reports: 0,
   reads: 0,
+  history_reads: 0,
   account_epoch: 0,
   history: [] as Array<{ encrypted_vault: string; vault_nonce: string }>,
   history_reachable: true,
@@ -133,6 +134,8 @@ vi.mock("../api/client", () => ({
     get: async (url: string) => {
       h.reads += 1;
       if (url.endsWith("/keys/vault/history")) {
+        h.history_reads += 1;
+
         return h.history_reachable
           ? { data: { entries: h.history } }
           : { error: "Service unavailable", code: "NETWORK_ERROR" };
@@ -589,6 +592,7 @@ describe("sign-in with a key pair whose halves differ", () => {
   });
 
   it("waits ten minutes after a repair that could not be saved", async () => {
+    h.history_reads = 0;
     await seed_signed_in_vault(
       await damaged_vault(history_of(130, 730 * 1024)),
     );
@@ -599,12 +603,13 @@ describe("sign-in with a key pair whose halves differ", () => {
 
     const reads = h.reads;
 
-    expect(reads).toBeGreaterThan(0);
+    expect(h.history_reads).toBe(1);
     expect(await ensure_ratchet_keys()).toBe(false);
     await after_minutes(9, async () =>
       expect(await ensure_ratchet_keys()).toBe(false),
     );
     expect(h.reads).toBe(reads);
+    expect(h.history_reads).toBe(1);
 
     await after_minutes(11, () => ensure_ratchet_keys().then(() => {}));
     expect(h.reads).toBeGreaterThan(reads);
