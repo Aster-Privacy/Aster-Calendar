@@ -23,7 +23,11 @@ import type { EncryptedVault } from "./key_manager";
 import type { ApiResponse } from "@/services/api/client/helpers";
 
 import { decrypt_vault, encrypt_vault } from "./key_manager";
-import { stored_ratchet_key_set } from "./key_manager_core";
+import {
+  fits_ratchet_history,
+  ratchet_history_bytes,
+  stored_ratchet_key_set,
+} from "./key_manager_core";
 import {
   get_passphrase_bytes,
   get_passphrase_from_memory,
@@ -63,9 +67,7 @@ import { ignore_error } from "@/lib/ignore_error";
 
 export const VAULT_PATH = "/crypto/v1/keys/vault";
 export const MAX_VAULT_CONFLICT_RETRIES = 3;
-export const VAULT_TOO_LARGE = "vault_too_large";
-export const VAULT_JSON_LIMIT_BYTES =
-  ((1024 * 1024 - 8 * 1024) * 3) / 4 - 32;
+export const KEY_HISTORY_FULL = "key_history_full";
 
 export const STORAGE_KEY_FIELDS = [
   "data_kek",
@@ -602,17 +604,17 @@ async function sealed_matches(
   );
 }
 
-function json_bytes(vault: EncryptedVault): number {
-  return new TextEncoder().encode(JSON.stringify(vault)).length;
-}
-
-function outgrows_limit(
+function outgrows_history(
   merged: EncryptedVault,
   server: EncryptedVault,
 ): boolean {
-  const bytes = json_bytes(merged);
+  const sets = merged.ratchet_previous_keys ?? [];
 
-  return bytes > VAULT_JSON_LIMIT_BYTES && bytes > json_bytes(server);
+  return (
+    !fits_ratchet_history(sets) &&
+    ratchet_history_bytes(sets) >
+      ratchet_history_bytes(server.ratchet_previous_keys ?? [])
+  );
 }
 
 async function write_once(
@@ -662,8 +664,8 @@ async function write_once(
       )
     : { ...request.next };
 
-  if (server && outgrows_limit(merged, server)) {
-    return { status: "failed", error: VAULT_TOO_LARGE };
+  if (server && outgrows_history(merged, server)) {
+    return { status: "failed", error: KEY_HISTORY_FULL };
   }
 
   merged.vault_generation = next_vault_generation(

@@ -942,21 +942,24 @@ describe("vault writes from two writers", () => {
   });
 
   it(
-    "refuses a merge that outgrows the vault and still saves a smaller one",
+    "refuses a merge that outgrows the history and still saves the rest",
     LONG_TEST,
     async () => {
       const base = {
         ...base_vault(),
-        ratchet_previous_keys: large_sets("held", 80),
+        ratchet_previous_keys: large_sets("held", 85),
       } as unknown as EncryptedVault;
       const server_copy = {
         ...base,
-        ratchet_previous_keys: large_sets("server", 125),
+        ratchet_previous_keys: [
+          ...large_sets("server", 2),
+          ...large_sets("held", 85),
+        ],
       } as unknown as EncryptedVault;
       const with_added = {
         ...base,
         ratchet_previous_keys: [
-          ...large_sets("device", 15),
+          ...large_sets("device", 2),
           ...(base.ratchet_previous_keys ?? []),
         ],
       } as unknown as EncryptedVault;
@@ -972,20 +975,35 @@ describe("vault writes from two writers", () => {
           base,
           passphrase: PASSWORD,
         }),
-      ).toEqual({ status: "failed", error: "vault_too_large" });
+      ).toEqual({ status: "failed", error: "key_history_full" });
       expect(server.bodies).toHaveLength(0);
       expect(server.vault).toBe(before);
 
-      const trimmed = await write_vault_merged({
-        next: {
-          ...server_copy,
-          ratchet_previous_keys: large_sets("server", 80),
-        } as unknown as EncryptedVault,
-        base: server_copy,
+      const unrelated = await write_vault_merged({
+        next: { ...base, recovery_codes: ["c9"] },
+        base,
         passphrase: PASSWORD,
       });
 
-      expect(trimmed.status).toBe("written");
+      expect(unrelated.status).toBe("written");
+      expect(
+        unrelated.status === "written" && publics(unrelated.vault),
+      ).toEqual(publics(server_copy));
+
+      const over_limit = {
+        ...base,
+        ratchet_previous_keys: large_sets("server", 95),
+      } as unknown as EncryptedVault;
+
+      await put_server_vault(over_limit);
+
+      const unchanged = await write_vault_merged({
+        next: { ...over_limit, recovery_codes: ["c10"] },
+        base: over_limit,
+        passphrase: PASSWORD,
+      });
+
+      expect(unchanged.status).toBe("written");
     },
   );
 
