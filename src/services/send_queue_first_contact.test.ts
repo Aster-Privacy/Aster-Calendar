@@ -36,9 +36,10 @@ const PASSPHRASE = "test passphrase";
 
 vi.mock("@/services/api/keys", async (import_original) => ({
   ...(await import_original<typeof import("@/services/api/keys")>()),
-  get_recipient_public_key: async () => ({
-    data: { public_key: h.owner_key },
-  }),
+  get_recipient_public_key: async () =>
+    h.owner_key
+      ? { data: { public_key: h.owner_key } }
+      : { code: "NOT_FOUND", error: "not found" },
 }));
 
 vi.mock("@/services/api/send", async (import_original) => ({
@@ -151,6 +152,7 @@ import { clear_ratchet_lookup_misses } from "./crypto/ratchet_prekey_bundle";
 import {
   check_and_pin_identity,
   check_owner_key_pin,
+  is_owner_key_awaiting_review,
   is_owner_key_held,
   is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
@@ -783,6 +785,33 @@ describe("an account key first seen after mail from the guest", () => {
     );
     await publish(account);
   }
+
+  it("keeps the file review when the account key isn't published", async () => {
+    await save_earlier_key();
+    forget_session();
+    await publish(account, later_keys);
+    h.owner_key = "";
+    await note_owner_key_evidence(
+      GUEST,
+      later_keys.identity_public,
+      "ab".repeat(20),
+    );
+
+    const prompt = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(prompt);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    expect(prompt.mock.calls).toEqual([
+      [
+        expect.objectContaining({
+          fingerprints: [
+            expect.objectContaining({ current: expect.any(String) }),
+          ],
+        }),
+      ],
+    ]);
+    expect(await is_owner_key_awaiting_review(GUEST)).toBe(true);
+  });
 
   it("keeps its review when it is checked again", async () => {
     await save_earlier_key();
