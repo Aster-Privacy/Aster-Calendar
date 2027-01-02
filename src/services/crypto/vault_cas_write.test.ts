@@ -270,6 +270,116 @@ describe("merge_vault_for_write", () => {
     ).toBeUndefined();
   });
 
+  describe("when two sessions change the key history", () => {
+    const set = (name: string) => ({
+      ratchet_identity_key: `${name}-identity`,
+      ratchet_identity_public: `${name}-identity-public`,
+      ratchet_signed_prekey: `${name}-prekey`,
+      ratchet_signed_prekey_public: `${name}-prekey-public`,
+      ratchet_pq_identity_key: `${name}-pq-secret`,
+      ratchet_pq_identity_public: `${name}-pq-public`,
+    });
+    const names = (vault: EncryptedVault) =>
+      (vault.ratchet_previous_keys ?? [])
+        .map((entry) => entry.ratchet_identity_key)
+        .sort();
+
+    it("keeps the ratchet keys each of them added", () => {
+      const base: EncryptedVault = {
+        ...base_vault(),
+        ...set("current"),
+        ratchet_previous_keys: [set("first")],
+      };
+      const merged = merge_vault_for_write(
+        { ...base, ratchet_previous_keys: [set("theirs"), set("first")] },
+        base,
+        { ...base, ratchet_previous_keys: [set("mine"), set("first")] },
+      );
+
+      expect(names(merged)).toEqual([
+        "first-identity",
+        "mine-identity",
+        "theirs-identity",
+      ]);
+    });
+
+    it("keeps the ratchet keys the other session replaced", () => {
+      const base: EncryptedVault = { ...base_vault(), ...set("current") };
+      const merged = merge_vault_for_write(
+        {
+          ...base,
+          ...set("rotated"),
+          ratchet_previous_keys: [set("current")],
+        },
+        base,
+        { ...base, ratchet_previous_keys: [set("mine")] },
+      );
+
+      expect(merged.ratchet_identity_key).toBe("rotated-identity");
+      expect(names(merged)).toEqual(["current-identity", "mine-identity"]);
+      expect(merged.ratchet_previous_keys).toContainEqual(set("current"));
+    });
+
+    it("keeps the account keys each of them added", () => {
+      const base: EncryptedVault = {
+        ...base_vault(),
+        previous_keys: ["first"],
+        legacy_identity_keys: ["old"],
+      };
+      const merged = merge_vault_for_write(
+        {
+          ...base,
+          previous_keys: ["theirs", "first"],
+          legacy_identity_keys: ["old", "theirs"],
+        },
+        base,
+        {
+          ...base,
+          previous_keys: ["mine", "first"],
+          legacy_identity_keys: ["old", "mine"],
+        },
+      );
+
+      expect(merged.previous_keys).toEqual(["theirs", "mine", "first"]);
+      expect(merged.legacy_identity_keys).toEqual(["old", "mine", "theirs"]);
+    });
+
+    it("still removes an entry only this session removed", () => {
+      const base: EncryptedVault = {
+        ...base_vault(),
+        ...set("current"),
+        previous_keys: ["first", "second"],
+        ratchet_previous_keys: [set("first"), set("second")],
+      };
+      const merged = merge_vault_for_write(base, base, {
+        ...base,
+        previous_keys: ["first"],
+        ratchet_previous_keys: [set("first")],
+      });
+
+      expect(merged.previous_keys).toEqual(["first"]);
+      expect(names(merged)).toEqual(["first-identity"]);
+    });
+  });
+
+  it("keeps the stored prekey seal and backup format markers", () => {
+    const local = stale_local_vault();
+    const merged = merge_vault_for_write(
+      {
+        ...local,
+        prekey_seal_key: "stored-seal",
+        prekey_seal_migrated: true,
+        recovery_backup_v2: true,
+      },
+      { ...local, prekey_seal_key: "older-seal", recovery_backup_v2: true },
+      { ...local, prekey_seal_key: "other-seal", prekey_seal_migrated: false },
+    );
+
+    expect(merged.prekey_seal_key).toBe("stored-seal");
+    expect(merged.prekey_seal_migrated).toBe(true);
+    expect(merged.recovery_backup_v2).toBe(true);
+  });
+
   it("only applies fields the caller changed", () => {
     const local = stale_local_vault();
     const server_copy = {

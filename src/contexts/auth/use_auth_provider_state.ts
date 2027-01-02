@@ -51,6 +51,7 @@ import {
   hold_server_sign_out,
 } from "./server_sign_out";
 import { use_auth_account_state } from "./use_auth_account_state";
+import { use_capability_report } from "./use_capability_report";
 import { pause_sibling_auto_sign_in } from "./sibling_session_handoff";
 
 import { user_facing_error } from "@/utils/user_facing_error";
@@ -107,7 +108,6 @@ import {
   resolve_max_accounts,
   UNLIMITED_ACCOUNTS,
 } from "@/services/plan_limits";
-import { report_capability_when_ready } from "@/services/crypto/capability_report_start";
 import { preload_openpgp } from "@/services/crypto/openpgp_loader";
 import { show_toast } from "@/components/toast/simple_toast";
 import { hard_redirect } from "@/lib/hard_redirect";
@@ -1002,11 +1002,7 @@ export function use_auth_provider_state() {
     if (state.has_keys) preload_openpgp();
   }, [state.has_keys]);
 
-  useEffect(() => {
-    if (!state.has_keys) return;
-
-    return report_capability_when_ready();
-  }, [state.has_keys, signed_in_account_id]);
+  use_capability_report(state.has_keys, signed_in_account_id);
 
   useEffect(() => {
     if (!state.is_authenticated) return;

@@ -22,28 +22,48 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => ({
   ready: new Set<() => void>(),
-  reports: 0,
+  ready_now: false,
+  account: { user: { id: "user-a" } } as { user: { id: string } } | null,
+  reports: [] as string[],
+  vault_calls: 0,
   running: 0,
   overlapped: false,
-  fails: false,
+  sent: true,
+  throws: false,
 }));
 
 vi.mock("./memory_key_store", () => ({
   on_keys_ready: (callback: () => void) => {
+    if (h.ready_now) callback();
     h.ready.add(callback);
 
     return () => h.ready.delete(callback);
   },
 }));
 
-vi.mock("./ensure_ratchet_keys", () => ({
-  report_capability: async () => {
-    h.reports += 1;
+vi.mock("@/services/account_manager", () => ({
+  get_current_account: async () => h.account,
+}));
+
+vi.mock("./envelope_capability", () => ({
+  report_envelope_capability_at_start: async (user_id: string) => {
+    h.reports.push(user_id);
     h.running += 1;
     h.overlapped ||= h.running > 1;
     await new Promise((resolve) => setTimeout(resolve, 5));
     h.running -= 1;
-    if (h.fails) throw new Error("unavailable");
+    if (h.throws) throw new Error("unavailable");
+
+    return h.sent;
+  },
+}));
+
+vi.mock("./ensure_ratchet_keys", () => ({
+  report_capability: async () => {
+    h.vault_calls += 1;
+  },
+  ensure_ratchet_keys: async () => {
+    h.vault_calls += 1;
   },
 }));
 
@@ -51,40 +71,74 @@ import { report_capability_when_ready } from "./capability_report_start";
 
 import { emit_auth_ready } from "@/hooks/app_events";
 
+const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+
 describe("report_capability_when_ready", () => {
   beforeEach(() => {
     h.ready.clear();
-    h.reports = 0;
+    h.ready_now = false;
+    h.account = { user: { id: "user-a" } };
+    h.reports = [];
+    h.vault_calls = 0;
     h.overlapped = false;
-    h.fails = false;
+    h.sent = true;
+    h.throws = false;
   });
 
-  it("reports when the keys are ready and when sign-in finishes", async () => {
+  it("sends one report for one start", async () => {
+    h.ready_now = true;
+
     const stop = report_capability_when_ready();
 
+    emit_auth_ready();
     h.ready.forEach((callback) => callback());
+    await settle();
     emit_auth_ready();
+    await settle();
 
-    await vi.waitFor(() => expect(h.reports).toBe(2));
-    expect(h.overlapped).toBe(false);
-
+    expect(h.reports).toEqual(["user-a"]);
+    expect(h.vault_calls).toBe(0);
     stop();
-    emit_auth_ready();
-    await new Promise((resolve) => setTimeout(resolve, 20));
-
     expect(h.ready.size).toBe(0);
-    expect(h.reports).toBe(2);
   });
 
-  it("reports again after a report that failed", async () => {
-    h.fails = true;
+  it.each([{ sent: false }, { throws: true }])(
+    "tries again at the next event after a report that failed: %o",
+    async (failure) => {
+      Object.assign(h, failure);
+
+      const stop = report_capability_when_ready();
+
+      emit_auth_ready();
+      await settle();
+      expect(h.reports).toHaveLength(1);
+
+      Object.assign(h, { sent: true, throws: false });
+      emit_auth_ready();
+      emit_auth_ready();
+      await settle();
+      expect(h.reports).toHaveLength(2);
+      expect(h.overlapped).toBe(false);
+      stop();
+    },
+  );
+
+  it("waits for the account and sends nothing once stopped", async () => {
+    h.account = null;
 
     const stop = report_capability_when_ready();
 
     emit_auth_ready();
-    await vi.waitFor(() => expect(h.reports).toBe(1));
+    await settle();
+    expect(h.reports).toEqual([]);
+
+    h.account = { user: { id: "user-b" } };
     emit_auth_ready();
-    await vi.waitFor(() => expect(h.reports).toBe(2));
     stop();
+    await settle();
+    emit_auth_ready();
+    await settle();
+
+    expect(h.reports).toEqual([]);
   });
 });

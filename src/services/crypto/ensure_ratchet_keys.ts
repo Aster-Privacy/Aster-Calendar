@@ -157,7 +157,7 @@ export async function push_vault_to_server(
 
 let in_flight: Promise<boolean> | null = null;
 
-export async function report_capability(): Promise<void> {
+async function report_capability(): Promise<void> {
   try {
     const account = await get_current_account();
     const user_id = account?.user?.id;

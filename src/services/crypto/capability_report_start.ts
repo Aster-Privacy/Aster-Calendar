@@ -22,14 +22,28 @@ import { on_keys_ready } from "./memory_key_store";
 
 import { APP_EVENTS, on_app_events } from "@/hooks/app_events";
 import { ignore_error } from "@/lib/ignore_error";
+import { get_current_account } from "@/services/account_manager";
+
+async function send_start_report(): Promise<boolean> {
+  const user_id = (await get_current_account())?.user?.id;
+
+  if (!user_id) return false;
+
+  const { report_envelope_capability_at_start } =
+    await import("./envelope_capability");
+
+  return report_envelope_capability_at_start(user_id);
+}
 
 export function report_capability_when_ready(): () => void {
   let pending: Promise<void> = Promise.resolve();
+  let finished = false;
 
   const report = () => {
     pending = pending
-      .then(() => import("./ensure_ratchet_keys"))
-      .then(({ report_capability }) => report_capability())
+      .then(async () => {
+        if (!finished) finished = await send_start_report();
+      })
       .catch((caught) => {
         ignore_error("services/crypto/capability_report_start", caught);
       });
@@ -39,5 +53,8 @@ export function report_capability_when_ready(): () => void {
     on_app_events([APP_EVENTS.AUTH_READY], report),
   ];
 
-  return () => stops.forEach((stop) => stop());
+  return () => {
+    finished = true;
+    stops.forEach((stop) => stop());
+  };
 }

@@ -26,7 +26,25 @@ import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
 
 const h = vi.hoisted(() => ({
   vault: null as unknown,
+  opened_secrets: [] as string[],
 }));
+
+vi.mock("@noble/post-quantum/ml-kem.js", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("@noble/post-quantum/ml-kem.js")>();
+
+  return {
+    ...original,
+    ml_kem768: {
+      ...original.ml_kem768,
+      decapsulate: (cipher_text: Uint8Array, secret: Uint8Array) => {
+        h.opened_secrets.push(secret.join(","));
+
+        return original.ml_kem768.decapsulate(cipher_text, secret);
+      },
+    },
+  };
+});
 
 vi.mock("@/services/crypto/memory_key_store", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -348,6 +366,24 @@ describe("inbound envelopes sealed to keys written by a mobile app", () => {
         ).toBe(JSON.parse(vectors.plaintext_utf8).subject);
       }
     }
+  });
+
+  it("uses each post-quantum secret once for a message", async () => {
+    const sets = await Promise.all([1, 2, 3].map(() => generate_identity()));
+    const mixed: TestIdentity = { ...sets[2], pq_public: sets[0].pq_public };
+    const sealed = await seal_pq_hybrid("one pass", mixed);
+    const [current, ...previous] = sets.map((identity) => ({
+      ratchet_identity_key: identity.private_jwk_str,
+      ratchet_identity_public: array_to_base64(identity.public_raw),
+      ratchet_pq_identity_key: identity.pq_secret_b64,
+    }));
+
+    h.vault = vault_of({ ...current, ratchet_previous_keys: previous });
+    h.opened_secrets = [];
+
+    expect(await open(sealed)).toBe("one pass");
+    expect(h.opened_secrets).toHaveLength(3);
+    expect(new Set(h.opened_secrets).size).toBe(3);
   });
 
   it("still refuses a hybrid envelope sealed to keys the vault does not hold", async () => {

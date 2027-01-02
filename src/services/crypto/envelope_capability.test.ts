@@ -25,6 +25,7 @@ import {
   ENVELOPE_CAPABILITY_BOUND_VERSION,
   ENVELOPE_CAPABILITY_MAX_MARKER,
   ENVELOPE_CAPABILITY_REPORT_INTERVAL_MS,
+  report_envelope_capability_at_start,
   report_envelope_capability_if_due,
   type EnvelopeCapabilityDeps,
   type EnvelopeCapabilityResult,
@@ -105,6 +106,60 @@ function make_deps(overrides: Partial<EnvelopeCapabilityDeps> = {}) {
     },
   };
 }
+
+describe("report_envelope_capability_at_start", () => {
+  it("leaves the follow-up for an unverified identity to the key check", async () => {
+    let verified = false;
+    const post = vi.fn(async () => ({
+      success: true,
+      min_supported_marker: 4,
+      pq_hybrid_enabled: true,
+      identity_verified: verified,
+      pq_identity_attested: true,
+    }));
+    const { deps } = make_deps({ post });
+
+    expect(await report_envelope_capability_at_start(user_id, deps)).toBe(true);
+    expect(await report_envelope_capability_at_start(user_id, deps)).toBe(true);
+    expect(post).toHaveBeenCalledTimes(1);
+
+    expect(
+      (await report_envelope_capability_if_due(user_id, false, deps))
+        ?.identity_verified,
+    ).toBe(false);
+    verified = true;
+    expect(
+      await report_envelope_capability_if_due(user_id, false, deps),
+    ).toBeNull();
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("counts for the key check when the identity is verified", async () => {
+    const { deps, posts } = make_deps();
+
+    expect(await report_envelope_capability_at_start(user_id, deps)).toBe(true);
+    expect(
+      await report_envelope_capability_if_due(user_id, false, deps),
+    ).toBeNull();
+    expect(posts).toHaveLength(1);
+  });
+
+  it("says when the report was not sent", async () => {
+    for (const post of [
+      async () => null,
+      async () => {
+        throw new Error("offline");
+      },
+    ]) {
+      const { deps } = make_deps({ post });
+
+      expect(await report_envelope_capability_at_start(user_id, deps)).toBe(
+        false,
+      );
+    }
+    expect(await report_envelope_capability_at_start(" ")).toBe(false);
+  });
+});
 
 describe("report_envelope_capability_if_due", () => {
   it("reports marker 4 because the web client decapsulates ml-kem-768", async () => {

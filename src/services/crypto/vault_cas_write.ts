@@ -30,7 +30,11 @@ import {
   MASTER_KEY_VAULT_FORMAT,
   store_vault_in_memory,
 } from "./memory_key_store";
-import { retain_overwritten_ratchet_keys } from "./ratchet_key_continuity";
+import {
+  current_ratchet_key_set,
+  merge_ratchet_key_history,
+  retain_overwritten_ratchet_keys,
+} from "./ratchet_key_continuity";
 import { is_retired_kek } from "./retired_identity_keks";
 import {
   merge_retired_storage_kek_ids,
@@ -212,12 +216,79 @@ function keep_monotonic_fields(
     merged.ratchet_state_v2 = true;
   }
 
+  if (server.recovery_backup_v2 === true || next.recovery_backup_v2 === true) {
+    merged.recovery_backup_v2 = true;
+  }
+
   const floors = merged_floors(
     server.ratchet_sync_floors,
     next.ratchet_sync_floors,
   );
 
   if (floors) merged.ratchet_sync_floors = floors;
+}
+
+function keep_added_history(
+  merged: VaultRecord,
+  server: EncryptedVault,
+  base: EncryptedVault,
+  next: EncryptedVault,
+): void {
+  const added = <T>(
+    stored: T[] | undefined,
+    ...known_lists: Array<T[] | undefined>
+  ): T[] => {
+    const known = new Set(
+      known_lists
+        .flatMap((list) => list ?? [])
+        .map((entry) => JSON.stringify(entry)),
+    );
+
+    return (stored ?? []).filter((entry) => !known.has(JSON.stringify(entry)));
+  };
+
+  if (!same(next.previous_keys, base.previous_keys)) {
+    const keys = added(
+      server.previous_keys,
+      base.previous_keys,
+      next.previous_keys,
+    );
+
+    if (keys.length > 0) {
+      merged.previous_keys = [...keys, ...(next.previous_keys ?? [])];
+    }
+  }
+
+  if (!same(next.legacy_identity_keys, base.legacy_identity_keys)) {
+    const keys = added(
+      server.legacy_identity_keys,
+      base.legacy_identity_keys,
+      next.legacy_identity_keys,
+    );
+
+    if (keys.length > 0) {
+      merged.legacy_identity_keys = [
+        ...(next.legacy_identity_keys ?? []),
+        ...keys,
+      ];
+    }
+  }
+
+  if (!same(next.ratchet_previous_keys, base.ratchet_previous_keys)) {
+    const sets = added(
+      server.ratchet_previous_keys,
+      base.ratchet_previous_keys,
+      next.ratchet_previous_keys,
+    );
+
+    if (sets.length > 0) {
+      merged.ratchet_previous_keys = merge_ratchet_key_history(
+        current_ratchet_key_set(merged as unknown as EncryptedVault),
+        sets,
+        next.ratchet_previous_keys,
+      );
+    }
+  }
 }
 
 export function merge_vault_for_write(
@@ -251,6 +322,8 @@ export function merge_vault_for_write(
     }
   }
 
+  if (base) keep_added_history(merged, server, base, next);
+
   const legacy_keks = merge_legacy_keks(
     server.legacy_keks,
     base?.legacy_keks ?? null,
@@ -279,6 +352,9 @@ export function merge_vault_for_write(
       merged[key] = field(server, key);
     }
   }
+
+  if (server.prekey_seal_key) merged.prekey_seal_key = server.prekey_seal_key;
+  if (server.prekey_seal_migrated === true) merged.prekey_seal_migrated = true;
 
   return strip_retired_storage_keks(
     retain_overwritten_ratchet_keys(

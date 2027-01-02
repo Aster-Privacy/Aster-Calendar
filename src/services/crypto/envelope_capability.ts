@@ -47,6 +47,7 @@ const ML_KEM_768_PUBLIC_KEY_LENGTH = 1184;
 
 const CLIENT_ID_KEY = "astermail_envelope_client_id";
 const LAST_REPORTED_PREFIX = "astermail_envelope_capability_reported_";
+const FOLLOW_UP_PENDING = "follow_up";
 
 export interface EnvelopeCapabilityResult {
   success: boolean;
@@ -242,6 +243,7 @@ export async function report_envelope_capability_if_due(
   user_id: string,
   force = false,
   deps: EnvelopeCapabilityDeps = default_deps,
+  leaves_follow_up = false,
 ): Promise<EnvelopeCapabilityResult | null> {
   if (!user_id.trim()) return null;
 
@@ -274,6 +276,7 @@ export async function report_envelope_capability_if_due(
     last_bound = "",
     last_stored_field = "",
     last_lane = "",
+    last_follow_up = "",
   ] = (deps.read(LAST_REPORTED_PREFIX + user_id) ?? "").split("|");
   const recovery_lane_version =
     checked_lane_version ??
@@ -288,6 +291,7 @@ export async function report_envelope_capability_if_due(
 
   if (
     !force &&
+    (leaves_follow_up || last_follow_up !== FOLLOW_UP_PENDING) &&
     fingerprint === last_fingerprint &&
     pq_fingerprint === last_pq_fingerprint &&
     address_identity_marker === last_address_identity &&
@@ -328,11 +332,43 @@ export async function report_envelope_capability_if_due(
     .catch(() => null);
 
   if (result?.success) {
+    const follow_up =
+      leaves_follow_up && !result.identity_verified
+        ? `|${FOLLOW_UP_PENDING}`
+        : "";
+
     write(
       LAST_REPORTED_PREFIX + user_id,
-      `${now}|${fingerprint}|${pq_fingerprint}|${address_identity_marker}|${bound_marker}|${stored_field_marker}|${lane_marker}`,
+      `${now}|${fingerprint}|${pq_fingerprint}|${address_identity_marker}|${bound_marker}|${stored_field_marker}|${lane_marker}${follow_up}`,
     );
   }
 
   return result;
+}
+
+export async function report_envelope_capability_at_start(
+  user_id: string,
+  deps: EnvelopeCapabilityDeps = default_deps,
+): Promise<boolean> {
+  if (!user_id.trim()) return false;
+
+  let sent = true;
+  const post: EnvelopeCapabilityDeps["post"] = async (...report) => {
+    sent = false;
+
+    const result = await deps.post(...report);
+
+    sent = result?.success === true;
+
+    return result;
+  };
+
+  await report_envelope_capability_if_due(
+    user_id,
+    false,
+    { ...deps, post },
+    true,
+  );
+
+  return sent;
 }
