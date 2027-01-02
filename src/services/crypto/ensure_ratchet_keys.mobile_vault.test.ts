@@ -556,6 +556,7 @@ describe("sign-in with a key pair whose halves differ", () => {
   it.each([
     ["an identity key", 87],
     ["an identity key", 95],
+    ["an identity key", 133],
     ["a signed prekey", 87],
     ["a signed prekey", 95],
   ])("repairs %s next to %i stored sets", async (damaged, count) => {
@@ -608,7 +609,7 @@ describe("sign-in with a key pair whose halves differ", () => {
     h.history_reads = 0;
     h.published = { kem_identity_key: "elsewhere", signed_prekey: "elsewhere" };
     await seed_signed_in_vault(
-      await damaged_vault(history_of(130, 730 * 1024)),
+      await damaged_vault(history_of(130, 770 * 1024)),
     );
 
     expect(await ensure_ratchet_keys()).toBe(false);
@@ -638,7 +639,7 @@ describe("sign-in with a key pair whose halves differ", () => {
         signed_prekey: "elsewhere",
       };
       await seed_signed_in_vault(
-        await damaged_vault(history_of(130, 730 * 1024)),
+        await damaged_vault(history_of(130, 770 * 1024)),
       );
       expect(await ensure_ratchet_keys()).toBe(false);
       await new Promise((resolve) => setTimeout(resolve, 300));

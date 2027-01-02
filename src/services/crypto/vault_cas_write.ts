@@ -25,8 +25,11 @@ import type { ApiResponse } from "@/services/api/client/helpers";
 import { decrypt_vault, encrypt_vault } from "./key_manager";
 import {
   fits_ratchet_history,
+  list_ratchet_key_sets,
   ratchet_history_bytes,
+  ratchet_key_set_id,
   stored_ratchet_key_set,
+  working_copies_first,
   type RatchetKeySet,
 } from "./key_manager_core";
 import {
@@ -37,10 +40,13 @@ import {
   store_vault_in_memory,
 } from "./memory_key_store";
 import {
+  carry_displaced_ratchet_keys,
   current_ratchet_key_set,
   merge_ratchet_key_history,
   retain_overwritten_ratchet_keys,
+  secrets_are_held,
 } from "./ratchet_key_continuity";
+import { private_key_ids } from "./private_key_copies";
 import { is_retired_kek } from "./retired_identity_keks";
 import {
   merge_retired_storage_kek_ids,
@@ -111,6 +117,7 @@ export interface VaultWriteRequest {
   user_id?: string;
   vault_format?: number;
   preserve_pq_prekeys?: boolean;
+  key_repair?: boolean;
   owns_storage_key?: boolean;
   snapshot?: ServerVaultSnapshot;
   max_conflict_retries?: number;
@@ -606,11 +613,12 @@ async function sealed_matches(
 }
 
 export const VAULT_MAX_BYTES = 720 * 1024;
+export const VAULT_UPLOAD_MAX_BYTES =
+  Math.floor(((1024 - 8) * 1024 * 3) / 4) - 32;
 
 function private_key_texts(set: Partial<RatchetKeySet>): string[] {
   return [
-    set.ratchet_identity_key,
-    set.ratchet_signed_prekey,
+    ...private_key_ids(set),
     set.ratchet_pq_identity_key,
     set.ratchet_pq_identity_seed,
   ].filter((text): text is string => !!text);
@@ -634,6 +642,7 @@ function adds_only_replaced_set(
 function outgrows_history(
   merged: EncryptedVault,
   server: EncryptedVault,
+  request: VaultWriteRequest,
 ): boolean {
   const sets = merged.ratchet_previous_keys ?? [];
 
@@ -647,8 +656,41 @@ function outgrows_history(
 
   return (
     !adds_only_replaced_set(merged, server) ||
-    new TextEncoder().encode(JSON.stringify(merged)).length > VAULT_MAX_BYTES
+    new TextEncoder().encode(JSON.stringify(merged)).length >
+      (request.key_repair ? VAULT_UPLOAD_MAX_BYTES : VAULT_MAX_BYTES)
   );
+}
+
+function without_device_copies(
+  merged: EncryptedVault,
+  server: EncryptedVault,
+): EncryptedVault {
+  const sets = merged.ratchet_previous_keys ?? [];
+  const on_server = list_ratchet_key_sets(server);
+  const copies_of = (set: RatchetKeySet) =>
+    on_server.filter(
+      (held) => ratchet_key_set_id(held) === ratchet_key_set_id(set),
+    );
+  const dropped = sets.filter((set) => {
+    const copies = copies_of(set);
+
+    return copies.length > 0 && !secrets_are_held(set, copies);
+  });
+
+  if (dropped.length === 0) return merged;
+
+  const kept = sets.filter((set) => !dropped.includes(set));
+
+  for (const held of dropped.flatMap(copies_of)) {
+    const holders = list_ratchet_key_sets({
+      ...merged,
+      ratchet_previous_keys: kept,
+    });
+
+    if (!secrets_are_held(held, holders)) kept.push(held);
+  }
+
+  return { ...merged, ratchet_previous_keys: working_copies_first(kept) };
 }
 
 async function write_once(
@@ -689,7 +731,7 @@ async function write_once(
     return { status: "superseded", vault: server };
   }
 
-  const merged = server
+  const combined = server
     ? merge_vault_for_write(
         server,
         base,
@@ -698,7 +740,12 @@ async function write_once(
       )
     : { ...request.next };
 
-  if (server && outgrows_history(merged, server)) {
+  const merged =
+    server && outgrows_history(combined, server, request)
+      ? without_device_copies(combined, server)
+      : combined;
+
+  if (server && outgrows_history(merged, server, request)) {
     return { status: "failed", error: KEY_HISTORY_FULL };
   }
 
@@ -780,7 +827,11 @@ async function write_once(
   }
   note_vault_written(written.sealed, written.iterations);
   persist_local_vault(user_id, encrypted_vault, vault_nonce);
-  await store_vault_in_memory(merged, passphrase, user_id);
+  await store_vault_in_memory(
+    carry_displaced_ratchet_keys(merged, request.next),
+    passphrase,
+    user_id,
+  );
 
   return { status: "written", vault: merged, encrypted_vault, vault_nonce };
 }
