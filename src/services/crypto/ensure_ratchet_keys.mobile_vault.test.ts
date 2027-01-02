@@ -990,14 +990,15 @@ describe("a repair after a report the server could not verify", () => {
     await sign_in(0);
 
     h.reports = 0;
-    h.uploaded = [];
     localStorage.removeItem("astermail_envelope_capability_reported_user-A");
     h.published = {
       kem_identity_key: h.state.vault!.ratchet_identity_public!,
       signed_prekey: h.state.vault!.ratchet_signed_prekey_public!,
     };
     h.on_server_check = () => {
-      if (h.reports === 1) h.account = "user-B";
+      if (h.reports !== 1 || h.account === "user-B") return;
+      h.account = "user-B";
+      h.uploaded = [];
     };
     await sign_in(0);
     h.on_server_check = null;
