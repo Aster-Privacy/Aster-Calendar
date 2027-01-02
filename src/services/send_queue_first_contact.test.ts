@@ -25,6 +25,8 @@ const h = vi.hoisted(() => ({
   vault: null as unknown,
   bundle: null as unknown,
   owner_key: "",
+  lane_fails: false,
+  lookup_fails: false,
   store: new Map<string, unknown>(),
 }));
 
@@ -36,6 +38,24 @@ vi.mock("@/services/api/keys", async (import_original) => ({
     data: { public_key: h.owner_key },
   }),
 }));
+
+vi.mock("@/services/crypto/ratchet_recovery_lane", async (import_original) => {
+  const real =
+    await import_original<
+      typeof import("@/services/crypto/ratchet_recovery_lane")
+    >();
+
+  return {
+    ...real,
+    seal_recovery_lane: async (
+      ...parts: Parameters<typeof real.seal_recovery_lane>
+    ) => {
+      if (h.lane_fails) throw new Error("lane failed");
+
+      return real.seal_recovery_lane(...parts);
+    },
+  };
+});
 
 vi.mock("@/services/account_manager", async (import_original) => ({
   ...(await import_original<Record<string, unknown>>()),
@@ -82,11 +102,13 @@ vi.mock("@/services/crypto/ratchet_plaintext_cache", () => ({
 
 vi.mock("@/services/api/client", () => ({
   api_client: {
-    get: vi.fn(async (url: string) =>
-      (url.includes("prekey-bundle") || url.includes("/identity/")) && h.bundle
+    get: vi.fn(async (url: string) => {
+      if (h.lookup_fails) return { error: "failed", status: 503 };
+
+      return (url.includes("prekey-bundle") || url.includes("/identity/")) && h.bundle
         ? { data: h.bundle }
-        : { code: "NOT_FOUND", status: 404 },
-    ),
+        : { code: "NOT_FOUND", status: 404 };
+    }),
     put: vi.fn(async () => ({ data: { state_version: 1 } })),
     post: vi.fn(async () => ({ data: { state_version: 1 } })),
     delete: vi.fn(async () => ({})),
@@ -133,7 +155,6 @@ let account_key: string;
 let account: Awaited<ReturnType<typeof make_account_key>>;
 let other_account: Awaited<ReturnType<typeof make_account_key>>;
 let later_keys: Keys;
-
 
 async function make_account_key(email: string) {
   return openpgp.generateKey({
@@ -195,6 +216,8 @@ beforeAll(async () => {
 beforeEach(async () => {
   h.vault = sender_vault;
   h.bundle = null;
+  h.lane_fails = false;
+  h.lookup_fails = false;
   h.owner_key = account_key;
   h.store.clear();
   clear_ratchet_lookup_misses();
@@ -370,6 +393,35 @@ describe("an account key first seen after mail from the guest", () => {
     expect(await lookup_owner_key_pin(GUEST)).toBeNull();
   });
 
+  it("isn't questioned after both of the guest's keys changed", async () => {
+    const first = Date.now() - 60_000;
+
+    vi.useFakeTimers({ toFake: ["Date"], now: first });
+    try {
+      await name_account(other_account);
+    } finally {
+      vi.useRealTimers();
+    }
+    await note_owner_key_evidence(
+      GUEST,
+      later_keys.identity_public,
+      await owner_key_fingerprint(account.publicKey),
+    );
+    await scoped_set(
+      SENDER_HISTORY_PREFIX,
+      "user-1",
+      GUEST,
+      [guest_keys.identity_public, later_keys.identity_public],
+      {} as CryptoKey,
+    );
+    expect(await check_owner_key_pin(GUEST, account.publicKey, false)).toBe(
+      "first",
+    );
+    expect(
+      await check_owner_key_pin(GUEST, other_account.publicKey, false),
+    ).toBe("changed");
+  });
+
   it("is followed for a guest who never wrote", async () => {
     h.store.clear();
     clear_sender_identity_authentication_cache();
@@ -394,15 +446,79 @@ describe("an account key first seen after mail from the guest", () => {
     await expect(send(true)).resolves.toBeDefined();
   });
 
-  it("isn't questioned or used when no bundle is found", async () => {
+  it.each([
+    [
+      "have a damaged post-quantum key",
+      async () => {
+        const damaged = btoa("short");
+
+        h.bundle = {
+          ...(h.bundle as object),
+          pq_kem_public_key: damaged,
+          signed_prekey_signature: await sign_ratchet_prekey_bundle(
+            other_account.privateKey,
+            PASSPHRASE,
+            guest_keys.identity_public,
+            guest_keys.signed_prekey_public,
+            damaged,
+          ),
+        };
+      },
+    ],
+    [
+      "can't seal the recovery copy",
+      async () => {
+        h.lane_fails = true;
+      },
+    ],
+    [
+      "are missing",
+      async () => {
+        h.bundle = null;
+      },
+    ],
+  ])("isn't used when the published keys %s", async (_name, serve) => {
+    await publish(other_account);
+    await send(false);
+    await serve();
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      forget_session();
+      clear_ratchet_lookup_misses();
+      await expect(send(attempt === 2)).rejects.toThrow();
+    }
+  });
+
+  it("isn't questioned or used while the lookup fails", async () => {
+    await publish(other_account);
+    await send(false);
+    forget_session();
+    h.bundle = null;
+    h.lookup_fails = true;
+    clear_ratchet_lookup_misses();
+    await expect(send(false)).rejects.toThrow();
+    h.lookup_fails = false;
+    await publish(other_account);
+    await expect(send(false)).resolves.toBeDefined();
+  });
+
+  it("needs one review when the guest no longer publishes keys", async () => {
     await publish(other_account);
     await send(false);
     forget_session();
     h.bundle = null;
     clear_ratchet_lookup_misses();
-    await expect(send(false)).rejects.toThrow(errors.key_trust_check_failed);
-    await publish(other_account);
-    await expect(send(false)).resolves.toBeDefined();
+    await expect(send(false)).rejects.toThrow(refused);
+
+    const prompt = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(prompt);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      forget_session();
+      clear_ratchet_lookup_misses();
+      await expect(send(attempt === 1)).resolves.toBeDefined();
+    }
+    expect(prompt).toHaveBeenCalledTimes(1);
   });
 
   it("gets no file key of its own until it is proven", async () => {

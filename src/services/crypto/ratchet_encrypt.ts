@@ -504,6 +504,15 @@ async function session_contradicts_pin(
   );
 }
 
+async function refuse_held_account_key(recipient_email: string): Promise<void> {
+  const pin_id = recipient_email.toLowerCase();
+
+  if (!(await is_owner_key_held(pin_id))) return;
+
+  await flag_recipient_untrusted(pin_id);
+  throw new RecipientKeyUntrustedError(recipient_email);
+}
+
 async function encrypt_for_ratchet_recipient_unlocked(
   conversation_id: string,
   recipient_email: string,
@@ -696,12 +705,9 @@ async function encrypt_for_ratchet_recipient_unlocked(
       const bundle_rejected =
         pq_downgraded || is_bundle_verification_rejected(bundle_verification);
 
-      if (bundle_rejected && (await is_owner_key_held(bundle_peer))) {
-        await flag_recipient_untrusted(bundle_peer);
-        throw new RecipientKeyUntrustedError(recipient_email);
-      }
-
       if (bundle_rejected) {
+        await refuse_held_account_key(bundle_peer);
+
         if (pq_downgraded) {
           record_peer_identity_event(bundle_peer, "downgraded");
           console.warn(
@@ -790,6 +796,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
         );
       }
 
+      if (!local_bundle) await refuse_held_account_key(recipient_email);
+
       return null;
     }
 
@@ -799,6 +807,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
           "recovery lane lacks a post-quantum key; routing via PGP fallback",
         );
       }
+
+      if (!local_bundle) await refuse_held_account_key(recipient_email);
 
       return null;
     }

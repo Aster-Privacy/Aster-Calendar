@@ -33,6 +33,7 @@ import {
   lookup_identity_pin_record,
   lookup_owner_key_pin,
 } from "./crypto/ratchet_identity_pin";
+import { did_prekey_bundle_lookup_fail } from "./crypto/ratchet_prekey_bundle";
 import { get_peer_identity_event } from "./crypto/ratchet_verification_status";
 import { read_identity_history } from "./crypto/sender_identity_authentication";
 
@@ -169,6 +170,23 @@ export async function refuse_known_sender(
   throw create_error("encryption_failed", errors.recipient_key_untrusted);
 }
 
+async function refuse_held_account_key(recipient: string): Promise<void> {
+  const pin_id = recipient.trim().toLowerCase();
+
+  if (!(await is_owner_key_held(pin_id))) return;
+
+  const { errors } = get_active_translations();
+  const username = await resolve_username_for_key_lookup(recipient);
+
+  if (!username || did_prekey_bundle_lookup_fail(username, recipient)) {
+    throw create_error("encryption_failed", errors.key_trust_check_failed);
+  }
+
+  await flag_recipient_untrusted(pin_id);
+
+  throw create_error("encryption_failed", errors.recipient_key_untrusted);
+}
+
 export async function assert_pgp_fallback_allowed(
   recipient: string,
   owner_pinned_before_send?: boolean,
@@ -178,16 +196,7 @@ export async function assert_pgp_fallback_allowed(
   const owner_pinned =
     owner_pinned_before_send ?? (await owner_key_pinned_before_send(recipient));
 
-  if (owner_pinned) {
-    if (await is_owner_key_held(recipient.trim().toLowerCase())) {
-      throw create_error(
-        "encryption_failed",
-        get_active_translations().errors.key_trust_check_failed,
-      );
-    }
-
-    return;
-  }
+  if (owner_pinned) return refuse_held_account_key(recipient);
 
   const presence =
     identity_before_send ?? (await identity_pin_before_send(recipient));

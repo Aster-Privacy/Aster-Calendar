@@ -91,9 +91,11 @@ export async function prove_owner_key(
     () => ({}) as StoredEvidence,
   );
   const owner = owner_fingerprint.toLowerCase();
-  const seen = identities.flatMap((identity) => evidence[identity] ?? []);
+  const [newest] = identities
+    .flatMap((identity) => evidence[identity] ?? [])
+    .sort((left, right) => right.seen_at - left.seen_at);
 
-  if (seen.length === 0) return "unproven";
+  if (!newest) return "unproven";
 
-  return seen.every((entry) => entry.owner === owner) ? "matched" : "conflict";
+  return newest.owner === owner ? "matched" : "conflict";
 }
