@@ -23,6 +23,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const h = vi.hoisted(() => ({
   ready: new Set<() => void>(),
   ready_now: false,
+  vault: { ratchet_identity_key: "key" } as object | null,
   account: { user: { id: "user-a" } } as { user: { id: string } } | null,
   reports: [] as string[],
   vault_calls: 0,
@@ -33,6 +34,7 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock("./memory_key_store", () => ({
+  get_vault_from_memory: () => h.vault,
   on_keys_ready: (callback: () => void) => {
     if (h.ready_now) callback();
     h.ready.add(callback);
@@ -77,6 +79,7 @@ describe("report_capability_when_ready", () => {
   beforeEach(() => {
     h.ready.clear();
     h.ready_now = false;
+    h.vault = { ratchet_identity_key: "key" };
     h.account = { user: { id: "user-a" } };
     h.reports = [];
     h.vault_calls = 0;
@@ -122,6 +125,24 @@ describe("report_capability_when_ready", () => {
       stop();
     },
   );
+
+  it("waits for the keys when sign-in finishes before they are loaded", async () => {
+    h.vault = null;
+
+    const stop = report_capability_when_ready();
+
+    emit_auth_ready();
+    await settle();
+    expect(h.reports).toEqual([]);
+
+    h.vault = { ratchet_identity_key: "key" };
+    h.ready.forEach((callback) => callback());
+    await settle();
+    emit_auth_ready();
+    await settle();
+    expect(h.reports).toEqual(["user-a"]);
+    stop();
+  });
 
   it("waits for the account and sends nothing once stopped", async () => {
     h.account = null;
