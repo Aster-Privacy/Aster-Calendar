@@ -10520,9 +10520,9 @@ export const fr = {
     recovery_previous_password_use:
       "Saisir mon ancien mot de passe",
     recovery_previous_password_skipped_warning:
-      "Votre mot de passe est réinitialisé et vos clés de chiffrement sont conservées, mais elles restent verrouillées avec votre ancien mot de passe. Vos e-mails restent illisibles tant que vous ne saisissez pas ce mot de passe depuis la bannière Récupérer les données dans Aster Mail, et le changement de mot de passe échoue d'ici là.",
+      "Vous obtenez une nouvelle clé de chiffrement et pouvez donc lire les e-mails que vous recevez à partir de maintenant. Vos anciens e-mails restent verrouillés jusqu'à ce que vous sélectionniez Récupérer les données et saisissiez votre ancien mot de passe.",
     review_keys_left_locked:
-      "Vos clés de chiffrement sont conservées, mais restent verrouillées avec votre ancien mot de passe. Pour lire vos e-mails, ouvrez Aster Mail, sélectionnez Récupérer les données dans la bannière et saisissez ce mot de passe. D'ici là, le changement de mot de passe échoue.",
+      "Votre compte a une nouvelle clé de chiffrement. Pour lire vos anciens e-mails, sélectionnez Récupérer les données dans la bannière et saisissez votre ancien mot de passe.",
     reset_current_password_optional: "Mot de passe actuel (facultatif)",
     reset_current_password_hint:
       "Si vous vous souvenez de votre mot de passe actuel, saisissez-le ici et vos anciens messages restent disponibles dès votre connexion. Si vous laissez ce champ vide, vous pourrez déverrouiller vos anciens messages plus tard avec un code de récupération.",

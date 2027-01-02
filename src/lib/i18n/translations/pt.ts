@@ -10491,9 +10491,9 @@ export const pt = {
     recovery_previous_password_use:
       "Introduzir a minha palavra-passe anterior",
     recovery_previous_password_skipped_warning:
-      "A palavra-passe foi reposta e as chaves de encriptação foram mantidas, mas continuam bloqueadas com a palavra-passe anterior. Não é possível ler o correio até introduzir essa palavra-passe no aviso Recuperar dados do Aster Mail, e até lá a alteração da palavra-passe falha.",
+      "Recebe uma nova chave de encriptação, por isso pode ler o correio que receber a partir de agora. O correio anterior fica bloqueado até selecionar Recuperar dados e introduzir a palavra-passe anterior.",
     review_keys_left_locked:
-      "As suas chaves de encriptação foram mantidas, mas continuam bloqueadas com a sua palavra-passe anterior. Para ler o correio, abra o Aster Mail, selecione Recuperar dados no aviso e introduza essa palavra-passe. Até lá, a alteração da palavra-passe falha.",
+      "A sua conta tem uma nova chave de encriptação. Para ler o correio anterior, selecione Recuperar dados na faixa e introduza a palavra-passe anterior.",
     reset_current_password_optional: "Palavra-passe atual (opcional)",
     reset_current_password_hint:
       "Se se lembrar da sua palavra-passe atual, introduza-a aqui e o seu correio anterior fica disponível assim que iniciar sessão. Se deixar em branco, pode desbloquear o seu correio anterior mais tarde com um código de recuperação.",

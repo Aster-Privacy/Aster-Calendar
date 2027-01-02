@@ -10122,9 +10122,9 @@ export const en: Translations = {
     recovery_previous_password_use:
       "Enter my previous password",
     recovery_previous_password_skipped_warning:
-      "Your password is reset and your encryption keys are kept, but they stay locked with your previous password. Your mail can't be read until you enter that password from the Recover data banner in Aster Mail, and changing your password fails until then.",
+      "You get a new encryption key, so you can read the mail you receive from now on. Your earlier mail stays locked until you select Recover data and enter your previous password.",
     review_keys_left_locked:
-      "Your encryption keys are kept but still locked with your previous password. To read your mail, open Aster Mail, select Recover data in the banner, and enter that password. Until you do, changing your password fails.",
+      "Your account has a new encryption key. To read your earlier mail, select Recover data in the banner and enter your previous password.",
     reset_current_password_optional: "Current password (optional)",
     reset_current_password_hint:
       "If you remember your current password, enter it here and your earlier mail stays available as soon as you sign in. If you leave it blank, you can unlock your earlier mail later with a recovery code.",
