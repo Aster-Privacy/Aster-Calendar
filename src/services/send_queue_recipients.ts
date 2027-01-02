@@ -238,8 +238,7 @@ async function refuse_unreviewed_file_key(
 
   if (
     presence === "unreadable" ||
-    ((!is_saved || (await is_owner_key_held(pin_id))) &&
-      !(await is_contact_history_readable(recipient)))
+    !(await is_contact_history_readable(recipient))
   ) {
     throw create_error("encryption_failed", errors.key_trust_check_failed);
   }

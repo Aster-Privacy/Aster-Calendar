@@ -38,6 +38,8 @@ import {
 } from "./ratchet_verification_status";
 import { KeyPinUnavailableError } from "./ratchet_types";
 import {
+  newest_named_owner,
+  owner_key_proof,
   prove_owner_key,
   read_owner_key_evidence,
   store_owner_key_evidence,
@@ -56,6 +58,7 @@ interface StoredOwnerKeyPin {
   held?: true;
   late?: true;
   from_entry?: true;
+  settled_owner?: string;
 }
 
 interface StoredUntrustedFlag {
@@ -102,6 +105,12 @@ function rooted_field(address_rooted: boolean): { address_rooted?: true } {
 
 function hosted_field(hosted: boolean | undefined): { hosted?: true } {
   return hosted ? { hosted: true } : {};
+}
+
+function settled_field(named_owner: string | null | undefined): {
+  settled_owner?: string;
+} {
+  return named_owner ? { settled_owner: named_owner } : {};
 }
 
 function signed_pq_field(signed: boolean | undefined): {
@@ -480,9 +489,27 @@ async function received_identities(pin_id: string): Promise<string[]> {
   );
 }
 
-async function load_unproven_owner_key(pin_id: string): Promise<{
+async function named_owner_key(
+  storage_key: CryptoKey,
+  uid: string | null,
+  pin_id: string,
+): Promise<string | null> {
+  const identity = await load_pin(storage_key, uid, pin_id);
+
+  return newest_named_owner(
+    storage_key,
+    uid,
+    pin_id,
+    identity ? [identity.fingerprint] : await received_identities(pin_id),
+  );
+}
+
+async function load_unproven_owner_key(
+  pin_id: string,
+  every_saved_key: boolean = false,
+): Promise<{
   owner: StoredOwnerKeyPin;
-  proof: OwnerKeyProof;
+  has_open_conflict: boolean;
 } | null> {
   const storage_key = await get_pin_storage_key();
   const uid = await current_account_uid();
@@ -493,18 +520,21 @@ async function load_unproven_owner_key(pin_id: string): Promise<{
     pin_id,
   );
 
-  if (!owner?.held && !owner?.late && !owner?.from_entry) return null;
+  if (!owner) return null;
+  if (!every_saved_key && !owner.held && !owner.late && !owner.from_entry) {
+    return null;
+  }
 
-  const identity = await load_pin(storage_key, uid, pin_id);
-  const proof = await prove_owner_key(
-    storage_key,
-    uid,
-    pin_id,
-    identity ? [identity.fingerprint] : await received_identities(pin_id),
-    owner.fingerprint,
-  );
+  const named = await named_owner_key(storage_key, uid, pin_id);
+  const proof = owner_key_proof(named, owner.fingerprint);
 
-  return proof === "matched" ? null : { owner, proof };
+  return proof === "matched"
+    ? null
+    : {
+        owner,
+        has_open_conflict:
+          proof === "conflict" && owner.settled_owner !== named,
+      };
 }
 
 export async function is_owner_key_held(pin_id: string): Promise<boolean> {
@@ -514,9 +544,9 @@ export async function is_owner_key_held(pin_id: string): Promise<boolean> {
 export async function is_owner_key_awaiting_review(
   pin_id: string,
 ): Promise<boolean> {
-  const found = await load_unproven_owner_key(pin_id);
+  const found = await load_unproven_owner_key(pin_id, true);
 
-  return found?.owner.late === true || found?.proof === "conflict";
+  return found?.owner.late === true || found?.has_open_conflict === true;
 }
 
 export async function is_entry_owner_key_unproven(
@@ -531,13 +561,9 @@ async function prove_offered_owner_key(
 ): Promise<OwnerKeyProof> {
   const storage_key = await get_pin_storage_key();
   const uid = await current_account_uid();
-  const identity = await load_pin(storage_key, uid, pin_id);
 
-  return prove_owner_key(
-    storage_key,
-    uid,
-    pin_id,
-    identity ? [identity.fingerprint] : await received_identities(pin_id),
+  return owner_key_proof(
+    await named_owner_key(storage_key, uid, pin_id),
     await owner_key_fingerprint(armored_public_key),
   );
 }
@@ -665,6 +691,7 @@ export async function check_owner_key_pin(
         ...((existing ? existing.from_entry : from_entry)
           ? { from_entry: true as const }
           : {}),
+        ...settled_field(existing?.settled_owner),
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );
@@ -815,6 +842,8 @@ export async function trust_recipient_keys(
   }
 
   if (armored_public_key) {
+    const named = await named_owner_key(storage_key, uid, pin_id);
+
     await scoped_set(
       OWNER_KEY_PIN_PREFIX,
       uid,
@@ -823,6 +852,7 @@ export async function trust_recipient_keys(
         fingerprint: await owner_key_fingerprint(armored_public_key),
         pinned_at: Date.now(),
         ...hosted_field(existing_owner?.hosted),
+        ...settled_field(named),
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );

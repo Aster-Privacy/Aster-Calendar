@@ -174,6 +174,7 @@ import {
   read_identity_history,
 } from "./crypto/sender_identity_authentication";
 import {
+  OWNER_KEY_PIN_PREFIX,
   RATCHET_STATE_PREFIX,
   OWNER_KEY_EVIDENCE_PREFIX,
   SENDER_HISTORY_PREFIX,
@@ -726,6 +727,87 @@ describe("an account key first seen after mail from the guest", () => {
     expect(await review_contact_key(GUEST)).toBe("trusted");
     await expect_full_copy(await seal_file(), other_account);
     expect(prompt).toHaveBeenCalledTimes(1);
+  });
+
+  async function expect_review_for_each_named_key(): Promise<void> {
+    const prompt = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(prompt);
+    for (const [index, named] of ["ab", "cd"].entries()) {
+      await name_account(account, () => named.repeat(20));
+      await expect(seal_file()).rejects.toThrow(unconfirmed);
+      expect((await send(false)).sealed.encrypted_body).toContain(
+        "double_ratchet",
+      );
+      expect(await review_contact_key(GUEST)).toBe("trusted");
+      for (let turn = 0; turn < 2; turn += 1) {
+        await expect_full_copy(await seal_file(), account);
+        await send(false);
+      }
+      expect(prompt).toHaveBeenCalledTimes(index + 1);
+    }
+    await check_owner_key_pin(GUEST, account.publicKey, true, true);
+    await expect_full_copy(await seal_file(), account);
+  }
+
+  async function save_history(identities: string[]): Promise<void> {
+    await scoped_set(
+      SENDER_HISTORY_PREFIX,
+      "user-1",
+      GUEST,
+      identities,
+      {} as CryptoKey,
+    );
+    clear_sender_identity_authentication_cache();
+  }
+
+  it("is reviewed for each other key a message names after a first text saved it", async () => {
+    await save_history([]);
+    await reach(account, 3);
+    await expect_full_copy(await seal_file(), account);
+    await save_history([guest_keys.identity_public]);
+    await expect_review_for_each_named_key();
+  });
+
+  async function save_earlier_key(): Promise<void> {
+    await save_guest_without_account_key();
+    await scoped_set(
+      OWNER_KEY_PIN_PREFIX,
+      "user-1",
+      GUEST,
+      {
+        fingerprint: await owner_key_fingerprint(account.publicKey),
+        pinned_at: Date.now(),
+      },
+      {} as CryptoKey,
+    );
+    await publish(account);
+  }
+
+  it("keeps its review when it is checked again", async () => {
+    await save_earlier_key();
+    await name_account(other_account);
+    set_contact_key_prompt_handler(async () => true);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    await check_owner_key_pin(GUEST, account.publicKey, true, true);
+    await expect_full_copy(await seal_file(), account);
+  });
+
+  it.each([SENDER_HISTORY_PREFIX, OWNER_KEY_EVIDENCE_PREFIX])(
+    "gets no file on an earlier key while %s can't be read",
+    async (prefix) => {
+      await save_earlier_key();
+      await expect_full_copy(await seal_file(), account);
+      clear_sender_identity_authentication_cache();
+      h.broken = prefix;
+      await expect(seal_file()).rejects.toThrow(errors.key_trust_check_failed);
+    },
+  );
+
+  it("is reviewed for each other key a message names after an earlier release saved it", async () => {
+    await save_earlier_key();
+    await expect_full_copy(await seal_file(), account);
+    await expect_review_for_each_named_key();
   });
 
   it.each([SENDER_HISTORY_PREFIX, OWNER_KEY_EVIDENCE_PREFIX])(

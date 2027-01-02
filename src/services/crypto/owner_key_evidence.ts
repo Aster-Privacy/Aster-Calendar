@@ -80,6 +80,35 @@ export async function store_owner_key_evidence(
   );
 }
 
+export async function newest_named_owner(
+  storage_key: CryptoKey,
+  uid: string | null,
+  pin_id: string,
+  identities: string[],
+): Promise<string | null> {
+  const evidence = await read_owner_key_evidence(
+    storage_key,
+    uid,
+    pin_id,
+  ).catch(() => ({}) as StoredEvidence);
+  const [newest] = identities
+    .flatMap((identity) => evidence[identity] ?? [])
+    .sort((left, right) => right.seen_at - left.seen_at);
+
+  return newest?.owner ?? null;
+}
+
+export function owner_key_proof(
+  named_owner: string | null,
+  owner_fingerprint: string,
+): "matched" | "conflict" | "unproven" {
+  if (!named_owner) return "unproven";
+
+  return named_owner === owner_fingerprint.toLowerCase()
+    ? "matched"
+    : "conflict";
+}
+
 export async function prove_owner_key(
   storage_key: CryptoKey,
   uid: string | null,
@@ -87,17 +116,8 @@ export async function prove_owner_key(
   identities: string[],
   owner_fingerprint: string,
 ): Promise<"matched" | "conflict" | "unproven"> {
-  const evidence = await read_owner_key_evidence(
-    storage_key,
-    uid,
-    pin_id,
-  ).catch(() => ({}) as StoredEvidence);
-  const owner = owner_fingerprint.toLowerCase();
-  const [newest] = identities
-    .flatMap((identity) => evidence[identity] ?? [])
-    .sort((left, right) => right.seen_at - left.seen_at);
-
-  if (!newest) return "unproven";
-
-  return newest.owner === owner ? "matched" : "conflict";
+  return owner_key_proof(
+    await newest_named_owner(storage_key, uid, pin_id, identities),
+    owner_fingerprint,
+  );
 }
