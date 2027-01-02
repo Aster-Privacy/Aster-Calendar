@@ -36,6 +36,7 @@ const h = vi.hoisted(() => ({
   uploaded: [] as EncryptedVault[],
   upload_works: true,
   on_upload: null as (() => void) | null,
+  on_report: null as (() => void) | null,
   account: "user-A",
   reports: 0,
   history: [] as Array<{ encrypted_vault: string; vault_nonce: string }>,
@@ -121,6 +122,7 @@ vi.mock("../api/client", () => ({
     post: async (url: string) => {
       if (!url.endsWith("/envelope-capability")) return { data: {} };
       h.reports += 1;
+      h.on_report?.();
 
       return { data: { success: true, identity_verified: false } };
     },
@@ -727,6 +729,9 @@ describe("a repair after a report the server could not verify", () => {
     reset_server();
     h.reports = 0;
     h.upload_works = true;
+    h.account = "user-A";
+    h.on_upload = null;
+    h.on_report = null;
   });
 
   it("repeats the repair after a wait when the upload failed", async () => {
@@ -754,14 +759,36 @@ describe("a repair after a report the server could not verify", () => {
     h.reports = 0;
     localStorage.removeItem("astermail_envelope_capability_reported_user-A");
     h.on_upload = () => {
-      h.account = "user-B";
+      if (h.reports === 1) h.account = "user-B";
     };
     await sign_in(0);
     h.on_upload = null;
-    h.account = "user-A";
+    expect(h.account).toBe("user-B");
     expect(h.reports).toBe(1);
 
+    h.account = "user-A";
     await sign_in(11 * 60_000);
     expect(h.reports).toBe(2);
+  });
+
+  it("uploads nothing when the account changes before the repair", async () => {
+    await seed_signed_in_vault(await complete_vault());
+    await sign_in(0);
+
+    h.reports = 0;
+    localStorage.removeItem("astermail_envelope_capability_reported_user-A");
+    h.on_report = () => {
+      h.account = "user-B";
+      h.uploaded = [];
+    };
+    await sign_in(0);
+    h.on_report = null;
+    expect(h.reports).toBe(1);
+    expect(h.uploaded).toHaveLength(0);
+
+    h.account = "user-A";
+    await sign_in(11 * 60_000);
+    expect(h.reports).toBe(2);
+    expect(h.uploaded.length).toBeGreaterThan(0);
   });
 });
