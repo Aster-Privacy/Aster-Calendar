@@ -167,7 +167,7 @@ describe("recover_ratchet_keys_from_history", () => {
 
   it.each([
     { held: 87, added: 0 },
-    { held: 84, added: 2 },
+    { held: 84, added: 3 },
   ])(
     "keeps $held held sets in place and adds $added of 5 archived ones",
     async ({ held, added }) => {
@@ -191,7 +191,10 @@ describe("recover_ratchet_keys_from_history", () => {
         (set) => set.ratchet_identity_public,
       );
 
-      expect(kept).toEqual([...names, ...["lost-0", "lost-1"].slice(0, added)]);
+      expect(kept).toEqual([
+        ...names,
+        ...["lost-0", "lost-1", "lost-2"].slice(0, added),
+      ]);
       expect(update_vault).toHaveBeenCalledTimes(added > 0 ? 1 : 0);
     },
   );
