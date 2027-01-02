@@ -139,6 +139,7 @@ vi.mock("@/services/calendar/invite_store", () => ({
 }));
 
 vi.mock("@/services/calendar/own_addresses", () => ({
+  find_own_recipients: async () => new Set<string>(),
   is_own_address: (address: string, self: string) =>
     address.trim().toLowerCase() === self.trim().toLowerCase(),
 }));

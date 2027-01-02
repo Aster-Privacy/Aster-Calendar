@@ -188,6 +188,11 @@ import {
 } from "./send_private_bcc";
 import { execute_send } from "./send_queue_execute";
 import {
+  clear_own_addresses,
+  find_own_recipients,
+  set_own_addresses,
+} from "./calendar/own_addresses";
+import {
   find_first_contacts,
   take_waiting_file_key,
 } from "./send_queue_recipients";
@@ -330,6 +335,126 @@ describe.each([
       expect(sealed.encrypted_body).toContain("BEGIN PGP MESSAGE");
       expect(files).toHaveLength(file ? 1 : 0);
     }
+  });
+});
+
+describe("a guest that is one of your own addresses", () => {
+  const ALIAS = "work@aster.cx";
+  const CUSTOM = "me.too@own.example";
+  const own_key = () => (sender_vault as { identity_key: string }).identity_key;
+  const open = (sealed: string) =>
+    decrypt_message(sealed, own_key(), PASSPHRASE);
+
+  function seal_own(to: string[], from: string) {
+    return encrypt_with_private_bcc("body", { to }, from, true);
+  }
+
+  function seal_own_file(to: string[], from: string) {
+    return encrypt_attachments_with_private_bcc(
+      [
+        {
+          id: "1",
+          name: "invite.ics",
+          size: "3 B",
+          size_bytes: 3,
+          mime_type: "text/calendar",
+          data: new Uint8Array([1, 2, 3]).buffer,
+        },
+      ],
+      { to },
+      true,
+      false,
+      from,
+      new Set(to),
+    );
+  }
+
+  beforeEach(() => {
+    h.owner_key = other_account.publicKey;
+    h.bundle = {
+      kem_identity_key: guest_keys.identity_public,
+      signed_prekey: guest_keys.signed_prekey_public,
+      signed_prekey_signature: btoa("unsigned"),
+      one_time_prekey: null,
+      pq_prekey: null,
+      pq_kem_public_key: guest_keys.pq_identity_public,
+    };
+    set_own_addresses([SENDER, ALIAS, CUSTOM]);
+
+    return () => clear_own_addresses();
+  });
+
+  it.each([
+    ["your main address", SENDER, SENDER],
+    ["a tagged form", "Sen.der+team@astermail.org", SENDER],
+    ["an alias", ALIAS, SENDER],
+    ["your main address from an alias", SENDER, ALIAS],
+  ])("uses the key on this device for %s", async (_name, to, from) => {
+    const sealed = await seal_own([to], from);
+
+    expect(await open(sealed.encrypted_body)).toBe("body");
+
+    const [file] = await seal_own_file([to], from);
+    const copy = atob(file.recipient_encrypted_meta!);
+
+    expect(JSON.parse(await open(copy)).filename).toBe("invite.ics");
+    await expect(
+      decrypt_message(copy, other_account.privateKey, PASSPHRASE),
+    ).rejects.toThrow();
+  });
+
+  it("sends nothing when that key can't be loaded", async () => {
+    h.vault = null;
+    await expect(seal_own([ALIAS], SENDER)).rejects.toThrow();
+    await expect(seal_own_file([ALIAS], SENDER)).rejects.toThrow();
+  });
+
+  it("keeps a separate copy beside another guest", async () => {
+    h.bundle = null;
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+
+    const sealed = await seal_own([GUEST, ALIAS], SENDER);
+
+    expect(Object.keys(sealed.recipient_bodies ?? {})).toEqual([ALIAS]);
+    expect(await open(sealed.recipient_bodies![ALIAS])).toBe("body");
+    expect(
+      await decrypt_message(
+        sealed.encrypted_body,
+        other_account.privateKey,
+        PASSPHRASE,
+      ),
+    ).toBe("body");
+  });
+
+  it("gives a copy only to listed people when everyone is hidden", async () => {
+    h.bundle = null;
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+
+    const sealed = await encrypt_with_private_bcc(
+      "body",
+      { to: [], bcc: [GUEST] },
+      SENDER,
+      true,
+    );
+
+    expect(await open(sealed.encrypted_body)).toBe("body");
+    expect(Object.keys(sealed.recipient_bodies ?? {})).toEqual([GUEST]);
+  });
+
+  it("doesn't count a look-alike as yours", async () => {
+    expect([
+      ...(await find_own_recipients(
+        [
+          "sender@aster.cx",
+          "works@aster.cx",
+          "metoo@own.example",
+          "me.too+a@own.example",
+        ],
+        SENDER,
+      )),
+    ]).toEqual(["me.too+a@own.example"]);
   });
 });
 

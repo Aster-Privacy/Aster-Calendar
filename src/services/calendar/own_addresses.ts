@@ -20,6 +20,11 @@
 //
 import { useSyncExternalStore } from "react";
 
+import { create_error } from "@/services/send_queue_types";
+import { is_ghost_email } from "@/stores/ghost_alias_store";
+import { get_active_translations } from "@/lib/i18n/translations";
+import { identity_addresses_for } from "@/utils/address_dots";
+
 let own_addresses = new Set<string>();
 let catch_all_domains = new Set<string>();
 let version = 0;
@@ -86,6 +91,49 @@ export function is_catch_all_own_address(
   const domain = domain_of(normalize(email));
 
   return domain.length > 0 && catch_all_domains.has(domain);
+}
+
+function own_form(address: string | null | undefined): string {
+  const key = normalize(address);
+  const at = key.lastIndexOf("@");
+
+  if (at <= 0) return "";
+
+  const untagged = `${key.slice(0, at).split("+")[0]}${key.slice(at)}`;
+
+  return identity_addresses_for(untagged).at(-1) ?? "";
+}
+
+export async function find_own_recipients(
+  recipients: string[],
+  sender_email: string | null | undefined,
+): Promise<Set<string>> {
+  const { get_current_account } = await import("@/services/account_manager");
+  const account = await get_current_account().catch(() => null);
+  const primary_form = own_form(account?.user?.email);
+
+  if (!primary_form) {
+    throw create_error(
+      "encryption_failed",
+      get_active_translations().errors.failed_encrypt_envelope,
+    );
+  }
+
+  const known = new Set(
+    [primary_form, own_form(sender_email), ...[...own_addresses].map(own_form)]
+      .filter((form) => form.length > 0),
+  );
+
+  return new Set(
+    recipients
+      .map(normalize)
+      .filter(
+        (address) =>
+          known.has(own_form(address)) ||
+          is_ghost_email(address) ||
+          is_catch_all_own_address(address),
+      ),
+  );
 }
 
 export function own_address_among(

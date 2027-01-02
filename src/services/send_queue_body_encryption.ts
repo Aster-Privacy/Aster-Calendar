@@ -69,6 +69,7 @@ import {
   type IdentityPinPresence,
   type SenderHistory,
 } from "./send_queue_recipients";
+import { find_own_recipients } from "./calendar/own_addresses";
 import { flag_recipient_untrusted } from "./crypto/ratchet_identity_pin";
 import { is_internal_recipient } from "./recipient_classification";
 import {
@@ -327,11 +328,19 @@ export async function encrypt_for_recipients(
   sender_email?: string,
   allow_non_post_quantum = false,
 ): Promise<EncryptionResult> {
-  const internal_recipients = recipients.filter(is_internal_recipient);
+  const listed_internal = recipients.filter(is_internal_recipient);
 
-  if (internal_recipients.length === 0) {
+  if (listed_internal.length === 0) {
     return { encrypted_body: body, is_encrypted: false };
   }
+
+  const own_recipients = await find_own_recipients(
+    listed_internal,
+    sender_email,
+  );
+  const is_own = (recipient: string) =>
+    own_recipients.has(recipient.trim().toLowerCase());
+  const internal_recipients = listed_internal.filter((r) => !is_own(r));
 
   const has_external_recipients = recipients.some(
     (r) => !is_internal_recipient(r),
@@ -345,6 +354,27 @@ export async function encrypt_for_recipients(
           internal_encrypted_body: ciphertext,
         }
       : { encrypted_body: ciphertext, is_encrypted: true };
+
+  const own_bodies: Record<string, string> = {};
+
+  for (const recipient of listed_internal.filter(is_own)) {
+    own_bodies[recipient] = await seal_body_for_self(body, sender_email);
+  }
+
+  const with_own_bodies = (
+    result: EncryptionResult,
+    recipient_bodies: Record<string, string> = {},
+  ) => {
+    const bodies = { ...recipient_bodies, ...own_bodies };
+
+    return Object.keys(bodies).length > 0
+      ? { ...result, recipient_bodies: bodies }
+      : result;
+  };
+
+  if (internal_recipients.length === 0) {
+    return as_result(Object.values(own_bodies)[0]);
+  }
 
   let vault = get_vault_from_memory();
 
@@ -465,7 +495,6 @@ export async function encrypt_for_recipients(
       sender_identity.identity_public === vault.ratchet_identity_public
         ? undefined
         : sender_identity.identity_public;
-    const own_address = ratchet_sender.toLowerCase();
     const own_bundle = own_local_bundle(
       vault,
       ratchet_sender,
@@ -482,7 +511,6 @@ export async function encrypt_for_recipients(
 
       let result: Awaited<ReturnType<typeof encrypt_for_ratchet_recipient>>;
 
-      const own_recipient = recipient.toLowerCase() === own_address;
       const encrypt_once = () =>
         encrypt_for_ratchet_recipient(
           ratchet_sender,
@@ -491,8 +519,6 @@ export async function encrypt_for_recipients(
           body,
           vault,
           sender_identity,
-          own_recipient ? own_address_identity : undefined,
-          own_recipient ? own_bundle : undefined,
         );
 
       try {
@@ -584,9 +610,7 @@ export async function encrypt_for_recipients(
         >,
       );
 
-      return pgp_only.length > 0
-        ? { ...as_result(envelope), recipient_bodies }
-        : as_result(envelope);
+      return with_own_bodies(as_result(envelope), recipient_bodies);
     }
   }
 
@@ -594,12 +618,12 @@ export async function encrypt_for_recipients(
     throw post_quantum_error(internal_recipients);
   }
 
-  return as_result(await seal_with_pgp(internal_recipients));
+  return with_own_bodies(as_result(await seal_with_pgp(internal_recipients)));
 }
 
 export async function seal_body_for_self(
   body: string,
-  sender_email: string,
+  sender_email: string | undefined,
 ): Promise<string> {
   const failure = () =>
     create_error(
