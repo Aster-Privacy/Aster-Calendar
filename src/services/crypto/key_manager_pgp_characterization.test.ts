@@ -185,7 +185,7 @@ describe("verify_prekey_signature", () => {
     ).toBe(false);
   }, 30000);
 
-  it("rejects the message-format signature that generate_signed_prekey emits", async () => {
+  it("rejects a signature without cleartext framing", async () => {
     expect(
       await verify_prekey_signature(
         fx.prekey_public,
