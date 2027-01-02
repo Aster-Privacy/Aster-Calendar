@@ -290,7 +290,7 @@ function retain_replaced_pq_identity(
   vault: EncryptedVault,
   next_vault: EncryptedVault,
 ): EncryptedVault["ratchet_previous_keys"] {
-  if (!vault.ratchet_pq_identity_key || !vault.ratchet_pq_identity_public) {
+  if (!vault.ratchet_pq_identity_key) {
     return vault.ratchet_previous_keys;
   }
 

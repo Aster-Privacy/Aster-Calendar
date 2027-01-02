@@ -26,6 +26,8 @@ import { base64url_decode } from "./address_sender_identity";
 
 export const LANE_KEY_LABEL = "aster.ratchet.lane-key.v2";
 export const LANE_KEY_STORAGE_LABEL = "aster.ratchet.lane-key.storage.v2";
+export const LANE_KEY_STORAGE_SEALED_LABEL =
+  "aster.ratchet.lane-key.storage.v3";
 
 const P256_POINT_LEN = 65;
 const P256_SCALAR_LEN = 32;
@@ -34,6 +36,11 @@ const ML_KEM_SECRET_LEN = 2400;
 const ML_KEM_PKE_SECRET_LEN = 1152;
 const SIGNATURE_LEN = 64;
 const NONCE_LEN = 12;
+const GCM_TAG_LEN = 16;
+const SEAL_KEY_LEN = 32;
+const SEALED_V3_VERSION = 3;
+const SEALED_V3_LEN =
+  1 + NONCE_LEN + P256_SCALAR_LEN + ML_KEM_SECRET_LEN + GCM_TAG_LEN;
 
 export interface LaneKeyPublic {
   lane_key_id: number;
@@ -130,11 +137,16 @@ function identity_scalar(identity_jwk: string): Uint8Array {
 async function storage_key(
   identity_jwk: string,
   message: Uint8Array,
+  seal_key: Uint8Array | null = null,
 ): Promise<CryptoKey> {
   const scalar = identity_scalar(identity_jwk);
+  const material = seal_key ? concat([scalar, seal_key]) : scalar;
+  const label = seal_key
+    ? LANE_KEY_STORAGE_SEALED_LABEL
+    : LANE_KEY_STORAGE_LABEL;
 
   try {
-    const base = await crypto.subtle.importKey("raw", scalar, "HKDF", false, [
+    const base = await crypto.subtle.importKey("raw", material, "HKDF", false, [
       "deriveKey",
     ]);
 
@@ -142,16 +154,27 @@ async function storage_key(
       {
         name: "HKDF",
         hash: "SHA-256",
-        salt: sha256(new TextEncoder().encode(LANE_KEY_STORAGE_LABEL)),
+        salt: sha256(new TextEncoder().encode(label)),
         info: sha256(message),
       },
       base,
       { name: "AES-GCM", length: 256 },
       false,
-      ["decrypt"],
+      ["encrypt", "decrypt"],
     );
   } finally {
+    material.fill(0);
     scalar.fill(0);
+  }
+}
+
+export function is_seal_key_sealed_private(sealed_private: string): boolean {
+  try {
+    const sealed = base64_to_array(sealed_private);
+
+    return sealed.length === SEALED_V3_LEN && sealed[0] === SEALED_V3_VERSION;
+  } catch {
+    return false;
   }
 }
 
@@ -159,16 +182,29 @@ async function decrypt_sealed_private(
   identity_jwk: string,
   message: Uint8Array,
   sealed: Uint8Array,
+  seal_key: Uint8Array | null,
 ): Promise<Uint8Array> {
+  const keyed =
+    sealed.length === SEALED_V3_LEN && sealed[0] === SEALED_V3_VERSION;
+
+  if (keyed && seal_key?.length !== SEAL_KEY_LEN) {
+    throw new Error("lane key seal key missing");
+  }
+
+  const body = keyed ? sealed.slice(1) : sealed;
+  const digest = sha256(message);
+
   return new Uint8Array(
     await crypto.subtle.decrypt(
       {
         name: "AES-GCM",
-        iv: sealed.slice(0, NONCE_LEN),
-        additionalData: sha256(message),
+        iv: body.slice(0, NONCE_LEN),
+        additionalData: keyed
+          ? concat([new Uint8Array([SEALED_V3_VERSION]), digest])
+          : digest,
       },
-      await storage_key(identity_jwk, message),
-      sealed.slice(NONCE_LEN),
+      await storage_key(identity_jwk, message, keyed ? seal_key : null),
+      body.slice(NONCE_LEN),
     ),
   );
 }
@@ -177,6 +213,7 @@ export async function open_lane_key_private(
   identity_jwk: string,
   record: string,
   sealed_private: string,
+  seal_key: Uint8Array | null = null,
 ): Promise<LaneKeySecret | null> {
   const parsed = parse_lane_key_record(record);
 
@@ -187,6 +224,7 @@ export async function open_lane_key_private(
       identity_jwk,
       parsed.message,
       base64_to_array(sealed_private),
+      seal_key,
     );
 
     if (opened.length !== P256_SCALAR_LEN + ML_KEM_SECRET_LEN) return null;

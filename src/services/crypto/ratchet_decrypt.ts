@@ -785,6 +785,7 @@ interface RecoveryLaneCandidate {
   identity_public: string;
   pq_identity_secret: string;
   pq_identity_public: string;
+  address_form: string | null;
 }
 
 function recovery_lane_key_candidates(
@@ -794,6 +795,7 @@ function recovery_lane_key_candidates(
   const candidates: RecoveryLaneCandidate[] = [];
 
   const push = (source: {
+    address_form?: string;
     ratchet_identity_key?: string;
     ratchet_identity_public?: string;
     ratchet_pq_identity_key?: string;
@@ -810,6 +812,7 @@ function recovery_lane_key_candidates(
             source.ratchet_pq_identity_seed,
           ) ?? "",
         pq_identity_public: source.ratchet_pq_identity_public ?? "",
+        address_form: source.address_form ?? null,
       });
     }
   };
@@ -926,6 +929,7 @@ async function open_recovery_lane_message_key(
         identity_jwk: candidate.identity_jwk,
         identity_public: candidate.identity_public,
         pq_identity_secret: candidate.pq_identity_secret,
+        address_form: candidate.address_form,
       },
       candidate.pq_identity_public,
       transcript,

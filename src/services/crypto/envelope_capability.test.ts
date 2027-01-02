@@ -84,6 +84,7 @@ function make_deps(overrides: Partial<EnvelopeCapabilityDeps> = {}) {
       } satisfies EnvelopeCapabilityResult;
     },
     platform: () => "web",
+    recovery_lane_version: async () => 3,
     identity_fingerprint: async () => fingerprint,
     pq_identity_fingerprint: async () => pq_fingerprint,
     ...overrides,
@@ -375,7 +376,7 @@ describe("report_envelope_capability_if_due", () => {
     expect(helper.posts).toHaveLength(1);
     expect(
       helper.store.get(`astermail_envelope_capability_reported_${user_id}`),
-    ).toBe("1000|fixed-fingerprint|fixed-pq-fingerprint|1|1|1");
+    ).toBe("1000|fixed-fingerprint|fixed-pq-fingerprint|1|1|1|3");
 
     await report_envelope_capability_if_due(user_id, false, helper.deps);
 

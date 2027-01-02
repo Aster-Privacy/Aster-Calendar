@@ -30,6 +30,10 @@ import {
   derive_pq_identity_from_seed,
   resolve_pq_identity_secret,
 } from "./ratchet_keys";
+import {
+  KEYED_LANE_CAPABILITY_VERSION,
+  readable_lane_version,
+} from "./ratchet_lane_key_store";
 
 export const ENVELOPE_CAPABILITY_MAX_MARKER = 4;
 export const ENVELOPE_CAPABILITY_X3DH_MAX_VERSION = 3;
@@ -65,10 +69,12 @@ export interface EnvelopeCapabilityDeps {
     x3dh_max_version: number,
     address_identity_version: number,
     bound_envelope_version: number,
+    recovery_lane_version: number,
   ) => Promise<EnvelopeCapabilityResult | null>;
   platform: () => string;
   identity_fingerprint: () => Promise<string | null>;
   pq_identity_fingerprint: () => Promise<string | null>;
+  recovery_lane_version: () => Promise<number>;
   one_time_prekeys_readable?: () => Promise<boolean>;
 }
 
@@ -117,6 +123,7 @@ async function post_capability(
   x3dh_max_version: number,
   address_identity_version: number,
   bound_envelope_version: number,
+  recovery_lane_version: number,
 ): Promise<EnvelopeCapabilityResult | null> {
   const response = await api_client.post<EnvelopeCapabilityResult>(
     "/crypto/v1/ratchet/envelope-capability",
@@ -132,6 +139,7 @@ async function post_capability(
       ratchet_sync_version: RATCHET_SYNC_VERSION_BOUND,
       recovery_backup_version: RECOVERY_BACKUP_VERSION_BOUND,
       stored_field_version: ENVELOPE_CAPABILITY_STORED_FIELD_VERSION,
+      recovery_lane_version,
     },
   );
 
@@ -219,6 +227,7 @@ const default_deps: EnvelopeCapabilityDeps = {
   platform: current_platform,
   identity_fingerprint: current_identity_fingerprint,
   pq_identity_fingerprint: current_pq_identity_fingerprint,
+  recovery_lane_version: readable_lane_version,
   one_time_prekeys_readable: current_one_time_prekeys_readable,
 };
 
@@ -247,6 +256,10 @@ export async function report_envelope_capability_if_due(
   );
   const bound_marker = String(ENVELOPE_CAPABILITY_BOUND_VERSION);
   const stored_field_marker = String(ENVELOPE_CAPABILITY_STORED_FIELD_VERSION);
+  const recovery_lane_version = await deps
+    .recovery_lane_version()
+    .catch(() => KEYED_LANE_CAPABILITY_VERSION);
+  const lane_marker = String(recovery_lane_version);
   const [
     last_at,
     last_fingerprint = "",
@@ -254,6 +267,7 @@ export async function report_envelope_capability_if_due(
     last_address_identity = "",
     last_bound = "",
     last_stored_field = "",
+    last_lane = "",
   ] = (deps.read(LAST_REPORTED_PREFIX + user_id) ?? "").split("|");
   const last = Number(last_at);
   const elapsed = now - last;
@@ -265,6 +279,7 @@ export async function report_envelope_capability_if_due(
     address_identity_marker === last_address_identity &&
     bound_marker === last_bound &&
     stored_field_marker === last_stored_field &&
+    lane_marker === last_lane &&
     Number.isFinite(last) &&
     last > 0 &&
     elapsed >= 0 &&
@@ -294,13 +309,14 @@ export async function report_envelope_capability_if_due(
       reported_x3dh_version,
       ENVELOPE_CAPABILITY_ADDRESS_IDENTITY_VERSION,
       ENVELOPE_CAPABILITY_BOUND_VERSION,
+      recovery_lane_version,
     )
     .catch(() => null);
 
   if (result?.success) {
     write(
       LAST_REPORTED_PREFIX + user_id,
-      `${now}|${fingerprint}|${pq_fingerprint}|${address_identity_marker}|${bound_marker}|${stored_field_marker}`,
+      `${now}|${fingerprint}|${pq_fingerprint}|${address_identity_marker}|${bound_marker}|${stored_field_marker}|${lane_marker}`,
     );
   }
 
