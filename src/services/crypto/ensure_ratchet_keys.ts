@@ -46,6 +46,7 @@ import {
   carry_displaced_ratchet_keys,
   current_ratchet_key_set,
   merge_ratchet_key_history,
+  retain_replaced_pq_secret,
   retain_replaced_ratchet_keys,
   vault_holds_ratchet_keys,
 } from "./ratchet_key_continuity";
@@ -290,7 +291,7 @@ function retain_replaced_pq_identity(
   vault: EncryptedVault,
   next_vault: EncryptedVault,
 ): EncryptedVault["ratchet_previous_keys"] {
-  if (!vault.ratchet_pq_identity_key || !vault.ratchet_pq_identity_public) {
+  if (!vault.ratchet_pq_identity_key) {
     return vault.ratchet_previous_keys;
   }
 
@@ -922,6 +923,20 @@ async function run_locked_with_vault(
       clear_states = true;
     }
 
+    const replaced_identity =
+      (await usable_private_key(vault.ratchet_identity_key)) ??
+      (kept_identity?.public_b64 === vault.ratchet_identity_public
+        ? kept_identity
+        : null);
+
+    next_vault.ratchet_previous_keys = retain_replaced_pq_secret(
+      {
+        ...vault,
+        ratchet_identity_key: replaced_identity?.jwk,
+        ratchet_identity_public: replaced_identity?.public_b64,
+      },
+      next_vault,
+    );
     next_vault.ratchet_regen_v4_done = true;
 
     const { encrypted_vault, vault_nonce } = await encrypt_vault(

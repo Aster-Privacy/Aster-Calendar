@@ -66,6 +66,7 @@ function make_deps(
       } satisfies EnvelopeCapabilityResult;
     },
     platform: () => "web",
+    recovery_lane_version: async () => 3,
     identity_fingerprint: async () => "fixed-fingerprint",
     pq_identity_fingerprint: async () => "fixed-pq-fingerprint",
   };

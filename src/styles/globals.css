@@ -4696,37 +4696,6 @@ html:not(.dark) .sender_logo_light {
     opacity 150ms ease,
     transform 120ms ease-out;
 }
-.compact-mode .p-5 {
-  padding: 0.75rem;
-}
-.compact-mode .p-4 {
-  padding: 0.5rem;
-}
-.compact-mode .p-3 {
-  padding: 0.375rem;
-}
-.compact-mode .px-6 {
-  padding-left: 1rem;
-  padding-right: 1rem;
-}
-.compact-mode .px-4 {
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-}
-.compact-mode .py-6 {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-.compact-mode .py-4 {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-.compact-mode .gap-6 {
-  gap: 1rem;
-}
-.compact-mode .gap-5 {
-  gap: 0.75rem;
-}
 
 @media (hover: hover) {
   .contact_group_option:hover {
@@ -4761,7 +4730,10 @@ html:not(.dark) .sender_logo_light {
   line-height: 24px;
   color: var(--text-primary);
 }
-.compact-mode .gap-3 {
+
+.contact_view_chip {
+  display: inline-flex;
+  align-items: center;
   gap: 0.375rem;
   height: 1.75rem;
   padding: 0 0.75rem;
@@ -4776,9 +4748,6 @@ html:not(.dark) .sender_logo_light {
   font-size: 14px;
   color: var(--text-primary);
   text-decoration: none;
-}
-.compact-mode .space-y-6 > * + * {
-  margin-top: 1rem;
 }
 
 .contact_view_row {
@@ -4795,24 +4764,6 @@ html:not(.dark) .sender_logo_light {
   justify-content: center;
   margin-top: 2px;
   color: var(--text-secondary);
-}
-.compact-mode .space-y-3 > * + * {
-  margin-top: 0.375rem;
-}
-.compact-mode .mb-6 {
-  margin-bottom: 1rem;
-}
-.compact-mode .mb-4 {
-  margin-bottom: 0.5rem;
-}
-.compact-mode .mb-3 {
-  margin-bottom: 0.375rem;
-}
-.compact-mode .mt-6 {
-  margin-top: 1rem;
-}
-.compact-mode .mt-4 {
-  margin-top: 0.5rem;
 }
 html {
   -webkit-text-size-adjust: 100%;

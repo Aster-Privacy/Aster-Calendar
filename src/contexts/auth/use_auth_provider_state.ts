@@ -51,6 +51,7 @@ import {
   hold_server_sign_out,
 } from "./server_sign_out";
 import { use_auth_account_state } from "./use_auth_account_state";
+import { use_capability_report } from "./use_capability_report";
 import { pause_sibling_auto_sign_in } from "./sibling_session_handoff";
 
 import { user_facing_error } from "@/utils/user_facing_error";
@@ -1000,6 +1001,8 @@ export function use_auth_provider_state() {
   useEffect(() => {
     if (state.has_keys) preload_openpgp();
   }, [state.has_keys]);
+
+  use_capability_report(state.has_keys, signed_in_account_id);
 
   useEffect(() => {
     if (!state.is_authenticated) return;
