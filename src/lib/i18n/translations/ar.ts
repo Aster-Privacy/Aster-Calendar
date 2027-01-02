@@ -12760,7 +12760,8 @@ export const ar = {
     sign_in_error_title: "لم يكتمل تسجيل الدخول",
     sign_in_expired: "سجّل الدخول مرة أخرى لإرسال طلب جديد إلى أجهزتك.",
     sign_in_expired_title: "انتهت صلاحية الطلب",
-    sign_in_match_number: "عندما يطلب جهازك الآخر، أدخل هذا الرقم للموافقة.",
+    sign_in_match_number:
+      "افتح Aster Mail على هاتفك أو على جهاز آخر معتمد، ثم أدخل هذا الرقم.",
     sign_in_number_label: "رقمك",
     sign_in_paused:
       "حدثت محاولات كثيرة جدًا، لذلك تم إيقاف هذا الطلب مؤقتًا. سيستمر بعد قليل.",
@@ -12774,7 +12775,6 @@ export const ar = {
     sign_in_starting: "جارٍ بدء الطلب…",
     sign_in_use_code: "استخدم رمز Guard بدلاً من ذلك",
     sign_in_use_rescue: "استخدم رمز الإنقاذ",
-    sign_in_waiting_chip: "في انتظار الموافقة",
     sign_in_waiting_description:
       "افتح Aster Mail على جهاز مسجّل الدخول بالفعل ووافق على هذا الطلب.",
     sign_in_waiting_title: "وافق على تسجيل الدخول هذا",
@@ -12839,8 +12839,6 @@ export const ar = {
       "لا يمكن لأي من أجهزتك الموافقة على تسجيل الدخول هذا، لذا أدخل رمز الإنقاذ للعودة إلى حسابك.",
     sign_in_rescue_paused:
       "محاولات كثيرة جدًا. انتظر 15 دقيقة ثم أدخل رمز الإنقاذ مرة أخرى.",
-    sign_in_where_to_approve:
-      "يظهر الطلب في Aster Mail على أجهزتك المعتمدة، مثل هاتفك. افتح Aster Mail هناك لاعتماده. إذا كنت تستخدم هذا الهاتف الآن، فانتقل إلى Aster Mail لاعتماده، ثم عد إلى هنا.",
   },
   plan_pricing: {
     title: "خطة واحدة لجميع خدمات Aster",

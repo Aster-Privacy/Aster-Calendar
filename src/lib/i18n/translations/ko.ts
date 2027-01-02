@@ -12563,7 +12563,8 @@ export const ko = {
     sign_in_error_title: "로그인을 완료하지 못함",
     sign_in_expired: "다시 로그인하면 기기로 새 요청이 전송됩니다.",
     sign_in_expired_title: "요청이 만료됨",
-    sign_in_match_number: "다른 기기에서 요청하면 이 번호를 입력해 승인하세요.",
+    sign_in_match_number:
+      "휴대전화나 승인된 다른 기기에서 Aster Mail을 연 다음 이 번호를 입력하세요.",
     sign_in_number_label: "내 번호",
     sign_in_paused:
       "시도 횟수가 너무 많아 이 요청이 일시 중지되었습니다. 잠시 후 계속됩니다.",
@@ -12578,7 +12579,6 @@ export const ko = {
     sign_in_starting: "요청을 시작하는 중…",
     sign_in_use_code: "대신 Guard 코드 사용",
     sign_in_use_rescue: "복구 코드 사용",
-    sign_in_waiting_chip: "승인 대기 중",
     sign_in_waiting_description:
       "이미 로그인된 기기에서 Aster Mail을 열고 이 요청을 승인하세요.",
     sign_in_waiting_title: "이 로그인 승인",
@@ -12644,8 +12644,6 @@ export const ko = {
       "이 로그인을 승인할 수 있는 기기가 없으므로 복구 코드를 입력해 다시 로그인하세요.",
     sign_in_rescue_paused:
       "시도 횟수가 너무 많습니다. 15분 후에 복구 코드를 다시 입력하세요.",
-    sign_in_where_to_approve:
-      "요청은 휴대폰과 같은 승인된 기기의 Aster Mail에 표시됩니다. 그 기기에서 Aster Mail을 열어 승인하세요. 지금 그 휴대폰을 사용 중이라면 Aster Mail로 전환해 승인한 후 여기로 돌아오세요.",
   },
   plan_pricing: {
     title: "모든 Aster 서비스를 하나의 요금제로",

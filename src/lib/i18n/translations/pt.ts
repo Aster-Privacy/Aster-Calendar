@@ -13221,7 +13221,7 @@ export const pt = {
       "Inicie sessão novamente para enviar um novo pedido aos seus dispositivos.",
     sign_in_expired_title: "O pedido expirou",
     sign_in_match_number:
-      "Quando o outro dispositivo pedir, introduza este número para aprovar.",
+      "Abra o Aster Mail no seu telemóvel ou noutro dispositivo aprovado e introduza este número.",
     sign_in_number_label: "O seu número",
     sign_in_paused:
       "Houve demasiadas tentativas, por isso o pedido está em pausa. Continua dentro de momentos.",
@@ -13236,7 +13236,6 @@ export const pt = {
     sign_in_starting: "A iniciar o pedido…",
     sign_in_use_code: "Usar um código do Guard",
     sign_in_use_rescue: "Usar o código de resgate",
-    sign_in_waiting_chip: "A aguardar aprovação",
     sign_in_waiting_description:
       "Abra o Aster Mail num dispositivo com sessão já iniciada e aprove este pedido.",
     sign_in_waiting_title: "Aprove este início de sessão",
@@ -13303,8 +13302,6 @@ export const pt = {
       "Nenhum dos seus dispositivos pode aprovar este início de sessão, por isso introduza o seu código de resgate para voltar a entrar.",
     sign_in_rescue_paused:
       "Demasiadas tentativas. Aguarde 15 minutos e introduza novamente o seu código de resgate.",
-    sign_in_where_to_approve:
-      "O pedido aparece no Aster Mail nos seus dispositivos aprovados, como o seu telemóvel. Abra lá o Aster Mail para o aprovar. Se estiver a usar esse telemóvel agora, mude para o Aster Mail para o aprovar e depois volte aqui.",
   },
   plan_pricing: {
     title: "Um plano para todo o Aster.",

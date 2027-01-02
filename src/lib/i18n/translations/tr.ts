@@ -12952,7 +12952,7 @@ export const tr = {
       "Cihazlarınıza yeni bir istek göndermek için tekrar oturum açın.",
     sign_in_expired_title: "İsteğin süresi doldu",
     sign_in_match_number:
-      "Diğer cihazınız sorduğunda, onaylamak için bu numarayı girin.",
+      "Telefonunuzda veya onaylı başka bir cihazda Aster Mail'i açın, ardından bu numarayı girin.",
     sign_in_number_label: "Numaranız",
     sign_in_paused:
       "Çok fazla deneme yapıldığı için bu istek duraklatıldı. Birazdan devam edecek.",
@@ -12967,7 +12967,6 @@ export const tr = {
     sign_in_starting: "İstek başlatılıyor…",
     sign_in_use_code: "Bunun yerine Guard kodu kullan",
     sign_in_use_rescue: "Kurtarma kodunuzu kullanın",
-    sign_in_waiting_chip: "Onay bekleniyor",
     sign_in_waiting_description:
       "Aster Mail'i zaten oturum açılmış bir cihazda açın ve bu isteği onaylayın.",
     sign_in_waiting_title: "Bu oturum açmayı onaylayın",
@@ -13034,8 +13033,6 @@ export const tr = {
       "Cihazlarınızın hiçbiri bu oturum açmayı onaylayamıyor. Yeniden erişmek için kurtarma kodunuzu girin.",
     sign_in_rescue_paused:
       "Çok fazla deneme yapıldı. 15 dakika bekleyin, ardından kurtarma kodunuzu yeniden girin.",
-    sign_in_where_to_approve:
-      "İstek, telefonunuz gibi onaylı cihazlarınızdaki Aster Mail'de görünür. Onaylamak için orada Aster Mail'i açın. Şu anda o telefonu kullanıyorsanız onaylamak için Aster Mail'e geçin, ardından buraya dönün.",
   },
   plan_pricing: {
     title: "Tüm Aster için tek plan.",

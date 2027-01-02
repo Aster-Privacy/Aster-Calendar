@@ -13159,7 +13159,7 @@ export const pt_br = {
       "Faça login novamente para enviar uma nova solicitação aos seus dispositivos.",
     sign_in_expired_title: "Solicitação expirada",
     sign_in_match_number:
-      "Quando o outro dispositivo pedir, digite este número para aprovar.",
+      "Abra o Aster Mail no seu celular ou em outro dispositivo aprovado e digite este número.",
     sign_in_number_label: "Seu número",
     sign_in_paused:
       "Houve tentativas demais, então a solicitação está pausada. Ela continua em instantes.",
@@ -13174,7 +13174,6 @@ export const pt_br = {
     sign_in_starting: "Iniciando a solicitação…",
     sign_in_use_code: "Usar um código do Guard",
     sign_in_use_rescue: "Usar seu código de resgate",
-    sign_in_waiting_chip: "Aguardando aprovação",
     sign_in_waiting_description:
       "Abra o Aster Mail em um dispositivo que já esteja conectado e aprove esta solicitação.",
     sign_in_waiting_title: "Aprove este login",
@@ -13241,8 +13240,6 @@ export const pt_br = {
       "Nenhum dos seus dispositivos pode aprovar este login, então digite seu código de resgate para voltar a entrar.",
     sign_in_rescue_paused:
       "Muitas tentativas. Aguarde 15 minutos e digite seu código de resgate novamente.",
-    sign_in_where_to_approve:
-      "A solicitação aparece no Aster Mail nos seus dispositivos aprovados, como seu celular. Abra o Aster Mail lá para aprová-la. Se você estiver usando esse celular agora, mude para o Aster Mail para aprová-la e depois volte aqui.",
   },
   plan_pricing: {
     title: "Um só plano para todos os serviços da Aster",
