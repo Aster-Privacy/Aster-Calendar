@@ -28,6 +28,8 @@ const h = vi.hoisted(() => ({
   lane_fails: false,
   lookup_fails: false,
   store: new Map<string, unknown>(),
+  sent: [] as Record<string, unknown>[],
+  broken: "",
 }));
 
 const PASSPHRASE = "test passphrase";
@@ -37,6 +39,26 @@ vi.mock("@/services/api/keys", async (import_original) => ({
   get_recipient_public_key: async () => ({
     data: { public_key: h.owner_key },
   }),
+}));
+
+vi.mock("@/services/api/send", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  send_simple_email: vi.fn(async (request: Record<string, unknown>) => {
+    h.sent.push(request);
+
+    return { data: { success: true } };
+  }),
+}));
+
+vi.mock("@/services/send_queue_envelope", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  create_sent_envelope: vi.fn(async () => ({
+    encrypted_envelope: "envelope",
+    envelope_nonce: "nonce",
+    folder_token: "folder",
+    encrypted_metadata: "metadata",
+    metadata_nonce: "nonce",
+  })),
 }));
 
 vi.mock("@/services/crypto/ratchet_recovery_lane", async (import_original) => {
@@ -83,9 +105,11 @@ vi.mock("@/services/crypto/encrypted_storage", async () => ({
   ...(
     await import("@/tests/fixtures/storage_name_support")
   ).storage_name_support(h.store),
-  encrypted_get: vi.fn(async (key: string) =>
-    h.store.has(key) ? JSON.parse(JSON.stringify(h.store.get(key))) : null,
-  ),
+  encrypted_get: vi.fn(async (key: string) => {
+    if (h.broken && key.startsWith(h.broken)) throw new Error("unreadable");
+
+    return h.store.has(key) ? JSON.parse(JSON.stringify(h.store.get(key))) : null;
+  }),
   encrypted_set: vi.fn(async (key: string, value: unknown) => {
     h.store.set(key, JSON.parse(JSON.stringify(value)));
   }),
@@ -126,6 +150,7 @@ import {
   check_and_pin_identity,
   check_owner_key_pin,
   is_owner_key_held,
+  is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
   lookup_owner_key_pin,
   note_owner_key_evidence,
@@ -147,11 +172,16 @@ import {
   clear_sender_identity_authentication_cache,
   read_identity_history,
 } from "./crypto/sender_identity_authentication";
-import { SENDER_HISTORY_PREFIX, scoped_set } from "./crypto/storage_key_names";
+import {
+  RATCHET_STATE_PREFIX,
+  SENDER_HISTORY_PREFIX,
+  scoped_set,
+} from "./crypto/storage_key_names";
 import {
   encrypt_attachments_with_private_bcc,
   encrypt_with_private_bcc,
 } from "./send_private_bcc";
+import { execute_send } from "./send_queue_execute";
 import { find_first_contacts } from "./send_queue_recipients";
 
 import { get_active_translations } from "@/lib/i18n/translations";
@@ -230,6 +260,8 @@ beforeEach(async () => {
   h.bundle = null;
   h.lane_fails = false;
   h.lookup_fails = false;
+  h.broken = "";
+  h.sent = [];
   h.owner_key = account_key;
   h.store.clear();
   clear_ratchet_lookup_misses();
@@ -750,7 +782,7 @@ describe("an account key first seen after mail from the guest", () => {
       clear_sender_identity_authentication_cache();
       await publish_entry();
       for (let turn = 0; turn < 3; turn += 1) {
-        const first_contacts = await find_first_contacts([GUEST]);
+        const first_contacts = await find_first_contacts([GUEST], SENDER);
 
         expect(first_contacts.has(GUEST)).toBe(turn === 0);
         expect((await send(false)).sealed.encrypted_body).toContain(
@@ -775,7 +807,7 @@ describe("an account key first seen after mail from the guest", () => {
     clear_sender_identity_authentication_cache();
     await publish(account);
 
-    const first_contacts = await find_first_contacts([GUEST]);
+    const first_contacts = await find_first_contacts([GUEST], SENDER);
 
     expect([...first_contacts]).toEqual([GUEST]);
     await check_and_pin_identity(
@@ -794,7 +826,7 @@ describe("an account key first seen after mail from the guest", () => {
       await read_copy(sealed.recipient_encrypted_meta!, account),
     ).toContain(key);
     expect(await is_owner_key_held(GUEST)).toBe(false);
-    expect(await find_first_contacts([GUEST])).toEqual(new Set());
+    expect(await find_first_contacts([GUEST], SENDER)).toEqual(new Set());
   });
 
   it("isn't asked about when the saved address key signed the next one", async () => {
@@ -811,5 +843,218 @@ describe("an account key first seen after mail from the guest", () => {
         true,
       ),
     ).not.toBe("drift");
+  });
+
+  it("gets the review when a saved guest's keys are missing for a reply", async () => {
+    await save_from_address_entry();
+    h.owner_key = other_account.publicKey;
+    await expect(send(false)).rejects.toThrow(refused);
+    expect(await is_recipient_flagged_untrusted(GUEST)).toBe(true);
+    set_contact_key_prompt_handler(async () => true);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    clear_ratchet_lookup_misses();
+    await expect(send(false)).resolves.toBeDefined();
+  });
+
+  it("gets no review for a saved guest while the lookup fails", async () => {
+    await save_from_address_entry();
+    h.lookup_fails = true;
+    await expect(send(false)).rejects.toThrow();
+    expect(await is_recipient_flagged_untrusted(GUEST)).toBe(false);
+  });
+
+  async function send_queued() {
+    await execute_send({
+      id: "1",
+      to: [GUEST],
+      subject: "Invitation",
+      body: "body",
+      sender_email: SENDER,
+      attachments: [file],
+      allow_non_post_quantum: true,
+    } as unknown as Parameters<typeof execute_send>[0]);
+
+    const request = h.sent.at(-1) as {
+      attachments: Awaited<ReturnType<typeof seal_file>>["sealed"][];
+    };
+
+    return request.attachments[0];
+  }
+
+  it("keeps a new address guest's own file copy in a queued send", async () => {
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+    await publish_entry();
+
+    const sealed = await send_queued();
+
+    expect(sealed).not.toHaveProperty("recipient_metas");
+    expect(
+      await read_copy(sealed.recipient_encrypted_meta!, account),
+    ).toContain("invite.ics");
+  });
+
+  describe.each([
+    ["with earlier mail", true],
+    ["without earlier mail", false],
+  ])("on a device that only has the session, %s", (_name, has_mail) => {
+    const empty_copy = {
+      data_version: 2,
+      filename: "",
+      content_type: "",
+      session_key: "",
+    };
+
+    async function lose_saved_keys(version: number): Promise<void> {
+      await reach(other_account, version);
+
+      for (const name of [...h.store.keys()]) {
+        if (name.includes("ratchet_state_")) continue;
+        if (has_mail && name.includes(SENDER_HISTORY_PREFIX)) continue;
+        h.store.delete(name);
+      }
+      clear_sender_identity_authentication_cache();
+      clear_ratchet_verification_status();
+      clear_ratchet_lookup_misses();
+      expect((await read_identity_history(GUEST))?.length).toBe(
+        has_mail ? 1 : 0,
+      );
+      expect(await lookup_owner_key_pin(GUEST)).toBeNull();
+    }
+
+    async function change_own_keys(): Promise<void> {
+      const own = (await generate_ratchet_keys())!;
+
+      h.vault = {
+        ...(sender_vault as object),
+        ratchet_identity_key: own.identity_jwk,
+        ratchet_identity_public: own.identity_public,
+        ratchet_signed_prekey: own.signed_prekey_jwk,
+        ratchet_signed_prekey_public: own.signed_prekey_public,
+        ratchet_pq_identity_key: own.pq_identity_secret,
+        ratchet_pq_identity_public: own.pq_identity_public,
+      };
+    }
+
+    async function send_in_order(order: string) {
+      if (order === "a file first") return send_queued();
+      if (order === "text, then a file") await send(false);
+      if (order === "text whose lookup fails, then a file") {
+        h.lookup_fails = true;
+        await send(false).catch(() => undefined);
+        h.lookup_fails = false;
+        clear_ratchet_lookup_misses();
+      }
+
+      const first_contacts = await find_first_contacts([GUEST], SENDER);
+
+      return (await seal_file(first_contacts)).sealed;
+    }
+
+    const orders = [
+      "a file first",
+      "a file on its own",
+      "text, then a file",
+      "text whose lookup fails, then a file",
+    ];
+
+    it.each(orders)("goes unasked at 3: %s", async (order) => {
+      await lose_saved_keys(3);
+
+      for (const next of [order, "text, then a file"]) {
+        const sealed = await send_in_order(next);
+
+        expect(Object.keys(sealed.recipient_metas ?? {})).toEqual([GUEST]);
+        expect(
+          JSON.parse(
+            await read_copy(sealed.recipient_metas![GUEST], other_account),
+          ),
+        ).toEqual(empty_copy);
+      }
+      expect(await is_recipient_flagged_untrusted(GUEST)).toBe(false);
+    });
+
+    it("sends no file copy while the saved session can't be read", async () => {
+      await lose_saved_keys(3);
+      h.broken = RATCHET_STATE_PREFIX;
+
+      const first_contacts = await find_first_contacts([GUEST], SENDER);
+
+      expect([...first_contacts]).toEqual([]);
+      await expect(send(false)).rejects.toThrow(refused);
+      await expect(seal_file(first_contacts)).rejects.toThrow();
+      expect(await lookup_owner_key_pin(GUEST)).toBeNull();
+      expect(await is_recipient_flagged_untrusted(GUEST)).toBe(true);
+    });
+
+    it("goes unasked after the organizer's own keys changed", async () => {
+      await lose_saved_keys(3);
+      await change_own_keys();
+
+      const sealed = await send_in_order("text, then a file");
+
+      expect(
+        JSON.parse(
+          await read_copy(sealed.recipient_metas![GUEST], other_account),
+        ),
+      ).toEqual(empty_copy);
+    });
+
+    it("goes unasked when the saved session can't be opened", async () => {
+      await lose_saved_keys(3);
+      for (const name of [...h.store.keys()]) {
+        if (name.startsWith(RATCHET_STATE_PREFIX)) h.store.set(name, null);
+      }
+
+      const sealed = await send_in_order("a file first");
+
+      expect(
+        JSON.parse(
+          await read_copy(sealed.recipient_metas![GUEST], other_account),
+        ),
+      ).toEqual(empty_copy);
+    });
+
+    it.each(orders)("waits for one review below 3: %s", async (order) => {
+      await lose_saved_keys(2);
+      await expect(send_in_order(order)).rejects.toThrow(refused);
+
+      const prompt = vi.fn(async () => true);
+
+      set_contact_key_prompt_handler(prompt);
+      expect(await review_contact_key(GUEST)).toBe("trusted");
+      await send(false);
+
+      const { sealed, key } = await seal_file(
+        await find_first_contacts([GUEST], SENDER),
+      );
+
+      expect(
+        await read_copy(sealed.recipient_encrypted_meta!, other_account),
+      ).toContain(key);
+      expect(prompt).toHaveBeenCalledTimes(1);
+    });
+
+    it("waits for one review when the published keys are missing", async () => {
+      await lose_saved_keys(3);
+      h.bundle = null;
+      expect((await send(false)).sealed.encrypted_body).toContain(
+        "double_ratchet",
+      );
+
+      await change_own_keys();
+      clear_ratchet_lookup_misses();
+      await expect(send(false)).rejects.toThrow(refused);
+
+      const prompt = vi.fn(async () => true);
+
+      set_contact_key_prompt_handler(prompt);
+      expect(await review_contact_key(GUEST)).toBe("trusted");
+      for (let turn = 0; turn < 2; turn += 1) {
+        clear_ratchet_lookup_misses();
+        await expect(send(false)).resolves.toBeDefined();
+      }
+      expect(prompt).toHaveBeenCalledTimes(1);
+    });
   });
 });

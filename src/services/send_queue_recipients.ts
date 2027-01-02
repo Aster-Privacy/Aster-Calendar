@@ -24,6 +24,7 @@ import {
   get_recipient_public_key,
 } from "./api/keys";
 import { is_internal_recipient } from "./recipient_classification";
+import { has_session } from "./listed_file_support";
 import { create_error } from "./send_queue_types";
 import {
   check_owner_key_pin,
@@ -33,7 +34,10 @@ import {
   lookup_identity_pin_record,
   lookup_owner_key_pin,
 } from "./crypto/ratchet_identity_pin";
-import { did_prekey_bundle_lookup_fail } from "./crypto/ratchet_prekey_bundle";
+import {
+  did_prekey_bundle_lookup_fail,
+  is_prekey_bundle_absent,
+} from "./crypto/ratchet_prekey_bundle";
 import { get_peer_identity_event } from "./crypto/ratchet_verification_status";
 import { read_identity_history } from "./crypto/sender_identity_authentication";
 
@@ -82,6 +86,7 @@ export async function assert_owner_key_trusted(
   recipient: string,
   armored_public_key: string,
   opens_contact: boolean = false,
+  reuses_session: boolean = false,
 ): Promise<void> {
   const pin_id = recipient.trim().toLowerCase();
 
@@ -93,6 +98,7 @@ export async function assert_owner_key_trusted(
       true,
       undefined,
       opens_contact,
+      reuses_session,
     )) === "changed";
 
   if (!owner_changed && !(await is_recipient_flagged_untrusted(pin_id))) {
@@ -143,21 +149,27 @@ export type SenderHistory = "none" | "known" | "unreadable";
 
 export async function sender_history_before_send(
   recipient: string,
+  sender_email: string | null,
 ): Promise<SenderHistory> {
   const history = await read_identity_history(recipient.trim().toLowerCase());
 
   if (history === null) return "unreadable";
 
-  return history.length > 0 ? "known" : "none";
+  if (history.length > 0) return "known";
+
+  return sender_email !== null && (await has_session(recipient, sender_email))
+    ? "known"
+    : "none";
 }
 
 export async function known_sender_history(
   recipient: string,
+  sender_email: string | null,
 ): Promise<SenderHistory> {
   if (await owner_key_pinned_before_send(recipient)) return "none";
   if ((await identity_pin_before_send(recipient)) !== "absent") return "none";
 
-  return sender_history_before_send(recipient);
+  return sender_history_before_send(recipient, sender_email);
 }
 
 export async function refuse_known_sender(
@@ -179,13 +191,14 @@ export async function refuse_known_sender(
 
 export async function find_first_contacts(
   recipients: string[],
+  sender_email: string,
 ): Promise<Set<string>> {
   const found = new Set<string>();
 
   for (const recipient of recipients.filter(is_internal_recipient)) {
     if (
       (await identity_pin_before_send(recipient)) === "absent" &&
-      (await sender_history_before_send(recipient)) === "none" &&
+      (await sender_history_before_send(recipient, sender_email)) === "none" &&
       !(await owner_key_pinned_before_send(recipient))
     ) {
       found.add(recipient.trim().toLowerCase());
@@ -229,15 +242,19 @@ export async function assert_pgp_fallback_allowed(
   if (presence === "absent") {
     return refuse_known_sender(
       recipient,
-      history_before_send ?? (await sender_history_before_send(recipient)),
+      history_before_send ??
+        (await sender_history_before_send(recipient, null)),
     );
   }
 
   const pin_id = recipient.trim().toLowerCase();
 
+  const username = await resolve_username_for_key_lookup(recipient);
+
   if (
     presence === "present" &&
-    get_peer_identity_event(pin_id)?.event === "downgraded"
+    (get_peer_identity_event(pin_id)?.event === "downgraded" ||
+      (username && is_prekey_bundle_absent(username, recipient)))
   ) {
     await flag_recipient_untrusted(pin_id);
   }
@@ -255,6 +272,8 @@ export async function assert_pgp_fallback_allowed(
 export async function fetch_internal_public_keys(
   recipients: string[],
   first_contacts: ReadonlySet<string> = new Set(),
+  sender_email: string | null = null,
+  body_lists_files: boolean = false,
 ): Promise<string[]> {
   const internal_recipients = recipients.filter(is_internal_recipient);
   const public_keys: string[] = [];
@@ -278,11 +297,20 @@ export async function fetch_internal_public_keys(
       );
     }
 
-    await refuse_known_sender(recipient, await known_sender_history(recipient));
+    const opens_contact = first_contacts.has(recipient.trim().toLowerCase());
+    const session_sender = opens_contact ? null : sender_email;
+
+    if (!body_lists_files) {
+      await refuse_known_sender(
+        recipient,
+        await known_sender_history(recipient, session_sender),
+      );
+    }
     await assert_owner_key_trusted(
       recipient,
       key_response.data.public_key,
-      first_contacts.has(recipient.trim().toLowerCase()),
+      opens_contact,
+      session_sender !== null && (await has_session(recipient, session_sender)),
     );
     public_keys.push(key_response.data.public_key);
   }

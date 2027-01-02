@@ -431,6 +431,7 @@ async function first_owner_key_proof(
   identity_key: string | undefined,
   owner_fingerprint: string,
   opens_contact: boolean,
+  reuses_session: boolean,
 ): Promise<OwnerKeyProof> {
   const { read_identity_history } =
     await import("./sender_identity_authentication");
@@ -446,7 +447,7 @@ async function first_owner_key_proof(
 
   if (proof !== "unproven") return proof;
 
-  if (received?.length !== 0) return "unproven";
+  if (received?.length !== 0 || reuses_session) return "unproven";
   if (opens_contact) return "new";
 
   const has_identity = await load_pin(storage_key, uid, pin_id).then(
@@ -490,6 +491,7 @@ export async function check_owner_key_pin(
   hosted: boolean = false,
   identity_key?: string,
   opens_contact: boolean = false,
+  reuses_session: boolean = false,
 ): Promise<OwnerKeyPinStatus> {
   if (!pin_id || !armored_public_key) return "unknown";
 
@@ -534,6 +536,7 @@ export async function check_owner_key_pin(
         identity_key,
         fingerprint,
         opens_contact,
+        reuses_session,
       );
 
   if (proof === "conflict") return "changed";

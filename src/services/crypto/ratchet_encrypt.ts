@@ -80,6 +80,7 @@ import {
 } from "./ratchet_state_merge";
 import {
   archive_ratchet_state,
+  has_ratchet_state,
   load_ratchet_state,
   save_ratchet_state,
 } from "./ratchet_state_store";
@@ -271,6 +272,7 @@ async function commit_bundle_owner_pin(
   recipient_email: string,
   identity_key: string,
   opens_contact: boolean,
+  reuses_session: boolean,
 ): Promise<void> {
   if (verification.verdict !== "verified" || !verification.owner_public_key) {
     return;
@@ -283,6 +285,7 @@ async function commit_bundle_owner_pin(
     true,
     identity_key,
     opens_contact,
+    reuses_session,
   );
 
   if (status !== "changed") return;
@@ -530,6 +533,8 @@ async function encrypt_for_ratchet_recipient_unlocked(
     }
 
     const stored_ratchet = await load_ratchet_state(conversation_id);
+    const had_session =
+      stored_ratchet !== null || (await has_ratchet_state(conversation_id));
     let ratchet = stored_ratchet;
 
     if (
@@ -755,6 +760,7 @@ async function encrypt_for_ratchet_recipient_unlocked(
         recipient_email,
         bundle.kem_identity_key,
         identity_pin_status === "first",
+        identity_pin_status === "first" && had_session,
       );
 
       const started = await start_sender_session(

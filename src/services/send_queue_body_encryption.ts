@@ -183,7 +183,10 @@ export async function check_post_quantum_status(
 
       if (
         is_prekey_bundle_absent(username, recipient) &&
-        (await known_sender_history(recipient)) === "known"
+        (await known_sender_history(
+          recipient,
+          await resolve_ratchet_sender(sender_email),
+        )) === "known"
       ) {
         clear_ratchet_lookup_misses();
         status = await read_status();
@@ -441,7 +444,10 @@ export async function encrypt_for_recipients(
         await owner_key_pinned_before_send(recipient),
       );
       identity_before.set(pin_id, await identity_pin_before_send(recipient));
-      history_before.set(pin_id, await sender_history_before_send(recipient));
+      history_before.set(
+        pin_id,
+        await sender_history_before_send(recipient, sender_email),
+      );
     }
 
     const ratchet_sender = await resolve_ratchet_sender(sender_email);
@@ -492,7 +498,10 @@ export async function encrypt_for_recipients(
       try {
         result = await encrypt_once();
 
-        if (!result && (await known_sender_history(recipient)) === "known") {
+        if (
+          !result &&
+          (await known_sender_history(recipient, sender_email)) === "known"
+        ) {
           if (is_prekey_bundle_absent(username, recipient)) {
             clear_ratchet_lookup_misses();
             result = await encrypt_once();

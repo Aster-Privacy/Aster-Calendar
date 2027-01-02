@@ -162,7 +162,7 @@ export async function execute_send(
 
   const first_contacts =
     all_attachments.length > 0
-      ? await find_first_contacts(all_recipients)
+      ? await find_first_contacts(all_recipients, sender_email)
       : new Set<string>();
 
   const {

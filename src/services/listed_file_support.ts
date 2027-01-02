@@ -19,19 +19,36 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 import { derive_conversation_id } from "./crypto/ratchet_conversation";
-import { load_ratchet_state } from "./crypto/ratchet_state_store";
+import {
+  has_ratchet_state,
+  load_ratchet_state,
+} from "./crypto/ratchet_state_store";
 import { X3DH_VERSION_KEY_BOUND, X3DH_VERSION_LEGACY } from "./crypto/x3dh";
 import { resolve_ratchet_sender } from "./send_queue_body_encryption";
+
+async function conversation_with(
+  address: string,
+  sender_email: string,
+): Promise<string> {
+  return derive_conversation_id(
+    await resolve_ratchet_sender(sender_email),
+    address.trim().toLowerCase(),
+  );
+}
+
+export async function has_session(
+  address: string,
+  sender_email: string,
+): Promise<boolean> {
+  return has_ratchet_state(await conversation_with(address, sender_email));
+}
 
 export async function sent_body_lists_files(
   address: string,
   sender_email: string,
 ): Promise<boolean> {
   const session = await load_ratchet_state(
-    await derive_conversation_id(
-      await resolve_ratchet_sender(sender_email),
-      address.trim().toLowerCase(),
-    ),
+    await conversation_with(address, sender_email),
   );
 
   if (!session) return false;

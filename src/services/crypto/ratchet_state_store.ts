@@ -32,6 +32,7 @@ import {
   RATCHET_STATE_PREFIX,
   delete_scoped_entries,
   scoped_delete,
+  scoped_entry_exists,
   scoped_get,
   scoped_set,
 } from "./storage_key_names";
@@ -217,6 +218,22 @@ export async function load_ratchet_state(
   if (!state) return null;
 
   return DoubleRatchet.deserialize(state);
+}
+
+export async function has_ratchet_state(
+  conversation_id: string,
+): Promise<boolean> {
+  try {
+    if (await load_ratchet_state(conversation_id)) return true;
+
+    return await scoped_entry_exists(
+      RATCHET_STATE_PREFIX,
+      await current_account_uid(),
+      conversation_id,
+    );
+  } catch {
+    return true;
+  }
 }
 
 export async function delete_ratchet_state(

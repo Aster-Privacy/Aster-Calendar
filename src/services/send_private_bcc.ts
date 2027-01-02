@@ -177,15 +177,21 @@ async function recipient_keys_for_attachments(
   const listed_only: Record<string, string> = {};
 
   for (const address of addresses.filter(is_internal_recipient)) {
-    const found = await fetch_internal_public_keys([address], first_contacts);
     const pin_id = address.trim().toLowerCase();
+    const body_lists_files = await sent_body_lists_files(pin_id, sender_email);
+    const found = await fetch_internal_public_keys(
+      [address],
+      first_contacts,
+      sender_email,
+      body_lists_files,
+    );
 
     if (found.length === 0 || !(await is_owner_key_held(pin_id))) {
       keys.push(...found);
       continue;
     }
 
-    if (!(await sent_body_lists_files(pin_id, sender_email))) {
+    if (!body_lists_files) {
       await flag_recipient_untrusted(pin_id);
 
       throw create_error(
