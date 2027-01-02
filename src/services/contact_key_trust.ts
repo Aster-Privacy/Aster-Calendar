@@ -43,6 +43,7 @@ import {
 import { load_openpgp } from "./crypto/openpgp_loader";
 import { KeyPinUnavailableError } from "./crypto/ratchet_types";
 import { get_recipient_public_key } from "./api/keys";
+import { read_identity_history } from "./crypto/sender_identity_authentication";
 import { resolve_username_for_key_lookup } from "./send_queue_recipients";
 
 export interface ContactKeyFingerprint {
@@ -55,6 +56,7 @@ export interface ContactKeyChange {
   saved_key_unreadable: boolean;
   removes_saved_key: boolean;
   unsigned?: boolean;
+  account_only?: boolean;
   fingerprints: ContactKeyFingerprint[];
 }
 
@@ -217,6 +219,12 @@ async function describe_change(
     );
   }
 
+  const account_only =
+    !published.bundle &&
+    saved_identity === null &&
+    saved_owner === null &&
+    ((await read_identity_history(pin_id))?.length ?? 0) > 0;
+
   return {
     email: pin_id,
     saved_key_unreadable,
@@ -231,6 +239,7 @@ async function describe_change(
     )
       ? { unsigned: true }
       : {}),
+    ...(account_only ? { account_only: true } : {}),
     fingerprints,
   };
 }

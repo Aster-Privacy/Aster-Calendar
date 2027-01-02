@@ -53,14 +53,23 @@ import {
   recipient_post_quantum_status,
 } from "./crypto/ratchet_manager";
 import {
+  clear_ratchet_lookup_misses,
+  did_prekey_bundle_lookup_fail,
+  is_prekey_bundle_absent,
+} from "./crypto/ratchet_prekey_bundle";
+import {
   assert_owner_key_trusted,
   assert_pgp_fallback_allowed,
   identity_pin_before_send,
+  known_sender_history,
   owner_key_pinned_before_send,
   resolve_own_username_for_key_lookup,
   resolve_username_for_key_lookup,
+  sender_history_before_send,
   type IdentityPinPresence,
+  type SenderHistory,
 } from "./send_queue_recipients";
+import { flag_recipient_untrusted } from "./crypto/ratchet_identity_pin";
 import { is_internal_recipient } from "./recipient_classification";
 import {
   PostQuantumUnavailableError,
@@ -166,13 +175,25 @@ export async function check_post_quantum_status(
     }
 
     try {
-      const status = await recipient_post_quantum_status(
-        sender_email,
-        recipient,
-        username,
-      );
+      const read_status = () =>
+        recipient_post_quantum_status(sender_email, recipient, username);
+      let status = await read_status();
 
       if (status === "supported") continue;
+
+      if (
+        is_prekey_bundle_absent(username, recipient) &&
+        (await known_sender_history(recipient)) === "known"
+      ) {
+        clear_ratchet_lookup_misses();
+        status = await read_status();
+
+        if (status === "supported") continue;
+        if (is_prekey_bundle_absent(username, recipient)) {
+          await flag_recipient_untrusted(recipient.trim().toLowerCase());
+          status = "untrusted";
+        }
+      }
 
       if (status === "untrusted") {
         coverage.untrusted.push(recipient);
@@ -331,6 +352,7 @@ export async function encrypt_for_recipients(
 
   const owner_pinned_before = new Map<string, boolean>();
   const identity_before = new Map<string, IdentityPinPresence>();
+  const history_before = new Map<string, SenderHistory>();
 
   if (
     sender_email &&
@@ -345,6 +367,7 @@ export async function encrypt_for_recipients(
         await owner_key_pinned_before_send(recipient),
       );
       identity_before.set(pin_id, await identity_pin_before_send(recipient));
+      history_before.set(pin_id, await sender_history_before_send(recipient));
     }
 
     const ratchet_sender = await resolve_ratchet_sender(sender_email);
@@ -379,19 +402,35 @@ export async function encrypt_for_recipients(
 
       let result: Awaited<ReturnType<typeof encrypt_for_ratchet_recipient>>;
 
-      try {
-        result = await encrypt_for_ratchet_recipient(
+      const own_recipient = recipient.toLowerCase() === own_address;
+      const encrypt_once = () =>
+        encrypt_for_ratchet_recipient(
           ratchet_sender,
           recipient,
           username,
           body,
           vault,
           sender_identity,
-          recipient.toLowerCase() === own_address
-            ? own_address_identity
-            : undefined,
-          recipient.toLowerCase() === own_address ? own_bundle : undefined,
+          own_recipient ? own_address_identity : undefined,
+          own_recipient ? own_bundle : undefined,
         );
+
+      try {
+        result = await encrypt_once();
+
+        if (!result && (await known_sender_history(recipient)) === "known") {
+          if (is_prekey_bundle_absent(username, recipient)) {
+            clear_ratchet_lookup_misses();
+            result = await encrypt_once();
+          }
+
+          if (!result && did_prekey_bundle_lookup_fail(username, recipient)) {
+            throw create_error(
+              "encryption_failed",
+              get_active_translations().errors.failed_encrypt_envelope,
+            );
+          }
+        }
       } catch (err) {
         throw map_ratchet_error(err);
       }
@@ -497,6 +536,7 @@ export async function encrypt_for_recipients(
       recipient,
       owner_pinned_before.get(recipient.toLowerCase()),
       identity_before.get(recipient.toLowerCase()),
+      history_before.get(recipient.toLowerCase()),
     );
     await assert_owner_key_trusted(recipient, key_response.data.public_key);
     public_keys.push(key_response.data.public_key);

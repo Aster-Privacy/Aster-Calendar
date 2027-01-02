@@ -47,6 +47,8 @@ export const pt_br = {
     key_trust_absent_title: "Remover a chave de criptografia salva?",
     key_trust_absent_message:
       "A chave de criptografia salva de {{recipients}} não pode ser lida neste dispositivo, e nenhuma chave de criptografia foi encontrada para este endereço. Se você remover a chave salva, a próxima chave que aparecer para este endereço será considerada confiável no primeiro uso. Se ainda não houver uma chave no momento do envio, um convite para um endereço fora do Aster será enviado sem criptografia de ponta a ponta, a menos que suas configurações exijam criptografia.",
+    key_trust_account_only_detail:
+      "{{email}} usou a criptografia Aster em e-mails que você recebeu, mas agora só há uma chave de conta publicada.",
     key_trust_unsigned_detail:
       "Não foi possível confirmar esta nova chave com a chave da conta que você salvou para {{email}}. Isso acontece quando um contato redefine a conta ou renova as chaves da conta, mas outra pessoa também pode ter publicado a chave. Antes de confiar nela, fale com {{email}} por outro meio e compare a chave.",
     key_trust_partial_detail:

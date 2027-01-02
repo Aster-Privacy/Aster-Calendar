@@ -85,6 +85,10 @@ export function ContactKeyPrompt(): React.ReactElement {
     details.push(t("common.key_trust_partial_detail", { email }));
   }
 
+  if (change?.account_only) {
+    details.unshift(t("common.key_trust_account_only_detail", { email }));
+  }
+
   if (change?.unsigned) {
     details.unshift(t("common.key_trust_unsigned_detail", { email }));
   }

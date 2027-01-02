@@ -133,6 +133,14 @@ describe("ContactKeyPrompt", () => {
     expect(container.textContent).toContain("common.key_trust_unsigned_detail");
   });
 
+  it("says when only an account key is published", async () => {
+    await open({ ...CHANGE, account_only: true });
+
+    expect(container.textContent).toContain(
+      "common.key_trust_account_only_detail",
+    );
+  });
+
   it("shows the address and both fingerprints and resolves true on confirm", async () => {
     const { answer } = await open(CHANGE);
 

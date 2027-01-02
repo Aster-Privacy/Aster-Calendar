@@ -85,6 +85,10 @@ vi.mock("@/services/crypto/hosted_contact_route", () => ({
   forget_external_route: vi.fn(async () => undefined),
 }));
 
+vi.mock("@/services/crypto/sender_identity_authentication", () => ({
+  read_identity_history: vi.fn(async () => []),
+}));
+
 vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
   check_owner_key_pin: vi.fn(async () => "ok"),
   is_recipient_flagged_untrusted: vi.fn(async () => false),

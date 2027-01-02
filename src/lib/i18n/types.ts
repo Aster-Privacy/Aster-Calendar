@@ -1877,6 +1877,7 @@ export interface CommonTranslations {
   key_trust_absent_title: string;
   key_trust_absent_message: string;
   key_trust_partial_detail: string;
+  key_trust_account_only_detail: string;
   key_trust_unsigned_detail: string;
   key_trust_unconfirmed_title: string;
   key_trust_unconfirmed_message: string;

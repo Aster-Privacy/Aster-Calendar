@@ -27,6 +27,11 @@ const h = vi.hoisted(() => ({
     | null
     | "unreadable",
   flag_calls: [] as string[],
+  history: [] as string[] | null,
+  bundle_absent: false,
+  lookup_failed: false,
+  encrypt: vi.fn(),
+  status: vi.fn(),
   encrypted: vi.fn(),
 }));
 
@@ -39,6 +44,21 @@ vi.mock("@/services/crypto/ratchet_identity_pin", async (import_original) => ({
   is_recipient_flagged_untrusted: vi.fn(async () => false),
   lookup_owner_key_pin: vi.fn(async () => h.owner_pin),
   lookup_identity_pin_record: vi.fn(async () => h.identity_pin),
+}));
+
+vi.mock(
+  "@/services/crypto/sender_identity_authentication",
+  async (import_original) => ({
+    ...(await import_original<Record<string, unknown>>()),
+    read_identity_history: vi.fn(async () => h.history),
+  }),
+);
+
+vi.mock("@/services/crypto/ratchet_prekey_bundle", async (import_original) => ({
+  ...(await import_original<Record<string, unknown>>()),
+  is_prekey_bundle_absent: () => h.bundle_absent,
+  did_prekey_bundle_lookup_fail: () => h.lookup_failed,
+  clear_ratchet_lookup_misses: vi.fn(),
 }));
 
 vi.mock("@/services/crypto/memory_key_store", async (import_original) => ({
@@ -59,7 +79,8 @@ vi.mock("@/services/crypto/ensure_ratchet_keys", () => ({
 
 vi.mock("@/services/crypto/ratchet_manager", async (import_original) => ({
   ...(await import_original<Record<string, unknown>>()),
-  encrypt_for_ratchet_recipient: vi.fn(async () => null),
+  encrypt_for_ratchet_recipient: () => h.encrypt(),
+  recipient_post_quantum_status: () => h.status(),
 }));
 
 vi.mock("@/services/crypto/key_manager", async (import_original) => ({
@@ -85,7 +106,10 @@ import {
   clear_ratchet_verification_status,
   record_peer_identity_event,
 } from "./crypto/ratchet_verification_status";
-import { encrypt_for_recipients } from "./send_queue_encryption";
+import {
+  check_post_quantum_status,
+  encrypt_for_recipients,
+} from "./send_queue_encryption";
 import * as recipients from "./send_queue_recipients";
 
 import { get_active_translations } from "@/lib/i18n/translations";
@@ -102,6 +126,13 @@ beforeEach(() => {
   h.owner_pin = null;
   h.identity_pin = null;
   h.flag_calls = [];
+  h.history = [];
+  h.bundle_absent = false;
+  h.lookup_failed = false;
+  h.encrypt.mockReset();
+  h.encrypt.mockResolvedValue(null);
+  h.status.mockReset();
+  h.status.mockResolvedValue("unsupported");
   h.encrypted.mockReset();
   h.encrypted.mockResolvedValue("pgp-message");
   clear_ratchet_verification_status();
@@ -178,5 +209,88 @@ describe("a send that falls back to PGP", () => {
       encrypted_body: "pgp-message",
       is_encrypted: true,
     });
+  });
+});
+
+describe("a contact known only from received mail", () => {
+  beforeEach(() => {
+    h.history = ["received-identity"];
+    h.bundle_absent = true;
+  });
+
+  it("waits for the user before a PGP send", async () => {
+    await expect(
+      encrypt_for_recipients("body", [PEER], SENDER, true),
+    ).rejects.toThrow(get_active_translations().errors.recipient_key_untrusted);
+    expect(h.encrypted).not.toHaveBeenCalled();
+    expect(h.flag_calls).toEqual([PEER]);
+    expect(h.encrypt).toHaveBeenCalledTimes(2);
+  });
+
+  it("is offered for review after a second lookup", async () => {
+    expect(await check_post_quantum_status([PEER], SENDER)).toEqual({
+      missing: [],
+      downgraded: [],
+      untrusted: [PEER],
+    });
+    expect(h.status).toHaveBeenCalledTimes(2);
+  });
+
+  it("isn't offered for review when the second lookup finds a bundle", async () => {
+    h.status
+      .mockResolvedValueOnce("unsupported")
+      .mockResolvedValueOnce("supported");
+
+    expect(await check_post_quantum_status([PEER], SENDER)).toEqual({
+      missing: [],
+      downgraded: [],
+      untrusted: [],
+    });
+    expect(h.flag_calls).toEqual([]);
+  });
+
+  it("has no attachment key before the review", async () => {
+    await expect(recipients.fetch_internal_public_keys([PEER])).rejects.toThrow(
+      get_active_translations().errors.recipient_key_untrusted,
+    );
+  });
+
+  it("sees nothing new once an account key is saved", async () => {
+    h.owner_pin = "owner";
+
+    await expect(
+      encrypt_for_recipients("body", [PEER], SENDER, true),
+    ).resolves.toMatchObject({ is_encrypted: true });
+    await expect(
+      recipients.fetch_internal_public_keys([PEER]),
+    ).resolves.toEqual(["pgp-public-key"]);
+    expect((await check_post_quantum_status([PEER], SENDER)).untrusted).toEqual(
+      [],
+    );
+    expect(h.flag_calls).toEqual([]);
+  });
+
+  it("stops without a flag when the lookup fails", async () => {
+    h.bundle_absent = false;
+    h.lookup_failed = true;
+
+    await expect(
+      encrypt_for_recipients("body", [PEER], SENDER, true),
+    ).rejects.toThrow(get_active_translations().errors.failed_encrypt_envelope);
+    expect((await check_post_quantum_status([PEER], SENDER)).untrusted).toEqual(
+      [],
+    );
+    expect(h.encrypted).not.toHaveBeenCalled();
+    expect(h.flag_calls).toEqual([]);
+  });
+
+  it("stops without a flag while the saved history can't be read", async () => {
+    h.history = null;
+
+    await expect(
+      encrypt_for_recipients("body", [PEER], SENDER, true),
+    ).rejects.toThrow(get_active_translations().errors.key_trust_check_failed);
+    expect(h.encrypted).not.toHaveBeenCalled();
+    expect(h.flag_calls).toEqual([]);
   });
 });

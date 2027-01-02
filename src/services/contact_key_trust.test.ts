@@ -106,9 +106,11 @@ import {
 import { address_owner_binding_text } from "@/services/crypto/address_entry_owner_binding";
 import { sign_ratchet_prekey_bundle } from "@/services/crypto/key_manager_pgp_signing";
 import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
+import { clear_sender_identity_authentication_cache } from "@/services/crypto/sender_identity_authentication";
 import {
   IDENTITY_PIN_PREFIX,
   OWNER_KEY_PIN_PREFIX,
+  SENDER_HISTORY_PREFIX,
   scoped_storage_name,
 } from "@/services/crypto/storage_key_names";
 
@@ -171,6 +173,7 @@ describe("review_contact_key", () => {
 
   beforeEach(async () => {
     h.store.clear();
+    clear_sender_identity_authentication_cache();
     h.key = new Uint8Array(32).fill(7);
     h.identity_absent = false;
     h.scoped = false;
@@ -564,6 +567,17 @@ describe("review_contact_key", () => {
       expect(shown).toEqual([]);
       expect(h.store).toEqual(before);
     });
+  });
+
+  it("says when a contact known from mail publishes only an account key", async () => {
+    h.store.clear();
+    h.store.set(await saved_name(SENDER_HISTORY_PREFIX), [SAVED_KEY]);
+    h.identity = null;
+    h.identity_absent = true;
+    answer(true);
+
+    expect(await review_contact_key(CONTACT)).toBe("trusted");
+    expect(shown[0].account_only).toBe(true);
   });
 
   it("shows no prompt when the key lookup fails", async () => {

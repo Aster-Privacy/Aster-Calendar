@@ -33,6 +33,7 @@ import {
   lookup_owner_key_pin,
 } from "./crypto/ratchet_identity_pin";
 import { get_peer_identity_event } from "./crypto/ratchet_verification_status";
+import { read_identity_history } from "./crypto/sender_identity_authentication";
 
 import {
   is_ghost_email,
@@ -129,10 +130,49 @@ export async function identity_pin_before_send(
   return found ? "present" : "absent";
 }
 
+export type SenderHistory = "none" | "known" | "unreadable";
+
+export async function sender_history_before_send(
+  recipient: string,
+): Promise<SenderHistory> {
+  const history = await read_identity_history(recipient.trim().toLowerCase());
+
+  if (history === null) return "unreadable";
+
+  return history.length > 0 ? "known" : "none";
+}
+
+export async function known_sender_history(
+  recipient: string,
+): Promise<SenderHistory> {
+  if (await owner_key_pinned_before_send(recipient)) return "none";
+  if ((await identity_pin_before_send(recipient)) !== "absent") return "none";
+
+  return sender_history_before_send(recipient);
+}
+
+export async function refuse_known_sender(
+  recipient: string,
+  history: SenderHistory,
+): Promise<void> {
+  if (history === "none") return;
+
+  const { errors } = get_active_translations();
+
+  if (history === "unreadable") {
+    throw create_error("encryption_failed", errors.key_trust_check_failed);
+  }
+
+  await flag_recipient_untrusted(recipient.trim().toLowerCase());
+
+  throw create_error("encryption_failed", errors.recipient_key_untrusted);
+}
+
 export async function assert_pgp_fallback_allowed(
   recipient: string,
   owner_pinned_before_send?: boolean,
   identity_before_send?: IdentityPinPresence,
+  history_before_send?: SenderHistory,
 ): Promise<void> {
   const owner_pinned =
     owner_pinned_before_send ?? (await owner_key_pinned_before_send(recipient));
@@ -142,7 +182,12 @@ export async function assert_pgp_fallback_allowed(
   const presence =
     identity_before_send ?? (await identity_pin_before_send(recipient));
 
-  if (presence === "absent") return;
+  if (presence === "absent") {
+    return refuse_known_sender(
+      recipient,
+      history_before_send ?? (await sender_history_before_send(recipient)),
+    );
+  }
 
   const pin_id = recipient.trim().toLowerCase();
 
@@ -188,6 +233,7 @@ export async function fetch_internal_public_keys(
       );
     }
 
+    await refuse_known_sender(recipient, await known_sender_history(recipient));
     await assert_owner_key_trusted(recipient, key_response.data.public_key);
     public_keys.push(key_response.data.public_key);
   }
