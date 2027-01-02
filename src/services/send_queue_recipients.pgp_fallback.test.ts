@@ -46,6 +46,8 @@ vi.mock("@/services/crypto/ratchet_identity_pin", async (import_original) => ({
   flag_recipient_untrusted: vi.fn(async (pin_id: string) => {
     h.flag_calls.push(pin_id);
   }),
+  is_owner_key_awaiting_review: vi.fn(async () => false),
+  is_owner_key_evidence_readable: vi.fn(async () => true),
   is_owner_key_held: vi.fn(async () => false),
   is_recipient_flagged_untrusted: vi.fn(async () => false),
   lookup_owner_key_pin: vi.fn(async () => h.owner_pin),
@@ -257,10 +259,11 @@ describe("a contact known only from received mail", () => {
     expect(h.flag_calls).toEqual([]);
   });
 
-  it("has no attachment key before the review", async () => {
-    await expect(recipients.fetch_internal_public_keys([PEER])).rejects.toThrow(
-      get_active_translations().errors.recipient_key_untrusted,
-    );
+  it("has an attachment key without a review", async () => {
+    await expect(
+      recipients.fetch_internal_public_keys([PEER]),
+    ).resolves.toEqual(["pgp-public-key"]);
+    expect(h.flag_calls).toEqual([]);
   });
 
   it("sees nothing new once an account key is saved", async () => {

@@ -36,7 +36,7 @@ export type OwnerKeyProof = "new" | "matched" | "conflict" | "unproven";
 
 const MAX_IDENTITIES = 24;
 
-async function read_evidence(
+export async function read_owner_key_evidence(
   storage_key: CryptoKey,
   uid: string | null,
   pin_id: string,
@@ -59,7 +59,7 @@ export async function store_owner_key_evidence(
   owner_fingerprint: string,
 ): Promise<void> {
   const identity = await compute_hash(base64_to_array(identity_key));
-  const current = await read_evidence(storage_key, uid, pin_id);
+  const current = await read_owner_key_evidence(storage_key, uid, pin_id);
   const kept = Object.entries(current)
     .filter(([known]) => known !== identity)
     .sort(([, left], [, right]) => left.seen_at - right.seen_at)
@@ -87,9 +87,11 @@ export async function prove_owner_key(
   identities: string[],
   owner_fingerprint: string,
 ): Promise<"matched" | "conflict" | "unproven"> {
-  const evidence = await read_evidence(storage_key, uid, pin_id).catch(
-    () => ({}) as StoredEvidence,
-  );
+  const evidence = await read_owner_key_evidence(
+    storage_key,
+    uid,
+    pin_id,
+  ).catch(() => ({}) as StoredEvidence);
   const owner = owner_fingerprint.toLowerCase();
   const [newest] = identities
     .flatMap((identity) => evidence[identity] ?? [])

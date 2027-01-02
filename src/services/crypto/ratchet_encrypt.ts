@@ -294,6 +294,31 @@ async function commit_bundle_owner_pin(
   throw new RecipientKeyUntrustedError(recipient_email);
 }
 
+async function save_first_entry_owner_pin(
+  pin_id: string,
+  recipient_username: string,
+  recipient_email: string,
+  identity_key: string,
+  reuses_session: boolean,
+): Promise<void> {
+  const owner_key = await get_recipient_public_key(
+    recipient_username,
+    recipient_email,
+  );
+
+  if (!owner_key.data?.public_key) return;
+
+  await check_owner_key_pin(
+    pin_id,
+    owner_key.data.public_key,
+    true,
+    true,
+    identity_key,
+    true,
+    reuses_session,
+  );
+}
+
 export async function is_identity_bound_by_current_bundle(
   peer_email: string,
   identity_key: string,
@@ -762,6 +787,15 @@ async function encrypt_for_ratchet_recipient_unlocked(
         identity_pin_status === "first",
         identity_pin_status === "first" && had_session,
       );
+      if (resolved_bundle.scoped && identity_pin_status === "first") {
+        await save_first_entry_owner_pin(
+          bundle_peer,
+          recipient_username,
+          recipient_email,
+          bundle.kem_identity_key,
+          had_session,
+        ).catch(() => undefined);
+      }
 
       const started = await start_sender_session(
         conversation_id,

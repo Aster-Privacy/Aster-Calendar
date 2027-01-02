@@ -544,11 +544,7 @@ export interface SubjectBundle {
   body: string;
 }
 
-export function build_subject_bundle(
-  subject: string,
-  body: string,
-  attachment_manifest: unknown[] = [],
-): string {
+export function build_subject_bundle(subject: string, body: string): string {
   const existing = extract_subject_bundle(body);
 
   return (
@@ -556,7 +552,6 @@ export function build_subject_bundle(
     JSON.stringify({
       s: subject || (existing.subject ?? ""),
       b: existing.body,
-      ...(attachment_manifest.length > 0 ? { attachment_manifest } : {}),
     })
   );
 }

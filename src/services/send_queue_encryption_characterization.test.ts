@@ -95,6 +95,7 @@ vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
   flag_recipient_untrusted: vi.fn(async () => undefined),
   lookup_identity_pin_record: vi.fn(async () => null),
   lookup_owner_key_pin: vi.fn(async () => null),
+  is_owner_key_evidence_readable: vi.fn(async () => true),
 }));
 
 vi.mock("@/services/api/send", () => ({
@@ -127,11 +128,6 @@ vi.mock("@/services/crypto/mail_metadata_core", () => ({
 vi.mock("@/services/crypto/attachment_crypto", () => ({
   encrypt_attachments_for_send: vi.fn(async () => []),
   prepare_external_attachments: vi.fn(() => []),
-  plan_sealed_attachments: vi.fn(async () => ({
-    session_keys: [],
-    manifest: [],
-  })),
-  wipe_sealed_attachment_plan: vi.fn(),
 }));
 
 vi.mock("@/services/crypto/secure_message_crypto", () => ({

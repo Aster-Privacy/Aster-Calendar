@@ -168,7 +168,6 @@ import {
   type SignedAddressEntry,
 } from "./crypto/address_identity_entry";
 import { decrypt_message } from "./crypto/key_manager";
-import { plan_sealed_attachments } from "./crypto/attachment_crypto";
 import { clear_ratchet_verification_status } from "./crypto/ratchet_verification_status";
 import {
   clear_sender_identity_authentication_cache,
@@ -176,6 +175,7 @@ import {
 } from "./crypto/sender_identity_authentication";
 import {
   RATCHET_STATE_PREFIX,
+  OWNER_KEY_EVIDENCE_PREFIX,
   SENDER_HISTORY_PREFIX,
   scoped_set,
 } from "./crypto/storage_key_names";
@@ -383,18 +383,29 @@ describe("an account key first seen after mail from the guest", () => {
   }
 
   async function seal_file(first_contacts?: ReadonlySet<string>) {
-    const plan = await plan_sealed_attachments([file]);
     const [sealed] = await encrypt_attachments_with_private_bcc(
       [file],
       { to: [GUEST] },
       true,
       false,
-      plan.session_keys,
       SENDER,
       first_contacts,
     );
 
-    return { sealed, key: plan.manifest[0].key };
+    return sealed;
+  }
+
+  async function expect_full_copy(
+    sealed: Awaited<ReturnType<typeof seal_file>>,
+    reader: typeof account,
+  ): Promise<void> {
+    const copy = JSON.parse(
+      await read_copy(sealed.recipient_encrypted_meta!, reader),
+    );
+
+    expect(copy.filename).toBe("invite.ics");
+    expect(copy.session_key).not.toBe("");
+    expect(sealed).not.toHaveProperty("recipient_metas");
   }
 
   function read_copy(copy: string, reader: typeof account): Promise<string> {
@@ -588,35 +599,16 @@ describe("an account key first seen after mail from the guest", () => {
     expect(prompt).toHaveBeenCalledTimes(1);
   });
 
-  it("gets no file key of its own until it is proven", async () => {
-    await publish(other_account);
-    await send(false);
-
-    const held = await seal_file();
-    const copies = held.sealed.recipient_metas!;
-
-    expect(Object.keys(copies)).toEqual([GUEST]);
-    expect(JSON.parse(await read_copy(copies[GUEST], other_account))).toEqual({
-      data_version: 2,
-      filename: "",
-      content_type: "",
-      session_key: "",
-    });
-    await expect(
-      read_copy(held.sealed.recipient_encrypted_meta!, other_account),
-    ).rejects.toThrow();
-
-    await name_account(other_account);
-
-    const proven = await seal_file();
-
-    expect(proven.sealed).not.toHaveProperty("recipient_metas");
-    expect(
-      JSON.parse(
-        await read_copy(proven.sealed.recipient_encrypted_meta!, other_account),
-      ),
-    ).toMatchObject({ filename: "invite.ics", session_key: proven.key });
-  });
+  async function save_guest_without_account_key(): Promise<void> {
+    await check_and_pin_identity(
+      GUEST,
+      guest_keys.identity_public,
+      true,
+      false,
+      null,
+      false,
+    );
+  }
 
   async function reach(signer: typeof account, version: number) {
     await publish(signer);
@@ -624,52 +616,101 @@ describe("an account key first seen after mail from the guest", () => {
     await send(false);
   }
 
-  it("keeps the file list on a conversation that continues at 3", async () => {
-    await reach(other_account, 3);
-    await reach(other_account, 3);
-
-    const { sealed, key } = await seal_file();
-    const copy = await read_copy(sealed.recipient_metas![GUEST], other_account);
-
-    expect(copy).not.toContain(key);
-  });
-
   it.each([
     ["new", 2],
+    ["continuing", 2],
+    ["new", 3],
     ["continuing", 3],
   ])(
-    "waits for one review with a file on a %s conversation below 3",
-    async (_name, later_version) => {
-      await reach(other_account, 2);
-      await reach(other_account, later_version);
-      await expect(seal_file()).rejects.toThrow(refused);
+    "needs no review with a file on a %s conversation at %i",
+    async (name, version) => {
+      if (name === "continuing") await reach(other_account, version);
 
-      const prompt = vi.fn(async () => true);
+      const first_contacts = await find_first_contacts([GUEST]);
 
-      set_contact_key_prompt_handler(prompt);
-      expect(await review_contact_key(GUEST)).toBe("trusted");
-      expect(prompt).toHaveBeenCalledTimes(1);
-      await reach(other_account, later_version);
-
-      const { sealed, key } = await seal_file();
-
-      expect(sealed).not.toHaveProperty("recipient_metas");
-      expect(
-        await read_copy(sealed.recipient_encrypted_meta!, other_account),
-      ).toContain(key);
+      await reach(other_account, version);
+      for (const before_send of [first_contacts, undefined]) {
+        await expect_full_copy(await seal_file(before_send), other_account);
+      }
+      expect(await is_owner_key_held(GUEST)).toBe(true);
     },
   );
+
+  it("is reviewed with a file when a message names another key", async () => {
+    await reach(other_account, 3);
+    await expect_full_copy(await seal_file(), other_account);
+
+    await name_account(account);
+    await expect(seal_file()).rejects.toThrow(refused);
+
+    const prompt = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(prompt);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    await expect_full_copy(await seal_file(), other_account);
+    expect(prompt).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([SENDER_HISTORY_PREFIX, OWNER_KEY_EVIDENCE_PREFIX])(
+    "gets no file while %s can't be read",
+    async (prefix) => {
+      await publish(account);
+      clear_sender_identity_authentication_cache();
+      await name_account(account);
+      h.broken = prefix;
+
+      const first_contacts = await find_first_contacts([GUEST]);
+
+      expect([...first_contacts]).toEqual([]);
+      for (const before_send of [first_contacts, new Set([GUEST])]) {
+        await expect(seal_file(before_send)).rejects.toThrow(
+          errors.key_trust_check_failed,
+        );
+      }
+      expect(await lookup_owner_key_pin(GUEST)).toBeNull();
+    },
+  );
+
+  it("is reviewed when a later message names another key before any reply", async () => {
+    await publish(other_account);
+    await expect_full_copy(
+      await seal_file(await find_first_contacts([GUEST])),
+      other_account,
+    );
+    await name_account(account);
+    await expect(seal_file()).rejects.toThrow(refused);
+  });
+
+  it("gets no file on a held key while message proofs can't be read", async () => {
+    await reach(other_account, 3);
+    await name_account(account);
+    h.broken = OWNER_KEY_EVIDENCE_PREFIX;
+    await expect(seal_file()).rejects.toThrow(errors.key_trust_check_failed);
+  });
+
+  it("is reviewed at the first file when a saved guest's text saved it", async () => {
+    await save_guest_without_account_key();
+    await publish(account);
+    await send(false);
+    for (let turn = 0; turn < 2; turn += 1) {
+      await expect(
+        seal_file(await find_first_contacts([GUEST])),
+      ).rejects.toThrow(refused);
+    }
+
+    const prompt = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(prompt);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    await expect_full_copy(await seal_file(), account);
+    await expect_full_copy(await seal_file(), account);
+    expect(prompt).toHaveBeenCalledTimes(1);
+  });
 
   it("keeps a proven guest's own copy below 3", async () => {
     await name_account(account);
     await reach(account, 2);
-
-    const { sealed, key } = await seal_file();
-
-    expect(sealed).not.toHaveProperty("recipient_metas");
-    expect(
-      await read_copy(sealed.recipient_encrypted_meta!, account),
-    ).toContain(key);
+    await expect_full_copy(await seal_file(), account);
   });
 
   it("stays unproven after it is checked again", async () => {
@@ -731,7 +772,6 @@ describe("an account key first seen after mail from the guest", () => {
     await save_from_address_entry();
     await publish(other_account, later_keys);
     await expect(seal_file()).rejects.toThrow(refused);
-    expect(await is_owner_key_held(GUEST)).toBe(true);
     for (const with_file of [false, true, false]) {
       await expect(send(with_file)).rejects.toThrow(refused);
     }
@@ -765,12 +805,17 @@ describe("an account key first seen after mail from the guest", () => {
     await expect(send(false)).resolves.toBeDefined();
   });
 
-  it("isn't questioned for a saved guest whose keys never changed", async () => {
+  it("is reviewed once with a file for a guest saved without it", async () => {
     await save_from_address_entry();
+    await publish_entry();
+    await send(false);
+    await expect(seal_file()).rejects.toThrow(refused);
+    set_contact_key_prompt_handler(async () => true);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
     for (let turn = 0; turn < 3; turn += 1) {
       await publish_entry();
       await send(false);
-      await expect(seal_file()).resolves.toBeDefined();
+      await expect_full_copy(await seal_file(), account);
     }
   });
 
@@ -784,7 +829,7 @@ describe("an account key first seen after mail from the guest", () => {
       clear_sender_identity_authentication_cache();
       await publish_entry();
       for (let turn = 0; turn < 3; turn += 1) {
-        const first_contacts = await find_first_contacts([GUEST], SENDER);
+        const first_contacts = await find_first_contacts([GUEST]);
 
         expect(first_contacts.has(GUEST)).toBe(turn === 0);
         expect((await send(false)).sealed.encrypted_body).toContain(
@@ -792,14 +837,7 @@ describe("an account key first seen after mail from the guest", () => {
         );
         if (turn === 0 && !file_first) continue;
 
-        const { sealed, key } = await seal_file(first_contacts);
-
-        expect(sealed.recipient_metas === undefined).toBe(file_first);
-        if (file_first) {
-          expect(
-            await read_copy(sealed.recipient_encrypted_meta!, account),
-          ).toContain(key);
-        }
+        await expect_full_copy(await seal_file(first_contacts), account);
       }
     },
   );
@@ -809,7 +847,7 @@ describe("an account key first seen after mail from the guest", () => {
     clear_sender_identity_authentication_cache();
     await publish(account);
 
-    const first_contacts = await find_first_contacts([GUEST], SENDER);
+    const first_contacts = await find_first_contacts([GUEST]);
 
     expect([...first_contacts]).toEqual([GUEST]);
     await check_and_pin_identity(
@@ -821,33 +859,22 @@ describe("an account key first seen after mail from the guest", () => {
       true,
     );
 
-    const { sealed, key } = await seal_file(first_contacts);
-
-    expect(sealed).not.toHaveProperty("recipient_metas");
-    expect(
-      await read_copy(sealed.recipient_encrypted_meta!, account),
-    ).toContain(key);
+    await expect_full_copy(await seal_file(first_contacts), account);
     expect(await is_owner_key_held(GUEST)).toBe(false);
-    expect(await find_first_contacts([GUEST], SENDER)).toEqual(new Set());
+    expect(await find_first_contacts([GUEST])).toEqual(new Set());
   });
 
-  it.each([
-    [3, [GUEST]],
-    [2, []],
-  ])(
+  it.each([2, 3])(
     "goes unasked at %i once the guest has replied",
-    async (version, listed) => {
+    async (version) => {
       h.store.clear();
       clear_sender_identity_authentication_cache();
 
-      const first_contacts = await find_first_contacts([GUEST], SENDER);
+      const first_contacts = await find_first_contacts([GUEST]);
 
       await reach(account, version);
-      expect((await seal_file(first_contacts)).sealed).not.toHaveProperty(
-        "recipient_metas",
-      );
-      expect((await seal_file()).sealed).not.toHaveProperty("recipient_metas");
-
+      await expect_full_copy(await seal_file(first_contacts), account);
+      await expect_full_copy(await seal_file(), account);
       await scoped_set(
         SENDER_HISTORY_PREFIX,
         "user-1",
@@ -856,12 +883,7 @@ describe("an account key first seen after mail from the guest", () => {
         {} as CryptoKey,
       );
       clear_sender_identity_authentication_cache();
-      expect(
-        Object.keys((await seal_file()).sealed.recipient_metas ?? {}),
-      ).toEqual(listed);
-
-      await name_account(account);
-      expect((await seal_file()).sealed).not.toHaveProperty("recipient_metas");
+      await expect_full_copy(await seal_file(), account);
     },
   );
 
@@ -897,20 +919,29 @@ describe("an account key first seen after mail from the guest", () => {
     clear_sender_identity_authentication_cache();
     h.owner_key = account.publicKey;
 
-    const first_contacts = await find_first_contacts([GUEST], SENDER);
+    const first_contacts = await find_first_contacts([GUEST]);
 
     expect([...first_contacts]).toEqual([GUEST]);
     await send(false);
 
-    const { sealed, key } = await seal_file(first_contacts);
-
-    expect(
-      await read_copy(sealed.recipient_encrypted_meta!, account),
-    ).toContain(key);
+    await expect_full_copy(await seal_file(first_contacts), account);
 
     h.owner_key = other_account.publicKey;
     clear_ratchet_lookup_misses();
     await expect(seal_file(new Set([GUEST]))).rejects.toThrow(refused);
+  });
+
+  it("isn't replaced by a second account key", async () => {
+    await publish(account);
+    await expect_full_copy(
+      await seal_file(await find_first_contacts([GUEST])),
+      account,
+    );
+    await publish(other_account);
+    expect(await check_owner_key_pin(GUEST, other_account.publicKey)).toBe(
+      "changed",
+    );
+    await expect(seal_file()).rejects.toThrow(refused);
   });
 
   it("gets no review for a saved guest while the lookup fails", async () => {
@@ -932,7 +963,7 @@ describe("an account key first seen after mail from the guest", () => {
     } as unknown as Parameters<typeof execute_send>[0]);
 
     const request = h.sent.at(-1) as {
-      attachments: Awaited<ReturnType<typeof seal_file>>["sealed"][];
+      attachments: Awaited<ReturnType<typeof seal_file>>[];
     };
 
     return request.attachments[0];
@@ -943,25 +974,13 @@ describe("an account key first seen after mail from the guest", () => {
     clear_sender_identity_authentication_cache();
     await publish_entry();
 
-    const sealed = await send_queued();
-
-    expect(sealed).not.toHaveProperty("recipient_metas");
-    expect(
-      await read_copy(sealed.recipient_encrypted_meta!, account),
-    ).toContain("invite.ics");
+    await expect_full_copy(await send_queued(), account);
   });
 
   describe.each([
     ["with earlier mail", true],
     ["without earlier mail", false],
   ])("on a device that only has the session, %s", (_name, has_mail) => {
-    const empty_copy = {
-      data_version: 2,
-      filename: "",
-      content_type: "",
-      session_key: "",
-    };
-
     async function lose_saved_keys(version: number): Promise<void> {
       await reach(other_account, version);
 
@@ -1003,9 +1022,9 @@ describe("an account key first seen after mail from the guest", () => {
         clear_ratchet_lookup_misses();
       }
 
-      const first_contacts = await find_first_contacts([GUEST], SENDER);
+      const first_contacts = await find_first_contacts([GUEST]);
 
-      return (await seal_file(first_contacts)).sealed;
+      return seal_file(first_contacts);
     }
 
     const orders = [
@@ -1015,46 +1034,24 @@ describe("an account key first seen after mail from the guest", () => {
       "text whose lookup fails, then a file",
     ];
 
-    it.each(orders)("goes unasked at 3: %s", async (order) => {
-      await lose_saved_keys(3);
+    describe.each([2, 3])("at %i", (version) => {
+      it.each(orders)("goes unasked: %s", async (order) => {
+        await lose_saved_keys(version);
 
-      for (const next of [order, "text, then a file"]) {
-        const sealed = await send_in_order(next);
-
-        expect(Object.keys(sealed.recipient_metas ?? {})).toEqual([GUEST]);
-        expect(
-          JSON.parse(
-            await read_copy(sealed.recipient_metas![GUEST], other_account),
-          ),
-        ).toEqual(empty_copy);
-      }
-      expect(await is_recipient_flagged_untrusted(GUEST)).toBe(false);
-    });
-
-    it("sends no file copy while the saved session can't be read", async () => {
-      await lose_saved_keys(3);
-      h.broken = RATCHET_STATE_PREFIX;
-
-      const first_contacts = await find_first_contacts([GUEST], SENDER);
-
-      expect([...first_contacts]).toEqual([]);
-      await expect(send(false)).rejects.toThrow(refused);
-      await expect(seal_file(first_contacts)).rejects.toThrow();
-      expect(await lookup_owner_key_pin(GUEST)).toBeNull();
-      expect(await is_recipient_flagged_untrusted(GUEST)).toBe(true);
+        for (const next of [order, "text, then a file"]) {
+          await expect_full_copy(await send_in_order(next), other_account);
+        }
+        expect(await is_recipient_flagged_untrusted(GUEST)).toBe(false);
+      });
     });
 
     it("goes unasked after the organizer's own keys changed", async () => {
       await lose_saved_keys(3);
       await change_own_keys();
-
-      const sealed = await send_in_order("text, then a file");
-
-      expect(
-        JSON.parse(
-          await read_copy(sealed.recipient_metas![GUEST], other_account),
-        ),
-      ).toEqual(empty_copy);
+      await expect_full_copy(
+        await send_in_order("text, then a file"),
+        other_account,
+      );
     });
 
     it("goes unasked when the saved session can't be opened", async () => {
@@ -1062,34 +1059,10 @@ describe("an account key first seen after mail from the guest", () => {
       for (const name of [...h.store.keys()]) {
         if (name.startsWith(RATCHET_STATE_PREFIX)) h.store.set(name, null);
       }
-
-      const sealed = await send_in_order("a file first");
-
-      expect(
-        JSON.parse(
-          await read_copy(sealed.recipient_metas![GUEST], other_account),
-        ),
-      ).toEqual(empty_copy);
-    });
-
-    it.each(orders)("waits for one review below 3: %s", async (order) => {
-      await lose_saved_keys(2);
-      await expect(send_in_order(order)).rejects.toThrow(refused);
-
-      const prompt = vi.fn(async () => true);
-
-      set_contact_key_prompt_handler(prompt);
-      expect(await review_contact_key(GUEST)).toBe("trusted");
-      await send(false);
-
-      const { sealed, key } = await seal_file(
-        await find_first_contacts([GUEST], SENDER),
+      await expect_full_copy(
+        await send_in_order("a file first"),
+        other_account,
       );
-
-      expect(
-        await read_copy(sealed.recipient_encrypted_meta!, other_account),
-      ).toContain(key);
-      expect(prompt).toHaveBeenCalledTimes(1);
     });
 
     it("waits for one review when the published keys are missing", async () => {

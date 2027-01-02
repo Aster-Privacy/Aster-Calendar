@@ -25,8 +25,6 @@ import { describe_send_refusal } from "./send_refusal";
 import {
   encrypt_attachments_for_send,
   prepare_external_attachments,
-  plan_sealed_attachments,
-  wipe_sealed_attachment_plan,
 } from "./crypto/attachment_crypto";
 import { array_to_base64 } from "./crypto/envelope";
 import { encrypt_secure_message } from "./crypto/secure_message_crypto";
@@ -152,17 +150,14 @@ export async function execute_send(
     inline_images.length > 0 ? recipient_body : email.body;
   const all_attachments = [...(email.attachments || []), ...inline_attachments];
 
-  const attachment_plan = await plan_sealed_attachments(all_attachments);
-
   const bundled_body_for_recipient = build_subject_bundle(
     email.subject || "",
     body_for_recipient,
-    attachment_plan.manifest,
   );
 
   const first_contacts =
     all_attachments.length > 0
-      ? await find_first_contacts(all_recipients, sender_email)
+      ? await find_first_contacts(all_recipients)
       : new Set<string>();
 
   const {
@@ -254,13 +249,10 @@ export async function execute_send(
       { to: email.to, cc: email.cc, bcc: email.bcc },
       internal_copy_is_encrypted,
       client_copies !== undefined,
-      attachment_plan.session_keys,
       sender_email,
       first_contacts,
     );
   }
-
-  wipe_sealed_attachment_plan(attachment_plan);
 
   const request: Parameters<typeof send_simple_email>[0] = {
     client_send_id: resolve_client_send_id(email.client_send_id, email.id),

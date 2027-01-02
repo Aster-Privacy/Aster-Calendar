@@ -24,11 +24,13 @@ import {
   get_recipient_public_key,
 } from "./api/keys";
 import { is_internal_recipient } from "./recipient_classification";
-import { has_session } from "./listed_file_support";
+import { has_session } from "./saved_session";
 import { create_error } from "./send_queue_types";
 import {
   check_owner_key_pin,
   flag_recipient_untrusted,
+  is_owner_key_awaiting_review,
+  is_owner_key_evidence_readable,
   is_owner_key_held,
   is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
@@ -189,23 +191,59 @@ export async function refuse_known_sender(
   throw create_error("encryption_failed", errors.recipient_key_untrusted);
 }
 
+async function is_contact_history_readable(
+  recipient: string,
+): Promise<boolean> {
+  return (
+    (await sender_history_before_send(recipient, null)) !== "unreadable" &&
+    (await is_owner_key_evidence_readable(recipient.trim().toLowerCase()))
+  );
+}
+
 export async function find_first_contacts(
   recipients: string[],
-  sender_email: string,
 ): Promise<Set<string>> {
   const found = new Set<string>();
 
   for (const recipient of recipients.filter(is_internal_recipient)) {
     if (
       (await identity_pin_before_send(recipient)) === "absent" &&
-      (await sender_history_before_send(recipient, sender_email)) === "none" &&
-      !(await owner_key_pinned_before_send(recipient))
+      !(await owner_key_pinned_before_send(recipient)) &&
+      (await is_contact_history_readable(recipient))
     ) {
       found.add(recipient.trim().toLowerCase());
     }
   }
 
   return found;
+}
+
+async function refuse_unreviewed_file_key(
+  recipient: string,
+  opens_contact: boolean,
+): Promise<void> {
+  const { errors } = get_active_translations();
+  const pin_id = recipient.trim().toLowerCase();
+  const is_saved = await owner_key_pinned_before_send(recipient);
+  const presence = await identity_pin_before_send(recipient);
+
+  if (
+    presence === "unreadable" ||
+    ((!is_saved || (await is_owner_key_held(pin_id))) &&
+      !(await is_contact_history_readable(recipient)))
+  ) {
+    throw create_error("encryption_failed", errors.key_trust_check_failed);
+  }
+
+  const needs_review = is_saved
+    ? await is_owner_key_awaiting_review(pin_id)
+    : presence === "present" && !opens_contact;
+
+  if (!needs_review) return;
+
+  await flag_recipient_untrusted(pin_id);
+
+  throw create_error("encryption_failed", errors.recipient_key_untrusted);
 }
 
 async function refuse_held_account_key(recipient: string): Promise<void> {
@@ -273,7 +311,6 @@ export async function fetch_internal_public_keys(
   recipients: string[],
   first_contacts: ReadonlySet<string> = new Set(),
   sender_email: string | null = null,
-  body_lists_files: boolean = false,
 ): Promise<string[]> {
   const internal_recipients = recipients.filter(is_internal_recipient);
   const public_keys: string[] = [];
@@ -298,19 +335,13 @@ export async function fetch_internal_public_keys(
     }
 
     const opens_contact = first_contacts.has(recipient.trim().toLowerCase());
-    const session_sender = opens_contact ? null : sender_email;
 
-    if (!body_lists_files) {
-      await refuse_known_sender(
-        recipient,
-        await known_sender_history(recipient, session_sender),
-      );
-    }
+    await refuse_unreviewed_file_key(recipient, opens_contact);
     await assert_owner_key_trusted(
       recipient,
       key_response.data.public_key,
       opens_contact,
-      session_sender !== null && (await has_session(recipient, session_sender)),
+      sender_email !== null && (await has_session(recipient, sender_email)),
     );
     public_keys.push(key_response.data.public_key);
   }

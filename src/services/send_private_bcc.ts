@@ -21,12 +21,6 @@
 import type { Attachment } from "@/types/attachment";
 
 import { encrypt_for_recipients } from "./send_queue_body_encryption";
-import {
-  flag_recipient_untrusted,
-  is_first_owner_key_awaiting_proof,
-  is_owner_key_held,
-} from "./crypto/ratchet_identity_pin";
-import { sent_body_lists_files } from "./listed_file_support";
 import { fetch_internal_public_keys } from "./send_queue_recipients";
 import { is_internal_recipient } from "./recipient_classification";
 import { create_error, type EncryptionResult } from "./send_queue_types";
@@ -164,75 +158,23 @@ export async function encrypt_with_private_bcc(
       };
 }
 
-interface AttachmentRecipientKeys {
-  keys: string[];
-  listed_only: Record<string, string>;
-}
-
-async function recipient_keys_for_attachments(
-  addresses: string[],
-  sender_email: string,
-  first_contacts: ReadonlySet<string>,
-): Promise<AttachmentRecipientKeys> {
-  const keys: string[] = [];
-  const listed_only: Record<string, string> = {};
-
-  for (const address of addresses.filter(is_internal_recipient)) {
-    const pin_id = address.trim().toLowerCase();
-    const body_lists_files = await sent_body_lists_files(pin_id, sender_email);
-    const found = await fetch_internal_public_keys(
-      [address],
-      first_contacts,
-      sender_email,
-      body_lists_files,
-    );
-
-    const is_listed_only =
-      (await is_owner_key_held(pin_id)) ||
-      (body_lists_files && (await is_first_owner_key_awaiting_proof(pin_id)));
-
-    if (found.length === 0 || !is_listed_only) {
-      keys.push(...found);
-      continue;
-    }
-
-    if (!body_lists_files) {
-      await flag_recipient_untrusted(pin_id);
-
-      throw create_error(
-        "encryption_failed",
-        get_active_translations().errors.recipient_key_untrusted,
-      );
-    }
-
-    listed_only[address.trim()] = found[0];
-  }
-
-  return { keys, listed_only };
-}
-
 export async function encrypt_attachments_with_private_bcc(
   attachments: Attachment[],
   recipients: PrivateBccRecipients,
   internal_copy_is_encrypted: boolean,
   seal_shared_meta: boolean = false,
-  session_keys: Uint8Array[] | null = null,
-  sender_email: string = "",
+  sender_email: string | null = null,
   first_contacts: ReadonlySet<string> = new Set(),
 ): Promise<EncryptedAttachmentForSend[]> {
+  const fetch_keys = (addresses: string[]) =>
+    fetch_internal_public_keys(addresses, first_contacts, sender_email);
   const hidden = hidden_internal_bcc(recipients);
   const targets = shared_targets(recipients);
   const has_external = targets.some((r) => !is_internal_recipient(r));
   const shared_internal = unique_lower(targets.filter(is_internal_recipient));
 
   if (seal_shared_meta) {
-    const shared = await recipient_keys_for_attachments(
-      shared_internal,
-      sender_email,
-      first_contacts,
-    );
-    const sealed_listed_only = { ...shared.listed_only };
-    let sealing_keys = shared.keys;
+    let sealing_keys = await fetch_keys(shared_internal);
 
     if (sealing_keys.length === 0) {
       const own_key = await derive_own_public_key();
@@ -250,16 +192,7 @@ export async function encrypt_attachments_with_private_bcc(
     const sealed_private_keys: Record<string, string[]> = {};
 
     for (const recipient of hidden) {
-      const own_copy = await recipient_keys_for_attachments(
-        [recipient],
-        sender_email,
-        first_contacts,
-      );
-
-      Object.assign(sealed_listed_only, own_copy.listed_only);
-      if (own_copy.keys.length > 0) {
-        sealed_private_keys[recipient] = own_copy.keys;
-      }
+      sealed_private_keys[recipient] = await fetch_keys([recipient]);
     }
 
     return encrypt_attachments_for_send(
@@ -268,28 +201,15 @@ export async function encrypt_attachments_with_private_bcc(
       true,
       sealed_private_keys,
       null,
-      session_keys,
-      sealed_listed_only,
     );
   }
 
   const split_outside_copy = internal_copy_is_encrypted && has_external;
-  const shared = await recipient_keys_for_attachments(
+  let shared_keys = await fetch_keys(
     split_outside_copy ? shared_internal : targets,
-    sender_email,
-    first_contacts,
   );
-  const listed_only = { ...shared.listed_only };
-  const sealed_internal = shared_internal.filter(
-    (recipient) => !(recipient in shared.listed_only),
-  );
-  let shared_keys = shared.keys;
 
-  if (
-    shared_keys.length === 0 &&
-    (hidden.length > 0 || Object.keys(listed_only).length > 0) &&
-    !split_outside_copy
-  ) {
+  if (shared_keys.length === 0 && hidden.length > 0 && !split_outside_copy) {
     const own_key = await derive_own_public_key();
 
     shared_keys = own_key ? [own_key] : [];
@@ -298,7 +218,7 @@ export async function encrypt_attachments_with_private_bcc(
   if (
     internal_copy_is_encrypted &&
     shared_keys.length === 0 &&
-    (!split_outside_copy || sealed_internal.length > 0)
+    (!split_outside_copy || shared_internal.length > 0)
   ) {
     throw create_error(
       "encryption_failed",
@@ -309,14 +229,7 @@ export async function encrypt_attachments_with_private_bcc(
   const private_keys: Record<string, string[]> = {};
 
   for (const recipient of hidden) {
-    const own_copy = await recipient_keys_for_attachments(
-      [recipient],
-      sender_email,
-      first_contacts,
-    );
-
-    Object.assign(listed_only, own_copy.listed_only);
-    if (own_copy.keys.length > 0) private_keys[recipient] = own_copy.keys;
+    private_keys[recipient] = await fetch_keys([recipient]);
   }
 
   return encrypt_attachments_for_send(
@@ -324,8 +237,6 @@ export async function encrypt_attachments_with_private_bcc(
     shared_keys.length > 0 ? shared_keys : undefined,
     internal_copy_is_encrypted && !split_outside_copy,
     private_keys,
-    split_outside_copy ? sealed_internal : null,
-    session_keys,
-    listed_only,
+    split_outside_copy ? shared_internal : null,
   );
 }

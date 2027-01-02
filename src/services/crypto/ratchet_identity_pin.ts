@@ -39,6 +39,7 @@ import {
 import { KeyPinUnavailableError } from "./ratchet_types";
 import {
   prove_owner_key,
+  read_owner_key_evidence,
   store_owner_key_evidence,
   type OwnerKeyProof,
 } from "./owner_key_evidence";
@@ -53,7 +54,7 @@ interface StoredOwnerKeyPin {
   pinned_at: number;
   hosted?: boolean;
   held?: true;
-  first?: true;
+  late?: true;
 }
 
 interface StoredUntrustedFlag {
@@ -425,6 +426,17 @@ export async function note_owner_key_evidence(
   }
 }
 
+async function has_identity_pin(
+  storage_key: CryptoKey,
+  uid: string | null,
+  pin_id: string,
+): Promise<boolean> {
+  return load_pin(storage_key, uid, pin_id).then(
+    (pin) => pin !== null && pin !== undefined,
+    () => true,
+  );
+}
+
 async function first_owner_key_proof(
   storage_key: CryptoKey,
   uid: string | null,
@@ -451,33 +463,26 @@ async function first_owner_key_proof(
   if (received?.length !== 0 || reuses_session) return "unproven";
   if (opens_contact) return "new";
 
-  const has_identity = await load_pin(storage_key, uid, pin_id).then(
-    (pin) => pin !== null && pin !== undefined,
-    () => true,
-  );
-
-  return has_identity ? "unproven" : "new";
+  return (await has_identity_pin(storage_key, uid, pin_id))
+    ? "unproven"
+    : "new";
 }
 
-export async function is_owner_key_held(pin_id: string): Promise<boolean> {
-  return lacks_owner_key_proof(pin_id, "held");
-}
-
-export async function is_first_owner_key_awaiting_proof(
-  pin_id: string,
-): Promise<boolean> {
-  if (!(await lacks_owner_key_proof(pin_id, "first"))) return false;
-
+async function received_identities(pin_id: string): Promise<string[]> {
   const { read_identity_history } =
     await import("./sender_identity_authentication");
 
-  return (await read_identity_history(pin_id))?.length !== 0;
+  return Promise.all(
+    ((await read_identity_history(pin_id)) ?? []).map((key) =>
+      compute_hash(base64_to_array(key)),
+    ),
+  );
 }
 
-async function lacks_owner_key_proof(
-  pin_id: string,
-  mark: "held" | "first",
-): Promise<boolean> {
+async function load_unproven_owner_key(pin_id: string): Promise<{
+  owner: StoredOwnerKeyPin;
+  proof: OwnerKeyProof;
+} | null> {
   const storage_key = await get_pin_storage_key();
   const uid = await current_account_uid();
   const owner = await load_saved_pin<StoredOwnerKeyPin>(
@@ -487,20 +492,46 @@ async function lacks_owner_key_proof(
     pin_id,
   );
 
-  if (!owner?.[mark]) return false;
+  if (!owner?.held && !owner?.late) return null;
 
   const identity = await load_pin(storage_key, uid, pin_id);
-
-  return (
-    !identity ||
-    (await prove_owner_key(
-      storage_key,
-      uid,
-      pin_id,
-      [identity.fingerprint],
-      owner.fingerprint,
-    )) !== "matched"
+  const proof = await prove_owner_key(
+    storage_key,
+    uid,
+    pin_id,
+    identity ? [identity.fingerprint] : await received_identities(pin_id),
+    owner.fingerprint,
   );
+
+  return proof === "matched" ? null : { owner, proof };
+}
+
+export async function is_owner_key_held(pin_id: string): Promise<boolean> {
+  return (await load_unproven_owner_key(pin_id))?.owner.held === true;
+}
+
+export async function is_owner_key_awaiting_review(
+  pin_id: string,
+): Promise<boolean> {
+  const found = await load_unproven_owner_key(pin_id);
+
+  return found?.owner.late === true || found?.proof === "conflict";
+}
+
+export async function is_owner_key_evidence_readable(
+  pin_id: string,
+): Promise<boolean> {
+  try {
+    await read_owner_key_evidence(
+      await get_pin_storage_key(),
+      await current_account_uid(),
+      pin_id,
+    );
+
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function check_owner_key_pin(
@@ -561,6 +592,12 @@ export async function check_owner_key_pin(
   if (proof === "conflict") return "changed";
   if (!commit) return "first";
 
+  const is_late =
+    !existing &&
+    !opens_contact &&
+    proof === "unproven" &&
+    (await has_identity_pin(storage_key, uid, pin_id));
+
   try {
     await scoped_set(
       OWNER_KEY_PIN_PREFIX,
@@ -573,7 +610,7 @@ export async function check_owner_key_pin(
         ...(existing?.held || proof === "unproven"
           ? { held: true as const }
           : {}),
-        ...(existing?.first || proof === "new" ? { first: true as const } : {}),
+        ...(existing?.late || is_late ? { late: true as const } : {}),
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );
