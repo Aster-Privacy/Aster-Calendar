@@ -571,6 +571,7 @@ describe("review_contact_key", () => {
 
   it("says when a contact known from mail publishes only an account key", async () => {
     h.store.clear();
+    clear_sender_identity_authentication_cache();
     h.store.set(await saved_name(SENDER_HISTORY_PREFIX), [SAVED_KEY]);
     h.identity = null;
     h.identity_absent = true;

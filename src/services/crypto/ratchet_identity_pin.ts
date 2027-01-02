@@ -247,7 +247,7 @@ export async function check_and_pin_identity(
     }
 
     if (existing.fingerprint !== fingerprint) {
-      if (!verified || (await is_owner_key_held(pin_id))) {
+      if (!verified || (!address_rooted && (await is_owner_key_held(pin_id)))) {
         return "drift";
       }
 
@@ -430,6 +430,7 @@ async function first_owner_key_proof(
   pin_id: string,
   identity_key: string | undefined,
   owner_fingerprint: string,
+  opens_contact: boolean,
 ): Promise<OwnerKeyProof> {
   const { read_identity_history } =
     await import("./sender_identity_authentication");
@@ -445,7 +446,15 @@ async function first_owner_key_proof(
 
   if (proof !== "unproven") return proof;
 
-  return received?.length === 0 ? "new" : "unproven";
+  if (received?.length !== 0) return "unproven";
+  if (opens_contact) return "new";
+
+  const has_identity = await load_pin(storage_key, uid, pin_id).then(
+    (pin) => pin !== null && pin !== undefined,
+    () => true,
+  );
+
+  return has_identity ? "unproven" : "new";
 }
 
 export async function is_owner_key_held(pin_id: string): Promise<boolean> {
@@ -480,6 +489,7 @@ export async function check_owner_key_pin(
   commit: boolean = true,
   hosted: boolean = false,
   identity_key?: string,
+  opens_contact: boolean = false,
 ): Promise<OwnerKeyPinStatus> {
   if (!pin_id || !armored_public_key) return "unknown";
 
@@ -523,6 +533,7 @@ export async function check_owner_key_pin(
         pin_id,
         identity_key,
         fingerprint,
+        opens_contact,
       );
 
   if (proof === "conflict") return "changed";

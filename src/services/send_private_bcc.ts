@@ -171,12 +171,13 @@ interface AttachmentRecipientKeys {
 async function recipient_keys_for_attachments(
   addresses: string[],
   sender_email: string,
+  first_contacts: ReadonlySet<string>,
 ): Promise<AttachmentRecipientKeys> {
   const keys: string[] = [];
   const listed_only: Record<string, string> = {};
 
   for (const address of addresses.filter(is_internal_recipient)) {
-    const found = await fetch_internal_public_keys([address]);
+    const found = await fetch_internal_public_keys([address], first_contacts);
     const pin_id = address.trim().toLowerCase();
 
     if (found.length === 0 || !(await is_owner_key_held(pin_id))) {
@@ -206,6 +207,7 @@ export async function encrypt_attachments_with_private_bcc(
   seal_shared_meta: boolean = false,
   session_keys: Uint8Array[] | null = null,
   sender_email: string = "",
+  first_contacts: ReadonlySet<string> = new Set(),
 ): Promise<EncryptedAttachmentForSend[]> {
   const hidden = hidden_internal_bcc(recipients);
   const targets = shared_targets(recipients);
@@ -216,6 +218,7 @@ export async function encrypt_attachments_with_private_bcc(
     const shared = await recipient_keys_for_attachments(
       shared_internal,
       sender_email,
+      first_contacts,
     );
     const sealed_listed_only = { ...shared.listed_only };
     let sealing_keys = shared.keys;
@@ -239,6 +242,7 @@ export async function encrypt_attachments_with_private_bcc(
       const own_copy = await recipient_keys_for_attachments(
         [recipient],
         sender_email,
+        first_contacts,
       );
 
       Object.assign(sealed_listed_only, own_copy.listed_only);
@@ -262,6 +266,7 @@ export async function encrypt_attachments_with_private_bcc(
   const shared = await recipient_keys_for_attachments(
     split_outside_copy ? shared_internal : targets,
     sender_email,
+    first_contacts,
   );
   const listed_only = { ...shared.listed_only };
   const sealed_internal = shared_internal.filter(
@@ -296,6 +301,7 @@ export async function encrypt_attachments_with_private_bcc(
     const own_copy = await recipient_keys_for_attachments(
       [recipient],
       sender_email,
+      first_contacts,
     );
 
     Object.assign(listed_only, own_copy.listed_only);

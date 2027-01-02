@@ -105,7 +105,8 @@ vi.mock("@/services/api/client", () => ({
     get: vi.fn(async (url: string) => {
       if (h.lookup_fails) return { error: "failed", status: 503 };
 
-      return (url.includes("prekey-bundle") || url.includes("/identity/")) && h.bundle
+      return (url.includes("prekey-bundle") || url.includes("/identity/")) &&
+        h.bundle
         ? { data: h.bundle }
         : { code: "NOT_FOUND", status: 404 };
     }),
@@ -122,13 +123,23 @@ import {
 import { generate_ratchet_keys } from "./crypto/ratchet_manager";
 import { clear_ratchet_lookup_misses } from "./crypto/ratchet_prekey_bundle";
 import {
+  check_and_pin_identity,
   check_owner_key_pin,
+  is_owner_key_held,
   lookup_identity_pin_record,
   lookup_owner_key_pin,
   note_owner_key_evidence,
   owner_key_fingerprint,
 } from "./crypto/ratchet_identity_pin";
-import { sign_ratchet_prekey_bundle } from "./crypto/key_manager_pgp_signing";
+import {
+  sign_cleartext,
+  sign_ratchet_prekey_bundle,
+} from "./crypto/key_manager_pgp_signing";
+import { address_owner_binding_text } from "./crypto/address_entry_owner_binding";
+import {
+  sign_address_entry,
+  type SignedAddressEntry,
+} from "./crypto/address_identity_entry";
 import { decrypt_message } from "./crypto/key_manager";
 import { plan_sealed_attachments } from "./crypto/attachment_crypto";
 import { clear_ratchet_verification_status } from "./crypto/ratchet_verification_status";
@@ -141,6 +152,7 @@ import {
   encrypt_attachments_with_private_bcc,
   encrypt_with_private_bcc,
 } from "./send_private_bcc";
+import { find_first_contacts } from "./send_queue_recipients";
 
 import { get_active_translations } from "@/lib/i18n/translations";
 
@@ -336,7 +348,7 @@ describe("an account key first seen after mail from the guest", () => {
     );
   }
 
-  async function seal_file() {
+  async function seal_file(first_contacts?: ReadonlySet<string>) {
     const plan = await plan_sealed_attachments([file]);
     const [sealed] = await encrypt_attachments_with_private_bcc(
       [file],
@@ -345,6 +357,7 @@ describe("an account key first seen after mail from the guest", () => {
       false,
       plan.session_keys,
       SENDER,
+      first_contacts,
     );
 
     return { sealed, key: plan.manifest[0].key };
@@ -367,6 +380,25 @@ describe("an account key first seen after mail from the guest", () => {
     expect((await send(false)).sealed.encrypted_body).toContain(
       "double_ratchet",
     );
+  });
+
+  it("is reviewed exactly once when no message named it", async () => {
+    const ask = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(ask);
+    await publish(other_account);
+    await send(false);
+    forget_session();
+    await publish(other_account, later_keys);
+    await expect(send(false)).rejects.toThrow(refused);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    for (const with_file of [false, true, false]) {
+      forget_session();
+      expect((await send(with_file)).sealed.encrypted_body).toContain(
+        "double_ratchet",
+      );
+    }
+    expect(ask).toHaveBeenCalledTimes(1);
   });
 
   it.each([
@@ -414,6 +446,7 @@ describe("an account key first seen after mail from the guest", () => {
       [guest_keys.identity_public, later_keys.identity_public],
       {} as CryptoKey,
     );
+    clear_sender_identity_authentication_cache();
     expect(await check_owner_key_pin(GUEST, account.publicKey, false)).toBe(
       "first",
     );
@@ -536,7 +569,7 @@ describe("an account key first seen after mail from the guest", () => {
       session_key: "",
     });
     await expect(
-      read_copy(held.sealed.recipient_encrypted_meta, other_account),
+      read_copy(held.sealed.recipient_encrypted_meta!, other_account),
     ).rejects.toThrow();
 
     await name_account(other_account);
@@ -546,7 +579,7 @@ describe("an account key first seen after mail from the guest", () => {
     expect(proven.sealed).not.toHaveProperty("recipient_metas");
     expect(
       JSON.parse(
-        await read_copy(proven.sealed.recipient_encrypted_meta, other_account),
+        await read_copy(proven.sealed.recipient_encrypted_meta!, other_account),
       ),
     ).toMatchObject({ filename: "invite.ics", session_key: proven.key });
   });
@@ -588,7 +621,7 @@ describe("an account key first seen after mail from the guest", () => {
 
       expect(sealed).not.toHaveProperty("recipient_metas");
       expect(
-        await read_copy(sealed.recipient_encrypted_meta, other_account),
+        await read_copy(sealed.recipient_encrypted_meta!, other_account),
       ).toContain(key);
     },
   );
@@ -601,7 +634,7 @@ describe("an account key first seen after mail from the guest", () => {
 
     expect(sealed).not.toHaveProperty("recipient_metas");
     expect(
-      await read_copy(sealed.recipient_encrypted_meta, account),
+      await read_copy(sealed.recipient_encrypted_meta!, account),
     ).toContain(key);
   });
 
@@ -612,5 +645,171 @@ describe("an account key first seen after mail from the guest", () => {
     forget_session();
     await publish(other_account, later_keys);
     await expect(send(false)).rejects.toThrow(refused);
+  });
+
+  function guest_entry(): SignedAddressEntry {
+    const vault = {
+      identity_key: account.privateKey,
+      ratchet_identity_key: guest_keys.identity_jwk,
+      ratchet_identity_public: guest_keys.identity_public,
+      ratchet_signed_prekey: guest_keys.signed_prekey_jwk,
+      ratchet_signed_prekey_public: guest_keys.signed_prekey_public,
+      ratchet_pq_identity_key: guest_keys.pq_identity_secret,
+      ratchet_pq_identity_public: guest_keys.pq_identity_public,
+    } as Parameters<typeof sign_address_entry>[0];
+
+    return sign_address_entry(vault, GUEST)!;
+  }
+
+  async function publish_entry(): Promise<void> {
+    const entry = guest_entry();
+
+    clear_ratchet_lookup_misses();
+    h.owner_key = account.publicKey;
+    h.bundle = {
+      ...entry,
+      one_time_prekey: null,
+      pq_prekey: null,
+      x3dh_max_version: 3,
+      address_scoped: true,
+      owner_signature: await sign_cleartext(
+        account.privateKey,
+        PASSPHRASE,
+        address_owner_binding_text(entry.address, entry),
+      ),
+    };
+  }
+
+  async function save_from_address_entry(): Promise<void> {
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+    await check_and_pin_identity(
+      GUEST,
+      guest_entry().kem_identity_key,
+      true,
+      false,
+      null,
+      true,
+    );
+  }
+
+  it("is reviewed when the guest was saved from an address entry", async () => {
+    await save_from_address_entry();
+    await publish(other_account, later_keys);
+    await expect(seal_file()).rejects.toThrow(refused);
+    expect(await is_owner_key_held(GUEST)).toBe(true);
+    for (const with_file of [false, true, false]) {
+      await expect(send(with_file)).rejects.toThrow(refused);
+    }
+  });
+
+  it("waits for one review when a saved guest's keys are missing", async () => {
+    await save_from_address_entry();
+    h.owner_key = other_account.publicKey;
+    await expect(send(false)).rejects.toThrow();
+    await expect(seal_file()).rejects.toThrow(refused);
+    await expect(send(false)).rejects.toThrow(refused);
+
+    const prompt = vi.fn(async () => true);
+
+    set_contact_key_prompt_handler(prompt);
+    expect(await review_contact_key(GUEST)).toBe("trusted");
+    for (const with_file of [false, true]) {
+      clear_ratchet_lookup_misses();
+      await expect(send(with_file)).resolves.toBeDefined();
+    }
+    expect(prompt).toHaveBeenCalledTimes(1);
+  });
+
+  it("isn't saved for a known guest while the lookup fails", async () => {
+    await save_from_address_entry();
+    h.lookup_fails = true;
+    await expect(send(false)).rejects.toThrow();
+    expect(await lookup_owner_key_pin(GUEST)).toBeNull();
+    h.lookup_fails = false;
+    await publish_entry();
+    await expect(send(false)).resolves.toBeDefined();
+  });
+
+  it("isn't questioned for a saved guest whose keys never changed", async () => {
+    await save_from_address_entry();
+    for (let turn = 0; turn < 3; turn += 1) {
+      await publish_entry();
+      await send(false);
+      await expect(seal_file()).resolves.toBeDefined();
+    }
+  });
+
+  it.each([
+    ["a file", true],
+    ["text", false],
+  ])(
+    "isn't questioned for an address guest first sent %s",
+    async (_name, file_first) => {
+      h.store.clear();
+      clear_sender_identity_authentication_cache();
+      await publish_entry();
+      for (let turn = 0; turn < 3; turn += 1) {
+        const first_contacts = await find_first_contacts([GUEST]);
+
+        expect(first_contacts.has(GUEST)).toBe(turn === 0);
+        expect((await send(false)).sealed.encrypted_body).toContain(
+          "double_ratchet",
+        );
+        if (turn === 0 && !file_first) continue;
+
+        const { sealed, key } = await seal_file(first_contacts);
+
+        expect(sealed.recipient_metas === undefined).toBe(file_first);
+        if (file_first) {
+          expect(
+            await read_copy(sealed.recipient_encrypted_meta!, account),
+          ).toContain(key);
+        }
+      }
+    },
+  );
+
+  it("seals the first message's file as before", async () => {
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+    await publish(account);
+
+    const first_contacts = await find_first_contacts([GUEST]);
+
+    expect([...first_contacts]).toEqual([GUEST]);
+    await check_and_pin_identity(
+      GUEST,
+      guest_keys.identity_public,
+      true,
+      false,
+      null,
+      true,
+    );
+
+    const { sealed, key } = await seal_file(first_contacts);
+
+    expect(sealed).not.toHaveProperty("recipient_metas");
+    expect(
+      await read_copy(sealed.recipient_encrypted_meta!, account),
+    ).toContain(key);
+    expect(await is_owner_key_held(GUEST)).toBe(false);
+    expect(await find_first_contacts([GUEST])).toEqual(new Set());
+  });
+
+  it("isn't asked about when the saved address key signed the next one", async () => {
+    await save_from_address_entry();
+    await check_owner_key_pin(GUEST, other_account.publicKey);
+    expect(await is_owner_key_held(GUEST)).toBe(true);
+    expect(
+      await check_and_pin_identity(
+        GUEST,
+        later_keys.identity_public,
+        true,
+        false,
+        null,
+        true,
+      ),
+    ).not.toBe("drift");
   });
 });

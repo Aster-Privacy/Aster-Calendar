@@ -103,6 +103,8 @@ import {
   get_pinned_owner_key_fingerprint,
   is_recipient_flagged_untrusted,
   lookup_identity_pin_record,
+  note_owner_key_evidence,
+  owner_key_fingerprint,
   trust_recipient_keys,
 } from "@/services/crypto/ratchet_identity_pin";
 import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
@@ -261,6 +263,11 @@ describe("owner key pin when starting a session", () => {
     });
 
     it("keeps following an identity the owner key signs after that", async () => {
+      await note_owner_key_evidence(
+        RECIPIENT,
+        received.identity_public,
+        await owner_key_fingerprint(h.owner_key),
+      );
       expect(await send_to(received)).not.toBeNull();
       expect(await send_to(other)).not.toBeNull();
     });

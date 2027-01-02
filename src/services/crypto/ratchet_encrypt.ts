@@ -270,6 +270,7 @@ async function commit_bundle_owner_pin(
   verification: BundleVerification,
   recipient_email: string,
   identity_key: string,
+  opens_contact: boolean,
 ): Promise<void> {
   if (verification.verdict !== "verified" || !verification.owner_public_key) {
     return;
@@ -281,6 +282,7 @@ async function commit_bundle_owner_pin(
     true,
     true,
     identity_key,
+    opens_contact,
   );
 
   if (status !== "changed") return;
@@ -752,6 +754,7 @@ async function encrypt_for_ratchet_recipient_unlocked(
         bundle_verification,
         recipient_email,
         bundle.kem_identity_key,
+        identity_pin_status === "first",
       );
 
       const started = await start_sender_session(

@@ -81,12 +81,19 @@ export async function resolve_own_username_for_key_lookup(
 export async function assert_owner_key_trusted(
   recipient: string,
   armored_public_key: string,
+  opens_contact: boolean = false,
 ): Promise<void> {
   const pin_id = recipient.trim().toLowerCase();
 
   const owner_changed =
-    (await check_owner_key_pin(pin_id, armored_public_key, true, true)) ===
-    "changed";
+    (await check_owner_key_pin(
+      pin_id,
+      armored_public_key,
+      true,
+      true,
+      undefined,
+      opens_contact,
+    )) === "changed";
 
   if (!owner_changed && !(await is_recipient_flagged_untrusted(pin_id))) {
     return;
@@ -170,6 +177,24 @@ export async function refuse_known_sender(
   throw create_error("encryption_failed", errors.recipient_key_untrusted);
 }
 
+export async function find_first_contacts(
+  recipients: string[],
+): Promise<Set<string>> {
+  const found = new Set<string>();
+
+  for (const recipient of recipients.filter(is_internal_recipient)) {
+    if (
+      (await identity_pin_before_send(recipient)) === "absent" &&
+      (await sender_history_before_send(recipient)) === "none" &&
+      !(await owner_key_pinned_before_send(recipient))
+    ) {
+      found.add(recipient.trim().toLowerCase());
+    }
+  }
+
+  return found;
+}
+
 async function refuse_held_account_key(recipient: string): Promise<void> {
   const pin_id = recipient.trim().toLowerCase();
 
@@ -229,6 +254,7 @@ export async function assert_pgp_fallback_allowed(
 
 export async function fetch_internal_public_keys(
   recipients: string[],
+  first_contacts: ReadonlySet<string> = new Set(),
 ): Promise<string[]> {
   const internal_recipients = recipients.filter(is_internal_recipient);
   const public_keys: string[] = [];
@@ -253,7 +279,11 @@ export async function fetch_internal_public_keys(
     }
 
     await refuse_known_sender(recipient, await known_sender_history(recipient));
-    await assert_owner_key_trusted(recipient, key_response.data.public_key);
+    await assert_owner_key_trusted(
+      recipient,
+      key_response.data.public_key,
+      first_contacts.has(recipient.trim().toLowerCase()),
+    );
     public_keys.push(key_response.data.public_key);
   }
 

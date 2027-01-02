@@ -127,6 +127,11 @@ vi.mock("@/services/crypto/mail_metadata_core", () => ({
 vi.mock("@/services/crypto/attachment_crypto", () => ({
   encrypt_attachments_for_send: vi.fn(async () => []),
   prepare_external_attachments: vi.fn(() => []),
+  plan_sealed_attachments: vi.fn(async () => ({
+    session_keys: [],
+    manifest: [],
+  })),
+  wipe_sealed_attachment_plan: vi.fn(),
 }));
 
 vi.mock("@/services/crypto/secure_message_crypto", () => ({
