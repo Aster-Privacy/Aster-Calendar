@@ -69,7 +69,11 @@ import {
   record_peer_identity_event,
   type SenderIdentityStatus,
 } from "./ratchet_verification_status";
-import { open_recovery_lane } from "./ratchet_recovery_lane";
+import {
+  open_recovery_lane,
+  recovery_lane_sent_at,
+  recovery_lane_transcript,
+} from "./ratchet_recovery_lane";
 import {
   decrypt_with_peer_session,
   peer_conversation_ids,
@@ -781,6 +785,7 @@ interface RecoveryLaneCandidate {
   identity_public: string;
   pq_identity_secret: string;
   pq_identity_public: string;
+  address_form: string | null;
 }
 
 function recovery_lane_key_candidates(
@@ -790,6 +795,7 @@ function recovery_lane_key_candidates(
   const candidates: RecoveryLaneCandidate[] = [];
 
   const push = (source: {
+    address_form?: string;
     ratchet_identity_key?: string;
     ratchet_identity_public?: string;
     ratchet_pq_identity_key?: string;
@@ -806,6 +812,7 @@ function recovery_lane_key_candidates(
             source.ratchet_pq_identity_seed,
           ) ?? "",
         pq_identity_public: source.ratchet_pq_identity_public ?? "",
+        address_form: source.address_form ?? null,
       });
     }
   };
@@ -907,6 +914,10 @@ async function open_recovery_lane_message_key(
     ...candidates.filter((c) => c.identity_public !== data.recovery?.rid),
   ];
 
+  const sent_at = recovery_lane_sent_at(data.recovery);
+  const transcript =
+    sent_at === null ? null : recovery_lane_transcript(data, sent_at);
+
   let opened: string | null = null;
 
   for (const candidate of ordered) {
@@ -918,8 +929,10 @@ async function open_recovery_lane_message_key(
         identity_jwk: candidate.identity_jwk,
         identity_public: candidate.identity_public,
         pq_identity_secret: candidate.pq_identity_secret,
+        address_form: candidate.address_form,
       },
       candidate.pq_identity_public,
+      transcript,
     );
 
     if (message_key === null) continue;

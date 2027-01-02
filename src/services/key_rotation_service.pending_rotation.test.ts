@@ -162,6 +162,33 @@ describe("pending shared mailbox identity rotation", () => {
     expect(rotate_calls[0].new_identity_key).not.toBe(btoa(old_public));
   });
 
+  it("keeps the keys of an incomplete set", async () => {
+    const vault = {
+      ...(await pending_vault()),
+      ratchet_signed_prekey: undefined,
+      ratchet_signed_prekey_public: undefined,
+      ratchet_pq_identity_key: "old-pq-secret",
+      ratchet_pq_identity_public: "old-pq-public",
+    };
+    const result = await perform_key_rotation(
+      vault,
+      SECRET,
+      "family@astermail.org",
+      "family",
+      10,
+      btoa(await public_key_of(vault)),
+    );
+
+    expect(result.success).toBe(true);
+    expect(result.new_vault!.ratchet_previous_keys).toEqual([
+      expect.objectContaining({
+        ratchet_identity_key: "old-ratchet-identity",
+        ratchet_identity_public: "old-ratchet-identity-public",
+        ratchet_pq_identity_key: "old-pq-secret",
+      }),
+    ]);
+  });
+
   it("keeps a long ratchet key history in the vault it uploads", async () => {
     const history = Array.from({ length: 40 }, (_, i) => ({
       ratchet_identity_key: `past-private-${i}`,

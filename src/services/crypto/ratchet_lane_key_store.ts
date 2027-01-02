@@ -1,0 +1,298 @@
+//
+// Aster Communications Inc.
+//
+// Copyright (c) 2026 Aster Communications Inc.
+//
+// This file is part of this project.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the AGPLv3 as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// AGPLv3 for more details.
+//
+// You should have received a copy of the AGPLv3
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+import type { EncryptedVault } from "./key_manager";
+
+import { base64_to_array } from "./base64";
+import {
+  derive_lane_storage_seal_key,
+  lane_storage_attempt_id,
+  lane_storage_pq_secrets,
+} from "./lane_storage_secret";
+import { get_vault_from_memory, on_vault_cleared } from "./memory_key_store";
+import { holds_valid_pq_secret } from "./pq_secret_copies";
+import {
+  is_seal_key_sealed_private,
+  open_lane_key_private,
+  parse_lane_key_record,
+  signed_lane_key,
+  type LaneKeySecret,
+} from "./ratchet_lane_key";
+import { fetch_refreshed_vault } from "./vault_refresh";
+
+import { api_client } from "@/services/api/client";
+
+export const RECOVERY_LANE_CAPABILITY_VERSION = 3;
+export const KEYED_LANE_CAPABILITY_VERSION = 2;
+
+const OWN_LANE_KEY_API = "/crypto/v1/ratchet/lane-key/own";
+const OWN_REFRESH_MS = 60 * 1000;
+const UNOPENED_ROW_LIMIT = 512;
+
+interface OwnLaneIdentity {
+  identity_jwk: string;
+  identity_public: string;
+  address_form: string | null;
+}
+
+interface OwnLaneKeyRow {
+  record: string;
+  sealed_private: string;
+}
+
+const own_secrets = new Map<string, LaneKeySecret>();
+const unopened_rows = new Set<string>();
+const unreadable_rows = new Set<string>();
+const own_rows = new Map<
+  string,
+  { rows: OwnLaneKeyRow[]; fetched_at: number }
+>();
+let vault_listener_armed = false;
+
+function wipe_lane_key_cache(): void {
+  for (const secret of own_secrets.values()) {
+    secret.ec_private.fill(0);
+    secret.pq_secret.fill(0);
+  }
+  own_secrets.clear();
+  own_rows.clear();
+  unopened_rows.clear();
+  unreadable_rows.clear();
+}
+
+function arm_vault_listener(): void {
+  if (vault_listener_armed) return;
+  on_vault_cleared(wipe_lane_key_cache);
+  vault_listener_armed = true;
+}
+
+async function load_own_rows(
+  identity_public: string,
+  force: boolean,
+): Promise<OwnLaneKeyRow[]> {
+  const cached = own_rows.get(identity_public);
+
+  if (cached && (!force || Date.now() - cached.fetched_at < OWN_REFRESH_MS)) {
+    return cached.rows;
+  }
+
+  const response = await api_client.get<{ keys: OwnLaneKeyRow[] }>(
+    `${OWN_LANE_KEY_API}?identity=${encodeURIComponent(identity_public)}`,
+  );
+
+  if (response.error || !Array.isArray(response.data?.keys)) {
+    throw new Error("lane keys unavailable");
+  }
+
+  own_rows.set(identity_public, {
+    rows: response.data.keys,
+    fetched_at: Date.now(),
+  });
+
+  return response.data.keys;
+}
+
+function find_row(
+  rows: OwnLaneKeyRow[],
+  identity_public: string,
+  lane_key_id: number,
+): OwnLaneKeyRow | undefined {
+  return rows.find((row) => {
+    const key = parse_lane_key_record(row.record)?.key;
+
+    return (
+      key?.lane_key_id === lane_key_id &&
+      key.identity_public === identity_public
+    );
+  });
+}
+
+function open_seal_key(encoded: string, record: string): Uint8Array | null {
+  let pq_secret: Uint8Array | null = null;
+
+  try {
+    pq_secret = base64_to_array(encoded);
+
+    return derive_lane_storage_seal_key(pq_secret, record);
+  } catch {
+    return null;
+  } finally {
+    pq_secret?.fill(0);
+  }
+}
+
+function remember_unopened(attempt_id: string): void {
+  if (unopened_rows.size >= UNOPENED_ROW_LIMIT) unopened_rows.clear();
+
+  unopened_rows.add(attempt_id);
+}
+
+async function open_with_vault(
+  own: OwnLaneIdentity,
+  row: OwnLaneKeyRow,
+  vault: EncryptedVault | null | undefined,
+): Promise<LaneKeySecret | null> {
+  if (!vault) return null;
+
+  const attempt_id = lane_storage_attempt_id(
+    vault,
+    own.identity_jwk,
+    own.address_form,
+    row.record,
+    row.sealed_private,
+  );
+
+  if (unopened_rows.has(attempt_id)) return null;
+
+  for (const encoded of lane_storage_pq_secrets(
+    vault,
+    own.identity_public,
+    own.address_form,
+  )) {
+    const seal_key = open_seal_key(encoded, row.record);
+
+    if (!seal_key) continue;
+
+    try {
+      const secret = await open_lane_key_private(
+        own.identity_jwk,
+        row.record,
+        row.sealed_private,
+        seal_key,
+      );
+
+      if (secret) return secret;
+    } finally {
+      seal_key.fill(0);
+    }
+  }
+
+  remember_unopened(attempt_id);
+
+  return null;
+}
+
+async function open_own_row(
+  own: OwnLaneIdentity,
+  row: OwnLaneKeyRow,
+): Promise<LaneKeySecret | null> {
+  if (!is_seal_key_sealed_private(row.sealed_private)) {
+    return open_lane_key_private(
+      own.identity_jwk,
+      row.record,
+      row.sealed_private,
+    );
+  }
+
+  const held =
+    (await open_with_vault(own, row, get_vault_from_memory())) ??
+    (await open_with_vault(
+      own,
+      row,
+      (await fetch_refreshed_vault().catch(() => null))?.vault,
+    ));
+  const row_id = `${row.record}|${row.sealed_private}`;
+
+  if (held) {
+    unreadable_rows.delete(row_id);
+  } else if (signed_lane_key(row.record, own.identity_public)) {
+    unreadable_rows.add(row_id);
+  }
+
+  return held;
+}
+
+export async function readable_lane_version(): Promise<number | null> {
+  const vault = get_vault_from_memory();
+
+  if (
+    !vault?.ratchet_identity_key ||
+    !vault.ratchet_identity_public ||
+    !holds_valid_pq_secret(vault)
+  ) {
+    return KEYED_LANE_CAPABILITY_VERSION;
+  }
+
+  const own = {
+    identity_jwk: vault.ratchet_identity_key,
+    identity_public: vault.ratchet_identity_public,
+    address_form: null,
+  };
+
+  try {
+    arm_vault_listener();
+
+    for (const row of await load_own_rows(own.identity_public, true)) {
+      if (!is_seal_key_sealed_private(row.sealed_private)) continue;
+
+      const secret = await open_own_row(own, row);
+
+      secret?.ec_private.fill(0);
+      secret?.pq_secret.fill(0);
+    }
+  } catch {
+    return unreadable_rows.size === 0 ? null : KEYED_LANE_CAPABILITY_VERSION;
+  }
+
+  return unreadable_rows.size === 0
+    ? RECOVERY_LANE_CAPABILITY_VERSION
+    : KEYED_LANE_CAPABILITY_VERSION;
+}
+
+export async function own_lane_key_secret(
+  identity_jwk: string,
+  identity_public: string,
+  lane_key_id: number,
+  address_form: string | null = null,
+): Promise<LaneKeySecret | null> {
+  const cache_key = `${identity_public}:${lane_key_id}`;
+  const cached = own_secrets.get(cache_key);
+
+  if (cached) return cached;
+
+  try {
+    arm_vault_listener();
+
+    const row =
+      find_row(
+        await load_own_rows(identity_public, false),
+        identity_public,
+        lane_key_id,
+      ) ??
+      find_row(
+        await load_own_rows(identity_public, true),
+        identity_public,
+        lane_key_id,
+      );
+
+    if (!row) return null;
+
+    const secret = await open_own_row(
+      { identity_jwk, identity_public, address_form },
+      row,
+    );
+
+    if (secret) own_secrets.set(cache_key, secret);
+
+    return secret;
+  } catch {
+    return null;
+  }
+}

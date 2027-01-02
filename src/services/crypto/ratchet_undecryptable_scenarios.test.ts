@@ -20,6 +20,8 @@
 //
 import type { EncryptedVault } from "@/services/crypto/key_manager";
 
+import { p256 } from "@noble/curves/nist";
+import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 vi.mock("@/services/crypto/key_manager_pgp", async (import_original) => ({
@@ -36,6 +38,7 @@ vi.mock("@/services/crypto/key_manager_pgp", async (import_original) => ({
 const h = vi.hoisted(() => ({
   vault: null as unknown,
   bundle: null as unknown,
+  lane_rows: [] as unknown[],
   store: new Map<string, unknown>(),
 }));
 
@@ -45,6 +48,7 @@ vi.mock("@/services/crypto/memory_key_store", () => ({
   get_passphrase_bytes: () => null,
   get_derived_encryption_key: () => new Uint8Array(32).fill(7),
   has_vault_in_memory: () => h.vault !== null,
+  on_vault_cleared: vi.fn(),
   store_vault_in_memory: vi.fn(async (vault: unknown) => {
     h.vault = vault;
   }),
@@ -97,7 +101,9 @@ vi.mock("@/services/api/client", () => ({
     get: vi.fn(async (url: string) =>
       url.includes("prekey-bundle")
         ? { data: h.bundle }
-        : { code: "NOT_FOUND" },
+        : url.includes("/lane-key/own?")
+          ? { data: { keys: h.lane_rows } }
+          : { code: "NOT_FOUND" },
     ),
     put: vi.fn(async () => ({ data: { state_version: 1 } })),
     post: vi.fn(async () => ({ data: { state_version: 1 } })),
@@ -145,6 +151,14 @@ import {
   clear_sender_identity_authentication_cache,
   note_message_sender_identity,
 } from "@/services/crypto/sender_identity_authentication";
+import { array_to_base64, base64_to_array } from "@/services/crypto/base64";
+import { lane_key_agreement } from "@/services/crypto/ratchet_lane_key";
+import {
+  KEYED_LANE_LABEL,
+  keyed_binding_info,
+} from "@/services/crypto/ratchet_recovery_lane_keyed";
+import keyed_vectors from "@/services/crypto/recovery_lane_keyed_vectors.json";
+import type { RatchetRecipientData } from "@/services/crypto/ratchet_types";
 import * as recovery_lane from "@/services/crypto/ratchet_recovery_lane";
 import { is_ratchet_verified_body } from "@/utils/email_crypto";
 import {
@@ -262,10 +276,68 @@ function recovery_of(envelope_json: string) {
   return parsed.recipients[RECIPIENT].recovery ?? null;
 }
 
+async function seal_keyed_lane(
+  message_key: string,
+  conversation_id: string,
+  sender_vault: EncryptedVault,
+  data: RatchetRecipientData,
+): Promise<recovery_lane.RecoveryLaneData> {
+  const { inputs, expected } = keyed_vectors;
+  const ephemeral = p256.utils.randomPrivateKey();
+  const epk = array_to_base64(p256.getPublicKey(ephemeral, false));
+  const kem = ml_kem768.encapsulate(base64_to_array(expected.lane_pq_public));
+  const kem_ct = array_to_base64(kem.cipherText);
+  const sent_at = 1798000000;
+  const info = await keyed_binding_info(
+    conversation_id,
+    sender_vault.ratchet_identity_public!,
+    {
+      lane_key_id: inputs.lane_key_id,
+      not_after: inputs.not_after,
+      identity_public: inputs.recipient_identity_public,
+      ec_public: expected.lane_ec_public,
+      pq_public: expected.lane_pq_public,
+    },
+    epk,
+    kem_ct,
+    recovery_lane.recovery_lane_transcript(data, sent_at),
+  );
+  const key = await recovery_lane.derive_lane_key(
+    [
+      lane_key_agreement(ephemeral, base64_to_array(expected.lane_ec_public)),
+      await recovery_lane.static_agreement(
+        sender_vault.ratchet_identity_key!,
+        inputs.recipient_identity_public,
+      ),
+      kem.sharedSecret,
+    ],
+    info,
+    KEYED_LANE_LABEL,
+  );
+  const nonce = crypto.getRandomValues(new Uint8Array(12));
+  const sealed = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv: nonce, additionalData: info },
+    key,
+    new TextEncoder().encode(message_key),
+  );
+
+  return {
+    v: 2,
+    lk: inputs.lane_key_id,
+    epk,
+    kem_ct,
+    rid: inputs.recipient_identity_public,
+    sct: array_to_base64(new Uint8Array(sealed)),
+    snonce: array_to_base64(nonce),
+    t: sent_at,
+  };
+}
+
 describe("undecryptable-message failure modes", () => {
   beforeEach(() => {
     h.vault = null;
     h.bundle = null;
+    h.lane_rows = [];
     h.store.clear();
     localStorage.clear();
   });
@@ -378,6 +450,44 @@ describe("undecryptable-message failure modes", () => {
     expect(
       await receive_without_recovery_lane(fourth, receiver_vault, "m4"),
     ).toBe("four");
+  });
+
+  it("opens a message through a lane sealed to a stored lane key", async () => {
+    const sender_vault = make_vault((await generate_ratchet_keys())!);
+    const receiver_vault = {
+      ...make_vault((await generate_ratchet_keys())!),
+      ratchet_identity_key: keyed_vectors.inputs.recipient_identity_jwk,
+      ratchet_identity_public: keyed_vectors.inputs.recipient_identity_public,
+    };
+    const seal = vi.spyOn(recovery_lane, "seal_recovery_lane");
+
+    h.bundle = bundle_for(receiver_vault);
+
+    const parsed = parse_ratchet_envelope(
+      await send("sealed to a lane key", sender_vault),
+    )!;
+    const [message_key, conversation_id] = seal.mock.calls[0];
+    const data = parsed.recipients[RECIPIENT];
+
+    seal.mockRestore();
+    h.store.clear();
+    data.recovery = await seal_keyed_lane(
+      message_key,
+      conversation_id,
+      sender_vault,
+      data,
+    );
+    data.ephemeral_key = "";
+    h.lane_rows = [
+      {
+        record: keyed_vectors.expected.record,
+        sealed_private: keyed_vectors.expected.sealed_private,
+      },
+    ];
+
+    expect(
+      await receive(JSON.stringify(parsed), receiver_vault, "keyed-1"),
+    ).toBe("sealed to a lane key");
   });
 
   it("recovers when a second device clobbers the shared ratchet state", async () => {
@@ -736,6 +846,7 @@ describe("recovery lane trust", () => {
   beforeEach(() => {
     h.vault = null;
     h.bundle = null;
+    h.lane_rows = [];
     h.store.clear();
     vi.mocked(upload_to_escrow).mockClear();
     vi.mocked(set_cached_ratchet_plaintext).mockClear();

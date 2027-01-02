@@ -108,6 +108,31 @@ function keks_of(vault: EncryptedVault): string[] {
 }
 
 describe("carry_vault_through_reset", () => {
+  it("carries the keys of an incomplete set", LONG_TEST, async () => {
+    const old_vault: EncryptedVault = {
+      ...(await fresh_vault_for(OLD_PASSWORD)),
+      ...(await ratchet_fields()),
+      ratchet_signed_prekey: undefined,
+      ratchet_signed_prekey_public: undefined,
+      ratchet_pq_identity_key: "old-pq-secret",
+      ratchet_pq_identity_public: "old-pq-public",
+    };
+    const carried = await carry_vault_through_reset(
+      old_vault,
+      OLD_PASSWORD,
+      await fresh_vault_for(NEW_PASSWORD),
+      NEW_PASSWORD,
+    );
+
+    expect(carried.ratchet_previous_keys).toEqual([
+      expect.objectContaining({
+        ratchet_identity_key: old_vault.ratchet_identity_key,
+        ratchet_identity_public: old_vault.ratchet_identity_public,
+        ratchet_pq_identity_key: "old-pq-secret",
+      }),
+    ]);
+  });
+
   it(
     "keeps the master key and relocks the identity key under the new password",
     LONG_TEST,
