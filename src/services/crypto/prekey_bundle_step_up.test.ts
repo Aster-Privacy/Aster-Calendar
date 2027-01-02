@@ -20,7 +20,10 @@
 //
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { register_bundle_step_up } from "@/services/crypto/prekey_bundle_step_up";
+import {
+  decline_bundle_step_up,
+  register_bundle_step_up,
+} from "@/services/crypto/prekey_bundle_step_up";
 
 const put = vi.fn();
 let held_vault: unknown = null;
@@ -109,5 +112,28 @@ describe("prekey bundle publish confirmation", () => {
     await upload_prekey_bundle_result(vault_for("dGhpcmQ="));
 
     expect(prompt).toHaveBeenCalledTimes(1);
+  });
+
+  it("waits a day after a canceled prompt, also after a restart", async () => {
+    const identity = "Zm91cnRo";
+    const start = Date.now();
+    const now = vi.spyOn(Date, "now").mockReturnValue(start);
+
+    decline_bundle_step_up(identity);
+
+    vi.resetModules();
+    const restarted = await import(
+      "@/services/crypto/prekey_bundle_step_up"
+    );
+
+    restarted.register_bundle_step_up(prompt);
+    now.mockReturnValue(start + 23 * 60 * 60 * 1000);
+    restarted.request_bundle_step_up(identity, async () => true);
+    expect(prompt).not.toHaveBeenCalled();
+
+    now.mockReturnValue(start + 25 * 60 * 60 * 1000);
+    restarted.request_bundle_step_up(identity, async () => true);
+    expect(prompt).toHaveBeenCalledTimes(1);
+    now.mockRestore();
   });
 });

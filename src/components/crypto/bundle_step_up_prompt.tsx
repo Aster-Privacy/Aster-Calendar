@@ -25,6 +25,7 @@ import { useEffect, useState } from "react";
 import { StepUpModal } from "@/components/settings/step_up_modal";
 import { use_i18n } from "@/lib/i18n/context";
 import {
+  decline_bundle_step_up,
   register_bundle_step_up,
   type BundleStepUpRequest,
 } from "@/services/crypto/prekey_bundle_step_up";
@@ -43,6 +44,11 @@ export function BundleStepUpPrompt(): React.ReactElement | null {
     set_request(null);
   };
 
+  const decline = () => {
+    if (request) decline_bundle_step_up(request.identity_key);
+    set_request(null);
+  };
+
   if (!request) return null;
 
   return (
@@ -51,7 +57,7 @@ export function BundleStepUpPrompt(): React.ReactElement | null {
       confirm_label={t("common.confirm")}
       description={t("common.step_up_description")}
       is_open={true}
-      on_close={() => set_request(null)}
+      on_close={decline}
       on_confirm={confirm}
       title={t("auth.confirm_password")}
     />
