@@ -127,6 +127,12 @@ describe("ContactKeyPrompt", () => {
     return { answer };
   }
 
+  it("says when the known account key did not sign the key", async () => {
+    await open({ ...CHANGE, unsigned: true });
+
+    expect(container.textContent).toContain("common.key_trust_unsigned_detail");
+  });
+
   it("shows the address and both fingerprints and resolves true on confirm", async () => {
     const { answer } = await open(CHANGE);
 

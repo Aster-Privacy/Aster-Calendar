@@ -48,6 +48,8 @@ export const tr = {
     key_trust_absent_title: "Kayıtlı şifreleme anahtarı kaldırılsın mı?",
     key_trust_absent_message:
       "{{recipients}} için kayıtlı şifreleme anahtarı bu cihazda okunamıyor ve bu adres için bir şifreleme anahtarı bulunamadı. Kayıtlı anahtarı kaldırırsanız bu adres için ortaya çıkan bir sonraki anahtara ilk kullanımda güvenilir. Gönderirken hâlâ anahtar yoksa Aster dışındaki bir adrese giden davet, ayarlarınız şifrelemeyi zorunlu kılmıyorsa uçtan uca şifreleme olmadan gönderilir.",
+    key_trust_unsigned_detail:
+      "Bu yeni anahtar, {{email}} için kaydettiğiniz hesap anahtarıyla doğrulanamadı. Bu, bir kişi hesabını sıfırladığında veya hesap anahtarlarını yenilediğinde olur, ancak anahtarı başka biri de yayımlamış olabilir. Anahtara güvenmeden önce {{email}} ile başka bir yoldan iletişime geçin ve anahtarı karşılaştırın.",
     key_trust_partial_detail:
       "{{email}} için kayıtlı anahtarın bir bölümü okunamıyor ve yerine geçecek bir anahtar bulunamadı. Bu bölüm kaldırılır ve yerine ortaya çıkan bir sonraki anahtara ilk kullanımda güvenilir.",
     key_trust_unconfirmed_title: "Şifreleme anahtarı doğrulanmadı",
@@ -12948,7 +12950,7 @@ export const tr = {
       "Cihazlarınıza yeni bir istek göndermek için tekrar oturum açın.",
     sign_in_expired_title: "İsteğin süresi doldu",
     sign_in_match_number:
-      "Diğer cihazınız sorduğunda, onaylamak için bu numarayı girin.",
+      "Telefonunuzda veya onaylı başka bir cihazda Aster Mail'i açın, ardından bu numarayı girin.",
     sign_in_number_label: "Numaranız",
     sign_in_paused:
       "Çok fazla deneme yapıldığı için bu istek duraklatıldı. Birazdan devam edecek.",
@@ -12963,7 +12965,6 @@ export const tr = {
     sign_in_starting: "İstek başlatılıyor…",
     sign_in_use_code: "Bunun yerine Guard kodu kullan",
     sign_in_use_rescue: "Kurtarma kodunuzu kullanın",
-    sign_in_waiting_chip: "Onay bekleniyor",
     sign_in_waiting_description:
       "Aster Mail'i zaten oturum açılmış bir cihazda açın ve bu isteği onaylayın.",
     sign_in_waiting_title: "Bu oturum açmayı onaylayın",
@@ -13030,8 +13031,6 @@ export const tr = {
       "Cihazlarınızın hiçbiri bu oturum açmayı onaylayamıyor. Yeniden erişmek için kurtarma kodunuzu girin.",
     sign_in_rescue_paused:
       "Çok fazla deneme yapıldı. 15 dakika bekleyin, ardından kurtarma kodunuzu yeniden girin.",
-    sign_in_where_to_approve:
-      "İstek, telefonunuz gibi onaylı cihazlarınızdaki Aster Mail'de görünür. Onaylamak için orada Aster Mail'i açın. Şu anda o telefonu kullanıyorsanız onaylamak için Aster Mail'e geçin, ardından buraya dönün.",
   },
   plan_pricing: {
     title: "Tüm Aster için tek plan.",

@@ -18,15 +18,19 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
+import type { DirectoryEntry } from "./crypto/address_identity_directory";
+
 import {
   resolve_recipient_bundle,
   resolve_recipient_identity,
 } from "./crypto/address_identity_directory";
 import { get_current_account_id } from "./account_manager";
+import { verify_ratchet_prekey_bundle_detailed } from "./crypto/key_manager_pgp_signing";
 import {
   clear_ratchet_lookup_misses,
   is_address_identity_absent,
 } from "./crypto/ratchet_prekey_bundle";
+import { is_entry_signed_by_owner } from "./crypto/address_entry_owner_binding";
 import { base64_to_array, compute_hash } from "./crypto/key_manager_core";
 import {
   has_unopenable_saved_key,
@@ -50,6 +54,7 @@ export interface ContactKeyChange {
   email: string;
   saved_key_unreadable: boolean;
   removes_saved_key: boolean;
+  unsigned?: boolean;
   fingerprints: ContactKeyFingerprint[];
 }
 
@@ -63,6 +68,7 @@ interface PublishedContactKeys {
   bundle: RecipientBundleBinding | null;
   address_rooted: boolean;
   owner_public_key: string | null;
+  owner_signed: boolean;
 }
 
 let prompt_handler: ContactKeyPromptHandler | null = null;
@@ -71,6 +77,24 @@ export function set_contact_key_prompt_handler(
   handler: ContactKeyPromptHandler | null,
 ): void {
   prompt_handler = handler;
+}
+
+async function is_signed_by_owner(
+  pin_id: string,
+  { entry, scoped }: { entry: DirectoryEntry; scoped: boolean },
+  owner_public_key: string,
+): Promise<boolean> {
+  if (scoped) return is_entry_signed_by_owner(pin_id, entry, owner_public_key);
+
+  const { verdict } = await verify_ratchet_prekey_bundle_detailed(
+    entry.signed_prekey_signature,
+    entry.kem_identity_key,
+    entry.signed_prekey,
+    owner_public_key,
+    entry.pq_kem_public_key ?? null,
+  );
+
+  return verdict === "verified";
 }
 
 async function fetch_published_keys(
@@ -104,6 +128,10 @@ async function fetch_published_keys(
     },
     address_rooted: published?.scoped ?? false,
     owner_public_key,
+    owner_signed:
+      published !== null &&
+      owner_public_key !== null &&
+      (await is_signed_by_owner(pin_id, published, owner_public_key)),
   };
 }
 
@@ -114,6 +142,7 @@ function same_published_keys(
   return (
     shown.owner_public_key === current.owner_public_key &&
     shown.address_rooted === current.address_rooted &&
+    shown.owner_signed === current.owner_signed &&
     shown.bundle?.kem_identity_key === current.bundle?.kem_identity_key &&
     shown.bundle?.signed_prekey === current.bundle?.signed_prekey &&
     shown.bundle?.signed_prekey_signature ===
@@ -126,6 +155,18 @@ function base64_to_hex(value: string): string {
   return Array.from(base64_to_array(value), (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
+}
+
+function lacks_known_account_signature(
+  owner_signed: boolean,
+  saved_owner_key: string | null,
+  owner_changed: boolean,
+  identity_changed: boolean,
+): boolean {
+  if (!saved_owner_key) return false;
+  if (owner_changed) return true;
+
+  return identity_changed && !owner_signed;
 }
 
 async function describe_change(
@@ -143,6 +184,9 @@ async function describe_change(
     throw new KeyPinUnavailableError(pin_id);
   }
 
+  const saved_owner_key = saved_owner === "unreadable" ? null : saved_owner;
+  let owner_changed = false;
+  let identity_changed = false;
   const fingerprints: ContactKeyFingerprint[] = [];
   const add_fingerprint = (saved: string | null, current: string) => {
     fingerprints.push({ prior: saved === current ? null : saved, current });
@@ -150,10 +194,10 @@ async function describe_change(
 
   if (published.owner_public_key) {
     await load_openpgp();
-    add_fingerprint(
-      saved_owner === "unreadable" ? null : saved_owner,
-      await owner_key_fingerprint(published.owner_public_key),
-    );
+    const current = await owner_key_fingerprint(published.owner_public_key);
+
+    add_fingerprint(saved_owner_key, current);
+    owner_changed = saved_owner_key !== current;
   }
 
   if (published.bundle) {
@@ -161,6 +205,10 @@ async function describe_change(
       base64_to_array(published.bundle.kem_identity_key),
     );
 
+    identity_changed =
+      saved_identity === null ||
+      saved_identity === "unreadable" ||
+      saved_identity.fingerprint !== current;
     add_fingerprint(
       saved_identity && saved_identity !== "unreadable"
         ? base64_to_hex(saved_identity.fingerprint)
@@ -175,6 +223,14 @@ async function describe_change(
     removes_saved_key:
       (saved_identity === "unreadable" && !published.bundle) ||
       (saved_owner === "unreadable" && !published.owner_public_key),
+    ...(lacks_known_account_signature(
+      published.owner_signed,
+      saved_owner_key,
+      owner_changed,
+      identity_changed,
+    )
+      ? { unsigned: true }
+      : {}),
     fingerprints,
   };
 }

@@ -45,6 +45,8 @@ export const ko = {
     key_trust_absent_title: "저장된 암호화 키를 삭제할까요?",
     key_trust_absent_message:
       "이 기기에서 {{recipients}}의 저장된 암호화 키를 읽을 수 없으며 이 주소의 암호화 키를 찾지 못했습니다. 저장된 키를 삭제하면 이 주소에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다. 보낼 때도 키가 없으면 Aster 외부 주소로 보내는 초대는 설정에서 암호화를 필수로 지정하지 않은 한 종단 간 암호화 없이 전송됩니다.",
+    key_trust_unsigned_detail:
+      "{{email}}에 대해 저장한 계정 키로 이 새 키를 확인할 수 없습니다. 연락처가 계정을 재설정하거나 계정 키를 갱신하면 이런 일이 생기지만, 다른 사람이 키를 게시했을 수도 있습니다. 신뢰하기 전에 다른 방법으로 {{email}}에 연락하여 키를 비교하세요.",
     key_trust_partial_detail:
       "{{email}}의 저장된 키 일부를 읽을 수 없으며 대체할 키를 찾지 못했습니다. 해당 부분은 삭제되고 그 자리에 다음으로 나타나는 키를 처음 사용할 때 신뢰합니다.",
     key_trust_unconfirmed_title: "암호화 키가 확인되지 않음",
@@ -12559,7 +12561,8 @@ export const ko = {
     sign_in_error_title: "로그인을 완료하지 못함",
     sign_in_expired: "다시 로그인하면 기기로 새 요청이 전송됩니다.",
     sign_in_expired_title: "요청이 만료됨",
-    sign_in_match_number: "다른 기기에서 요청하면 이 번호를 입력해 승인하세요.",
+    sign_in_match_number:
+      "휴대전화나 승인된 다른 기기에서 Aster Mail을 연 다음 이 번호를 입력하세요.",
     sign_in_number_label: "내 번호",
     sign_in_paused:
       "시도 횟수가 너무 많아 이 요청이 일시 중지되었습니다. 잠시 후 계속됩니다.",
@@ -12574,7 +12577,6 @@ export const ko = {
     sign_in_starting: "요청을 시작하는 중…",
     sign_in_use_code: "대신 Guard 코드 사용",
     sign_in_use_rescue: "복구 코드 사용",
-    sign_in_waiting_chip: "승인 대기 중",
     sign_in_waiting_description:
       "이미 로그인된 기기에서 Aster Mail을 열고 이 요청을 승인하세요.",
     sign_in_waiting_title: "이 로그인 승인",
@@ -12640,8 +12642,6 @@ export const ko = {
       "이 로그인을 승인할 수 있는 기기가 없으므로 복구 코드를 입력해 다시 로그인하세요.",
     sign_in_rescue_paused:
       "시도 횟수가 너무 많습니다. 15분 후에 복구 코드를 다시 입력하세요.",
-    sign_in_where_to_approve:
-      "요청은 휴대폰과 같은 승인된 기기의 Aster Mail에 표시됩니다. 그 기기에서 Aster Mail을 열어 승인하세요. 지금 그 휴대폰을 사용 중이라면 Aster Mail로 전환해 승인한 후 여기로 돌아오세요.",
   },
   plan_pricing: {
     title: "모든 Aster 서비스를 하나의 요금제로",

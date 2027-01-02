@@ -198,6 +198,8 @@ export const pl = {
     key_trust_absent_title: "Usunąć zapisany klucz szyfrowania?",
     key_trust_absent_message:
       "Zapisanego klucza szyfrowania dla {{recipients}} nie można odczytać na tym urządzeniu i nie znaleziono żadnego klucza szyfrowania dla tego adresu. Jeśli usuniesz zapisany klucz, następny klucz, który pojawi się dla tego adresu, zostanie uznany za zaufany przy pierwszym użyciu. Jeśli podczas wysyłania nadal nie będzie klucza, zaproszenie na adres spoza Aster zostanie wysłane bez szyfrowania end-to-end, chyba że Twoje ustawienia wymagają szyfrowania.",
+    key_trust_unsigned_detail:
+      "Nie udało się potwierdzić tego nowego klucza za pomocą klucza konta zapisanego dla {{email}}. Dzieje się tak, gdy kontakt resetuje swoje konto lub odnawia klucze konta, ale klucz mógł też opublikować ktoś inny. Zanim mu zaufasz, skontaktuj się z {{email}} w inny sposób i porównaj klucz.",
     key_trust_partial_detail:
       "Części zapisanego klucza dla {{email}} nie można odczytać i nie znaleziono zamiennika. Ta część zostanie usunięta, a następny klucz, który pojawi się w jej miejscu, zostanie uznany za zaufany przy pierwszym użyciu.",
     key_trust_unconfirmed_title: "Klucz szyfrowania niepotwierdzony",
@@ -13346,7 +13348,7 @@ export const pl = {
       "Zaloguj się ponownie, aby wysłać nową prośbę na swoje urządzenia.",
     sign_in_expired_title: "Prośba wygasła",
     sign_in_match_number:
-      "Gdy drugie urządzenie o to poprosi, wpisz tę liczbę, aby zatwierdzić.",
+      "Otwórz Aster Mail na telefonie lub innym zatwierdzonym urządzeniu i wpisz tę liczbę.",
     sign_in_number_label: "Twoja liczba",
     sign_in_paused:
       "Było zbyt wiele prób, więc ta prośba jest wstrzymana. Za chwilę zostanie wznowiona.",
@@ -13361,7 +13363,6 @@ export const pl = {
     sign_in_starting: "Rozpoczynanie prośby…",
     sign_in_use_code: "Użyj kodu Guard",
     sign_in_use_rescue: "Użyj kodu ratunkowego",
-    sign_in_waiting_chip: "Oczekiwanie na zatwierdzenie",
     sign_in_waiting_description:
       "Otwórz Aster Mail na urządzeniu, na którym już się zalogowano, i zatwierdź tę prośbę.",
     sign_in_waiting_title: "Zatwierdź to logowanie",
@@ -13428,8 +13429,6 @@ export const pl = {
       "Żadne z Twoich urządzeń nie może zatwierdzić tego logowania, więc wpisz kod ratunkowy, aby odzyskać dostęp.",
     sign_in_rescue_paused:
       "Zbyt wiele prób. Odczekaj 15 minut, a potem ponownie wpisz kod ratunkowy.",
-    sign_in_where_to_approve:
-      "Żądanie pojawia się w Aster Mail na Twoich zatwierdzonych urządzeniach, na przykład na telefonie. Otwórz tam Aster Mail, aby je zatwierdzić. Jeśli korzystasz teraz z tego telefonu, przełącz się na Aster Mail, aby je zatwierdzić, a potem wróć tutaj.",
   },
   plan_pricing: {
     title: "Jeden plan na całe Aster.",

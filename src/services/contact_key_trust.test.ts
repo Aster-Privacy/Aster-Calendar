@@ -26,12 +26,14 @@ interface PublishedIdentity {
   signed_prekey: string;
   signed_prekey_signature: string;
   pq_kem_public_key: string | null;
+  owner_signature?: string | null;
 }
 
 const h = vi.hoisted(() => ({
   store: new Map<string, unknown>(),
   key: null as Uint8Array | null,
   identity: null as PublishedIdentity | null,
+  scoped: false,
   identity_absent: false,
   owner_key: null as string | null,
   owner_failure: null as { code: string; status?: number } | null,
@@ -63,7 +65,7 @@ vi.mock("@/services/account_manager", () => ({
 
 vi.mock("@/services/crypto/address_identity_directory", () => ({
   resolve_recipient_bundle: async () =>
-    h.identity && { entry: h.identity, scoped: false, trust: "account" },
+    h.identity && { entry: h.identity, scoped: h.scoped, trust: "account" },
   resolve_recipient_identity: async () => null,
 }));
 
@@ -101,6 +103,8 @@ import {
   lookup_identity_pin_record,
   owner_key_fingerprint,
 } from "@/services/crypto/ratchet_identity_pin";
+import { address_owner_binding_text } from "@/services/crypto/address_entry_owner_binding";
+import { sign_ratchet_prekey_bundle } from "@/services/crypto/key_manager_pgp_signing";
 import { mark_account_key_load_settled } from "@/services/crypto/account_key_events";
 import {
   IDENTITY_PIN_PREFIX,
@@ -169,6 +173,7 @@ describe("review_contact_key", () => {
     h.store.clear();
     h.key = new Uint8Array(32).fill(7);
     h.identity_absent = false;
+    h.scoped = false;
     h.owner_key = saved_owner;
     h.owner_failure = null;
     h.lookups_cleared = 0;
@@ -203,6 +208,7 @@ describe("review_contact_key", () => {
             current: await identity_fingerprint(NEW_KEY),
           },
         ],
+        unsigned: true,
       },
     ]);
     expect(await check_and_pin_identity(CONTACT, NEW_KEY)).toBe("ok");
@@ -304,6 +310,172 @@ describe("review_contact_key", () => {
     expect(shown[0].fingerprints).toHaveLength(1);
     expect(shown[0].removes_saved_key).toBe(true);
     expect(h.store.has(name)).toBe(true);
+  });
+
+  describe("when the contact has an address entry", () => {
+    let account: { publicKey: string; privateKey: string };
+    let reset_account: { publicKey: string; privateKey: string };
+
+    beforeAll(async () => {
+      const make = () =>
+        openpgp.generateKey({
+          type: "ecc",
+          curve: "curve25519Legacy",
+          userIDs: [{ email: CONTACT }],
+          format: "armored",
+        });
+
+      account = await make();
+      reset_account = await make();
+    });
+
+    async function make_entry_key(): Promise<string> {
+      const pair = await crypto.subtle.generateKey(
+        { name: "ECDH", namedCurve: "P-256" },
+        true,
+        ["deriveBits"],
+      );
+      const raw = new Uint8Array(
+        await crypto.subtle.exportKey("raw", pair.publicKey),
+      );
+
+      return btoa(String.fromCharCode(...raw));
+    }
+
+    async function publish_entry(identity: string, private_key: string | null) {
+      const keys = {
+        kem_identity_key: identity,
+        signed_prekey: await make_entry_key(),
+        pq_kem_public_key: null,
+      };
+      const signed =
+        private_key &&
+        (await openpgp.sign({
+          message: await openpgp.createCleartextMessage({
+            text: address_owner_binding_text(CONTACT, keys),
+          }),
+          signingKeys: await openpgp.readPrivateKey({
+            armoredKey: private_key,
+          }),
+          format: "armored",
+        }));
+
+      h.scoped = true;
+      h.identity = {
+        ...keys,
+        signed_prekey_signature: "signature",
+        owner_signature: signed ? btoa(String(signed)) : null,
+      };
+    }
+
+    let saved_entry_key = "";
+
+    beforeEach(async () => {
+      saved_entry_key = await make_entry_key();
+      h.store.clear();
+      await check_and_pin_identity(CONTACT, saved_entry_key);
+      await check_owner_key_pin(CONTACT, account.publicKey);
+      h.owner_key = account.publicKey;
+    });
+
+    it("says when the known account key did not sign the new key", async () => {
+      await publish_entry(await make_entry_key(), null);
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBe(true);
+    });
+
+    it("says so when the new key is published without the address mark", async () => {
+      await publish_entry(await make_entry_key(), null);
+      h.scoped = false;
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBe(true);
+    });
+
+    it("says nothing when the known account key signed the new account bundle", async () => {
+      const identity = await make_entry_key();
+      const locked = await openpgp.encryptKey({
+        privateKey: await openpgp.readPrivateKey({
+          armoredKey: account.privateKey,
+        }),
+        passphrase: "passphrase",
+      });
+
+      await publish_entry(identity, null);
+      h.scoped = false;
+      h.identity = {
+        ...h.identity!,
+        signed_prekey_signature: await sign_ratchet_prekey_bundle(
+          locked.armor(),
+          "passphrase",
+          identity,
+          h.identity!.signed_prekey,
+        ),
+      };
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBeUndefined();
+    });
+
+    it("says nothing when the known account key signed the new key", async () => {
+      await publish_entry(await make_entry_key(), account.privateKey);
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBeUndefined();
+    });
+
+    it("says so and keeps a way through when both keys were reset", async () => {
+      await publish_entry(await make_entry_key(), reset_account.privateKey);
+      h.owner_key = reset_account.publicKey;
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBe(true);
+      expect(await check_owner_key_pin(CONTACT, reset_account.publicKey)).toBe(
+        "ok",
+      );
+    });
+
+    it("says so when only the account key changed", async () => {
+      await publish_entry(saved_entry_key, reset_account.privateKey);
+      h.owner_key = reset_account.publicKey;
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBe(true);
+    });
+
+    it("says nothing when the same key is published without a signature", async () => {
+      await publish_entry(saved_entry_key, null);
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBeUndefined();
+    });
+
+    it("says nothing when no account key is saved", async () => {
+      h.store.clear();
+      await check_and_pin_identity(CONTACT, saved_entry_key);
+      await publish_entry(await make_entry_key(), null);
+      answer(true);
+
+      expect(await review_contact_key(CONTACT)).toBe("trusted");
+      expect(shown[0].unsigned).toBeUndefined();
+    });
+
+    it("trusts nothing when the signature disappears before the answer", async () => {
+      await publish_entry(await make_entry_key(), account.privateKey);
+      answer(true, () => {
+        h.identity = { ...h.identity!, owner_signature: null };
+      });
+
+      expect(await review_contact_key(CONTACT)).toBe("failed");
+    });
   });
 
   describe("when the contact publishes no key", () => {

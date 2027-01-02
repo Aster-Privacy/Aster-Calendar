@@ -48,6 +48,8 @@ export const nl = {
     key_trust_absent_title: "Opgeslagen versleutelingssleutel verwijderen?",
     key_trust_absent_message:
       "De opgeslagen versleutelingssleutel van {{recipients}} kan op dit apparaat niet worden gelezen en er is geen versleutelingssleutel gevonden voor dit adres. Als je de opgeslagen sleutel verwijdert, wordt de volgende sleutel die voor dit adres verschijnt bij het eerste gebruik vertrouwd. Als er bij het verzenden nog steeds geen sleutel is, wordt een uitnodiging naar een adres buiten Aster zonder end-to-end-versleuteling verzonden, tenzij je instellingen versleuteling vereisen.",
+    key_trust_unsigned_detail:
+      "Deze nieuwe sleutel kon niet worden bevestigd met de accountsleutel die je voor {{email}} hebt opgeslagen. Dit gebeurt wanneer een contact het account opnieuw instelt of de accountsleutels vernieuwt, maar iemand anders kan de sleutel ook hebben gepubliceerd. Neem op een andere manier contact op met {{email}} en vergelijk de sleutel voordat je deze vertrouwt.",
     key_trust_partial_detail:
       "Een deel van de opgeslagen sleutel van {{email}} kan niet worden gelezen en er is geen vervanging gevonden. Dat deel wordt verwijderd en de volgende sleutel die ervoor in de plaats komt, wordt bij het eerste gebruik vertrouwd.",
     key_trust_unconfirmed_title: "Versleutelingssleutel niet bevestigd",
@@ -13102,7 +13104,7 @@ export const nl = {
       "Meld je opnieuw aan om een nieuw verzoek naar je apparaten te sturen.",
     sign_in_expired_title: "Verzoek verlopen",
     sign_in_match_number:
-      "Voer dit nummer in wanneer je andere apparaat erom vraagt om goed te keuren.",
+      "Open Aster Mail op je telefoon of een ander goedgekeurd apparaat en voer dit nummer in.",
     sign_in_number_label: "Jouw nummer",
     sign_in_paused:
       "Er waren te veel pogingen, dus het verzoek is gepauzeerd. Het gaat zo verder.",
@@ -13117,7 +13119,6 @@ export const nl = {
     sign_in_starting: "Verzoek starten…",
     sign_in_use_code: "Een Guard-code gebruiken",
     sign_in_use_rescue: "Je herstelcode gebruiken",
-    sign_in_waiting_chip: "Wachten op goedkeuring",
     sign_in_waiting_description:
       "Open Aster Mail op een apparaat waarop je al bent aangemeld en keur dit verzoek goed.",
     sign_in_waiting_title: "Keur deze aanmelding goed",
@@ -13185,8 +13186,6 @@ export const nl = {
       "Geen van je apparaten kan deze aanmelding goedkeuren. Voer je herstelcode in om weer toegang te krijgen.",
     sign_in_rescue_paused:
       "Te veel pogingen. Wacht 15 minuten en voer je herstelcode daarna opnieuw in.",
-    sign_in_where_to_approve:
-      "Het verzoek verschijnt in Aster Mail op je goedgekeurde apparaten, zoals je telefoon. Open daar Aster Mail om het goed te keuren. Gebruik je die telefoon nu, schakel dan over naar Aster Mail om het goed te keuren en kom daarna hier terug.",
   },
   plan_pricing: {
     title: "Eén abonnement voor heel Aster.",

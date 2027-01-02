@@ -45,6 +45,8 @@ export const zh_CN = {
     key_trust_absent_title: "要移除已保存的加密密钥吗？",
     key_trust_absent_message:
       "此设备无法读取 {{recipients}} 的已保存加密密钥，并且未找到此地址的加密密钥。如果移除已保存的密钥，此地址下次出现的密钥将在首次使用时被信任。如果发送时仍没有密钥，发往 Aster 以外地址的邀请将在没有端到端加密的情况下发送，除非您的设置要求加密。",
+    key_trust_unsigned_detail:
+      "无法使用你为 {{email}} 保存的账户密钥确认这个新密钥。联系人重置账户或更新账户密钥时会出现这种情况，但密钥也可能是由其他人发布的。信任它之前，请通过其他方式联系 {{email}} 并比较密钥。",
     key_trust_partial_detail:
       "{{email}} 的已保存密钥有一部分无法读取，并且未找到替代密钥。该部分将被移除，之后在其位置出现的下一个密钥将在首次使用时被信任。",
     key_trust_unconfirmed_title: "加密密钥未确认",
@@ -11685,7 +11687,8 @@ export const zh_CN = {
     sign_in_error_title: "登录未完成",
     sign_in_expired: "重新登录即可向您的设备发送新请求。",
     sign_in_expired_title: "请求已过期",
-    sign_in_match_number: "当您的其他设备提示时，输入此数字以批准。",
+    sign_in_match_number:
+      "在手机或其他已批准的设备上打开 Aster Mail，然后输入此数字。",
     sign_in_number_label: "您的数字",
     sign_in_paused: "尝试次数过多，此请求已暂停，稍后将继续。",
     sign_in_rescue_hint:
@@ -11698,7 +11701,6 @@ export const zh_CN = {
     sign_in_starting: "正在发起请求…",
     sign_in_use_code: "改用 Guard 代码",
     sign_in_use_rescue: "使用您的救援代码",
-    sign_in_waiting_chip: "等待批准",
     sign_in_waiting_description:
       "在已登录的设备上打开 Aster Mail 并批准此请求。",
     sign_in_waiting_title: "批准此次登录",
@@ -11752,8 +11754,6 @@ export const zh_CN = {
       "你的设备都无法批准此次登录，请输入救援代码以重新登录。",
     sign_in_rescue_paused:
       "尝试次数过多。请等待 15 分钟，然后重新输入救援代码。",
-    sign_in_where_to_approve:
-      "请求会显示在您已批准设备（例如手机）上的 Aster Mail 中。请在那里打开 Aster Mail 进行批准。如果您正在使用该手机，请切换到 Aster Mail 进行批准，然后返回此处。",
   },
   plan_pricing: {
     title: "一个套餐，畅享所有 Aster 服务",

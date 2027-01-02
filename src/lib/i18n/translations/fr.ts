@@ -48,6 +48,8 @@ export const fr = {
     key_trust_absent_title: "Supprimer la clé de chiffrement enregistrée ?",
     key_trust_absent_message:
       "La clé de chiffrement enregistrée de {{recipients}} est illisible sur cet appareil et aucune clé de chiffrement n’a été trouvée pour cette adresse. Si vous supprimez la clé enregistrée, la prochaine clé qui apparaît pour cette adresse est approuvée à la première utilisation. S’il n’y a toujours pas de clé au moment de l’envoi, une invitation à une adresse extérieure à Aster est envoyée sans chiffrement de bout en bout, sauf si vos paramètres exigent le chiffrement.",
+    key_trust_unsigned_detail:
+      "Cette nouvelle clé n’a pas pu être confirmée avec la clé de compte que vous avez enregistrée pour {{email}}. Cela se produit lorsqu’un contact réinitialise son compte ou renouvelle ses clés de compte, mais une autre personne a aussi pu publier la clé. Avant de lui faire confiance, contactez {{email}} par un autre moyen et comparez la clé.",
     key_trust_partial_detail:
       "Une partie de la clé enregistrée de {{email}} est illisible et aucun remplacement n’a été trouvé. Cette partie est supprimée et la prochaine clé qui apparaît à sa place est approuvée à la première utilisation.",
     key_trust_unconfirmed_title: "Clé de chiffrement non confirmée",
@@ -13275,7 +13277,7 @@ export const fr = {
       "Reconnectez-vous pour envoyer une nouvelle demande à vos appareils.",
     sign_in_expired_title: "Demande expirée",
     sign_in_match_number:
-      "Quand votre autre appareil le demande, saisissez ce numéro pour approuver.",
+      "Ouvrez Aster Mail sur votre téléphone ou un autre appareil approuvé, puis saisissez ce nombre.",
     sign_in_number_label: "Votre numéro",
     sign_in_paused:
       "Il y a eu trop de tentatives, la demande est donc en pause. Elle reprendra dans un instant.",
@@ -13290,7 +13292,6 @@ export const fr = {
     sign_in_starting: "Envoi de la demande…",
     sign_in_use_code: "Utiliser un code Guard",
     sign_in_use_rescue: "Utiliser votre code de secours",
-    sign_in_waiting_chip: "En attente d'approbation",
     sign_in_waiting_description:
       "Ouvrez Aster Mail sur un appareil déjà connecté et approuvez cette demande.",
     sign_in_waiting_title: "Approuvez cette connexion",
@@ -13358,8 +13359,6 @@ export const fr = {
       "Aucun de vos appareils ne peut approuver cette connexion. Saisissez votre code de secours pour retrouver l'accès.",
     sign_in_rescue_paused:
       "Trop de tentatives. Attendez 15 minutes, puis saisissez à nouveau votre code de secours.",
-    sign_in_where_to_approve:
-      "La demande apparaît dans Aster Mail sur vos appareils approuvés, comme votre téléphone. Ouvrez-y Aster Mail pour l'approuver. Si vous utilisez ce téléphone en ce moment, passez à Aster Mail pour l'approuver, puis revenez ici.",
   },
   plan_pricing: {
     title: "Une seule formule pour tous les services Aster",

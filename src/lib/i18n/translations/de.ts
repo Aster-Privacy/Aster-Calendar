@@ -49,6 +49,8 @@ export const de = {
       "Gespeicherten Verschlüsselungsschlüssel entfernen?",
     key_trust_absent_message:
       "Der gespeicherte Verschlüsselungsschlüssel von {{recipients}} kann auf diesem Gerät nicht gelesen werden, und für diese Adresse wurde kein Verschlüsselungsschlüssel gefunden. Wenn Sie den gespeicherten Schlüssel entfernen, wird dem nächsten Schlüssel, der für diese Adresse erscheint, bei der ersten Verwendung vertraut. Gibt es beim Senden weiterhin keinen Schlüssel, wird eine Einladung an eine Adresse außerhalb von Aster ohne Ende-zu-Ende-Verschlüsselung gesendet, sofern Ihre Einstellungen keine Verschlüsselung verlangen.",
+    key_trust_unsigned_detail:
+      "Dieser neue Schlüssel konnte nicht mit dem Kontoschlüssel bestätigt werden, den Sie für {{email}} gespeichert haben. Das passiert, wenn ein Kontakt das Konto zurücksetzt oder die Kontoschlüssel erneuert. Der Schlüssel könnte aber auch von jemand anderem veröffentlicht worden sein. Bevor Sie ihm vertrauen, kontaktieren Sie {{email}} auf einem anderen Weg und vergleichen Sie den Schlüssel.",
     key_trust_partial_detail:
       "Ein Teil des gespeicherten Schlüssels von {{email}} kann nicht gelesen werden, und es wurde kein Ersatz gefunden. Dieser Teil wird entfernt, und dem nächsten Schlüssel, der an seiner Stelle erscheint, wird bei der ersten Verwendung vertraut.",
     key_trust_unconfirmed_title: "Verschlüsselungsschlüssel nicht bestätigt",
@@ -13280,7 +13282,7 @@ export const de = {
       "Melde dich erneut an, um eine neue Anfrage an deine Geräte zu senden.",
     sign_in_expired_title: "Anfrage abgelaufen",
     sign_in_match_number:
-      "Wenn dein anderes Gerät danach fragt, gib diese Zahl ein, um zu bestätigen.",
+      "Öffne Aster Mail auf deinem Smartphone oder einem anderen bestätigten Gerät und gib dort diese Zahl ein.",
     sign_in_number_label: "Deine Zahl",
     sign_in_paused:
       "Es gab zu viele Versuche, deshalb ist die Anfrage pausiert. Sie geht gleich weiter.",
@@ -13295,7 +13297,6 @@ export const de = {
     sign_in_starting: "Anfrage wird gestartet…",
     sign_in_use_code: "Stattdessen einen Guard-Code verwenden",
     sign_in_use_rescue: "Rettungscode verwenden",
-    sign_in_waiting_chip: "Warten auf Bestätigung",
     sign_in_waiting_description:
       "Öffne Aster Mail auf einem Gerät, auf dem du bereits angemeldet bist, und bestätige diese Anfrage.",
     sign_in_waiting_title: "Diese Anmeldung bestätigen",
@@ -13362,8 +13363,6 @@ export const de = {
       "Keines deiner Geräte kann diese Anmeldung bestätigen. Gib deinen Rettungscode ein, um wieder Zugang zu erhalten.",
     sign_in_rescue_paused:
       "Zu viele Versuche. Warte 15 Minuten und gib deinen Rettungscode dann erneut ein.",
-    sign_in_where_to_approve:
-      "Die Anfrage erscheint in Aster Mail auf deinen bestätigten Geräten, zum Beispiel auf deinem Smartphone. Öffne dort Aster Mail, um sie zu bestätigen. Wenn du gerade dieses Smartphone verwendest, wechsle zu Aster Mail, um sie zu bestätigen, und kehre dann hierher zurück.",
   },
   plan_pricing: {
     title: "Ein Tarif für alle Aster-Dienste",

@@ -47,6 +47,8 @@ export const pt_br = {
     key_trust_absent_title: "Remover a chave de criptografia salva?",
     key_trust_absent_message:
       "A chave de criptografia salva de {{recipients}} não pode ser lida neste dispositivo, e nenhuma chave de criptografia foi encontrada para este endereço. Se você remover a chave salva, a próxima chave que aparecer para este endereço será considerada confiável no primeiro uso. Se ainda não houver uma chave no momento do envio, um convite para um endereço fora do Aster será enviado sem criptografia de ponta a ponta, a menos que suas configurações exijam criptografia.",
+    key_trust_unsigned_detail:
+      "Não foi possível confirmar esta nova chave com a chave da conta que você salvou para {{email}}. Isso acontece quando um contato redefine a conta ou renova as chaves da conta, mas outra pessoa também pode ter publicado a chave. Antes de confiar nela, fale com {{email}} por outro meio e compare a chave.",
     key_trust_partial_detail:
       "Parte da chave salva de {{email}} não pode ser lida, e nenhuma substituta foi encontrada. Essa parte será removida, e a próxima chave que aparecer no lugar dela será considerada confiável no primeiro uso.",
     key_trust_unconfirmed_title: "Chave de criptografia não confirmada",
@@ -13155,7 +13157,7 @@ export const pt_br = {
       "Faça login novamente para enviar uma nova solicitação aos seus dispositivos.",
     sign_in_expired_title: "Solicitação expirada",
     sign_in_match_number:
-      "Quando o outro dispositivo pedir, digite este número para aprovar.",
+      "Abra o Aster Mail no seu celular ou em outro dispositivo aprovado e digite este número.",
     sign_in_number_label: "Seu número",
     sign_in_paused:
       "Houve tentativas demais, então a solicitação está pausada. Ela continua em instantes.",
@@ -13170,7 +13172,6 @@ export const pt_br = {
     sign_in_starting: "Iniciando a solicitação…",
     sign_in_use_code: "Usar um código do Guard",
     sign_in_use_rescue: "Usar seu código de resgate",
-    sign_in_waiting_chip: "Aguardando aprovação",
     sign_in_waiting_description:
       "Abra o Aster Mail em um dispositivo que já esteja conectado e aprove esta solicitação.",
     sign_in_waiting_title: "Aprove este login",
@@ -13237,8 +13238,6 @@ export const pt_br = {
       "Nenhum dos seus dispositivos pode aprovar este login, então digite seu código de resgate para voltar a entrar.",
     sign_in_rescue_paused:
       "Muitas tentativas. Aguarde 15 minutos e digite seu código de resgate novamente.",
-    sign_in_where_to_approve:
-      "A solicitação aparece no Aster Mail nos seus dispositivos aprovados, como seu celular. Abra o Aster Mail lá para aprová-la. Se você estiver usando esse celular agora, mude para o Aster Mail para aprová-la e depois volte aqui.",
   },
   plan_pricing: {
     title: "Um só plano para todos os serviços da Aster",

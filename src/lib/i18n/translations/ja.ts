@@ -47,6 +47,8 @@ export const ja = {
     key_trust_absent_title: "保存済みの暗号鍵を削除しますか？",
     key_trust_absent_message:
       "このデバイスで {{recipients}} の保存済み暗号鍵を読み取れず、このアドレスの暗号鍵も見つかりませんでした。保存済みの鍵を削除すると、このアドレスに次に現れる鍵が初回使用時に信頼されます。送信時にも鍵がない場合、Aster 外のアドレスへの招待は、設定で暗号化を必須にしていない限り、エンドツーエンド暗号化なしで送信されます。",
+    key_trust_unsigned_detail:
+      "この新しい鍵は、{{email}} について保存したアカウントキーで確認できませんでした。連絡先がアカウントをリセットした場合や、アカウントキーを更新した場合にも起こりますが、別の人が鍵を公開した可能性もあります。信頼する前に、別の方法で {{email}} に連絡し、鍵を比較してください。",
     key_trust_partial_detail:
       "{{email}} の保存済みの鍵の一部を読み取れず、代わりの鍵も見つかりませんでした。その部分は削除され、代わりに次に現れる鍵が初回使用時に信頼されます。",
     key_trust_unconfirmed_title: "暗号化鍵が未確認です",
@@ -12804,7 +12806,7 @@ export const ja = {
       "もう一度サインインすると、デバイスに新しいリクエストが送信されます。",
     sign_in_expired_title: "リクエストの期限が切れました",
     sign_in_match_number:
-      "もう一方のデバイスで求められたら、この番号を入力して承認してください。",
+      "スマートフォンまたは承認済みの別のデバイスで Aster Mail を開き、この番号を入力してください。",
     sign_in_number_label: "あなたの番号",
     sign_in_paused:
       "試行回数が多すぎるため、このリクエストは一時停止しています。まもなく再開します。",
@@ -12819,7 +12821,6 @@ export const ja = {
     sign_in_starting: "リクエストを開始しています…",
     sign_in_use_code: "代わりに Guard コードを使用",
     sign_in_use_rescue: "レスキューコードを使用",
-    sign_in_waiting_chip: "承認を待っています",
     sign_in_waiting_description:
       "すでにサインインしているデバイスで Aster Mail を開き、このリクエストを承認してください。",
     sign_in_waiting_title: "このサインインを承認",
@@ -12887,8 +12888,6 @@ export const ja = {
       "このサインインを承認できるデバイスがありません。アカウントに戻るには、レスキューコードを入力してください。",
     sign_in_rescue_paused:
       "試行回数が多すぎます。15分待ってから、レスキューコードをもう一度入力してください。",
-    sign_in_where_to_approve:
-      "リクエストは、スマートフォンなどの承認済みデバイスの Aster Mail に表示されます。そこで Aster Mail を開いて承認してください。今そのスマートフォンを使っている場合は、Aster Mail に切り替えて承認してから、ここに戻ってください。",
   },
   plan_pricing: {
     title: "すべての Aster サービスを 1 つのプランで",

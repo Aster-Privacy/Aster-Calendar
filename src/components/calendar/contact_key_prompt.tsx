@@ -85,6 +85,10 @@ export function ContactKeyPrompt(): React.ReactElement {
     details.push(t("common.key_trust_partial_detail", { email }));
   }
 
+  if (change?.unsigned) {
+    details.unshift(t("common.key_trust_unsigned_detail", { email }));
+  }
+
   return (
     <ConfirmModal
       hide_dont_ask
