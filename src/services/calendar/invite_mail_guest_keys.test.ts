@@ -109,6 +109,8 @@ const { set_post_quantum_prompt_handler } =
   await import("@/services/post_quantum_consent");
 const { set_recipient_route_prompt_handler } =
   await import("@/services/recipient_route_consent");
+const { clear_own_addresses, set_own_addresses } =
+  await import("@/services/calendar/own_addresses");
 const { clear_recipient_classification_cache } =
   await import("@/services/recipient_classification");
 const { clear_guest_key_pins, pin_guest_key } =
@@ -207,6 +209,7 @@ function invite_result(emails: string[]) {
 
 beforeEach(() => {
   session.email = "host@astermail.org";
+  clear_own_addresses();
   clear_guest_key_pins();
   clear_recipient_classification_cache();
   preferences.require_encryption = false;
@@ -640,6 +643,21 @@ describe("guest keys on invitations", () => {
     expect(email.to).toEqual(["Ho.st+team@astermail.org"]);
     expect(email.allow_non_post_quantum).toBe(false);
     expect(prompt).not.toHaveBeenCalled();
+  });
+
+  it("asks about another person on your own domain", async () => {
+    set_own_addresses([], ["shared.example"]);
+    get_recipient_public_key.mockResolvedValue({
+      data: { internal: true, public_key: "MEMBER-KEY" },
+    });
+    check_post_quantum_status.mockImplementation(async (list: string[]) =>
+      coverage({ missing: list }),
+    );
+
+    const [email] = await invite(["bob@shared.example"]);
+
+    expect(email.to).toEqual(["bob@shared.example"]);
+    expect(prompt).toHaveBeenCalledWith(["bob@shared.example"], []);
   });
 
   it("leaves internal guests on the existing path", async () => {

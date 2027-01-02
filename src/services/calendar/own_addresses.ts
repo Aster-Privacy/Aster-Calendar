@@ -128,10 +128,7 @@ export async function find_own_recipients(
     recipients
       .map(normalize)
       .filter(
-        (address) =>
-          known.has(own_form(address)) ||
-          is_ghost_email(address) ||
-          is_catch_all_own_address(address),
+        (address) => known.has(own_form(address)) || is_ghost_email(address),
       ),
   );
 }

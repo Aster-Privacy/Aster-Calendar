@@ -38,7 +38,7 @@ vi.mock("@/services/api/keys", async (import_original) => ({
   ...(await import_original<typeof import("@/services/api/keys")>()),
   get_recipient_public_key: async () =>
     h.owner_key
-      ? { data: { public_key: h.owner_key } }
+      ? { data: { internal: true, public_key: h.owner_key } }
       : { code: "NOT_FOUND", error: "not found" },
 }));
 
@@ -192,6 +192,10 @@ import {
   find_own_recipients,
   set_own_addresses,
 } from "./calendar/own_addresses";
+import {
+  classify_recipients,
+  clear_recipient_classification_cache,
+} from "./recipient_classification";
 import {
   find_first_contacts,
   take_waiting_file_key,
@@ -381,7 +385,10 @@ describe("a guest that is one of your own addresses", () => {
     };
     set_own_addresses([SENDER, ALIAS, CUSTOM]);
 
-    return () => clear_own_addresses();
+    return () => {
+      clear_own_addresses();
+      clear_recipient_classification_cache();
+    };
   });
 
   it.each([
@@ -425,6 +432,39 @@ describe("a guest that is one of your own addresses", () => {
         PASSPHRASE,
       ),
     ).toBe("body");
+  });
+
+  it("uses the other person's key for an address on your domain", async () => {
+    const member = "bob@shared.example";
+
+    set_own_addresses([SENDER], ["shared.example"]);
+    await classify_recipients([member]);
+    h.bundle = null;
+    h.store.clear();
+    clear_sender_identity_authentication_cache();
+
+    const sealed = await seal_own([member, SENDER], SENDER);
+
+    expect(
+      await decrypt_message(
+        sealed.encrypted_body,
+        other_account.privateKey,
+        PASSPHRASE,
+      ),
+    ).toBe("body");
+    expect(Object.keys(sealed.recipient_bodies ?? {})).toEqual([SENDER]);
+
+    const [file] = await seal_own_file([member], SENDER);
+
+    expect(
+      JSON.parse(
+        await decrypt_message(
+          atob(file.recipient_encrypted_meta!),
+          other_account.privateKey,
+          PASSPHRASE,
+        ),
+      ).filename,
+    ).toBe("invite.ics");
   });
 
   it("gives a copy only to listed people when everyone is hidden", async () => {
