@@ -29,6 +29,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 const h = vi.hoisted(() => ({
   account_id: "user-a",
+  vault: { ratchet_identity_key: "key" },
   paths: [] as string[],
   reply: async (): Promise<unknown> => ({ error: "Forbidden", status: 403 }),
 }));
@@ -38,7 +39,7 @@ vi.mock("@/services/account_manager", () => ({
 }));
 
 vi.mock("@/services/crypto/memory_key_store", () => ({
-  get_vault_from_memory: () => null,
+  get_vault_from_memory: () => h.vault,
   on_keys_ready: (callback: () => void) => {
     callback();
 

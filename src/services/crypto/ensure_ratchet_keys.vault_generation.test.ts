@@ -38,6 +38,7 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock("./memory_key_store", () => ({
+  get_vault_account_epoch: () => 0,
   get_vault_from_memory: () => h.state.vault,
   get_passphrase_from_memory: () => h.state.passphrase,
   store_vault_in_memory: async (vault: EncryptedVault) => {

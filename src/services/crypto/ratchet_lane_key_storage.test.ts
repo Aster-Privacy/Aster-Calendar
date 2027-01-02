@@ -454,23 +454,26 @@ describe("own rows sealed with the account post-quantum secret", () => {
     expect(await own_secret(account_case)).not.toBeNull();
   });
 
-  it("keeps the last reported format when the rows cannot be loaded", async () => {
-    const report = async (vault: EncryptedVault, rows_fail: boolean) => {
-      serve(account_case, vault);
-      state.rows_fail = rows_fail;
-      state.cleared.forEach((wipe) => wipe());
-      state.posts = [];
-      await report_envelope_capability_if_due("user-1", true);
+  it("reports the earlier format until address rows can be listed", async () => {
+    serve(account_case, vault_of(account_case));
+    state.posts = [];
+    localStorage.clear();
 
-      return state.posts.map((post) => post.recovery_lane_version);
-    };
+    expect(await readable_lane_version()).toBe(3);
+    await report_envelope_capability_if_due("user-1", true);
+
+    expect(state.posts.map((post) => post.recovery_lane_version)).toEqual([2]);
+  });
+
+  it("knows no format when the rows cannot be loaded", async () => {
     const vault = vault_of(account_case);
 
-    localStorage.clear();
-    expect(await report(vault, true)).toEqual([2]);
-    expect(await report(vault, false)).toEqual([3]);
-    expect(await report(vault, true)).toEqual([3]);
-    expect(await report(await with_replaced_pq_pair(vault), true)).toEqual([2]);
+    serve(account_case, vault);
+    state.rows_fail = true;
+    expect(await readable_lane_version()).toBeNull();
+
+    state.held = { ...vault, ratchet_pq_identity_seed: undefined };
+    expect(await readable_lane_version()).toBe(2);
   });
 
   it("lowers the report after an address row does not open", async () => {
@@ -507,11 +510,8 @@ describe("own rows sealed with the account post-quantum secret", () => {
       serve(account_case, vault);
       if (!rows) state.rows = [];
       state.cleared.forEach((wipe) => wipe());
-      state.posts = [];
-      localStorage.clear();
-      await report_envelope_capability_if_due("user-1", true);
 
-      return state.posts.map((post) => post.recovery_lane_version);
+      return [await readable_lane_version()];
     };
     const vault = vault_of(account_case);
     const damaged = base64_to_array(

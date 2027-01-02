@@ -31,6 +31,9 @@ export interface BundleStepUpRequest {
 
 type Listener = (request: BundleStepUpRequest) => void;
 
+const ASK_AGAIN_AFTER_MS = 24 * 60 * 60 * 1000;
+const DECLINED_AT_PREFIX = "aster_bundle_step_up_declined_at:";
+
 const asked = new Set<string>();
 let waiting: BundleStepUpRequest | null = null;
 let listener: Listener | null = null;
@@ -50,11 +53,51 @@ export function register_bundle_step_up(next: Listener): () => void {
   };
 }
 
+export function decline_bundle_step_up(identity_key: string): void {
+  try {
+    localStorage.setItem(
+      DECLINED_AT_PREFIX + identity_key,
+      String(Date.now()),
+    );
+  } catch {
+    return;
+  }
+}
+
+export function note_bundle_step_up_shown(identity_key: string): () => void {
+  const stop = () => document.removeEventListener("visibilitychange", save);
+
+  function save(): void {
+    if (document.visibilityState !== "visible") return;
+
+    stop();
+    decline_bundle_step_up(identity_key);
+  }
+
+  document.addEventListener("visibilitychange", save);
+  save();
+
+  return stop;
+}
+
+function declined_recently(identity_key: string): boolean {
+  try {
+    const declined_at = Number(
+      localStorage.getItem(DECLINED_AT_PREFIX + identity_key),
+    );
+    const elapsed = Date.now() - declined_at;
+
+    return declined_at > 0 && elapsed >= 0 && elapsed < ASK_AGAIN_AFTER_MS;
+  } catch {
+    return false;
+  }
+}
+
 export function request_bundle_step_up(
   identity_key: string,
   submit: BundleStepUpSubmit,
 ): void {
-  if (asked.has(identity_key)) return;
+  if (asked.has(identity_key) || declined_recently(identity_key)) return;
   asked.add(identity_key);
 
   const request = { identity_key, submit };

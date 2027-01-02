@@ -30,6 +30,7 @@ import {
 } from "./double_ratchet";
 import { type EncryptedVault } from "./key_manager";
 import { type RatchetKeySet } from "./key_manager_core";
+import { private_key_ids } from "./private_key_copies";
 import {
   fetch_from_escrow,
   fetch_verified_from_escrow,
@@ -667,7 +668,12 @@ export async function decrypt_ratchet_message(
 }
 
 function key_set_fingerprint(keys: RatchetKeySet): string {
-  return `${keys.ratchet_identity_public}:${keys.ratchet_signed_prekey_public}:${keys.ratchet_pq_identity_public ?? ""}`;
+  return [
+    keys.ratchet_identity_public,
+    keys.ratchet_signed_prekey_public,
+    keys.ratchet_pq_identity_public ?? "",
+    ...private_key_ids(keys),
+  ].join(":");
 }
 
 function is_own_identity_key(

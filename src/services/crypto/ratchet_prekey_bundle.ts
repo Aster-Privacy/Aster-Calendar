@@ -24,6 +24,7 @@ import {
   type ReauthProof,
 } from "../api/step_up";
 import { api_client } from "../api/client";
+import { get_current_account } from "../account_manager";
 
 import { array_to_base64 } from "./base64";
 import { type EncryptedVault } from "./key_manager";
@@ -331,6 +332,7 @@ function schedule_deferred_publish(): void {
 export async function upload_prekey_bundle_result(
   vault: EncryptedVault,
   proof?: ReauthProof,
+  owner_user_id?: string,
 ): Promise<UploadPrekeyBundleResult> {
   if (!vault.ratchet_identity_public || !vault.ratchet_signed_prekey_public) {
     return { ok: false };
@@ -369,6 +371,13 @@ export async function upload_prekey_bundle_result(
     );
   }
 
+  if (
+    owner_user_id &&
+    (await get_current_account())?.user?.id !== owner_user_id
+  ) {
+    return { ok: false, code: "account_changed" };
+  }
+
   const response = await api_client.put("/crypto/v1/ratchet/prekey-bundle", {
     kem_identity_key: vault.ratchet_identity_public,
     signed_prekey: vault.ratchet_signed_prekey_public,
@@ -396,6 +405,7 @@ export async function upload_prekey_bundle_result(
       const result = await upload_prekey_bundle_result(
         current,
         to_reauth_proof(credentials),
+        owner_user_id,
       );
 
       return result.ok;
