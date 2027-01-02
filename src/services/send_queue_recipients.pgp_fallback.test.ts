@@ -79,7 +79,8 @@ vi.mock("@/services/crypto/ensure_ratchet_keys", () => ({
 
 vi.mock("@/services/crypto/ratchet_manager", async (import_original) => ({
   ...(await import_original<Record<string, unknown>>()),
-  encrypt_for_ratchet_recipient: () => h.encrypt(),
+  encrypt_for_ratchet_recipient: (_sender: string, recipient: string) =>
+    h.encrypt(recipient),
   recipient_post_quantum_status: () => h.status(),
 }));
 
@@ -110,6 +111,7 @@ import {
   check_post_quantum_status,
   encrypt_for_recipients,
 } from "./send_queue_encryption";
+import { encrypt_with_private_bcc } from "./send_private_bcc";
 import * as recipients from "./send_queue_recipients";
 
 import { get_active_translations } from "@/lib/i18n/translations";
@@ -292,5 +294,70 @@ describe("a contact known only from received mail", () => {
     ).rejects.toThrow(get_active_translations().errors.key_trust_check_failed);
     expect(h.encrypted).not.toHaveBeenCalled();
     expect(h.flag_calls).toEqual([]);
+  });
+});
+
+describe("a meeting with a known guest and a guest without a bundle", () => {
+  const OTHER = "carol@astermail.org";
+  const sealed = {
+    header: "header",
+    ciphertext: "ciphertext",
+    nonce: "nonce",
+  };
+
+  beforeEach(() => {
+    h.encrypt.mockImplementation(async (recipient: string) =>
+      recipient === OTHER ? null : sealed,
+    );
+  });
+
+  it.each([
+    ["first", [OTHER, PEER]],
+    ["last", [PEER, OTHER]],
+  ])(
+    "uses the account key for that guest only when listed %s",
+    async (_name, guests) => {
+      const result = await encrypt_for_recipients(
+        "body",
+        guests,
+        SENDER,
+        true,
+      );
+
+      expect(Object.keys(JSON.parse(result.encrypted_body).recipients)).toEqual(
+        expect.arrayContaining([PEER, SENDER]),
+      );
+      expect(result.encrypted_body).not.toContain(OTHER);
+      expect(result.recipient_bodies).toEqual({ [OTHER]: "pgp-message" });
+      expect(h.encrypted).toHaveBeenCalledTimes(1);
+      expect(h.flag_calls).toEqual([]);
+    },
+  );
+
+  it("names only that guest when post-quantum protection is missing", async () => {
+    h.encrypt.mockImplementation(async (recipient: string) =>
+      recipient === OTHER ? null : { ...sealed, pq_ciphertext: "pq" },
+    );
+
+    await expect(
+      encrypt_for_recipients("body", [PEER, OTHER], SENDER),
+    ).rejects.toMatchObject({
+      recipients: expect.arrayContaining([OTHER]),
+    });
+    expect(h.encrypted).not.toHaveBeenCalled();
+  });
+
+  it("reaches every guest next to a hidden one", async () => {
+    const result = await encrypt_with_private_bcc(
+      "body",
+      { to: [PEER, OTHER], bcc: ["dave@astermail.org"] },
+      SENDER,
+      true,
+    );
+
+    expect(Object.keys(result.recipient_bodies ?? {}).sort()).toEqual([
+      OTHER,
+      "dave@astermail.org",
+    ]);
   });
 });

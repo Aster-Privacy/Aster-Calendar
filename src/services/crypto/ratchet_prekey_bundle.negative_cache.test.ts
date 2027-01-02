@@ -28,6 +28,7 @@ vi.mock("../api/client", () => ({
 
 const {
   clear_ratchet_lookup_misses,
+  did_prekey_bundle_lookup_fail,
   fetch_prekey_bundle,
   fetch_published_identity_history,
   fetch_ratchet_identity,
@@ -83,6 +84,22 @@ describe("ratchet lookup miss cache", () => {
     await fetch_ratchet_identity("someone");
 
     expect(get).toHaveBeenCalledTimes(2);
+  });
+
+  it("reports a failed account lookup until the address is looked up again", async () => {
+    const email = "someone@astermail.org";
+
+    get.mockResolvedValueOnce({ data: { address_scoped: true }, status: 200 });
+    await fetch_prekey_bundle("someone", email, true);
+    expect(did_prekey_bundle_lookup_fail("someone", email)).toBe(false);
+
+    get.mockResolvedValue({ error: "unavailable", status: 503 });
+    await fetch_prekey_bundle("someone", email, false);
+    expect(did_prekey_bundle_lookup_fail("someone", email)).toBe(true);
+
+    get.mockResolvedValue({ data: { address_scoped: false }, status: 200 });
+    await fetch_prekey_bundle("someone", email, true);
+    expect(did_prekey_bundle_lookup_fail("someone", email)).toBe(false);
   });
 
   it("returns a published identity after a later success", async () => {
