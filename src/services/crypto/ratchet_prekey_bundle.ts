@@ -159,21 +159,27 @@ export function is_address_identity_absent(
   );
 }
 
+function bundle_path(
+  username: string,
+  email: string | undefined,
+  address_scope: boolean,
+): string {
+  return `/crypto/v1/ratchet/prekey-bundle/${encodeURIComponent(username)}${lookup_params(email, address_scope)}`;
+}
+
 export function is_prekey_bundle_absent(
   username: string,
   email: string,
 ): boolean {
-  return is_recent_ratchet_miss(
-    `/crypto/v1/ratchet/prekey-bundle/${encodeURIComponent(username)}${lookup_params(email, true)}`,
-  );
+  return is_recent_ratchet_miss(bundle_path(username, email, true));
 }
 
 export function did_prekey_bundle_lookup_fail(
   username: string,
   email: string,
 ): boolean {
-  return failed_bundle_lookups.has(
-    `/crypto/v1/ratchet/prekey-bundle/${encodeURIComponent(username)}${lookup_params(email, true)}`,
+  return [true, false].some((address_scope) =>
+    failed_bundle_lookups.has(bundle_path(username, email, address_scope)),
   );
 }
 
@@ -182,8 +188,11 @@ export async function fetch_prekey_bundle(
   email?: string,
   address_scope = false,
 ): Promise<PrekeyBundle | null> {
-  const params = lookup_params(email, address_scope);
-  const path = `/crypto/v1/ratchet/prekey-bundle/${encodeURIComponent(username)}${params}`;
+  const path = bundle_path(username, email, address_scope);
+
+  if (address_scope) {
+    failed_bundle_lookups.delete(bundle_path(username, email, false));
+  }
 
   if (is_recent_ratchet_miss(path)) return null;
 

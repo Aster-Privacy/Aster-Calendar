@@ -354,6 +354,80 @@ export async function encrypt_for_recipients(
   const identity_before = new Map<string, IdentityPinPresence>();
   const history_before = new Map<string, SenderHistory>();
 
+  const seal_with_pgp = async (
+    recipients_to_seal: string[],
+  ): Promise<string> => {
+    const public_keys: string[] = [];
+
+    for (const recipient of recipients_to_seal) {
+      const username = await resolve_username_for_key_lookup(recipient);
+
+      if (!username) {
+        throw create_error(
+          "encryption_failed",
+          get_active_translations().errors.cannot_send_no_recipient_keys,
+        );
+      }
+
+      const key_response = await get_recipient_public_key(username, recipient);
+
+      if (key_response.error || !key_response.data) {
+        if (key_response.code && key_response.code !== "NOT_FOUND") {
+          throw create_error(
+            "encryption_failed",
+            get_active_translations().errors.failed_encrypt_envelope,
+          );
+        }
+
+        throw create_error(
+          "encryption_failed",
+          get_active_translations().errors.cannot_send_no_recipient_keys,
+        );
+      }
+
+      await assert_pgp_fallback_allowed(
+        recipient,
+        owner_pinned_before.get(recipient.toLowerCase()),
+        identity_before.get(recipient.toLowerCase()),
+        history_before.get(recipient.toLowerCase()),
+      );
+      await assert_owner_key_trusted(recipient, key_response.data.public_key);
+      public_keys.push(key_response.data.public_key);
+    }
+
+    if (public_keys.length === 0) {
+      throw create_error(
+        "encryption_failed",
+        get_active_translations().errors.cannot_send_no_recipient_keys,
+      );
+    }
+
+    await load_openpgp();
+
+    try {
+      const passphrase = get_passphrase_from_memory();
+      const signs_with_account_key = await sender_uses_account_key(sender_email);
+      const signing_key =
+        signs_with_account_key && vault?.identity_key && passphrase
+          ? [vault.identity_key, ...(vault.previous_keys ?? [])].map(
+              (armored_secret_key) => ({ armored_secret_key, passphrase }),
+            )
+          : undefined;
+      const own_public_key = signs_with_account_key
+        ? await derive_own_public_key()
+        : null;
+
+      if (own_public_key) public_keys.push(own_public_key);
+
+      return await encrypt_message_multi(body, public_keys, signing_key);
+    } catch {
+      throw create_error(
+        "encryption_failed",
+        get_active_translations().errors.failed_encrypt_envelope,
+      );
+    }
+  };
+
   if (
     sender_email &&
     vault?.ratchet_identity_key &&
@@ -380,7 +454,7 @@ export async function encrypt_for_recipients(
       string,
       Awaited<ReturnType<typeof encrypt_for_ratchet_recipient>>
     > = {};
-    let all_ratchet_ok = true;
+    const pgp_only: string[] = [];
     const own_address_identity =
       sender_identity.identity_public === vault.ratchet_identity_public
         ? undefined
@@ -396,8 +470,8 @@ export async function encrypt_for_recipients(
       const username = await resolve_username_for_key_lookup(recipient);
 
       if (!username) {
-        all_ratchet_ok = false;
-        break;
+        pgp_only.push(recipient);
+        continue;
       }
 
       let result: Awaited<ReturnType<typeof encrypt_for_ratchet_recipient>>;
@@ -438,12 +512,11 @@ export async function encrypt_for_recipients(
       if (result) {
         ratchet_results[recipient.toLowerCase()] = result;
       } else {
-        all_ratchet_ok = false;
-        break;
+        pgp_only.push(recipient);
       }
     }
 
-    if (all_ratchet_ok) {
+    if (Object.keys(ratchet_results).length > 0) {
       const sender_lower = ratchet_sender.toLowerCase();
 
       if (!internal_recipients.some((r) => r.toLowerCase() === sender_lower)) {
@@ -477,15 +550,21 @@ export async function encrypt_for_recipients(
       }
     }
 
-    if (all_ratchet_ok && Object.keys(ratchet_results).length > 0) {
+    if (Object.keys(ratchet_results).length > 0) {
       if (!allow_non_post_quantum) {
         const non_pq = Object.entries(ratchet_results)
           .filter(([, data]) => !is_post_quantum_recipient_data(data))
           .map(([recipient]) => recipient);
 
-        if (non_pq.length > 0) {
-          throw post_quantum_error(non_pq);
+        if (pgp_only.length + non_pq.length > 0) {
+          throw post_quantum_error([...pgp_only, ...non_pq]);
         }
+      }
+
+      const recipient_bodies: Record<string, string> = {};
+
+      for (const recipient of pgp_only) {
+        recipient_bodies[recipient] = await seal_with_pgp([recipient]);
       }
 
       const envelope = build_ratchet_envelope(
@@ -496,7 +575,9 @@ export async function encrypt_for_recipients(
         >,
       );
 
-      return as_result(envelope);
+      return pgp_only.length > 0
+        ? { ...as_result(envelope), recipient_bodies }
+        : as_result(envelope);
     }
   }
 
@@ -504,81 +585,7 @@ export async function encrypt_for_recipients(
     throw post_quantum_error(internal_recipients);
   }
 
-  const public_keys: string[] = [];
-
-  for (const recipient of internal_recipients) {
-    const username = await resolve_username_for_key_lookup(recipient);
-
-    if (!username) {
-      throw create_error(
-        "encryption_failed",
-        get_active_translations().errors.cannot_send_no_recipient_keys,
-      );
-    }
-
-    const key_response = await get_recipient_public_key(username, recipient);
-
-    if (key_response.error || !key_response.data) {
-      if (key_response.code && key_response.code !== "NOT_FOUND") {
-        throw create_error(
-          "encryption_failed",
-          get_active_translations().errors.failed_encrypt_envelope,
-        );
-      }
-
-      throw create_error(
-        "encryption_failed",
-        get_active_translations().errors.cannot_send_no_recipient_keys,
-      );
-    }
-
-    await assert_pgp_fallback_allowed(
-      recipient,
-      owner_pinned_before.get(recipient.toLowerCase()),
-      identity_before.get(recipient.toLowerCase()),
-      history_before.get(recipient.toLowerCase()),
-    );
-    await assert_owner_key_trusted(recipient, key_response.data.public_key);
-    public_keys.push(key_response.data.public_key);
-  }
-
-  if (public_keys.length === 0) {
-    throw create_error(
-      "encryption_failed",
-      get_active_translations().errors.cannot_send_no_recipient_keys,
-    );
-  }
-
-  await load_openpgp();
-
-  try {
-    const passphrase = get_passphrase_from_memory();
-    const signs_with_account_key = await sender_uses_account_key(sender_email);
-    const signing_key =
-      signs_with_account_key && vault?.identity_key && passphrase
-        ? [vault.identity_key, ...(vault.previous_keys ?? [])].map(
-            (armored_secret_key) => ({ armored_secret_key, passphrase }),
-          )
-        : undefined;
-    const own_public_key = signs_with_account_key
-      ? await derive_own_public_key()
-      : null;
-
-    if (own_public_key) public_keys.push(own_public_key);
-
-    const encrypted = await encrypt_message_multi(
-      body,
-      public_keys,
-      signing_key,
-    );
-
-    return as_result(encrypted);
-  } catch {
-    throw create_error(
-      "encryption_failed",
-      get_active_translations().errors.failed_encrypt_envelope,
-    );
-  }
+  return as_result(await seal_with_pgp(internal_recipients));
 }
 
 export async function seal_body_for_self(

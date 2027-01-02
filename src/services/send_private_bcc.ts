@@ -116,7 +116,9 @@ export async function encrypt_with_private_bcc(
     allow_non_post_quantum,
   );
 
-  const recipient_bodies: Record<string, string> = {};
+  const recipient_bodies: Record<string, string> = {
+    ...shared.recipient_bodies,
+  };
 
   for (const recipient of hidden) {
     const own = await encrypt_for_recipients(
