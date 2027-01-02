@@ -22,7 +22,7 @@ import {
   dedupe_ratchet_keys,
   fits_ratchet_history,
   ratchet_key_set_id,
-  retain_previous_ratchet_keys,
+  list_ratchet_key_sets,
   type EncryptedVault,
   type RatchetKeySet,
 } from "@/services/crypto/key_manager_core";
@@ -281,7 +281,7 @@ export async function recover_ratchet_keys_from_history_locked(): Promise<Encryp
       continue;
     }
 
-    for (const key_set of retain_previous_ratchet_keys(archived)) {
+    for (const key_set of list_ratchet_key_sets(archived)) {
       const identity_public = key_set.ratchet_identity_public;
 
       if (!identity_public || known.has(identity_public)) {

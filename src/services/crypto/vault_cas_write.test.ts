@@ -18,7 +18,7 @@
 // You should have received a copy of the AGPLv3
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
-import type { EncryptedVault } from "./key_manager_core";
+import type { EncryptedVault, RatchetKeySet } from "./key_manager_core";
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -123,6 +123,7 @@ import {
   clear_vault_from_memory,
   get_vault_from_memory,
 } from "./memory_key_store";
+import { restore_key_history } from "./recovered_key_sets";
 import { all_retired_kek_values } from "./retired_identity_keks";
 import { retired_storage_kek_id } from "./retired_storage_keks";
 import {
@@ -940,6 +941,46 @@ describe("vault writes from two writers", () => {
 
     expect(merged.ratchet_identity_public).toBe("device-public");
   });
+
+  it(
+    "keeps restored key sets when another device saves later",
+    LONG_TEST,
+    async () => {
+      const base = {
+        ...base_vault(),
+        ratchet_previous_keys: large_sets("held", 84),
+      } as unknown as EncryptedVault;
+      const restored = {
+        ...base,
+        ratchet_previous_keys: restore_key_history(base, [
+          large_sets("archived", 10) as unknown as RatchetKeySet[],
+        ]).kept,
+      } as EncryptedVault;
+
+      await put_server_vault(base);
+      expect(
+        (
+          await write_vault_merged({
+            next: restored,
+            base,
+            passphrase: PASSWORD,
+          })
+        ).status,
+      ).toBe("written");
+
+      const later = await write_vault_merged({
+        next: { ...base, recovery_codes: ["c9"] },
+        base,
+        passphrase: PASSWORD,
+      });
+
+      expect(later.status).toBe("written");
+      expect(later.status === "written" && publics(later.vault)).toEqual(
+        publics(restored),
+      );
+      expect(publics(restored)).toContain("archived-0-public");
+    },
+  );
 
   it(
     "goes past the full history only by the set a save replaces",

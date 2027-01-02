@@ -111,7 +111,7 @@ import {
   publish_vaulted_prekey_bundle,
   sync_vault_with_server,
 } from "@/services/crypto/ensure_ratchet_keys";
-import { carry_displaced_ratchet_keys } from "@/services/crypto/ratchet_key_continuity";
+import { carry_fitting_ratchet_keys } from "@/services/crypto/recovered_key_sets";
 import {
   load_password_change_vault,
   PASSWORD_CHANGE_VAULT_ERROR_KEYS,
@@ -426,7 +426,7 @@ export function use_security() {
             : vault.legacy_keks;
         }
 
-        vault = carry_displaced_ratchet_keys(vault, memory_vault);
+        vault = carry_fitting_ratchet_keys(vault, memory_vault);
 
         if (
           memory_vault?.ratchet_regen_v4_done &&

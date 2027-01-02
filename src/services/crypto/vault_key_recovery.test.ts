@@ -145,6 +145,35 @@ describe("recover_ratchet_keys_from_history", () => {
     expect(publics).toEqual([...prior, "lost-published", "older"]);
   });
 
+  it("restores an identity from the end of a long archived list", async () => {
+    const sized = (name: string) => ({
+      ...key_set(name),
+      ratchet_identity_key: `private-${name}`.padEnd(5500, "."),
+    });
+    const names = Array.from({ length: 95 }, (_, i) => `long-${i}`);
+
+    memory_vault = {
+      ...vault_with("current", []),
+      ratchet_previous_keys: names.slice(0, 80).map(sized),
+    };
+    archived_vault = {
+      ...vault_with("current", []),
+      ratchet_previous_keys: [
+        ...names.slice(0, 80).map(sized),
+        ...names.slice(0, 15).map(sized),
+        key_set("lost-published"),
+      ],
+    };
+
+    const recovered = await recover_ratchet_keys_from_history();
+
+    expect(
+      recovered?.ratchet_previous_keys?.map(
+        (set) => set.ratchet_identity_public,
+      ),
+    ).toEqual([...names.slice(0, 80), "lost-published"]);
+  });
+
   it("keeps every held set when the prior key list is full", async () => {
     const prior = Array.from({ length: 32 }, (_, i) => `full-${i}`);
 
