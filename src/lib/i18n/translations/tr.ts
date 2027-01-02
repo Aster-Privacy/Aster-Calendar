@@ -54,6 +54,9 @@ export const tr = {
       "Bu yeni anahtar, {{email}} için kaydettiğiniz hesap anahtarıyla doğrulanamadı. Bu, bir kişi hesabını sıfırladığında veya hesap anahtarlarını yenilediğinde olur, ancak anahtarı başka biri de yayımlamış olabilir. Anahtara güvenmeden önce {{email}} ile başka bir yoldan iletişime geçin ve anahtarı karşılaştırın.",
     key_trust_partial_detail:
       "{{email}} için kayıtlı anahtarın bir bölümü okunamıyor ve yerine geçecek bir anahtar bulunamadı. Bu bölüm kaldırılır ve yerine ortaya çıkan bir sonraki anahtara ilk kullanımda güvenilir.",
+    key_trust_first_files_title: "İlk kez dosya gönderme",
+    key_trust_first_files_message:
+      "Bu cihazdan {{recipients}} adresine daha önce dosya göndermediniz. Önce şifreleme anahtarını kontrol etmek için parmak izini bu kişiyle başka bir yoldan karşılaştırın. Karşılaştırmadan da devam edebilirsiniz.",
     key_trust_unconfirmed_title: "Şifreleme anahtarı doğrulanmadı",
     key_trust_unconfirmed_message:
       "Bu cihaz, {{recipients}} için şifreleme anahtarını doğrulamadı. Devam etmeden önce parmak izini bu kişiyle başka bir yoldan karşılaştırın.",
@@ -10613,6 +10616,8 @@ export const tr = {
       "İleti parolası çok zayıf, bu yüzden ileti gönderilmedi. En az 12 karakter kullanın ve bir rakam, bir sembol ya da büyük ve küçük harfler ekleyin.",
     recipient_key_untrusted:
       "Bir alıcının şifreleme anahtarı değişti, bu yüzden ileti gönderilmedi. Göndermek için değişikliği bu kişiyle başka bir yoldan doğrulayın, ardından Yeni anahtara güven seçeneğini belirleyin.",
+    recipient_key_unconfirmed:
+      "Bu cihaz bir alıcının şifreleme anahtarını doğrulamadığı için mesaj gönderilmedi. Göndermek için yeniden deneyin, parmak izini bu kişiyle başka bir yoldan karşılaştırın ve ardından Anahtara güven seçeneğini belirleyin.",
     recipient_key_unreadable:
       "Bir alıcının kayıtlı şifreleme anahtarı bu cihazda okunamıyor, bu yüzden ileti gönderilmedi. Göndermek için anahtarı bu kişiyle başka bir yoldan doğrulayın, ardından Yeni anahtara güven seçeneğini belirleyin.",
     key_trust_check_failed:

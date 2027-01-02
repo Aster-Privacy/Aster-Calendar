@@ -316,6 +316,7 @@ async function save_first_entry_owner_pin(
     identity_key,
     true,
     reuses_session,
+    true,
   );
 }
 

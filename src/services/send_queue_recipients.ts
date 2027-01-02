@@ -29,6 +29,8 @@ import { create_error } from "./send_queue_types";
 import {
   check_owner_key_pin,
   flag_recipient_untrusted,
+  is_entry_owner_key_unproven,
+  is_offered_owner_key_unproven,
   is_owner_key_awaiting_review,
   is_owner_key_evidence_readable,
   is_owner_key_held,
@@ -218,8 +220,15 @@ export async function find_first_contacts(
   return found;
 }
 
+const waiting_file_keys = new Set<string>();
+
+export function take_waiting_file_key(recipient: string): boolean {
+  return waiting_file_keys.delete(recipient.trim().toLowerCase());
+}
+
 async function refuse_unreviewed_file_key(
   recipient: string,
+  armored_public_key: string,
   opens_contact: boolean,
 ): Promise<void> {
   const { errors } = get_active_translations();
@@ -237,13 +246,14 @@ async function refuse_unreviewed_file_key(
 
   const needs_review = is_saved
     ? await is_owner_key_awaiting_review(pin_id)
-    : presence === "present" && !opens_contact;
+    : (presence === "present" && !opens_contact) ||
+      (await is_offered_owner_key_unproven(pin_id, armored_public_key));
 
   if (!needs_review) return;
 
-  await flag_recipient_untrusted(pin_id);
+  waiting_file_keys.add(pin_id);
 
-  throw create_error("encryption_failed", errors.recipient_key_untrusted);
+  throw create_error("encryption_failed", errors.recipient_key_unconfirmed);
 }
 
 async function refuse_held_account_key(recipient: string): Promise<void> {
@@ -272,7 +282,12 @@ export async function assert_pgp_fallback_allowed(
   const owner_pinned =
     owner_pinned_before_send ?? (await owner_key_pinned_before_send(recipient));
 
-  if (owner_pinned) return refuse_held_account_key(recipient);
+  if (
+    owner_pinned &&
+    !(await is_entry_owner_key_unproven(recipient.trim().toLowerCase()))
+  ) {
+    return refuse_held_account_key(recipient);
+  }
 
   const presence =
     identity_before_send ?? (await identity_pin_before_send(recipient));
@@ -336,7 +351,11 @@ export async function fetch_internal_public_keys(
 
     const opens_contact = first_contacts.has(recipient.trim().toLowerCase());
 
-    await refuse_unreviewed_file_key(recipient, opens_contact);
+    await refuse_unreviewed_file_key(
+      recipient,
+      key_response.data.public_key,
+      opens_contact,
+    );
     await assert_owner_key_trusted(
       recipient,
       key_response.data.public_key,

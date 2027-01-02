@@ -80,6 +80,7 @@ vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
   lookup_identity_pin_record: vi.fn(async () => null),
   lookup_owner_key_pin: vi.fn(async () => null),
   is_owner_key_evidence_readable: vi.fn(async () => true),
+  is_offered_owner_key_unproven: vi.fn(async () => false),
 }));
 
 vi.mock("@/services/crypto/key_manager", () => ({

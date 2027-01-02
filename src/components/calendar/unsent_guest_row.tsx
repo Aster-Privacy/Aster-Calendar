@@ -70,7 +70,11 @@ export function UnsentGuestRow({
             void handle_review();
           }}
         >
-          {t("common.key_trust_change_confirm")}
+          {t(
+            reason === "errors.recipient_key_unconfirmed"
+              ? "common.key_trust_unconfirmed_confirm"
+              : "common.key_trust_change_confirm",
+          )}
         </Button>
       )}
     </li>

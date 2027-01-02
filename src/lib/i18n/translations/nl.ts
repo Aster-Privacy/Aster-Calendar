@@ -54,6 +54,9 @@ export const nl = {
       "Deze nieuwe sleutel kon niet worden bevestigd met de accountsleutel die je voor {{email}} hebt opgeslagen. Dit gebeurt wanneer een contact het account opnieuw instelt of de accountsleutels vernieuwt, maar iemand anders kan de sleutel ook hebben gepubliceerd. Neem op een andere manier contact op met {{email}} en vergelijk de sleutel voordat je deze vertrouwt.",
     key_trust_partial_detail:
       "Een deel van de opgeslagen sleutel van {{email}} kan niet worden gelezen en er is geen vervanging gevonden. Dat deel wordt verwijderd en de volgende sleutel die ervoor in de plaats komt, wordt bij het eerste gebruik vertrouwd.",
+    key_trust_first_files_title: "Voor het eerst bestanden verzenden",
+    key_trust_first_files_message:
+      "Je hebt vanaf dit apparaat nog geen bestanden naar {{recipients}} verzonden. Als je eerst de versleutelingssleutel wilt controleren, vergelijk je de vingerafdruk op een andere manier met deze persoon. Je kunt ook doorgaan zonder te vergelijken.",
     key_trust_unconfirmed_title: "Versleutelingssleutel niet bevestigd",
     key_trust_unconfirmed_message:
       "Dit apparaat heeft de versleutelingssleutel van {{recipients}} niet bevestigd. Vergelijk de vingerafdruk op een andere manier met deze persoon voordat je doorgaat.",
@@ -10718,6 +10721,8 @@ export const nl = {
       "Het berichtwachtwoord is te zwak, dus het bericht is niet verstuurd. Gebruik minstens 12 tekens met een cijfer, een symbool of hoofdletters en kleine letters.",
     recipient_key_untrusted:
       "De versleutelingssleutel van een ontvanger is gewijzigd, dus het bericht is niet verstuurd. Bevestig de wijziging op een andere manier en kies daarna Nieuwe sleutel vertrouwen.",
+    recipient_key_unconfirmed:
+      "Dit apparaat heeft de versleutelingssleutel van een ontvanger niet bevestigd, dus het bericht is niet verzonden. Als je het wilt verzenden, probeer je het opnieuw, vergelijk je de vingerafdruk op een andere manier met deze persoon en kies je daarna Sleutel vertrouwen.",
     recipient_key_unreadable:
       "De opgeslagen versleutelingssleutel van een ontvanger kan op dit apparaat niet worden gelezen, dus het bericht is niet verstuurd. Bevestig de sleutel op een andere manier en kies daarna Nieuwe sleutel vertrouwen.",
     key_trust_check_failed:

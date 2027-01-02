@@ -55,6 +55,9 @@ export const it = {
       "Non è stato possibile confermare questa nuova chiave con la chiave dell'account che hai salvato per {{email}}. Succede quando un contatto reimposta il proprio account o rinnova le chiavi dell'account, ma la chiave potrebbe anche essere stata pubblicata da qualcun altro. Prima di considerarla attendibile, contatta {{email}} in un altro modo e confronta la chiave.",
     key_trust_partial_detail:
       "Una parte della chiave salvata di {{email}} non può essere letta e non è stata trovata una chiave sostitutiva. Quella parte viene rimossa e la prossima chiave che compare al suo posto viene considerata attendibile al primo utilizzo.",
+    key_trust_first_files_title: "Primo invio di file",
+    key_trust_first_files_message:
+      "Non hai ancora inviato file a {{recipients}} da questo dispositivo. Per controllare prima la chiave di crittografia, confronta l'impronta con questa persona in un altro modo. Puoi anche continuare senza confrontarla.",
     key_trust_unconfirmed_title: "Chiave di crittografia non confermata",
     key_trust_unconfirmed_message:
       "Questo dispositivo non ha confermato la chiave di crittografia di {{recipients}}. Prima di continuare, confronta l'impronta con questa persona in un altro modo.",
@@ -10790,6 +10793,8 @@ export const it = {
       "La password del messaggio è troppo debole, quindi il messaggio non è stato inviato. Usa almeno 12 caratteri e includi un numero, un simbolo oppure lettere maiuscole e minuscole.",
     recipient_key_untrusted:
       "La chiave di crittografia di un destinatario è cambiata, quindi il messaggio non è stato inviato. Per inviarlo, conferma la modifica con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
+    recipient_key_unconfirmed:
+      "Questo dispositivo non ha confermato la chiave di crittografia di un destinatario, quindi il messaggio non è stato inviato. Per inviarlo, riprova, confronta l'impronta con questa persona in un altro modo e poi scegli Considera attendibile la chiave.",
     recipient_key_unreadable:
       "La chiave di crittografia salvata di un destinatario non può essere letta su questo dispositivo, quindi il messaggio non è stato inviato. Per inviarlo, conferma la chiave con questa persona in un altro modo, poi scegli Considera attendibile la nuova chiave.",
     key_trust_check_failed:

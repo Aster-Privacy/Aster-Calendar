@@ -49,6 +49,7 @@ import {
   type RouteSettlement,
 } from "@/services/recipient_route_consent";
 import { queue_email } from "@/services/send_queue";
+import { take_waiting_file_key } from "@/services/send_queue_recipients";
 import type { EncryptionOptions } from "@/services/send_queue_types";
 import type {
   CalendarAttendee,
@@ -80,6 +81,7 @@ export interface InviteSender {
 
 export type InviteSendBlock =
   | PostQuantumConsentBlock
+  | "errors.recipient_key_unconfirmed"
   | "errors.cannot_send_no_recipient_keys"
   | "errors.encryption_setting_load_failed";
 
@@ -628,6 +630,10 @@ function request_body(options: SendInvitationsOptions): string {
 async function failed_send_reason(
   email: string,
 ): Promise<InviteSendBlock | undefined> {
+  if (take_waiting_file_key(guest_address(email))) {
+    return "errors.recipient_key_unconfirmed";
+  }
+
   const untrusted = await is_recipient_flagged_untrusted(
     guest_address(email),
   ).catch(() => false);

@@ -55,6 +55,7 @@ interface StoredOwnerKeyPin {
   hosted?: boolean;
   held?: true;
   late?: true;
+  from_entry?: true;
 }
 
 interface StoredUntrustedFlag {
@@ -492,7 +493,7 @@ async function load_unproven_owner_key(pin_id: string): Promise<{
     pin_id,
   );
 
-  if (!owner?.held && !owner?.late) return null;
+  if (!owner?.held && !owner?.late && !owner?.from_entry) return null;
 
   const identity = await load_pin(storage_key, uid, pin_id);
   const proof = await prove_owner_key(
@@ -516,6 +517,55 @@ export async function is_owner_key_awaiting_review(
   const found = await load_unproven_owner_key(pin_id);
 
   return found?.owner.late === true || found?.proof === "conflict";
+}
+
+export async function is_entry_owner_key_unproven(
+  pin_id: string,
+): Promise<boolean> {
+  return (await load_unproven_owner_key(pin_id))?.owner.from_entry === true;
+}
+
+async function prove_offered_owner_key(
+  pin_id: string,
+  armored_public_key: string,
+): Promise<OwnerKeyProof> {
+  const storage_key = await get_pin_storage_key();
+  const uid = await current_account_uid();
+  const identity = await load_pin(storage_key, uid, pin_id);
+
+  return prove_owner_key(
+    storage_key,
+    uid,
+    pin_id,
+    identity ? [identity.fingerprint] : await received_identities(pin_id),
+    await owner_key_fingerprint(armored_public_key),
+  );
+}
+
+export async function is_offered_owner_key_unproven(
+  pin_id: string,
+  armored_public_key: string,
+): Promise<boolean> {
+  return (
+    (await has_received_mail(pin_id)) &&
+    (await prove_offered_owner_key(pin_id, armored_public_key)) === "unproven"
+  );
+}
+
+export async function is_owner_key_disputed(
+  pin_id: string,
+  armored_public_key: string,
+): Promise<boolean> {
+  return (
+    (await prove_offered_owner_key(pin_id, armored_public_key)) === "conflict"
+  );
+}
+
+async function has_received_mail(pin_id: string): Promise<boolean> {
+  const { read_identity_history } =
+    await import("./sender_identity_authentication");
+
+  return (await read_identity_history(pin_id))?.length !== 0;
 }
 
 export async function is_owner_key_evidence_readable(
@@ -542,6 +592,7 @@ export async function check_owner_key_pin(
   identity_key?: string,
   opens_contact: boolean = false,
   reuses_session: boolean = false,
+  from_entry: boolean = false,
 ): Promise<OwnerKeyPinStatus> {
   if (!pin_id || !armored_public_key) return "unknown";
 
@@ -594,9 +645,9 @@ export async function check_owner_key_pin(
 
   const is_late =
     !existing &&
-    !opens_contact &&
     proof === "unproven" &&
-    (await has_identity_pin(storage_key, uid, pin_id));
+    ((await has_received_mail(pin_id)) ||
+      (!opens_contact && (await has_identity_pin(storage_key, uid, pin_id))));
 
   try {
     await scoped_set(
@@ -611,6 +662,9 @@ export async function check_owner_key_pin(
           ? { held: true as const }
           : {}),
         ...(existing?.late || is_late ? { late: true as const } : {}),
+        ...((existing ? existing.from_entry : from_entry)
+          ? { from_entry: true as const }
+          : {}),
       } satisfies StoredOwnerKeyPin,
       storage_key,
     );

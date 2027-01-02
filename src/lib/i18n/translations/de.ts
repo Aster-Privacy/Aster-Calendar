@@ -55,6 +55,9 @@ export const de = {
       "Dieser neue Schlüssel konnte nicht mit dem Kontoschlüssel bestätigt werden, den Sie für {{email}} gespeichert haben. Das passiert, wenn ein Kontakt das Konto zurücksetzt oder die Kontoschlüssel erneuert. Der Schlüssel könnte aber auch von jemand anderem veröffentlicht worden sein. Bevor Sie ihm vertrauen, kontaktieren Sie {{email}} auf einem anderen Weg und vergleichen Sie den Schlüssel.",
     key_trust_partial_detail:
       "Ein Teil des gespeicherten Schlüssels von {{email}} kann nicht gelesen werden, und es wurde kein Ersatz gefunden. Dieser Teil wird entfernt, und dem nächsten Schlüssel, der an seiner Stelle erscheint, wird bei der ersten Verwendung vertraut.",
+    key_trust_first_files_title: "Dateien zum ersten Mal senden",
+    key_trust_first_files_message:
+      "Sie haben von diesem Gerät aus noch keine Dateien an {{recipients}} gesendet. Um zuerst den Verschlüsselungsschlüssel zu prüfen, vergleichen Sie den Fingerabdruck auf anderem Weg mit der Person. Sie können auch ohne Vergleich fortfahren.",
     key_trust_unconfirmed_title: "Verschlüsselungsschlüssel nicht bestätigt",
     key_trust_unconfirmed_message:
       "Dieses Gerät hat den Verschlüsselungsschlüssel für {{recipients}} nicht bestätigt. Vergleichen Sie den Fingerabdruck auf anderem Weg mit der Person, bevor Sie fortfahren.",
@@ -10870,6 +10873,8 @@ export const de = {
       "Das Nachrichtenpasswort ist zu schwach, daher wurde die Nachricht nicht gesendet. Verwenden Sie mindestens 12 Zeichen mit einer Zahl, einem Sonderzeichen oder Groß- und Kleinbuchstaben.",
     recipient_key_untrusted:
       "Der Verschlüsselungsschlüssel eines Empfängers hat sich geändert, daher wurde die Nachricht nicht gesendet. Bestätigen Sie die Änderung auf anderem Weg und wählen Sie dann „Neuem Schlüssel vertrauen“.",
+    recipient_key_unconfirmed:
+      "Dieses Gerät hat den Verschlüsselungsschlüssel eines Empfängers nicht bestätigt, daher wurde die Nachricht nicht gesendet. Um sie zu senden, versuchen Sie es erneut, vergleichen Sie den Fingerabdruck auf anderem Weg mit der Person und wählen Sie dann „Schlüssel vertrauen“.",
     recipient_key_unreadable:
       "Der gespeicherte Verschlüsselungsschlüssel eines Empfängers kann auf diesem Gerät nicht gelesen werden, daher wurde die Nachricht nicht gesendet. Bestätigen Sie den Schlüssel auf anderem Weg und wählen Sie dann „Neuem Schlüssel vertrauen“.",
     key_trust_check_failed:

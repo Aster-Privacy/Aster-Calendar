@@ -53,6 +53,9 @@ export const pt_br = {
       "Não foi possível confirmar esta nova chave com a chave da conta que você salvou para {{email}}. Isso acontece quando um contato redefine a conta ou renova as chaves da conta, mas outra pessoa também pode ter publicado a chave. Antes de confiar nela, fale com {{email}} por outro meio e compare a chave.",
     key_trust_partial_detail:
       "Parte da chave salva de {{email}} não pode ser lida, e nenhuma substituta foi encontrada. Essa parte será removida, e a próxima chave que aparecer no lugar dela será considerada confiável no primeiro uso.",
+    key_trust_first_files_title: "Primeiro envio de arquivos",
+    key_trust_first_files_message:
+      "Você ainda não enviou arquivos para {{recipients}} deste dispositivo. Para verificar a chave de criptografia antes, compare a impressão digital com essa pessoa por outro meio. Você também pode continuar sem comparar.",
     key_trust_unconfirmed_title: "Chave de criptografia não confirmada",
     key_trust_unconfirmed_message:
       "Este dispositivo não confirmou a chave de criptografia de {{recipients}}. Antes de continuar, compare a impressão digital com essa pessoa por outro meio.",
@@ -10787,6 +10790,8 @@ export const pt_br = {
       "A senha da mensagem é fraca demais, então a mensagem não foi enviada. Use pelo menos 12 caracteres e inclua um número, um símbolo ou letras maiúsculas e minúsculas.",
     recipient_key_untrusted:
       "A chave de criptografia de um destinatário mudou, então a mensagem não foi enviada. Para enviá-la, confirme a mudança com essa pessoa por outro meio e escolha Confiar na nova chave.",
+    recipient_key_unconfirmed:
+      "Este dispositivo não confirmou a chave de criptografia de um destinatário, então a mensagem não foi enviada. Para enviá-la, tente novamente, compare a impressão digital com essa pessoa por outro meio e depois escolha Confiar na chave.",
     recipient_key_unreadable:
       "A chave de criptografia salva de um destinatário não pode ser lida neste dispositivo, então a mensagem não foi enviada. Para enviá-la, confirme a chave com essa pessoa por outro meio e escolha Confiar na nova chave.",
     key_trust_check_failed:

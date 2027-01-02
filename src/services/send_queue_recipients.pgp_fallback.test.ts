@@ -49,6 +49,10 @@ vi.mock("@/services/crypto/ratchet_identity_pin", async (import_original) => ({
   is_owner_key_awaiting_review: vi.fn(async () => false),
   is_owner_key_evidence_readable: vi.fn(async () => true),
   is_owner_key_held: vi.fn(async () => false),
+  is_entry_owner_key_unproven: vi.fn(async () => false),
+  is_offered_owner_key_unproven: vi.fn(
+    async () => h.history === null || h.history.length > 0,
+  ),
   is_recipient_flagged_untrusted: vi.fn(async () => false),
   lookup_owner_key_pin: vi.fn(async () => h.owner_pin),
   lookup_identity_pin_record: vi.fn(async () => h.identity_pin),
@@ -259,10 +263,10 @@ describe("a contact known only from received mail", () => {
     expect(h.flag_calls).toEqual([]);
   });
 
-  it("has an attachment key without a review", async () => {
-    await expect(
-      recipients.fetch_internal_public_keys([PEER]),
-    ).resolves.toEqual(["pgp-public-key"]);
+  it("has no attachment key before the review", async () => {
+    await expect(recipients.fetch_internal_public_keys([PEER])).rejects.toThrow(
+      get_active_translations().errors.recipient_key_unconfirmed,
+    );
     expect(h.flag_calls).toEqual([]);
   });
 
@@ -326,12 +330,7 @@ describe("a meeting with a known guest and a guest without a bundle", () => {
   ])(
     "uses the account key for that guest only when listed %s",
     async (_name, guests) => {
-      const result = await encrypt_for_recipients(
-        "body",
-        guests,
-        SENDER,
-        true,
-      );
+      const result = await encrypt_for_recipients("body", guests, SENDER, true);
 
       expect(Object.keys(JSON.parse(result.encrypted_body).recipients)).toEqual(
         expect.arrayContaining([PEER, SENDER]),

@@ -54,6 +54,9 @@ export const fr = {
       "Cette nouvelle clé n’a pas pu être confirmée avec la clé de compte que vous avez enregistrée pour {{email}}. Cela se produit lorsqu’un contact réinitialise son compte ou renouvelle ses clés de compte, mais une autre personne a aussi pu publier la clé. Avant de lui faire confiance, contactez {{email}} par un autre moyen et comparez la clé.",
     key_trust_partial_detail:
       "Une partie de la clé enregistrée de {{email}} est illisible et aucun remplacement n’a été trouvé. Cette partie est supprimée et la prochaine clé qui apparaît à sa place est approuvée à la première utilisation.",
+    key_trust_first_files_title: "Premier envoi de fichiers",
+    key_trust_first_files_message:
+      "Vous n'avez pas encore envoyé de fichiers à {{recipients}} depuis cet appareil. Pour vérifier d'abord la clé de chiffrement, comparez l'empreinte avec cette personne par un autre moyen. Vous pouvez aussi continuer sans comparer.",
     key_trust_unconfirmed_title: "Clé de chiffrement non confirmée",
     key_trust_unconfirmed_message:
       "Cet appareil n'a pas confirmé la clé de chiffrement de {{recipients}}. Avant de continuer, comparez l'empreinte avec cette personne par un autre moyen.",
@@ -10876,6 +10879,8 @@ export const fr = {
       "Le mot de passe du message est trop faible, le message n'a donc pas été envoyé. Utilisez au moins 12 caractères, avec un chiffre, un symbole ou des majuscules et des minuscules.",
     recipient_key_untrusted:
       "La clé de chiffrement d'un destinataire a changé, le message n'a donc pas été envoyé. Pour l'envoyer, confirmez le changement avec cette personne par un autre moyen, puis choisissez Faire confiance à la nouvelle clé.",
+    recipient_key_unconfirmed:
+      "Cet appareil n'a pas confirmé la clé de chiffrement d'un destinataire, le message n'a donc pas été envoyé. Pour l'envoyer, réessayez, comparez l'empreinte avec cette personne par un autre moyen, puis choisissez Faire confiance à la clé.",
     recipient_key_unreadable:
       "La clé de chiffrement enregistrée d'un destinataire est illisible sur cet appareil, le message n'a donc pas été envoyé. Pour l'envoyer, confirmez la clé avec cette personne par un autre moyen, puis choisissez Faire confiance à la nouvelle clé.",
     key_trust_check_failed:

@@ -62,9 +62,7 @@ vi.mock("@/services/api/keys", async (import_original) => {
       data: { public_key: "recipient-public-key" },
     })),
     discover_external_keys_batch: vi.fn(async () =>
-      h.discovery_error
-        ? { error: h.discovery_error }
-        : { data: h.discovered },
+      h.discovery_error ? { error: h.discovery_error } : { data: h.discovered },
     ),
   };
 });
@@ -85,6 +83,7 @@ vi.mock("@/services/crypto/ratchet_identity_pin", () => ({
   lookup_identity_pin_record: vi.fn(async () => null),
   lookup_owner_key_pin: vi.fn(async () => null),
   is_owner_key_evidence_readable: vi.fn(async () => true),
+  is_offered_owner_key_unproven: vi.fn(async () => false),
 }));
 
 vi.mock("@/services/crypto/key_manager", () => ({
@@ -289,7 +288,9 @@ describe("guest with a shown key", () => {
 
     expect(mime).toContain(`Subject: ${TITLE}`);
     expect(mime).toContain('name="invite.ics"');
-    expect(decoded).toContain("Host invited you\r\n\r\nWhen: Monday <10:00> & later");
+    expect(decoded).toContain(
+      "Host invited you\r\n\r\nWhen: Monday <10:00> & later",
+    );
     expect(decoded).toContain(ICS);
   });
 
