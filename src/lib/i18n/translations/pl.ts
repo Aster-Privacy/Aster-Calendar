@@ -13348,7 +13348,7 @@ export const pl = {
       "Zaloguj się ponownie, aby wysłać nową prośbę na swoje urządzenia.",
     sign_in_expired_title: "Prośba wygasła",
     sign_in_match_number:
-      "Gdy drugie urządzenie o to poprosi, wpisz tę liczbę, aby zatwierdzić.",
+      "Otwórz Aster Mail na telefonie lub innym zatwierdzonym urządzeniu i wpisz tę liczbę.",
     sign_in_number_label: "Twoja liczba",
     sign_in_paused:
       "Było zbyt wiele prób, więc ta prośba jest wstrzymana. Za chwilę zostanie wznowiona.",
@@ -13363,7 +13363,6 @@ export const pl = {
     sign_in_starting: "Rozpoczynanie prośby…",
     sign_in_use_code: "Użyj kodu Guard",
     sign_in_use_rescue: "Użyj kodu ratunkowego",
-    sign_in_waiting_chip: "Oczekiwanie na zatwierdzenie",
     sign_in_waiting_description:
       "Otwórz Aster Mail na urządzeniu, na którym już się zalogowano, i zatwierdź tę prośbę.",
     sign_in_waiting_title: "Zatwierdź to logowanie",
@@ -13430,8 +13429,6 @@ export const pl = {
       "Żadne z Twoich urządzeń nie może zatwierdzić tego logowania, więc wpisz kod ratunkowy, aby odzyskać dostęp.",
     sign_in_rescue_paused:
       "Zbyt wiele prób. Odczekaj 15 minut, a potem ponownie wpisz kod ratunkowy.",
-    sign_in_where_to_approve:
-      "Żądanie pojawia się w Aster Mail na Twoich zatwierdzonych urządzeniach, na przykład na telefonie. Otwórz tam Aster Mail, aby je zatwierdzić. Jeśli korzystasz teraz z tego telefonu, przełącz się na Aster Mail, aby je zatwierdzić, a potem wróć tutaj.",
   },
   plan_pricing: {
     title: "Jeden plan na całe Aster.",

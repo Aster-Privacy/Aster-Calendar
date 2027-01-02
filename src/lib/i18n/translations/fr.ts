@@ -13277,7 +13277,7 @@ export const fr = {
       "Reconnectez-vous pour envoyer une nouvelle demande à vos appareils.",
     sign_in_expired_title: "Demande expirée",
     sign_in_match_number:
-      "Quand votre autre appareil le demande, saisissez ce numéro pour approuver.",
+      "Ouvrez Aster Mail sur votre téléphone ou un autre appareil approuvé, puis saisissez ce nombre.",
     sign_in_number_label: "Votre numéro",
     sign_in_paused:
       "Il y a eu trop de tentatives, la demande est donc en pause. Elle reprendra dans un instant.",
@@ -13292,7 +13292,6 @@ export const fr = {
     sign_in_starting: "Envoi de la demande…",
     sign_in_use_code: "Utiliser un code Guard",
     sign_in_use_rescue: "Utiliser votre code de secours",
-    sign_in_waiting_chip: "En attente d'approbation",
     sign_in_waiting_description:
       "Ouvrez Aster Mail sur un appareil déjà connecté et approuvez cette demande.",
     sign_in_waiting_title: "Approuvez cette connexion",
@@ -13360,8 +13359,6 @@ export const fr = {
       "Aucun de vos appareils ne peut approuver cette connexion. Saisissez votre code de secours pour retrouver l'accès.",
     sign_in_rescue_paused:
       "Trop de tentatives. Attendez 15 minutes, puis saisissez à nouveau votre code de secours.",
-    sign_in_where_to_approve:
-      "La demande apparaît dans Aster Mail sur vos appareils approuvés, comme votre téléphone. Ouvrez-y Aster Mail pour l'approuver. Si vous utilisez ce téléphone en ce moment, passez à Aster Mail pour l'approuver, puis revenez ici.",
   },
   plan_pricing: {
     title: "Une seule formule pour tous les services Aster",
